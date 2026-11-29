@@ -122,3 +122,13 @@ CI; measured by hand for now).
 The home page follows the v19 home (who we are, today's objects as one line, the drawer, tripwires,
 rare items, opening lines, colophon, then threads) using real data. Bhuvanesh confirms the home page
 before it is final; the "other rooms" miniatures, day book and atlas are not built yet.
+
+## 15. Git, GitHub and the daily workflow (29 Nov 2026)
+
+The folder is a git repository with a private GitHub remote (github.com/bebhuvan/fathom). A gitleaks
+pre-commit hook in `.githooks/` blocks secrets (turn it on in a fresh clone with
+`git config core.hooksPath .githooks`). Dependabot alerts are on. GitHub secret scanning is not
+available for private personal repositories; turn it on, with push protection, when the repository
+goes public. The "Fathom Daily Pipeline" workflow is disabled on GitHub until Bhuvanesh decides to run
+the pipeline there, because it is scheduled daily and would make paid model calls once API keys are
+added. Re-enable with `gh workflow enable "Fathom Daily Pipeline"`.
