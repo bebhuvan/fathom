@@ -1,0 +1,83 @@
+---
+// The sheets of one drawer (edition): its objects, their tripwires, rare items, opening lines and
+// how it was made. Used by the home page (today's drawer) and by each archived drawer page.
+import type { ClassInfo, Drawer } from "../data/collection.ts";
+import SheetHeader from "./SheetHeader.astro";
+import SpecimenCard from "./SpecimenCard.astro";
+import WirePanel from "./WirePanel.astro";
+import RareList from "./RareList.astro";
+import LinesList from "./LinesList.astro";
+import Colophon from "./Colophon.astro";
+import type { Wire } from "./WireList.astro";
+
+interface Props {
+  drawer: Drawer;
+  classes: ClassInfo[];
+  /** Sheet numbers start here (the home page has a sheet 01 of its own). */
+  firstNo: number;
+}
+const { drawer, classes, firstNo } = Astro.props;
+const no = (i: number) => String(firstNo + i).padStart(2, "0");
+const wires: Wire[] = drawer.objects.map((o) => ({
+  status: o.sounding.tripwire.status,
+  statusReason: o.sounding.tripwire.status_reason,
+  condition: o.sounding.tripwire.condition,
+  watching: o.sounding.tripwire.watching,
+  locator: o.sounding.tripwire.locator,
+  setBy: { label: `${o.sounding.accession_id} · ${o.sounding.headline}`, href: `/objects/${o.id}/` },
+}));
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+---
+
+<section class="sheet" id="s-drawer" aria-labelledby="h-drawer">
+  <SheetHeader no={no(0)} title="The drawer" id="h-drawer" count={drawer.objects.length}>
+    <p>
+      Each object is one claim, the words it rests on and the condition it must survive. Roman is ours; italic
+      and washed is theirs.
+    </p>
+  </SheetHeader>
+  {drawer.objects.length > 0 ? (
+    <div class="drawer">
+      {drawer.objects.map((o) => (
+        <SpecimenCard object={o} classes={classes} />
+      ))}
+    </div>
+  ) : (
+    <p class="empty">Nothing passed review for this drawer, so nothing was accessioned.</p>
+  )}
+</section>
+
+<section class="sheet" id="s-wires" aria-labelledby="h-wires">
+  <WirePanel wires={wires} label={`${no(1)} · Tripwires`} title="What would change our mind" id="h-wires">
+    Every object names the reading that would break it. We watch for it, and say so here when one trips.
+  </WirePanel>
+</section>
+
+{drawer.rare.length > 0 && (
+  <section class="sheet" id="s-rare" aria-labelledby="h-rare">
+    <SheetHeader no={no(2)} title="Rare items" id="h-rare" count={drawer.rare.length}>
+      <p>Primary research that almost nobody else covered, set down in its own words.</p>
+    </SheetHeader>
+    <RareList items={drawer.rare} />
+  </section>
+)}
+
+{drawer.lines.length > 0 && (
+  <section class="sheet" id="s-lines" aria-labelledby="h-lines">
+    <SheetHeader no={no(3)} title="Opening lines" id="h-lines" count={drawer.lines.length}>
+      <p>Long reads worth the time, introduced only by each writer’s own first sentence.</p>
+    </SheetHeader>
+    <LinesList items={drawer.lines} />
+  </section>
+)}
+
+<section class="sheet" id="s-made" aria-labelledby="h-made">
+  <SheetHeader no={no(4)} title="How this drawer was made" id="h-made">
+    <p>
+      The pipeline’s own counts for this edition, from{" "}
+      {plural(drawer.telemetry.feeds_checked, "feed", "feeds")} to{" "}
+      {plural(drawer.objects.length, "object", "objects")}. Anything withdrawn is listed with the reason.
+    </p>
+  </SheetHeader>
+  <Colophon drawer={drawer} />
+</section>

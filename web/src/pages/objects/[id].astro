@@ -1,0 +1,388 @@
+---
+// One object: our claim and how it works, with numbered references to the writers' own words;
+// its condition (tripwire); how it was made; its sources; and where it sits in the collection.
+import Page from "../../layouts/Page.astro";
+import Binder from "../../components/Binder.astro";
+import ClassChip from "../../components/ClassChip.astro";
+import Quote from "../../components/Quote.astro";
+import SheetHeader from "../../components/SheetHeader.astro";
+import SpecimenCard from "../../components/SpecimenCard.astro";
+import WirePanel from "../../components/WirePanel.astro";
+import { getCollection } from "../../data/load.ts";
+import type { CatalogueObject, ClassInfo, ThreadEntry } from "../../data/collection.ts";
+import { objectArticle } from "../../data/structured.ts";
+import {
+  formatDay,
+  objectNumber,
+  reasonAfterState,
+  provenance,
+  splitCitations,
+  stripCitations,
+  wireState,
+} from "../../components/vocabulary.ts";
+
+export async function getStaticPaths() {
+  const collection = await getCollection();
+  return collection.objects.map((object) => ({
+    params: { id: object.id },
+    props: {
+      object,
+      classes: collection.classes,
+      siblings: collection.objects.filter((o) => o.drawer.no === object.drawer.no && o.id !== object.id),
+      thread: collection.threads.find((t) => t.thread.slug === object.threadSlug) ?? null,
+      guideThreads: collection.threads.filter((t) => object.sounding.themes.includes(t.thread.guide_slug)),
+      guides: collection.guides.filter((g) => object.sounding.themes.includes(g.slug)),
+    },
+  }));
+}
+
+interface Props {
+  object: CatalogueObject;
+  classes: ClassInfo[];
+  siblings: CatalogueObject[];
+  thread: ThreadEntry | null;
+  guideThreads: ThreadEntry[];
+  guides: Array<{ slug: string; title: string; subtitle: string }>;
+}
+const { object, classes, siblings, thread, guideThreads, guides } = Astro.props;
+const s = object.sounding;
+const state = wireState[s.tripwire.status];
+const receiptsByIdx = new Map(s.receipts.map((r) => [r.idx, r]));
+const sourcesByIdx = new Map(s.sources.map((src) => [src.idx, src]));
+const refKind = (n: number) => receiptsByIdx.get(n)?.provenance_kind ?? sourcesByIdx.get(n)?.provenance_kind;
+const refClass = (n: number) => {
+  const kind = refKind(n);
+  return kind ? provenance[kind].wash : "ind";
+};
+const pair = s.contrast_pair;
+const [leftLabel, rightLabel] = pair?.labels ?? [null, null];
+const description = stripCitations(s.claim);
+const tabs = [
+  { href: "#s-obj", code: "01", label: "Object" },
+  { href: "#s-cond", code: "02", label: "Condition" },
+  { href: "#s-made", code: "03", label: "How it was made" },
+  { href: "#s-src", code: "04", label: "Sources" },
+  { href: "#s-sits", code: "05", label: "Where it sits" },
+];
+---
+
+<Page
+  title={s.headline}
+  description={description}
+  path={`/objects/${object.id}/`}
+  ogType="article"
+  jsonLd={objectArticle(object)}
+  published={object.drawer.date}
+  modified={object.drawer.date}
+>
+  <div class="gut">
+    <div class="wrap">
+      <nav class="crumbs crumbs-bar" aria-label="Where you are">
+        <a href={`/drawers/${object.drawer.code}/`}>Drawer {object.drawer.code}</a>
+        <span class="sep">/</span>
+        <span>Object {s.accession_id}</span>
+      </nav>
+    </div>
+  </div>
+  <div class="gut">
+    <div class="wrap file">
+      <main class="paper" id="main">
+        <div class="sheets">
+          <article class="sheet" id="s-obj" aria-labelledby="h-obj">
+            <div class="obj-head">
+              <div>
+                <div class="fileline">
+                  <ClassChip code={s.catalogue_class} classes={classes} />
+                  <span class="mono">
+                    Drawer <b>{object.drawer.code}</b> · object <b>{objectNumber(s.accession_id)}</b> ·
+                    accessioned <b>{formatDay(object.drawer.date)}</b>
+                  </span>
+                </div>
+                <h1 id="h-obj">{s.headline}</h1>
+              </div>
+              <div class={`seal ${state.tone}`}>
+                <span class="lab">Condition</span>
+                <b>{state.label}</b>
+                <span>{reasonAfterState(s.tripwire.status_reason, state.label)}</span>
+              </div>
+            </div>
+            <ol class="tally">
+              <li>
+                <span class="num">{s.sources.length}</span>
+                <span>{s.sources.length === 1 ? "source" : "sources"}</span>
+              </li>
+              <li>
+                <span class="num">{s.receipts.length}</span>
+                <span>
+                  {s.receipts.length === 1 ? "quote, verified verbatim" : "quotes, verified verbatim"}
+                </span>
+              </li>
+              <li>
+                <span class="num">1</span>
+                <span>tripwire</span>
+              </li>
+              <li>
+                <span class="num word-num">{s.accession_id}</span>
+                <span>accession number</span>
+              </li>
+            </ol>
+
+            <div class="row reading-row">
+              <div class="mlab hide-narrow">
+                <span class="lab">Our reading</span>
+                <span class="mono">
+                  Roman is ours.
+                  <br />
+                  Italic and washed is theirs.
+                  <br />
+                  Numbers in pills point to the source.
+                </span>
+              </div>
+              <div class="reading">
+                <div class="text">
+                  <p class="claim">
+                    {splitCitations(s.claim).map((part) =>
+                      "ref" in part ? (
+                        <a
+                          class={`ref ${refClass(part.ref)}`}
+                          href={`#n${part.ref}`}
+                          aria-label={`Source ${part.ref}`}
+                        >
+                          {part.ref}
+                        </a>
+                      ) : (
+                        part.text
+                      ),
+                    )}
+                  </p>
+                  {s.mechanism !== "" && (
+                    <p class="mech">
+                      {splitCitations(s.mechanism).map((part) =>
+                        "ref" in part ? (
+                          <a
+                            class={`ref ${refClass(part.ref)}`}
+                            href={`#n${part.ref}`}
+                            aria-label={`Source ${part.ref}`}
+                          >
+                            {part.ref}
+                          </a>
+                        ) : (
+                          part.text
+                        ),
+                      )}
+                    </p>
+                  )}
+                  {pair && leftLabel !== null && (
+                    <div class="contrast">
+                      <div>
+                        <h3>{leftLabel}</h3>
+                        <ul>
+                          {pair.left_points.map((pt) => (
+                            <li>{stripCitations(pt)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        {rightLabel !== null ? (
+                          <>
+                            <h3>{rightLabel}</h3>
+                            <ul>
+                              {pair.right_points.map((pt) => (
+                                <li>{stripCitations(pt)}</li>
+                              ))}
+                            </ul>
+                          </>
+                        ) : (
+                          <>
+                            <h3>The other side</h3>
+                            <p class="open">
+                              {pair.open_note ?? "Left open: nothing yet sets this in a counter-frame."}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <aside class="notes" aria-label="Sources, in their own words">
+                  <span class="lab">In their words</span>
+                  {s.sources.map((src) => {
+                    const quotes = s.receipts.filter((r) => r.idx === src.idx);
+                    const p = provenance[src.provenance_kind];
+                    return (
+                      <div class={`note ${p.wash}`} id={`n${src.idx}`}>
+                        <span class="n">{src.idx}</span>
+                        <div class="who">
+                          <b>
+                            <span class="g" aria-hidden="true">
+                              {p.glyph}
+                            </span>{" "}
+                            {src.source_name}
+                          </b>
+                          <a href={src.url} rel="noopener">
+                            {src.title}
+                          </a>
+                          <span class="meta">
+                            <span>{formatDay(src.published_at)}</span>
+                            <span>{p.singular}</span>
+                            {quotes.some((q) => q.has_paywall) && <span>paywalled</span>}
+                          </span>
+                        </div>
+                        {quotes.map((q) => (
+                          <blockquote cite={q.url}>
+                            <Quote kind={q.provenance_kind} text={q.quote} glyph={false} />
+                            <span class="vh"> ({q.locator})</span>
+                          </blockquote>
+                        ))}
+                      </div>
+                    );
+                  })}
+                </aside>
+              </div>
+            </div>
+          </article>
+
+          <section class="sheet" id="s-cond" aria-labelledby="h-cond">
+            <WirePanel
+              label="02 · Condition report"
+              title="What would prove this wrong"
+              id="h-cond"
+              wires={[
+                {
+                  status: s.tripwire.status,
+                  statusReason: s.tripwire.status_reason,
+                  condition: s.tripwire.condition,
+                  watching: s.tripwire.watching,
+                  locator: s.tripwire.locator,
+                },
+              ]}
+            >
+              The condition is set when the object is accessioned. If it trips, we say so here and on the
+              object’s thread.
+            </WirePanel>
+          </section>
+
+          <section class="sheet" id="s-made" aria-labelledby="h-made">
+            <SheetHeader no="03" title="How it was made" id="h-made">
+              <p>
+                Our roman text is machine-drafted from the sources, then challenged by a model from a
+                different family. It ships only if the challenge passes and every quote matches its source
+                word for word.
+              </p>
+            </SheetHeader>
+            <ol class="made">
+              <li>
+                <span class="lab">Drafted by</span>
+                <b>{s.audit.writer_model}</b>
+                <p>Wrote the claim, the mechanism and the tripwire from the sources on the right.</p>
+              </li>
+              <li>
+                <span class="lab">Challenged by</span>
+                <b>{s.audit.critic_model}</b>
+                <p>
+                  Verdict: {s.audit.critic_verdict}.
+                  {s.audit.revised ? " The draft was revised before it passed." : ""}
+                </p>
+              </li>
+              <li>
+                <span class="lab">Quotes</span>
+                <b>{s.receipts.length} checked verbatim</b>
+                <p>
+                  Each quote is a word-for-word extract of its source, kept short so it never replaces the
+                  original.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="sheet" id="s-src" aria-labelledby="h-src">
+            <SheetHeader no="04" title="Sources" id="h-src" count={s.sources.length}>
+              <p>Who supplied the evidence, and when. Read them; they did the work.</p>
+            </SheetHeader>
+            <ol class="srcs">
+              {s.sources.map((src) => {
+                const p = provenance[src.provenance_kind];
+                return (
+                  <li class={p.wash}>
+                    <span class="g" aria-hidden="true">
+                      {p.glyph}
+                    </span>
+                    <a href={src.url} rel="noopener">
+                      {src.title}
+                    </a>
+                    <span class="acc">[{src.idx}]</span>
+                    <span class="mono">
+                      {src.source_name} · {p.singular} · {formatDay(src.published_at)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          <section class="sheet" id="s-sits" aria-labelledby="h-sits">
+            <SheetHeader no="05" title="Where it sits" id="h-sits">
+              <p>
+                This object belongs to a drawer and, in time, to a thread that follows the question for
+                months.
+              </p>
+            </SheetHeader>
+            <ul class="sits">
+              <li>
+                <span class="lab">Thread</span>
+                {thread ? (
+                  <b>
+                    <a href={`/threads/${thread.thread.slug}/`}>{thread.thread.question}</a>
+                  </b>
+                ) : (
+                  <p>The pipeline has not attached this object to a running thread yet.</p>
+                )}
+              </li>
+              <li>
+                <span class="lab">Drawer</span>
+                <b>
+                  <a href={`/drawers/${object.drawer.code}/`}>Drawer {object.drawer.code}</a>
+                </b>
+                <p>Opened {formatDay(object.drawer.date)}.</p>
+              </li>
+              {guides.map((g) => (
+                <li>
+                  <span class="lab">Field guide</span>
+                  <b>{g.title}</b>
+                  <p>{g.subtitle}</p>
+                  {guideThreads.length > 0 && (
+                    <>
+                      <span class="mono">
+                        Threads in this field guide (not necessarily linked to this object):
+                      </span>
+                      <ul>
+                        {guideThreads.map((t) => (
+                          <li>
+                            <a href={`/threads/${t.thread.slug}/`}>{t.thread.question}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {siblings.length > 0 && (
+              <div class="row more">
+                <div class="mlab">
+                  <span class="lab">Also in drawer {object.drawer.code}</span>
+                </div>
+                <div class="drawer">
+                  {siblings.map((o) => (
+                    <SpecimenCard object={o} classes={classes} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+      <Binder tabs={tabs} />
+    </div>
+  </div>
+</Page>

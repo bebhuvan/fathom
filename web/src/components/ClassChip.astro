@@ -1,0 +1,16 @@
+---
+import type { ClassInfo } from "../data/collection.ts";
+import type { ClassCode } from "../data/schema.ts";
+import { classTone } from "./vocabulary.ts";
+
+interface Props {
+  code: ClassCode | null;
+  classes: ClassInfo[];
+}
+const { code, classes } = Astro.props;
+const name = classes.find((c) => c.code === code)?.name ?? "Unclassed";
+---
+
+<span class={`chip ${classTone(code)}`}>
+  <b>{code ?? "··"}</b> {name}
+</span>

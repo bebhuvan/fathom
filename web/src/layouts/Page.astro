@@ -1,0 +1,113 @@
+---
+// Every page's frame: head metadata (SEO, social cards, structured data, app links), the
+// masthead, the offline notice and the footer. Pages pass their own title, description and path.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/components.css";
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../site.config.ts";
+
+interface Props {
+  /** The page's own title; the site name is appended. Omit on the home page. */
+  title?: string;
+  description: string;
+  /** Path from the site root, with a trailing slash, e.g. /objects/gp-001-01/ */
+  path: string;
+  ogType?: "website" | "article";
+  /** schema.org data for this page. */
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  current?: "today" | "threads" | "drawers";
+  /** ISO times, for articles. */
+  published?: string;
+  modified?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogType = "website",
+  jsonLd,
+  noindex = false,
+  current,
+  published,
+  modified,
+} = Astro.props;
+const fullTitle = title === undefined ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL("/og.png", site.url).href;
+const builtAt = new Date().toISOString();
+---
+
+<!doctype html>
+<html lang="en-IN" data-built={builtAt}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <link rel="alternate" type="application/atom+xml" title={`${site.name}: every object`} href="/feed.xml" />
+    <link
+      rel="preload"
+      href="/fonts/funnel-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/funnel-display-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+    )}
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to the page
+    </a>
+    <p class="offline" role="status">
+      <span class="gut">
+        <span class="wrap">
+          You are offline. This is a copy saved on <span data-saved-at>an earlier visit</span>; it may be out
+          of date.
+        </span>
+      </span>
+    </p>
+    <Masthead current={current} />
+    <slot />
+    <Footer />
+  </body>
+</html>

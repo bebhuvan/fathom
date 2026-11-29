@@ -1,0 +1,44 @@
+---
+// How a drawer was made: the pipeline's own counts, and anything withdrawn, told in public.
+import type { Drawer } from "../data/collection.ts";
+
+interface Props {
+  drawer: Drawer;
+}
+const { drawer } = Astro.props;
+const t = drawer.telemetry;
+const steps = [
+  { n: t.feeds_checked, label: "feeds checked" },
+  { n: t.items_kept, label: "items kept" },
+  { n: t.noise_filtered, label: "filtered as noise" },
+  { n: t.quotes_verified, label: "quotes verified" },
+  { n: t.stories_drafted, label: "stories drafted" },
+  { n: t.cross_family_challenged, label: "challenged by a second model" },
+  { n: drawer.objects.length, label: "accessioned" },
+  { n: drawer.withdrawn.length, label: "withdrawn" },
+];
+---
+
+<ol class="chain">
+  {steps.map((s) => (
+    <li>
+      <span class="num">{s.n}</span>
+      <span class="lab">{s.label}</span>
+    </li>
+  ))}
+</ol>
+{drawer.withdrawn.length > 0 && (
+  <div class="spiked">
+    <span class="st">Withdrawn on review · {drawer.withdrawn.length}</span>
+    <ul>
+      {drawer.withdrawn.map((w) => (
+        <li>
+          <s>{w.headline}</s>
+          <p>
+            <span class="acc">{w.accessionId}</span> · {w.reason}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

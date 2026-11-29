@@ -1,0 +1,283 @@
+---
+// One thread: the question we keep open, what has happened on it (the chronicle), its tripwires,
+// the objects filed under it, the reference indicator, and the threads it has been shown to touch.
+import Page from "../../layouts/Page.astro";
+import Binder from "../../components/Binder.astro";
+import ClassChip from "../../components/ClassChip.astro";
+import SheetHeader from "../../components/SheetHeader.astro";
+import SpecimenCard from "../../components/SpecimenCard.astro";
+import WirePanel from "../../components/WirePanel.astro";
+import { getCollection } from "../../data/load.ts";
+import type { ClassInfo, ThreadEntry } from "../../data/collection.ts";
+import { threadPage } from "../../data/structured.ts";
+import { classTone, formatDay, provenance, threadStatusLabel } from "../../components/vocabulary.ts";
+
+export async function getStaticPaths() {
+  const collection = await getCollection();
+  const bySlug = new Map(collection.threads.map((t) => [t.thread.slug, t]));
+  return collection.threads.map((entry) => ({
+    params: { slug: entry.thread.slug },
+    props: {
+      entry,
+      classes: collection.classes,
+      neighbours: entry.connections.map((c) => bySlug.get(c.otherSlug) ?? null),
+      siblings: collection.threads.filter(
+        (t) => t.thread.guide_slug === entry.thread.guide_slug && t.thread.slug !== entry.thread.slug,
+      ),
+    },
+  }));
+}
+
+interface Props {
+  entry: ThreadEntry;
+  classes: ClassInfo[];
+  neighbours: Array<ThreadEntry | null>;
+  siblings: ThreadEntry[];
+}
+const { entry, classes, neighbours, siblings } = Astro.props;
+const t = entry.thread;
+const description = t.story_so_far !== "" ? t.story_so_far : `A question we follow: ${t.question}`;
+const tabs = [
+  { href: "#s-file", code: "01", label: "The question" },
+  { href: "#s-log", code: "02", label: "Chronicle" },
+  { href: "#s-wires", code: "03", label: "Tripwires" },
+  { href: "#s-objects", code: "04", label: "Objects" },
+  ...(t.visual ? [{ href: "#s-board", code: "05", label: "Indicator" }] : []),
+  { href: "#s-links", code: "06", label: "Connections" },
+];
+---
+
+<Page
+  title={t.question}
+  description={description}
+  path={`/threads/${t.slug}/`}
+  jsonLd={threadPage(entry)}
+  current="threads"
+>
+  <div class="gut">
+    <div class="wrap">
+      <nav class="crumbs crumbs-bar" aria-label="Where you are">
+        <a href="/threads/">Threads</a>
+        <span class="sep">/</span>
+        {entry.guide && (
+          <>
+            <span>{entry.guide.title}</span>
+            <span class="sep">/</span>
+          </>
+        )}
+        <span>{t.slug}</span>
+      </nav>
+    </div>
+  </div>
+  <div class="gut">
+    <div class="wrap file">
+      <main class={`paper ${classTone(entry.classCode)}`} id="main">
+        <div class="sheets">
+          <article class="sheet" id="s-file" aria-labelledby="h-file">
+            <div class="obj-head">
+              <div>
+                <div class="fileline">
+                  <ClassChip code={entry.classCode} classes={classes} />
+                  <span class="mono">
+                    Thread · followed since <b>{formatDay(t.started_at)}</b> · last moved{" "}
+                    <b>{formatDay(t.updated_at)}</b>
+                  </span>
+                </div>
+                <h1 id="h-file" class="question">
+                  {t.question}
+                </h1>
+              </div>
+              <div class="seal">
+                <span class="lab">Thread</span>
+                <b>{threadStatusLabel(t.status)}</b>
+                <span>{t.corroborating_count} corroborating</span>
+              </div>
+            </div>
+            <div class="row reading-row">
+              <div class="mlab hide-narrow">
+                <span class="lab">The story so far</span>
+              </div>
+              {t.story_so_far !== "" ? (
+                <p class="story">{t.story_so_far}</p>
+              ) : (
+                <p class="empty">
+                  Nothing has moved on this thread yet. When it does, the story so far is written here.
+                </p>
+              )}
+            </div>
+          </article>
+
+          <section class="sheet" id="s-log" aria-labelledby="h-log">
+            <SheetHeader no="02" title="Chronicle" id="h-log" count={t.nodes.length}>
+              <p>
+                Every recorded turn: when the thread opened, twists, and any change of mind, with the view
+                before and after. Routine corroboration is counted, not listed.
+              </p>
+            </SheetHeader>
+            {t.nodes.length > 0 ? (
+              <ol class="log">
+                {t.nodes.map((n) => (
+                  <li>
+                    <span class="mono">
+                      {formatDay(n.event_date)} · {n.transition_type.replaceAll("_", " ").toLowerCase()}
+                    </span>
+                    <b>{n.headline}</b>
+                    {n.body_note !== "" && <p>{n.body_note}</p>}
+                    {n.prior_view !== "" && (
+                      <p>
+                        <span class="lab">Before</span> {n.prior_view}
+                      </p>
+                    )}
+                    {n.revised_view !== "" && (
+                      <p>
+                        <span class="lab">After</span> {n.revised_view}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p class="empty">No entries yet.</p>
+            )}
+          </section>
+
+          <section class="sheet" id="s-wires" aria-labelledby="h-wires">
+            <WirePanel
+              label="03 · Tripwires"
+              title="What would change our mind"
+              id="h-wires"
+              bleed={true}
+              wires={t.tripwires.map((w) => ({
+                status: w.status,
+                statusReason: w.status_reason,
+                condition: w.condition,
+                watching: w.watching,
+                locator: w.id,
+                checked: w.last_checked_at,
+                setBy: { label: w.claim_headline, href: null },
+              }))}
+            >
+              Conditions set by the objects on this thread, re-checked as new evidence arrives.
+            </WirePanel>
+          </section>
+
+          <section class="sheet" id="s-objects" aria-labelledby="h-objects">
+            <SheetHeader no="04" title="Objects on this thread" id="h-objects" count={entry.objects.length} />
+            {entry.objects.length > 0 ? (
+              <div class="drawer">
+                {entry.objects.map((o) => (
+                  <SpecimenCard object={o} classes={classes} />
+                ))}
+              </div>
+            ) : (
+              <p class="empty">No published object has been filed under this thread yet.</p>
+            )}
+          </section>
+
+          {t.visual && (
+            <section class="sheet" id="s-board" aria-labelledby="h-board">
+              <SheetHeader no="05" title="Reference indicator" id="h-board">
+                <p>
+                  {t.visual.title}, as published by {t.visual.provider}. Figures exactly as the source gives
+                  them.
+                </p>
+              </SheetHeader>
+              <ol class="board">
+                {t.visual.scoreboard.map((row) => (
+                  <li>
+                    <span>{row.label}</span>
+                    <span>
+                      <span class="lab">From</span>
+                      <span class="mono">{row.baseline}</span>
+                    </span>
+                    <span>
+                      <span class="lab">Latest</span>
+                      <span class="mono">{row.latest}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p class="more mono">
+                Source:{" "}
+                <a href={t.visual.source_url} rel="noopener">
+                  {t.visual.provider}, {t.visual.title}
+                </a>
+              </p>
+            </section>
+          )}
+
+          <section class="sheet" id="s-links" aria-labelledby="h-links">
+            <SheetHeader no="06" title="Connections" id="h-links" count={entry.connections.length}>
+              <p>
+                Threads this one has been shown to touch. A connection is kept only when a second model, asked
+                to argue against it, could not knock it down; each carries the evidence.
+              </p>
+            </SheetHeader>
+            {entry.connections.length > 0 ? (
+              <ul class="links">
+                {entry.connections.map((c, i) => {
+                  const other = neighbours[i];
+                  return (
+                    <li class={classTone(other?.classCode ?? null)}>
+                      <span class="lab">
+                        {c.verb} · {c.weight} {c.weight === 1 ? "crossing" : "crossings"} · last{" "}
+                        {formatDay(c.lastCrossed)}
+                      </span>
+                      <b>
+                        <a href={`/threads/${c.otherSlug}/`}>{other?.thread.question ?? c.otherSlug}</a>
+                      </b>
+                      <p>{c.reason}</p>
+                      <ul>
+                        {c.receipts.map((r) => {
+                          const p = provenance[r.provenance_kind];
+                          return (
+                            <li class={p.wash}>
+                              <span class="g" aria-hidden="true">
+                                {p.glyph}
+                              </span>{" "}
+                              <a href={r.url} rel="noopener">
+                                {r.title}
+                              </a>{" "}
+                              <span class="mono">
+                                {r.source_name} · {formatDay(r.published_at)}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="empty">No connection has survived the challenge yet.</p>
+            )}
+            {siblings.length > 0 && entry.guide && (
+              <div class="more">
+                <div class="guide-h">
+                  <span class="lab">Same field guide</span>
+                  <h3>{entry.guide.title}</h3>
+                </div>
+                <ul class="tlist">
+                  {siblings.map((sib) => (
+                    <li>
+                      <a href={`/threads/${sib.thread.slug}/`} class={classTone(sib.classCode)}>
+                        <span>
+                          <b>{sib.thread.question}</b>
+                        </span>
+                        <span class="right">
+                          <span class="lab">{threadStatusLabel(sib.thread.status)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+      <Binder tabs={tabs} />
+    </div>
+  </div>
+</Page>

@@ -1,0 +1,29 @@
+---
+// Served by the service worker when you are offline and the page you asked for was never saved.
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Offline"
+  description="You are offline, and this page was not saved on this device."
+  path="/offline/"
+  noindex
+>
+  <div class="gut">
+    <div class="wrap file solo">
+      <main class="paper" id="main">
+        <header class="sheet-h">
+          <span class="no" aria-hidden="true">
+            ··
+          </span>
+          <h1 class="h1-sheet">You are offline</h1>
+          <p>
+            This page was not saved on this device, so we cannot show it without a connection. Pages you
+            opened before are kept, and each one says when it was saved. Nothing here is shown as current when
+            it is not.
+          </p>
+        </header>
+      </main>
+    </div>
+  </div>
+</Page>

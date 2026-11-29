@@ -1,0 +1,71 @@
+---
+// Rare items ("Unheard"): primary research almost nobody else covered. Their abstract in their
+// words; our one-line note in roman; a dial for how close the nearest blog post we read came.
+import type { Unheard } from "../data/schema.ts";
+import Quote from "./Quote.astro";
+import { formatDay, provenance } from "./vocabulary.ts";
+
+interface Props {
+  items: Unheard[];
+}
+const { items } = Astro.props;
+const R = 9;
+const C = 2 * Math.PI * R;
+---
+
+<ul class="rare">
+  {items.map((u) => {
+    const p = provenance[u.provenance_kind];
+    const share = Math.min(1, Math.max(0, u.max_blog_overlap));
+    return (
+      <li>
+        <article class={p.wash}>
+          <div class="tag">
+            <span>
+              <span class="g" aria-hidden="true">
+                {p.glyph}
+              </span>{" "}
+              {u.source_name}
+            </span>
+            <span class="acc">{u.accession_id}</span>
+          </div>
+          <h3>
+            <a href={u.url} rel="noopener">
+              {u.title}
+            </a>
+          </h3>
+          <blockquote>
+            <Quote kind={u.provenance_kind} text={u.verbatim_excerpt} glyph={false} />
+          </blockquote>
+          {u.why_it_matters !== "" && <p class="ours">{u.why_it_matters}</p>}
+          <div class="cov">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r={R} fill="none" stroke="var(--line)" stroke-width="4" />
+              <circle
+                cx="12"
+                cy="12"
+                r={R}
+                fill="none"
+                stroke="var(--wi)"
+                stroke-width="4"
+                stroke-dasharray={`${(share * C).toFixed(2)} ${C.toFixed(2)}`}
+                transform="rotate(-90 12 12)"
+              />
+            </svg>
+            <span>
+              {`Nearest blog post we read: ${share.toFixed(2)} similarity (1 = same subject). ${formatDay(u.published_at)}`}
+              {u.pdf_url !== "" && (
+                <>
+                  {" · "}
+                  <a href={u.pdf_url} rel="noopener">
+                    PDF{u.pdf_page_count > 0 ? `, ${u.pdf_page_count} pages` : ""}
+                  </a>
+                </>
+              )}
+            </span>
+          </div>
+        </article>
+      </li>
+    );
+  })}
+</ul>

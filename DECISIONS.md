@@ -1,0 +1,124 @@
+# Decisions
+
+Numbered and append-only. Each says what was decided, why, and what was rejected. Read before
+proposing a change; if you reverse one, add a new entry that says so and why.
+
+## 1. The public site is Astro, static, in `web/` (29 Nov 2026)
+
+The site is built with Astro into plain HTML files, with plain CSS and almost no JavaScript, and is
+meant to be hosted on Cloudflare. A static site has no server to attack, costs nothing to host, can
+move to any host, and is fast on cheap phones.
+Rejected: a server or single-page app (nothing on the site needs one); growing the pipeline's own
+Python renderer (`fathom/site/renderer.py`), which builds whole pages as strings with client-side
+rendering and inline scripts, so it cannot meet a strict Content-Security-Policy or work without
+JavaScript.
+
+## 2. `site/` is left alone (29 Nov 2026)
+
+`site/` is the pipeline's older v11 output (written by `fathom/site/renderer.py`, served by
+`fathom serve` with its search API). The new site lives in `web/` and writes to `web/dist/`. Nothing in
+`site/` was changed. Once the new site is live, the pipeline's renderer can be retired in a separate
+change.
+
+## 3. The site reads the pipeline's JSON and checks it at the door (29 Nov 2026)
+
+The build reads `data/site_cache/*.json` and validates each file against `web/src/data/schema.ts`
+(Zod, which ships inside Astro). A file of the wrong shape stops the build with the field that broke.
+Rejected: reading `data/fathom.db` directly (couples the site to the database schema; the JSON files
+are the pipeline's published contract, documented in `docs/ui-data-contracts.md`).
+
+## 4. Broken promises stop the build; leaked held-back material is quarantined (29 Nov 2026)
+
+The build stops if a story is not `READY`, a quote is unverified, a figure is present (no honest figure
+renderer yet), an accession number repeats or mismatches its class and drawer, or anything points to
+a missing thread. Material from stories the pipeline held back or withdrew that appears in a thread
+(nodes, tripwires, and the "story so far" written from them) is left out and listed in the build log.
+Why: on 29 Nov the real `threads.json` carried a node, a tripwire and a story-so-far from the held
+Riemann story (pkt-49c2376059), despite the pipeline's READY-only rule; stopping every build for that
+would block publishing, while showing it would publish what the pipeline rejected.
+
+## 5. Superseded archive copies are skipped (29 Nov 2026)
+
+`data/site_cache/editions/edition-2026-11-28.json` is an older snapshot of the same edition as
+`latest_edition.json`, from before accession numbers existed. When an archived file has the same
+edition slug as the latest file, the latest wins and the archived copy is not read (the build log
+says so). A different archived edition must pass the full schema.
+
+## 6. Addresses come from permanent identifiers (29 Nov 2026)
+
+Objects: `/objects/gp-001-01/` from the accession number. Threads: `/threads/<pipeline slug>/`.
+Drawers: `/drawers/001/`. Trailing slashes everywhere.
+Rejected: headline words in object URLs (better for search, but they would change when a headline is
+corrected, and addresses must last).
+
+## 7. Eight class colours, one per pipeline class (29 Nov 2026)
+
+The design mock-ups used four or five illustrative classes (IN, MO, TE, PO, EN). The pipeline has eight
+(EC, GP, AI, EN, SC, HI, SO, VA) and assigns two of them shared palette families (GP and EN both lime,
+HI and SO both apricot), which would break "colour means only the class". The site ignores the
+pipeline's `palette_family` and gives each class its own field: EC mint, GP lime, AI lilac, EN sky, SC
+teal (new), HI apricot, SO coral (new), VA slate (new). Teal, coral and slate are provisional and need
+the design session's eye.
+
+## 8. Nothing illustrative on the public site (29 Nov 2026)
+
+The v19 pages include illustrative parts (strained wires, the day clock's hours, the small hive, earlier
+history). The public site shows only real data, so those parts are omitted until real data exists, and
+empty states say plainly that nothing has happened yet. A figure on a specimen card appears only when
+the pipeline supplies one.
+
+## 9. Structured data: NewsArticle and CollectionPage, not ClaimReview (29 Nov 2026)
+
+Objects are `NewsArticle` with their sources as `citation`; threads and drawers are `CollectionPage`.
+Rejected: `ClaimReview`, which is meant for rating someone else's claim; our objects are our own
+claims, and search engines treat misuse as spam.
+
+## 10. Strict Content-Security-Policy through `_headers`; no inline code (29 Nov 2026)
+
+`web/public/_headers` sets `default-src 'none'`, `script-src 'self'`, `style-src 'self'` and the other
+security headers for Cloudflare. Astro is set to write every stylesheet as a file; the only script is
+`/site.js`; per-item colours use classes, not `style=""`. A test checks every built page obeys this.
+Trade-off: the theme switch runs from a deferred file, so a reader who forced a theme different from
+their system setting may see the system theme for a moment on load. Rejected: an inline script with a
+CSP hash (more moving parts for a small flash).
+
+## 11. Offline: network first, saved copies say so (29 Nov 2026)
+
+The hand-written service worker (`web/public/sw.js`) always tries the network for pages. Only when
+offline does it serve a saved copy, and it marks that copy so the page shows "You are offline. This is
+a copy saved on …". Fingerprinted assets and fonts are served from cache. Up to 40 pages are kept.
+Rejected: Workbox or an Astro PWA plugin (a dependency for about 100 lines), and cache-first pages
+(would show stale editions as current).
+
+## 12. Fonts copied once from Fontsource, not installed (29 Nov 2026)
+
+The Latin woff2 files for Funnel Display, Funnel Sans (with italic) and Spline Sans Mono were copied
+from the Fontsource npm packages (5.3.0) into `web/public/fonts/` with their OFL licences, then the
+packages were removed. About 80 KB in total.
+Rejected: Google Fonts at runtime (a third party sees every reader); keeping the packages as
+dependencies (no need once the files are copied).
+
+## 13. Dependencies for the site (29 Nov 2026)
+
+Exact versions, pnpm with `minimumReleaseAge: 10080` (7 days), install scripts blocked except esbuild.
+
+| Package | Why | Platform not enough because |
+|---|---|---|
+| astro 7.4.13 | Builds pages from components and data into static HTML | Hand-written templating would be more code to maintain |
+| @astrojs/check 0.9.12, typescript 6.0.3 | Strict type checking of pages and code in `verify` | Needed for `astro check`; TypeScript 7 is not yet supported by @astrojs/check |
+| prettier 3.10.1, prettier-plugin-astro 1.1.2 | One formatting, checked in `verify` | No formatter in the platform |
+| @types/node 26.6.6 | Types for Node's file and test APIs | Types only, nothing shipped |
+
+All are widely used and maintained. Tests use Node's built-in test runner (`node --test`), so there is
+no test framework dependency. `sharp`, used once by `scripts/make-images.mjs` to draw icons, is
+Astro's own dependency, not ours.
+Not added yet: ESLint with typescript-eslint (the global standard asks for it; strict TypeScript and
+the output tests cover most of what it would catch today, and it adds about 100 packages; revisit
+when there is more logic than templates). Lighthouse CI (would add a large dependency and a browser in
+CI; measured by hand for now).
+
+## 14. The home page is provisional (29 Nov 2026)
+
+The home page follows the v19 home (who we are, today's objects as one line, the drawer, tripwires,
+rare items, opening lines, colophon, then threads) using real data. Bhuvanesh confirms the home page
+before it is final; the "other rooms" miniatures, day book and atlas are not built yet.

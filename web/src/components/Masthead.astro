@@ -1,0 +1,37 @@
+---
+import { site } from "../site.config.ts";
+
+interface Props {
+  current?: "today" | "threads" | "drawers" | undefined;
+}
+const { current } = Astro.props;
+const here = (name: string) => (current === name ? "page" : undefined);
+---
+
+<header class="mast gut">
+  <div class="wrap top">
+    <a class="word" href="/" aria-label={`${site.name}, today`}>
+      <i aria-hidden="true">
+        <b class="c-ec"></b>
+        <b class="c-gp"></b>
+        <b class="c-ai"></b>
+        <b class="c-hi"></b>
+      </i>
+      {site.name}
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/" aria-current={here("today")}>
+        Today
+      </a>
+      <a href="/threads/" aria-current={here("threads")}>
+        Threads
+      </a>
+      <a href="/drawers/" aria-current={here("drawers")}>
+        Drawers
+      </a>
+      <button class="btn theme" type="button" data-theme-toggle hidden>
+        Theme: system
+      </button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,36 @@
+---
+// Opening lines: long reads introduced only by the writer's own first sentence. No summary of ours.
+import type { OpeningLine } from "../data/schema.ts";
+import { formatDay, provenance } from "./vocabulary.ts";
+
+interface Props {
+  items: OpeningLine[];
+}
+const { items } = Astro.props;
+---
+
+<div class="lines">
+  {items.map((l) => {
+    const p = provenance[l.provenance_kind];
+    return (
+      <a href={l.url} rel="noopener" class={p.wash}>
+        <p class="q">
+          <span class="w">{l.opening_line}</span>
+        </p>
+        <span class="by">
+          <span class="g" aria-hidden="true">
+            {p.glyph}
+          </span>
+          <b>{l.source_name}</b>
+          <span class="t">{l.title}</span>
+          <span>
+            · {formatDay(l.published_at)}
+            {l.read_minutes > 0 && ` · ${l.read_minutes} min`}
+            {l.has_paywall && " · paywalled"}
+          </span>
+          <span class="acc">{l.accession_id}</span>
+        </span>
+      </a>
+    );
+  })}
+</div>

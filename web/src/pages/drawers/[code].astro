@@ -1,0 +1,57 @@
+---
+import Page from "../../layouts/Page.astro";
+import Binder from "../../components/Binder.astro";
+import DrawerSheets from "../../components/DrawerSheets.astro";
+import { getCollection } from "../../data/load.ts";
+import type { ClassInfo, Drawer } from "../../data/collection.ts";
+import { drawerPage } from "../../data/structured.ts";
+import { formatLongDay } from "../../components/vocabulary.ts";
+
+export async function getStaticPaths() {
+  const collection = await getCollection();
+  return collection.drawers.map((drawer) => ({
+    params: { code: drawer.code },
+    props: { drawer, classes: collection.classes },
+  }));
+}
+interface Props {
+  drawer: Drawer;
+  classes: ClassInfo[];
+}
+const { drawer, classes } = Astro.props;
+const path = `/drawers/${drawer.code}/`;
+const tabs = [
+  { href: "#s-drawer", code: "01", label: "Drawer" },
+  { href: "#s-wires", code: "02", label: "Tripwires" },
+  ...(drawer.rare.length > 0 ? [{ href: "#s-rare", code: "03", label: "Rare items" }] : []),
+  ...(drawer.lines.length > 0 ? [{ href: "#s-lines", code: "04", label: "Opening lines" }] : []),
+  { href: "#s-made", code: "05", label: "How it was made" },
+];
+---
+
+<Page
+  title={`Drawer ${drawer.code}, ${formatLongDay(drawer.date)}`}
+  description={`Edition ${drawer.code}: ${drawer.objects.map((o) => o.sounding.headline).join("; ")}.`}
+  path={path}
+  jsonLd={{ "@context": "https://schema.org", ...drawerPage(drawer, path) }}
+  current="drawers"
+>
+  <div class="gut">
+    <div class="wrap file">
+      <main class="paper" id="main">
+        <div class="sheets">
+          <div class="dateline">
+            <h1 class="mono">
+              <b>Drawer {drawer.code}</b> · opened {formatLongDay(drawer.date)}
+            </h1>
+            <span class="mono">
+              {drawer.objects.length} accessioned · {drawer.withdrawn.length} withdrawn
+            </span>
+          </div>
+          <DrawerSheets drawer={drawer} classes={classes} firstNo={1} />
+        </div>
+      </main>
+      <Binder tabs={tabs} />
+    </div>
+  </div>
+</Page>

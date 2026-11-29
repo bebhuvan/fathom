@@ -1,0 +1,57 @@
+---
+// Tripwires as lamps: each one's state, the condition that would change our mind, and what we watch.
+import type { TripwireStatus } from "../data/schema.ts";
+import { formatDay, wireState } from "./vocabulary.ts";
+
+export interface Wire {
+  status: TripwireStatus;
+  statusReason: string;
+  condition: string;
+  watching: string;
+  locator: string;
+  setBy?: { label: string; href: string | null } | undefined;
+  checked?: string | undefined;
+}
+interface Props {
+  wires: Wire[];
+}
+const { wires } = Astro.props;
+---
+
+<ul class="wl">
+  {wires.map((w) => {
+    const st = wireState[w.status];
+    return (
+      <li>
+        <div>
+          <span class={`lamp ${st.tone}`}>
+            <i />
+            {st.label}
+          </span>
+          <span class="acc">{w.locator}</span>
+        </div>
+        <div>
+          <h3>{w.condition}</h3>
+          <dl class="meta">
+            <dt>Watch</dt>
+            <dd>{w.watching}</dd>
+            <dt>Now</dt>
+            <dd>{w.statusReason}</dd>
+            {w.checked && (
+              <>
+                <dt>Checked</dt>
+                <dd>{formatDay(w.checked)}</dd>
+              </>
+            )}
+            {w.setBy && (
+              <>
+                <dt>Set by</dt>
+                <dd>{w.setBy.href ? <a href={w.setBy.href}>{w.setBy.label}</a> : w.setBy.label}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+      </li>
+    );
+  })}
+</ul>

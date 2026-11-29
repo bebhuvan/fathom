@@ -1,0 +1,253 @@
+/* Design tokens for the Catalogue grammar (design/v16-catalogue, refined in design/v19).
+   Colour has exactly two jobs, told apart by form:
+   - class: flat fields only (tabs, chips, bars). One colour per catalogue class, never per thread.
+   - provenance: washes under quoted words only (blue institutions, gold research, pink writers).
+   Tripwire state (ok / warn / bad) is the only other use of colour. Never beige.
+   Documented in ../../DESIGN.md; rendered at /design/. */
+
+@font-face {
+  font-family: "Funnel Display";
+  src: url("/fonts/funnel-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("/fonts/funnel-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("/fonts/funnel-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-sans-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* surfaces and ink */
+  --desk: #f2f3f6;
+  --paper: #ffffff;
+  --ink: #15171c;
+  --ink2: #33363f;
+  --mute: #5b5f6e;
+  --faint: #8a8d9a;
+  --line: #e6e7ec;
+  --edge: #d9dbe2;
+  --rule: #15171c;
+  --lit: #f6f7fa;
+
+  /* class fields (--x) and class inks (--x-ink), one pair per catalogue class */
+  --ec: #a6eacb;
+  --ec-ink: #0a7650;
+  --gp: #d6f0a0;
+  --gp-ink: #4d7200;
+  --ai: #d7caff;
+  --ai-ink: #5a3dd0;
+  --en: #b8dcff;
+  --en-ink: #1c62a6;
+  --sc: #a3e6e6;
+  --sc-ink: #0b6b6b;
+  --hi: #ffc6a0;
+  --hi-ink: #b04d12;
+  --so: #ffbdb4;
+  --so-ink: #b3261e;
+  --va: #d5dae3;
+  --va-ink: #4a5568;
+
+  /* provenance washes: under their words only */
+  --w-inst: #cfe0ff;
+  --w-inst-ink: #2756c8;
+  --w-res: #ffe98c;
+  --w-res-ink: #8a6400;
+  --w-ind: #ffd0e0;
+  --w-ind-ink: #bd2d62;
+
+  /* tripwire states */
+  --ok: #0a7650;
+  --warn: #9a6500;
+  --bad: #d23a2a;
+
+  /* the one inked panel per page (tripwires) */
+  --p-bg: #15171c;
+  --p-ink: #eef0f4;
+  --p-mute: #a3a7b6;
+  --p-line: #2c303b;
+  --p-ok: #5fd6a3;
+  --p-warn: #f2b84b;
+  --p-bad: #ff7a6b;
+
+  /* spacing: one scale in 4px steps */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* type families: display, reading, utility (marks, dates, locators) */
+  --f-disp: "Funnel Display", "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-util: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* grid: the margin column for labels beside the reading column */
+  --margin: 168px;
+  --notes: 340px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #0b0d11;
+    --paper: #14171d;
+    --ink: #eceef3;
+    --ink2: #c9ccd6;
+    --mute: #a0a4b4;
+    --faint: #7a7e8d;
+    --line: #252933;
+    --edge: #2b303b;
+    --rule: #eceef3;
+    --lit: #1b1f27;
+    --ec: #174f3b;
+    --ec-ink: #7fe3b8;
+    --gp: #3a4d12;
+    --gp-ink: #c4ea74;
+    --ai: #3b2f72;
+    --ai-ink: #c4b4ff;
+    --en: #173f63;
+    --en-ink: #9fd0ff;
+    --sc: #11504f;
+    --sc-ink: #7fe0de;
+    --hi: #6e3a1a;
+    --hi-ink: #ffb889;
+    --so: #6b2420;
+    --so-ink: #ffa39a;
+    --va: #343b48;
+    --va-ink: #c2c9d6;
+    --w-inst: #22396b;
+    --w-inst-ink: #a9c4ff;
+    --w-res: #5a4710;
+    --w-res-ink: #ffd76a;
+    --w-ind: #5c2137;
+    --w-ind-ink: #ff9fc0;
+    --ok: #5fd6a3;
+    --warn: #f2b84b;
+    --bad: #ff7a6b;
+    --p-bg: #1c2029;
+    --p-line: #323744;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #0b0d11;
+  --paper: #14171d;
+  --ink: #eceef3;
+  --ink2: #c9ccd6;
+  --mute: #a0a4b4;
+  --faint: #7a7e8d;
+  --line: #252933;
+  --edge: #2b303b;
+  --rule: #eceef3;
+  --lit: #1b1f27;
+  --ec: #174f3b;
+  --ec-ink: #7fe3b8;
+  --gp: #3a4d12;
+  --gp-ink: #c4ea74;
+  --ai: #3b2f72;
+  --ai-ink: #c4b4ff;
+  --en: #173f63;
+  --en-ink: #9fd0ff;
+  --sc: #11504f;
+  --sc-ink: #7fe0de;
+  --hi: #6e3a1a;
+  --hi-ink: #ffb889;
+  --so: #6b2420;
+  --so-ink: #ffa39a;
+  --va: #343b48;
+  --va-ink: #c2c9d6;
+  --w-inst: #22396b;
+  --w-inst-ink: #a9c4ff;
+  --w-res: #5a4710;
+  --w-res-ink: #ffd76a;
+  --w-ind: #5c2137;
+  --w-ind-ink: #ff9fc0;
+  --ok: #5fd6a3;
+  --warn: #f2b84b;
+  --bad: #ff7a6b;
+  --p-bg: #1c2029;
+  --p-line: #323744;
+}
+
+/* class tone: sets --c (field) and --ci (ink) for whatever sits inside */
+.c-ec {
+  --c: var(--ec);
+  --ci: var(--ec-ink);
+}
+.c-gp {
+  --c: var(--gp);
+  --ci: var(--gp-ink);
+}
+.c-ai {
+  --c: var(--ai);
+  --ci: var(--ai-ink);
+}
+.c-en {
+  --c: var(--en);
+  --ci: var(--en-ink);
+}
+.c-sc {
+  --c: var(--sc);
+  --ci: var(--sc-ink);
+}
+.c-hi {
+  --c: var(--hi);
+  --ci: var(--hi-ink);
+}
+.c-so {
+  --c: var(--so);
+  --ci: var(--so-ink);
+}
+.c-va {
+  --c: var(--va);
+  --ci: var(--va-ink);
+}
+.c-none {
+  --c: var(--line);
+  --ci: var(--mute);
+}
+
+/* provenance tone: sets --hl (wash) and --wi (wash ink) */
+.inst {
+  --hl: var(--w-inst);
+  --wi: var(--w-inst-ink);
+}
+.res {
+  --hl: var(--w-res);
+  --wi: var(--w-res-ink);
+}
+.ind {
+  --hl: var(--w-ind);
+  --wi: var(--w-ind-ink);
+}

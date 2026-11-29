@@ -1,0 +1,41 @@
+---
+import type { TripwireStatus } from "../data/schema.ts";
+import WireList, { type Wire } from "./WireList.astro";
+
+interface Props {
+  wires: Wire[];
+  label: string;
+  title: string;
+  id: string;
+  bleed?: boolean;
+}
+const { wires, label, title, id, bleed = true } = Astro.props;
+const count = (s: TripwireStatus) => wires.filter((w) => w.status === s).length;
+---
+
+<div class:list={["wires", { bleed }]}>
+  <div class="top2">
+    <div>
+      <span class="lab">{label}</span>
+      <h2 id={id}>{title}</h2>
+      <p class="sub">
+        <slot />
+      </p>
+    </div>
+    <div class="readout" aria-label="Tripwire counts">
+      <div>
+        <span class="num">{wires.length}</span>
+        <span class="lab">set</span>
+      </div>
+      <div class="warn">
+        <span class="num">{count("STRAINED")}</span>
+        <span class="lab">strained</span>
+      </div>
+      <div class="bad">
+        <span class="num">{count("TRIPPED")}</span>
+        <span class="lab">tripped</span>
+      </div>
+    </div>
+  </div>
+  {wires.length > 0 ? <WireList wires={wires} /> : <p class="sub">No tripwires are set yet.</p>}
+</div>

@@ -1,0 +1,22 @@
+---
+// Their words: always italic on the wash of their kind, with the kind's glyph before it.
+import type { ProvenanceKind } from "../data/schema.ts";
+import { provenance } from "./vocabulary.ts";
+
+interface Props {
+  kind: ProvenanceKind;
+  text: string;
+  glyph?: boolean;
+}
+const { kind, text, glyph = true } = Astro.props;
+const p = provenance[kind];
+---
+
+<span class={p.wash}>
+  {glyph && (
+    <span class="g" aria-hidden="true">
+      {p.glyph}{" "}
+    </span>
+  )}
+  <q class="w">{text}</q>
+</span>

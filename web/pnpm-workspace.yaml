@@ -1,0 +1,6 @@
+# Supply-chain rules (see ../DECISIONS.md): only releases at least 7 days old,
+# exact versions, and no install scripts except the ones named here.
+minimumReleaseAge: 10080
+savePrefix: ""
+onlyBuiltDependencies:
+  - esbuild

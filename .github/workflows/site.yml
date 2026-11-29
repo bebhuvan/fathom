@@ -1,0 +1,27 @@
+# Checks the public site (web/) on every push and pull request: formatting, types, tests, build,
+# checks on the built pages, and a dependency audit. It does not deploy.
+name: Site verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: jdx/mise-action@e79ddf65a11cec7b0e882bedced08d6e976efb2d # v3.6.2
+        with:
+          working_directory: web
+      - run: pnpm install --frozen-lockfile
+      # The site builds from the pipeline's output in data/site_cache. Until that output is
+      # committed or fetched in CI, point FATHOM_DATA_DIR at wherever it lives.
+      - run: pnpm verify

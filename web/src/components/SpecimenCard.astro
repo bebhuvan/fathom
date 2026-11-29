@@ -1,0 +1,53 @@
+---
+// One object as a card in a drawer: class tab, accession and condition, our headline, one of the
+// writers' quotes in its wash, and its sources by kind.
+import type { CatalogueObject, ClassInfo } from "../data/collection.ts";
+import Quote from "./Quote.astro";
+import { classTone, provenance, wireState } from "./vocabulary.ts";
+
+interface Props {
+  object: CatalogueObject;
+  classes: ClassInfo[];
+  headingLevel?: "h3" | "h4";
+}
+const { object, classes, headingLevel = "h3" } = Astro.props;
+const s = object.sounding;
+const name = classes.find((c) => c.code === s.catalogue_class)?.name ?? s.catalogue_class;
+const quote = s.receipts[0];
+const state = wireState[s.tripwire.status];
+const glyphs = s.sources.map((src) => provenance[src.provenance_kind]);
+const H = headingLevel;
+---
+
+<a class={`spec ${classTone(s.catalogue_class)}`} href={`/objects/${object.id}/`} id={`card-${object.id}`}>
+  <span class="tabt">
+    <b>{s.catalogue_class}</b> {name}
+  </span>
+  <div class="hd">
+    <span class="acc">{s.accession_id}</span>
+    <span class={`state ${state.tone}`}>
+      <i></i>
+      {state.label}
+    </span>
+  </div>
+  <div class="bd">
+    <H>{s.headline}</H>
+    {quote && (
+      <blockquote>
+        <Quote kind={quote.provenance_kind} text={quote.quote} />
+        <cite>{quote.source_name}</cite>
+      </blockquote>
+    )}
+  </div>
+  <div class="ft">
+    <span class="srcn">
+      <span>{s.sources.length === 1 ? "1 source" : `${s.sources.length} sources`}</span>
+      <span aria-hidden="true">
+        {glyphs.map((g) => (
+          <span class={`g ${g.wash}`}>{g.glyph}</span>
+        ))}
+      </span>
+    </span>
+    <span class="go">Read the object</span>
+  </div>
+</a>

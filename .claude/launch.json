@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fathom-web",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["x", "-C", "web", "--", "pnpm", "astro", "preview", "--port", "4321", "--host", "127.0.0.1"],
+      "port": 4321
+    }
+  ]
+}
