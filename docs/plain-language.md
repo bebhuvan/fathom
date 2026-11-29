@@ -1,8 +1,9 @@
-# Plain-language labels (proposal, 29 Nov 2026)
+# Plain-language labels
 
-**Status: proposal, waiting for Bhuvanesh.** Once agreed, these words replace the jargon everywhere:
-on the site, in the code (component and variable names), in `web/DESIGN.md`, and in the design
-session's pages.
+**Status: adopted 29 Nov 2026.** These words are used on the site, in the site's code (component
+and variable names, CSS classes), and in `web/DESIGN.md`. The design session's mock-ups in `design/`
+still use the old words. The three open questions at the end were settled as recommended. Labels
+live in `web/src/components/vocabulary.ts`; a test fails if the retired words reappear in labels.
 
 ## The problem
 
@@ -38,7 +39,7 @@ an explanation.
 | Withdrawn, deaccessioned | A story we pulled before publishing, and why | **Pulled before publishing** | |
 | Colophon, "How this drawer was made" | The pipeline's counts | **How today's edition was made** | |
 | The other rooms | Links to other parts of the site | **More to explore** | |
-| Day book | Everything that came in today, one line each | **Today's log** | |
+| Day book | Everything that came in today, one line each | **Today's log** (menu); page title "The day's log" so past editions read right | |
 | Atlas | Map of how questions connect | **Connections map** | |
 | Wall label, plates | (design only; a key quote; charts) | **Key quote**, **Charts** | |
 
@@ -102,10 +103,9 @@ subjects, not a subject of its own.)
 | Ongoing question | The question · Chronicle · Tripwires · Objects · Indicator · Connections | **Question · Timeline · Tests · Stories · Key data · Connections** |
 | Navigation | Today · Threads · Drawers | **Today · Ongoing questions · Past editions** |
 
-## Open questions for Bhuvanesh
+## Settled
 
-1. Keep the museum look (cards, tabs, paper) but plain words? (Recommended.) Or drop the museum idea
-   entirely, look included?
-2. "Ongoing question" or simply "Thread"? (Recommended: "Ongoing question" in headings, short enough
-   on a phone.)
-3. Should the reference code (`GP-001-01`) appear at all for readers, or only in the link?
+1. The museum look (cards, tabs, paper) stays; the words are plain.
+2. "Ongoing question", not "thread".
+3. The reference code appears once, small, at the foot of a story, explained, for citing. It is also
+   in the story's address. It does not appear on cards.

@@ -132,3 +132,33 @@ available for private personal repositories; turn it on, with push protection, w
 goes public. The "Fathom Daily Pipeline" workflow is disabled on GitHub until Bhuvanesh decides to run
 the pipeline there, because it is scheduled daily and would make paid model calls once API keys are
 added. Re-enable with `gh workflow enable "Fathom Daily Pipeline"`.
+
+## 16. Plain words on the site, and addresses that use them (29 Nov 2026)
+
+Readers see everyday words: edition, story, test ("what would prove us wrong", with Still holds /
+Under pressure / Proved wrong), ongoing question, timeline, topic, overlooked research, long reads,
+pulled before publishing, the day's log, more to explore. The Catalogue's museum words (drawer,
+object, accession, tripwire, holding, strained, tripped, rooms, case file, colophon) are retired from
+the site, its code and its CSS, because readers had to learn a private language first. The look
+stays. Full list and reasons: `docs/plain-language.md`. Subjects show reader names ("Economy &
+markets", "Geopolitics" …), not codes.
+Addresses changed with the words, while nothing is deployed yet so nothing breaks: `/stories/`,
+`/questions/`, `/editions/`, `/editions/001/log/` replace `/objects/`, `/threads/`, `/drawers/`.
+From the first deploy on, addresses are permanent (decision 6).
+`src/data/schema.ts` keeps the pipeline's field names (it describes the pipeline's files); the rest of
+the site's code uses the reader words.
+Rejected: keeping the museum words with a glossary (makes every reader do the work).
+
+## 17. The day's log has no day clock; More to explore shows only real rooms (29 Nov 2026)
+
+`stream.json`'s times are when each source published (spread over 27–29 Nov, many sharing one import
+timestamp), not when we logged them, so a 24-hour clock of "when it moved" would mislead. The log
+shows what is true: items by subject, by kind, newest first. "More to explore" on the home page lists
+only parts of the site that exist, with pictures from real counts (today's log, ongoing questions,
+the first story, past editions). The connections map joins when it is built.
+
+## 18. Garbled text is reported, not fixed by the site (29 Nov 2026)
+
+A source title in `stream.json` arrived double-encoded ("Seekersâ€™"). The build prints every such
+case as "fix in the pipeline" and publishes the text as received. Rejected: repairing it in the site
+(would silently change source data); stopping the build (one apostrophe should not block an edition).
