@@ -160,10 +160,6 @@ export const editionFile = z.object({
   catalogue: z.object({
     drawer_no: z.number().int().positive(),
     drawer_code: z.string().regex(/^\d{3}$/),
-    classes: z.partialRecord(
-      classCode,
-      z.object({ code: classCode, slug: z.string(), name: z.string(), description: z.string() }),
-    ),
     deaccessioned: z.array(deaccessioned),
   }),
 });

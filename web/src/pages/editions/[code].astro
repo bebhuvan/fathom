@@ -1,0 +1,60 @@
+---
+import Page from "../../layouts/Page.astro";
+import SectionTabs from "../../components/SectionTabs.astro";
+import EditionSections from "../../components/EditionSections.astro";
+import { getCollection } from "../../data/load.ts";
+import type { Edition } from "../../data/collection.ts";
+import { editionPage } from "../../data/structured.ts";
+import { count, editionName, formatLongDay } from "../../components/vocabulary.ts";
+
+export async function getStaticPaths() {
+  const collection = await getCollection();
+  return collection.editions.map((edition) => ({ params: { code: edition.code }, props: { edition } }));
+}
+interface Props {
+  edition: Edition;
+}
+const { edition } = Astro.props;
+const path = `/editions/${edition.code}/`;
+const sections: Array<[string, string]> = [
+  ["#s-stories", "Stories"],
+  ["#s-tests", "Tests"],
+  ...(edition.research.length > 0 ? [["#s-research", "Research"] as [string, string]] : []),
+  ...(edition.longReads.length > 0 ? [["#s-reads", "Long reads"] as [string, string]] : []),
+  ["#s-made", "How it was made"],
+];
+const tabs = sections.map(([href, label], i) => ({ href, label, code: String(i + 1).padStart(2, "0") }));
+---
+
+<Page
+  title={`${editionName(edition.number)}, ${formatLongDay(edition.date)}`}
+  description={`${editionName(edition.number)}: ${edition.stories.map((s) => s.sounding.headline).join("; ")}.`}
+  path={path}
+  jsonLd={{ "@context": "https://schema.org", ...editionPage(edition, path) }}
+  current="editions"
+>
+  <div class="gut">
+    <div class="wrap file">
+      <main class="paper" id="main">
+        <div class="sections">
+          <div class="dateline">
+            <h1 class="mono">
+              <b>{editionName(edition.number)}</b> · {formatLongDay(edition.date)}
+            </h1>
+            <span class="mono">
+              {count(edition.stories.length, "story", "stories")} published · {edition.pulled.length} pulled
+              {edition.log && (
+                <>
+                  {" · "}
+                  <a href={`${path}log/`}>The day’s log ({edition.log.length} items)</a>
+                </>
+              )}
+            </span>
+          </div>
+          <EditionSections edition={edition} firstNo={1} />
+        </div>
+      </main>
+      <SectionTabs tabs={tabs} />
+    </div>
+  </div>
+</Page>

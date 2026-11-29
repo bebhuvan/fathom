@@ -1,0 +1,111 @@
+---
+// "More to explore": ways into the rest of the site, each with a small picture drawn from real data.
+// A part of the site appears here only once its page exists (the connections map does not yet).
+import type { Collection } from "../data/collection.ts";
+import SectionHeader from "./SectionHeader.astro";
+import SubjectBar from "./SubjectBar.astro";
+import { count, subjectName, subjectTone, testStates } from "./vocabulary.ts";
+
+interface Props {
+  collection: Collection;
+  no: string;
+}
+const { collection, no } = Astro.props;
+const edition = collection.latest;
+const log = edition.log ?? [];
+const lead = edition.stories[0];
+const questions = collection.questions;
+const spineW = 200 / Math.max(questions.length, 1);
+---
+
+<section class="section" id="s-more" aria-labelledby="h-more">
+  <SectionHeader no={no} title="More to explore" id="h-more">
+    <p>Today’s stories are the top of the pile. These are the ways into everything behind them.</p>
+  </SectionHeader>
+  <div class="explore">
+    {log.length > 0 && (
+      <a class="explore-item" href={`/editions/${edition.code}/log/`}>
+        <span class="rh">
+          <b>Today’s log</b>
+        </span>
+        <span class="pic">
+          <span class="picnum">
+            <span class="num">{log.length}</span>
+            <span class="mono">items came in</span>
+          </span>
+          <SubjectBar codes={log.map((e) => e.catalogue_class)} labels={false} />
+        </span>
+        <span class="rp">Everything we read today worth noting, one line each, by subject.</span>
+        <span class="go">Open the log</span>
+      </a>
+    )}
+    <a class="explore-item" href="/questions/">
+      <span class="rh">
+        <b>Ongoing questions</b>
+      </span>
+      <span class="pic">
+        <span class="picnum">
+          <span class="num">{questions.length}</span>
+          <span class="mono">questions we follow</span>
+        </span>
+        <svg
+          viewBox="0 0 200 60"
+          class="spines"
+          role="img"
+          aria-label={`${questions.length} ongoing questions, coloured by subject`}
+        >
+          {questions.map((q, i) => (
+            <rect
+              x={i * spineW + 1}
+              y={10}
+              width={Math.max(1, spineW - 3)}
+              height={50}
+              fill={q.subject ? `var(--${q.subject.toLowerCase()})` : "var(--line)"}
+            />
+          ))}
+        </svg>
+      </span>
+      <span class="rp">
+        Questions we keep open for months, each with its timeline, tests and connections.
+      </span>
+      <span class="go">See all questions</span>
+    </a>
+    {lead && (
+      <a
+        class={`explore-item wide-on-phone ${subjectTone(lead.sounding.catalogue_class)}`}
+        href={`/stories/${lead.id}/`}
+      >
+        <span class="rh">
+          <b>Today’s first story</b>
+        </span>
+        <span class="pic">
+          <span class="mini">
+            <span class="chip">{subjectName(lead.sounding.catalogue_class)}</span>
+            <span class="mt">{lead.sounding.headline}</span>
+            <span class={`state ${testStates[lead.sounding.tripwire.status].tone}`}>
+              <i />
+              {testStates[lead.sounding.tripwire.status].label}
+            </span>
+          </span>
+        </span>
+        <span class="rp">The claim, every source in its own words, and the test it must survive.</span>
+        <span class="go">Read it</span>
+      </a>
+    )}
+    <a class="explore-item" href="/editions/">
+      <span class="rh">
+        <b>Past editions</b>
+      </span>
+      <span class="pic">
+        <span class="picnum">
+          <span class="num">{collection.editions.length}</span>
+          <span class="mono">{collection.editions.length === 1 ? "edition so far" : "editions so far"}</span>
+        </span>
+      </span>
+      <span class="rp">
+        Every edition, numbered for good: {count(collection.stories.length, "story", "stories")} so far.
+      </span>
+      <span class="go">Browse editions</span>
+    </a>
+  </div>
+</section>

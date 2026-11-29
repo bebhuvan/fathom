@@ -1,7 +1,7 @@
 // Builds the Atom feed and the sitemap as text. Pure: takes the collection, returns XML.
 import { site } from "../site.config.ts";
 import type { Collection } from "./collection.ts";
-import { stripCitations } from "../components/vocabulary.ts";
+import { stripCitations, subjectName } from "../components/vocabulary.ts";
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -15,23 +15,23 @@ export function escapeXml(text: string): string {
 }
 
 export function atomFeed(collection: Collection): string {
-  const entries = collection.objects
+  const entries = collection.stories
     .slice()
-    .sort((a, b) => b.drawer.date.localeCompare(a.drawer.date) || a.id.localeCompare(b.id))
+    .sort((a, b) => b.edition.date.localeCompare(a.edition.date) || a.id.localeCompare(b.id))
     .slice(0, 50);
-  const updated = entries[0]?.drawer.date ?? collection.latest.date;
-  const items = entries.map((o) => {
-    const s = o.sounding;
-    const url = abs(`/objects/${o.id}/`);
+  const updated = entries[0]?.edition.date ?? collection.latest.date;
+  const items = entries.map((story) => {
+    const s = story.sounding;
+    const url = abs(`/stories/${story.id}/`);
     const credits = s.sources.map((src) => src.source_name).join(", ");
     return `  <entry>
     <id>${escapeXml(url)}</id>
-    <title>${escapeXml(`${s.headline} (${s.accession_id})`)}</title>
+    <title>${escapeXml(s.headline)}</title>
     <link rel="alternate" type="text/html" href="${escapeXml(url)}"/>
-    <published>${o.drawer.date}</published>
-    <updated>${o.drawer.date}</updated>
-    <category term="${escapeXml(s.catalogue_class)}"/>
-    <summary type="text">${escapeXml(`${stripCitations(s.claim)} Tripwire: ${s.tripwire.condition}. Sources: ${credits}.`)}</summary>
+    <published>${story.edition.date}</published>
+    <updated>${story.edition.date}</updated>
+    <category term="${escapeXml(subjectName(s.catalogue_class))}"/>
+    <summary type="text">${escapeXml(`${stripCitations(s.claim)} What would prove us wrong: ${s.tripwire.condition}. Sources: ${credits}.`)}</summary>
   </entry>`;
   });
   return `<?xml version="1.0" encoding="utf-8"?>
@@ -51,11 +51,17 @@ ${items.join("\n")}
 export function sitePaths(collection: Collection): Array<{ path: string; lastmod: string }> {
   return [
     { path: "/", lastmod: collection.latest.date },
-    { path: "/threads/", lastmod: collection.latest.date },
-    { path: "/drawers/", lastmod: collection.latest.date },
-    ...collection.drawers.map((d) => ({ path: `/drawers/${d.code}/`, lastmod: d.date })),
-    ...collection.objects.map((o) => ({ path: `/objects/${o.id}/`, lastmod: o.drawer.date })),
-    ...collection.threads.map((t) => ({ path: `/threads/${t.thread.slug}/`, lastmod: t.thread.updated_at })),
+    { path: "/questions/", lastmod: collection.latest.date },
+    { path: "/editions/", lastmod: collection.latest.date },
+    ...collection.editions.map((e) => ({ path: `/editions/${e.code}/`, lastmod: e.date })),
+    ...collection.editions
+      .filter((e) => e.log !== null)
+      .map((e) => ({ path: `/editions/${e.code}/log/`, lastmod: e.date })),
+    ...collection.stories.map((s) => ({ path: `/stories/${s.id}/`, lastmod: s.edition.date })),
+    ...collection.questions.map((q) => ({
+      path: `/questions/${q.thread.slug}/`,
+      lastmod: q.thread.updated_at,
+    })),
   ];
 }
 

@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   formatDay,
-  reasonAfterState,
+  coverage,
+  readableReference,
+  testNote,
   splitCitations,
   stripCitations,
 } from "../../src/components/vocabulary.ts";
@@ -28,9 +30,19 @@ test("a bare date is that day in India, not the day before", () => {
   assert.equal(formatDay("2026-11-28T20:00:00Z"), "29 Nov 2026");
 });
 
-test("a status reason does not repeat the state beside it", () => {
-  assert.equal(reasonAfterState("Holding · set today", "Holding"), "set today");
-  assert.equal(reasonAfterState("re-checked 3 Dec", "Holding"), "re-checked 3 Dec");
+test("a test's note drops the pipeline's own state word", () => {
+  assert.equal(testNote("Holding · set today"), "Set today");
+  assert.equal(testNote("re-checked 3 Dec"), "Re-checked 3 Dec");
+});
+
+test("coverage is said in words, by band", () => {
+  assert.equal(coverage(0.2), "Barely covered elsewhere");
+  assert.equal(coverage(0.4), "Some coverage elsewhere");
+  assert.equal(coverage(0.8), "Widely covered");
+});
+
+test("references are written with hyphens for readers", () => {
+  assert.equal(readableReference("GP·001·01"), "GP-001-01");
 });
 
 test("feed text is XML-escaped", () => {

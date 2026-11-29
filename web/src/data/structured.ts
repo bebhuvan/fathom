@@ -1,9 +1,9 @@
 // schema.org data for search engines. Pure functions that return plain objects.
-// We use NewsArticle for objects and CollectionPage for threads and drawers. We do not use
-// ClaimReview: it is meant for rating someone else's claim, and our objects are our own claims.
+// Stories are NewsArticle; ongoing questions and editions are CollectionPage. We do not use
+// ClaimReview: it is meant for rating someone else's claim, and our stories are our own claims.
 import { site } from "../site.config.ts";
-import type { CatalogueObject, Drawer, ThreadEntry } from "./collection.ts";
-import { stripCitations } from "../components/vocabulary.ts";
+import type { Edition, Question, Story } from "./collection.ts";
+import { editionName, readableReference, stripCitations } from "../components/vocabulary.ts";
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -17,7 +17,7 @@ export function publisher() {
   };
 }
 
-export function websiteGraph(drawer: Drawer) {
+export function websiteGraph(edition: Edition) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -31,26 +31,26 @@ export function websiteGraph(drawer: Drawer) {
         publisher: { "@id": abs("/#publisher") },
       },
       publisher(),
-      drawerPage(drawer, "/"),
+      editionPage(edition, "/"),
     ],
   };
 }
 
-export function drawerPage(drawer: Drawer, path: string) {
+export function editionPage(edition: Edition, path: string) {
   return {
     "@type": "CollectionPage",
     "@id": abs(path),
     url: abs(path),
-    name: `Drawer ${drawer.code}`,
-    dateCreated: drawer.date,
+    name: editionName(edition.number),
+    dateCreated: edition.date,
     isPartOf: { "@id": abs("/#website") },
-    hasPart: drawer.objects.map((o) => ({ "@type": "NewsArticle", "@id": abs(`/objects/${o.id}/`) })),
+    hasPart: edition.stories.map((s) => ({ "@type": "NewsArticle", "@id": abs(`/stories/${s.id}/`) })),
   };
 }
 
-export function objectArticle(object: CatalogueObject) {
-  const s = object.sounding;
-  const path = `/objects/${object.id}/`;
+export function storyArticle(story: Story) {
+  const s = story.sounding;
+  const path = `/stories/${story.id}/`;
   return {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
@@ -60,14 +60,14 @@ export function objectArticle(object: CatalogueObject) {
     headline: s.headline,
     description: stripCitations(s.claim),
     abstract: stripCitations(s.claim),
-    identifier: s.accession_id,
-    datePublished: object.drawer.date,
-    dateModified: object.drawer.date,
+    identifier: readableReference(s.accession_id),
+    datePublished: story.edition.date,
+    dateModified: story.edition.date,
     inLanguage: site.locale,
     image: [abs("/og.png")],
     author: { "@id": abs("/#publisher") },
     publisher: publisher(),
-    isPartOf: { "@type": "CollectionPage", "@id": abs(`/drawers/${object.drawer.code}/`) },
+    isPartOf: { "@type": "CollectionPage", "@id": abs(`/editions/${story.edition.code}/`) },
     citation: s.sources.map((src) => ({
       "@type": "CreativeWork",
       name: src.title,
@@ -78,19 +78,19 @@ export function objectArticle(object: CatalogueObject) {
   };
 }
 
-export function threadPage(entry: ThreadEntry) {
-  const path = `/threads/${entry.thread.slug}/`;
+export function questionPage(question: Question) {
+  const path = `/questions/${question.thread.slug}/`;
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": abs(path),
     url: abs(path),
-    name: entry.thread.question,
-    description: entry.thread.story_so_far || entry.thread.question,
-    dateCreated: entry.thread.started_at,
-    dateModified: entry.thread.updated_at,
+    name: question.thread.question,
+    description: question.thread.story_so_far || question.thread.question,
+    dateCreated: question.thread.started_at,
+    dateModified: question.thread.updated_at,
     inLanguage: site.locale,
     publisher: publisher(),
-    hasPart: entry.objects.map((o) => ({ "@type": "NewsArticle", "@id": abs(`/objects/${o.id}/`) })),
+    hasPart: question.stories.map((s) => ({ "@type": "NewsArticle", "@id": abs(`/stories/${s.id}/`) })),
   };
 }

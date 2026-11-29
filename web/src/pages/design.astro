@@ -3,24 +3,33 @@
 // data from the current build) and the honesty rules. DESIGN.md in this folder says the same in words.
 import "../styles/design-reference.css";
 import Page from "../layouts/Page.astro";
-import ClassChip from "../components/ClassChip.astro";
-import Colophon from "../components/Colophon.astro";
-import LinesList from "../components/LinesList.astro";
+import SubjectChip from "../components/SubjectChip.astro";
+import SubjectBar from "../components/SubjectBar.astro";
+import HowItWasMade from "../components/HowItWasMade.astro";
+import LongReadList from "../components/LongReadList.astro";
 import Quote from "../components/Quote.astro";
-import RareList from "../components/RareList.astro";
-import SheetHeader from "../components/SheetHeader.astro";
-import SpecimenCard from "../components/SpecimenCard.astro";
-import ThreadList from "../components/ThreadList.astro";
-import WirePanel from "../components/WirePanel.astro";
+import ResearchList from "../components/ResearchList.astro";
+import SheetHeader from "../components/SectionHeader.astro";
+import StoryCard from "../components/StoryCard.astro";
+import QuestionList from "../components/QuestionList.astro";
+import TestPanel from "../components/TestPanel.astro";
+import LogList from "../components/LogList.astro";
 import { getCollection } from "../data/load.ts";
-import { classTone, provenance, provenanceOrder } from "../components/vocabulary.ts";
-import type { ClassCode } from "../data/schema.ts";
+import {
+  editionName,
+  sourceKinds,
+  sourceKindOrder,
+  subjectName,
+  subjectOrder,
+  subjectTone,
+  testStates,
+  typeKey,
+} from "../components/vocabulary.ts";
 
 const collection = await getCollection();
-const drawer = collection.latest;
-const object = drawer.objects[0];
-const codes: ClassCode[] = ["EC", "GP", "AI", "EN", "SC", "HI", "SO", "VA"];
-const className = (code: ClassCode) => collection.classes.find((c) => c.code === code)?.name ?? code;
+const edition = collection.latest;
+const story = edition.stories[0];
+const codes = subjectOrder;
 const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 ---
@@ -34,34 +43,34 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
   <div class="gut">
     <div class="wrap file solo">
       <main class="paper" id="main">
-        <div class="sheets">
-          <header class="sheet-h">
+        <div class="sections">
+          <header class="section-h">
             <span class="no" aria-hidden="true">
               Ref
             </span>
-            <h1 class="h1-sheet">Design reference</h1>
+            <h1 class="h1-section">Design reference</h1>
             <p>
               The Catalogue grammar, rendered from the current build. Every specimen below uses real data from
-              drawer {drawer.code}. The same rules are written out in <code>web/DESIGN.md</code>.
+              {editionName(edition.number)}. The same rules are written out in <code>web/DESIGN.md</code>.
             </p>
           </header>
 
-          <section class="sheet" aria-labelledby="r-colour">
+          <section class="section" aria-labelledby="r-colour">
             <SheetHeader no="01" title="Colour" id="r-colour">
               <p>
-                Colour has two jobs, told apart by form. Flat fields mean the catalogue class. Washes under
-                quoted words mean the kind of source. The only other colours are the three tripwire states.
-                Never beige.
+                Colour has two jobs, told apart by form. Flat colour means the subject. A highlight under
+                quoted words means the kind of source. The only other colours are the three test states. Never
+                beige.
               </p>
             </SheetHeader>
             <div class="specimen-row">
-              <span class="lab">Class fields (tabs, chips, bars). Field and ink per class.</span>
+              <span class="lab">Subject colours (tabs, chips, bars). A field and an ink per subject.</span>
               <div class="ref-grid">
                 {codes.map((code) => (
-                  <div class={`swatch ${classTone(code)}`}>
+                  <div class={`swatch ${subjectTone(code)}`}>
                     <i />
                     <b>{code}</b>
-                    <span>{className(code)}</span>
+                    <span>{subjectName(code)}</span>
                     <span>
                       --{code.toLowerCase()}, --{code.toLowerCase()}-ink
                     </span>
@@ -72,42 +81,41 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
                 Provenance washes (under their words only). The glyph always repeats the kind.
               </span>
               <div class="ref-grid">
-                {provenanceOrder.map((k) => (
-                  <div class={`swatch wash ${provenance[k].wash}`}>
+                {sourceKindOrder.map((k) => (
+                  <div class={`swatch wash ${sourceKinds[k].wash}`}>
                     <i />
                     <b>
-                      {provenance[k].glyph} {provenance[k].plural}
+                      {sourceKinds[k].glyph} {sourceKinds[k].plural}
                     </b>
-                    <span>--w-{provenance[k].wash}</span>
+                    <span>--w-{sourceKinds[k].wash}</span>
                   </div>
                 ))}
               </div>
-              <span class="lab">Tripwire states</span>
+              <span class="lab">Test states</span>
               <div class="ref-grid">
                 <div class="swatch state st-ok">
                   <i></i>
-                  <b>Holding</b>
+                  <b>{testStates.HOLDING.label}</b>
                   <span>--ok</span>
                 </div>
                 <div class="swatch state st-warn">
                   <i></i>
-                  <b>Strained</b>
+                  <b>{testStates.STRAINED.label}</b>
                   <span>--warn</span>
                 </div>
                 <div class="swatch state st-bad">
                   <i></i>
-                  <b>Tripped</b>
+                  <b>{testStates.TRIPPED.label}</b>
                   <span>--bad</span>
                 </div>
               </div>
             </div>
           </section>
 
-          <section class="sheet" aria-labelledby="r-type">
+          <section class="section" aria-labelledby="r-type">
             <SheetHeader no="02" title="Type roles" id="r-type">
               <p>
-                Three families, all under the SIL Open Font License and self-hosted. Italic and washed is
-                always the writers’ words; roman is always ours.
+                Three font families, all under the SIL Open Font License and served from this site. {typeKey}
               </p>
             </SheetHeader>
             <ul class="type-roles">
@@ -118,23 +126,26 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
               <li>
                 <span class="lab">Reading · Funnel Sans</span>
                 <span class="t-text">
-                  Our claim and mechanism, set in roman. Plain sentences, no hedging words.
+                  Our claim and how it works, in plain type. Plain sentences, no hedging words.
                 </span>
               </li>
               <li>
-                <span class="lab">Their words · Funnel Sans italic on a wash</span>
+                <span class="lab">Writers’ words · Funnel Sans italic, highlighted</span>
                 <span class="t-text">
-                  <Quote kind="research" text="A quotation, verbatim, on the wash of its kind." />
+                  <Quote
+                    kind="research"
+                    text="A quotation, word for word, highlighted in the colour of its kind of source."
+                  />
                 </span>
               </li>
               <li>
                 <span class="lab">Utility · Spline Sans Mono</span>
-                <span class="mono">Accession numbers GP·001·01, dates, locators, labels</span>
+                <span class="mono">Dates, labels and story references like GP-001-01</span>
               </li>
             </ul>
           </section>
 
-          <section class="sheet" aria-labelledby="r-space">
+          <section class="section" aria-labelledby="r-space">
             <SheetHeader no="03" title="Spacing and grid" id="r-space">
               <p>
                 One scale in 4px steps. Pages are a white sheet on a cool grey desk; a 168px margin column
@@ -154,55 +165,64 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
             </ul>
           </section>
 
-          <section class="sheet" aria-labelledby="r-comp">
+          <section class="section" aria-labelledby="r-comp">
             <SheetHeader no="04" title="Components" id="r-comp">
               <p>Each component, rendered with today’s data.</p>
             </SheetHeader>
             <div class="specimen-row">
-              <span class="lab">Class chip</span>
+              <span class="lab">Subject chip</span>
               <div class="creed">
                 {codes.map((code) => (
-                  <ClassChip code={code} classes={collection.classes} />
+                  <SubjectChip code={code} />
                 ))}
               </div>
-              <span class="lab">Specimen card (one object in a drawer)</span>
-              {object && (
-                <div class="drawer">
-                  <SpecimenCard object={object} classes={collection.classes} />
+              <span class="lab">Subject bar (shares of a real count)</span>
+              {edition.log && <SubjectBar codes={edition.log.map((e) => e.catalogue_class)} />}
+              <span class="lab">Story card</span>
+              {story && (
+                <div class="cards">
+                  <StoryCard story={story} />
                 </div>
               )}
-              <span class="lab">Tripwire panel (the one inked block on a page)</span>
-              {object && (
-                <WirePanel
-                  label="Tripwires"
-                  title="What would change our mind"
-                  id="r-wires"
+              <span class="lab">Test panel (the one dark block on a page)</span>
+              {story && (
+                <TestPanel
+                  label="Tests"
+                  title="What would prove us wrong"
+                  id="r-tests"
                   bleed={false}
-                  wires={[
+                  tests={[
                     {
-                      status: object.sounding.tripwire.status,
-                      statusReason: object.sounding.tripwire.status_reason,
-                      condition: object.sounding.tripwire.condition,
-                      watching: object.sounding.tripwire.watching,
-                      locator: object.sounding.tripwire.locator,
+                      status: story.sounding.tripwire.status,
+                      note: story.sounding.tripwire.status_reason,
+                      condition: story.sounding.tripwire.condition,
+                      checking: story.sounding.tripwire.watching,
                     },
                   ]}
                 >
-                  Shown with a real tripwire. Strained and tripped use the same row with an amber or red lamp.
-                </WirePanel>
+                  Shown with a real test. “Under pressure” and “Proved wrong” use the same row with an amber
+                  or red light.
+                </TestPanel>
               )}
-              <span class="lab">Rare item</span>
-              <RareList items={drawer.rare.slice(0, 1)} />
-              <span class="lab">Opening line</span>
-              <LinesList items={drawer.lines.slice(0, 1)} />
-              <span class="lab">Thread list row</span>
-              <ThreadList threads={collection.threads.slice(0, 2)} />
-              <span class="lab">Colophon and withdrawn record</span>
-              <Colophon drawer={drawer} />
+              <span class="lab">Overlooked research</span>
+              <ResearchList items={edition.research.slice(0, 1)} />
+              <span class="lab">Long read</span>
+              <LongReadList items={edition.longReads.slice(0, 1)} />
+              <span class="lab">Ongoing question row</span>
+              <QuestionList questions={collection.questions.slice(0, 2)} />
+              <span class="lab">Today’s log (one subject)</span>
+              {edition.log && (
+                <LogList
+                  entries={edition.log.filter((e) => e.catalogue_class === "EN")}
+                  questionTitles={new Map()}
+                />
+              )}
+              <span class="lab">How it was made, and stories pulled before publishing</span>
+              <HowItWasMade edition={edition} />
             </div>
           </section>
 
-          <section class="sheet" aria-labelledby="r-honest">
+          <section class="section" aria-labelledby="r-honest">
             <SheetHeader no="05" title="Honesty rules" id="r-honest">
               <p>
                 These are enforced by the build where a machine can check them, and listed here so people can.
@@ -218,8 +238,8 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
                 stops the build until one is built that plots only numbers present in the quotes.
               </li>
               <li>
-                Material from a story that was held back or withdrawn is left out of threads, and the build
-                lists what it left out.
+                Material from a story that was held back or pulled is left out of ongoing questions, and the
+                build lists what it left out.
               </li>
               <li>
                 Nothing on the public site is illustrative. Design mock-ups live in <code>design/</code>, not
@@ -228,7 +248,7 @@ const px = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
               <li>
                 Writers are always named and linked; quotes stay short so they never replace the original.
               </li>
-              <li>Our roman text says it was machine-drafted and challenged, on every object page.</li>
+              <li>Every story page says its words were drafted by one AI model and checked by another.</li>
               <li>Saved offline copies always say they are saved copies, with the date.</li>
             </ol>
           </section>

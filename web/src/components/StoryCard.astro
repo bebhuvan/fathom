@@ -1,0 +1,50 @@
+---
+// One story as a card: subject tab, whether its test still holds, our headline, one quote from a
+// writer, and its sources by kind.
+import type { Story } from "../data/collection.ts";
+import Quote from "./Quote.astro";
+import { count, formatDay, sourceKinds, subjectName, subjectTone, testStates } from "./vocabulary.ts";
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const s = story.sounding;
+const state = testStates[s.tripwire.status];
+const quote = s.receipts[0];
+const kinds = s.sources.map((src) => sourceKinds[src.provenance_kind]);
+---
+
+<a class={`card ${subjectTone(s.catalogue_class)}`} href={`/stories/${story.id}/`}>
+  <span class="card-tab">{subjectName(s.catalogue_class)}</span>
+  <div class="hd">
+    <span class="mono">{formatDay(story.edition.date)}</span>
+    <span
+      class={`state ${state.tone}`}
+      title="Whether the test that would prove this story wrong has been triggered"
+    >
+      <i></i>
+      {state.label}
+    </span>
+  </div>
+  <div class="bd">
+    <h3>{s.headline}</h3>
+    {quote && (
+      <blockquote>
+        <Quote kind={quote.provenance_kind} text={quote.quote} />
+        <cite>{quote.source_name}</cite>
+      </blockquote>
+    )}
+  </div>
+  <div class="ft">
+    <span class="srcn">
+      <span>{count(s.sources.length, "source", "sources")}</span>
+      <span aria-hidden="true">
+        {kinds.map((k) => (
+          <span class={`g ${k.wash}`}>{k.glyph}</span>
+        ))}
+      </span>
+    </span>
+    <span class="go">Read the story</span>
+  </div>
+</a>

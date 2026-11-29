@@ -1,0 +1,44 @@
+---
+// How an edition was made: the pipeline's own counts, and any story pulled before publishing.
+import type { Edition } from "../data/collection.ts";
+
+interface Props {
+  edition: Edition;
+}
+const { edition } = Astro.props;
+const c = edition.counts;
+const steps = [
+  { n: c.feeds_checked, label: "sources checked" },
+  { n: c.items_kept, label: "items kept" },
+  { n: c.noise_filtered, label: "set aside as noise" },
+  { n: c.quotes_verified, label: "quotes checked word for word" },
+  { n: c.stories_drafted, label: "stories drafted" },
+  { n: c.cross_family_challenged, label: "checked by a second AI model" },
+  { n: edition.stories.length, label: "published" },
+  { n: edition.pulled.length, label: "pulled before publishing" },
+];
+---
+
+<ol class="counts">
+  {steps.map((s) => (
+    <li>
+      <span class="num">{s.n}</span>
+      <span class="lab">{s.label}</span>
+    </li>
+  ))}
+</ol>
+{edition.pulled.length > 0 && (
+  <div class="pulled">
+    <span class="st">Pulled before publishing · {edition.pulled.length}</span>
+    <ul>
+      {edition.pulled.map((p) => (
+        <li>
+          <s>{p.headline}</s>
+          <p>
+            <b>Why:</b> {p.reason}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

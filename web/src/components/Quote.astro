@@ -1,7 +1,8 @@
 ---
-// Their words: always italic on the wash of their kind, with the kind's glyph before it.
+// Writers' own words: always italic and highlighted in the colour of their kind of source,
+// with the kind's symbol before it.
 import type { ProvenanceKind } from "../data/schema.ts";
-import { provenance } from "./vocabulary.ts";
+import { sourceKinds } from "./vocabulary.ts";
 
 interface Props {
   kind: ProvenanceKind;
@@ -9,13 +10,13 @@ interface Props {
   glyph?: boolean;
 }
 const { kind, text, glyph = true } = Astro.props;
-const p = provenance[kind];
+const k = sourceKinds[kind];
 ---
 
-<span class={p.wash}>
+<span class={k.wash}>
   {glyph && (
     <span class="g" aria-hidden="true">
-      {p.glyph}{" "}
+      {k.glyph}{" "}
     </span>
   )}
   <q class="w">{text}</q>

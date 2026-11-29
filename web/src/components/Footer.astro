@@ -1,21 +1,21 @@
 ---
 import { site } from "../site.config.ts";
+import { typeKey } from "./vocabulary.ts";
 ---
 
 <footer class="foot gut">
   <div class="wrap">
     <nav aria-label="More">
       <a href="/">Today</a>
-      <a href="/threads/">Threads</a>
-      <a href="/drawers/">Drawers</a>
+      <a href="/questions/">Ongoing questions</a>
+      <a href="/editions/">Past editions</a>
       <a href="/feed.xml">Feed (Atom)</a>
       <a href="/design/">Design reference</a>
     </nav>
     <p>
-      {site.name} quotes writers in their own words, in italic on a wash, and links every quote to its source.
-      Roman text is ours: drafted by language models from those sources, challenged by a second model, and
-      checked against the quotes before it is published. Every number comes from a source; nothing on these
-      pages is illustrative.
+      {typeKey} Every quote is copied word for word and linked to its source. Our words are drafted by an AI
+      model from those sources and checked by a second AI model from a different company before {site.name}{" "}
+      publishes them. Every number comes from a source; nothing here is made up for illustration.
     </p>
   </div>
 </footer>

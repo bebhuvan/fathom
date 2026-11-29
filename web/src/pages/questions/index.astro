@@ -1,0 +1,60 @@
+---
+import Page from "../../layouts/Page.astro";
+import QuestionList from "../../components/QuestionList.astro";
+import { getCollection } from "../../data/load.ts";
+
+const collection = await getCollection();
+const groups = collection.topics
+  .map((topic) => ({
+    topic,
+    questions: collection.questions.filter((q) => q.thread.guide_slug === topic.slug),
+  }))
+  .filter((g) => g.questions.length > 0);
+const noTopic = collection.questions.filter((q) => q.topic === null);
+---
+
+<Page
+  title="Ongoing questions"
+  description={`The ${collection.questions.length} questions we follow over months, grouped by topic, each with its timeline, tests and connections.`}
+  path="/questions/"
+  current="questions"
+>
+  <div class="gut">
+    <div class="wrap file solo">
+      <main class="paper" id="main">
+        <header class="section-h">
+          <span class="no" aria-hidden="true">
+            {collection.questions.length}
+          </span>
+          <h1 class="h1-section">Ongoing questions</h1>
+          <p>
+            The big questions we keep open for months. Each story is linked to one, so nothing is forgotten
+            the next day.
+          </p>
+        </header>
+        {groups.map((g) => (
+          <section aria-labelledby={`g-${g.topic.slug}`}>
+            <div class="topic-h">
+              <span class="lab">Topic</span>
+              <h2 class="h3" id={`g-${g.topic.slug}`}>
+                {g.topic.title}
+              </h2>
+              <p>{g.topic.subtitle}</p>
+            </div>
+            <QuestionList questions={g.questions} />
+          </section>
+        ))}
+        {noTopic.length > 0 && (
+          <section aria-labelledby="g-none">
+            <div class="topic-h">
+              <h2 class="h3" id="g-none">
+                Not yet in a topic
+              </h2>
+            </div>
+            <QuestionList questions={noTopic} />
+          </section>
+        )}
+      </main>
+    </div>
+  </div>
+</Page>

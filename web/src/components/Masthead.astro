@@ -1,11 +1,13 @@
 ---
 import { site } from "../site.config.ts";
 
+export type Current = "today" | "log" | "questions" | "editions";
 interface Props {
-  current?: "today" | "threads" | "drawers" | undefined;
+  current?: Current | undefined;
+  logHref: string | null;
 }
-const { current } = Astro.props;
-const here = (name: string) => (current === name ? "page" : undefined);
+const { current, logHref } = Astro.props;
+const here = (name: Current) => (current === name ? "page" : undefined);
 ---
 
 <header class="mast gut">
@@ -23,11 +25,16 @@ const here = (name: string) => (current === name ? "page" : undefined);
       <a href="/" aria-current={here("today")}>
         Today
       </a>
-      <a href="/threads/" aria-current={here("threads")}>
-        Threads
+      {logHref && (
+        <a href={logHref} aria-current={here("log")}>
+          Today’s log
+        </a>
+      )}
+      <a href="/questions/" aria-current={here("questions")}>
+        Ongoing questions
       </a>
-      <a href="/drawers/" aria-current={here("drawers")}>
-        Drawers
+      <a href="/editions/" aria-current={here("editions")}>
+        Past editions
       </a>
       <button class="btn theme" type="button" data-theme-toggle hidden>
         Theme: system

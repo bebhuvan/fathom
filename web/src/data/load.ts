@@ -5,7 +5,14 @@ import { join, resolve } from "node:path";
 import type { z } from "astro/zod";
 import { site } from "../site.config.ts";
 import { buildCollection, type Collection, type EditionInput } from "./collection.ts";
-import { editionFile, fieldGuidesFile, needsEyeFile, networkFile, streamFile, threadsFile } from "./schema.ts";
+import {
+  editionFile,
+  fieldGuidesFile,
+  needsEyeFile,
+  networkFile,
+  streamFile,
+  threadsFile,
+} from "./schema.ts";
 
 async function readJson<T extends z.ZodType>(path: string, schema: T): Promise<z.infer<T>> {
   const text = await readFile(path, "utf8");
@@ -51,6 +58,9 @@ export async function loadCollection(dataDir: string): Promise<Collection> {
     needsEye: await readJson(join(dir, "needs_eye_queue.json"), needsEyeFile),
     stream: await readJson(join(dir, "stream.json"), streamFile),
   });
+  for (const warning of collection.warnings) {
+    console.warn(`[fathom] fix in the pipeline: ${warning}`);
+  }
   for (const note of collection.quarantine) {
     console.warn(`[fathom] left out of the site: ${note.where}: ${note.what} (${note.why})`);
   }

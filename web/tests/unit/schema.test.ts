@@ -28,6 +28,7 @@ test("the pipeline's current output loads into a collection", async () => {
   const raw = JSON.parse(await readFile(`${dir}latest_edition.json`, "utf8")) as { edition_slug: string };
   const collection = await loadCollection(dir);
   assert.equal(collection.latest.slug, raw.edition_slug);
-  assert.ok(collection.objects.length > 0, "the latest drawer has objects");
-  assert.ok(collection.threads.length > 0, "there are threads");
+  assert.ok(collection.stories.length > 0, "the latest edition has stories");
+  assert.ok(collection.questions.length > 0, "there are ongoing questions");
+  assert.ok((collection.latest.log ?? []).length > 0, "the latest edition has a log");
 });

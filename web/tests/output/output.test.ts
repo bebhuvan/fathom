@@ -25,11 +25,12 @@ const pages = await Promise.all(
   htmlFiles.map(async (f) => ({ file: relative(DIST, f), html: await readFile(f, "utf8") })),
 );
 
-test("the build produced the home, object and thread pages", () => {
+test("the build produced the home, story, question and log pages", () => {
   const names = pages.map((p) => p.file);
   assert.ok(names.includes("index.html"));
-  assert.ok(names.some((n) => n.startsWith("objects/")));
-  assert.ok(names.some((n) => n.startsWith("threads/") && n !== "threads/index.html"));
+  assert.ok(names.some((n) => n.startsWith("stories/")));
+  assert.ok(names.some((n) => n.startsWith("questions/") && n !== "questions/index.html"));
+  assert.ok(names.some((n) => /^editions\/\d{3}\/log\/index\.html$/.test(n)));
 });
 
 for (const { file, html } of pages) {
@@ -72,14 +73,14 @@ for (const { file, html } of pages) {
   });
 }
 
-test("objects are NewsArticle with their sources cited", () => {
-  const object = pages.find((p) => p.file.startsWith("objects/"));
-  if (object === undefined) throw new Error("no object page");
+test("stories are NewsArticle with their sources cited", () => {
+  const object = pages.find((p) => p.file.startsWith("stories/"));
+  if (object === undefined) throw new Error("no story page");
   const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(object.html)?.[1] ?? "{}";
   const data = JSON.parse(block) as { "@type": string; citation: unknown[]; identifier: string };
   assert.equal(data["@type"], "NewsArticle");
   assert.ok(data.citation.length > 0);
-  assert.match(data.identifier, /^[A-Z]{2}·\d{3}·\d{2}$/);
+  assert.match(data.identifier, /^[A-Z]{2}-\d{3}-\d{2}$/);
 });
 
 test("the security headers file sets a strict policy", async () => {
@@ -116,9 +117,9 @@ test("the sitemap lists every indexable page", async () => {
   }
 });
 
-test("the feed has one entry per object page, and robots.txt points to the sitemap", async () => {
+test("the feed has one entry per story page, and robots.txt points to the sitemap", async () => {
   const feed = await readFile(join(DIST, "feed.xml"), "utf8");
-  const objects = pages.filter((p) => p.file.startsWith("objects/")).length;
+  const objects = pages.filter((p) => p.file.startsWith("stories/")).length;
   assert.equal((feed.match(/<entry>/g) ?? []).length, Math.min(objects, 50));
   const robots = await readFile(join(DIST, "robots.txt"), "utf8");
   assert.match(robots, /Sitemap: https?:\/\/.+\/sitemap\.xml/);
@@ -136,4 +137,33 @@ test("the app manifest and icons exist for installing on Android and iOS", async
   await stat(join(DIST, "icons/apple-touch-icon.png"));
   await stat(join(DIST, "sw.js"));
   await stat(join(DIST, "offline/index.html"));
+});
+
+// The plain-language rule (docs/plain-language.md): our own labels (titles, section headings,
+// tabs, navigation, status lights, small labels) must not use the retired museum vocabulary. Text
+// from the pipeline (headlines, quotes) is not checked, since a real headline may use these words.
+const RETIRED = [
+  /\bdrawer/i,
+  /\baccession/i,
+  /\btripwire/i,
+  /\btripped\b/i,
+  /\bstrained\b/i,
+  /\bholding\b/i,
+  /\bcolophon/i,
+  /\bthread/i,
+  /\bobject\b/i,
+  /\brare item/i,
+  /\bopening line/i,
+];
+const LABELS =
+  /<(title|h2|nav|button)\b[^>]*>([\s\S]*?)<\/\1>|<[^>]+class="(?:lab|tab|state[^"]*|lamp[^"]*|seal[^"]*|go|chip[^"]*|no)"[^>]*>([\s\S]*?)<\//g;
+test("our labels use plain words, not the retired museum vocabulary", () => {
+  for (const { file, html } of pages) {
+    for (const m of html.matchAll(LABELS)) {
+      const text = (m[2] ?? m[3] ?? "").replace(/<[^>]+>/g, " ");
+      for (const word of RETIRED) {
+        assert.doesNotMatch(text, word, `${file}: label "${text.trim().slice(0, 80)}"`);
+      }
+    }
+  }
 });

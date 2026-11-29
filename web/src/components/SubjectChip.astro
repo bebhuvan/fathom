@@ -1,0 +1,11 @@
+---
+import type { ClassCode } from "../data/schema.ts";
+import { subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  code: ClassCode | null;
+}
+const { code } = Astro.props;
+---
+
+<span class={`chip ${subjectTone(code)}`}>{subjectName(code)}</span>

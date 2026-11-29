@@ -1,0 +1,59 @@
+---
+// Tests: for each story, what would prove it wrong, what we're checking, and whether it still holds.
+import type { TripwireStatus } from "../data/schema.ts";
+import { formatDay, testNote, testStates } from "./vocabulary.ts";
+
+export interface Test {
+  status: TripwireStatus;
+  note: string;
+  condition: string;
+  checking: string;
+  story?: { label: string; href: string | null } | undefined;
+  lastChecked?: string | undefined;
+}
+interface Props {
+  tests: Test[];
+}
+const { tests } = Astro.props;
+---
+
+<ul class="test-list">
+  {tests.map((t) => {
+    const st = testStates[t.status];
+    return (
+      <li>
+        <div>
+          <span class={`lamp ${st.tone}`}>
+            <i />
+            {st.label}
+          </span>
+        </div>
+        <div>
+          <h3>{t.condition}</h3>
+          <dl class="meta">
+            <dt>Checking</dt>
+            <dd>{t.checking}</dd>
+            {t.note !== "" && (
+              <>
+                <dt>Status</dt>
+                <dd>{testNote(t.note)}</dd>
+              </>
+            )}
+            {t.lastChecked && (
+              <>
+                <dt>Checked</dt>
+                <dd>{formatDay(t.lastChecked)}</dd>
+              </>
+            )}
+            {t.story && (
+              <>
+                <dt>Story</dt>
+                <dd>{t.story.href ? <a href={t.story.href}>{t.story.label}</a> : t.story.label}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+      </li>
+    );
+  })}
+</ul>

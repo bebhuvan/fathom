@@ -1,12 +1,12 @@
 ---
-// Index tabs down the right edge (a sideways strip on phones), linking to the page's sheets.
+// Index tabs down the right edge (a sideways strip on phones), linking to the page's sections.
 interface Props {
   tabs: Array<{ href: string; code: string; label: string }>;
 }
 const { tabs } = Astro.props;
 ---
 
-<nav class="binder" aria-label="On this page">
+<nav class="tabs" aria-label="On this page">
   {tabs.map((t) => (
     <a class="tab" href={t.href}>
       <b>{t.code}</b>

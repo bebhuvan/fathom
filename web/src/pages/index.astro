@@ -1,43 +1,48 @@
 ---
-// The front door: today's drawer. Who we are and today's objects in one sentence, then the drawer.
+// The front page: today's edition. Who we are and today's stories in one line, then the edition.
 import Page from "../layouts/Page.astro";
-import Binder from "../components/Binder.astro";
-import DrawerSheets from "../components/DrawerSheets.astro";
-import SheetHeader from "../components/SheetHeader.astro";
-import ThreadList from "../components/ThreadList.astro";
+import SectionTabs from "../components/SectionTabs.astro";
+import EditionSections from "../components/EditionSections.astro";
+import MoreToExplore from "../components/MoreToExplore.astro";
 import { getCollection } from "../data/load.ts";
 import { websiteGraph } from "../data/structured.ts";
-import { classTone, formatLongDay, provenance, provenanceOrder } from "../components/vocabulary.ts";
+import {
+  count,
+  editionName,
+  formatLongDay,
+  sourceKinds,
+  sourceKindOrder,
+  subjectTone,
+} from "../components/vocabulary.ts";
 import { site } from "../site.config.ts";
 
 const collection = await getCollection();
-const drawer = collection.latest;
-const recentThreads = [...collection.threads]
-  .sort((a, b) => b.thread.updated_at.localeCompare(a.thread.updated_at))
-  .slice(0, 6);
-const tabs = [
-  { href: "#s-today", code: "01", label: "Today" },
-  { href: "#s-drawer", code: "02", label: "Drawer" },
-  { href: "#s-wires", code: "03", label: "Tripwires" },
-  ...(drawer.rare.length > 0 ? [{ href: "#s-rare", code: "04", label: "Rare items" }] : []),
-  ...(drawer.lines.length > 0 ? [{ href: "#s-lines", code: "05", label: "Opening lines" }] : []),
-  { href: "#s-made", code: "06", label: "How it was made" },
-  { href: "#s-threads", code: "07", label: "Threads" },
+const edition = collection.latest;
+const sections: Array<[string, string]> = [
+  ["#s-today", "Today"],
+  ["#s-stories", "Stories"],
+  ["#s-tests", "Tests"],
+  ["#s-more", "More"],
+  ...(edition.research.length > 0 ? [["#s-research", "Research"] as [string, string]] : []),
+  ...(edition.longReads.length > 0 ? [["#s-reads", "Long reads"] as [string, string]] : []),
+  ["#s-made", "How it was made"],
 ];
+const tabs = sections.map(([href, label], i) => ({ href, label, code: String(i + 1).padStart(2, "0") }));
 ---
 
-<Page description={site.description} path="/" jsonLd={websiteGraph(drawer)} current="today">
+<Page description={site.description} path="/" jsonLd={websiteGraph(edition)} current="today">
   <div class="gut">
     <div class="wrap file">
       <main class="paper" id="main">
-        <div class="sheets">
-          <section class="sheet front" id="s-today" aria-labelledby="h-today">
+        <div class="sections">
+          <section class="section front" id="s-today" aria-labelledby="h-today">
             <div class="dateline">
               <span class="mono">
-                <b>Drawer {drawer.code}</b> · opened {formatLongDay(drawer.date)}
+                <b>{editionName(edition.number)}</b> · {formatLongDay(edition.date)}
               </span>
               <span class="mono">
-                {drawer.objects.length} accessioned · {drawer.withdrawn.length} withdrawn
+                {count(edition.stories.length, "story", "stories")} published · {edition.pulled.length} pulled
+                before publishing
               </span>
             </div>
             <div class="row ident">
@@ -47,35 +52,34 @@ const tabs = [
               <div>
                 <h1 id="h-today">
                   {site.name} reads the <span class="w inst">primary record</span> and the best{" "}
-                  <span class="w ind">independent writers</span> on India and the world, keeps every story as
-                  a thread with a memory, and says in advance <em>what would prove us wrong</em>.
+                  <span class="w ind">independent writers</span> on India and the world, follows every story
+                  as an ongoing question, and says in advance <em>what would prove us wrong</em>.
                 </h1>
                 <ul class="creed">
-                  {provenanceOrder.map((k) => (
-                    <li class={provenance[k].wash}>
+                  {sourceKindOrder.map((k) => (
+                    <li class={sourceKinds[k].wash}>
                       <span class="g" aria-hidden="true">
-                        {provenance[k].glyph}
+                        {sourceKinds[k].glyph}
                       </span>
-                      {provenance[k].plural}
+                      {sourceKinds[k].plural}
                     </li>
                   ))}
                   <li>every source named, linked and credited</li>
                 </ul>
               </div>
             </div>
-            {drawer.objects.length > 0 && (
+            {edition.stories.length > 0 && (
               <div class="row sentence">
                 <div class="mlab hide-narrow">
-                  <span class="lab">Today’s objects</span>
+                  <span class="lab">Today’s stories</span>
                 </div>
                 <p>
-                  {drawer.objects.map((o, i) => (
+                  {edition.stories.map((s, i) => (
                     <>
                       {i > 0 && <span class="sep"> / </span>}
-                      <a class={classTone(o.sounding.catalogue_class)} href={`/objects/${o.id}/`}>
-                        {o.sounding.headline}
+                      <a class={subjectTone(s.sounding.catalogue_class)} href={`/stories/${s.id}/`}>
+                        {s.sounding.headline}
                       </a>
-                      <sup class={classTone(o.sounding.catalogue_class)}>{o.sounding.accession_id}</sup>
                     </>
                   ))}
                 </p>
@@ -83,25 +87,12 @@ const tabs = [
             )}
           </section>
 
-          <DrawerSheets drawer={drawer} classes={collection.classes} firstNo={2} />
-
-          <section class="sheet" id="s-threads" aria-labelledby="h-threads">
-            <SheetHeader no="07" title="Threads we follow" id="h-threads" count={collection.threads.length}>
-              <p>
-                The questions we keep open over months. Each one gathers the objects, readings and tripwires
-                that bear on it. These moved most recently.
-              </p>
-            </SheetHeader>
-            <ThreadList threads={recentThreads} />
-            <p class="more">
-              <a class="go" href="/threads/">
-                All {collection.threads.length} threads
-              </a>
-            </p>
-          </section>
+          <EditionSections edition={edition} firstNo={2} hasAfterTests>
+            <MoreToExplore slot="after-tests" collection={collection} no="04" />
+          </EditionSections>
         </div>
       </main>
-      <Binder tabs={tabs} />
+      <SectionTabs tabs={tabs} />
     </div>
   </div>
 </Page>

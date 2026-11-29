@@ -1,0 +1,47 @@
+---
+import Page from "../../layouts/Page.astro";
+import { getCollection } from "../../data/load.ts";
+import { count, editionName, formatLongDay } from "../../components/vocabulary.ts";
+
+const collection = await getCollection();
+---
+
+<Page
+  title="Past editions"
+  description="Every edition, numbered for good, with its stories, overlooked research and long reads."
+  path="/editions/"
+  current="editions"
+>
+  <div class="gut">
+    <div class="wrap file solo">
+      <main class="paper" id="main">
+        <header class="section-h">
+          <span class="no" aria-hidden="true">
+            {collection.editions.length}
+          </span>
+          <h1 class="h1-section">Past editions</h1>
+          <p>One edition a day, each with a permanent number. Stories keep their address for good.</p>
+        </header>
+        <ul class="qlist">
+          {collection.editions.map((e) => (
+            <li>
+              <a href={`/editions/${e.code}/`} class="c-none">
+                <span>
+                  <b>{editionName(e.number)}</b>
+                  <span class="mono">{formatLongDay(e.date)}</span>
+                </span>
+                <span class="right">
+                  <span class="mono">
+                    {count(e.stories.length, "story", "stories")} ·{" "}
+                    {count(e.research.length, "research item", "research items")} ·{" "}
+                    {count(e.longReads.length, "long read", "long reads")}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </div>
+  </div>
+</Page>

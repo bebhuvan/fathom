@@ -96,7 +96,7 @@ ul {
   color: var(--ink);
   font-weight: 500;
 }
-.acc {
+.ref-code {
   font: 500 12px/16px var(--f-util);
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -268,11 +268,11 @@ html[data-offline-saved] .offline {
   position: relative;
   z-index: 1;
 }
-.sheets {
+.sections {
   display: grid;
   gap: var(--s10);
 }
-.binder {
+.tabs {
   position: sticky;
   top: calc(env(safe-area-inset-top, 0px) + var(--s5));
   display: grid;
@@ -304,11 +304,11 @@ html[data-offline-saved] .offline {
 .tab:hover {
   margin-right: 0;
 }
-.sheet {
+.section {
   scroll-margin-top: var(--s6);
   min-width: 0;
 }
-.sheet-h {
+.section-h {
   display: grid;
   grid-template-columns: var(--margin) minmax(0, 1fr);
   gap: var(--s2) var(--s7);
@@ -316,24 +316,24 @@ html[data-offline-saved] .offline {
   padding-top: var(--s4);
   margin-bottom: var(--s7);
 }
-.sheet-h .no {
+.section-h .no {
   font: 300 40px/1 var(--f-disp);
   letter-spacing: -0.03em;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
-.sheet-h h2 {
+.section-h h2 {
   font: 600 40px/48px var(--f-disp);
   letter-spacing: -0.025em;
 }
-.sheet-h h2 small {
+.section-h h2 small {
   font: 400 14px/1 var(--f-util);
   letter-spacing: 0;
   color: var(--mute);
   margin-left: var(--s3);
   vertical-align: 0.5em;
 }
-.sheet-h p {
+.section-h p {
   grid-column: 2;
   color: var(--mute);
   max-width: 62ch;
@@ -398,7 +398,7 @@ html[data-offline-saved] .offline {
   .file {
     grid-template-columns: 1fr;
   }
-  .binder {
+  .tabs {
     position: sticky;
     top: 0;
     z-index: 5;
@@ -421,11 +421,11 @@ html[data-offline-saved] .offline {
   .tab:hover {
     margin: 0;
   }
-  .sheet-h,
+  .section-h,
   .row {
     grid-template-columns: 1fr;
   }
-  .sheet-h p {
+  .section-h p {
     grid-column: auto;
   }
   .mlab.hide-narrow {
@@ -441,14 +441,14 @@ html[data-offline-saved] .offline {
     padding: var(--s6) var(--s4) var(--s8);
     border-inline: 0;
   }
-  .sheets {
+  .sections {
     gap: var(--s9);
   }
-  .sheet-h h2 {
+  .section-h h2 {
     font-size: 32px;
     line-height: 38px;
   }
-  .sheet-h .no {
+  .section-h .no {
     font-size: 24px;
   }
 }
@@ -456,7 +456,7 @@ html[data-offline-saved] .offline {
   body {
     background: #fff;
   }
-  .binder,
+  .tabs,
   .nav,
   .theme,
   .offline,
@@ -470,7 +470,7 @@ html[data-offline-saved] .offline {
     border: 0;
     padding: 0;
   }
-  .sheet {
+  .section {
     break-inside: avoid-page;
   }
 }

@@ -71,7 +71,6 @@ export function edition(over: Partial<EditionFile> = {}, soundings: Sounding[] =
     catalogue: {
       drawer_no: 1,
       drawer_code: "001",
-      classes: {},
       deaccessioned: [
         { accession_id: "AI·001·X1", packet_id: "pkt-gone", headline: "Gone", reason: "Forced" },
       ],
@@ -106,7 +105,11 @@ export function input(over: Partial<CollectionInput> = {}): CollectionInput {
     network: emptyNetwork,
     guides: { field_guides: [] },
     needsEye: { held_soundings: [{ packet_id: "pkt-held", sources: [{ item_id: "item-held" }] }] },
-    stream: { edition_slug: "edition-2026-11-28", updated_at: "2026-11-29T00:00:00Z", entries: [wireEntry()] },
+    stream: {
+      edition_slug: "edition-2026-11-28",
+      updated_at: "2026-11-29T00:00:00Z",
+      entries: [wireEntry()],
+    },
     ...over,
   };
 }

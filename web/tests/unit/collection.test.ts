@@ -1,18 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildCollection, CollectionError, objectIdFromAccession } from "../../src/data/collection.ts";
+import { buildCollection, CollectionError, storyIdFromReference } from "../../src/data/collection.ts";
 import { edition, input, sounding, thread, wireEntry } from "./fixtures.ts";
 
-test("accession numbers become stable URL segments", () => {
-  assert.equal(objectIdFromAccession("GP·001·01"), "gp-001-01");
+test("references become stable URL segments", () => {
+  assert.equal(storyIdFromReference("GP·001·01"), "gp-001-01");
 });
 
-test("a valid edition becomes one drawer with its object", () => {
+test("a valid edition becomes one edition with its story", () => {
   const c = buildCollection(input());
-  assert.equal(c.drawers.length, 1);
+  assert.equal(c.editions.length, 1);
   assert.equal(c.latest.code, "001");
-  assert.equal(c.objects[0]?.id, "gp-001-01");
-  assert.equal(c.latest.withdrawn[0]?.headline, "Gone");
+  assert.equal(c.stories[0]?.id, "gp-001-01");
+  assert.equal(c.latest.pulled[0]?.headline, "Gone");
 });
 
 test("a story that did not pass review stops the build", () => {
@@ -43,24 +43,24 @@ test("a figure stops the build until there is an honest figure renderer", () => 
   );
 });
 
-test("an accession that does not match its class or drawer stops the build", () => {
+test("a reference that does not match its subject or edition stops the build", () => {
   const bad = sounding({ accession_id: "EC·001·01" });
   assert.throws(() =>
     buildCollection(input({ editions: [{ file: edition({}, [bad]), origin: "latest", path: "x" }] })),
   );
 });
 
-test("the same accession in two drawers stops the build", () => {
+test("the same reference in two editions stops the build", () => {
   const second = edition(
     {
       edition_slug: "edition-2026-11-29",
-      catalogue: { drawer_no: 2, drawer_code: "002", classes: {}, deaccessioned: [] },
+      catalogue: { drawer_no: 2, drawer_code: "002", deaccessioned: [] },
     },
     [sounding({ drawer_no: 2, accession_id: "GP·002·01" })],
   );
   const dup = edition({
     edition_slug: "edition-2026-11-30",
-    catalogue: { drawer_no: 2, drawer_code: "002", classes: {}, deaccessioned: [] },
+    catalogue: { drawer_no: 2, drawer_code: "002", deaccessioned: [] },
   });
   assert.throws(() =>
     buildCollection(
@@ -75,11 +75,11 @@ test("the same accession in two drawers stops the build", () => {
   );
 });
 
-test("a link to a thread that does not exist stops the build", () => {
+test("a link to a question that does not exist stops the build", () => {
   const bad = sounding({ running_thread: { slug: "nowhere" } });
   assert.throws(
     () => buildCollection(input({ editions: [{ file: edition({}, [bad]), origin: "latest", path: "x" }] })),
-    /unknown thread/,
+    /unknown question/,
   );
 });
 
@@ -93,15 +93,15 @@ test("the latest file wins over an archived copy of the same edition", () => {
       ],
     }),
   );
-  assert.equal(c.objects.length, 1);
-  assert.equal(c.objects[0]?.sounding.headline, "A headline");
+  assert.equal(c.stories.length, 1);
+  assert.equal(c.stories[0]?.sounding.headline, "A headline");
 });
 
-test("drawers are newest first", () => {
+test("editions are newest first", () => {
   const second = edition(
     {
       edition_slug: "edition-2026-11-29",
-      catalogue: { drawer_no: 2, drawer_code: "002", classes: {}, deaccessioned: [] },
+      catalogue: { drawer_no: 2, drawer_code: "002", deaccessioned: [] },
     },
     [sounding({ drawer_no: 2, accession_id: "GP·002·01" })],
   );
@@ -114,7 +114,7 @@ test("drawers are newest first", () => {
     }),
   );
   assert.deepEqual(
-    c.drawers.map((d) => d.code),
+    c.editions.map((e) => e.code),
     ["002", "001"],
   );
   assert.equal(c.latest.code, "002");
@@ -122,7 +122,7 @@ test("drawers are newest first", () => {
 
 // The bug this guards against was found in the real data on 29 Nov 2026: a thread carried a node,
 // a tripwire and a "story so far" written from a story the pipeline itself had held back.
-test("material from held-back or withdrawn stories is left out of threads", () => {
+test("material from held-back or pulled stories is left out of ongoing questions", () => {
   const leaky = thread({
     story_so_far: "Written from the held story.",
     nodes: [
@@ -161,7 +161,7 @@ test("material from held-back or withdrawn stories is left out of threads", () =
     ],
   });
   const c = buildCollection(input({ threads: [leaky] }));
-  const t = c.threads[0]?.thread;
+  const t = c.questions[0]?.thread;
   assert.deepEqual(
     t?.nodes.map((n) => n.id),
     ["n-ok"],
@@ -171,7 +171,7 @@ test("material from held-back or withdrawn stories is left out of threads", () =
   assert.equal(c.quarantine.length, 3);
 });
 
-test("connections to unknown threads stop the build", () => {
+test("connections to unknown questions stop the build", () => {
   assert.throws(() =>
     buildCollection(
       input({
@@ -195,27 +195,51 @@ test("connections to unknown threads stop the build", () => {
   );
 });
 
-test("the wire is attached to its own drawer", () => {
+test("the log is attached to its own edition", () => {
   const c = buildCollection(input());
-  assert.equal(c.latest.wire?.length, 1);
+  assert.equal(c.latest.log?.length, 1);
 });
 
-test("a wire for an unknown edition stops the build", () => {
+test("a log for an unknown edition stops the build", () => {
   assert.throws(
     () =>
       buildCollection(
-        input({ stream: { edition_slug: "edition-2026-12-01", updated_at: "2026-12-01T00:00:00Z", entries: [] } }),
+        input({
+          stream: { edition_slug: "edition-2026-12-01", updated_at: "2026-12-01T00:00:00Z", entries: [] },
+        }),
       ),
     /not a known edition/,
   );
 });
 
-test("a wire entry from another drawer, or pointing to an unknown thread, stops the build", () => {
+test("a log entry from another edition, or pointing to an unknown question, stops the build", () => {
   const stream = (entry: ReturnType<typeof wireEntry>) => ({
     edition_slug: "edition-2026-11-28",
     updated_at: "2026-11-29T00:00:00Z",
     entries: [entry],
   });
   assert.throws(() => buildCollection(input({ stream: stream(wireEntry({ accession_id: "EC·002·S01" })) })));
-  assert.throws(() => buildCollection(input({ stream: stream(wireEntry({ thread_hook: { slug: "nowhere" } })) })));
+  assert.throws(() =>
+    buildCollection(input({ stream: stream(wireEntry({ thread_hook: { slug: "nowhere" } })) })),
+  );
+});
+
+// Found in the real data on 29 Nov 2026: a source title decoded twice ("Seekersâ€™").
+test("garbled text is reported, not hidden or changed", () => {
+  const c = buildCollection(
+    input({
+      stream: {
+        edition_slug: "edition-2026-11-28",
+        updated_at: "2026-11-29T00:00:00Z",
+        entries: [
+          wireEntry({
+            lead_link: { ...wireEntry().lead_link, title: "Job Seekers\u00e2\u20ac\u2122 Beliefs" },
+          }),
+        ],
+      },
+    }),
+  );
+  assert.equal(c.warnings.length, 1);
+  assert.match(c.warnings[0] ?? "", /EC·001·S01 source title/);
+  assert.equal(c.latest.log?.[0]?.lead_link.title, "Job Seekers\u00e2\u20ac\u2122 Beliefs");
 });

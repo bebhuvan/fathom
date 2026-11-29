@@ -1,11 +1,16 @@
-// Turns the validated pipeline files into the collection the pages render: drawers (editions),
-// objects (stories), threads and their connections. Pure: values in, values out, no file access.
+// Turns the validated pipeline files into what the pages show: editions, stories, ongoing
+// questions and their connections. Pure: values in, values out, no file access.
+//
+// Words: schema.ts keeps the pipeline's own field names (sounding, thread, tripwire, drawer,
+// unheard, opening_lines) because they describe its files. From here on the site uses the words
+// readers see (docs/plain-language.md): edition, story, ongoing question, test, overlooked research,
+// long read, pulled, today's log.
 //
 // Two kinds of bad data are handled differently:
 // - Breaks a promise we make to readers (an unverified quote, a story that was not passed as READY,
-//   a figure we cannot draw honestly, a link to a thread that does not exist): stop the build.
-// - Material that came from a story the pipeline itself held back or withdrew, but leaked into a
-//   thread: leave it out and record it in `quarantine`, which the build prints.
+//   a figure we cannot draw honestly, a link to a question that does not exist): stop the build.
+// - Material from a story the pipeline itself held back or pulled, which leaked into an ongoing
+//   question: leave it out and record it in `quarantine`, which the build prints.
 import type {
   ClassCode,
   EditionFile,
@@ -33,40 +38,42 @@ export interface CollectionInput {
   network: NetworkFile;
   guides: FieldGuidesFile;
   needsEye: NeedsEyeFile;
-  /** The wire for one edition (the pipeline keeps only the latest edition's). */
+  /** Today's log for one edition (the pipeline keeps only the latest edition's). */
   stream: StreamFile;
 }
 
-export interface DrawerRef {
-  no: number;
+export interface EditionRef {
+  /** 1, 2, 3 … */
+  number: number;
+  /** Three digits, as in addresses: 001. */
   code: string;
   slug: string;
   /** When the pipeline generated the edition (ISO). */
   date: string;
 }
 
-export interface CatalogueObject {
-  /** URL segment, from the permanent accession number: GP·001·01 → gp-001-01. */
+export interface Story {
+  /** URL segment, from the permanent reference: GP·001·01 → gp-001-01. */
   id: string;
   sounding: Sounding;
-  drawer: DrawerRef;
-  threadSlug: string | null;
+  edition: EditionRef;
+  questionSlug: string | null;
 }
 
-export interface Withdrawn {
-  accessionId: string;
+export interface Pulled {
+  reference: string;
   headline: string;
   reason: string;
 }
 
-export interface Drawer extends DrawerRef {
-  objects: CatalogueObject[];
-  rare: Unheard[];
-  lines: OpeningLine[];
-  withdrawn: Withdrawn[];
-  telemetry: EditionFile["telemetry"];
-  /** Every item that moved for this edition; null when the pipeline no longer has it. */
-  wire: StreamEntry[] | null;
+export interface Edition extends EditionRef {
+  stories: Story[];
+  research: Unheard[];
+  longReads: OpeningLine[];
+  pulled: Pulled[];
+  counts: EditionFile["telemetry"];
+  /** Everything that came in for this edition, one line each; null when the pipeline no longer has it. */
+  log: StreamEntry[] | null;
 }
 
 export interface Connection {
@@ -78,19 +85,18 @@ export interface Connection {
   receipts: NetworkFile["edges"][number]["receipts"];
 }
 
-export interface ThreadEntry {
-  thread: Thread;
-  classCode: ClassCode | null;
-  guide: { slug: string; title: string; subtitle: string } | null;
-  objects: CatalogueObject[];
-  connections: Connection[];
+export interface Topic {
+  slug: string;
+  title: string;
+  subtitle: string;
 }
 
-export interface ClassInfo {
-  code: ClassCode;
-  slug: string;
-  name: string;
-  description: string;
+export interface Question {
+  thread: Thread;
+  subject: ClassCode | null;
+  topic: Topic | null;
+  stories: Story[];
+  connections: Connection[];
 }
 
 export interface QuarantineNote {
@@ -100,22 +106,53 @@ export interface QuarantineNote {
 }
 
 export interface Collection {
+  /** Problems worth fixing in the pipeline that do not stop publishing (printed by the build). */
+  warnings: string[];
   /** Newest first. */
-  drawers: Drawer[];
-  latest: Drawer;
-  objects: CatalogueObject[];
-  threads: ThreadEntry[];
-  classes: ClassInfo[];
-  guides: FieldGuidesFile["field_guides"];
+  editions: Edition[];
+  latest: Edition;
+  stories: Story[];
+  questions: Question[];
+  topics: Topic[];
   quarantine: QuarantineNote[];
+}
+
+/** Text that was decoded twice (UTF-8 read as Latin-1) shows up as â€™ or Ã©. */
+const GARBLED = /â€|Ã[\u0080-\u00bf]|Â[\u00a0-\u00bf]/;
+
+export function findGarbledText(stream: StreamFile, editions: EditionFile[]): string[] {
+  const found: string[] = [];
+  const check = (where: string, text: string) => {
+    if (GARBLED.test(text)) found.push(`garbled characters in ${where}: "${text.slice(0, 80)}"`);
+  };
+  for (const e of stream.entries) {
+    check(`log ${e.accession_id} line`, e.delta_line);
+    check(`log ${e.accession_id} source title`, e.lead_link.title);
+    for (const r of e.related_links) check(`log ${e.accession_id} source title`, r.title);
+  }
+  for (const file of editions) {
+    for (const s of file.soundings) {
+      for (const [field, text] of [
+        ["headline", s.headline],
+        ["claim", s.claim],
+        ["mechanism", s.mechanism],
+        ...s.receipts.map((r) => ["quote", r.quote] as const),
+        ...s.sources.map((src) => ["source title", src.title] as const),
+      ] as const) {
+        check(`story ${s.accession_id} ${field}`, text);
+      }
+    }
+  }
+  return found;
 }
 
 export class CollectionError extends Error {
   override name = "CollectionError";
 }
 
-export function objectIdFromAccession(accession: string): string {
-  return accession.toLowerCase().replaceAll("·", "-");
+/** The permanent reference GP·001·01 becomes the address segment gp-001-01. */
+export function storyIdFromReference(reference: string): string {
+  return reference.toLowerCase().replaceAll("·", "-");
 }
 
 function pickEditions(inputs: EditionInput[]): EditionInput[] {
@@ -132,7 +169,7 @@ function pickEditions(inputs: EditionInput[]): EditionInput[] {
   return [...bySlug.values()];
 }
 
-function checkSounding(sounding: Sounding, edition: EditionFile, path: string): void {
+function checkStory(sounding: Sounding, edition: EditionFile, path: string): void {
   const where = `${path}: ${sounding.accession_id}`;
   if (sounding.editorial_status !== "READY") {
     throw new CollectionError(
@@ -151,15 +188,15 @@ function checkSounding(sounding: Sounding, edition: EditionFile, path: string): 
       `${where} carries a figure, and the site has no figure renderer yet. Build one (numbers only from the quotes) before publishing.`,
     );
   }
-  const [cls, drawerCode] = sounding.accession_id.split("·");
-  if (cls !== sounding.catalogue_class || drawerCode !== edition.catalogue.drawer_code) {
+  const [subject, editionCode] = sounding.accession_id.split("·");
+  if (subject !== sounding.catalogue_class || editionCode !== edition.catalogue.drawer_code) {
     throw new CollectionError(
-      `${where} does not match its class ${sounding.catalogue_class} and drawer ${edition.catalogue.drawer_code}`,
+      `${where} does not match its subject ${sounding.catalogue_class} and edition ${edition.catalogue.drawer_code}`,
     );
   }
   if (sounding.drawer_no !== edition.catalogue.drawer_no) {
     throw new CollectionError(
-      `${where} says drawer ${sounding.drawer_no}, its edition is ${edition.catalogue.drawer_no}`,
+      `${where} says edition ${sounding.drawer_no}, but it is in edition ${edition.catalogue.drawer_no}`,
     );
   }
 }
@@ -177,30 +214,30 @@ function heldMaterial(editions: EditionInput[], needsEye: NeedsEyeFile) {
   return { packetIds, itemIds };
 }
 
-function cleanThread(
+function cleanQuestion(
   thread: Thread,
   held: { packetIds: Set<string>; itemIds: Set<string> },
   quarantine: QuarantineNote[],
 ): Thread {
-  const where = `thread ${thread.slug}`;
+  const where = `question ${thread.slug}`;
   const nodes = thread.nodes.filter((node) => {
     const leaked = node.source_item_ids.some((id) => held.itemIds.has(id));
     if (leaked) {
       quarantine.push({
         where,
-        what: `node ${node.id} (${node.transition_type}: ${node.headline})`,
+        what: `timeline entry ${node.id} (${node.transition_type}: ${node.headline})`,
         why: "its sources belong to a story the pipeline held back",
       });
     }
     return !leaked;
   });
-  const tripwires = thread.tripwires.filter((wire) => {
+  const tests = thread.tripwires.filter((wire) => {
     const leaked = held.packetIds.has(wire.packet_id);
     if (leaked) {
       quarantine.push({
         where,
-        what: `tripwire ${wire.id} (${wire.claim_headline})`,
-        why: "it was set by a story the pipeline held back or withdrew",
+        what: `test ${wire.id} (${wire.claim_headline})`,
+        why: "it was set by a story the pipeline held back or pulled",
       });
     }
     return !leaked;
@@ -211,104 +248,108 @@ function cleanThread(
     quarantine.push({
       where,
       what: "story so far",
-      why: "it was written from a node that was left out, so it cannot be trusted",
+      why: "it was written from a timeline entry that was left out, so it cannot be trusted",
     });
     storySoFar = "";
   }
-  return { ...thread, nodes, tripwires, story_so_far: storySoFar };
+  return { ...thread, nodes, tripwires: tests, story_so_far: storySoFar };
 }
 
 export function buildCollection(input: CollectionInput): Collection {
-  const editions = pickEditions(input.editions);
-  if (editions.length === 0) throw new CollectionError("No editions found");
+  const files = pickEditions(input.editions);
+  if (files.length === 0) throw new CollectionError("No editions found");
 
   const quarantine: QuarantineNote[] = [];
-  const held = heldMaterial(editions, input.needsEye);
-  const threadSlugs = new Set(input.threads.map((t) => t.slug));
-  if (threadSlugs.size !== input.threads.length) throw new CollectionError("Two threads share a slug");
+  const held = heldMaterial(files, input.needsEye);
+  const questionSlugs = new Set(input.threads.map((t) => t.slug));
+  if (questionSlugs.size !== input.threads.length) throw new CollectionError("Two questions share a slug");
 
-  const drawerNos = new Map<number, string>();
-  const accessions = new Set<string>();
-  const drawers: Drawer[] = editions.map(({ file, path }) => {
-    const no = file.catalogue.drawer_no;
-    const clash = drawerNos.get(no);
+  const numbers = new Map<number, string>();
+  const references = new Set<string>();
+  const editions: Edition[] = files.map(({ file, path }) => {
+    const number = file.catalogue.drawer_no;
+    const clash = numbers.get(number);
     if (clash !== undefined) {
-      throw new CollectionError(`Drawer ${no} is claimed by both ${clash} and ${file.edition_slug}`);
+      throw new CollectionError(`Edition ${number} is claimed by both ${clash} and ${file.edition_slug}`);
     }
-    drawerNos.set(no, file.edition_slug);
-    const ref: DrawerRef = {
-      no,
+    numbers.set(number, file.edition_slug);
+    const ref: EditionRef = {
+      number,
       code: file.catalogue.drawer_code,
       slug: file.edition_slug,
       date: file.generated_at,
     };
-    const objects = file.soundings.map((sounding): CatalogueObject => {
-      checkSounding(sounding, file, path);
-      if (accessions.has(sounding.accession_id)) {
+    const stories = file.soundings.map((sounding): Story => {
+      checkStory(sounding, file, path);
+      if (references.has(sounding.accession_id)) {
         throw new CollectionError(
-          `Accession ${sounding.accession_id} is used twice; accession numbers are permanent`,
+          `Reference ${sounding.accession_id} is used twice; references are permanent`,
         );
       }
-      accessions.add(sounding.accession_id);
-      const threadSlug = sounding.running_thread?.slug ?? null;
-      if (threadSlug !== null && !threadSlugs.has(threadSlug)) {
-        throw new CollectionError(`${sounding.accession_id} points to unknown thread ${threadSlug}`);
+      references.add(sounding.accession_id);
+      const questionSlug = sounding.running_thread?.slug ?? null;
+      if (questionSlug !== null && !questionSlugs.has(questionSlug)) {
+        throw new CollectionError(`${sounding.accession_id} points to unknown question ${questionSlug}`);
       }
-      return { id: objectIdFromAccession(sounding.accession_id), sounding, drawer: ref, threadSlug };
+      return { id: storyIdFromReference(sounding.accession_id), sounding, edition: ref, questionSlug };
     });
     return {
       ...ref,
-      objects,
-      rare: file.unheard,
-      lines: file.opening_lines,
-      withdrawn: file.catalogue.deaccessioned.map((gone) => ({
-        accessionId: gone.accession_id,
+      stories,
+      research: file.unheard,
+      longReads: file.opening_lines,
+      pulled: file.catalogue.deaccessioned.map((gone) => ({
+        reference: gone.accession_id,
         headline: gone.headline,
         reason: gone.reason,
       })),
-      telemetry: file.telemetry,
-      wire: null as StreamEntry[] | null,
+      counts: file.telemetry,
+      log: null as StreamEntry[] | null,
     };
   });
-  drawers.sort((a, b) => b.no - a.no);
+  editions.sort((a, b) => b.number - a.number);
 
-  const wireDrawer = drawers.find((d) => d.slug === input.stream.edition_slug);
-  if (wireDrawer === undefined) {
-    throw new CollectionError(`stream.json is for ${input.stream.edition_slug}, which is not a known edition`);
+  const logEdition = editions.find((e) => e.slug === input.stream.edition_slug);
+  if (logEdition === undefined) {
+    throw new CollectionError(
+      `stream.json is for ${input.stream.edition_slug}, which is not a known edition`,
+    );
   }
-  const wireIds = new Set<string>();
+  const logIds = new Set<string>();
   for (const entry of input.stream.entries) {
-    if (wireIds.has(entry.accession_id)) throw new CollectionError(`Wire entry ${entry.accession_id} appears twice`);
-    wireIds.add(entry.accession_id);
-    if (entry.accession_id.split("·")[1] !== wireDrawer.code) {
-      throw new CollectionError(`Wire entry ${entry.accession_id} is not from drawer ${wireDrawer.code}`);
+    if (logIds.has(entry.accession_id)) {
+      throw new CollectionError(`Log entry ${entry.accession_id} appears twice`);
+    }
+    logIds.add(entry.accession_id);
+    if (entry.accession_id.split("·")[1] !== logEdition.code) {
+      throw new CollectionError(`Log entry ${entry.accession_id} is not from edition ${logEdition.code}`);
     }
     const hook = entry.thread_hook?.slug;
-    if (hook !== undefined && !threadSlugs.has(hook)) {
-      throw new CollectionError(`Wire entry ${entry.accession_id} points to unknown thread ${hook}`);
+    if (hook !== undefined && !questionSlugs.has(hook)) {
+      throw new CollectionError(`Log entry ${entry.accession_id} points to unknown question ${hook}`);
     }
   }
-  wireDrawer.wire = input.stream.entries;
-  const latest = drawers[0];
-  if (latest === undefined) throw new CollectionError("No drawers");
+  logEdition.log = input.stream.entries;
+  const latest = editions[0];
+  if (latest === undefined) throw new CollectionError("No editions");
 
-  const latestEdition = editions.find((e) => e.file.edition_slug === latest.slug);
-  const classes: ClassInfo[] = Object.values(latestEdition?.file.catalogue.classes ?? {}).filter(
-    (c): c is ClassInfo => c !== undefined,
-  );
-
-  const objects = drawers.flatMap((d) => d.objects);
-  const classBySlug = new Map(input.network.nodes.map((n) => [n.slug, n.catalogue_class]));
-  const guideBySlug = new Map(input.guides.field_guides.map((g) => [g.slug, g]));
+  const stories = editions.flatMap((e) => e.stories);
+  const subjectBySlug = new Map(input.network.nodes.map((n) => [n.slug, n.catalogue_class]));
+  const topics: Topic[] = input.guides.field_guides.map((g) => ({
+    slug: g.slug,
+    title: g.title,
+    subtitle: g.subtitle,
+  }));
+  const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
 
   for (const edge of input.network.edges) {
     for (const end of [edge.thread_a, edge.thread_b]) {
-      if (!threadSlugs.has(end)) throw new CollectionError(`Connection points to unknown thread ${end}`);
+      if (!questionSlugs.has(end)) throw new CollectionError(`Connection points to unknown question ${end}`);
     }
   }
 
-  const threads: ThreadEntry[] = input.threads.map((raw) => {
-    const thread = cleanThread(raw, held, quarantine);
+  const questions: Question[] = input.threads.map((raw) => {
+    const thread = cleanQuestion(raw, held, quarantine);
     const connections: Connection[] = input.network.edges
       .filter((e) => e.thread_a === thread.slug || e.thread_b === thread.slug)
       .map((e) => ({
@@ -319,15 +360,18 @@ export function buildCollection(input: CollectionInput): Collection {
         lastCrossed: e.last_crossed_at,
         receipts: e.receipts,
       }));
-    const guide = guideBySlug.get(thread.guide_slug);
     return {
       thread,
-      classCode: classBySlug.get(thread.slug) ?? null,
-      guide: guide ? { slug: guide.slug, title: guide.title, subtitle: guide.subtitle } : null,
-      objects: objects.filter((o) => o.threadSlug === thread.slug),
+      subject: subjectBySlug.get(thread.slug) ?? null,
+      topic: topicBySlug.get(thread.guide_slug) ?? null,
+      stories: stories.filter((s) => s.questionSlug === thread.slug),
       connections,
     };
   });
 
-  return { drawers, latest, objects, threads, classes, guides: input.guides.field_guides, quarantine };
+  const warnings = findGarbledText(
+    input.stream,
+    files.map((f) => f.file),
+  );
+  return { editions, latest, stories, questions, topics, quarantine, warnings };
 }

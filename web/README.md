@@ -40,24 +40,28 @@ Settings, all optional when building locally:
 
 The build refuses to publish anything that breaks a promise to readers, and says which file and
 record caused it: a story not marked `READY`, an unverified quote, a figure (there is no honest figure
-renderer yet), an accession number used twice or not matching its class and drawer, a link to a
-thread that does not exist, or any field of the wrong shape. Fix the data in the pipeline and build
-again. Material from held-back or withdrawn stories that leaks into a thread is left out instead, and
-the build prints a `[fathom] left out of the site:` line for each piece.
+renderer yet), a story reference used twice or not matching its subject and edition, a link to a
+question that does not exist, or any field of the wrong shape. Fix the data in the pipeline and build
+again. Material from held-back or pulled stories that leaks into an ongoing question is left out instead, and
+the build prints a `[fathom] left out of the site:` line for each piece. Garbled characters in the
+pipeline's text (for example `â€™` for an apostrophe) are printed as `[fathom] fix in the pipeline:`
+lines; the text is published as received, not silently changed.
 
 ## Pages and addresses
 
-Addresses never change once published (accession numbers are permanent):
+Addresses never change once published (story references are permanent). Words follow
+[`../docs/plain-language.md`](../docs/plain-language.md).
 
-| Address                                                | Page                                                |
-| ------------------------------------------------------ | --------------------------------------------------- |
-| `/`                                                    | Today: the latest drawer                            |
-| `/objects/gp-001-01/`                                  | One object (story), from accession number GP·001·01 |
-| `/threads/` and `/threads/<slug>/`                     | All threads; one thread                             |
-| `/drawers/` and `/drawers/001/`                        | All editions; one edition                           |
-| `/feed.xml`                                            | Atom feed of objects                                |
-| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                   |
-| `/design/`                                             | The design reference (not indexed)                  |
+| Address                                                | Page                                                                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `/`                                                    | Today: the latest edition                                                         |
+| `/stories/gp-001-01/`                                  | One story, from its reference GP-001-01 (subject, edition, story)                 |
+| `/questions/` and `/questions/<slug>/`                 | All ongoing questions; one question                                               |
+| `/editions/` and `/editions/001/`                      | Past editions; one edition                                                        |
+| `/editions/001/log/`                                   | The day's log for an edition (only for editions the pipeline still has a log for) |
+| `/feed.xml`                                            | Atom feed of stories                                                              |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                                 |
+| `/design/`                                             | The design reference (not indexed)                                                |
 
 ## Deploy
 
