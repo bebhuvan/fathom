@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom — four directions</title>
+<style>
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-400-normal-latin.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-400-italic-latin.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-500-normal-latin.woff2) format("woff2");font-weight:500 700}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-normal-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-italic-latin.woff2) format("woff2");font-style:italic;font-weight:100 900}
+@font-face{font-family:Quattro;src:url(fonts/iAWriterQuattroS-Regular.ttf)}
+@font-face{font-family:Quattro;src:url(fonts/iAWriterQuattroS-Italic.ttf);font-style:italic}
+@font-face{font-family:Quattro;src:url(fonts/iAWriterQuattroS-Bold.ttf);font-weight:700}
+@font-face{font-family:Mono;src:url(fonts/iAWriterMonoS-Regular.ttf)}
+@font-face{font-family:School;src:url(fonts/C059-Roman.otf)}
+@font-face{font-family:School;src:url(fonts/C059-Italic.otf);font-style:italic}
+
+/* the switcher chrome is not part of any direction */
+:root{--paper:#FAF8F3;--ink:#1A1714;--ink-muted:#5E574F;--ink-faint:#958D84;--rule:#DFD8CC;--accent:#9B1D4F;--mono:Mono,monospace}
+html[data-theme=dark]{--paper:#121110;--ink:#EDE7DB;--ink-muted:#B3AA9C;--ink-faint:#7F776C;--rule:#34302B}
+html[data-dir=b]{--accent:#B0361D} html[data-dir=b][data-theme=dark]{--accent:#F07A5C}
+html[data-dir=c]{--accent:#22604A} html[data-dir=c][data-theme=dark]{--accent:#6FC3A1}
+html[data-dir=d]{--accent:#2B3FA8} html[data-dir=d][data-theme=dark]{--accent:#93A4FF}
+html[data-dir=a][data-theme=dark]{--accent:#EA7AA8}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;gap:0;align-items:stretch;font:13px/1 var(--mono);padding:0 16px;overflow-x:auto}
+.bar button{font:inherit;background:none;border:0;color:var(--ink-muted);padding:14px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.bar button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.bar .sp{flex:1}
+.pitch{max-width:1120px;margin:40px auto 0;padding:0 16px;font:15px/1.55 Quattro,sans-serif;color:var(--ink-muted);display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}
+.pitch h2{grid-column:1/-1;font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.pitch p{margin:0 0 10px}.pitch b{color:var(--ink);font-weight:700}
+.pitch .risk{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:10px}
+section[data-d]{display:none} html[data-dir=a] [data-d=a],html[data-dir=b] [data-d=b],html[data-dir=c] [data-d=c],html[data-dir=d] [data-d=d]{display:block}
+.spec{max-width:1120px;margin:32px auto 120px;padding:40px 16px 0;border-top:1px solid var(--rule)}
+.mk{width:.82em;height:.94em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+details.note>summary{display:none}
+.row{display:grid;grid-template-columns:minmax(0,36rem) minmax(0,17rem);gap:0 3.5rem}
+.row>p{margin:0 0 1.1em}
+@media (max-width:900px){
+ .pitch{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr}
+ details.note>summary{display:block;cursor:pointer;list-style:none;font:13px/1.4 var(--mono);color:var(--ink-muted);margin:-.4em 0 1em}
+ details.note>summary::before{content:"+ ";color:var(--accent)} details.note[open]>summary::before{content:"− "}
+}
+
+/* ─────────── A · LEAD LINE ─────────── */
+.A{font-family:"Source Serif 4",serif}
+.A .kick,.A .lbl{font:11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.A h1{font:500 2.6rem/1.08 "Source Serif 4",serif;letter-spacing:-.015em;max-width:15em;margin:.3em 0 1.2em}
+.A .row>p{font-size:1.18rem;line-height:1.62}
+.A .cite{font:600 .62em/0 var(--mono);color:var(--accent);text-decoration:none;vertical-align:.55em;padding:0 .12em}
+.A aside{border-left:1px solid var(--rule);padding-left:1.1rem;font-size:.86rem;line-height:1.45;position:relative}
+.A .note{margin:0 0 1.4em;transition:none}
+.A .note .src{font:11px/1.3 var(--mono);color:var(--ink-muted);margin:0 0 .35em}
+.A .note .num{color:var(--accent);font-weight:600}
+.A blockquote{margin:0;font-style:italic}
+.A .prov{font:11px/1.4 var(--mono);color:var(--ink-muted);margin:.45em 0 0;display:flex;gap:.45em;align-items:center}
+.A .note.on{box-shadow:-1.15rem 0 0 -1px var(--paper),-1.15rem 0 0 0 var(--accent)}
+.A .note.on .src{color:var(--ink)}
+.A .gauge{display:inline-grid;grid-template-rows:repeat(4,3px);gap:1px;width:7px;vertical-align:middle}
+.A .gauge i{display:block;border:1px solid var(--ink-faint);border-top:0}
+.A .gauge i:first-child{border-top:1px solid var(--ink-faint)}
+.A .gauge i.f{background:var(--ink-muted);border-color:var(--ink-muted)}
+.A .thr{border-top:1px solid var(--rule);padding-top:.8em}
+.A .thr .q{margin:.3em 0 .6em}.A .thr .q a{text-decoration-color:var(--accent);text-underline-offset:3px}
+.A .line{display:flex;align-items:center;gap:0;margin:0}
+.A .line span{flex:1;height:1px;background:var(--ink-faint);position:relative}
+.A .line span::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border:1px solid var(--ink-muted);background:var(--paper);border-radius:50%}
+.A .line span.twist::after{transform:rotate(45deg);border-radius:0;width:7px;height:7px;top:-3px}
+.A .line span:last-child::after{background:var(--accent);border-color:var(--accent)}
+.A .wcs{border-top:2px solid var(--ink);padding-top:.7em;font-size:1.1rem!important}
+.A .wcs .lbl{display:block;margin-bottom:.3em;color:var(--accent)}
+.A .key ul{list-style:none;padding:0;margin:.6em 0;font:12px/2 var(--mono);color:var(--ink-muted)}
+.A .key li{display:flex;gap:.6em;align-items:center}
+.A .paynote{font-size:.92rem;color:var(--ink-muted)}
+
+/* ─────────── B · RUBRIC ─────────── */
+.B{font-family:"Source Serif 4",serif}
+.B .sc{font-variant:small-caps;font-feature-settings:"c2sc","smcp";letter-spacing:.04em;text-transform:lowercase}
+.B .rh{font-size:.95rem;color:var(--ink-muted);margin:0 0 2.2em;max-width:52rem}
+.B .rh .sc{color:var(--accent)} .B .rh a{text-decoration:none;font-style:italic;color:var(--ink)} .B .rh a:hover{text-decoration:underline}
+.B .rh .pt{color:var(--accent);white-space:nowrap;margin-left:.4em}
+.B h1{font:400 3.1rem/1.04 Fraunces,serif;font-variation-settings:"SOFT" 60,"opsz" 96;letter-spacing:-.02em;max-width:14em;margin:0 0 .35em}
+.B .kick{font-style:italic;color:var(--ink-muted);margin:0 0 2.2em}
+.B .row>p{font-size:1.2rem;line-height:1.6;hyphens:auto}
+.B .row:first-of-type>p::first-line{font-variant:small-caps;letter-spacing:.03em}
+.B .cite{font:500 .66em/0 "Source Serif 4";color:var(--accent);text-decoration:none;vertical-align:.6em;margin-left:.06em}
+.B aside{font-size:.86rem;line-height:1.42}
+.B .note{margin:.2em 0 1.2em}
+.B .note .num{color:var(--accent);font-size:.8em;vertical-align:.35em;margin-right:.35em}
+.B .note .sc{color:var(--ink)}
+.B .note .pl{color:var(--ink-muted);font-style:italic;margin-left:.25em}
+.B .note .mk{margin-left:.3em;color:var(--ink-muted)}
+.B .qt{margin:.35em 0 0;color:var(--ink-muted);font-style:italic}
+.B .note.on .qt{color:var(--ink)} .B .note.on .num{background:var(--accent);color:var(--paper);padding:0 .25em}
+.B .wcs{font-size:1.15rem!important;font-style:italic;margin-top:.6em!important}
+.B .wcs .sc{font-style:normal;color:var(--accent)}
+.B .key{font-size:.85rem;color:var(--ink-muted);font-style:italic;margin-top:3em;display:flex;gap:1.6em;flex-wrap:wrap}
+.B .key .mk{color:var(--ink)}
+
+/* ─────────── C · THE PLOT ─────────── */
+.C{font-family:School,"Century Schoolbook",serif}
+.C .lbl{font:11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.C .lbl a{text-transform:none;letter-spacing:0;font:italic 15px School,serif;color:var(--ink)}
+.C .plot{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:.9em 0 1.2em;margin-bottom:2.4em;max-width:54rem}
+.C .nodes{list-style:none;padding:0;margin:1em 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.C .nodes::before{content:"";position:absolute;left:5px;right:0;top:5px;height:1px;background:var(--ink-faint)}
+.C .nodes li{position:relative;padding:1.4em 1.2em 0 0;font-size:.9rem;line-height:1.35;color:var(--ink-muted)}
+.C .glyph{position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid var(--ink);background:var(--paper);border-radius:50%}
+.C .twist .glyph{border-radius:0;transform:rotate(45deg) scale(.85)}
+.C .mind_changed .glyph{border-radius:0}
+.C .here .glyph{background:var(--accent);border-color:var(--accent)}
+.C .here{color:var(--ink)}
+.C .tt{display:block;font:10.5px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted)}
+.C .here .tt{color:var(--accent)} .C .here .tt::after{content:" · this piece"}
+.C .axis{position:relative;height:30px;margin-top:1.6em;border-bottom:1px solid var(--rule)}
+.C .tick,.C .today{position:absolute;bottom:-18px;transform:translateX(-50%);font:10px var(--mono);color:var(--ink-faint)}
+.C .today{color:var(--accent)} .C .today::before{content:"";position:absolute;left:50%;bottom:16px;height:26px;border-left:1px dotted var(--accent)}
+.C .srcmark{position:absolute;bottom:-5px;transform:translateX(-50%);width:9px;height:9px;background:var(--ink);text-decoration:none}
+.C .srcmark span{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font:600 10px var(--mono)}
+.C .srcmark.on{background:var(--accent)} .C .srcmark.on span{color:var(--accent)}
+.C .axlbl{font:10px var(--mono);color:var(--ink-faint);margin:26px 0 0}
+.C h1{font:400 2.45rem/1.1 School,serif;max-width:16em;margin:0 0 1em}
+.C .row>p{font-size:1.1rem;line-height:1.62}
+.C .cite{font:600 .62em/0 var(--mono);color:var(--paper);background:var(--ink);text-decoration:none;vertical-align:.45em;padding:.15em .3em;margin:0 .1em}
+.C .cite.on{background:var(--accent)}
+.C aside{font-size:.86rem;line-height:1.45}
+.C .note{border-top:1px solid var(--rule);padding-top:.5em;margin:0 0 1.2em}
+.C .note .src{margin:0;font:11.5px/1.4 var(--mono)} .C .note .d{color:var(--ink-faint);float:right}
+.C .note .qt{margin:.35em 0}
+.C .note .prov{font:11px var(--mono);color:var(--ink-muted);margin:0}
+.C .note.on{border-top-color:var(--accent)} .C .note.on b{color:var(--accent)}
+.C .wcs{border-left:3px solid var(--accent);padding-left:1em}
+.C .wcs .lbl{display:block;color:var(--accent)}
+
+/* ─────────── D · LETTER ─────────── */
+.D{font:17px/1.65 Quattro,sans-serif;max-width:38rem;margin:0 auto}
+.D .meta{font-size:13px;color:var(--ink-muted);margin:0}
+.D .thr{font-size:14px;color:var(--ink-muted);margin:.4em 0 2.6em}
+.D .thr a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.D h1{font:700 1.65rem/1.25 Quattro,sans-serif;margin:0 0 1.2em;letter-spacing:-.01em}
+.D p{margin:0 0 1.15em}
+.D .cite{color:var(--accent);text-decoration:none;font-size:.86em}
+.D .cite::before{content:"["}.D .cite::after{content:"]"}
+.D .cite[aria-expanded=true]{background:var(--accent);color:var(--paper)}
+.D .note{border-left:2px solid var(--accent);padding:.1em 0 .1em 1em;margin:-.3em 0 1.3em;font-size:15px}
+.D .note p{margin:0 0 .3em}.D .note .qt{font-style:italic;color:var(--ink-muted)}
+.D .wcs{border-top:1px solid var(--ink);padding-top:.8em;margin-top:2em}
+.D .key{font-size:13px;color:var(--ink-muted);display:flex;gap:1.4em;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Design direction">
+<button data-set="a">A · Lead line</button><button data-set="b">B · Rubric</button><button data-set="c">C · The plot</button><button data-set="d">D · Letter</button>
+<span class="sp"></span><button id="theme">Dark</button>
+</nav>
+
+<section data-d="a"><div class="pitch">
+<h2>A · Lead line: depth as the organizing idea</h2>
+<p>A fathom is a depth measure, and the one thing Fathom knows that no newsletter does is <b>how deep it actually read each source</b> (full PDF, full article, abstract, or subscriber preview). So the signature mark is a tiny four-step depth gauge beside every receipt. It's information, not decoration: a reader sees at a glance how much the claim rests on.</p>
+<p><b>Type:</b> Source Serif 4 for everything you read; a plain monospace only for small labels and numbers. <b>Colour:</b> crisp ivory and near-black, plus one accent borrowed from nautical charts, where magenta marks what matters. <b>Grid:</b> a wide reading column and a margin lane behind a single hairline, like the lead line of a depth sounding. <b>Interaction:</b> hover or tab to a citation and its receipt lights up in the margin.</p>
+<p class="risk"><b>Trade-off:</b> the most "ownable" of the four. The magenta is a bold choice; it could be swapped for chart blue if it feels like too much.</p>
+</div><div class="spec">{{A}}</div></section>
+
+<section data-d="b"><div class="pitch">
+<h2>B · Rubric: the scholar's commonplace book</h2>
+<p>The classic Tufte / Stripe Press layout done carefully: sidenotes sit beside the line that cites them, set in small type, with source names in small capitals. The colour comes from <b>rubrication</b>, the old practice of marking a manuscript's structure in red ink. Red only ever means "this is structure or evidence": citation numerals, the thread you're in, and the "what would change the story" line.</p>
+<p><b>Type:</b> Fraunces (soft, slightly old-style) for headlines; Source Serif 4 for text; the first line of each piece in small capitals. <b>Colour:</b> ivory and espresso ink with vermilion red. <b>Thread link:</b> a running head above the title, like a chapter heading in a book.</p>
+<p class="risk"><b>Trade-off:</b> the most beautiful and the safest. Also the one that risks looking like other good essay sites (Works in Progress, Asimov Press). Elegant, but less unmistakably Fathom.</p>
+</div><div class="spec">{{B}}</div></section>
+
+<section data-d="c"><div class="pitch">
+<h2>C · The plot: every story knows where it is in time</h2>
+<p>Fathom's living memory is its edge, so this direction puts <b>time</b> first. Every piece that belongs to a thread opens with the thread's plot line: opened ○, twist ◇, mind changed □, with this piece filled in. Below it, a small time axis shows when each cited source was published relative to today. On the thread page the same line appears full width, so clicking through feels like zooming out on the same drawing.</p>
+<p><b>Type:</b> a sturdy schoolbook serif (in the style of Century) for text, which feels like a reference book rather than a magazine; monospace for dates and labels. <b>Colour:</b> ivory and black with a deep ledger green. Citations are small solid black tabs.</p>
+<p class="risk"><b>Trade-off:</b> strongest at showing continuity across threads. Heavier on the page, and pieces without a thread lose the top strip, so the homepage would feel uneven unless that's handled well.</p>
+</div><div class="spec">{{C}}</div></section>
+
+<section data-d="d"><div class="pitch">
+<h2>D · Letter: a well-set dispatch from one sharp writer</h2>
+<p>The Money Stuff / Byrne Hobart register: the voice carries the whole thing. One face, one narrow column, no margin lane. Click a <b>[1]</b> and the verified receipt opens right under the paragraph, then closes again. Provenance is written out in words with a small mark. Nothing on the page that isn't text.</p>
+<p><b>Type:</b> iA Writer Quattro, a proportional typewriter face that reads like a careful letter. <b>Colour:</b> paper and ink with fountain-pen blue for links and citations. <b>Mobile:</b> it is already the mobile layout, so desktop and phone read identically.</p>
+<p class="risk"><b>Trade-off:</b> fastest to read and simplest to build. It throws away the margin, which was a key part of your brief, and the charts and scoreboards on Thread and Guide pages would need more structure than this voice gives them.</p>
+</div><div class="spec">{{D}}</div></section>
+
+<script>
+const root=document.documentElement;
+const pick=d=>{root.dataset.dir=d;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===d))};
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>pick(b.dataset.set));pick('a');
+const t=document.getElementById('theme');t.onclick=()=>{const dk=root.dataset.theme!=='dark';root.dataset.theme=dk?'dark':'light';t.textContent=dk?'Light':'Dark'};
+// citation ↔ receipt highlighting, scoped to one specimen
+document.querySelectorAll('.spec').forEach(spec=>{
+  const on=(n,v)=>spec.querySelectorAll(`[data-receipt="${n}"],[data-cite="${n}"]`).forEach(el=>el.classList.toggle('on',v));
+  spec.querySelectorAll('[data-cite],[data-receipt]').forEach(el=>{const n=el.dataset.cite||el.dataset.receipt;
+    ['mouseenter','focus'].forEach(ev=>el.addEventListener(ev,()=>on(n,true)));['mouseleave','blur'].forEach(ev=>el.addEventListener(ev,()=>on(n,false)))});
+});
+// D: citations open the receipt inline
+document.querySelectorAll('.D .cite').forEach(a=>{a.setAttribute('aria-expanded','false');a.onclick=ev=>{ev.preventDefault();
+  const n=document.getElementById('d-r'+a.dataset.cite);const open=n.hidden;n.hidden=!open;
+  document.querySelectorAll(`.D .cite[data-cite="${a.dataset.cite}"]`).forEach(c=>c.setAttribute('aria-expanded',open))}});
+// A–C on phones: margin notes collapse into tap-to-open notes
+const mq=matchMedia('(max-width:900px)');const sync=()=>document.querySelectorAll('details.note').forEach(d=>d.open=!mq.matches);mq.addEventListener('change',sync);sync();
+document.querySelectorAll('.A .cite,.B .cite,.C .cite,.C .srcmark').forEach(a=>a.addEventListener('click',ev=>{const d=document.getElementById(a.getAttribute('href').slice(1));if(d&&mq.matches){d.open=true}}));
+</script>
+</body>
+</html>

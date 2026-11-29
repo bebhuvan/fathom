@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fathom — Round four</title>
+<script>try{if(localStorage.getItem('fathom-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}</script>
+<style>@font-face{font-family:"News";src:url(fonts/Newsreader.ttf);font-weight:200 800;font-display:swap}@font-face{font-family:"News";src:url(fonts/Newsreader-Italic.ttf);font-weight:200 800;font-style:italic;font-display:swap}@font-face{font-family:"Grot";src:url(fonts/SchibstedGrotesk.ttf);font-weight:400 900;font-display:swap}@font-face{font-family:"Grot";src:url(fonts/SchibstedGrotesk-Italic.ttf);font-weight:400 900;font-style:italic;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0}img,svg{display:block}a{color:inherit}
+.mocknav{display:flex;gap:18px;align-items:center;padding:8px 16px;font:12px/1.2 system-ui,sans-serif;background:#000;color:#999;overflow-x:auto;white-space:nowrap}
+.mocknav a{text-decoration:none;color:#999}.mocknav a[aria-current]{color:#fff}.mocknav button{margin-left:auto;font:inherit;background:none;border:1px solid #555;color:#ddd;padding:3px 10px;cursor:pointer}
+.mk{width:.8em;height:.92em;display:inline-block;vertical-align:-.08em;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+
+:root{--paper:#FFFFFF;--ink:#101216;--ink2:#4B505A;--ink3:#8B909A;--rule:#E3E5E9;--chart:#1B3D91;--water:#FFFFFF;--over:#D7265F;--band:#101216;--bandink:#F4F4F2}
+[data-theme=dark]{--paper:#0D0E11;--ink:#F1F1EE;--ink2:#A8ACB5;--ink3:#6C717B;--rule:#25272D;--chart:#86A8F7;--water:#0D0E11;--over:#FF5C8F;--band:#16181D;--bandink:#F1F1EE}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.58 News,Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--over);color:#fff}
+a{color:inherit;text-decoration:none}
+h2,h3{margin:0;font-weight:400}
+.mk{width:.78em;height:.9em}
+/* top bar */
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px;font:500 13px/1 Grot,sans-serif;border-bottom:1px solid var(--rule)}
+.bar .date{margin:0;color:var(--ink2)}
+.bar nav{display:flex;gap:28px}.bar nav a{color:var(--ink2);padding:4px 0;border-bottom:1.5px solid transparent}.bar nav a:hover{color:var(--ink)}.bar nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.theme{justify-self:end;font:500 13px Grot,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);padding:6px 12px;border-radius:0;cursor:pointer}.theme:hover{border-color:var(--ink)}
+/* chart */
+.chartscroll{overflow-x:auto}
+.chart{width:100%;height:auto;display:block}
+.water{fill:var(--water)}.tint{fill:var(--chart);opacity:.05}
+.iso{fill:none;stroke:var(--chart);stroke-width:.6;opacity:.45}.iso.major{stroke-width:1;opacity:.7}
+.nl{fill:none;stroke:var(--chart);stroke-width:1}.gr{fill:var(--chart)}
+.region{font:600 11.5px Grot,sans-serif;fill:var(--chart);letter-spacing:.38em;opacity:.8}
+.snd{font:italic 300 19px News,serif;fill:var(--chart)}
+.hazard circle{fill:none;stroke:var(--chart);stroke-width:1;stroke-dasharray:1.2 3.2}.hazard path{stroke:var(--chart);stroke-width:1.1}
+.hz{font:italic 400 13px News,serif;fill:var(--chart)}
+.buoy{fill:var(--over)}.buoy-ring{fill:none;stroke:var(--over);stroke-width:.8}.buoyn{font:700 13px Grot,sans-serif;fill:#fff}
+.feat{font:italic 350 23px News,serif;fill:var(--ink)}.anch:hover .feat{fill:var(--over)}
+.minor{font:italic 400 14px News,serif;fill:var(--chart)}
+.course{fill:none;stroke:var(--over);stroke-width:1.3;stroke-dasharray:10 6}.coursehead{fill:var(--over)}
+.coursel{font:italic 400 15px News,serif;fill:var(--over)}
+.bbg{fill:var(--paper)}.bln{fill:none;stroke:var(--chart);stroke-width:.8}
+.bk{font:600 10.5px Grot,sans-serif;letter-spacing:.2em;fill:var(--chart)}
+.wm{font:300 86px News,serif;fill:var(--ink);letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.ll{stroke:var(--ink);stroke-width:1.2}.lt{stroke:var(--ink);stroke-width:1.2}.ltn{font:italic 400 13px News,serif;fill:var(--ink2)}
+.bsub{font:italic 400 14px News,serif;fill:var(--ink2)}
+.lg{font:italic 400 14px News,serif;fill:var(--ink2)}
+/* sections */
+main{max-width:1280px;margin:0 auto;padding:0 32px}
+.sec{padding-top:96px}
+.sh{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:40px}
+.sh h2{font:700 13px Grot,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sh p{margin:0;font:italic 400 20px News,serif;color:var(--ink2)}
+.kick{display:flex;gap:14px;align-items:baseline;margin:0 0 14px;font:600 12px Grot,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.kick .no{color:var(--over);font-weight:700}.kick .bt{color:var(--ink2)}.kick .pvs{color:var(--ink3);letter-spacing:0;display:flex;gap:4px}
+/* lead */
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;padding-bottom:64px;border-bottom:1px solid var(--rule)}
+.lead h2{font:300 clamp(40px,5vw,72px)/1.02 News,serif;letter-spacing:-.022em;margin:0 0 28px;text-wrap:balance}
+.lead h2 a:hover,.card h3 a:hover,.notice h3 a:hover,.passage h3 a:hover{color:var(--over)}
+.first{font-size:21px;line-height:1.6;margin:0 0 24px;max-width:34em}
+.first::first-letter{font:300 4.1em/.8 News,serif;float:left;margin:.07em .09em 0 0;color:var(--ink)}
+.cn{font:600 .55em Grot,sans-serif;color:var(--over);margin-left:.1em}
+.more{font:600 13px Grot,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid var(--over);padding-bottom:2px}
+.lr-col figure{margin:0 0 28px}.inset{width:100%;height:auto;display:block}
+.lr-col figcaption{font:italic 400 15px/1.45 News,serif;color:var(--ink2);margin-top:10px}
+.wcs{border-left:2px solid var(--over);padding:2px 0 2px 18px;margin-bottom:28px}
+.lab{font:700 11px Grot,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--over);margin:0 0 6px}
+.wcs p:last-child{margin:0;font:italic 400 21px/1.4 News,serif}
+.rcpt{margin:0;padding:18px 0 0;border-top:1px solid var(--rule)}.rcpt p{margin:0 0 10px;font:400 17px/1.5 News,serif;color:var(--ink2)}
+.rcpt footer{font:500 12.5px Grot,sans-serif;color:var(--ink3)}
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.card{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.card .inset{width:150px}
+.card h3{font:400 30px/1.1 News,serif;letter-spacing:-.012em;margin:0 0 12px;text-wrap:balance}
+.dek{margin:0 0 16px;color:var(--ink2);font-size:18px}
+.wcs-s{margin:0;font:italic 400 17px/1.45 News,serif}.wcs-s span{display:block;font:700 10.5px Grot,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--over);margin-bottom:3px}
+.thread{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font:italic 400 16px/1.4 News,serif}
+.thread svg{width:58px;height:14px;margin-top:4px;overflow:visible}.thread line{stroke:var(--over);stroke-width:1}
+.tn{fill:var(--paper);stroke:var(--over);stroke-width:1.2}.tn.on{fill:var(--over)}
+.thread b{display:block;font:700 10.5px Grot,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--over);margin-bottom:2px}
+.thread:hover span{text-decoration:underline;text-decoration-color:var(--over)}
+/* numbers band */
+.under{background:var(--band);color:var(--bandink);margin:96px calc(50% - 50vw) 0;padding:0 0 72px}
+.under .in{max-width:1280px;margin:auto;padding:0 32px}
+.under .sh{border-top-color:var(--bandink);padding-top:14px}.under .sh p{color:color-mix(in srgb,var(--bandink) 65%,transparent)}
+.under{padding-top:72px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px}
+.num .lab{font:500 13px/1.35 Grot,sans-serif;color:color-mix(in srgb,var(--bandink) 70%,transparent);letter-spacing:0;text-transform:none;margin:0 0 10px;min-height:2.7em}
+.num .lab b{color:var(--bandink);font-weight:700}
+.num .big{font:200 clamp(52px,5.2vw,80px)/.9 News,serif;margin:0;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.num .unit{font:italic 400 15px News,serif;margin:8px 0 14px;opacity:.7}
+.spark{width:100%;height:48px;overflow:visible}.spark path{fill:none;stroke:var(--bandink);stroke-width:1.3}.spark circle{fill:var(--over)}
+.num .q{font:italic 400 15px/1.4 News,serif;margin:14px 0 0;opacity:.8}.num .q a:hover{text-decoration:underline}
+/* notices */
+.notice{display:grid;grid-template-columns:240px minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:30px 0 34px;border-bottom:1px solid var(--rule)}
+.n-src{display:flex;flex-direction:column;gap:4px;font:500 13px/1.35 Grot,sans-serif}
+.n-src .no{font:700 12px Grot,sans-serif;color:var(--over);letter-spacing:.1em}.n-src .who{font-weight:700}.n-src .pv{color:var(--ink3)}
+.notice h3{font:italic 350 27px/1.18 News,serif;letter-spacing:-.008em;text-wrap:balance}
+.n-ans p{margin:0 0 12px;font-size:17.5px;line-height:1.55}.n-ans strong{font:700 1em Grot,sans-serif;color:var(--over)}
+.why{color:var(--ink2)}.why span{display:block;font:700 10.5px Grot,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+/* passages */
+.passages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;row-gap:48px}
+.passage{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;border-top:1px solid var(--ink);padding-top:22px}
+.passage blockquote{margin:0 0 24px;font:italic 300 23px/1.32 News,serif;letter-spacing:-.005em;}
+.passage blockquote::before{content:"“";display:block;height:.42em;font:300 76px/1 News,serif;color:var(--over)}
+.p-meta .who{font:700 12px Grot,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+.passage h3{font:500 20px/1.2 News,serif;margin:0 0 10px}
+.hook{font-size:16px;color:var(--ink2);margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.len{font:500 12.5px Grot,sans-serif;color:var(--ink3);margin:0;display:flex;align-items:center;gap:10px}
+.rbar{display:inline-block;height:6px;width:calc(var(--m) * 10px);background:repeating-linear-gradient(90deg,var(--over) 0 8px,transparent 8px 10px)}
+.foot{max-width:1280px;margin:110px auto 0;padding:22px 32px 60px;border-top:1px solid var(--rule);font:500 13px Grot,sans-serif;color:var(--ink3)}
+.foot a{border-bottom:1px solid currentColor}
+@media (max-width:1100px){.nums{grid-template-columns:repeat(3,1fr)}.passages{grid-template-columns:1fr 1fr;gap:40px}.cards{grid-template-columns:1fr}}
+@media (max-width:760px){
+ body{font-size:18px}.bar{grid-template-columns:1fr auto;padding:12px 16px}.bar nav{grid-column:1/-1;grid-row:2;gap:20px;margin-top:12px;overflow-x:auto}
+ .chart{min-width:960px}main{padding:0 16px}.under .in{padding:0 16px}
+ .sh{grid-template-columns:1fr;gap:6px}.lead{grid-template-columns:1fr;gap:36px}
+ .card{grid-template-columns:96px 1fr;gap:18px}.card .inset{width:96px}.card h3{font-size:25px}
+ .nums{grid-template-columns:1fr 1fr;gap:32px 20px}.notice{grid-template-columns:1fr;gap:12px}.passages{grid-template-columns:1fr}
+}
+
+.optbar{display:flex;gap:6px;align-items:center;padding:8px 28px;background:var(--ink);color:var(--paper);font:500 12.5px Grot,sans-serif;overflow-x:auto;white-space:nowrap}
+.optbar b{margin-right:10px;font-weight:700}.optbar a{padding:4px 10px;border:1px solid transparent;opacity:.7}.optbar a[aria-current]{border-color:currentColor;opacity:1}
+.mrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:26px 40px 10px;flex-wrap:wrap}
+.mrow .wm{font:250 clamp(56px,7vw,104px)/.85 News,serif;letter-spacing:-.03em;margin:0}
+.msub{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:0 0 6px;font:600 11px Grot,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--chart)}
+.msub span+span{font:italic 400 15px News,serif;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.mscroll{overflow-x:auto;border-bottom:1px solid var(--rule)}
+.mast{width:100%;height:auto;display:block}
+.gd{stroke:var(--chart);stroke-width:.6;opacity:.35;stroke-dasharray:2 5}.gd.s{stroke-dasharray:none;opacity:1;stroke-width:1.2}
+.gdl{font:600 10.5px Grot,sans-serif;letter-spacing:.14em;fill:var(--chart);opacity:.85}
+.ln{stroke:var(--ink);stroke-width:1.3}.fm{stroke:var(--ink);stroke-width:1.3}
+.tag{fill:var(--paper);stroke:var(--ink);stroke-width:1.3}.tag.pay{stroke:var(--over);stroke-dasharray:1.5 2}
+.tl{stroke:var(--ink3);stroke-width:.8}.tg{font:italic 400 14px News,serif;fill:var(--ink2)}
+.wt{fill:var(--ink)}
+.kn{font:700 12px Grot,sans-serif;fill:var(--over);letter-spacing:.1em}
+.hl{font:italic 350 22px News,serif;fill:var(--ink)}.anch:hover .hl{fill:var(--over)}
+.thl{font:italic 400 15px News,serif;fill:var(--over)}
+/* echo */
+.pg{stroke:var(--chart);stroke-width:.4;opacity:.25}.pgh{stroke:var(--chart);stroke-width:.5;opacity:.35}.surf{stroke:var(--chart);stroke-width:1.2}
+.ret{stroke:var(--ink);stroke-width:2.2}.ret.pay{stroke:var(--over);stroke-dasharray:2 2}
+.trace{fill:none;stroke:var(--chart);stroke-width:1;opacity:.7}
+.buoy{fill:var(--over)}.buoyn{font:700 12px Grot,sans-serif;fill:#fff}
+.gb{stroke:var(--ink);stroke-width:1.2}.gl{font:600 10.5px Grot,sans-serif;letter-spacing:.12em;fill:var(--ink2)}
+.echo-heads{list-style:none;margin:0;padding:18px 40px 4px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;border-bottom:1px solid var(--rule)}
+.echo-heads a{display:block;font:italic 350 20px/1.2 News,serif;padding-bottom:18px}.echo-heads a:hover{color:var(--over)}
+.echo-heads span{display:block;font:700 12px Grot,sans-serif;font-style:normal;color:var(--over);margin-bottom:6px}
+/* numerals */
+.nm{font:italic 300 21px News,serif;fill:var(--chart)}.nm.d4{font-weight:500}
+.hz circle{fill:none;stroke:var(--over);stroke-dasharray:1.2 3}.hz text{font:italic 300 21px News,serif;fill:var(--over)}
+.bign{font:200 64px News,serif;fill:var(--over)}
+.mnote{max-width:1280px;margin:12px auto 0;padding:0 40px;font:italic 400 15px News,serif;color:var(--ink2)}
+/* typographic */
+.tmast{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;padding:48px 40px 56px;border-bottom:1px solid var(--rule);align-items:end}
+.tm-k{font:600 11px Grot,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--chart);margin:0 0 28px}
+.tm-wm{font:200 clamp(110px,15vw,230px)/.86 News,serif;letter-spacing:-.045em;margin:0 0 30px;margin-left:-.04em}
+.ruler{position:relative;height:30px;border-top:1.5px solid var(--ink);margin:0 0 20px}
+.ruler span{position:absolute;top:0;border-left:1.5px solid var(--ink);height:10px}.ruler span:nth-child(odd){height:14px}
+.ruler b{position:absolute;top:16px;left:-4px;font:italic 400 14px News,serif;color:var(--ink2)}
+.ruler span:last-child b{left:-10px}
+.tm-s{font:italic 400 20px/1.4 News,serif;color:var(--ink2);margin:0;max-width:30em}
+.tm-c{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.tm-c a{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule);font:400 20px/1.25 News,serif}
+.tm-c a:hover .tt{color:var(--over)}.tn{font:700 12px Grot,sans-serif;color:var(--over)}
+.td{display:flex;gap:3px;align-items:center;color:var(--over);font-size:13px}.td i,.dbar i{display:inline-block;width:12px;height:5px;border:1px solid var(--ink3)}.td i.on,.dbar i.on{background:var(--ink);border-color:var(--ink)}
+/* per-piece lead line */
+.lmark{width:120px;height:auto;overflow:visible}.surfm{stroke:var(--chart);stroke-width:1.2}.gm{stroke:var(--chart);stroke-width:.5;opacity:.35;stroke-dasharray:2 4}
+.mk-k{font:italic 400 13px News,serif;fill:var(--ink2)}
+.card{grid-template-columns:120px 1fr}
+.srclist{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}.srclist ul{list-style:none;margin:6px 0 0;padding:0;font-size:16px}.srclist li{display:flex;gap:12px;align-items:center;padding:5px 0;color:var(--ink2)}.srclist b{color:var(--ink);font-weight:500}
+.dbar{display:inline-flex;gap:2px}
+@media (max-width:760px){
+ .mast{min-width:900px}.mrow{padding:18px 16px 8px}.msub{align-items:flex-start}.echo-heads{grid-template-columns:1fr;padding:12px 16px}.mnote{padding:0 16px}
+ .tmast{grid-template-columns:1fr;gap:32px;padding:28px 16px 36px}.card{grid-template-columns:84px 1fr}.lmark{width:84px}
+}
+</style></head><body><div class="optbar"><b>Masthead options</b><a href="leadlines.html">A · Lead lines</a><a href="echo.html">B · Echo sounder</a><a href="numerals.html">C · Numerals</a><a href="type.html" aria-current=page>D · Typographic</a></div>
+
+<header class="bar"><p class="date">Saturday 28 November 2026</p><nav aria-label="Sections"><a href="#" aria-current="page">Today</a><a href="#">Threads</a><a href="#">Field Guides</a><a href="#">Archive</a></nav><button class="theme" type="button" aria-pressed="false">Dark</button></header>
+<div class="hero"><div class="tmast"><div class="tm-l"><p class="tm-k">Saturday 28 November 2026 · No. 2026·11·28</p><h1 class="tm-wm">Fathom</h1>
+<div class="ruler"><span style="left:0%"><b>0</b></span><span style="left:25%"><b>1</b></span><span style="left:50%"><b>2</b></span><span style="left:75%"><b>3</b></span><span style="left:100%"><b>4</b></span></div><p class="tm-s">An edition in fathoms of evidence: soundings, running threads and field guides, read to the bottom.</p></div>
+<ol class="tm-c"><li><a href="#s1"><span class="tn">1</span><span class="tt">The Riemann Hypothesis Fell, and the Canary Stopped Singing</span><span class="td"><i class="on"></i><i class="on"></i><i class="on"></i><i></i> ◌</span></a></li><li><a href="#s2"><span class="tn">2</span><span class="tt">The Chip War&#x27;s New Front Is a Personnel File</span><span class="td"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a></li><li><a href="#s3"><span class="tn">3</span><span class="tt">Protectionism for Humans Is Still Protectionism</span><span class="td"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a></li><li><a href="#s4"><span class="tn">4</span><span class="tt">The Phantom Policy Lever and the Model That Found It</span><span class="td"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a></li><li><a href="#s5"><span class="tn">5</span><span class="tt">China&#x27;s Housing Bottom Could Cap the Current-Account Surplus</span><span class="td"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a></li></ol></div></div>
+<main>
+<section class="sec"><header class="sh"><h2>Soundings</h2><p>Five readings taken this morning from primary research and independent writers</p></header>
+<article class="lead" id="s1"><div class="lt-col"><p class="kick"><span class="no">01</span><span class="bt">tech</span><span class="pvs"><span class="pv" title="Don&#x27;t Worry About the Vase: full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span><span class="pv" title="Understanding AI: subscriber preview"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2.5 7.5h9v7h-9z"/><path d="M4.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5"/></svg></span></span></p>
+<h2><a href="#">The Riemann Hypothesis Fell, and the Canary Stopped Singing</a></h2><p class="first">Anthropic mathematician Levent Alpöge and Claude have produced a Lean-formalized proof of the Riemann Hypothesis — 17 million lines of code verified by independent checkers — collapsing a problem whose shadows guided mathematicians for 150 years and that forecasters still placed in 2035 one week earlier<sup class="cn">1,2</sup>. The method extends to the Generalized Riemann Hypothesis, and Alpöge expects the Extended Riemann Hypothesis with more time; he describes Claude not as a tool but as a partner that &quot;flew, and danced, and sparkled&quot; past him at the finish line, suggesting novel Fourier-analytic machinery that makes the integer case tractable<sup class="cn">1</sup>.</p><a class="more" href="#">Read the sounding</a></div>
+<aside class="lr-col"><div class="wcs"><p class="lab">What changes the story</p><p>Independent mathematicians confirm the new Fourier-analytic techniques do not automate the search for further proofs beyond number theory.</p></div>
+<blockquote class="rcpt"><p>“The Riemann Hypothesis has fallen. RH was the singular math result that had been named, in advance, as the obvious coal mine canary for dangerously advanced AI, over the last three decades.”</p><footer><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg> Don&#x27;t Worry About the Vase · verified verbatim</footer></blockquote>
+<div class="srclist"><p class="lab">Sources, by depth read</p><ul><li><span class="dbar"><i class=on></i><i class=on></i><i class=on></i><i></i></span><b>Don&#x27;t Worry About the Vase</b> full article read</li><li><span class="dbar"><i class=on></i><i></i><i></i><i></i></span><b>Understanding AI</b> subscriber preview</li></ul></div></aside></article><div class="cards"><article class="card" id="s2"><svg class="lmark" viewBox="0 0 120 150" role="img" aria-label="Lead line for Sounding 2: deepest source read to full article"><line class="surfm" x1="4" x2="116" y1="8" y2="8"/><line class="gm" x1="4" x2="116" y1="39.0" y2="39.0"/><line class="gm" x1="4" x2="116" y1="70.0" y2="70.0"/><line class="gm" x1="4" x2="116" y1="101.0" y2="101.0"/><line class="gm" x1="4" x2="116" y1="132.0" y2="132.0"/><line class="ln" x1="26" x2="26" y1="8" y2="101.0"/><path class="wt" d="M21,101.0 h10 l-2,16 h-6z"/><circle class="tag" cx="26" cy="91.0" r="3.2"/><circle class="tag" cx="26" cy="79.0" r="3.2"/><text class="mk-k" x="40" y="115.0">3 fm</text></svg><div><p class="kick"><span class="no">02</span><span class="bt">economics</span><span class="pvs"><span class="pv" title="Anticipating the Unintended: full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span><span class="pv" title="Sinocism (Bill Bishop): full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span></span></p><h3><a href="#">The Chip War&#x27;s New Front Is a Personnel File</a></h3>
+<p class="dek">The Trump administration&#x27;s semiconductor strategy has fractured into a personnel dispute.</p>
+<p class="wcs-s"><span>What changes the story</span>The first denied license for a Malaysian data center serving Chinese tenants, or a public PRC rare-earth restriction that forces the White House to choose between the AI rally and the rules.</p><a class="thread" href="#"><svg viewBox="0 0 56 12" aria-hidden="true"><line x1="6" x2="50" y1="6" y2="6"/><circle class="tn " cx="6" cy="6" r="4.2"/><rect class="tn " x="24" y="2" width="8" height="8" transform="rotate(45 28 6)"/><rect class="tn on" x="46" y="2" width="8" height="8" transform="rotate(45 50 6)"/></svg>
+<span><b>Running thread · twist 2 of 3</b>Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon and algorithmic efficiency?</span></a></div></article><article class="card" id="s3"><svg class="lmark" viewBox="0 0 120 150" role="img" aria-label="Lead line for Sounding 3: deepest source read to full article"><line class="surfm" x1="4" x2="116" y1="8" y2="8"/><line class="gm" x1="4" x2="116" y1="39.0" y2="39.0"/><line class="gm" x1="4" x2="116" y1="70.0" y2="70.0"/><line class="gm" x1="4" x2="116" y1="101.0" y2="101.0"/><line class="gm" x1="4" x2="116" y1="132.0" y2="132.0"/><line class="ln" x1="26" x2="26" y1="8" y2="101.0"/><path class="wt" d="M21,101.0 h10 l-2,16 h-6z"/><circle class="tag" cx="26" cy="91.0" r="3.2"/><text class="mk-k" x="40" y="115.0">3 fm</text></svg><div><p class="kick"><span class="no">03</span><span class="bt">economics</span><span class="pvs"><span class="pv" title="Marginal Revolution: full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span></span></p><h3><a href="#">Protectionism for Humans Is Still Protectionism</a></h3>
+<p class="dek">Tyler Cowen reframes the AI disempowerment debate with a simple accounting exercise: let AIs solve seventeen of twenty math problems while humans solve one, or ban the AIs and watch humans eventually solve three.</p>
+<p class="wcs-s"><span>What changes the story</span>If human-only problem-solving generated unique positive externalities — such as deeper conceptual understanding or training effects — that outweighed the raw output gap.</p></div></article><article class="card" id="s4"><svg class="lmark" viewBox="0 0 120 150" role="img" aria-label="Lead line for Sounding 4: deepest source read to full article"><line class="surfm" x1="4" x2="116" y1="8" y2="8"/><line class="gm" x1="4" x2="116" y1="39.0" y2="39.0"/><line class="gm" x1="4" x2="116" y1="70.0" y2="70.0"/><line class="gm" x1="4" x2="116" y1="101.0" y2="101.0"/><line class="gm" x1="4" x2="116" y1="132.0" y2="132.0"/><line class="ln" x1="26" x2="26" y1="8" y2="101.0"/><path class="wt" d="M21,101.0 h10 l-2,16 h-6z"/><circle class="tag" cx="26" cy="91.0" r="3.2"/><circle class="tag" cx="26" cy="79.0" r="3.2"/><text class="mk-k" x="40" y="115.0">3 fm</text></svg><div><p class="kick"><span class="no">04</span><span class="bt">central banks</span><span class="pvs"><span class="pv" title="BIS Speeches: full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span><span class="pv" title="CEPR / VoxEU: full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span></span></p><h3><a href="#">The Phantom Policy Lever and the Model That Found It</a></h3>
+<p class="dek">Central bankers spent decades hunting for a single, stable policy lever — a monetary aggregate or interest rate that moves independently of the economy and reliably predicts what happens next.</p>
+<p class="wcs-s"><span>What changes the story</span>A regime shift where policy rules become truly exogenous — or a breakdown in nominal rigidities — would sever the link between the short rate and inflation that both strands rely on.</p></div></article><article class="card" id="s5"><svg class="lmark" viewBox="0 0 120 150" role="img" aria-label="Lead line for Sounding 5: deepest source read to full article"><line class="surfm" x1="4" x2="116" y1="8" y2="8"/><line class="gm" x1="4" x2="116" y1="39.0" y2="39.0"/><line class="gm" x1="4" x2="116" y1="70.0" y2="70.0"/><line class="gm" x1="4" x2="116" y1="101.0" y2="101.0"/><line class="gm" x1="4" x2="116" y1="132.0" y2="132.0"/><line class="ln" x1="26" x2="26" y1="8" y2="101.0"/><path class="wt" d="M21,101.0 h10 l-2,16 h-6z"/><circle class="tag" cx="26" cy="91.0" r="3.2"/><text class="mk-k" x="40" y="115.0">3 fm</text></svg><div><p class="kick"><span class="no">05</span><span class="bt">geopolitics china</span><span class="pvs"><span class="pv" title="Pekingnology (Zichen Wang): full article read"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg></span></span></p><h3><a href="#">China&#x27;s Housing Bottom Could Cap the Current-Account Surplus</a></h3>
+<p class="dek">A leading Chinese think tank argues the property downturn that widened China&#x27;s current-account surplus is losing steam.</p>
+<p class="wcs-s"><span>What changes the story</span>If core-city price gains fail to spread to lower-tier markets, the investment recovery stays too narrow to close the saving-investment gap.</p></div></article></div></section>
+<section class="under"><div class="in"><header class="sh"><h2>Under the stories</h2><p>The slow numbers the running threads are arguing about</p></header><div class="nums"><div class="num"><p class="lab"><b>China</b> Gross Fixed Capital Formation (% of GDP)</p><p class="big">39.65</p><p class="unit">% of GDP · 2024</p><svg class="spark" viewBox="0 0 220 48" aria-hidden="true"><path d="M2.0,9.1 L17.5,9.1 L32.8,5.8 L48.3,4.0 L63.8,10.3 L79.1,26.3 L94.6,31.1 L110.0,28.1 L125.4,19.4 L140.9,20.5 L156.3,24.3 L171.7,28.6 L187.2,29.8 L202.6,36.7 L218.0,44.0"/><circle cx="218.0" cy="44.0" r="3"/></svg>
+<p class="q"><a href="#">Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon and algorithmic efficiency?</a></p></div><div class="num"><p class="lab"><b>World</b> Solar PV Module Cost ($/W)</p><p class="big">0.12</p><p class="unit">$/W (constant USD) · 2025</p><svg class="spark" viewBox="0 0 220 48" aria-hidden="true"><path d="M2.0,4.0 L10.7,5.3 L19.3,8.7 L27.9,10.5 L36.5,15.3 L45.2,15.0 L53.9,12.3 L62.5,12.0 L71.1,15.0 L79.7,24.8 L88.4,29.0 L97.1,31.8 L105.7,37.8 L114.3,39.4 L122.9,39.8 L131.6,40.1 L140.3,40.5 L148.9,41.2 L157.5,41.6 L166.1,41.8 L174.8,42.7 L183.5,42.6 L192.1,42.4 L200.7,43.0 L209.3,43.9 L218.0,44.0"/><circle cx="218.0" cy="44.0" r="3"/></svg>
+<p class="q"><a href="#">As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?</a></p></div><div class="num"><p class="lab"><b>Mexico</b> Net FDI Inflows (% of GDP)</p><p class="big">2.433</p><p class="unit">% of GDP · 2025</p><svg class="spark" viewBox="0 0 220 48" aria-hidden="true"><path d="M2.0,44.0 L18.6,4.0 L35.3,33.4 L51.8,18.2 L68.5,9.7 L85.1,21.6 L101.7,17.8 L118.3,29.6 L134.9,21.1 L151.5,22.9 L168.2,23.6 L184.7,39.7 L201.4,26.7 L218.0,27.6"/><circle cx="218.0" cy="27.6" r="3"/></svg>
+<p class="q"><a href="#">Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?</a></p></div><div class="num"><p class="lab"><b>India</b> India Total Reserves (incl. Gold)</p><p class="big">700.1</p><p class="unit">USD Billions · 2025</p><svg class="spark" viewBox="0 0 220 48" aria-hidden="true"><path d="M2.0,43.8 L18.6,44.0 L35.3,41.3 L51.8,38.5 L68.5,37.7 L85.1,32.6 L101.7,34.0 L118.3,27.6 L134.9,14.9 L151.5,10.1 L168.2,17.2 L184.7,11.2 L201.4,9.7 L218.0,4.0"/><circle cx="218.0" cy="4.0" r="3"/></svg>
+<p class="q"><a href="#">How long can the RBI lean against rupee depreciation while managing domestic liquidity and domestic inflation simultaneously?</a></p></div><div class="num"><p class="lab"><b>Viet Nam</b> High-Technology Exports</p><p class="big">132.8</p><p class="unit">USD Billions · 2023</p><svg class="spark" viewBox="0 0 220 48" aria-hidden="true"><path d="M2.0,44.0 L23.6,42.6 L45.2,38.3 L66.8,35.3 L88.4,27.9 L110.0,24.7 L131.6,21.6 L153.2,17.3 L174.8,10.0 L196.4,4.0 L218.0,5.2"/><circle cx="218.0" cy="5.2" r="3"/></svg>
+<p class="q"><a href="#">Is India&#x27;s electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?</a></p></div></div></div></section>
+<section class="sec"><header class="sh"><h2>Notices</h2><p>Working papers and central-bank releases that moved, and that almost nobody mentioned</p></header><article class="notice"><div class="n-src"><span class="no">N1</span><span class="who">NBER Working Papers</span><span class="pv"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h7l3 3v11H2z M9 1v3h3"/><path d="M4.5 10l2 2 3.5-4"/></svg> full PDF read</span></div>
+<h3><a href="https://www.nber.org/papers/w36049#fromrss">Did a 1492 Ming Dynasty switch from private merchants to state grain delivery hurt military battle outcomes?</a></h3><div class="n-ans"><p><strong>Yes.</strong> After the reform, garrisons formerly supplied by merchants reported more shortages, and nearby defensive battles saw lower victory rates. Declines were largest in long wars, walled-city defenses, and on routes crossing more prefectures or facing floods, droughts, or rugged terrain.</p><p class="why"><span>Why it matters</span>It shows that rigid government rules meant to improve accountability can backfire and reduce real-world effectiveness when flexibility matters most.</p></div></article><article class="notice"><div class="n-src"><span class="no">N2</span><span class="who">RBI Speeches</span><span class="pv"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg> full article read</span></div>
+<h3><a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1593">How do MSMEs contribute to India&#x27;s economy and what support is available?</a></h3><div class="n-ans"><p>MSMEs account for about 31% of GDP, 35% of manufacturing output, nearly half of merchandise exports, and provide livelihoods to more than 45 crore people.</p><p class="why"><span>Why it matters</span>This sector is the second-largest employer in India after agriculture and is critical for inclusive growth.</p></div></article><article class="notice"><div class="n-src"><span class="no">N3</span><span class="who">RBI Press Releases</span><span class="pv"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg> full article read</span></div>
+<h3><a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062">How will Indian banks handle suspected money mule accounts to stop cyber fraud?</a></h3><div class="n-ans"><p>The RBI issued final directions creating a uniform, time-bound procedure for banks to place temporary debit holds on suspected money mule accounts and remove them with law enforcement, effective July 1, 2027.</p><p class="why"><span>Why it matters</span>It helps protect everyday customers from cyber-enabled financial fraud while ensuring genuine account holders are not unnecessarily inconvenienced.</p></div></article><article class="notice"><div class="n-src"><span class="no">N4</span><span class="who">CEPR / VoxEU</span><span class="pv"><svg class="mk" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1h10v14H2z"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg> full article read</span></div>
+<h3><a href="https://cepr.org/multimedia/do-glp-1s-help-people-work-more">Do GLP-1 drugs like Ozempic and Wegovy increase how much people work?</a></h3><div class="n-ans"><p>The study compares diabetic patients receiving subsidized Ozempic with weight-loss patients paying full price for Wegovy to see if treatment leads to more employment or longer work hours.</p><p class="why"><span>Why it matters</span>It examines whether increased tax revenue from more work could offset the cost of government subsidies for these drugs.</p></div></article></section>
+<section class="sec"><header class="sh"><h2>Passages</h2><p>Long reads worth the time, introduced in the writer’s own words</p></header><div class="passages"><article class="passage"><blockquote>But since the 1980s, they have faced persistent criticisms for missing affluent households, and thereby underestimating the &#x27;true&#x27; consumption levels in the country.</blockquote><div class="p-meta"><p class="who">Data For India</p>
+<h3><a href="https://www.dataforindia.com/affluent-sampling/">How India samples its affluent households</a></h3><p class="hook">India’s official consumption surveys have long been accused of missing affluent households, skewing how we understand urban spending and inequality. The author unpacks how a once-discarded sampling strategy for wealthy neighbourhoods was revived—and what that shift means for reading recent data.</p>
+<p class="len"><span class="rbar" style="--m:4"></span>4 minute read · full article read</p></div></article><article class="passage"><blockquote>This is the “China mirage.”</blockquote><div class="p-meta"><p class="who">Richard Baldwin Substack</p>
+<h3><a href="https://rbaldwin.substack.com/p/slowbalisation-is-mostly-china">Slowbalisation Is Mostly China</a></h3><p class="hook">The world’s manufacturing trade ratio has fallen since 2008 — but only if you count China. Remove China from the data, and the supposed era of “slowbalisation” disappears entirely. Richard Baldwin asks whether we’ve mistaken one country’s growth math for a global retreat from trade.</p>
+<p class="len"><span class="rbar" style="--m:4"></span>4 minute read · full article read</p></div></article><article class="passage"><blockquote>If you have struggled a bit to keep up with open-weight model releases this month, this article should catch you up on the main themes.</blockquote><div class="p-meta"><p class="who">Ahead of AI (Sebastian Raschka)</p>
+<h3><a href="https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight">A Dream of Spring for Open-Weight LLMs: 10 Architectures from Jan-Feb 2026</a></h3><p class="hook">Ten open-weight LLMs dropped in under two months—what architectural patterns are actually converging, and which teams are quietly betting on something different?</p>
+<p class="len"><span class="rbar" style="--m:4"></span>4 minute read · full article read</p></div></article><article class="passage"><blockquote>I take exception to the decision to not trigger Autonomy Threat Model 2.</blockquote><div class="p-meta"><p class="who">Don&#x27;t Worry About the Vase</p>
+<h3><a href="https://thezvi.substack.com/p/fable-and-mythos-52-the-system-card">Fable and Mythos 5.2: The System Card</a></h3><p class="hook">The author dissects Claude Mythos 5.2’s system card, asking why Anthropic declined to trigger Autonomy Threat Model 2 despite mounting evidence—and what that silence reveals about how AI risk is actually decided.</p>
+<p class="len"><span class="rbar" style="--m:4"></span>4 minute read · full article read</p></div></article></div></section>
+</main><footer class="foot"><p>Fathom · every quotation verified against its source · <a href="#">RSS</a></p></footer>
+<script>
+const b=document.querySelector('.theme'),r=document.documentElement;const set=d=>{r.dataset.theme=d?'dark':'light';b.textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d)};
+set(r.dataset.theme==='dark');b.onclick=()=>{const d=r.dataset.theme!=='dark';set(d);try{localStorage.setItem('fathom-theme',d?'dark':'light')}catch(_){}};
+</script>
+
+</body></html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fathom — Connections</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fathom.css">
+<style>
+.top{padding:70px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.top h1{margin:12px 0 0;font:300 clamp(40px,5vw,70px)/1.02 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 72}
+.top p{grid-column:1;margin:0;font:400 19px/1.55 var(--serif);color:var(--ink-2);max-width:62ch}
+.top .note{grid-column:2;grid-row:1/3;max-width:280px;padding:14px 16px;background:var(--rule-2);font:500 13px/1.5 var(--sans);color:var(--ink-2)}
+.top .note .illus{display:flex;margin-bottom:6px}
+.sheet{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) 320px;border-top:1px solid var(--ink)}
+.chart{padding:10px 30px 0 0;min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.panel{border-left:1px solid var(--rule);padding:22px 0 0 28px}
+.panel h2{margin:0;font:500 22px/1.25 var(--serif)}
+.panel .sub{font:500 12.5px var(--sans);color:var(--ink-3);margin:6px 0 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel ol{list-style:none;margin:0;padding:0}
+.panel li{padding:13px 0;border-top:1px solid var(--rule)}
+.panel .pr{font:600 13px/1.4 var(--sans);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.panel .pr i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.panel .pr span{color:var(--ink-3);font-weight:500}
+.panel .why{font:400 15px/1.45 var(--serif);color:var(--ink-2);margin-top:5px}
+.panel .ev{display:flex;gap:8px;align-items:center;font:500 12px var(--sans);color:var(--ink-3);margin-top:6px}
+.panel .ev b{display:inline-flex;gap:2px}
+.panel .ev b i{width:12px;height:3px;background:var(--ink-3);border-radius:1px}
+.panel .ev b i.off{background:var(--rule)}
+.panel .go{display:inline-block;margin-top:14px;font:600 13px var(--sans);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--rule)}
+.legend{display:flex;gap:10px 24px;flex-wrap:wrap;padding:16px 0 0;margin-top:6px;border-top:1px solid var(--rule);font:500 12.5px var(--sans);color:var(--ink-2);align-items:center}
+.legend span{display:flex;gap:7px;align-items:center}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.legend .ring{background:none!important;box-shadow:0 0 0 1.5px var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 9px var(--ink-3)}
+.legend .muted{color:var(--ink-3)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:90px;border-top:1px solid var(--rule);padding-top:20px}
+.notes p{margin:8px 0 0;font:400 16.5px/1.6 var(--serif);color:var(--ink-2)}
+svg text{font-family:var(--sans)}
+.node,.nlab,.edge{transition:opacity .25s}
+.edge{opacity:var(--o,.6)}
+.edge.on{opacity:1}
+.js .edge{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.3,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .node{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0}}
+.node{cursor:pointer;outline:none}
+.node:focus-visible .core{stroke:var(--ink);stroke-width:2.5}
+svg.hl .dim{opacity:.12}
+svg.hl .edge.dim{opacity:.05}
+.hint{display:none;font:500 12px var(--sans);color:var(--ink-3);margin:12px 0 0}
+@media (max-width:999px){
+  .top{grid-template-columns:1fr}.top .note{grid-column:1;grid-row:auto;max-width:none}
+  .sheet{grid-template-columns:1fr}.chart{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}.chart svg{min-width:720px}
+  .panel{border-left:0;border-top:1px solid var(--rule);padding:20px 0 0}
+  .hint{display:block}
+  .notes{grid-template-columns:1fr;gap:26px}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="page">
+<header class="mast">
+  <a class="wm" href="index.html"><b data-name>Fathom</b><span>Connections</span></a>
+  <nav aria-label="Sections"><a href="index.html">Today</a><a class="keep" href="thread.html">Threads</a><a href="atlas.html" aria-current="page">Connections</a><a href="index.html#method">Method</a></nav>
+  <button class="theme" type="button"><i></i><span>Dark</span></button>
+</header>
+
+<section class="top">
+  <div><span class="kick">Connections</span><h1>How the stories connect</h1></div>
+  <p>Each circle is a thread we follow, sized by how often it has moved. A line joins two threads that have genuinely touched, heavier the more often. Threads are grouped by topic; the four ringed ones are in today’s edition.</p>
+  <div class="note"><span class="illus">Illustrative</span>Example data. These threads and connections are invented to show the design, not findings. Only the four ringed thread names match today’s stories.</div>
+</section>
+
+<div class="sheet">
+  <div class="chart"><svg id="g" role="img" aria-label="Network of threads in four topic groups. Use Tab to move between threads."></svg><p class="hint">Scroll sideways to see the whole diagram. Tap a circle for its connections.</p></div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<div class="legend" id="legend"></div>
+
+<section class="notes">
+  <div><span class="kick">What earns a line</span><p>A connection is drawn only when it can be stated in one sentence and backed by sources: a shared mechanism, the same actors, or one story causing or contradicting the other.</p></div>
+  <div><span class="kick">How strength is measured</span><p>By how often, and in how many independent sources, the two threads actually crossed. Not by a model’s confidence score.</p></div>
+  <div><span class="kick">How connections are found</span><p>Similarity search proposes candidate pairs; one model argues for the connection with citations, a model from a different family attacks it, and the editor approves anything borderline.</p></div>
+</section>
+<footer class="endnote"><p>Connections page mock-up. Every thread, size and connection here is example data.</p><div class="keys"><span class="illus">Illustrative</span></div></footer>
+</div>
+
+<script src="site.js"></script>
+<script>
+"use strict";
+/* EXAMPLE DATA: invented to demonstrate the diagram. today = the leaf number on today's front page. */
+const CL = { india: ["India economy", "india"], ai: ["AI and compute", "capex"], geo: ["Trade and geopolitics", "china"], energy: ["Energy and materials", "energy"] };
+const N = [
+ ["indev", "India’s development path", "india", 14, 0], ["rbi", "RBI and the rupee", "india", 11], ["inelec", "India electronics", "india", 8], ["fiscal", "State finances", "india", 5], ["dpi", "Digital public infrastructure", "india", 6],
+ ["capex", "AI capex cycle", "ai", 16, 1], ["econ", "Economics of models", "ai", 9, 2], ["labour", "AI and labour markets", "ai", 7],
+ ["export", "Chip export controls", "geo", 12], ["usch", "US–China AI transfer", "geo", 9, 3], ["choke", "Supply-chain chokepoints", "geo", 8], ["tariff", "Tariffs and trade diversion", "geo", 10], ["dollar", "Dollar and sanctions", "geo", 7],
+ ["mineral", "Critical minerals", "energy", 11], ["energy", "Energy transition", "energy", 13], ["power", "Data-centre power demand", "energy", 9], ["climate", "Climate and the monsoon", "energy", 6],
+];
+const E = [
+ ["capex", "power", 4, "AI build-out drives electricity demand."], ["power", "energy", 3, "Grid and generation plans bend around data centres."],
+ ["mineral", "energy", 3, "Battery and grid materials set the pace of the transition."], ["export", "usch", 3, "The same firms and the same rules."],
+ ["export", "mineral", 2, "Mineral export curbs used as leverage against chip controls."], ["capex", "econ", 2, "Capacity spending runs ahead of what users will pay."],
+ ["econ", "labour", 2, "Cheaper models change which work gets automated."], ["inelec", "choke", 2, "Assembly moves to India; components still pass through chokepoints."],
+ ["indev", "inelec", 1, "Manufacturing jobs as the missing step in development."], ["indev", "rbi", 2, "Fast growth meets the trilemma."],
+ ["rbi", "dollar", 2, "Managing the rupee through dollar cycles and sanctions."], ["tariff", "inelec", 2, "Trade diversion as an opening for India."],
+ ["tariff", "choke", 1, "Tariffs reroute supply chains."], ["choke", "mineral", 1, "Processing capacity, not ore, is the narrow point."],
+ ["dpi", "rbi", 1, "UPI and the e-rupee."], ["fiscal", "indev", 1, "State finances shape development spending."],
+ ["usch", "econ", 1, "Cheap Chinese models compete on price."], ["climate", "energy", 1, "Weather sets renewable output."],
+ ["climate", "indev", 1, "The monsoon and rural incomes."], ["export", "capex", 1, "Controls shape where compute gets built."], ["dollar", "tariff", 1, "Trade policy and dollar strength."],
+];
+
+/* ---- a small force layout, run to rest before drawing: nothing drifts on screen ---- */
+const W = 1000, H = 720, idx = Object.fromEntries(N.map((n, i) => [n[0], i]));
+const centres = { india: [250, 520], ai: [760, 185], geo: [760, 520], energy: [250, 185] };
+let sd = 7; const rnd = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+const P = N.map(([, , c, w]) => ({ x: centres[c][0] + (rnd() - .5) * 80, y: centres[c][1] + (rnd() - .5) * 80, vx: 0, vy: 0, r: 5 + Math.sqrt(w) * 3, c }));
+for (let it = 0; it < 700; it++) {
+  const a = 1 - it / 700;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+    const p = P[i], q = P[j]; let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01;
+    const f = 6500 / (d * d); dx /= d; dy /= d; p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+    const min = p.r + q.r + 78; if (d < min) { const o = (min - d) / 2; p.x -= dx * o; p.y -= dy * o; q.x += dx * o; q.y += dy * o; }
+  }
+  for (const [a1, b1] of E) { const p = P[idx[a1]], q = P[idx[b1]], same = p.c === q.c, Lr = same ? 140 : 250;
+    let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, f = (d - Lr) * .02 * (same ? 1.4 : .5); dx /= d; dy /= d; p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f; }
+  for (const p of P) { const [cx, cy] = centres[p.c]; p.vx += (cx - p.x) * .012; p.vy += (cy - p.y) * .012;
+    p.x += p.vx * a * .5; p.y += p.vy * a * .5; p.vx *= .6; p.vy *= .6; p.x = Math.max(110, Math.min(W - 110, p.x)); p.y = Math.max(60, Math.min(H - 50, p.y)); }
+}
+
+/* ---- draw ---- */
+const svg = document.getElementById("g"), colv = k => `var(--${CL[N[idx[k]][2]][1]})`, nm = k => N[idx[k]][1];
+const cent = {}; for (const c of Object.keys(CL)) { const ps = P.filter(p => p.c === c); cent[c] = { x: ps.reduce((a, p) => a + p.x, 0) / ps.length, y: ps.reduce((a, p) => a + p.y, 0) / ps.length, ps }; }
+let defs = "", h = ""; const bb = [1e9, 1e9, -1e9, -1e9];
+const grow = (x, y) => { bb[0] = Math.min(bb[0], x); bb[1] = Math.min(bb[1], y); bb[2] = Math.max(bb[2], x); bb[3] = Math.max(bb[3], y); };
+/* topics: one flat, faint field each, and a quiet label above (labels drawn after every field, so none is covered) */
+let tl = "";
+for (const [c, [label, v]] of Object.entries(CL)) {
+  const { x: cx, y: cy, ps } = cent[c], R = Math.max(...ps.map(p => Math.hypot(p.x - cx, p.y - cy) + p.r)) + 30;
+  h += `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:color-mix(in srgb,var(--${v}) 5%,var(--paper))"/>`;
+  const ty = Math.min(...ps.map(p => p.y - p.r)) - 26;
+  tl += `<text x="${cx}" y="${ty}" text-anchor="middle" style="font:600 10.5px var(--sans);letter-spacing:.14em;paint-order:stroke;stroke:var(--paper);stroke-width:5px;fill:color-mix(in srgb,var(--${v}) 80%,var(--mixk))">${label.toUpperCase()}</text>`;
+  grow(cx - R, cy - R); grow(cx + R, cy + R);
+}
+/* connections: fine curves that blend from one thread's colour to the other's */
+E.forEach(([a, b, w], i) => { const p = P[idx[a]], q = P[idx[b]];
+  const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy), k = d * .12, cx = mx - dy / d * k, cy = my + dx / d * k;
+  defs += `<linearGradient id="e${i}" gradientUnits="userSpaceOnUse" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"><stop offset="0" style="stop-color:${colv(a)}"/><stop offset="1" style="stop-color:${colv(b)}"/></linearGradient>`;
+  h += `<path class="edge" data-a="${a}" data-b="${b}" d="M${p.x} ${p.y} Q${cx} ${cy} ${q.x} ${q.y}" pathLength="1" fill="none" stroke="url(#e${i})" stroke-width="${(.6 + w * 1.15).toFixed(2)}" stroke-linecap="round" style="animation-delay:${(.1 + i * .03).toFixed(2)}s;--o:${w === 1 ? .38 : .7}"/>`; });
+/* threads: a filled circle; today's four carry a ring */
+N.forEach(([k, name, c, , today], i) => { const p = P[i], v = colv(k);
+  h += `<g class="node" data-k="${k}" tabindex="0" role="button" aria-label="${name}${today !== undefined ? ", in today’s edition" : ""}" style="animation-delay:${(i * .025).toFixed(3)}s">
+    ${today !== undefined ? `<circle cx="${p.x}" cy="${p.y}" r="${p.r + 5.5}" fill="none" style="stroke:${v}" stroke-width="1.6"/>` : ""}
+    <circle class="core" cx="${p.x}" cy="${p.y}" r="${p.r}" style="fill:${v};stroke:var(--paper)" stroke-width="1.5"/></g>`; });
+h += tl;
+/* labels: prefer the side facing away from the topic's centre; if that collides with another label or circle, try the other side, then above, then below */
+const placed = P.map(p => [p.x - p.r - 6, p.y - p.r - 6, p.x + p.r + 6, p.y + p.r + 6]);
+const hit = (b, skip) => placed.some((o, j) => j !== skip && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+N.forEach(([k, name, c, , today], i) => { const p = P[i], w = name.length * (today !== undefined ? 7 : 6.5), out = p.x >= cent[c].x;
+  const cand = [["start", p.x + p.r + 9, p.y + 4], ["end", p.x - p.r - 9, p.y + 4], ["middle", p.x, p.y - p.r - 9], ["middle", p.x, p.y + p.r + 17]];
+  if (!out) cand.splice(0, 2, cand[1], cand[0]);
+  const box = ([a, x, y]) => a === "start" ? [x, y - 11, x + w, y + 3] : a === "end" ? [x - w, y - 11, x, y + 3] : [x - w / 2, y - 11, x + w / 2, y + 3];
+  const pick = cand.find(cd => !hit(box(cd), i)) || cand[0], b = box(pick); placed.push(b); grow(b[0], b[1]); grow(b[2], b[3]);
+  h += `<text class="nlab" data-k="${k}" x="${pick[1]}" y="${pick[2]}" text-anchor="${pick[0]}" style="font:${today !== undefined ? 650 : 500} 12px var(--sans);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;fill:var(--ink)">${name}</text>`; });
+svg.setAttribute("viewBox", `${bb[0] - 10} ${bb[1] - 6} ${bb[2] - bb[0] + 20} ${bb[3] - bb[1] + 12}`);
+svg.innerHTML = `<defs>${defs}</defs>` + h;
+
+document.getElementById("legend").innerHTML = Object.values(CL).map(([l, v]) => `<span><i style="background:var(--${v})"></i>${l}</span>`).join("")
+  + `<span><i class="ring"></i>In today’s edition</span><span class="muted">Circle size: how often the thread moved · Line weight: how often two threads touched</span>`;
+
+/* ---- panel: the strongest connections by default; a thread's own on hover, focus or tap ---- */
+const panel = document.getElementById("panel");
+const strength = w => `<b aria-hidden="true">${[1, 2, 3, 4].map(n => `<i class="${n <= w ? "" : "off"}"></i>`).join("")}</b>`;
+const item = ([a, b, w, why]) => `<li><div class="pr"><i style="background:${colv(a)}"></i>${nm(a)} <span>×</span> <i style="background:${colv(b)}"></i>${nm(b)}</div><div class="why">${why}</div><div class="ev">${strength(w)}Touched ${w} time${w > 1 ? "s" : ""}</div></li>`;
+function showDefault() { panel.innerHTML = `<h2>Strongest connections</h2><div class="sub">Hover or tap a thread to see its own</div><ol>${[...E].sort((p, q) => q[2] - p[2]).slice(0, 5).map(item).join("")}</ol>`; }
+function focusNode(k) {
+  svg.classList.toggle("hl", !!k);
+  if (!k) { svg.querySelectorAll(".dim,.on").forEach(e => e.classList.remove("dim", "on")); showDefault(); return; }
+  const nb = new Set([k]); E.forEach(([a, b]) => { if (a === k) nb.add(b); if (b === k) nb.add(a); });
+  svg.querySelectorAll(".node,.nlab").forEach(e => e.classList.toggle("dim", !nb.has(e.dataset.k)));
+  svg.querySelectorAll(".edge").forEach(e => { const on = e.dataset.a === k || e.dataset.b === k; e.classList.toggle("dim", !on); e.classList.toggle("on", on); });
+  const mine = E.filter(([a, b]) => a === k || b === k).sort((p, q) => q[2] - p[2]), t = N[idx[k]][4];
+  panel.innerHTML = `<h2>${nm(k)}</h2><div class="sub"><span>${CL[N[idx[k]][2]][0]} · ${mine.length} connection${mine.length !== 1 ? "s" : ""}</span>${t !== undefined ? `<span class="real">Story ${String(t + 1).padStart(2, "0")} today</span>` : ""}</div><ol>${mine.map(item).join("")}</ol>${t !== undefined ? `<a class="go" href="index.html#s${t}">Read today’s leaf →</a>` : ""}`;
+}
+showDefault();
+svg.addEventListener("pointerover", e => { const n = e.target.closest(".node"); if (n) focusNode(n.dataset.k); });
+svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") focusNode(null); });
+svg.addEventListener("focusin", e => { const n = e.target.closest(".node"); if (n) focusNode(n.dataset.k); });
+svg.addEventListener("keydown", e => { if (e.key === "Escape") { focusNode(null); e.target.blur(); } });
+applyName(); setupTheme();
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<title>Fathom Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the atlas at scale, in four layers. (1) how the collection grew; (2) the stacks: every thread as a thin spine,
+   one shelf per class, searchable; (3) a neighbourhood: one thread and its connections, walkable; (4) a grid of
+   crossings between classes. Never every connection at once: at hundreds of threads that is unreadable. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --ok:#0a7650;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --ok:#5fd6a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --ok:#5fd6a3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.illus{font:500 10px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:2px 5px;white-space:nowrap}
+svg text{font-family:var(--f-util)}
+
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;align-items:center}
+.nav span{color:var(--mute)}.nav b{font-weight:600}
+.btn{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer}
+.seg{display:inline-flex}.seg .btn+.btn{border-left:0}.seg .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:44px 30px}
+.head>*{min-width:0}
+.head h1{font:600 clamp(56px,9vw,120px)/.84 var(--f-disp);letter-spacing:-.05em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:2px solid var(--rule);padding-top:12px}
+.stats div{display:grid;gap:4px}
+.stats b{font:300 clamp(34px,4vw,52px)/.9 var(--f-disp);letter-spacing:-.04em}
+.stats span{font:12px/1.3 var(--f-util);color:var(--mute)}
+.lede{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font-size:15px;color:var(--mute);margin:0}
+
+.sec{padding-block:44px 8px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:18px}
+.sec-h h2{font:600 clamp(26px,3vw,36px)/1.05 var(--f-disp);letter-spacing:-.02em;margin:0}
+.sec-h h2 small{display:block;font:400 15px/1.4 var(--f-text);color:var(--mute);letter-spacing:0;margin-top:6px;max-width:64ch}
+
+/* growth */
+.growth{overflow-x:auto}
+.growth svg{display:block;width:100%;min-width:680px;height:auto}
+
+/* stacks */
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.search{font:15px var(--f-text);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:min(300px,100%)}
+.search::placeholder{color:var(--faint)}
+.hover{font:12px/1.4 var(--f-util);color:var(--mute);min-height:18px;margin-bottom:6px}
+.hover b{color:var(--ink);font-weight:500}
+.bay{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 24px;padding:14px 0 0;align-items:end}
+.bay-h{display:grid;gap:4px;align-self:end;padding-bottom:6px}
+.bay-h .code{display:inline-block;background:var(--c);color:var(--ci);font:500 12px var(--f-util);padding:4px 8px;justify-self:start}
+.bay-h b{font:600 17px/1.15 var(--f-disp)}
+.bay-h span{font:11px var(--f-util);color:var(--mute)}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 3px;border-bottom:2px solid var(--rule);padding-bottom:0;min-height:40px}
+.sp{all:unset;box-sizing:border-box;width:11px;background:var(--c);border-top:2px solid var(--ci);cursor:pointer;transition:opacity .15s,transform .15s;flex:none}
+.sp.dorm{opacity:.38}
+.sp.today{border-top:6px solid var(--ink)}
+.sp:hover,.sp:focus-visible{transform:translateY(-4px);opacity:1}
+.sp:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.sp.sel{background:var(--ink);border-top-color:var(--ink);opacity:1}
+.sp.nb{opacity:1;box-shadow:0 0 0 1.5px var(--ink)}
+.sp.miss{opacity:.1}
+.skey{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px var(--f-util);color:var(--mute);padding-top:14px}
+.skey span{display:inline-flex;gap:7px;align-items:center}
+.skey i{display:inline-block;width:9px;background:var(--in);border-top:2px solid var(--in-ink)}
+
+/* neighbourhood */
+.trail{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:12px var(--f-util);color:var(--mute);margin-bottom:12px}
+.trail button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.trail button:focus-visible{outline:2px solid var(--ink)}
+.trail b{color:var(--ink);font-weight:500}
+.hood{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:start}
+.hood>*{min-width:0}
+.ego svg{display:block;width:100%;height:auto}
+.ego .nd{cursor:pointer}
+.ego .nd:focus{outline:none}
+.ego .nd:focus-visible circle,.ego .nd:hover circle{stroke-width:3}
+.ego .nd:hover text,.ego .nd:focus-visible text{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){.ego svg{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}}
+.card{border-top:2px solid var(--rule);display:grid;gap:14px}
+.card .tabrow{display:flex;justify-content:space-between;background:var(--c);padding:8px 12px}
+.card .tabrow .acc{color:var(--ci)}
+.card h3{font:600 clamp(26px,2.6vw,34px)/1.04 var(--f-disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.facts div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:6px}
+.facts b{font:300 26px/1 var(--f-disp);letter-spacing:-.03em}
+.facts span{font:11px var(--f-util);color:var(--mute)}
+.today-obj{display:grid;gap:4px;padding:12px;border:1.5px solid var(--rule);text-decoration:none}
+.today-obj b{font:600 16px/1.2 var(--f-disp)}
+.state{display:inline-flex;gap:7px;align-items:center;font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase}
+.state i{width:10px;height:10px;background:var(--ok)}
+.leads{list-style:none;margin:0;padding:0;display:grid;max-height:420px;overflow:auto}
+.leads li{border-top:1px solid var(--line)}
+.leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;width:100%;cursor:pointer;align-items:baseline}
+.leads button:hover .nm,.leads button:focus-visible .nm{text-decoration:underline}
+.leads button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.leads i.sw{width:10px;height:10px;background:var(--c)}
+.leads .nm{font-weight:600;font-size:15px}
+.leads .why{grid-column:2/4;font-size:13.5px;color:var(--mute);line-height:1.4}
+.str{display:inline-flex;gap:2px}
+.str i{width:7px;height:7px;background:var(--ink)}.str i.off{background:var(--line)}
+
+/* between classes */
+.between{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.between>*{min-width:0}
+.between svg{display:block;width:100%;max-width:520px;height:auto}
+.between .cell{cursor:pointer}
+.between .cell:focus{outline:none}
+.between .cell:focus-visible rect.bg,.between .cell:hover rect.bg{stroke:var(--ink);stroke-width:2}
+.pairs{list-style:none;margin:0;padding:0}
+.pairs li{border-top:1px solid var(--line)}
+.pairs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;padding:9px 0;cursor:pointer;font-size:15px}
+.pairs button:hover span:first-child,.pairs button:focus-visible span:first-child{text-decoration:underline}
+.pairs button:focus-visible{outline:2px solid var(--ink)}
+.pairs i{display:inline-block;width:9px;height:9px;background:var(--c);margin:0 6px 0 0}
+.pairs .x{color:var(--faint);margin:0 6px}
+.foot{padding-block:40px 70px;margin-top:40px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:2px solid var(--rule)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:900px){.hood,.between{grid-template-columns:1fr}.bay{grid-template-columns:1fr;gap:6px}.bay-h{grid-auto-flow:column;justify-content:start;align-items:baseline;gap:10px}}
+@media (max-width:640px){.head{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{width:9px}.facts{grid-template-columns:1fr 1fr}}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <nav class="nav" aria-label="Site"><span>Day book</span><span>Drawer 001</span><b>Atlas</b><span>Index</span><button class="btn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+  <div class="head">
+    <h1><span>Fathom · the atlas</span>Atlas</h1>
+    <div class="stats" id="stats"></div>
+    <p class="lede"><span class="illus">Illustrative</span>A collection after sixteen months, invented to show how the atlas holds up at size. Only the four objects marked 001 are real.</p>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <section class="sec" aria-labelledby="h-growth">
+    <div class="sec-h"><h2 id="h-growth">How the collection grew<small>Objects accessioned each month, by class. The stacks below are what this adds up to.</small></h2></div>
+    <div class="growth" id="growth"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-stacks">
+    <div class="sec-h"><h2 id="h-stacks">The stacks<small>Every thread is one spine, shelved by class. Taller means more objects held. Faded spines have not moved in 90 days. A black cap means it is in today’s drawer. Pick one to see where it leads.</small></h2></div>
+    <div class="controls">
+      <input class="search" id="q" type="search" placeholder="Find a thread" aria-label="Find a thread">
+      <div class="seg" role="group" aria-label="Show"><button class="btn" type="button" data-show="all" aria-pressed="true">All</button><button class="btn" type="button" data-show="active" aria-pressed="false">Moved in 30 days</button><button class="btn" type="button" data-show="dorm" aria-pressed="false">Dormant</button></div>
+      <div class="seg" role="group" aria-label="Order"><button class="btn" type="button" data-sort="size" aria-pressed="true">Largest</button><button class="btn" type="button" data-sort="recent" aria-pressed="false">Most recent</button><button class="btn" type="button" data-sort="az" aria-pressed="false">A–Z</button></div>
+    </div>
+    <div class="hover" id="hover" aria-live="polite">Point at a spine to read it.</div>
+    <div id="stacks"></div>
+    <div class="skey"><span><i style="height:18px"></i><i style="height:30px;margin-left:-4px"></i>height: objects held</span><span><i style="height:22px;opacity:.38"></i>no movement in 90 days</span><span><i style="height:22px;border-top:6px solid var(--ink)"></i>in today’s drawer</span><span><i style="height:22px;background:var(--ink);border-color:var(--ink)"></i>selected</span><span><i style="height:22px;box-shadow:0 0 0 1.5px var(--ink)"></i>its neighbours</span></div>
+  </section>
+
+  <section class="sec" id="hood-sec" aria-labelledby="h-hood">
+    <div class="sec-h"><h2 id="h-hood">Neighbourhood<small>One thread and every thread it has genuinely touched. Lines are heavier the more often they crossed. Click a neighbour to walk there; your trail keeps the way back.</small></h2></div>
+    <div class="trail" id="trail"></div>
+    <div class="hood"><div class="ego" id="ego"></div><aside class="card" id="card" aria-live="polite"></aside></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-between">
+    <div class="sec-h"><h2 id="h-between">Between classes<small>How often each subject crosses another, summed over every connection. Pick a square for the strongest crossings in it.</small></h2></div>
+    <div class="between"><div id="matrix"></div><div><div class="lab" id="pairs-h" style="margin-bottom:8px"></div><ul class="pairs" id="pairs"></ul></div></div>
+  </section>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>How strength will be measured: by how many times, and in how many independent sources, two threads actually crossed. Each crossing must survive a second model arguing against it. Not by a model’s confidence score.</p>
+  <p>Real: the four 001 objects and their titles. Illustrative: every other thread, all counts, dates and connections. Reasons are hand-written for some connections; the rest say only how often they crossed.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:["IN","India"],mo:["MO","Money & markets"],te:["TE","Technology"],po:["PO","Power & geopolitics"],en:["EN","Energy & materials"]};
+  var ORDER=["in","mo","te","po","en"];
+  var NAMES={
+    in:["India’s development path","RBI and the rupee","India electronics","Digital public infrastructure","State finances","Manufacturing incentives","Monsoon and farm incomes","India’s labour market","Cities and urbanisation","India–US trade","GST and indirect tax","Bank credit in India","The informal economy","India’s services exports","Railways and logistics","Indian equity markets","Federal transfers","Welfare and cash transfers","India’s health system","Learning outcomes","Inflation in India","Land and housing","Indian startups","Power sector reform","Judicial capacity","Census and data quality","Remittances","Defence procurement"],
+    mo:["The AI capex cycle","Tariffs and trade diversion","Dollar and sanctions","Fed policy path","Term premium","Private credit","Deposits and bank runs","Emerging-market debt","Yen and Japanese rates","China’s property slump","Euro-area growth","Housing affordability","Inflation expectations","Commodity cycle","Stablecoins and payments","Pension funds","Corporate profits","Sovereign wealth funds","Labour share of income","The productivity puzzle","Venture capital cycle","Gold and central banks"],
+    te:["The economics of models","AI and labour markets","Open-weight models","AI chips and packaging","Inference costs","Robotics","Autonomous vehicles","Cloud concentration","AI in science","Model evaluations","Software jobs","Cybersecurity","Satellite internet","Semiconductor fabs","Quantum computing","Biotech platforms","Digital identity","Platform regulation","AI safety policy","Agents and automation"],
+    po:["Chip export controls","US–China AI transfer","Supply-chain chokepoints","Taiwan strait","Russia sanctions","Red Sea shipping","Indo-Pacific alliances","Gulf energy politics","Africa’s debt and China","Industrial policy race","Migration politics","Elections and populism","Space competition","Undersea cables","EU strategic autonomy","South Asia’s borders","Global South coalitions","WTO and trade rules"],
+    en:["Energy transition","Critical minerals","Data-centre power demand","Climate and the monsoon","Solar manufacturing","Grid storage","Nuclear revival","Oil market","LNG trade","Coal in Asia","Green hydrogen","Electric vehicles","Copper supply","Water stress","Heat and labour","Carbon border taxes","Rare-earth processing","Transmission lines","Food prices and climate"]};
+  var TODAY={"India’s development path":["IN·001·01","India’s ascent strains its central bank"],"The AI capex cycle":["MO·001·02","A trillion-dollar build-out waits on productivity"],"The economics of models":["TE·001·03","Foundation models drift toward commodity"],"US–China AI transfer":["PO·001·04","American data quietly trains Chinese labs"]};
+  var MONTHS=17; /* Jul 2025 .. Nov 2026 */
+  var sd=42;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  /* threads */
+  var N=[];ORDER.forEach(function(c){NAMES[c].forEach(function(nm,i){var t=TODAY[nm];
+    var objs=Math.round(2+(i<3?28:46)*Math.pow(rnd(),1.9)+(i<3?14:0));
+    var last=t?0:Math.round(Math.pow(rnd(),1.6)*320);
+    var startM=Math.floor(rnd()*Math.max(1,MONTHS-1-Math.floor(last/30)));
+    N.push({id:N.length,nm:nm,c:c,objs:objs,last:last,start:startM,today:t||null});})});
+  var byName={};N.forEach(function(n){byName[n.nm]=n.id});
+  /* connections: hand-written reasons first, then illustrative ones */
+  var E=[],seen={};
+  function add(a,b,w,why){if(a===b)return;var k=Math.min(a,b)+"-"+Math.max(a,b);if(seen[k])return;seen[k]=1;E.push({a:a,b:b,w:w,why:why||""})}
+  [["The AI capex cycle","Data-centre power demand",4,"The AI build-out drives electricity demand."],["Data-centre power demand","Energy transition",3,"Grid and generation plans bend around data centres."],
+   ["Critical minerals","Energy transition",3,"Battery and grid materials set the pace of the transition."],["Chip export controls","US–China AI transfer",4,"The same firms and the same rules."],
+   ["Chip export controls","Critical minerals",2,"Mineral export curbs used as leverage against chip controls."],["The AI capex cycle","The economics of models",3,"Capacity spending runs ahead of what users will pay."],
+   ["The economics of models","AI and labour markets",2,"Cheaper models change which work gets automated."],["India electronics","Supply-chain chokepoints",2,"Assembly moves to India; components still pass through chokepoints."],
+   ["India’s development path","India electronics",2,"Manufacturing jobs as the missing step in development."],["India’s development path","RBI and the rupee",3,"Fast growth meets the trilemma."],
+   ["RBI and the rupee","Dollar and sanctions",2,"Managing the rupee through dollar cycles and sanctions."],["Tariffs and trade diversion","India electronics",2,"Trade diversion as an opening for India."],
+   ["Tariffs and trade diversion","Supply-chain chokepoints",1,"Tariffs reroute supply chains."],["Supply-chain chokepoints","Critical minerals",1,"Processing capacity, not ore, is the narrow point."],
+   ["Digital public infrastructure","RBI and the rupee",1,"UPI and the e-rupee."],["State finances","India’s development path",1,"State finances shape development spending."],
+   ["US–China AI transfer","The economics of models",2,"Cheap Chinese models compete on price."],["Climate and the monsoon","Energy transition",1,"Weather sets renewable output."],
+   ["Climate and the monsoon","India’s development path",2,"The monsoon and rural incomes."],["Chip export controls","The AI capex cycle",1,"Controls shape where compute gets built."],
+   ["Dollar and sanctions","Tariffs and trade diversion",1,"Trade policy and dollar strength."],["Monsoon and farm incomes","Climate and the monsoon",3,"The same rains, seen from the farm."],
+   ["Open-weight models","US–China AI transfer",2,"Chinese labs release weights that travel freely."],["AI chips and packaging","Taiwan strait",3,"Advanced packaging sits on one island."]
+  ].forEach(function(r){add(byName[r[0]],byName[r[1]],r[2],r[3])});
+  N.forEach(function(n){var k=1+Math.floor(rnd()*3.2);for(var i=0;i<k;i++){var same=rnd()<.6,pool=same?N.filter(function(m){return m.c===n.c}):N;
+    var m=pool[Math.floor(rnd()*pool.length)];add(n.id,m.id,1+Math.floor(Math.pow(rnd(),2.2)*4))}});
+  function nbs(id){return E.filter(function(e){return e.a===id||e.b===id}).map(function(e){return {n:N[e.a===id?e.b:e.a],e:e}}).sort(function(x,y){return y.e.w-x.e.w||y.n.objs-x.n.objs})}
+
+  /* stats */
+  var totalObjs=N.reduce(function(s,n){return s+n.objs},0),totalX=E.reduce(function(s,e){return s+e.w},0);
+  document.getElementById("stats").innerHTML=[[N.length,"threads followed"],[totalObjs.toLocaleString("en-GB"),"objects held"],[totalX.toLocaleString("en-GB"),"crossings between threads"],[N.filter(function(n){return n.last<=30}).length,"threads moved in the last 30 days"]]
+    .map(function(s){return '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("");
+
+  /* growth: each thread's objects spread evenly from its first month to the month it last moved */
+  (function(){var G=[];for(var i=0;i<MONTHS;i++){G.push({});ORDER.forEach(function(c){G[i][c]=0})}
+    N.forEach(function(n){var end=MONTHS-1-Math.floor(n.last/30),st=Math.min(n.start,end),span=end-st+1;for(var i=st;i<=end;i++)G[i][n.c]+=n.objs/span});
+    var max=0;G.forEach(function(g){var s=0;ORDER.forEach(function(c){s+=g[c]});max=Math.max(max,s)});
+    var top=Math.ceil(max/50)*50,W=1160,H=250,L=40,B=210,T=14,bw=(W-L)/MONTHS,sc=function(v){return v/top*(B-T)};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Objects accessioned each month by class, July 2025 to November 2026">';
+    [0,top/2,top].forEach(function(v){var y=B-sc(v);s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>'});
+    G.forEach(function(g,i){var y=B,x=L+i*bw+3,tot=0;ORDER.forEach(function(c){var h=sc(g[c]);tot+=g[c];y-=h;s+='<rect x="'+x+'" y="'+y+'" width="'+(bw-6)+'" height="'+h+'" fill="var(--'+c+')"><title>'+CL[c][1]+': '+Math.round(g[c])+'</title></rect>'});
+      s+='<rect x="'+x+'" y="'+(y-2)+'" width="'+(bw-6)+'" height="2" fill="var(--ink)"/>';
+      if(i===MONTHS-1||i%3===0)s+='<text x="'+(x+(bw-6)/2)+'" y="'+(y-8)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+Math.round(tot)+'</text>';
+      var d=new Date(Date.UTC(2025,6+i,1));s+='<text x="'+(x+(bw-6)/2)+'" y="'+(B+18)+'" text-anchor="middle" font-size="10.5" fill="var(--mute)">'+d.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})+(d.getUTCMonth()===0||i===0?" "+String(d.getUTCFullYear()).slice(2):"")+'</text>'});
+    s+='<line x1="'+L+'" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="var(--ink)" stroke-width="1.5"/>';
+    var lx=L;ORDER.forEach(function(c){s+='<rect x="'+lx+'" y="'+(H-14)+'" width="10" height="10" fill="var(--'+c+')"/><text x="'+(lx+15)+'" y="'+(H-5)+'" font-size="11" fill="var(--mute)">'+CL[c][0]+' '+CL[c][1].replace("&","&amp;")+'</text>';lx+=CL[c][1].length*7.2+50});
+    document.getElementById("growth").innerHTML=s+'</svg>';})();
+
+  /* stacks */
+  var show="all",sort="size",q="",sel=byName["India’s development path"],trail=[sel];
+  function vis(n){if(show==="active"&&n.last>30)return false;if(show==="dorm"&&n.last<=90)return false;return true}
+  function ago(d){return d===0?"today":d===1?"yesterday":d<60?d+" days ago":Math.round(d/30)+" months ago"}
+  function drawStacks(){var h="";ORDER.forEach(function(c){var ts=N.filter(function(n){return n.c===c&&vis(n)});
+      ts.sort(sort==="size"?function(a,b){return b.objs-a.objs}:sort==="recent"?function(a,b){return a.last-b.last}:function(a,b){return a.nm.localeCompare(b.nm)});
+      var all=N.filter(function(n){return n.c===c});
+      h+='<div class="bay c-'+c+'"><div class="bay-h"><span class="code">'+CL[c][0]+'</span><b>'+CL[c][1].replace("&","&amp;")+'</b><span>'+all.length+' threads · '+all.reduce(function(s,n){return s+n.objs},0)+' objects</span></div><div class="shelf">'
+        +ts.map(function(n){return '<button class="sp'+(n.last>90?" dorm":"")+(n.today?" today":"")+'" type="button" data-id="'+n.id+'" style="height:'+Math.round(16+Math.sqrt(n.objs)*10)+'px" aria-label="'+esc(n.nm)+', '+n.objs+' objects, moved '+ago(n.last)+'"></button>'}).join("")
+        +(ts.length?"":'<span class="hover">none shown</span>')+'</div></div>'});
+    var st=document.getElementById("stacks");st.innerHTML=h;
+    st.querySelectorAll(".sp").forEach(function(b){var n=N[+b.dataset.id];
+      var say=function(){document.getElementById("hover").innerHTML='<b>'+esc(n.nm)+'</b> · '+CL[n.c][0]+' · '+n.objs+' objects · moved '+ago(n.last)+' · '+nbs(n.id).length+' connections'+(n.today?' · in today’s drawer ('+n.today[0]+')':'')};
+      b.addEventListener("mouseenter",say);b.addEventListener("focus",say);
+      b.addEventListener("click",function(){go(n.id,true);document.getElementById("hood-sec").scrollIntoView({behavior:"smooth",block:"start"})})});
+    mark();}
+  function mark(){var nb={};nbs(sel).forEach(function(x){nb[x.n.id]=1});
+    document.querySelectorAll(".sp").forEach(function(b){var id=+b.dataset.id,n=N[id];b.classList.toggle("sel",id===sel);b.classList.toggle("nb",!!nb[id]);
+      b.classList.toggle("miss",!!q&&n.nm.toLowerCase().indexOf(q)<0)})}
+  document.getElementById("q").addEventListener("input",function(e){q=e.target.value.toLowerCase().trim();mark();
+    var hits=N.filter(function(n){return q&&n.nm.toLowerCase().indexOf(q)>=0});
+    document.getElementById("hover").innerHTML=q?(hits.length?hits.length+' match'+(hits.length>1?"es":"")+': '+hits.slice(0,6).map(function(n){return '<b>'+esc(n.nm)+'</b>'}).join(", ")+(hits.length>6?"…":""):"No thread matches."):"Point at a spine to read it."});
+  document.querySelectorAll("[data-show]").forEach(function(b){b.addEventListener("click",function(){show=b.dataset.show;document.querySelectorAll("[data-show]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawStacks()})});
+  document.querySelectorAll("[data-sort]").forEach(function(b){b.addEventListener("click",function(){sort=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawStacks()})});
+
+  /* neighbourhood */
+  function go(id,fresh){sel=id;if(fresh)trail=[id];else{var i=trail.indexOf(id);if(i>=0)trail=trail.slice(0,i+1);else trail.push(id)}drawEgo();drawCard();drawTrail();mark()}
+  function drawTrail(){document.getElementById("trail").innerHTML='<span>Your trail:</span>'+trail.map(function(id,i){var n=N[id];return i===trail.length-1?'<b>'+esc(n.nm)+'</b>':'<button type="button" data-go="'+id+'">'+esc(n.nm)+'</button><span>→</span>'}).join("");
+    document.querySelectorAll("#trail [data-go]").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.go,false)})})}
+  function drawEgo(){var box=document.getElementById("ego"),narrow=box.clientWidth<560,c=N[sel],list=nbs(sel),shown=list.slice(0,narrow?12:16);
+    var W=narrow?420:760,H=narrow?400:560,cx=W/2,cy=H/2,R=narrow?92:200,maxCh=narrow?14:30;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(c.nm)+' and the '+list.length+' threads it has touched">';
+    var pts=shown.map(function(x,i){var a=-Math.PI/2+(i+.5)/shown.length*Math.PI*2;return {x:x,a:a,px:cx+Math.cos(a)*R,py:cy+Math.sin(a)*R}});
+    pts.forEach(function(p){s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p.px+'" y2="'+p.py+'" stroke="var(--'+p.x.n.c+'-ink)" stroke-width="'+(.8+p.x.e.w*1.4)+'" stroke-opacity=".75" stroke-linecap="round"/>'});
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R)+'" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>';
+    pts.forEach(function(p){var n=p.x.n,r=5+Math.sqrt(n.objs)*1.3,cos=Math.cos(p.a),lx=cx+cos*(R+r+8),ly=cy+Math.sin(p.a)*(R+r+8)+4,anc=Math.abs(cos)<.25?"middle":cos>0?"start":"end";
+      if(anc==="middle")ly+=Math.sin(p.a)>0?8:-4;
+      var nm=n.nm.length>maxCh?n.nm.slice(0,maxCh-1)+"…":n.nm;
+      s+='<g class="nd" tabindex="0" role="button" data-id="'+n.id+'" aria-label="Go to '+esc(n.nm)+'"><circle cx="'+p.px+'" cy="'+p.py+'" r="'+r+'" fill="var(--'+n.c+')" stroke="var(--'+n.c+'-ink)" stroke-width="1.5"/>'
+        +(n.today?'<rect x="'+(p.px-4)+'" y="'+(p.py-4)+'" width="8" height="8" fill="var(--ink)"/>':'')
+        +'<text x="'+lx+'" y="'+ly+'" text-anchor="'+anc+'" font-size="'+(narrow?10.5:12.5)+'" fill="var(--ink)" style="font-family:var(--f-text);font-weight:600">'+esc(nm)+'</text></g>'});
+    var words=c.nm.split(" "),lines=[""];words.forEach(function(w){if((lines[lines.length-1]+" "+w).trim().length>(narrow?14:18))lines.push(w);else lines[lines.length-1]=(lines[lines.length-1]+" "+w).trim()});
+    var bw=narrow?128:170,bh=26+lines.length*(narrow?16:20);
+    s+='<rect x="'+(cx-bw/2)+'" y="'+(cy-bh/2)+'" width="'+bw+'" height="'+bh+'" fill="var(--'+c.c+')"/><rect x="'+(cx-bw/2)+'" y="'+(cy-bh/2)+'" width="'+bw+'" height="3" fill="var(--'+c.c+'-ink)"/>';
+    s+='<text x="'+cx+'" y="'+(cy-bh/2+16)+'" text-anchor="middle" font-size="10" fill="var(--'+c.c+'-ink)">'+CL[c.c][0]+(c.today?' · '+c.today[0]:'')+'</text>';
+    lines.forEach(function(l,i){s+='<text x="'+cx+'" y="'+(cy-bh/2+(narrow?34:38)+i*(narrow?16:20))+'" text-anchor="middle" font-size="'+(narrow?13:16)+'" fill="var(--ink)" style="font-family:var(--f-disp);font-weight:600">'+esc(l)+'</text>'});
+    if(list.length>shown.length)s+='<text x="'+W+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="var(--mute)">+'+(list.length-shown.length)+' more in the list</text>';
+    box.innerHTML=s+'</svg>';
+    box.querySelectorAll(".nd").forEach(function(g){var f=function(){go(+g.dataset.id,false)};g.addEventListener("click",f);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})})}
+  function strength(w){return '<span class="str" aria-hidden="true">'+[1,2,3,4].map(function(k){return '<i class="'+(k<=w?"":"off")+'"></i>'}).join("")+'</span>'}
+  function drawCard(){var n=N[sel],list=nbs(sel),onward={};list.forEach(function(x){nbs(x.n.id).forEach(function(y){if(y.n.id!==sel)onward[y.n.id]=1})});
+    var cd=document.getElementById("card");cd.className="card c-"+n.c;
+    var since=new Date(Date.UTC(2025,6+n.start,1)).toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"});
+    cd.innerHTML='<div class="tabrow"><span class="acc">'+CL[n.c][0]+' · '+CL[n.c][1].replace("&","&amp;")+'</span><span class="acc">'+(n.last>90?"dormant":"active")+'</span></div><h3>'+esc(n.nm)+'</h3>'
+      +'<div class="facts"><div><b>'+n.objs+'</b><span>objects held</span></div><div><b>'+list.length+'</b><span>threads touched</span></div><div><b>'+since+'</b><span>followed since</span></div><div><b>'+ago(n.last)+'</b><span>last moved</span></div></div>'
+      +(n.today?'<a class="today-obj c-'+n.c+'" href="#"><span class="acc" style="color:var(--ci)">'+n.today[0]+' · in today’s drawer</span><b>'+esc(n.today[1])+'</b><span class="state"><i></i>Holding</span></a>':'')
+      +'<div><div class="lab" style="margin-bottom:4px">Where it leads · '+Object.keys(onward).length+' more threads one step further</div><ul class="leads">'
+      +list.map(function(x){return '<li><button type="button" data-id="'+x.n.id+'" class="c-'+x.n.c+'"><i class="sw"></i><span class="nm">'+esc(x.n.nm)+'</span><span>'+strength(x.e.w)+'</span><span class="why">'+(x.e.why?esc(x.e.why)+' · ':'')+'crossed '+x.e.w+' time'+(x.e.w>1?"s":"")+'</span></button></li>'}).join("")+'</ul></div>';
+    cd.querySelectorAll(".leads button").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.id,false)})})}
+
+  /* between classes */
+  (function(){var M={};ORDER.forEach(function(a){ORDER.forEach(function(b){M[a+b]=0})});
+    E.forEach(function(e){var a=N[e.a].c,b=N[e.b].c,i=ORDER.indexOf(a),j=ORDER.indexOf(b),k=i>=j?a+b:b+a;M[k]+=e.w});
+    var max=0;for(var k in M)max=Math.max(max,M[k]);
+    var cs=78,L=150,T=28,s='<svg viewBox="0 0 '+(L+5*cs+4)+' '+(T+5*cs+8)+'" role="img" aria-label="Crossings between classes">';
+    ORDER.forEach(function(a,i){s+='<rect x="'+(L-34)+'" y="'+(T+i*cs+cs/2-10)+'" width="26" height="20" fill="var(--'+a+')"/><text x="'+(L-21)+'" y="'+(T+i*cs+cs/2+4)+'" text-anchor="middle" font-size="11" fill="var(--'+a+'-ink)">'+CL[a][0]+'</text>'
+        +'<text x="'+(L-42)+'" y="'+(T+i*cs+cs/2+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+CL[a][1].split(" ")[0]+'</text>';
+      s+='<rect x="'+(L+i*cs+cs/2-13)+'" y="2" width="26" height="18" fill="var(--'+a+')"/><text x="'+(L+i*cs+cs/2)+'" y="15" text-anchor="middle" font-size="11" fill="var(--'+a+'-ink)">'+CL[a][0]+'</text>';
+      ORDER.forEach(function(b,j){if(j>i)return;var v=M[a+b],sz=Math.max(6,(cs-12)*Math.sqrt(v/max)),x=L+j*cs,y=T+i*cs,diag=i===j;
+        s+='<g class="cell" tabindex="0" role="button" data-a="'+a+'" data-b="'+b+'" aria-label="'+CL[a][1]+' with '+CL[b][1]+': '+v+' crossings"><rect class="bg" x="'+(x+2)+'" y="'+(y+2)+'" width="'+(cs-4)+'" height="'+(cs-4)+'" fill="var(--bg)" stroke="var(--line)"/>'
+          +'<rect x="'+(x+cs/2-sz/2)+'" y="'+(y+cs/2-sz/2)+'" width="'+sz+'" height="'+sz+'" fill="'+(diag?"var(--"+a+")":"var(--ink)")+'" fill-opacity="'+(diag?1:.82)+'"/>'
+          +'<text x="'+(x+cs-8)+'" y="'+(y+cs-8)+'" text-anchor="end" font-size="11" fill="'+(sz>cs-30?(diag?"var(--ink)":"var(--bg)"):"var(--mute)")+'">'+v+'</text></g>'})});
+    var mx=document.getElementById("matrix");mx.innerHTML=s+'</svg>';
+    function pairs(a,b){document.getElementById("pairs-h").textContent=(a===b?"Within "+CL[a][1]:CL[a][1]+" × "+CL[b][1])+" · strongest crossings";
+      var ps=E.filter(function(e){var x=N[e.a].c,y=N[e.b].c;return (x===a&&y===b)||(x===b&&y===a)}).sort(function(p,q){return q.w-p.w}).slice(0,8);
+      var ul=document.getElementById("pairs");
+      ul.innerHTML=ps.map(function(e){var p=N[e.a],r=N[e.b];return '<li><button type="button" data-id="'+p.id+'"><span><span class="c-'+p.c+'"><i></i></span>'+esc(p.nm)+'<span class="x">×</span><span class="c-'+r.c+'"><i></i></span>'+esc(r.nm)+'</span><span>'+strength(e.w)+'</span></button></li>'}).join("")||'<li style="padding:9px 0;color:var(--mute)">No crossings yet.</li>';
+      ul.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.id,true);document.getElementById("hood-sec").scrollIntoView({behavior:"smooth",block:"start"})})})}
+    mx.querySelectorAll(".cell").forEach(function(g){var f=function(){pairs(g.dataset.a,g.dataset.b)};g.addEventListener("click",f);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+    pairs("mo","in");})();
+
+  drawStacks();go(sel,true);
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(drawEgo,150)});
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

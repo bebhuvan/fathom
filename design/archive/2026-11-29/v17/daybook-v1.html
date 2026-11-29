@@ -1,0 +1,264 @@
+<title>Fathom Day Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the day book. A week strip on top (one square per logged change), then a single column of dated entries.
+   Every entry has the same three tracks: what kind of change | our one sentence | its evidence, drawn. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#c98500; --bad:#d23a2a; --wash-top:50%;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}
+.w{font-style:italic;background:linear-gradient(transparent var(--wash-top),var(--hl) var(--wash-top),var(--hl) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.w.inst{--hl:var(--w-inst)}.w.res{--hl:var(--w-res)}.w.ind{--hl:var(--w-ind)}
+.g{font-style:normal;font-family:var(--f-util);font-size:.8em;margin-right:.35em}
+.g.inst{color:var(--w-inst-ink)}.g.res{color:var(--w-res-ink)}.g.ind{color:var(--w-ind-ink)}
+
+/* masthead */
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;align-items:center}
+.nav a{text-decoration:none;color:var(--mute)}.nav a[aria-current]{color:var(--ink);font-weight:600}
+.themebtn{font:500 12px var(--f-util);background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;cursor:pointer}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 48px;align-items:end;padding-block:46px 30px}
+.head>*{min-width:0}
+.head h1{font:600 clamp(48px,8vw,104px)/.86 var(--f-disp);letter-spacing:-.045em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.head p{margin:0 0 10px;font-size:18px;line-height:1.5;max-width:46ch}
+.today{display:flex;flex-wrap:wrap;gap:6px 22px;font:13px var(--f-util);color:var(--mute)}
+.today b{color:var(--ink);font-weight:500}
+
+/* week strip: one square per change, stacked from the floor, one column per day */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-bottom:2px solid var(--rule);margin-top:8px}
+.day{display:grid;grid-template-rows:1fr auto;gap:10px;padding:0 8px 10px;border-left:1px solid var(--line);min-height:140px;text-decoration:none;background:none;border-top:0;border-right:0;border-bottom:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.day:first-child{border-left:0}
+.day:disabled{cursor:default}
+.day:not(:disabled):hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.stack{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px;align-self:end}
+.sq{width:18px;height:18px;display:block}
+.sq.k-acc{background:var(--c)}
+.sq.k-voice{background:var(--c);box-shadow:inset 0 0 0 2px var(--ci)}
+.sq.k-cond{background:var(--ok)}
+.sq.k-deacc{box-shadow:inset 0 0 0 2px var(--bad)}
+.sq.k-rare.p-inst{background:var(--w-inst)}.sq.k-rare.p-res{background:var(--w-res)}
+.sq.k-line{background:var(--w-ind)}
+.day .dl{display:grid;gap:2px}
+.day .dl b{font:300 30px/1 var(--f-disp);letter-spacing:-.03em}
+.day .dl span{font:11px var(--f-util);color:var(--mute);letter-spacing:.04em}
+.day.is-today .dl span{color:var(--ink);font-weight:500}
+.day .quiet{font:11px var(--f-util);color:var(--faint);align-self:end}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px var(--f-util);color:var(--mute);padding-block:12px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .sq{width:12px;height:12px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding-block:30px 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.chip{font:500 12px/1 var(--f-util);letter-spacing:.03em;padding:8px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip i{width:10px;height:10px;background:var(--c,var(--ink))}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* the stream */
+.daygrp{padding-top:34px}
+.daygrp h2{display:flex;align-items:baseline;gap:14px;margin:0 0 4px;font:600 26px/1 var(--f-disp);letter-spacing:-.02em;border-bottom:2px solid var(--rule);padding-bottom:10px}
+.daygrp h2 small{font:500 12px var(--f-util);color:var(--mute);letter-spacing:.04em}
+.e{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,400px);gap:10px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.e>*{min-width:0}
+.kind{display:grid;gap:8px;align-content:start}
+.kind .k{display:flex;align-items:center;gap:8px;font:500 11px/1.2 var(--f-util);letter-spacing:.07em;text-transform:uppercase}
+.kind .k .sq{width:11px;height:11px}
+.kind .acc{color:var(--ci,var(--mute))}
+.say h3{font:600 clamp(19px,1.9vw,23px)/1.22 var(--f-disp);letter-spacing:-.012em;margin:0 0 6px;text-wrap:balance}
+.say h3 a{text-decoration:none}.say h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.say p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
+.ev{display:grid;gap:8px;align-content:start}
+.ev blockquote{margin:0;font-size:16px;line-height:1.45}
+.who{font:12px/1.4 var(--f-util);color:var(--mute)}
+.who b{color:var(--ink);font-weight:500}
+.mini{display:flex;align-items:stretch;gap:0;background:var(--c);min-height:86px}
+.mini .fig{font:300 46px/.9 var(--f-disp);letter-spacing:-.04em;padding:14px 14px 12px;align-self:end;white-space:nowrap}
+.mini .fig small{font:500 11px var(--f-util);letter-spacing:0;margin-left:2px}
+.mini .cap{font:12px/1.35 var(--f-util);padding:14px 14px 12px 0;align-self:end}
+.ev svg{width:100%;height:auto;display:block}
+.ev svg text{font-family:var(--f-util)}
+.conds{display:grid;gap:6px}
+.conds div{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;font:12px var(--f-util)}
+.conds .tab{background:var(--c);padding:4px 7px;color:var(--ink)}
+.conds .tr{color:var(--faint)}
+.state{display:inline-flex;gap:7px;align-items:center;font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase}
+.state i{width:10px;height:10px;background:var(--ok)}
+.meter{display:flex;align-items:center;gap:10px;font:12px var(--f-util);color:var(--mute)}
+.meter i{display:block;width:110px;height:6px;background:var(--line);position:relative}
+.meter i b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.e.k-deacc .ev{border:1.5px dashed var(--bad);padding:12px 14px;font-size:14px}
+.e.k-deacc .k{color:var(--bad)}
+.line-link{font:600 15px/1.3 var(--f-disp);text-decoration:none;display:flex;gap:8px}
+.line-link:hover{text-decoration:underline}
+.foot{padding-block:44px 70px;font:12px/1.6 var(--f-util);color:var(--mute)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:900px){.e{grid-template-columns:130px minmax(0,1fr)}.e .ev{grid-column:2}}
+@media (max-width:640px){
+  .head{grid-template-columns:1fr}
+  .day{padding:0 4px 8px;min-height:150px}.sq{width:12px;height:12px}.stack{gap:3px}
+  .day .dl b{font-size:20px}.day .quiet{display:none}
+  .e{grid-template-columns:1fr;gap:10px}.e .ev{grid-column:1}
+  .kind{grid-auto-flow:column;justify-content:start;gap:14px;align-items:center}
+}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <nav class="nav" aria-label="Site"><a href="#top" aria-current="page">Day book</a><span style="color:var(--mute)">Drawer 001</span><span style="color:var(--mute)">Atlas</span><span style="color:var(--mute)">Index</span>
+      <button class="themebtn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+  <div class="head" id="top">
+    <h1><span>Fathom · the day book</span>Updates</h1>
+    <div>
+      <p>Every change to the collection, logged as it happens: new objects, new evidence on a thread, rare papers, conditions set or tripped, and anything we withdraw.</p>
+      <div class="today" id="summary"></div>
+    </div>
+  </div>
+  <div class="week" id="week" aria-label="This week, one square per update"></div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="sq k-acc c-in"></i>object accessioned</span>
+    <span><i class="sq k-voice c-mo"></i>new evidence on a thread</span>
+    <span><i class="sq k-rare p-inst"></i><i class="sq k-rare p-res" style="margin-left:-4px"></i>rare item</span>
+    <span><i class="sq k-line"></i>opening line</span>
+    <span><i class="sq k-cond"></i>condition set or changed</span>
+    <span><i class="sq k-deacc"></i>withdrawn</span>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter updates"></div>
+  <div id="stream"></div>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>Real: every quote (verbatim), source, link, figure and coverage score, from Edition Zero. Our one-line sentences are hand-written for this mock.</p>
+  <p>Dates: Edition Zero is the first run, so everything was really logged on 28 November. To show how a week reads, entries before that are dated by when their source published. The real day book dates each entry when Fathom logs it.</p>
+</div></footer>
+
+<script>
+(function(){
+  var U=[
+    {d:"2026-11-28",k:"acc",c:"in",acc:"IN·001·01",h:"India’s ascent strains its central bank",p:"Poverty mostly conquered; the rupee under strain.",fig:["2.6","%","of Indians in extreme poverty, 2023"]},
+    {d:"2026-11-28",k:"acc",c:"mo",acc:"MO·001·02",h:"A trillion-dollar build-out waits on productivity",p:"Spending passes $1 trillion a year; productivity lags.",fig:["+118","%","big-five cloud capex, Q3 on Q3"]},
+    {d:"2026-11-28",k:"acc",c:"te",acc:"TE·001·03",h:"Foundation models drift toward commodity",p:"A near-frontier model offered free.",fig:["40–50","%","gross margins on running models"]},
+    {d:"2026-11-28",k:"acc",c:"po",acc:"PO·001·04",h:"American data quietly trains Chinese labs",p:"Data sales to Chinese labs documented.",fig:["$0.5","bn","of US data sold to Chinese labs"]},
+    {d:"2026-11-28",k:"cond",h:"Four condition reports set. All holding.",p:"Each claim now carries what would prove it wrong, and we check it with every new piece of evidence."},
+    {d:"2026-11-28",k:"deacc",h:"Withdrawn before publication: “Nvidia board reinstates Huang citing US input”",p:"",note:"Its main source, ChinaTalk’s “Jensen Returns”, is satire. The pipeline read it as news and the challenger missed it; it was caught on review. A satire check is being added before drafting."},
+    {d:"2026-11-27",k:"voice",c:"in",acc:"IN·001·01·q2",h:"New evidence on India’s development path: thirty years of poverty figures",p:"Marginal Revolution puts India’s lag behind China at about fifteen years.",q:"Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023",who:"Marginal Revolution",g:"●",pv:"ind",plate:"pov"},
+    {d:"2026-11-27",k:"rare",pv:"inst",acc:"001·R4",h:"The RBI orders a time-bound procedure for holds on suspected money-mule accounts",p:"A banking direction with almost no coverage elsewhere.",q:"…uniform, time-bound procedure for banks to suo moto place temporary debit holds on amounts or accounts suspected to be linked to money mule activity",who:"Reserve Bank of India · Directions",g:"■",cov:.226,url:"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062"},
+    {d:"2026-11-27",k:"line",h:"Opening line: the e-rupee has few takers",q:"Few use the e-rupee, since UPI already does its job.",who:"The Core · Govindraj Ethiraj · India",g:"◆",title:"RBI’s e-rupee has few takers, but the government is forcing its use",url:"https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733"},
+    {d:"2026-11-24",k:"rare",pv:"inst",acc:"001·R1",h:"Primary dealers are taking a smaller share of government bond auctions than at their peak",p:"From a speech by an RBI deputy governor. Drawn from zero.",q:"The primary market subscription as a percentage of the notified amount, while being robust, has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26 and has slightly increased to 58 per cent in the H1 FY 2026-27.",who:"Reserve Bank of India · Deputy Governor Rohit Jain",g:"■",cov:.251,plate:"pd",url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592"},
+    {d:"2026-11-24",k:"rare",pv:"inst",acc:"001·R3",h:"After big supply shocks, people underestimate how hard the central bank will respond",p:"A BIS working paper on perceptions of policy in tail events.",q:"We find that large adverse supply shocks lead private agents to underestimate how strongly the central bank responds to inflation.",who:"Bank for International Settlements · WP 1398",g:"■",cov:.302,url:"https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"},
+    {d:"2026-11-23",k:"voice",c:"mo",acc:"MO·001·02·q4",h:"New evidence on the AI capex cycle: use is rising faster than spending",p:"Token volume up 27% in four weeks; spending on tokens up 8%.",q:"Token volume is still going up – in the four weeks to November 15, it was 27% higher than in the previous four weeks – but spending rose by only 8%.",who:"Net Interest",g:"○",pv:"ind",plate:"tok"},
+    {d:"2026-11-23",k:"line",h:"Opening line: reading climate data through anomalies",q:"Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends.",who:"Data For India · India",g:"●",title:"How anomalies in temperature and rainfall help us understand climate data",url:"https://www.dataforindia.com/anomalies-measurement/"}
+  ];
+  var DAYS=["2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28"];
+  var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], TODAY="2026-11-28";
+  var KN={acc:"Accessioned",voice:"New evidence",rare:"Rare item",line:"Opening line",cond:"Condition",deacc:"Withdrawn"};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function sqCls(u){return "sq k-"+u.k+(u.c?" c-"+u.c:"")+(u.pv?" p-"+u.pv:"")}
+  function longDate(d){return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}
+
+  /* summary */
+  var t=U.filter(function(u){return u.d===TODAY});
+  var cnt=function(arr,k){return arr.filter(function(u){return u.k===k}).length};
+  document.getElementById("summary").innerHTML="<span>Today: <b>"+cnt(t,"acc")+"</b> accessioned</span><span><b>4</b> conditions set</span><span><b>"+cnt(t,"deacc")+"</b> withdrawn</span><span>This week: <b>"+U.length+"</b> updates</span>";
+
+  /* week strip */
+  var wk=document.getElementById("week");
+  DAYS.forEach(function(d,i){var us=U.filter(function(u){return u.d===d}),b=document.createElement("button");
+    b.type="button";b.className="day"+(d===TODAY?" is-today":"");b.disabled=!us.length;
+    b.setAttribute("aria-label",longDate(d)+": "+(us.length?us.length+" updates":"no updates"));
+    b.innerHTML='<span class="stack">'+us.map(function(u){return '<i class="'+sqCls(u)+'"></i>'}).join("")+(us.length?"":'<span class="quiet">quiet</span>')+'</span>'
+      +'<span class="dl"><b>'+d.slice(8)+'</b><span>'+DN[i]+(d===TODAY?" · today":"")+'</span></span>';
+    b.addEventListener("click",function(){var g=document.getElementById("d-"+d);if(g)g.scrollIntoView({behavior:"smooth",block:"start"})});
+    wk.appendChild(b);});
+
+  /* mini plates, drawn to scale */
+  function plate(kind,c){
+    if(kind==="pov"){var B=96,h=function(v){return B-v/50*82};var xs=[[1993,47.5],[2011,27.1],[2023,2.6]];
+      return '<svg viewBox="0 0 400 118" role="img" aria-label="47.5% in 1993, 27.1% in 2011, 2.6% in 2023">'+xs.map(function(p){var x=30+(p[0]-1993)/30*330;
+        return '<rect x="'+(x-18)+'" y="'+h(p[1])+'" width="36" height="'+(B-h(p[1]))+'" fill="var(--c)"/><rect x="'+(x-18)+'" y="'+h(p[1])+'" width="36" height="2.5" fill="var(--ci)"/>'
+        +'<text x="'+(p[0]===2023?x-24:x+24)+'" text-anchor="'+(p[0]===2023?"end":"start")+'" y="'+(h(p[1])+(p[0]===2023?-6:12))+'" font-size="13" font-family="var(--f-util)" fill="var(--ink)">'+p[1]+'%</text>'
+        +'<text x="'+x+'" y="'+(B+16)+'" font-size="10" text-anchor="middle" font-family="var(--f-util)" fill="var(--mute)">'+p[0]+'</text>'}).join("")
+        +'<line x1="0" x2="400" y1="'+B+'" y2="'+B+'" stroke="var(--ink)" stroke-width="1.5"/></svg>';}
+    if(kind==="pd"){var B2=96,h2=function(v){return B2-v/100*86};var ps=[["FY24–25",65],["FY25–26",54],["H1 FY26–27",58]];
+      return '<svg viewBox="0 0 400 118" role="img" aria-label="65%, 54%, 58% of the notified amount">'+ps.map(function(p,i){var x=60+i*130;
+        return '<rect x="'+(x-22)+'" y="'+h2(p[1])+'" width="44" height="'+(B2-h2(p[1]))+'" fill="var(--w-inst)"/><rect x="'+(x-22)+'" y="'+h2(p[1])+'" width="44" height="2.5" fill="var(--w-inst-ink)"/>'
+        +'<text x="'+(x+30)+'" y="'+(h2(p[1])+12)+'" font-size="13" font-family="var(--f-util)" fill="var(--ink)">'+p[1]+'%</text>'
+        +'<text x="'+x+'" y="'+(B2+16)+'" font-size="10" text-anchor="middle" font-family="var(--f-util)" fill="var(--mute)">'+p[0]+'</text>'}).join("")
+        +'<line x1="0" x2="400" y1="'+B2+'" y2="'+B2+'" stroke="var(--ink)" stroke-width="1.5"/></svg>';}
+    if(kind==="tok"){var W=function(v){return v/30*300};
+      return '<svg viewBox="0 0 400 96" role="img" aria-label="Token volume +27%, spending +8%">'+[["volume",27,8],["spending",8,52]].map(function(p){
+        return '<text x="0" y="'+(p[2]+17)+'" font-size="11" font-family="var(--f-util)" fill="var(--mute)">'+p[0]+'</text><rect x="72" y="'+p[2]+'" width="'+W(p[1])+'" height="26" fill="var(--c)"/><rect x="'+(72+W(p[1])-2.5)+'" y="'+p[2]+'" width="2.5" height="26" fill="var(--ci)"/>'
+        +'<text x="'+(80+W(p[1]))+'" y="'+(p[2]+18)+'" font-size="13" font-family="var(--f-util)" fill="var(--ink)">+'+p[1]+'%</text>'}).join("")+'</svg>';}
+    return "";}
+
+  function evidence(u){
+    if(u.k==="acc")return '<div class="mini"><div class="fig">'+u.fig[0]+'<small>'+u.fig[1]+'</small></div><div class="cap">'+esc(u.fig[2])+'</div></div>';
+    if(u.k==="cond")return '<div class="conds">'+[["in","IN·001·01"],["mo","MO·001·02"],["te","TE·001·03"],["po","PO·001·04"]].map(function(x){
+      return '<div class="c-'+x[0]+'"><span class="tab acc">'+x[1]+'</span><span class="tr">none → </span><span class="state"><i></i>Holding</span></div>'}).join("")+'</div>';
+    if(u.k==="deacc")return '<div>'+esc(u.note)+'</div>';
+    var q='<blockquote><span class="w '+(u.pv||"ind")+'">'+esc(u.q)+'</span></blockquote>';
+    var who='<div class="who"><span class="g '+(u.pv||"ind")+'">'+u.g+'</span><b>'+esc(u.who)+'</b></div>';
+    if(u.k==="line")return q+who+'<a class="line-link" href="'+u.url+'">'+esc(u.title)+' <span aria-hidden="true">→</span></a>';
+    var out=(u.plate?plate(u.plate):"")+q+who;
+    if(u.k==="rare")out+='<div class="meter"><i><b style="width:'+(u.cov*100)+'%"></b></i>coverage elsewhere '+u.cov.toFixed(2)+' of 1</div>';
+    return out;}
+
+  /* stream */
+  var st=document.getElementById("stream");
+  DAYS.slice().reverse().forEach(function(d){var us=U.filter(function(u){return u.d===d});if(!us.length)return;
+    var g=document.createElement("section");g.className="daygrp";g.id="d-"+d;
+    g.innerHTML='<h2>'+longDate(d)+(d===TODAY?' <small>TODAY · DRAWER 001 OPENED</small>':'')+'</h2>'
+      +us.map(function(u){var cls=(u.c?"c-"+u.c:"");
+        return '<article class="e k-'+u.k+' '+cls+'" data-k="'+u.k+'" data-c="'+(u.c||"")+'">'
+          +'<div class="kind"><span class="k"><i class="'+sqCls(u)+'"></i>'+KN[u.k]+'</span>'+(u.acc?'<span class="acc">'+u.acc+'</span>':'')+'</div>'
+          +'<div class="say"><h3>'+(u.url&&u.k==="rare"?'<a href="'+u.url+'">'+esc(u.h)+'</a>':esc(u.h))+'</h3>'+(u.p?'<p>'+esc(u.p)+'</p>':'')+'</div>'
+          +'<div class="ev">'+evidence(u)+'</div></article>'}).join("");
+    st.appendChild(g);});
+
+  /* filters */
+  var F=[["all","Everything",""],["in","India","c-in"],["mo","Money","c-mo"],["te","Technology","c-te"],["po","Power","c-po"],["rare","Rare items",""],["line","Opening lines",""],["cond","Conditions",""]];
+  var fb=document.getElementById("filters");
+  F.forEach(function(f,i){var b=document.createElement("button");b.type="button";b.className="chip "+f[2];b.setAttribute("aria-pressed",i===0);
+    b.innerHTML=(f[2]?'<i></i>':'')+f[1];b.addEventListener("click",function(){fb.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});apply(f[0])});fb.appendChild(b)});
+  function apply(k){st.querySelectorAll(".e").forEach(function(e){var show=k==="all"||e.dataset.c===k||e.dataset.k===k||(k==="cond"&&e.dataset.k==="deacc");e.hidden=!show});
+    st.querySelectorAll(".daygrp").forEach(function(g){g.hidden=!g.querySelector(".e:not([hidden])")});}
+
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

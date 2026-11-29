@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fathom — Edition 001</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fathom.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ================= FRONT ================= */
+.front{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding:76px 0 0;align-items:start}
+.front .kick{display:block;margin-bottom:22px}
+.lede{margin:0;font:300 clamp(31px,3.75vw,53px)/1.12 var(--serif);letter-spacing:-.028em;font-variation-settings:"opsz" 72;text-wrap:pretty;color:var(--ink)}
+.lede a{text-decoration:none;color:inherit;background:linear-gradient(var(--c),var(--c)) 0 92%/0 2px no-repeat;transition:background-size .3s}
+.lede a:hover{background-size:100% 2px}
+.lede .sep{color:var(--ink-4)}
+.key{border-top:1px solid var(--rule);padding-top:14px}
+.key svg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.key p{margin:12px 0 0;font:400 14.5px/1.5 var(--serif);color:var(--ink-2)}
+.key svg text{font-family:var(--sans)}
+
+/* the register: every story on one shared clock, with its voices and its tripwire */
+.reg{margin-top:84px;border-top:1px solid var(--ink)}
+.rrow{display:grid;grid-template-columns:50px minmax(0,1.5fr) minmax(0,1.25fr) 162px minmax(0,1.25fr);gap:0 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;position:relative}
+.rrow.hd{padding:12px 0 10px;align-items:end}
+.rrow.hd > span{font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+a.rrow:hover{background:linear-gradient(90deg,var(--tint),transparent 70%)}
+.rrow .no{font:300 34px/1 var(--serif);color:var(--cx);font-variation-settings:"opsz" 72;letter-spacing:-.02em}
+.rrow h3{margin:0;font:420 21px/1.25 var(--serif);letter-spacing:-.008em;font-variation-settings:"opsz" 30;text-wrap:balance}
+.rrow .tn{margin-top:6px;font:600 12.5px var(--sans);color:var(--cx)}
+.rrow .tn span{font-weight:500;color:var(--ink-3)}
+.vx{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font:500 11.5px var(--sans);color:var(--ink-3)}
+.vx b{display:flex;gap:4px;align-items:center;color:var(--ink-2);font-weight:500}
+.vx b em{font:italic 400 12.5px var(--serif);color:var(--ink-3)}
+.vx2{font:500 12.5px/1.6 var(--sans);color:var(--ink-3);white-space:nowrap}.vx2 b{font-weight:650;color:var(--ink)}
+.twc{font:italic 400 15.5px/1.4 var(--serif);color:var(--ink-2)}
+.twc .st{display:flex;align-items:center;gap:8px;font:600 12px var(--sans);font-style:normal;color:var(--ink);margin-bottom:5px}
+.twc .st small{font-weight:500;color:var(--ink-3)}
+.axis{position:relative;height:20px}
+.axis span{position:absolute;top:2px;transform:translateX(-50%);font:500 10.5px var(--sans);color:var(--ink-3);white-space:nowrap}
+.axis span:first-child{transform:none}.axis span.end{transform:translateX(-100%);color:var(--ink);font-weight:600}
+.regkey{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;padding:16px 0 0;font:500 12px var(--sans);color:var(--ink-3)}
+.regkey > span{display:inline-flex;align-items:center;gap:8px}
+.regkey .tk{width:1.5px;height:12px;background:var(--ink-3)}
+.regkey .dt{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+/* tripwire states, so a reader recognises them before they happen */
+.states{margin-top:48px;display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--rule);padding-top:18px}
+.states > div:first-child p{margin:6px 0 0;font:400 14px/1.45 var(--serif);color:var(--ink-3)}
+.states h4{margin:0;display:flex;align-items:center;gap:9px;font:600 13px var(--sans)}
+.states .s p{margin:6px 0 0;font:400 12.5px/1.45 var(--sans);color:var(--ink-3)}
+.states .s.dim h4{color:var(--ink-2)}
+.states .s .now{font:600 11px var(--sans);color:var(--ink-3);margin-left:auto}
+
+/* ================= A LEAF ================= */
+.leaf{padding-top:112px}
+.lh{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr) auto;gap:6px 34px;align-items:start;background:var(--tint);padding:22px 26px 14px;border-top:2px solid var(--c)}
+.lh .fo{grid-row:span 2;font:250 72px/.8 var(--serif);color:var(--c);letter-spacing:-.04em;font-variation-settings:"opsz" 72;padding-top:4px}
+.lh h3{margin:3px 0 0;font:500 20px/1.2 var(--serif);font-variation-settings:"opsz" 30;color:var(--ink)}
+.lh .cnt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:5px;font:500 12.5px var(--sans);color:var(--ink-2)}
+.lh .mv p{margin:3px 0 0;font:italic 400 17px/1.35 var(--serif);color:var(--ink)}
+.lh .vo{min-width:150px}
+.lh .vo .vx{margin-top:7px}
+.lh .rlw{grid-column:2/5;padding-top:12px}
+.rlkey{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px;font:500 11.5px var(--sans);color:var(--ink-3)}
+.rlkey span{display:inline-flex;align-items:center;gap:6px}
+.rlkey .tk{width:1.5px;height:11px;background:var(--c);opacity:.6}
+.rlkey .dt{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--c)}
+
+.gl{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,260px);grid-template-areas:"l h r" "l b r"}
+.mg{position:relative;padding:30px 0 30px}
+.mg.l{grid-area:l;padding-right:26px;border-right:1px solid color-mix(in srgb,var(--c) 26%,var(--rule))}
+.mg.r{grid-area:r;padding-left:26px;border-left:1px solid color-mix(in srgb,var(--c) 26%,var(--rule))}
+.mh{font:600 11px/1.35 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:22px}
+.hd{grid-area:h;padding:34px clamp(26px,3.4vw,54px) 0}
+.bd{grid-area:b;padding:0 clamp(26px,3.4vw,54px) 40px}
+.hd h2{margin:0;font:330 clamp(29px,2.85vw,41px)/1.15 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 60;text-wrap:pretty}
+.hd h2 sup.n{font-size:.34em;vertical-align:1.3em}
+.hd .mech{margin:22px 0 0;font:400 18px/1.62 var(--serif);color:var(--ink-2);font-variation-settings:"opsz" 18;text-wrap:pretty}
+
+/* the gloss: their words, in italic, pinned level with what they support */
+.gq{margin:0 0 30px;position:relative;transition:background .25s,box-shadow .25s}
+.js.wide .gq{position:absolute;left:0;right:0;margin:0}
+.mg.l .gq{padding-left:0}.mg.r .gq{padding-left:0}
+.gq .gn{position:absolute;top:2px;font:700 10.5px/17px var(--sans);color:var(--paper);background:var(--cx);border-radius:50%;width:17px;height:17px;text-align:center}
+.mg.l .gq .gn{right:-35.5px}.mg.r .gq .gn{left:-35.5px}
+.gq .gn{box-shadow:0 0 0 3px var(--paper)}
+.gq blockquote{margin:0}
+.gq blockquote p{margin:0 0 8px;font:italic 400 16px/1.5 var(--serif);font-variation-settings:"opsz" 16;color:var(--ink);text-wrap:pretty;hanging-punctuation:first}
+.gq .by{margin-top:10px;font:600 12.5px/1.35 var(--sans)}
+.gq .by a{color:var(--cx);text-decoration:none}
+.gq .by a:hover{text-decoration:underline;text-underline-offset:3px}
+.gq .by .m{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-weight:500;color:var(--ink-3)}
+.gq.lit{background:var(--tint);box-shadow:0 0 0 8px var(--tint)}
+.gq.inl{margin:20px 0 24px;padding-left:30px}.gq.inl .gn{left:0!important;right:auto!important}
+.js:not(.wide) .mh{display:none}
+.mg .none{margin:0;padding:12px 0 0 14px;border-left:1.5px dashed var(--ink-4);font:italic 400 15px/1.5 var(--serif);color:var(--ink-3)}
+sup.n.lit{color:var(--paper);background:var(--cx);border-radius:3px;padding:0 2px}
+
+/* the contrast: two labelled sides; a side with nothing real stays open */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:38px}
+.pair.open{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.side{border-top:2px solid var(--ink);padding-top:12px}
+.side.a{border-color:var(--c)}
+.side.o{border-top:2px dashed var(--ink-4)}
+.pl{font:italic 400 23px/1.2 var(--serif);font-variation-settings:"opsz" 30;margin-bottom:16px;color:var(--ink)}
+.side.a .pl{color:var(--cx)}
+.side.o .pl{color:var(--ink-3)}
+.side.o p{margin:0;font:italic 400 15px/1.5 var(--serif);color:var(--ink-3)}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{font:400 15.5px/1.48 var(--serif);padding:11px 0;border-top:1px solid var(--rule);text-wrap:pretty}
+.side.b li{color:var(--ink-2)}
+.fig{margin:0 0 16px}
+.fig svg{display:block;width:100%;max-width:420px;height:auto;overflow:visible}
+.fig figcaption{display:flex;gap:8px;align-items:baseline;margin-top:9px;font:500 12px/1.4 var(--sans);color:var(--ink-3)}
+.fn{flex:none;display:inline-block;font:700 9.5px/15px var(--sans);color:var(--cx);border:1.3px solid currentColor;border-radius:50%;width:16px;height:16px;text-align:center;cursor:default}
+.fn.lit{background:var(--cx);color:var(--paper);border-color:var(--cx)}
+svg .lab{font:500 11px var(--sans);fill:var(--ink-3)}
+svg .val{font:650 12.5px var(--sans);fill:var(--ink)}
+svg .valc{font:650 12.5px var(--sans);fill:var(--cx)}
+svg .big{font:300 30px var(--serif);fill:var(--ink);letter-spacing:-.02em}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.js .draw{stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.1,.2,1) .3s}
+.js .in .draw{stroke-dashoffset:0}
+
+/* the tripwire: the claim's own exit condition, given a body of its own */
+.trip{margin-top:40px;background:var(--tint);padding:22px 24px 20px;position:relative}
+.trip .wireline{position:absolute;left:0;right:0;top:0;height:12px}
+.trip .wireline i{position:absolute;top:-5px;width:2px;height:12px;background:var(--c)}
+.trip .wireline i:first-child{left:0}.trip .wireline i:last-child{right:0}
+.trip .wireline b{position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);transform-origin:left;transition:transform 1.3s cubic-bezier(.3,.1,.2,1) .2s}
+.js .trip .wireline b{transform:scaleX(0)}.js .in .trip .wireline b{transform:none}
+.th{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.th .tl{font:600 12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--cx)}
+.th .tl small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-3);font-size:12px}
+.th .ts{display:flex;align-items:center;gap:8px;font:600 12.5px var(--sans)}
+.th .ts small{font-weight:500;color:var(--ink-3)}
+.trip .tt{margin:12px 0 0;font:italic 400 19px/1.45 var(--serif);font-variation-settings:"opsz" 24;text-wrap:pretty}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:18px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.tm dt{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tm dd{margin:5px 0 0;font:500 13px/1.45 var(--sans);color:var(--ink-2)}
+.tm dd .fn{margin-right:6px;vertical-align:1px}
+.ladder{display:flex;gap:12px;align-items:center}
+.ladder span{display:flex;align-items:center;gap:5px;font:500 11.5px var(--sans);color:var(--ink-3)}
+.ladder span.off{opacity:.5}
+.ladder span.on{color:var(--ink);font-weight:600}
+
+/* the foot of a leaf: read them whole, connections, and how the claim was made */
+.lf{border-top:1px solid color-mix(in srgb,var(--c) 26%,var(--rule));display:grid;grid-template-columns:260px minmax(0,1fr) 260px;gap:0}
+.lf > div{padding:18px 26px 0 0}
+.lf > div + div{padding-left:0}
+.lf .lbl{display:block;font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.lf .rw{padding-left:clamp(26px,3.4vw,54px)}
+.whole{list-style:none;margin:0;padding:0 clamp(26px,3.4vw,54px);columns:2;column-gap:30px}
+.whole li{break-inside:avoid;padding:0 0 10px;font:600 13px/1.4 var(--sans)}
+.whole a{text-decoration:none;color:var(--ink)}
+.whole a:hover em{text-decoration:underline;text-underline-offset:3px}
+.whole em{display:block;font:italic 400 14.5px/1.35 var(--serif);color:var(--ink-2)}
+.whole small{font:500 11.5px var(--sans);color:var(--ink-3)}
+.whole .fn{margin-right:6px}
+.conn{display:flex;flex-direction:column;gap:7px;font:500 13px var(--sans);color:var(--ink-2)}
+.conn a{text-decoration:none;display:inline-flex;gap:7px;align-items:center}
+.conn a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.conn a i{width:8px;height:8px;border-radius:50%;background:var(--d)}
+.made{grid-column:1/4;margin-top:16px;border-top:1px solid var(--rule-2)}
+.made summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:13px 0 4px;font:500 13px var(--sans);color:var(--ink-2)}
+.made summary::-webkit-details-marker{display:none}
+.made summary b{font-weight:600;color:var(--ink)}
+.made summary::after{content:"+";margin-left:auto;font:400 18px var(--sans);color:var(--ink-3)}
+.made[open] summary::after{content:"–"}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding:14px 0 6px}
+.steps div{border-top:1px solid var(--rule);padding-top:12px}
+.steps h5{margin:0;font:600 12.5px var(--sans);color:var(--ink)}
+.steps h5 span{font-weight:500;color:var(--ink-3)}
+.steps p{margin:8px 0 0;font:400 15px/1.5 var(--serif);color:var(--ink-2)}
+.steps p.mach{font:400 13.5px/1.55 var(--sans);color:var(--ink-2)}
+
+/* ================= UNHEARD ================= */
+.doc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,260px);border-top:1px solid var(--rule)}
+.doc .pv{padding:26px 26px 30px 0;font:600 13px/1.4 var(--sans)}
+.doc .pv .ped{margin-top:10px;display:flex}
+.doc .pv dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font:500 12px var(--sans);color:var(--ink-3)}
+.doc .pv dd{margin:0;color:var(--ink-2)}
+.doc .tx{padding:26px clamp(26px,3.4vw,54px) 34px;border-left:1px solid var(--rule);border-right:1.5px dashed var(--ink-4)}
+.doc h4{margin:0;font:400 15px/1.4 var(--sans);color:var(--ink-2)}
+.doc h4 a{text-decoration:none}
+.doc h4 a:hover{text-decoration:underline;text-underline-offset:3px}
+.doc blockquote{margin:14px 0 0;font:italic 350 clamp(21px,1.9vw,26px)/1.38 var(--serif);letter-spacing:-.008em;font-variation-settings:"opsz" 30;text-wrap:pretty}
+.doc .dfig{margin:22px 0 0}
+.doc .dfig svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.doc .un{padding:26px 0 0 26px;font:italic 400 15px/1.5 var(--serif);color:var(--ink-3)}
+.doc .un b{display:block;font:600 11px var(--sans);font-style:normal;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+.meter{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 12px var(--sans);font-style:normal;color:var(--ink-2)}
+.meter i{flex:none;width:96px;height:5px;background:var(--rule);position:relative}
+.meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--ink-3)}
+
+/* ================= OPENING LINES ================= */
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.ln{display:block;text-decoration:none;color:inherit;padding:30px 0 34px;border-top:1px solid var(--rule)}
+.ln q{display:block;font:italic 300 clamp(22px,2.1vw,29px)/1.3 var(--serif);letter-spacing:-.012em;font-variation-settings:"opsz" 36;quotes:"“" "”";text-wrap:pretty;text-indent:-.42em}
+.ln:hover q{color:var(--ink-2)}
+.ln .by{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-top:16px;font:600 13px var(--sans)}
+.ln .by span{font-weight:500;color:var(--ink-3)}
+.ln .by em{font:italic 400 14.5px var(--serif);color:var(--ink-2)}
+
+/* ================= METHOD ================= */
+.sieve{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 0}
+.sieve i{width:9px;height:9px;background:var(--ink-4);opacity:.55}
+.sieve i.x{background:none;box-shadow:inset 0 0 0 1px var(--ink-4);opacity:.6}
+.sieve i.p{background:var(--c);opacity:1}
+.sieve i.s{background:none;opacity:1;box-shadow:inset 0 0 0 1.5px var(--trip);position:relative}
+.sieve i.s::after{content:"";position:absolute;left:-1px;right:-1px;top:4px;height:1.5px;background:var(--trip);transform:rotate(-45deg)}
+.sievekey{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;font:500 12px var(--sans);color:var(--ink-3)}
+.sievekey span{display:inline-flex;gap:7px;align-items:center}
+.sievekey i{width:9px;height:9px;display:inline-block}
+.proc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--rule)}
+.proc div{padding:16px 18px 22px 0;position:relative}
+.proc div + div{padding-left:18px;border-left:1px solid var(--rule)}
+.proc b{display:block;font:300 46px/1 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 72}
+.proc span{display:block;font:600 13px/1.35 var(--sans);margin-top:10px}
+.proc small{display:block;font:400 12.5px/1.45 var(--sans);color:var(--ink-3);margin-top:4px}
+.spiked{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;margin-top:56px;padding:22px 0;border-top:1.5px solid var(--trip);border-bottom:1px solid var(--rule)}
+.spiked .kick{color:var(--trip)}
+.spiked h4{margin:0;font:400 23px/1.3 var(--serif);text-decoration:line-through;text-decoration-color:var(--trip);text-decoration-thickness:1.5px;color:var(--ink-2)}
+.spiked p{margin:10px 0 0;font:400 16.5px/1.55 var(--serif);color:var(--ink-2);max-width:70ch}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin:56px 0 0}
+.promise h3{margin:0;font:600 14px var(--sans)}
+.promise p{margin:10px 0 0;font:400 19px/1.58 var(--serif);color:var(--ink-2)}
+
+/* ================= NARROW ================= */
+@media (max-width:1100px){
+  .front{grid-template-columns:1fr;gap:40px}.key{max-width:420px}
+  .rrow{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:10px 18px;align-items:start}
+  .rrow.hd{display:none}
+  .rrow .no{grid-row:span 3;font-size:28px}
+  .rrow .rl.mini{grid-column:2/4}
+  .rrow > .vx2{grid-column:2}.rrow > .twc{grid-column:3}
+  .axis{display:none}
+  .states{grid-template-columns:1fr 1fr;gap:20px 28px}.states > div:first-child{grid-column:1/3}
+}
+@media (max-width:999px){
+  .lh{grid-template-columns:auto minmax(0,1fr);padding:18px 18px 12px;gap:10px 18px}
+  .lh .fo{font-size:52px;grid-row:span 1}
+  .lh .mv,.lh .vo,.lh .rlw{grid-column:1/3}
+  .rlkey{justify-content:flex-start}
+  .gl{grid-template-columns:1fr;grid-template-areas:"h" "l" "r" "b"}
+  .hd{padding:28px 0 0}.bd{padding:0 0 30px}
+  .mg.l,.mg.r{border:0;padding:26px 0 0 28px}
+  .mg.r{padding-top:6px}
+  .mh{margin:0 0 16px -28px}
+  .mg.l .gq .gn,.mg.r .gq .gn{left:-28px;right:auto}
+  .gq{margin-bottom:24px}
+  .lf{grid-template-columns:1fr}.lf > div{padding:16px 0 0}.lf .rw{padding-left:0}
+  .made summary{flex-wrap:wrap;gap:4px 10px;padding-right:24px;position:relative}.made summary b{flex-basis:100%}.made summary::after{position:absolute;right:0;top:10px}.whole{padding:0;columns:1}.made{grid-column:1}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .tm{grid-template-columns:1fr}
+  .pair,.pair.open{grid-template-columns:1fr;gap:26px}
+  .doc{grid-template-columns:1fr}.doc .pv{padding:22px 0 0}.doc .tx{border:0;padding:14px 0 10px}.doc .un{padding:0 0 26px 14px;border-left:1.5px dashed var(--ink-4)}
+  .lines{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr}.proc div:nth-child(odd){padding-left:0;border-left:0}
+  .spiked{grid-template-columns:1fr}
+  .promise{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:560px){
+  .front{padding-top:44px}
+  .rrow{grid-template-columns:34px minmax(0,1fr)}
+  .rrow > .vx2,.rrow > .twc,.rrow .rl.mini{grid-column:2}
+  .rrow h3{font-size:19px}
+  .states{grid-template-columns:1fr}.states > div:first-child{grid-column:1}
+  .leaf{padding-top:100px}
+  .ladder{flex-wrap:wrap}
+  .trip{padding:20px 18px 18px;margin-left:-4px;margin-right:-4px}
+  .sieve{gap:2px}.sieve i{width:6px;height:6px}.sieve i.s::after{top:2.5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast">
+  <a class="wm" href="index.html"><b data-name>Fathom</b><span>Edition 001</span></a>
+  <nav aria-label="Sections"><a href="index.html" aria-current="page">Today</a><a class="keep" href="thread.html">Threads</a><a href="atlas.html">Connections</a><a href="#method">Method</a></nav>
+  <button class="theme" type="button"><i></i><span>Dark</span></button>
+</header>
+
+<section class="front">
+  <div>
+    <span class="kick" id="dateline"></span>
+    <h1 class="lede" id="lede"></h1>
+  </div>
+  <aside class="key" aria-label="How to read a leaf">
+    <span class="kick">How to read a leaf</span>
+    <svg id="keysvg" viewBox="0 0 340 250" role="img" aria-label="Diagram of a leaf: the thread so far across the top; our claim in the centre; writers’ verbatim words in both margins; the tripwire below the claim."></svg>
+    <p>Our claim sits in the centre, held up by the writers’ own words in the margins. <i>Italic is always theirs; roman is always ours.</i></p>
+  </aside>
+</section>
+
+<section class="reg" aria-label="The four stories in this edition">
+  <div class="rrow hd"><span></span><span>Story and thread</span><span>The thread so far</span><span>Voices</span><span>Tripwire</span></div>
+  <div id="rows"></div>
+  <div class="rrow" style="border:0;padding:6px 0 0"><span></span><span></span><div class="axis" id="axis"></div><span></span><span></span></div>
+  <div class="regkey"><span><i class="tk"></i>A change on the thread <em class="illus">illustrative</em></span><span><i class="dt"></i>A source quoted today, on its publication date</span></div>
+</section>
+
+<section class="states" aria-label="Tripwire states">
+  <div><span class="kick">Tripwire states</span><p>All four were set today. The other states are drawn here so you recognise them when they come.</p></div>
+  <div class="s"><h4 id="w-hold"></h4><p>Nothing yet contradicts the claim.</p></div>
+  <div class="s dim"><h4 id="w-strain"></h4><p>A new reading has moved toward the condition. We say which, and keep the claim up.</p></div>
+  <div class="s dim"><h4 id="w-trip"></h4><p>The condition was met. The claim is withdrawn, the thread says so, and the old leaf stays visible.</p></div>
+  <div class="s dim"><h4 id="w-retired"></h4><p>The story ended before the test came. Kept on the record, untested.</p></div>
+</section>
+
+<div id="leaves"></div>
+
+<header class="sh" id="unheard"><div><h2>Unheard</h2><p>Primary research and official documents that no independent writer has taken up yet. The finding is set in its own words; the right margin, where commentary would go, is still empty.</p></div><span class="kick">Paper to pulse</span></header>
+<div id="docs"></div>
+
+<header class="sh"><div><h2>Opening lines</h2><p>Long pieces worth reading whole, introduced by nothing but their writers’ own first sentence.</p></div><span class="kick">Slow reading</span></header>
+<div class="lines" id="lines"></div>
+
+<header class="sh" id="method"><div><h2>How this edition was made</h2><p>Every item we read today is one square below. Most were set aside; five became drafts; four reached you.</p></div><span class="kick">Method</span></header>
+<div class="sieve" id="sieve" role="img"></div>
+<div class="sievekey"><span><i style="background:var(--ink-4);opacity:.55"></i>Kept after filtering</span><span><i style="box-shadow:inset 0 0 0 1px var(--ink-4)"></i>Filtered out: notices, auctions, stubs</span><span><i style="background:linear-gradient(90deg,var(--india) 25%,var(--capex) 25% 50%,var(--econ) 50% 75%,var(--china) 75%)"></i>Published, in its story’s colour</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--trip)"></i>Drafted, then spiked</span></div>
+<div class="proc" id="proc"></div>
+<div class="spiked" id="spiked"></div>
+<div class="promise">
+  <div><h3>Our promise to writers</h3><p>Your words frame our pages; they never replace them. At most 280 characters from any one piece, always with your name, the date and a link, and never a stand-in for a paywalled essay.</p></div>
+  <div><h3>Our promise to readers</h3><p>Every claim carries the condition that would prove it wrong, and we keep checking it. When a tripwire strains or trips, the thread says so in public, and the old leaf stays up.</p></div>
+</div>
+
+<footer class="endnote">
+  <p>A design mock-up. Quotes, sources, dates, figures, the critic’s objections, the Unheard findings and every count come from Edition Zero (28 Nov 2026). Claim wording and the lines under each contrast are edited by hand. Anything marked <span class="illus">illustrative</span> — thread start dates, change counts, connected threads — is a placeholder until the thread store exists. <span data-name>Fathom</span> is a working name.</p>
+  <div class="keys"><span class="real">From Edition Zero</span><span class="illus">Illustrative</span></div>
+</footer>
+</div>
+
+<script src="site.js"></script>
+<script src="edition.js"></script>
+<script>
+"use strict";
+const S = ED.stories;
+const regionOf = s => ({ india: s.src.filter(x => x.region === "india"), world: s.src.filter(x => x.region !== "india") });
+const voices = s => { const { india, world } = regionOf(s);
+  const marks = a => a.length ? a.map(x => `<span title="${esc(x.who)} · ${esc(PED[x.ped][0])}">${pedMark(x.ped)}</span>`).join("") : `<em>none yet</em>`;
+  return `<div class="vx"><span>India</span><b>${marks(india)}</b><span>Elsewhere</span><b>${marks(world)}</b></div>`; };
+
+/* ---------- front ---------- */
+document.getElementById("dateline").textContent = `${ED.date} · Edition ${ED.no}`;
+document.getElementById("lede").innerHTML = ED.sentence.map(([c, t], i) =>
+  `${i === ED.sentence.length - 1 ? "and " : ""}<a href="#s${i}" style="--c:var(--${c})">${esc(t)}</a>`).join(`<span class="sep">;</span> `) + ".";
+
+/* the key: a leaf drawn small */
+document.getElementById("keysvg").innerHTML = (() => {
+  const L = (x, y, w, o = 1, h = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="var(--ink-3)" opacity="${o}"/>`;
+  const it = (x, y, w) => `<path d="M${x} ${y + 1.5} h${w}" stroke="var(--ink-3)" stroke-width="2.2" stroke-dasharray="5 2" opacity=".75"/>`;
+  let g = `<rect x="0" y="0" width="340" height="40" fill="color-mix(in srgb,var(--capex) 7%,var(--paper))"/><path d="M0 0 H340" stroke="var(--capex)" stroke-width="2"/>`;
+  g += `<path d="M96 25 H330" stroke="var(--capex)" stroke-opacity=".5" stroke-width="1.2"/>` + [120, 150, 171, 214, 248, 262, 290].map(x => `<path d="M${x} 20 V30" stroke="var(--capex)" stroke-opacity=".6" stroke-width="1.2"/>`).join("") + `<path d="M330 15 V35" stroke="var(--capex)" stroke-width="2.6"/><circle cx="276" cy="25" r="4" fill="var(--paper)" stroke="var(--capex)" stroke-width="1.3"/>`;
+  g += `<text x="12" y="24" style="font:600 10px var(--sans);fill:var(--ink-2)">01</text><text x="30" y="24" style="font:500 9.5px var(--sans);fill:var(--ink-3)">Thread</text>`;
+  g += `<path d="M80 52 V196 M260 52 V196" stroke="var(--rule)" />`;
+  [56, 96].forEach(y => { g += it(8, y, 60) + it(8, y + 8, 64) + it(8, y + 16, 40); });
+  [60, 108].forEach(y => { g += it(272, y, 60) + it(272, y + 8, 54) + it(272, y + 16, 62); });
+  g += L(94, 60, 152, .9, 6) + L(94, 72, 140, .9, 6) + L(94, 84, 96, .9, 6) + L(94, 100, 150, .45) + L(94, 107, 144, .45) + L(94, 114, 120, .45);
+  g += `<path d="M94 128 H166 M174 128 H246" stroke="var(--capex)" stroke-width="1.6"/><path d="M174 128 H246" stroke="var(--ink)" stroke-width="1.6"/>` + L(94, 136, 60, .4) + L(94, 142, 64, .4) + L(174, 136, 62, .4) + L(174, 142, 50, .4);
+  g += `<rect x="94" y="156" width="152" height="30" fill="color-mix(in srgb,var(--capex) 8%,var(--paper))"/><path d="M94 156 H246 M94 151 V161 M246 151 V161" stroke="var(--capex)" stroke-width="1.6"/>` + it(102, 167, 120) + it(102, 175, 90);
+  const lab = (x, y, t, a = "start") => `<text x="${x}" y="${y}" text-anchor="${a}" style="font:600 10.5px var(--sans);fill:var(--ink)">${t}</text>`;
+  g += `<path d="M38 200 V214 M302 200 V214 M170 192 V230" stroke="var(--ink-4)"/>`;
+  g += lab(0, 226, "Institutions,") + `<text x="0" y="239" style="font:500 10.5px var(--sans);fill:var(--ink-3)">analysts: verbatim</text>`;
+  g += lab(340, 226, "Writers:", "end") + `<text x="340" y="239" text-anchor="end" style="font:500 10.5px var(--sans);fill:var(--ink-3)">verbatim</text>`;
+  g += lab(170, 243, "Claim, contrast, tripwire", "middle");
+  return g;
+})();
+
+/* ---------- the register ---------- */
+const AX0 = dParse("2025-07-01"), AX1 = dParse(ED.today);
+document.getElementById("rows").innerHTML = S.map((s, i) => `<a class="rrow" href="#s${i}" style="--c:var(--${s.c})">
+  <span class="no">0${i + 1}</span>
+  <div><h3>${esc(s.title)}</h3><div class="tn">${esc(s.thread)} <span>· ${s.knots} changes since ${dLong(s.since)}</span></div></div>
+  ${ruler(s, { from: AX0, to: AX1, numbered: false, labels: false })}
+  <div class="vx2">${(() => { const r = regionOf(s), g = s.src.filter(x => PED[x.ped][1] === "inst").length; return `India <b>${r.india.length}</b> · Elsewhere <b>${r.world.length}</b><br>${g} institution${g === 1 ? "" : "s"} · ${s.src.length - g} writer${s.src.length - g === 1 ? "" : "s"}`; })()}</div>
+  <div class="twc"><div class="st">${wire("hold", 26)}Holding <small>· set today</small></div>${esc(s.trip.short)}</div>
+</a>`).join("");
+document.getElementById("axis").innerHTML = [["2025-07-01", "Jul 2025"], ["2026-01-01", "2026"], ["2026-07-01", "Jul 2026"], [ED.today, "Today"]]
+  .map(([d, t], k, a) => `<span class="${k === a.length - 1 ? "end" : ""}" style="left:${((dParse(d) - AX0) / (AX1 - AX0) * 100).toFixed(2)}%">${t}</span>`).join("");
+for (const k of Object.keys(STATES)) document.getElementById("w-" + k).innerHTML = `${wire(k, 30)}${STATES[k]}${k === "hold" ? `<span class="now">all four, today</span>` : ""}`;
+
+/* ---------- visual glosses: drawn only from numbers in the quotes beside them ---------- */
+const F = {};
+const W = 262;
+F.growth = () => { const X = v => 8 + v / 8 * (W - 70), y1 = 30, y2 = 80;
+  return `<svg viewBox="0 0 ${W} 108" role="img" aria-label="Growth projections quoted by the RBI: world 3.1% in 2026; India 7.0% in 2026–27, upgraded by 0.6 points">
+  ${[0, 2, 4, 6, 8].map(v => `<path d="M${X(v)} 18 V96" stroke="var(--rule)"/><text class="lab" x="${X(v)}" y="108" text-anchor="middle">${v}%</text>`).join("")}
+  <text class="lab" x="${X(0)}" y="${y1 - 8}">World, 2026</text><rect x="${X(0)}" y="${y1}" width="${X(3.1) - X(0)}" height="10" fill="var(--ink)"/><text class="val" x="${X(3.1) + 7}" y="${y1 + 9}">3.1%</text>
+  <text class="lab" x="${X(0)}" y="${y2 - 8}">India, 2026–27</text><rect x="${X(0)}" y="${y2}" width="${X(6.4) - X(0)}" height="10" fill="var(--c)"/>
+  <rect x="${X(6.4)}" y="${y2}" width="${X(7) - X(6.4)}" height="10" fill="none" stroke="var(--c)" stroke-width="1.2"/><rect x="${X(6.4)}" y="${y2}" width="${X(7) - X(6.4)}" height="10" fill="var(--c)" opacity=".35"/>
+  <text class="valc" x="${X(7) + 7}" y="${y2 + 9}">7.0%</text><text class="lab" x="${X(6.7)}" y="${y2 - 8}" text-anchor="middle">+0.6 upgrade</text></svg>`; };
+F.poverty = () => { const h = 128, l = 10, r = 48, t = 22, b = 26, pts = [[1993, 47.5], [2011, 27.1], [2023, 2.6]];
+  const X = yr => l + (yr - 1993) / 30 * (W - l - r), Y = v => t + (1 - v / 50) * (h - t - b), d = "M" + pts.map(([a, v]) => X(a) + " " + Y(v)).join(" L");
+  return `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Extreme poverty in India: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023">
+  <path d="M${l} ${Y(0)} H${W - 8}" stroke="var(--ink-4)"/>${[25, 50].map(v => `<path d="M${l} ${Y(v)} H${W - 8}" stroke="var(--rule)" stroke-dasharray="2 3"/><text class="lab" x="${W - 8}" y="${Y(v) - 4}" text-anchor="end">${v}%</text>`).join("")}
+  <path class="draw" pathLength="1" d="${d}" fill="none" stroke="var(--c)" stroke-width="2"/>
+  ${pts.map(([a, v], i) => `<circle cx="${X(a)}" cy="${Y(v)}" r="3.6" fill="var(--paper)" stroke="var(--c)" stroke-width="2"/><text class="${i == 2 ? "valc" : "val"}" x="${X(a) + (i == 2 ? 9 : i == 0 ? 7 : 0)}" y="${Y(v) + (i == 2 ? 4 : -10)}" text-anchor="${i == 1 ? "middle" : "start"}">${v}%</text><text class="lab" x="${X(a)}" y="${h - 4}" text-anchor="${i == 0 ? "start" : "middle"}">${a}</text>`).join("")}</svg>`; };
+const bar = (pct, label, fill, cls, y = 0) => { const X = v => v / 120 * (W - 46);
+  return `<g transform="translate(0,${y})"><text class="lab" x="0" y="11">${label}</text><rect x="0" y="20" width="${W - 46}" height="10" fill="var(--rule-2)"/><rect x="0" y="20" width="${Math.max(X(pct), 2.5)}" height="10" fill="${fill}"/>
+  <text class="${cls}" x="${Math.max(X(pct), 2.5) + 7}" y="29.5">+${pct}%</text></g>`; };
+F.capex = () => `<svg viewBox="0 0 ${W} 54" role="img" aria-label="Hyperscaler capital spending up 118% on the year">${bar(118, "Five hyperscalers’ capital spending", "var(--c)", "valc")}<text class="lab" x="0" y="50">0</text><text class="lab" x="${(W - 46) / 2}" y="50" text-anchor="middle">60%</text><text class="lab" x="${W - 46}" y="50" text-anchor="end">120%</text></svg>`;
+F.output = () => `<svg viewBox="0 0 ${W} 54" role="img" aria-label="US output per hour up about 2%, on the same scale as the 118% capex rise">${bar(2, "US output per hour", "var(--ink)", "val")}<text class="lab" x="0" y="50">0</text><text class="lab" x="${(W - 46) / 2}" y="50" text-anchor="middle">60%</text><text class="lab" x="${W - 46}" y="50" text-anchor="end">120%</text></svg>`;
+F.margin = () => { const X = v => 4 + v / 100 * (W - 12);
+  return `<svg viewBox="0 0 ${W} 64" role="img" aria-label="Inference gross margin of 40 to 50 percent">
+  <rect x="${X(0)}" y="22" width="${X(100) - X(0)}" height="10" fill="var(--rule-2)"/><rect x="${X(40)}" y="22" width="${X(50) - X(40)}" height="10" fill="var(--c)"/>
+  <text class="valc" x="${X(45)}" y="13" text-anchor="middle">40–50%</text>
+  ${[0, 25, 50, 75, 100].map(v => `<path d="M${X(v)} 34 V39" stroke="var(--ink-4)"/><text class="lab" x="${X(v)}" y="54" text-anchor="${v == 0 ? "start" : v == 100 ? "end" : "middle"}">${v}%</text>`).join("")}</svg>`; };
+F.life = () => { const X = v => 4 + v / 10 * (W - 12);
+  return `<svg viewBox="0 0 ${W} 74" role="img" aria-label="Server asset life: five years? seven years? Not known.">
+  <path d="M${X(0)} 34 H${X(10)}" stroke="var(--ink-4)"/>
+  ${[0, 2, 4, 6, 8, 10].map(v => `<path d="M${X(v)} 31 V37" stroke="var(--ink-4)"/><text class="lab" x="${X(v)}" y="54" text-anchor="${v == 0 ? "start" : v == 10 ? "end" : "middle"}">${v}${v == 10 ? " yrs" : ""}</text>`).join("")}
+  <rect x="${X(5)}" y="27" width="${X(7) - X(5)}" height="14" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+  ${[5, 7].map(v => `<text class="val" x="${X(v)}" y="18" text-anchor="middle">${v}?</text>`).join("")}
+  <text class="lab" x="${X(0)}" y="72" style="fill:var(--ink-2)">The margin hangs on where the truth lies</text></svg>`; };
+F.flow = () => { const v = ["Mercor", "Surge AI", "AfterQuery", "Turing"], nx = W * .64, ny = 52;
+  return `<svg viewBox="0 0 ${W} 108" role="img" aria-label="Mercor, Surge AI, AfterQuery and Turing sell roughly half a billion dollars of data to Chinese AI labs">
+  ${v.map((n, i) => { const y = 12 + i * 27; return `<text class="lab" x="0" y="${y + 4}" style="fill:var(--ink-2)">${n}</text><path class="draw" pathLength="1" d="M${W * .3} ${y} C${W * .47} ${y} ${W * .47} ${ny} ${nx - 22} ${ny}" fill="none" stroke="var(--c)" stroke-width="1.4"/><circle cx="${W * .3}" cy="${y}" r="2.6" fill="var(--c)"/>`; }).join("")}
+  <circle cx="${nx}" cy="${ny}" r="22" fill="var(--c)"/><text x="${nx}" y="${ny + 4}" text-anchor="middle" style="font:700 10.5px var(--sans);fill:var(--paper)">~$0.5B</text>
+  <path d="M${nx + 24} ${ny} H${W - 4}" stroke="var(--ink)" stroke-width="1.4"/><path d="M${W - 9} ${ny - 5} L${W - 3} ${ny} L${W - 9} ${ny + 5}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+  <text class="val" x="${W}" y="${ny + 40}" text-anchor="end">Chinese AI labs</text></svg>`; };
+
+/* ---------- leaves ---------- */
+const gloss = x => `<div class="gq" data-n="${x.n}"><span class="gn" aria-hidden="true">${x.n}</span>
+  <blockquote cite="${esc(safe(x.url))}">${x.q.map(q => `<p>“${esc(q)}”</p>`).join("")}</blockquote>
+  <div class="by"><a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${esc(x.who)}</a>${x.by ? `<span style="font-weight:500;color:var(--ink-2)"> · ${esc(x.by)}</span>` : ""}
+  <div class="m">${ped(x.ped)}<span>${dLong(x.date)} · ${x.region === "india" ? "India" : "Elsewhere"}</span></div></div></div>`;
+const fig = (f, cap) => `<figure class="fig">${F[f]()}<figcaption><span class="fn" data-n="${cap[0]}">${cap[0]}</span>${esc(cap[1])}</figcaption></figure>`;
+const side = (cls, label, d) => `<div class="side ${cls}"><div class="pl">${esc(label)}</div>${d.fig ? fig(d.fig, d.cap) : ""}<ul>${d.items.map(t => `<li>${cites(t)}</li>`).join("")}</ul></div>`;
+
+document.getElementById("leaves").innerHTML = S.map((s, i) => {
+  const inst = s.src.filter(x => PED[x.ped][1] === "inst"), wri = s.src.filter(x => PED[x.ped][1] === "writer");
+  const pair = s.pair[1] ? `<div class="pair">${side("a", s.pair[0], s.A)}${side("b", s.pair[1], s.B)}</div>`
+    : `<div class="pair open">${side("a", s.pair[0], s.A)}<div class="side o"><div class="pl">Left open</div><p>${esc(s.open)}</p></div></div>`;
+  return `<section class="leaf" id="s${i}" style="--c:var(--${s.c})" aria-labelledby="h${i}">
+  <header class="lh">
+    <div class="fo" aria-hidden="true">0${i + 1}</div>
+    <div><span class="kick">Thread</span><h3><a href="thread.html" style="text-decoration:none">${esc(s.thread)}</a></h3><div class="cnt">${s.knots} changes since ${dLong(s.since)} <span class="illus">illustrative</span></div></div>
+    <div class="mv"><span class="kick">What moved today</span><p>${esc(s.moved)}</p></div>
+    <div class="vo"><span class="kick">Voices · ${s.india ? "India × world" : "World"}</span>${voices(s)}</div>
+    <div class="rlw">${ruler(s)}<div class="rlkey"><span><i class="tk"></i>change recorded <em class="illus">illustrative</em></span><span><i class="dt"></i>source quoted below, on its date</span></div></div>
+  </header>
+  <article class="gl">
+    <aside class="mg l" aria-label="Institutions and analysts"><div class="mh">Institutions &amp; analysts</div>${inst.length ? inst.map(gloss).join("") : `<p class="none">No central bank, research paper or analyst desk on this story yet.</p>`}</aside>
+    <div class="hd"><h2 id="h${i}">${cites(s.claim)}</h2><p class="mech">${cites(s.mech)}</p></div>
+    <div class="bd">${pair}
+      <div class="trip"><div class="wireline" aria-hidden="true"><i></i><b></b><i></i></div>
+        <div class="th"><span class="tl">Tripwire <small>· set today, ${dLong(ED.today)}</small></span><span class="ladder" aria-label="State: holding">${Object.keys(STATES).slice(0, 3).map(k => `<span class="${k === "hold" ? "on" : "off"}">${wire(k, 22)}${STATES[k]}</span>`).join("")}</span></div>
+        <p class="tt">${esc(s.trip.text)}</p>
+        <dl class="tm"><div><dt>Watching</dt><dd>${esc(s.trip.watch)}</dd></div><div><dt>Latest reading</dt><dd><span class="fn" data-n="${s.trip.latest[0]}">${s.trip.latest[0]}</span>${esc(s.trip.latest[1])}</dd></div>
+</dl>
+      </div>
+    </div>
+    <aside class="mg r" aria-label="Independent writers"><div class="mh">Independent writers</div>${wri.length ? wri.map(gloss).join("") : `<p class="none">No independent writer has taken this up yet.</p>`}</aside>
+  </article>
+  <footer class="lf">
+    <div><span class="lbl">Connected threads <span class="illus" style="margin-left:6px;text-transform:none;letter-spacing:0">illustrative</span></span><div class="conn">${s.conn.map(([t, c]) => `<a href="atlas.html" style="--d:var(--${c})"><i></i>${esc(t)}</a>`).join("")}</div></div>
+    <div><span class="lbl rw">Read them whole</span><ul class="whole">${s.src.map(x => `<li><a href="${esc(safe(x.url))}" target="_blank" rel="noopener"><span class="fn" data-n="${x.n}">${x.n}</span>${esc(x.who)} <small>· ${dShort(x.date)}</small><em>${esc(x.title)} ↗</em></a></li>`).join("")}</ul></div>
+    <div></div>
+    <details class="made"><summary><b>How this claim was made</b> drafted by one model · challenged by a model from another family · sent back · edited by hand</summary>
+      <div class="steps">
+        <div><h5>1 · The draft <span>writer model, after revision</span></h5><p>${cites(s.draft)}</p></div>
+        <div><h5>2 · The objection <span>challenger, to the first draft</span></h5><p class="mach">${esc(s.critic)}</p></div>
+        <div><h5>3 · As published <span>edited by hand</span></h5><p>${cites(s.claim)}</p></div>
+      </div></details>
+  </footer>
+</section>`; }).join("");
+
+/* ---------- hover a number anywhere on a leaf: its words, its figure and its date light up together ---------- */
+document.querySelectorAll(".leaf").forEach(leaf => {
+  const lit = ns => leaf.querySelectorAll("[data-n]").forEach(e => e.classList.toggle("lit", !!ns && e.dataset.n.split(" ").some(n => ns.includes(n))));
+  leaf.addEventListener("pointerover", e => { const t = e.target.closest("[data-n]"); lit(t ? t.dataset.n.split(" ") : null); });
+  leaf.addEventListener("pointerleave", () => lit(null));
+});
+
+/* ---------- desktop: pin each gloss level with the first sentence that cites it ---------- */
+/* phone: each gloss moves to sit straight after the sentence (or contrast side) that first cites it;
+   desktop: back into its margin. Nodes are moved, never copied. */
+function place(wide) {
+  document.querySelectorAll(".gl").forEach(gl => {
+    const qs = [...gl.querySelectorAll(".gq")].sort((p, q) => p.dataset.n - q.dataset.n);
+    qs.forEach(q => { q._home ??= q.parentElement; });
+    if (wide) { qs.forEach(q => { q.classList.remove("inl"); q._home.appendChild(q); }); return; }
+    const after = new Map();
+    qs.forEach(q => {
+      const c = gl.querySelector(`.hd sup.n[data-n~="${q.dataset.n}"], .bd sup.n[data-n~="${q.dataset.n}"]`), blk = c && c.closest("h2, p.mech, .side");
+      if (!blk) return;
+      q.classList.add("inl");
+      if (blk.classList.contains("side")) blk.appendChild(q); else { (after.get(blk) || blk).after(q); after.set(blk, q); }
+    });
+  });
+}
+function pin() {
+  const wide = innerWidth >= 1000; document.documentElement.classList.toggle("wide", wide); place(wide);
+  document.querySelectorAll(".gl").forEach(gl => {
+    gl.querySelectorAll(".mg").forEach(mg => {
+      let y = mg.querySelector(".mh").offsetTop + mg.querySelector(".mh").offsetHeight + 4;
+      const g0 = gl.getBoundingClientRect().top, m0 = mg.getBoundingClientRect().top;
+      mg.querySelectorAll(".gq").forEach(q => {
+        if (!wide) { q.style.top = ""; return; }
+        const c = gl.querySelector(`.hd sup.n[data-n~="${q.dataset.n}"], .bd sup.n[data-n~="${q.dataset.n}"]`);
+        const blk = c && c.closest("h2,p,li");
+        const target = blk ? blk.getBoundingClientRect().top - m0 + 4 : y;
+        const top = Math.max(target, y); q.style.top = top + "px"; y = top + q.offsetHeight + 34;
+      });
+      mg.style.minHeight = wide ? y + "px" : "";
+    });
+  });
+}
+
+/* ---------- unheard ---------- */
+const DF = {
+  pd: () => { const pts = [["FY 2024-25", 65], ["FY 2025-26", 54], ["H1 FY 2026-27", 58]], w = 520, h = 104, X = v => 112 + v / 100 * (w - 150);
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Primary dealer subscription as a share of the notified amount: 65% in FY 2024-25, 54% in FY 2025-26, 58% in H1 FY 2026-27, on a scale from zero">
+    ${[0, 50, 100].map(v => `<path d="M${X(v)} 0 V78" stroke="var(--rule)"/><text class="lab" x="${X(v)}" y="${h - 6}" text-anchor="middle">${v}%</text>`).join("")}
+    ${pts.map(([t, v], i) => `<text class="lab" x="0" y="${i * 26 + 14}" style="fill:var(--ink-2)">${t}</text><rect x="${X(0)}" y="${i * 26 + 4}" width="${X(v) - X(0)}" height="12" fill="var(--ink)" opacity="${i === 1 ? 1 : .55}"/><text class="val" x="${X(v) + 7}" y="${i * 26 + 14.5}">${v}%</text>`).join("")}</svg>`; },
+  nber: () => { let g = ""; for (let i = 0; i < 100; i++) { const c = i % 25, r = Math.floor(i / 25); g += `<rect x="${c * 13}" y="${r * 13}" width="10" height="10" ${i < 42 ? 'fill="var(--ink)"' : 'fill="none" stroke="var(--ink-4)"'}/>`; }
+    return `<svg viewBox="0 0 520 56" role="img" aria-label="Of every 100 pre-registered hypotheses, 42 have publicly available results">${g}<text class="val" x="350" y="17">42 in every 100</text><text class="lab" x="350" y="33">have public results, 8–9 years on</text><text class="lab" x="350" y="49">5,057 hypotheses · 317 studies</text></svg>`; },
+};
+document.getElementById("docs").innerHTML = ED.unheard.map(d => `<article class="doc">
+  <div class="pv">${esc(d.inst)}<span class="ped" style="margin-top:8px">${pedMark(d.ped)}${esc(PED[d.ped][0])} · ${d.region === "india" ? "India" : "Elsewhere"}</span>
+    <dl><dt>Kind</dt><dd>${esc(d.kind)}</dd><dt>Ref.</dt><dd>${esc(d.id)}</dd><dt>Date</dt><dd>${d.date ? dLong(d.date) : "recent; no date in feed"}</dd></dl></div>
+  <div class="tx"><h4><a href="${esc(safe(d.url))}" target="_blank" rel="noopener">${esc(d.title)} ↗</a></h4><blockquote>“${esc(d.q)}”</blockquote>${d.fig ? `<div class="dfig">${DF[d.fig]()}</div>` : ""}</div>
+  <div class="un"><b>Margin: empty</b>No independent writer has glossed this yet.<div class="meter" title="Similarity between this document and the closest independent post we read, on a 0–1 scale"><i style="--v:${Math.round(d.overlap * 100)}%"></i>Closest independent post: low similarity (${d.overlap.toFixed(2)} of 1)</div></div>
+</article>`).join("");
+
+/* ---------- opening lines ---------- */
+document.getElementById("lines").innerHTML = ED.lines.map(l => `<a class="ln" href="${esc(safe(l.url))}" target="_blank" rel="noopener"><q>${esc(l.q)}</q>
+  <div class="by">${pedMark(l.ped)}${esc(l.who)}${l.by ? `<span>· ${esc(l.by)}</span>` : ""}<em>${esc(l.title)} ↗</em><span>${dShort(l.date)} · ${l.region === "india" ? "India" : "Elsewhere"}</span></div></a>`).join("");
+
+/* ---------- method: one square per item read today ---------- */
+const M = ED.method, passages = S.reduce((a, s) => a + s.src.reduce((b, x) => b + x.q.length, 0), 0), pieces = S.reduce((a, s) => a + s.src.length, 0);
+(() => { const sv = document.getElementById("sieve"); let h = "";
+  const pub = [37, 112, 205, 288], spk = 160;
+  for (let i = 0; i < M.items; i++) {
+    if (i >= M.kept) { h += `<i class="x"></i>`; continue; }
+    const p = pub.indexOf(i); h += p >= 0 ? `<i class="p" style="--c:var(--${S[p].c})" title="${esc(S[p].title)}"></i>` : i === spk ? `<i class="s" title="Spiked: ${esc(ED.spiked.title)}"></i>` : `<i></i>`;
+  }
+  sv.innerHTML = h; sv.setAttribute("aria-label", `${M.items} items read: ${M.kept} kept, ${M.filtered} filtered out, ${M.drafted} drafted, ${M.spiked} spiked, ${S.length} published`); })();
+document.getElementById("proc").innerHTML = [
+  [M.feeds, "feeds checked", `${M.answered} answered: central banks, working papers, writers`],
+  [M.items, "items read", `${M.filtered} notices, auctions and stubs filtered out`],
+  [M.drafted, "stories drafted", "grouped by meaning, not keyword"],
+  [M.challenged, "challenged", `by a model from a different family; all ${M.revised} sent back and revised`],
+  [S.length, "published", `${M.spiked} spiked on review`],
+  [passages, "passages quoted", `from ${pieces} pieces, matched word for word`],
+].map(([b, s, m]) => `<div><b>${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
+document.getElementById("spiked").innerHTML = `<span class="kick">Spiked today</span><div><h4>${esc(ED.spiked.title)}</h4><p>${esc(ED.spiked.why)}</p></div>`;
+
+/* honesty check: no piece may be quoted for more than 280 characters in total */
+S.forEach(s => s.src.forEach(x => { const n = x.q.join("").length; if (n > 280) console.error(`Quote budget exceeded: ${x.who} ${n}`); }));
+
+applyName(); setupTheme(); reveal(".leaf, .reg", "in", .12);
+pin(); document.fonts?.ready.then(pin); addEventListener("resize", pin);
+document.querySelectorAll(".made").forEach(d => d.addEventListener("toggle", pin));
+</script>
+</body>
+</html>

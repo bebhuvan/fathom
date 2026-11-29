@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom — Edition 001</title>
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-display:swap}
+
+:root{
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif;
+  --bg:#ffffff; --ink:#151a33; --ink-2:#4b5170; --ink-3:#9298ae; --line:#dfe2ec;
+  --drag:#151a33;
+  --india:#e0407a; --capex:#3d62e0; --econ:#8b5cf6; --china:#ef5a40;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.cg{white-space:nowrap}
+sup{font:600 .42em var(--sans);letter-spacing:.02em;margin-left:.12em;vertical-align:.95em;color:var(--cx,var(--ink-3))}
+
+/* ---------- fixed chrome ---------- */
+.chrome{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:20px;padding:18px var(--pad);pointer-events:none;mix-blend-mode:multiply}
+.chrome > *{pointer-events:auto}
+.chrome .wm{font:500 13px var(--sans);letter-spacing:.38em;text-transform:uppercase;text-decoration:none}
+.chrome .sp{flex:1}
+.dots{display:flex;gap:8px;align-items:center}
+.dots a{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:block;transition:background .3s,transform .3s}
+.dots a.on{background:var(--ink);transform:scale(1.15)}
+.dots .lab{font:500 12px var(--sans);color:var(--ink-2);margin-right:6px;font-feature-settings:"tnum"}
+
+/* ---------- cover ---------- */
+.cover{min-height:100vh;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:90px var(--pad) 48px;gap:24px;position:relative}
+.cover .l{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-bottom:8px}
+.dateblock{display:flex;align-items:flex-start;gap:18px}
+.dateblock .day{font:200 clamp(110px,15vw,220px)/.78 var(--serif);letter-spacing:-.06em;font-variation-settings:"opsz" 72;font-feature-settings:"lnum"}
+.dateblock .dm{padding-top:12px;font:500 14px/1.5 var(--sans);color:var(--ink-2)}
+.dateblock .dm b{display:block;color:var(--ink);font-weight:600}
+.creed{font:italic 360 clamp(20px,1.7vw,25px)/1.38 var(--serif);max-width:24ch;margin:0;color:var(--ink);font-variation-settings:"opsz" 30}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;text-decoration:none;transition:opacity .25s}
+.toc .n{font:600 12px var(--sans);color:var(--c)}
+.toc .t{font:400 19px/1.25 var(--serif);font-variation-settings:"opsz" 24;letter-spacing:-.005em}
+.toc .k{font:500 12px var(--sans);color:var(--ink-3)}
+.toc:hover a{opacity:.38}.toc a:hover{opacity:1}
+.mobile{position:relative;align-self:stretch;min-height:520px}
+.mobile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mobile .arm{transition:opacity .35s}
+.mobile.focus .arm:not(.hot){opacity:.14}
+.mobile .key{position:absolute;right:0;bottom:0;display:flex;gap:18px;font:500 12px var(--sans);color:var(--ink-3);flex-wrap:wrap;justify-content:flex-end}
+.mobile .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cover .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:500 12px var(--sans);color:var(--ink-3);letter-spacing:.06em}
+
+/* ---------- spreads ---------- */
+.spread{min-height:100vh;scroll-snap-align:start;position:relative;padding:92px var(--pad) 64px;
+  background:linear-gradient(90deg,var(--tint) 0 50%,#fff 50% 100%);--tint:color-mix(in srgb,var(--c) 9%,#fff);--cx:color-mix(in srgb,var(--c) 78%,#000)}
+.spread::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--c) 30%,#d9dce6)}
+.spread > *{position:relative}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);font:500 13px var(--sans);color:var(--ink-2);--gut:120px}
+.sh .a{display:flex;gap:14px;align-items:baseline}
+.sh .no{font:300 54px/0.8 var(--serif);color:var(--cx);letter-spacing:-.04em;font-variation-settings:"opsz" 72}
+.sh .th{font-weight:600;color:var(--cx)}
+.sh .b{display:flex;gap:10px;align-items:baseline}
+.sh .b b{font-weight:600;color:var(--ink)}
+.claim{max-width:1180px;margin:58px auto 0;text-align:center;font:300 clamp(34px,4.7vw,72px)/1.07 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.claim em{font-style:normal;color:var(--cx)}
+.claim i{font-style:italic;font-weight:300}
+.claim span.t{position:relative}
+
+.ledger{margin-top:70px;--gut:120px}
+.lhd,.lr,.qs{display:grid;grid-template-columns:1fr var(--gut) 1fr}
+.lhd span{font:700 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.lhd span:first-child{text-align:right;color:var(--cx)}
+.lhd span:last-child{color:var(--ink)}
+.lr{padding:20px 0;border-top:1px solid color-mix(in srgb,var(--c) 18%,var(--line))}
+.lr:first-of-type{border-top:0}
+.lr .s,.lr .d{font:400 clamp(17px,1.45vw,21px)/1.38 var(--serif);font-variation-settings:"opsz" 24;position:relative}
+.lr .s{text-align:right}
+.lr .d{color:var(--ink-2)}
+.lr .mid{display:flex;justify-content:center;padding-top:7px}
+.lr .mid svg{overflow:visible}
+
+.fulcrum{display:flex;justify-content:center;margin:56px 0 0}
+.fulcrum .box{max-width:560px;text-align:center;background:#fff;border:1px solid var(--ink);border-radius:2px;padding:22px 30px 24px;position:relative}
+.fulcrum .box::before{content:"";position:absolute;left:50%;top:-15px;transform:translateX(-50%);border:9px solid transparent;border-bottom:13px solid var(--ink);border-top:0}
+.fulcrum .lab{font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.fulcrum p{margin:10px 0 0;font:italic 400 clamp(18px,1.5vw,21px)/1.45 var(--serif);font-variation-settings:"opsz" 24}
+
+.qs{margin-top:64px;align-items:start}
+.qcol{display:flex;flex-direction:column;gap:34px}
+.qcol.s{grid-column:1;text-align:right;align-items:flex-end}
+.qcol.d{grid-column:3}
+.q{max-width:440px;position:relative}
+.q blockquote{margin:0;font:italic 380 17px/1.5 var(--serif);font-variation-settings:"opsz" 18}
+.q .who{margin-top:10px;font:600 12.5px var(--sans)}
+.q .who a{text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.q .who a:hover{border-color:var(--cx)}
+.q .who small{display:block;color:var(--ink-3);font-weight:500;margin-top:3px}
+.q .n{font:700 10.5px var(--sans);color:#fff;background:var(--cx);border-radius:9px;padding:2px 6px;margin:0 6px;vertical-align:1px}
+.qcol.d .q .n{background:var(--ink)}
+.q.hot blockquote{color:var(--ink)}
+.spread.hl .q:not(.hot){opacity:.3}
+.spread.hl .lr:not(.hot){opacity:.3}
+.q,.lr{transition:opacity .25s}
+
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke-width:1.3;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1),opacity .25s,stroke-width .25s}
+.wires circle{transition:opacity .6s .9s}
+.spread:not(.in) .wires circle{opacity:0}
+.spread.hl .wires path:not(.hot){opacity:.15}
+.wires path.hot{stroke-width:2.2}
+
+.foot{display:grid;grid-template-columns:1fr 120px 1fr;margin-top:62px;font:500 12.5px var(--sans);color:var(--ink-3)}
+.foot .a{text-align:right}
+.foot b{color:var(--ink);font-weight:600}
+
+/* ---------- colophon ---------- */
+.colo{min-height:80vh;scroll-snap-align:start;padding:120px var(--pad) 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-content:center}
+.colo h2{grid-column:1/3;font:300 clamp(34px,4vw,60px)/1.06 var(--serif);letter-spacing:-.03em;margin:0;max-width:20ch;font-variation-settings:"opsz" 72}
+.colo h3{font:700 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.colo p{margin:0;font:400 17px/1.6 var(--serif);color:var(--ink-2);max-width:52ch}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .cover{grid-template-columns:1fr;padding-top:76px}
+  .mobile{min-height:420px;order:-1}
+  .cover .hint{display:none}
+  .spread{background:#fff;padding-top:80px}
+  .spread::before{display:none}
+  .sh{grid-template-columns:1fr;gap:10px}
+  .claim{text-align:left;margin-top:30px}
+  .ledger,.foot{--gut:0px}
+  .lhd{display:none}
+  .lr{grid-template-columns:1fr;gap:0;padding:0;border:0;margin-bottom:12px}
+  .lr .mid{display:none}
+  .lr .s,.lr .d{text-align:left;padding:14px 16px;font-size:16.5px}
+  .lr .s{background:var(--tint)}
+  .lr .d{background:#f3f4f8}
+  .lr .s::before,.lr .d::before{display:block;font:700 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+  .lr .s::before{content:"Signal";color:var(--cx)} .lr .d::before{content:"Drag";color:var(--ink)}
+  .qs{grid-template-columns:1fr}
+  .qcol.s,.qcol.d{grid-column:1;text-align:left;align-items:flex-start}
+  .qcol.d{margin-top:34px}
+  .wires{display:none}
+  .foot{grid-template-columns:1fr;gap:6px}.foot .a{text-align:left}
+  .colo{grid-template-columns:1fr}.colo h2{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wires path{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <a class="wm" href="#cover">Fathom</a><span class="sp"></span>
+  <nav class="dots" aria-label="Spreads"><span class="lab" id="pos">Cover</span></nav>
+</div>
+
+<section class="cover" id="cover">
+  <div class="l">
+    <div class="dateblock"><span class="day">28</span><span class="dm"><b>November 2026</b>Saturday<br>Edition 001</span></div>
+    <p class="creed">Four arguments, each weighed in public. Every arm of the mobile is one; the weights are the evidence on either side, and it hangs the way the evidence leans.</p>
+    <ol class="toc" id="toc"></ol>
+  </div>
+  <div class="mobile" id="mobile">
+    <svg id="mob" viewBox="0 0 820 700" preserveAspectRatio="xMidYMid meet" aria-label="A hanging mobile: each arm is one of today’s arguments, balanced by the evidence for and against it"></svg>
+    <div class="key"><span><i style="background:var(--capex)"></i>Weight of the signal</span><span><i style="background:var(--drag)"></i>Weight of the drag</span></div>
+  </div>
+  <span class="hint">Scroll to open the edition ↓</span>
+</section>
+
+<div id="spreads"></div>
+
+<section class="colo">
+  <h2>We point to the writers. If we’ve done this well, you’ll go and read them.</h2>
+  <div><h3>How this edition was made</h3><p>Feeds from central banks, working-paper series and independent writers were read in full and grouped by meaning. One model drafted; a model from a different family attacked every draft for claims the sources don’t support. Every quote was matched word-for-word against its source, and a human editor approved the final cut.</p></div>
+  <div><h3>Our promise to writers</h3><p>At most 280 characters from any one piece, always with your name and a link. We never summarise a paywalled essay or stand in for a single post.</p></div>
+</section>
+
+<script>
+"use strict";
+/* Content from Edition Zero (runs/edition_zero.json). Claims and ledger lines are lightly copy-edited;
+   quotes are verbatim. Thread knot counts are illustrative. */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//.test(u)?u:"#";
+
+const SD=[
+ {c:"india",thread:"India’s development path",knot:12,since:"Mar 2026",moved:"Poverty conquered, policy buffers thinning",tilt:4,
+  claim:"India has <em>conquered extreme poverty on a China-like path</em>, but its central bank is <i>straining against the trilemma</i>.",
+  rows:[["Extreme poverty fell to 2.6% by 2023",2,"Still has to build high-quality infrastructure and jobs",1],
+        ["GDP per capita reached $10,039 (PPP) in 2025",2,"RBI interventions fail to resolve the trilemma cleanly",3]],
+  bp:"If poverty reduction stalls while growth continues, or RBI actions keep serving no single policy objective, the China-path reading fails.",
+  src:{1:["Noahpinion","Independent blog","India is quietly doing great","https://www.noahpinion.blog/p/india-is-quietly-doing-great","Extreme poverty in India has mostly been conquered over the last two decades"],
+       2:["Marginal Revolution","Independent blog","India is on the Move","https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html","Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"],
+       3:["Anticipating the Unintended","Independent newsletter","#365 Tunnel Boring Machines Aren’t Boring","https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent","A country would like to have a stable exchange rate, free movement of capital across its borders and an independent monetary policy."]}},
+ {c:"capex",thread:"The AI capex cycle",knot:15,since:"Feb 2026",moved:"Investment hits $1T; productivity lags",tilt:6,
+  claim:"America now spends <em>over a trillion dollars a year</em> on data centres, chips and software, while output per hour <i>barely moves</i>.",
+  rows:[["Data centre, computer and software spending exceeds $1T annualised",1,"Output per hour only slightly above the 2004–2019 trend",3],
+        ["Five hyperscalers’ Q3 capex hits $230B, up 118% on the year",2,"Higher token volumes don’t necessarily become higher lab revenues",4]],
+  bp:"BEA and BLS data showing output per hour accelerating well beyond the 2004–2019 trend would undo this.",
+  src:{1:["Apricitas Economics","Analyst newsletter","America’s $1T AI Gamble","https://www.apricitas.io/p/americas-1t-ai-gamble","Combined, spending on data center, computer, & software investment now exceeds $1T annualized and is roughly equivalent to 3.5% of US GDP, another record high."],
+       2:["Understanding AI","Independent blog","19 charts that explain the state of AI","https://www.understandingai.org/p/19-charts-that-explain-the-state","In the third quarter of 2026, Meta, Amazon, Oracle, Google, and Microsoft had $230 billion in capital expenditures."],
+       3:["The Overshoot","Analyst newsletter","AI, Productivity, and Rates: Part I","https://theovershoot.co/p/ai-productivity-and-rates-part-i","American workers produced about 2% more goods and services per hour worked in 2026Q2 than in 2025… That would be only slightly above the longer-term trend"],
+       4:["Net Interest","Independent essay","Supply and Demand","https://www.netinterest.co/p/supply-and-demand","Token volume is still going up – in the four weeks to November 15, it was 27% higher than in the"]}},
+ {c:"econ",thread:"The economics of models",knot:7,since:"Jul 2026",moved:"A Chinese model offered free at frontier parity",tilt:-3,
+  claim:"Model makers still <em>earn 40–50% margins on inference</em>, but free near-frontier rivals are <i>eroding what anyone will pay</i>.",
+  rows:[["Inference gross margins of 40–50%",1,"Unknown asset life and excluded training costs undermine those margins",1],
+        ["GLM-5.3 Flash offered free up to 100T tokens",2,"Users can’t tell it from the frontier, so pricing power erodes",2]],
+  bp:"Free near-frontier models fail to displace frontier ones because users reliably tell them apart on the tasks that matter.",
+  src:{1:["Benedict Evans","Independent blog","Ways to think about token pricing","https://www.ben-evans.com/benedictevans/2026/7/9/ways-to-think-about-token-pricing","inference today has 40-50% gross margins: this includes deprecation of the associated server costs (or the cost of renting them), but we don't really know the asset life"],
+       2:["Strange Loop Canon","Independent blog","Who Wins As Intelligence Commodifies?","https://www.strangeloopcanon.com/p/who-wins-as-intelligence-commodifies","With 320B total parameters and just 18B active parameters, it outperforms GLM-5.2 across benchmarks"]}},
+ {c:"china",thread:"US–China AI transfer",knot:8,since:"Jul 2025",moved:"RL data sales and robotics data framing exposed",tilt:-5,
+  claim:"American vendors <em>sell half a billion dollars of training data</em> to Chinese labs, and the hawkish framing <i>misses how tangled those ties are</i>.",
+  rows:[["Half a billion dollars of data sold to Chinese labs",1,"Vendor relationships are more complicated than the hawkish framing",1],
+        ["RL environments drive gains within a model generation",1,"RL environments differ fundamentally from distillation",1],
+        ["Robots’ roadblocks are being recast as data problems",2,"Reliability and throughput still gate mass deployment",2]],
+  bp:"Evidence that the named vendors are not selling RL environments to Chinese labs would falsify the transfer claim.",
+  src:{1:["ChinaTalk","Analyst newsletter","Piggybacking to the Frontier","https://www.chinatalk.media/p/the-us-is-selling-rl-environments","American data companies like Mercor, Surge AI, AfterQuery, and Turing are selling roughly half a billion dollars worth of data to Chinese AI labs."],
+       2:["SemiAnalysis","Analyst newsletter","Robotics Levels of Autonomy","https://semianalysis.com/2025/07/30/robotics-levels-of-autonomy/","Today, modern AI paradigms convert most robot roadblocks into data problems and push machines toward capabilities once thought impossible."]}},
+];
+const plain=h=>h.replace(/<[^>]+>/g,"");
+const TITLES=["India’s quiet ascent strains its central bank","AI investment tops $1 trillion as productivity lags","Foundation models drift toward commodity","US data vendors fuel Chinese AI post-training"];
+
+/* ---------- cover: table of contents ---------- */
+document.getElementById("toc").innerHTML=SD.map((s,i)=>`<li><a href="#s${i}" data-i="${i}" style="--c:var(--${s.c})"><span class="n">0${i+1}</span><span class="t">${esc(TITLES[i])}</span><span class="k">${Object.keys(s.src).length} sources</span></a></li>`).join("");
+
+/* ---------- cover: the mobile ---------- */
+/* each sounding is an arm; disc area ∝ evidence on that side; it tilts toward the heavier side */
+const weight=(s,side)=>{const set=new Set(s.rows.map(r=>side?r[3]:r[1]));return set.size+s.rows.length*.5};
+const TREE={L:170,R:190,hang:64,amp:.018,ph:0,w:.45,
+  left:{leaf:0,L:84,R:84,hang:100},
+  right:{L:120,R:150,hang:56,amp:.03,ph:1.3,w:.6,
+    left:{leaf:1,L:90,R:86,hang:150},
+    right:{L:96,R:100,hang:96,amp:.045,ph:2.1,w:.75,
+      left:{leaf:2,L:62,R:58,hang:160},
+      right:{leaf:3,L:58,R:56,hang:96}}}};
+const NS="http://www.w3.org/2000/svg", mob=document.getElementById("mob");
+const HOOK={x:300,y:0};
+function arm(n,px,py,t,out){
+  const isLeaf=n.leaf!==undefined, s=isLeaf?SD[n.leaf]:null;
+  const base=isLeaf?s.tilt*Math.PI/180:0, amp=n.amp??.05, w=n.w??(.8+(n.leaf||0)*.13), ph=n.ph??(n.leaf*1.7+.4);
+  const a=base+amp*Math.sin(t*w+ph);
+  const lx=px-n.L*Math.cos(a), ly=py-n.L*Math.sin(a), rx=px+n.R*Math.cos(a), ry=py+n.R*Math.sin(a);
+  if(isLeaf){
+    const rs=9+6*weight(s,0), rd=9+6*weight(s,1);
+    out.push({k:"arm",i:n.leaf,px,py,lx,ly,rx,ry,rs,rd,c:s.c});
+  } else {
+    out.push({k:"bar",px,py,lx,ly,rx,ry});
+    const L=n.left,R=n.right;
+    out.push({k:"str",x1:lx,y1:ly,x2:lx,y2:ly+L.hang}); arm(L,lx,ly+L.hang,t,out);
+    out.push({k:"str",x1:rx,y1:ry,x2:rx,y2:ry+R.hang}); arm(R,rx,ry+R.hang,t,out);
+  }
+}
+function buildMobile(){
+  mob.innerHTML=`<line id="hook" stroke="#151a33" stroke-width="1"/><g id="g"></g>`;
+}
+buildMobile();
+let focusI=null;
+function frame(ms){
+  const t=ms/1000, out=[];
+  out.push({k:"str",x1:HOOK.x,y1:HOOK.y,x2:HOOK.x,y2:HOOK.y+TREE.hang});
+  arm(TREE,HOOK.x,HOOK.y+TREE.hang,t,out);
+  let h="";
+  for(const o of out){
+    if(o.k==="str") h+=`<line x1="${o.x1.toFixed(1)}" y1="${o.y1.toFixed(1)}" x2="${o.x2.toFixed(1)}" y2="${o.y2.toFixed(1)}" stroke="#151a33" stroke-width=".9"/>`;
+    else if(o.k==="bar") h+=`<line x1="${o.lx.toFixed(1)}" y1="${o.ly.toFixed(1)}" x2="${o.rx.toFixed(1)}" y2="${o.ry.toFixed(1)}" stroke="#151a33" stroke-width="2" stroke-linecap="round"/><circle cx="${o.px.toFixed(1)}" cy="${o.py.toFixed(1)}" r="2.6" fill="#151a33"/>`;
+    else{
+      const hot=focusI===o.i?" hot":"";
+      h+=`<g class="arm${hot}" data-i="${o.i}" style="cursor:pointer">
+        <line x1="${o.lx.toFixed(1)}" y1="${o.ly.toFixed(1)}" x2="${o.rx.toFixed(1)}" y2="${o.ry.toFixed(1)}" stroke="#151a33" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="${o.px.toFixed(1)}" cy="${o.py.toFixed(1)}" r="2.4" fill="#151a33"/>
+        <line x1="${o.lx.toFixed(1)}" y1="${o.ly.toFixed(1)}" x2="${o.lx.toFixed(1)}" y2="${(o.ly+10).toFixed(1)}" stroke="#151a33" stroke-width=".9"/>
+        <line x1="${o.rx.toFixed(1)}" y1="${o.ry.toFixed(1)}" x2="${o.rx.toFixed(1)}" y2="${(o.ry+10).toFixed(1)}" stroke="#151a33" stroke-width=".9"/>
+        <circle cx="${o.lx.toFixed(1)}" cy="${(o.ly+10+o.rs).toFixed(1)}" r="${o.rs.toFixed(1)}" fill="var(--${o.c})"/>
+        <circle cx="${o.rx.toFixed(1)}" cy="${(o.ry+10+o.rd).toFixed(1)}" r="${o.rd.toFixed(1)}" fill="#151a33"/>
+        <text x="${o.px.toFixed(1)}" y="${(o.py-10).toFixed(1)}" text-anchor="middle" font-family="Schibsted" font-weight="700" font-size="12" fill="var(--${o.c})">0${o.i+1}</text>
+      </g>`;
+    }
+  }
+  document.getElementById("g").innerHTML=h;
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const mobWrap=document.getElementById("mobile");
+function setFocus(i){focusI=i;mobWrap.classList.toggle("focus",i!==null)}
+document.getElementById("toc").addEventListener("pointerover",e=>{const a=e.target.closest("a");if(a)setFocus(+a.dataset.i)});
+document.getElementById("toc").addEventListener("pointerleave",()=>setFocus(null));
+mob.addEventListener("pointerover",e=>{const g=e.target.closest(".arm");setFocus(g?+g.dataset.i:null)});
+mob.addEventListener("pointerleave",()=>setFocus(null));
+mob.addEventListener("click",e=>{const g=e.target.closest(".arm");if(g)document.getElementById("s"+g.dataset.i).scrollIntoView()});
+
+/* ---------- spreads ---------- */
+const beamGlyph=`<svg width="40" height="14" viewBox="0 0 40 14"><path d="M2 4 L38 10" stroke="var(--ink)" stroke-width="1.2"/><path d="M20 7 L16 14 H24Z" fill="var(--ink)"/></svg>`;
+document.getElementById("spreads").innerHTML=SD.map((s,i)=>{
+  const sigIds=[...new Set(s.rows.map(r=>r[1]))], drgIds=[...new Set(s.rows.map(r=>r[3]).filter(n=>!sigIds.includes(n)))];
+  const q=(n,side)=>{const x=s.src[n];return `<div class="q" data-q="${n}" data-side="${side}"><blockquote>${side==="s"?"":`<span class="n">${n}</span>`}“${esc(x[4])}”${side==="s"?`<span class="n">${n}</span>`:""}</blockquote><div class="who"><a href="${esc(safe(x[3]))}" target="_blank" rel="noopener">${esc(x[0])}</a><small>${esc(x[1])} · ${esc(x[2])}</small></div></div>`};
+  return `<section class="spread" id="s${i}" style="--c:var(--${s.c})">
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="sh"><div class="a"><span class="no">0${i+1}</span><span><span class="th">${esc(s.thread)}</span><br>Knot ${s.knot} · followed since ${s.since}</span></div><div class="b"><b>What moved</b>${esc(s.moved)}</div></div>
+    <h2 class="claim">${s.claim}</h2>
+    <div class="ledger">
+      <div class="lhd"><span>Signal</span><span></span><span>Drag</span></div>
+      ${s.rows.map(([a,an,b,bn],r)=>`<div class="lr" data-r="${r}" data-s="${an}" data-d="${bn}"><div class="s">${esc(a)}<sup>${an}</sup></div><div class="mid">${beamGlyph}</div><div class="d">${esc(b)}<sup>${bn}</sup></div></div>`).join("")}
+    </div>
+    <div class="fulcrum"><div class="box"><span class="lab">The fulcrum · what would prove this wrong</span><p>${esc(s.bp)}</p></div></div>
+    <div class="qs"><div class="qcol s">${sigIds.map(n=>q(n,"s")).join("")}</div><div class="qcol d">${drgIds.map(n=>q(n,"d")).join("")}</div></div>
+    <div class="foot"><span class="a">Signal sources: <b>${sigIds.map(n=>esc(s.src[n][0])).join(", ")}</b></span><span></span><span>${drgIds.length?`Drag sources: <b>${drgIds.map(n=>esc(s.src[n][0])).join(", ")}</b>`:"Drag drawn from the same sources"}</span></div>
+  </section>`;
+}).join("");
+
+/* wires: from each ledger line, down the outer margin, to the exact quote it rests on */
+function drawWires(){
+  if(innerWidth<=900) return;
+  document.querySelectorAll(".spread").forEach(sp=>{
+    const svg=sp.querySelector(".wires"), R=sp.getBoundingClientRect(), W=R.width;
+    svg.setAttribute("viewBox",`0 0 ${W} ${R.height}`);
+    const rel=e=>{const b=e.getBoundingClientRect();return{l:b.left-R.left,r:b.right-R.left,t:b.top-R.top,b:b.bottom-R.top}};
+    const col=getComputedStyle(sp).getPropertyValue("--cx")||"#333";
+    let h="";
+    sp.querySelectorAll(".lr").forEach((row,ri)=>{
+      [["s",row.dataset.s],["d",row.dataset.d]].forEach(([side,n],k)=>{
+        /* a wire only runs down its own side of the spread; never across the text */
+        const quote=sp.querySelector(`.q[data-q="${n}"]`); if(!quote||quote.dataset.side!==side) return;
+        const cell=rel(row.querySelector(side==="s"?".s":".d")), qb=rel(quote.querySelector("blockquote"));
+        const qside=quote.dataset.side;
+        const pad=parseFloat(getComputedStyle(sp).paddingLeft);
+        const x0= side==="s"? cell.l-14 : cell.r+14;
+        const y0= cell.t+14;
+        const x1= qside==="s"? qb.l-14 : qb.r+14;
+        const y1= qb.t+12;
+        const outer= qside==="s"? Math.max(pad*.45,10)+ri*7 : W-Math.max(pad*.45,10)-ri*7;
+        const d=`M${x0} ${y0} C${outer} ${y0} ${outer} ${y0+30} ${outer} ${y0+60} L${outer} ${y1-60} C${outer} ${y1-30} ${outer} ${y1} ${x1} ${y1}`;
+        const stroke= side==="s"? col : "#151a33";
+        h+=`<path d="${d}" stroke="${stroke}" data-r="${ri}" data-q="${n}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${sp.classList.contains("in")?0:1}"/>`;
+        h+=`<circle cx="${x0}" cy="${y0}" r="3" fill="${stroke}"/><circle cx="${x1}" cy="${y1}" r="3" fill="#fff" stroke="${stroke}" stroke-width="1.3"/>`;
+      });
+    });
+    svg.innerHTML=h;
+  });
+}
+/* draw-on when a spread enters view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains("in")){e.target.classList.add("in");requestAnimationFrame(()=>e.target.querySelectorAll(".wires path").forEach(p=>p.setAttribute("stroke-dashoffset","0")))}}),{threshold:.25});
+document.querySelectorAll(".spread").forEach(s=>io.observe(s));
+
+/* hover a ledger line or a quote: light the wire between them */
+document.addEventListener("pointerover",e=>{
+  const sp=e.target.closest(".spread"); if(!sp) return;
+  const row=e.target.closest(".lr"), q=e.target.closest(".q");
+  sp.querySelectorAll(".hot").forEach(x=>x.classList.remove("hot"));
+  if(!row&&!q){sp.classList.remove("hl");return}
+  sp.classList.add("hl");
+  if(row){row.classList.add("hot");[row.dataset.s,row.dataset.d].forEach(n=>sp.querySelector(`.q[data-q="${n}"]`)?.classList.add("hot"));sp.querySelectorAll(`.wires path[data-r="${row.dataset.r}"]`).forEach(p=>p.classList.add("hot"))}
+  if(q){q.classList.add("hot");sp.querySelectorAll(".lr").forEach(r=>{if(r.dataset.s===q.dataset.q||r.dataset.d===q.dataset.q)r.classList.add("hot")});sp.querySelectorAll(`.wires path[data-q="${q.dataset.q}"]`).forEach(p=>p.classList.add("hot"))}
+});
+
+/* chrome: position dots */
+const dots=document.querySelector(".dots");
+dots.insertAdjacentHTML("beforeend",`<a href="#cover" data-t="cover" aria-label="Cover"></a>`+SD.map((_,i)=>`<a href="#s${i}" data-t="s${i}" aria-label="Spread ${i+1}"></a>`).join(""));
+const pos=document.getElementById("pos");
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dots.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.t===e.target.id));pos.textContent=e.target.id==="cover"?"Cover":`${e.target.id.slice(1)*1+1} / ${SD.length}`}}),{threshold:.5});
+document.querySelectorAll(".cover,.spread").forEach(s=>io2.observe(s));
+
+let raf;const re=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(drawWires)};
+addEventListener("resize",re); document.fonts.ready.then(()=>{drawWires();const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:"instant"})}); drawWires();
+</script>
+</body>
+</html>

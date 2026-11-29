@@ -1,0 +1,485 @@
+<title>Fathom Day Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* The day book as a register, second cut. Same spine (record notices → the day's shape → one line per thread),
+   finished properly: one 8px spacing scale, five type sizes, generous rows, real lists. Each thread's strip has
+   two lanes so record events (squares, above) never collide with the evidence barcode (ticks, below). */
+:root{
+  --bg:#ffffff; --ink:#15171c; --ink2:#3a3d47; --mute:#5b5f6e; --faint:#9a9daa; --line:#e7e8ee; --hair:#f0f1f5; --soft:#f6f7f9; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#c98500; --bad:#d23a2a;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --ink2:#c9ccd6; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --hair:#1e2129; --soft:#181b22; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --ink2:#c9ccd6; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --hair:#1e2129; --soft:#181b22; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+ul,ol{list-style:none;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+/* type scale: 12 mono · 14 · 16 · 20 · 30 · display */
+.lab{font:500 12px/16px var(--f-util);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.w{font-style:italic;background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px .2em}
+.w.inst{--hl:var(--w-inst)}.w.res{--hl:var(--w-res)}.w.ind{--hl:var(--w-ind)}
+.g{font-style:normal;margin-right:6px}
+.g.inst{color:var(--w-inst-ink)}.g.res{color:var(--w-res-ink)}.g.ind{color:var(--w-ind-ink)}
+.illus{display:inline-block;font:500 10px/16px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:0 6px;white-space:nowrap;vertical-align:2px}
+.sq{display:inline-block;width:10px;height:10px;flex:none}
+.sq.acc{background:var(--ink)}.sq.cond{background:var(--ok)}.sq.strain{background:var(--warn)}.sq.voice{background:var(--ci,var(--faint));width:3px;height:12px}
+
+/* controls: one height, one border */
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 14px;font:500 12px var(--f-util);letter-spacing:.02em;background:var(--bg);border:1px solid var(--line);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.ico{width:36px;padding:0;justify-content:center;border-radius:50%}
+.seg{display:inline-flex}.seg .btn+.btn{margin-left:-1px}
+.seg .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);position:relative;z-index:1}
+.lnk{all:unset;cursor:pointer;font:500 12px var(--f-util);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint)}
+.lnk:hover{text-decoration-color:var(--ink)}
+.lnk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lnk[hidden]{display:none}
+
+/* section heads */
+/* one grid for the whole page: a main column and a 300px rail, so every section lines up with the one above */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--s8)}
+.two>*{min-width:0}
+.sh{align-items:start;border-top:2px solid var(--rule);padding-top:var(--s4);margin-bottom:var(--s6)}
+.sh h2{font:600 30px/36px var(--f-disp);letter-spacing:-.02em;margin:0}
+.sh p{margin:6px 0 0;font-size:14px;line-height:22px;color:var(--mute)}
+section.block{margin-top:var(--s8)}
+
+/* masthead */
+.mast{padding-block:var(--s5) 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5)}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.nav{display:flex;gap:var(--s2) var(--s5);font-size:14px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);font-weight:600}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6) var(--s8);align-items:end;padding-block:var(--s8) var(--s6)}
+.head>*{min-width:0}
+.kick{margin-bottom:var(--s4)}
+.head h1{font:600 clamp(48px,7.2vw,100px)/.9 var(--f-disp);letter-spacing:-.045em;margin:0}
+.tot{display:flex;gap:var(--s5) var(--s7);flex-wrap:wrap;margin:var(--s6) 0 0;padding:0}
+.tot li{display:flex;flex-direction:column;gap:var(--s1)}
+.tot b{font:500 40px/1 var(--f-disp);letter-spacing:-.03em}
+.tot span{font:500 12px/16px var(--f-util);letter-spacing:.04em;color:var(--mute)}
+.fort{display:grid;gap:var(--s2);justify-items:end}
+.days{display:flex;gap:4px;align-items:flex-end;height:64px}
+.days span{width:22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font:11px/1 var(--f-util);color:var(--faint);height:100%}
+.days span i{display:block;width:100%;background:var(--line)}
+.days span.today{color:var(--ink);font-weight:500}.days span.today i{background:var(--ink)}
+
+/* the record today */
+.objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.obj{display:flex;flex-direction:column;gap:var(--s3);text-decoration:none;background:var(--c);padding:var(--s4) var(--s4) var(--s5);min-height:200px;transition:transform .15s}
+.obj:hover{transform:translateY(-2px)}
+.obj .a{font:500 12px/16px var(--f-util);color:var(--ci);display:flex;justify-content:space-between}
+.obj .f{font:500 56px/1 var(--f-disp);letter-spacing:-.04em;margin-top:auto}
+.obj .f small{font-size:.42em;font-weight:500;letter-spacing:0;margin-left:3px}
+.obj .h{font:500 16px/22px var(--f-text)}
+.rec{margin-top:var(--s6)}
+.rec>*{min-width:0}
+.rec h3{margin:0 0 var(--s2)}
+.clist li{display:grid;grid-template-columns:88px 96px minmax(0,1fr);gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px;line-height:22px}
+.clist li:first-child{border-top:1px solid var(--line)}
+.clist .a{font:500 11px/20px var(--f-util);background:var(--c);color:var(--ci);text-align:center}
+.st{font:500 11px/16px var(--f-util);letter-spacing:.05em;text-transform:uppercase;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;background:currentColor}
+.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}
+.wd .box{border-top:1px solid var(--line);padding-top:var(--s3)}
+.wd .t{font:600 20px/28px var(--f-disp);letter-spacing:-.01em;margin:var(--s2) 0 var(--s3);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.wd p{margin:0;font-size:15px;line-height:24px;color:var(--ink2)}
+.wd .st{color:var(--bad)}
+
+/* the shape of the day */
+.shape{}
+.shape>*{min-width:0}
+.hrs-cap{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;margin-bottom:var(--s3);flex-wrap:wrap}
+.hrs-cap .win{font:500 14px var(--f-util)}
+.hrs-cap .acts{display:flex;gap:var(--s4)}
+#hrs svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.comp{display:grid;gap:var(--s2)}
+.crow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px var(--s3);cursor:pointer;padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.crow .nm{font-size:14px;line-height:20px;display:flex;gap:var(--s2);align-items:center}
+.crow .nm code{font:500 11px/18px var(--f-util);background:var(--c);color:var(--ci);padding:0 6px}
+.crow .n{font:500 14px/20px var(--f-util);text-align:right}
+.crow .bar{grid-column:1/3;height:6px;background:var(--hair)}
+.crow .bar b{display:block;height:100%;background:var(--c)}
+.crow[aria-pressed="false"]{opacity:.35}
+.crow:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* the register */
+.reg{}
+.reg>*{min-width:0}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:var(--s3) 0;display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;border-bottom:1px solid var(--line)}
+.tools .grow{flex:1}
+.find{height:36px;font:15px var(--f-text);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:240px}
+.find:focus{border-color:var(--ink);outline:none}
+.kinds{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.kt{all:unset;cursor:pointer;display:inline-flex;gap:var(--s2);align-items:center}
+.kt[aria-pressed="false"]{opacity:.35}
+.kt:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.status{font:12px/16px var(--f-util);color:var(--mute);padding:var(--s4) 0;display:flex;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5);flex-wrap:wrap}
+.status b{color:var(--ink);font-weight:500}
+
+.threads{border-top:2px solid var(--rule)}
+.th{border-bottom:1px solid var(--line)}
+.th>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr) 240px 48px 16px;gap:var(--s4) var(--s5);align-items:center;width:100%;padding:var(--s5) 0;cursor:pointer}
+.th>button:hover .cnt{color:var(--ci)}
+.th>button:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.th>button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.tab{font:500 11px/28px var(--f-util);text-align:center;background:var(--c);color:var(--ci);letter-spacing:.04em;align-self:start}
+.nmw{min-width:0;display:grid;gap:6px}
+.nm{font:600 20px/26px var(--f-disp);letter-spacing:-.015em}
+.tags{display:inline-flex;gap:var(--s2);margin-left:var(--s2);vertical-align:3px}
+.tag{font:500 10px/16px var(--f-util);letter-spacing:.06em;text-transform:uppercase;padding:0 6px;border:1px solid currentColor}
+.tag.acc{color:var(--ink)}.tag.warn{color:var(--warn)}
+.last{font-size:14px;line-height:20px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last time{font-family:var(--f-util);font-size:12px;margin-right:var(--s2);color:var(--faint)}
+.strip{display:block;width:100%;max-width:240px;height:auto;overflow:visible}
+.cnt{font:500 30px/1 var(--f-disp);text-align:right;letter-spacing:-.03em}
+.chev{width:16px;height:16px;transition:transform .2s;color:var(--mute)}
+.th.open .chev{transform:rotate(90deg)}
+.th .body{display:none;padding:0 0 var(--s6) 72px}
+.th.open .body{display:block}
+.ul li{display:grid;grid-template-columns:56px 12px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px;line-height:24px;align-items:baseline}
+.ul time{font:12px/24px var(--f-util);color:var(--faint)}
+.ul .sq{align-self:start;margin-top:7px}
+.ul blockquote{margin:var(--s2) 0 0;font-size:15px;line-height:26px;max-width:66ch}
+.ul cite{display:block;font:normal 12px/16px var(--f-util);color:var(--mute);margin-top:var(--s2)}
+.body .go{display:flex;gap:var(--s5);padding-top:var(--s4);font:500 12px var(--f-util)}
+.grp{display:flex;gap:var(--s3);align-items:center;padding:var(--s7) 0 var(--s3);border-bottom:2px solid var(--rule)}
+.grp:first-child{padding-top:var(--s4)}
+.grp b{font:600 20px/26px var(--f-disp)}
+.grp code{font:500 11px/22px var(--f-util);background:var(--c);color:var(--ci);padding:0 8px}
+.grp span{margin-left:auto}
+.more{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:var(--s4);font:500 12px var(--f-util);border:1px solid var(--line);margin-top:var(--s5)}
+.more:hover{border-color:var(--ink)}
+.more:focus-visible{outline:2px solid var(--ink)}
+.empty{padding:var(--s7) 0;color:var(--mute)}
+
+/* flat register */
+.hh{position:sticky;top:var(--tools-h,60px);z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:baseline;padding:var(--s6) 0 var(--s2);border-bottom:2px solid var(--rule)}
+.hh:first-child{padding-top:var(--s4)}
+.hh b{font:600 20px/26px var(--f-disp)}
+.fl li{display:grid;grid-template-columns:56px 48px minmax(0,1fr) minmax(0,200px);gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:15px;line-height:22px;align-items:baseline}
+.fl time{font:12px/22px var(--f-util);color:var(--faint)}
+.fl .tab{line-height:22px}
+.fl .h{display:flex;gap:var(--s2);align-items:baseline;min-width:0}
+.fl .h .sq{flex:none;align-self:center}
+.fl .h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .tn{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+
+/* rail */
+.rail{display:grid;gap:var(--s7);align-content:start}
+.rail h2{font:600 20px/26px var(--f-disp);margin:0;padding-top:var(--s3);border-top:2px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline}
+.rail h2 small{font:500 12px var(--f-util);color:var(--mute)}
+.rail .sub{margin:var(--s1) 0 var(--s2);font-size:13px;color:var(--mute)}
+.rare li,.lines li{border-bottom:1px solid var(--line)}
+.rare a,.lines a{display:grid;gap:var(--s2);text-decoration:none;padding:var(--s4) 0}
+.rare .s{font:500 11px/16px var(--f-util);letter-spacing:.03em}
+.rare b{font:600 16px/22px var(--f-disp);letter-spacing:-.005em}
+.rare a:hover b,.lines a:hover .t{text-decoration:underline}
+.rare p,.lines p{margin:0;font-size:14px;line-height:22px}
+.meter{display:flex;gap:var(--s2);align-items:center;font:11px var(--f-util);color:var(--mute)}
+.meter i{flex:1;height:2px;background:var(--line)}.meter i b{display:block;height:100%;background:var(--ink)}
+.lines .t{font-size:13px;line-height:18px;color:var(--mute)}
+.method{font-size:14px;line-height:22px;color:var(--mute)}
+.method b{color:var(--ink);font-weight:600}
+.foot{margin-top:var(--s9);padding-block:var(--s5) var(--s8);font:12px/20px var(--f-util);color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:92ch;margin:0 0 var(--s2)}
+
+@media (max-width:1080px){
+  .objs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr;row-gap:var(--s7)}
+  .sh{row-gap:0}
+  .rail{grid-template-columns:1fr 1fr;gap:var(--s6)}
+  .rail .method{grid-column:1/3}
+}
+@media (max-width:720px){
+  section.block{margin-top:var(--s7)}
+  .head{grid-template-columns:1fr;padding-block:var(--s7) var(--s5)}
+  .fort{justify-items:start}
+  .days{width:100%}.days span{flex:1;width:auto}
+  .tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s4)}.tot b{font-size:32px}
+  .nav{gap:var(--s2) var(--s4)}
+  .objs{grid-template-columns:1fr;gap:var(--s3)}
+  .obj{min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s4);align-items:end}
+  .obj .a{grid-column:1/3}
+  .obj .f{font-size:44px;margin:0}
+  .clist li{grid-template-columns:72px minmax(0,1fr);gap:var(--s1) var(--s3)}
+  .clist li>span:last-child{grid-column:2}
+  .rail{grid-template-columns:1fr}.rail .method{grid-column:auto}
+  .find{width:100%;order:9}
+  .tools .grow{display:none}
+  .th>button{grid-template-columns:40px minmax(0,1fr) 40px;gap:var(--s3) var(--s3);padding:var(--s4) 0}
+  .th>button .strip{grid-column:2/4;grid-row:2}
+  .th>button .chev{display:none}
+  .nm{font-size:18px;line-height:24px}
+  .cnt{font-size:24px}
+  .th .body{padding-left:0}
+  .ul li{grid-template-columns:48px 10px minmax(0,1fr)}
+  .fl li{grid-template-columns:48px 40px minmax(0,1fr);gap:var(--s3)}
+  .fl .tn{display:none}
+}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <a class="word" href="#"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</a>
+    <nav class="nav" aria-label="Site"><a href="#">Drawer 001</a><a href="#" aria-current="page">Day book</a><a href="#">Atlas</a><a href="#">Index</a><button class="btn ico" id="theme" type="button" aria-label="Theme: system" title="Theme: system"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button></nav>
+  </div>
+  <div class="head">
+    <div>
+      <div class="lab kick">Day book · Saturday 28 November 2026</div>
+      <h1>Everything that moved</h1>
+      <ul class="tot" id="tot"></ul>
+    </div>
+    <div class="fort"><span class="lab">The last fortnight</span><div class="days" id="days" role="img" aria-label="Updates per day over the last 14 days"></div><span class="illus">earlier days illustrative</span></div>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <section class="block" style="margin-top:0" aria-labelledby="h-rec">
+    <div class="sh two"><h2 id="h-rec">On the record today</h2><p>What changed the collection itself: new objects, the conditions they must survive, and anything we took back.</p></div>
+    <div class="objs" id="objs"></div>
+    <div class="rec two">
+      <div><h3 class="lab" id="h-cond"></h3><ul class="clist" id="conds"></ul></div>
+      <div class="wd"><h3 class="lab">Withdrawn · 1</h3><div class="box"><span class="st">Withdrawn on review</span><p class="t">Nvidia board reinstates Huang citing US input</p><p>Its main source, ChinaTalk’s “Jensen Returns”, is satire. The pipeline read it as news; it was caught on review. A satire check is being added before drafting.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-shape">
+    <div class="sh two"><h2 id="h-shape">The shape of the day</h2><p>Hours in IST, stacked by class. Drag across the chart to narrow the register below to a stretch of the day.</p></div>
+    <div class="shape two">
+      <div>
+        <div class="hrs-cap"><span class="win" id="win">All day</span><span class="acts"><button class="lnk" id="since" type="button">Since my last visit, 14:00</button><button class="lnk" id="clr" type="button" hidden>Show all day</button></span></div>
+        <div id="hrs"></div>
+      </div>
+      <div><div class="lab" style="margin-bottom:var(--s2)">By class · tap to hide</div><div class="comp" id="comp"></div></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-reg">
+    <div class="sh two"><h2 id="h-reg">The register</h2><p>One line for each thread that moved. On each line’s day strip, squares are changes to the record and ticks are new evidence. Open a line to read its updates in order.</p></div>
+    <div class="reg two">
+      <div>
+        <div class="tools" id="tools">
+          <div class="seg" role="group" aria-label="View"><button class="btn" id="v-th" type="button" aria-pressed="true">By thread</button><button class="btn" id="v-all" type="button" aria-pressed="false">Every update</button></div>
+          <div class="seg" role="group" aria-label="Order" id="ord"><button class="btn" data-o="busy" type="button" aria-pressed="true">Busiest</button><button class="btn" data-o="late" type="button" aria-pressed="false">Latest</button><button class="btn" data-o="cls" type="button" aria-pressed="false">By class</button></div>
+          <span class="grow"></span>
+          <input class="find" id="q" type="search" placeholder="Search the register" aria-label="Search the register">
+        </div>
+        <div class="status"><div class="kinds" id="kinds"></div><span id="status" aria-live="polite"></span></div>
+        <div id="out"></div>
+      </div>
+      <aside class="rail" aria-label="Also today">
+        <section><h2>Rare items <small id="nr"></small></h2><p class="sub">Primary research almost nobody else covered.</p><ul class="rare" id="rare"></ul></section>
+        <section><h2>Opening lines <small id="nl"></small></h2><p class="sub">Long reads, in their writers’ own first words.</p><ul class="lines" id="lines"></ul></section>
+        <section class="method"><h2 style="font-size:16px;line-height:22px">How today was made</h2><p style="margin:var(--s2) 0 0">58 feeds read, 488 items in, 359 kept, 5 drafted, 4 accessioned, 1 withdrawn on review.</p></section>
+      </aside>
+    </div>
+  </section>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p><b>Real</b>: the four accessioned objects, their figures and conditions, every quote and source, the rare items, the opening lines, the withdrawn story and the method counts.</p>
+  <p><b>Illustrative</b>, to show the page at full volume: the other threads and their updates (their lines describe the kind of item, never a claim or a figure), every time of day, and the earlier days. Each is marked.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:"IN",mo:"MO",te:"TE",po:"PO",en:"EN"},CN={in:"India",mo:"Money",te:"Technology",po:"Power",en:"Energy"},CO=["in","mo","te","po","en"];
+  var KIND={acc:"Accessioned",cond:"Condition set",strain:"Strained",voice:"New evidence"};
+  var KO=["acc","cond","strain","voice"];
+  var sd=28;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function hm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+  /* REAL: today's four objects (design/v14/edition.js), their conditions and verbatim evidence */
+  var OBJ=[
+    {c:"in",t:"India’s development path",acc:"IN·001·01",h:"India’s ascent strains its central bank",fig:["2.6","%"],cond:"Fails if extreme poverty rises again, or the rupee steadies without heavy dollar sales"},
+    {c:"mo",t:"The AI capex cycle",acc:"MO·001·02",h:"A trillion-dollar build-out waits on productivity",fig:["+118","%"],cond:"Fails if output per hour breaks clearly above its 2004–19 trend"},
+    {c:"te",t:"The economics of models",acc:"TE·001·03",h:"Foundation models drift toward commodity",fig:["40–50","%"],cond:"Fails if users reliably pay more for the frontier"},
+    {c:"po",t:"US–China AI transfer",acc:"PO·001·04",h:"American data quietly trains Chinese labs",fig:["$0.5","bn"],cond:"Fails if the named vendors are shown not to supply these environments"}];
+  var EV=[
+    ["India’s development path","Thirty years of poverty figures, from 47.5% to 2.6%","Marginal Revolution","ind","●","Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"],
+    ["India’s development path","The dollars sold to hold the rupee","Anticipating the Unintended","ind","●","We have sold dollars worth around $192 billion across FY25 and FY26 to maintain the currency at a preferred level."],
+    ["India’s development path","The growth projection for 2026–27 is raised to 7.0%","Reserve Bank of India","inst","■","Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent."],
+    ["The AI capex cycle","Use is rising faster than spending","Net Interest","ind","○","in the four weeks to November 15, it was 27% higher than in the previous four weeks – but spending rose by only 8%."],
+    ["The AI capex cycle","Big-five cloud capex up 118% on a year earlier","Understanding AI","ind","●","That’s 118% more than they spent in the third quarter of 2025"],
+    ["The economics of models","Blind tests can’t tell near-frontier from frontier","Strange Loop Canon","ind","●","in a blind taste test people preferred the model they didn’t know was “almost frontier” at similar rates to what they used frontier models for."]];
+  var RARE=[
+    {pv:"inst",acc:"001·R1",h:"Primary dealers’ share of bond auctions slips from its high",src:"RBI · speech",q:"has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26 and has slightly increased to 58 per cent in the H1 FY 2026-27.",cov:.251,url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592"},
+    {pv:"res",acc:"001·R2",h:"Most pre-registered economics hypotheses never get public results",src:"NBER · w36044",q:"only 42% have publicly available results eight to nine years after pre-registration.",cov:.302,url:"https://www.nber.org/papers/w36044"},
+    {pv:"inst",acc:"001·R3",h:"After supply shocks, people underestimate the central bank’s response",src:"BIS · WP 1398",q:"We find that large adverse supply shocks lead private agents to underestimate how strongly the central bank responds to inflation.",cov:.302,url:"https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"},
+    {pv:"inst",acc:"001·R4",h:"Time-bound holds on suspected money-mule accounts",src:"RBI · directions",q:"…uniform, time-bound procedure for banks to suo moto place temporary debit holds on amounts or accounts suspected to be linked to money mule activity",cov:.226,url:"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062"}];
+  var LINES=[
+    {src:"Richard Baldwin",g:"●",q:"Since 2008, China out-built America five to one in factories. America out-built China two to one in offices.",title:"China won the factory race. America won the office race.",url:"https://rbaldwin.substack.com/p/china-won-the-factory-race-america"},
+    {src:"The Core · India",g:"◆",q:"Few use the e-rupee, since UPI already does its job.",title:"RBI’s e-rupee has few takers, but the government is forcing its use",url:"https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733"},
+    {src:"Data For India",g:"●",q:"Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends.",title:"How anomalies in temperature and rainfall help us understand climate data",url:"https://www.dataforindia.com/anomalies-measurement/"},
+    {src:"Asimov Press",g:"○",q:"Centivax is building a universal flu vaccine designed to protect against all strains of influenza—past, present, and future.",title:"Making “A Post-Pandemic World”",url:"https://www.asimov.press/p/centivax"}];
+
+  /* threads: the four real ones plus illustrative volume */
+  var NAMES={
+    in:["RBI and the rupee","State finances","India electronics","Monsoon and food prices","Jobs and the informal economy","GST and tax collections","Indian equities and flows","Banking credit growth","Urban housing","Digital public infrastructure","India–Gulf corridor","Fertiliser subsidies","Railways capex"],
+    mo:["Dollar and sanctions","Tariffs and trade diversion","Private credit","Fed and the long end","Japan’s yields","Emerging-market debt","China’s property bust","Gold and reserves","Stablecoins and payments","Shipping rates","European banks"],
+    te:["AI and labour markets","Open-weight models","AI chips and packaging","Inference pricing","Robotics in factories","Cloud margins","Semiconductor fabs in India","Model evaluations","Data-centre cooling","Satellite internet"],
+    po:["Chip export controls","Supply-chain chokepoints","Taiwan strait","Red Sea transit","India–China border trade","Sanctions on Russian oil","EU industrial policy","US industrial subsidies","Quad and the Indo-Pacific","Elections and markets"],
+    en:["Critical minerals","Data-centre power demand","Energy transition","Copper supply","Solar manufacturing","Grid storage","LNG contracts","Coal in India","Nuclear restarts","Green hydrogen","Oil and OPEC"]};
+  var SRC={inst:["a central bank","a statistics office","a ministry","a regulator","a multilateral lender"],res:["a working paper","a research institute","a university study","a think-tank report"],ind:["an independent writer","an analyst’s note","an essayist","a trade newsletter"]};
+  var VERB=["New evidence from ","A data release from ","Commentary from ","A revision noted by ","A dissent from ","Testimony cited by "];
+  var GL={inst:"■",res:"▲",ind:"●"};
+
+  var TH=[],U=[];
+  function hour(){/* two humps: Indian morning and US evening, in IST */var r=rnd();var h=r<.5?6.5+rnd()*5.5:r<.85?17+rnd()*6.5:11+rnd()*6;return Math.min(1439,Math.floor(h*60))}
+  OBJ.forEach(function(o,i){var th={c:o.c,t:o.t,real:1,acc:o.acc,obj:o,u:[]};TH.push(th);
+    th.u.push({k:"acc",m:[540,600,630,660][i],h:"Accessioned as "+o.acc+": "+o.h});
+    th.u.push({k:"cond",m:[541,601,631,661][i],h:"Condition set: "+o.cond});
+    EV.filter(function(e){return e[0]===o.t}).forEach(function(e,j){th.u.push({k:"voice",m:[452,488,515,470,505,520][EV.indexOf(e)],h:e[1],src:e[2],pv:e[3],g:e[4],q:e[5]})})});
+  CO.forEach(function(c){NAMES[c].forEach(function(n){var w=Math.pow(rnd(),2.2),cnt=1+Math.floor(w*19);var th={c:c,t:n,ill:1,u:[]};
+    for(var i=0;i<cnt;i++){var p=["inst","res","ind"][Math.floor(rnd()*3)],s=SRC[p][Math.floor(rnd()*SRC[p].length)];
+      th.u.push({k:"voice",m:hour(),h:VERB[Math.floor(rnd()*VERB.length)]+s,pv:p,g:GL[p],src:""})}
+    if(rnd()<.09){th.u.push({k:"strain",m:hour(),h:"Condition strained: new evidence leans against the claim"});th.strained=1}
+    TH.push(th)})});
+  TH.forEach(function(th){th.u.sort(function(a,b){return a.m-b.m});th.u.forEach(function(u){u.th=th;U.push(u)});th.n=th.u.length;th.lastM=th.u[th.u.length-1].m});
+  if(!TH.some(function(t){return t.strained})){TH[9].u.push({k:"strain",m:1010,h:"Condition strained: new evidence leans against the claim",th:TH[9]});TH[9].strained=1}
+
+
+  var S={view:"th",ord:"busy",q:"",cls:{},kind:{},from:0,to:1440,open:{},shown:20};CO.forEach(function(c){S.cls[c]=true});KO.forEach(function(k){S.kind[k]=true});
+  var nStr=TH.filter(function(t){return t.strained}).length;
+  var CHEV='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  document.getElementById("tot").innerHTML=[[U.length+RARE.length+LINES.length+1,"updates"],[TH.length,"threads moved"],[4,"accessioned"],[nStr,"strained"],[1,"withdrawn"]].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("");
+
+  (function(){var vals=[],max=0;for(var i=13;i>=0;i--){var v=i===0?U.length+RARE.length+LINES.length+1:Math.round((i%7===0||i%7===6?150:270)*(.75+rnd()*.5));vals.push([i,v]);max=Math.max(max,v)}
+    document.getElementById("days").innerHTML=vals.map(function(x){var d=new Date(Date.UTC(2026,10,28-x[0]));return '<span'+(x[0]===0?' class="today"':'')+' title="'+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})+': '+x[1]+'"><i style="height:'+Math.round(4+x[1]/max*40)+'px"></i>'+d.getUTCDate()+'</span>'}).join("")})();
+
+  /* the record */
+  document.getElementById("objs").innerHTML=OBJ.map(function(o){return '<a class="obj c-'+o.c+'" href="#"><span class="a"><span>'+o.acc+'</span><span>'+CN[o.c]+'</span></span><span class="f">'+o.fig[0]+'<small>'+o.fig[1]+'</small></span><span class="h">'+esc(o.h)+'</span></a>'}).join("");
+  document.getElementById("h-cond").textContent="Conditions · 4 set, "+nStr+" strained";
+  document.getElementById("conds").innerHTML=OBJ.map(function(o){return '<li class="c-'+o.c+'"><span class="a">'+o.acc+'</span><span class="st ok">Holding</span><span>'+esc(o.cond)+'</span></li>'}).join("")
+    +TH.filter(function(t){return t.strained}).map(function(t){return '<li class="c-'+t.c+'"><span class="a">'+CL[t.c]+'</span><span class="st warn">Strained</span><span>'+esc(t.t)+' <span class="illus">illus.</span></span></li>'}).join("");
+
+  /* hours */
+  var hrs=document.getElementById("hrs");
+  function drawHours(){var narrow=hrs.clientWidth&&hrs.clientWidth<600,W=narrow?360:880,H=narrow?150:200,PB=26,PT=10,bw=W/24,gap=narrow?2:4;
+    var B=[];for(var i=0;i<24;i++){B.push({});CO.forEach(function(c){B[i][c]=0})}
+    U.forEach(function(u){B[Math.floor(u.m/60)][u.th.c]++});
+    var max=Math.max.apply(null,B.map(function(b){return CO.reduce(function(s,c){return s+b[c]},0)}));max=Math.ceil(max/10)*10;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Updates by hour of the day, stacked by class">',ih=H-PB-PT;
+    for(var y=10;y<=max;y+=10){var yy=(H-PB-y/max*ih).toFixed(1);s+='<line x1="0" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--hair)"/>';}
+    for(i=0;i<24;i++){var y0=H-PB,inW=i*60>=S.from&&i*60<S.to;
+      CO.forEach(function(c){var v=S.cls[c]?B[i][c]:0;if(!v)return;var hg=v/max*ih;y0-=hg;
+        s+='<rect x="'+(i*bw+gap/2).toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+(bw-gap).toFixed(1)+'" height="'+(hg-1).toFixed(1)+'" fill="var(--'+c+')" opacity="'+(inW?1:.22)+'"/>'});
+      if(i%3===0)s+='<text x="'+(i*bw+gap/2)+'" y="'+(H-8)+'" font-size="11" fill="var(--mute)" font-family="Spline Sans Mono,monospace">'+String(i).padStart(2,"0")+'</text>';}
+    s+='<line x1="0" x2="'+W+'" y1="'+(H-PB+.5)+'" y2="'+(H-PB+.5)+'" stroke="var(--rule)"/>';
+    if(S.from>0||S.to<1440){var x1=S.from/60*bw,x2=S.to/60*bw;s+='<rect x="'+x1+'" y="'+(H-PB+3)+'" width="'+(x2-x1)+'" height="3" fill="var(--ink)"/>'}
+    hrs.innerHTML=s+'</svg>';
+    document.getElementById("win").textContent=S.from===0&&S.to===1440?"All day":hm(S.from)+" – "+(S.to===1440?"24:00":hm(S.to));
+    document.getElementById("clr").hidden=S.from===0&&S.to===1440;}
+  var drag=null;
+  function hourAt(e){var r=hrs.querySelector("svg").getBoundingClientRect();return Math.max(0,Math.min(24,(e.clientX-r.left)/r.width*24))}
+  hrs.addEventListener("pointerdown",function(e){drag=Math.min(23,Math.floor(hourAt(e)));hrs.setPointerCapture(e.pointerId);S.from=drag*60;S.to=S.from+60;drawHours();render()});
+  hrs.addEventListener("pointermove",function(e){if(drag===null)return;var h=hourAt(e);S.from=Math.min(drag,Math.floor(h))*60;S.to=Math.min(1440,Math.max(drag+1,Math.ceil(h))*60);drawHours();render()});
+  hrs.addEventListener("pointerup",function(){drag=null});
+  document.getElementById("clr").addEventListener("click",function(){S.from=0;S.to=1440;drawHours();render()});
+  document.getElementById("since").addEventListener("click",function(){S.from=840;S.to=1440;drawHours();render()});
+
+  var comp=document.getElementById("comp");
+  (function(){var max=0,n={};CO.forEach(function(c){n[c]=U.filter(function(u){return u.th.c===c}).length;max=Math.max(max,n[c])});
+    comp.innerHTML=CO.map(function(c){return '<button class="crow c-'+c+'" type="button" data-c="'+c+'" aria-pressed="true"><span class="nm"><code>'+CL[c]+'</code>'+CN[c]+'</span><span class="n">'+n[c]+'</span><span class="bar"><b style="width:'+(n[c]/max*100)+'%"></b></span></button>'}).join("");
+    comp.querySelectorAll(".crow").forEach(function(b){b.addEventListener("click",function(){var c=b.dataset.c,all=CO.every(function(x){return S.cls[x]});
+      if(all)CO.forEach(function(x){S.cls[x]=x===c});else{S.cls[c]=!S.cls[c];if(!CO.some(function(x){return S.cls[x]}))CO.forEach(function(x){S.cls[x]=true})}
+      comp.querySelectorAll(".crow").forEach(function(x){x.setAttribute("aria-pressed",String(S.cls[x.dataset.c]))});S.shown=20;drawHours();render()})})})();
+
+  var kinds=document.getElementById("kinds");
+  kinds.innerHTML=KO.map(function(k){var n=U.filter(function(u){return u.k===k}).length;return '<button class="kt" type="button" data-k="'+k+'" aria-pressed="true"><i class="sq '+k+'"></i>'+KIND[k]+' · '+n+'</button>'}).join("");
+  kinds.querySelectorAll(".kt").forEach(function(b){b.addEventListener("click",function(){S.kind[b.dataset.k]=!S.kind[b.dataset.k];if(!KO.some(function(k){return S.kind[k]}))KO.forEach(function(k){S.kind[k]=true});
+    kinds.querySelectorAll(".kt").forEach(function(x){x.setAttribute("aria-pressed",String(S.kind[x.dataset.k]))});render()})});
+  document.getElementById("q").addEventListener("input",function(e){S.q=e.target.value.trim().toLowerCase();S.shown=20;render()});
+  [["v-th","th"],["v-all","all"]].forEach(function(p){document.getElementById(p[0]).addEventListener("click",function(){S.view=p[1];
+    document.getElementById("v-th").setAttribute("aria-pressed",String(p[1]==="th"));document.getElementById("v-all").setAttribute("aria-pressed",String(p[1]==="all"));
+    document.getElementById("ord").style.display=p[1]==="th"?"":"none";S.shown=20;render()})});
+  document.querySelectorAll("#ord .btn").forEach(function(b){b.addEventListener("click",function(){S.ord=b.dataset.o;document.querySelectorAll("#ord .btn").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});render()})});
+
+  function pass(u){if(!S.cls[u.th.c]||!S.kind[u.k])return false;if(u.m<S.from||u.m>=S.to)return false;
+    if(!S.q)return true;return [u.h,u.src,u.q,u.th.t,u.th.acc].join(" ").toLowerCase().indexOf(S.q)>=0}
+
+  /* the strip: two lanes. Record events sit above as squares, evidence ticks below as a barcode; a hairline day with 6-hour marks. */
+  function strip(th,V){var W=240,H=34,x=function(m){return (m/1440*(W-8)+4)},s='<svg class="strip" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+    if(S.from>0||S.to<1440)s+='<rect x="'+x(S.from)+'" y="0" width="'+(x(S.to)-x(S.from))+'" height="'+H+'" fill="var(--soft)"/>';
+    s+='<line x1="0" x2="'+W+'" y1="'+(H-.5)+'" y2="'+(H-.5)+'" stroke="var(--line)"/>';
+    [6,12,18].forEach(function(h){s+='<line x1="'+x(h*60)+'" x2="'+x(h*60)+'" y1="'+(H-4)+'" y2="'+H+'" stroke="var(--faint)"/>'});
+    var placed=[];
+    th.u.forEach(function(u){var on=V.indexOf(u)>=0,op=on?1:.15,xx=x(u.m);
+      if(u.k==="voice")s+='<rect x="'+(xx-.75).toFixed(1)+'" y="16" width="1.5" height="13" fill="var(--'+th.c+'-ink)" opacity="'+(op*.85)+'"/>';
+      else{var col=u.k==="acc"?"var(--ink)":u.k==="cond"?"var(--ok)":"var(--warn)";while(placed.some(function(p){return Math.abs(p-xx)<9}))xx+=9;placed.push(xx);
+        s+='<rect x="'+(xx-3.5).toFixed(1)+'" y="2" width="7" height="7" fill="'+col+'" opacity="'+op+'"/>'}});
+    return s+'</svg>'}
+
+  function uItem(u){return '<li><time>'+hm(u.m)+'</time><i class="sq '+u.k+' c-'+u.th.c+'"></i><div>'+esc(u.h)
+    +(u.q?'<blockquote><span class="w '+u.pv+'">'+esc(u.q)+'</span><cite><span class="g '+u.pv+'">'+u.g+'</span>'+esc(u.src)+'</cite></blockquote>':'')+'</div></li>'}
+
+  function thLine(th,V){var vis=th.u.filter(function(u){return V.indexOf(u)>=0}),last=vis[vis.length-1],open=!!S.open[th.t];
+    var tags=(th.real?'<span class="tag acc">Accessioned</span>':'')+(th.strained?'<span class="tag warn">Strained</span>':'')+(th.ill?'<span class="illus">illus.</span>':'');
+    return '<li class="th c-'+th.c+(open?" open":"")+'" data-t="'+esc(th.t)+'"><button type="button" aria-expanded="'+open+'"><span class="tab">'+CL[th.c]+'</span><span class="nmw"><span class="nm">'+esc(th.t)+(tags?'<span class="tags">'+tags+'</span>':'')+'</span><span class="last"><time>'+hm(last.m)+'</time>'+esc(last.h)+'</span></span>'+strip(th,vis)+'<span class="cnt">'+vis.length+'</span>'+CHEV+'</button>'
+      +'<div class="body">'+(open?'<ol class="ul">'+vis.map(uItem).join("")+'</ol><div class="go"><a href="#">Open the case file →</a>'+(th.real?'<a href="#">Object '+th.acc+' →</a>':'')+'</div>':'')+'</div></li>'}
+
+  function render(){var out=document.getElementById("out"),V=U.filter(pass),st=document.getElementById("status");
+    var tset=[];V.forEach(function(u){if(tset.indexOf(u.th)<0)tset.push(u.th)});
+    st.innerHTML='<b>'+V.length+'</b>'+(V.length<U.length?' of '+U.length:'')+' updates · <b>'+tset.length+'</b> threads';
+    if(!V.length){out.innerHTML='<p class="empty">Nothing matches. Clear the search, the hours or a filter.</p>';return}
+    if(S.view==="all"){var h="",byH={},lim=S.shown*3,Vs=V.slice().sort(function(a,b){return b.m-a.m});
+      Vs.slice(0,lim).forEach(function(u){var k=Math.floor(u.m/60);(byH[k]=byH[k]||[]).push(u)});
+      Object.keys(byH).sort(function(a,b){return b-a}).forEach(function(k){var all=V.filter(function(u){return Math.floor(u.m/60)==k}).length;
+        h+='<div class="hh"><b>'+String(k).padStart(2,"0")+':00</b><span class="lab">'+all+' updates</span></div><ol class="fl">'+byH[k].map(function(u){return '<li class="c-'+u.th.c+'"><time>'+hm(u.m)+'</time><span class="tab">'+CL[u.th.c]+'</span><span class="h"><i class="sq '+u.k+'"></i><span>'+esc(u.h)+(u.q?' · '+esc(u.src):'')+'</span></span><span class="tn">'+esc(u.th.t)+'</span></li>'}).join("")+'</ol>'});
+      if(V.length>lim)h+='<button class="more" type="button" id="more">Show 60 more · '+(V.length-lim)+' remaining</button>';
+      out.innerHTML=h;}
+    else{var T=tset.slice(),cnt=function(t){return t.u.filter(function(u){return V.indexOf(u)>=0}).length};
+      var w=function(t){return (t.real?1000:0)+(t.strained?500:0)};
+      if(S.ord==="busy")T.sort(function(a,b){return w(b)-w(a)||cnt(b)-cnt(a)});
+      else if(S.ord==="late")T.sort(function(a,b){return b.lastM-a.lastM});
+      else T.sort(function(a,b){return CO.indexOf(a.c)-CO.indexOf(b.c)||cnt(b)-cnt(a)});
+      var h="",lastC=null,list=T.slice(0,S.shown),buf="";
+      function flush(){if(buf)h+='<ul class="threads">'+buf+'</ul>';buf=""}
+      list.forEach(function(t){if(S.ord==="cls"&&t.c!==lastC){flush();lastC=t.c;h+='<div class="grp c-'+t.c+'"><code>'+CL[t.c]+'</code><b>'+CN[t.c]+'</b><span class="lab">'+T.filter(function(x){return x.c===t.c}).length+' threads</span></div>'}buf+=thLine(t,V)});
+      flush();
+      if(S.ord==="cls")h=h.replace(/<ul class="threads">/g,'<ul class="threads" style="border-top:0">');
+      if(T.length>S.shown)h+='<button class="more" type="button" id="more">Show the other '+(T.length-S.shown)+' threads</button>';
+      out.innerHTML=h;
+      out.querySelectorAll(".th>button").forEach(function(b){b.addEventListener("click",function(e){var t=b.parentNode.dataset.t,kb=e.detail===0;S.open[t]=!S.open[t];render();if(!kb)return;
+        var el=out.querySelector('.th[data-t="'+CSS.escape(t)+'"] > button');if(el)el.focus()})});}
+    var m=document.getElementById("more");if(m)m.addEventListener("click",function(){S.shown+=S.view==="th"?100:20;render()});}
+
+  document.getElementById("nr").textContent=RARE.length;document.getElementById("nl").textContent=LINES.length;
+  document.getElementById("rare").innerHTML=RARE.map(function(r){return '<li><a href="'+r.url+'"><span class="s" style="color:var(--w-'+r.pv+'-ink)">'+r.acc+' · '+esc(r.src)+'</span><b>'+esc(r.h)+'</b><p><span class="w '+r.pv+'">'+esc(r.q)+'</span></p><span class="meter"><i><b style="width:'+(r.cov*100)+'%"></b></i>covered elsewhere '+r.cov.toFixed(2)+'</span></a></li>'}).join("");
+  document.getElementById("lines").innerHTML=LINES.map(function(l){return '<li><a href="'+l.url+'"><p><span class="w ind">'+esc(l.q)+'</span></p><span class="t"><span class="g ind">'+l.g+'</span>'+esc(l.src)+' · '+esc(l.title)+' →</span></a></li>'}).join("");
+
+  function toolsH(){document.documentElement.style.setProperty("--tools-h",document.getElementById("tools").offsetHeight+"px")}
+  window.addEventListener("resize",function(){toolsH();drawHours()});
+  drawHours();render();toolsH();
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],mi=0;
+  btn.addEventListener("click",function(){mi=(mi+1)%3;var r=document.documentElement;if(modes[mi]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[mi]);btn.title="Theme: "+modes[mi];btn.setAttribute("aria-label",btn.title);});
+})();
+</script>

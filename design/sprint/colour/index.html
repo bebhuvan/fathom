@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom · Edition 001</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Four threads moved this week, each with the claim that would prove us wrong.">
+<style>
+@font-face{font-family:"Newsreader";src:url(../../v14/fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../../v14/fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(../../v14/fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-display:swap}
+
+:root{
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif;
+  --paper:#ffffff; --ink:#131729; --ink-2:#3d4360; --ink-3:#62688a; --rule:#e2e4ed;
+  --night:#121527; --night-2:#1c2038;
+  /* each thread: a soft-bright field, a deep ink of the same hue, and the pure hue for marks */
+  --india-f:#ffd3e1; --india-d:#7e1340; --india:#e03f7a;
+  --capex-f:#d3ddff; --capex-d:#1b318f; --capex:#3a5ee0;
+  --econ-f:#e3d8ff; --econ-d:#40208f; --econ:#8654ec;
+  --china-f:#ffd8c6; --china-d:#8a2c0c; --china:#ea5c30;
+  --pad:clamp(16px,4vw,56px); --max:1360px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.lab{font:600 11px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+sup.n{font:600 .5em/0 var(--sans);vertical-align:.7em;margin-left:1px;opacity:.7;letter-spacing:.02em}
+.ill{font-style:italic;opacity:.75}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:22px 0 18px}
+.word{font:italic 500 30px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.mast nav{display:flex;gap:22px}
+.mast nav a{text-decoration:none;color:var(--ink-3)}
+.mast nav a:hover{color:var(--ink)}
+.ed{display:flex;gap:18px;color:var(--ink-3)}
+.ed b{color:var(--ink);font-weight:600}
+
+.open{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;border-top:1px solid var(--ink);padding:26px 0 30px}
+.open h1{margin:0;font:300 clamp(40px,6.4vw,96px)/.95 var(--serif);letter-spacing:-.035em}
+.open h1 em{font-weight:300}
+.open p{margin:0;max-width:330px;font:400 15px/1.45 var(--sans);color:var(--ink-2)}
+.open p .wire{vertical-align:-2px;margin-right:6px}
+
+/* ---------- the spectrum: four fields, edge to edge ---------- */
+.spectrum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto minmax(60px,1fr) auto auto auto auto;min-height:min(72vh,680px);
+  transition:grid-template-columns .55s cubic-bezier(.2,.7,.2,1)}
+.spectrum:has(.field:nth-child(1):hover){grid-template-columns:1.4fr 1fr 1fr 1fr}
+.spectrum:has(.field:nth-child(2):hover){grid-template-columns:1fr 1.4fr 1fr 1fr}
+.spectrum:has(.field:nth-child(3):hover){grid-template-columns:1fr 1fr 1.4fr 1fr}
+.spectrum:has(.field:nth-child(4):hover){grid-template-columns:1fr 1fr 1fr 1.4fr}
+.field{--f:#eee;--d:#222;--h:#888;grid-row:span 7;display:grid;grid-template-rows:subgrid;min-width:0;background:var(--f);color:var(--d);
+  text-decoration:none;padding:28px clamp(18px,2vw,32px) 26px;position:relative}
+.field .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--d) 35%,transparent)}
+.field .num{font:200 clamp(88px,11vw,168px)/.8 var(--serif);letter-spacing:-.05em;color:var(--h);margin:26px 0 0 -4px;font-variant-numeric:lining-nums}
+.field h2{grid-row:4;margin:0;font:400 clamp(28px,2.7vw,42px)/1.03 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.field .moved{grid-row:5;margin:14px 0 0;font:italic 400 17px/1.35 var(--serif);opacity:.85}
+.field .trip{grid-row:6;margin-top:28px;padding-top:12px;border-top:1px solid var(--d);font:400 13px/1.4 var(--sans)}
+.field .trip .lab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.field .go{grid-row:7;margin-top:18px;display:flex;justify-content:space-between;font:600 13px/1 var(--sans)}
+.field .go span:last-child{transition:transform .3s}
+.field:hover .go span:last-child{transform:translateX(6px)}
+
+.india{--f:var(--india-f);--d:var(--india-d);--h:var(--india)}
+.capex{--f:var(--capex-f);--d:var(--capex-d);--h:var(--capex)}
+.econ{--f:var(--econ-f);--d:var(--econ-d);--h:var(--econ)}
+.china{--f:var(--china-f);--d:var(--china-d);--h:var(--china)}
+
+/* ---------- a story's world ---------- */
+.world{background:var(--f);color:var(--d);padding:clamp(56px,8vw,120px) 0 clamp(48px,6vw,88px);scroll-margin-top:0}
+.world + .world{border-top:1px solid color-mix(in srgb,var(--d) 18%,transparent)}
+.w-head{display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:28px;align-items:baseline;border-top:1px solid var(--d);padding-top:12px}
+.w-head .lab:last-child{justify-self:end}
+.w-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin:clamp(28px,4vw,56px) 0 clamp(36px,5vw,72px)}
+.w-title h2{margin:0;font:300 clamp(44px,7vw,108px)/.94 var(--serif);letter-spacing:-.04em;text-wrap:balance;max-width:12.5em}
+.w-title h2 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s}
+.w-title h2 a:hover{background-size:100% 2px}
+.w-title .bignum{font:200 clamp(90px,13vw,200px)/.75 var(--serif);color:var(--h);letter-spacing:-.06em}
+
+.w-body{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px)}
+.claim .lab{margin-bottom:14px}
+.claim p.c{margin:0 0 20px;font:400 clamp(21px,1.9vw,27px)/1.3 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.claim p.m{margin:0;font:400 17px/1.55 var(--serif);color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--d)}
+.pair > div{padding:14px 24px 4px 0}
+.pair > div + div{border-left:1px solid color-mix(in srgb,var(--d) 30%,transparent);padding-left:24px}
+.pair .v{font:300 clamp(56px,6.6vw,104px)/.95 var(--serif);letter-spacing:-.045em;color:var(--d);margin:18px 0 12px;white-space:nowrap}
+.pair .v small{font-size:.42em;letter-spacing:-.01em;margin-left:.08em}
+.pair p{margin:0;font:400 14px/1.45 var(--sans);color:var(--ink-2);max-width:30ch}
+.pair p.op{font:italic 400 18px/1.4 var(--serif);color:var(--ink-2);margin-top:18px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin:22px 0 4px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--h);border-radius:1px}
+.bars span{font:600 11px/1 var(--sans);margin-top:7px;color:var(--d)}
+.bars em{font:500 12px/1 var(--sans);font-style:normal;margin-bottom:5px;color:var(--d)}
+
+.quotes{columns:2;column-gap:clamp(32px,5vw,80px);margin-top:clamp(48px,6vw,88px)}
+.q{break-inside:avoid;border-top:1px solid color-mix(in srgb,var(--d) 30%,transparent);padding:18px 0 26px;display:grid;grid-template-columns:28px 1fr}
+.q .k{font:600 12px/1.9 var(--sans);color:var(--h)}
+.q blockquote{margin:0;font:italic 400 18px/1.42 var(--serif);color:var(--ink)}
+.q cite{display:block;margin-top:10px;font:400 13px/1.4 var(--sans);font-style:normal;color:var(--ink-2)}
+.q cite a{font-weight:600;color:var(--d);text-underline-offset:3px;text-decoration-thickness:1px}
+.q cite .p{display:inline-flex;align-items:center;gap:5px;margin-right:6px;color:var(--d)}
+
+.wirebox{margin-top:clamp(32px,4vw,56px);background:var(--paper);color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.55fr);gap:clamp(20px,3vw,48px);padding:clamp(22px,2.6vw,36px);align-items:start}
+.wirebox .tag{display:flex;flex-direction:column;gap:10px;color:var(--d);min-width:120px}
+.wirebox .tag b{font:500 12px/1 var(--sans);display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.wirebox .tag b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.wirebox p.t{margin:0;font:400 clamp(19px,1.7vw,24px)/1.32 var(--serif);letter-spacing:-.005em}
+.wirebox dl{margin:0;font:400 13px/1.45 var(--sans);color:var(--ink-2)}
+.wirebox dt{font:600 10.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.wirebox dd{margin:0 0 14px}
+.more{display:none;margin:4px 0 0;background:none;border:1px solid currentColor;color:var(--d);font:600 13px/1 var(--sans);padding:11px 16px;cursor:pointer;border-radius:0}
+.quotes.all + .more{display:none}
+.follow{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font:600 14px/1 var(--sans)}
+.follow a{text-decoration:none;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid currentColor;padding-bottom:4px}
+.follow a:hover{gap:16px}
+.follow span{color:var(--ink-3);font-weight:400}
+
+/* ---------- dark band: the unheard ---------- */
+.night{background:var(--night);color:#eceef7;padding:clamp(64px,8vw,120px) 0}
+.night .lab{color:#9aa0bd}
+.n-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:end;border-top:1px solid #eceef7;padding-top:14px}
+.n-head h2{margin:28px 0 0;font:300 clamp(40px,5.4vw,80px)/.98 var(--serif);letter-spacing:-.035em}
+.n-head h2 em{color:#ffb38f}
+.n-head p{margin:0;font:400 15px/1.5 var(--sans);color:#b8bcd2;max-width:42ch}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid #2c3150}
+.doc{padding:22px 26px 10px 0;display:flex;flex-direction:column}
+.doc + .doc{border-left:1px solid #2c3150;padding-left:24px}
+.doc .inst{display:flex;align-items:center;gap:7px;font:600 12px/1.3 var(--sans);color:#eceef7}
+.doc .meta{font:400 12px/1.4 var(--sans);color:#8e94af;margin:5px 0 18px}
+.doc h3{margin:0 0 14px;font:400 21px/1.2 var(--serif);letter-spacing:-.01em}
+.doc h3 a{text-decoration:none}.doc h3 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.doc blockquote{margin:0 0 20px;font:italic 400 15.5px/1.5 var(--serif);color:#c9cde0}
+.doc .ov{margin-top:auto;font:500 11px/1 var(--sans);color:#8e94af;display:flex;align-items:center;gap:8px}
+.doc .ov i{display:block;height:3px;width:80px;background:#2c3150;position:relative}
+.doc .ov i b{position:absolute;left:0;top:0;bottom:0;background:#ffb38f}
+
+/* ---------- long lines ---------- */
+.lines{padding-block:clamp(64px,8vw,120px) 40px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;color:var(--ink-3)}
+.sec-head .lab:first-child{color:var(--ink)}
+.line{display:grid;grid-template-columns:44px minmax(0,1fr) 280px;gap:clamp(16px,3vw,48px);padding:26px 0 28px;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.line .k{font:300 28px/1 var(--serif);color:var(--ink-3)}
+.line blockquote{margin:0;font:italic 300 clamp(24px,2.7vw,40px)/1.15 var(--serif);letter-spacing:-.02em}
+.line .by{font:400 13px/1.45 var(--sans);color:var(--ink-2)}
+.line .by b{display:block;font-weight:600;color:var(--ink);margin-bottom:3px}
+.line:hover blockquote{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* ---------- spiked + method ---------- */
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);padding-block:clamp(56px,7vw,100px)}
+.spiked h3{margin:22px 0 14px;font:300 clamp(28px,3vw,44px)/1.05 var(--serif);letter-spacing:-.025em;text-decoration:line-through;text-decoration-color:var(--china);text-decoration-thickness:3px}
+.spiked p{margin:0;font:400 16px/1.55 var(--serif);color:var(--ink-2)}
+.method ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.method li{border-left:1px solid var(--rule);padding:4px 14px 22px}
+.method li b{display:block;font:200 clamp(44px,4.4vw,68px)/1 var(--serif);letter-spacing:-.04em}
+.method li span{font:400 12.5px/1.35 var(--sans);color:var(--ink-3)}
+.method li.x b{color:var(--china)}
+.method p{margin:14px 0 0;font:400 13px/1.5 var(--sans);color:var(--ink-3)}
+
+.foot{border-top:1px solid var(--ink);padding-block:18px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-3);font:400 12.5px/1.5 var(--sans)}
+.foot > span:last-child{max-width:70ch}
+.foot .word{font-size:22px;color:var(--ink)}
+
+/* ---------- tablet & phone ---------- */
+@media (max-width:1100px){
+  .spectrum,.spectrum:has(.field:hover){grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,auto auto minmax(40px,1fr) auto auto auto auto);min-height:0}
+  .field{min-height:500px}
+  .docs{grid-template-columns:1fr 1fr}
+  .doc:nth-child(3){border-left:0;padding-left:0}
+  .doc:nth-child(n+3){border-top:1px solid #2c3150}
+  .w-body{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .mast nav{display:none}
+  .ed{gap:10px;flex-direction:column;align-items:flex-end;text-align:right}
+  .open{grid-template-columns:1fr;gap:16px;padding:18px 0 22px}
+  .spectrum,.spectrum:has(.field:hover){grid-template-columns:1fr;grid-template-rows:none}
+  .field{grid-row:auto;display:flex;flex-direction:column;min-height:0;padding:20px 16px 20px}
+  .quotes{columns:1}
+  .field .num{font-size:76px;margin-top:18px}
+  .field h2{padding-top:18px;font-size:31px}
+  .field .trip{margin-top:20px}
+  .w-head{display:flex;flex-wrap:wrap;gap:7px 16px}
+  .w-head .lab:nth-child(2){flex-basis:100%;order:-1}
+  .quotes:not(.all) .q:nth-child(n+3){display:none}
+  .more{display:block}
+  .w-title{grid-template-columns:1fr;gap:18px}
+  .w-title .bignum{order:-1;font-size:84px}
+  .w-title h2{font-size:44px}
+  .pair{grid-template-columns:1fr}
+  .pair > div + div{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--d) 30%,transparent)}
+  .pair .v{font-size:64px}
+  .quotes{grid-template-columns:1fr}
+  .wirebox{grid-template-columns:1fr;gap:16px;padding:20px 18px}
+  .follow{flex-direction:column;align-items:flex-start;gap:12px}
+  .n-head{grid-template-columns:1fr;gap:18px}
+  .docs{grid-template-columns:1fr}
+  .doc + .doc,.doc:nth-child(3){border-left:0;padding-left:0;border-top:1px solid #2c3150}
+  .doc{padding-right:0}
+  .line{grid-template-columns:30px 1fr;gap:12px}
+  .line .by{grid-column:2}
+  .line .k{font-size:22px}
+  .ledger{grid-template-columns:1fr}
+  .method ol{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="mast">
+    <a class="word" href="index.html" data-name>Fathom</a>
+    <nav class="lab" aria-label="Sections"><a href="#stories">Today’s threads</a><a href="#unheard">Unheard</a><a href="#lines">Long reads</a><a href="#method">Method</a><a href="../../v14/atlas.html">All threads</a></nav>
+    <div class="ed lab" id="ed"></div>
+  </div>
+  <div class="open">
+    <h1>Four threads moved<br><em>this week.</em></h1>
+    <p id="openp"></p>
+  </div>
+</header>
+
+<main>
+  <h2 class="vh" id="stories">Today’s threads</h2>
+  <div class="spectrum" id="spectrum"></div>
+  <div id="worlds"></div>
+
+  <section class="night" id="unheard" aria-labelledby="unh">
+    <div class="wrap">
+      <div class="n-head">
+        <div>
+          <span class="lab">Unheard · Primary documents</span>
+          <h2 id="unh">Primary documents, <em>barely reported.</em></h2>
+        </div>
+        <p>Speeches, papers and directions from central banks and research bodies that found almost no independent coverage. Each is introduced by its own words, quoted verbatim. The bar shows how closely the nearest independent post we read resembles it, on a 0–1 scale: short means almost nobody has written about it.</p>
+      </div>
+      <div class="docs" id="docs"></div>
+    </div>
+  </section>
+
+  <section class="lines wrap" id="lines" aria-labelledby="lh">
+    <div class="sec-head"><h2 class="lab" id="lh" style="margin:0">Long reads</h2><span class="lab">Each in its writer’s own first sentence</span></div>
+    <div id="linelist"></div>
+  </section>
+
+  <section class="ledger wrap" id="method" aria-label="What we did not run, and how this edition was made">
+    <div class="spiked">
+      <div class="sec-head"><span class="lab">Spiked</span><span class="lab">The story we did not run</span></div>
+      <h3 id="sp-t"></h3>
+      <p id="sp-w"></p>
+    </div>
+    <div class="method">
+      <div class="sec-head"><span class="lab">Method</span><span class="lab">How this edition was made</span></div>
+      <ol id="meth"></ol>
+      <p>Every claim was drafted from its sources, then challenged by a separate critic and revised before it ran.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><div class="foot">
+  <span class="word" data-name>Fathom</span>
+  <span>Quotes are short, verbatim and always linked: read the writers, not us. Thread start dates and change counts are illustrative in this mock.</span>
+</div></footer>
+
+<script src="../../v14/edition.js"></script>
+<script src="../../v14/site.js"></script>
+<script>
+"use strict";
+const THREAD = "../../v14/thread.html";
+const NUM = ["01", "02", "03", "04"];
+const sup = t => esc(t).replace(/\s*((?:\[\d+\])+)/g, g => `<sup class="n">${[...g.matchAll(/\d+/g)].map(m => m[0]).join(",")}</sup>`);
+const monthYear = s => { const [y, m] = s.split("-").map(Number); return `${MON[m - 1]} ${y}`; };
+const wireSvg = (w = 34) => `<svg class="wire" width="${w}" height="12" viewBox="0 0 ${w} 12" aria-hidden="true"><path d="M2 1.5V10.5M${w - 2} 1.5V10.5M2 6H${w - 2}" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>`;
+
+/* The two sides of each story. Every number here is taken from a verbatim quote in that story's sources. */
+const SIDES = {
+  india: [
+    { v: "7.0<small>%</small>", t: "India’s projected growth in 2026–27, as the RBI quotes the IMF. The world: 3.1% in 2026.", n: 4 },
+    { v: "2.6<small>%</small>", t: "of Indians in extreme poverty in 2023.", n: 2,
+      bars: [["1993", 47.5], ["2011", 27.1], ["2023", 2.6]] },
+  ],
+  capex: [
+    { v: "$230<small>bn</small>", t: "spent by five hyperscalers in one quarter, Q3 2026: 118% more than a year earlier.", n: 2 },
+    { v: "~2<small>%</small>", t: "more output per American hour worked, 2026Q2 on 2025: only slightly above the 2004–19 trend.", n: 3 },
+  ],
+  econ: [
+    { v: "40–50<small>%</small>", t: "gross margins on inference, as model makers report them.", n: 1 },
+    { v: "5? 7?", t: "Years the servers last. “We don’t really know the asset life,” and training the next model is left out.", n: 1 },
+  ],
+  china: [
+    { v: "~$0.5<small>bn</small>", t: "of data sold by American firms to Chinese AI labs, including practice environments for post-training.", n: 1 },
+    null,
+  ],
+};
+
+function spectrum() {
+  return ED.stories.map((s, i) => `
+  <a class="field ${s.c}" href="#${s.id}" aria-label="Story ${i + 1}: ${esc(s.title)}">
+    <div class="top"><span class="lab">${esc(s.thread)}</span><span class="lab">${s.src.length} source${s.src.length > 1 ? "s" : ""}</span></div>
+    <div class="num" aria-hidden="true">${NUM[i]}</div>
+    <h2>${esc(s.title)}</h2>
+    <p class="moved">${esc(s.moved)}</p>
+    <div class="trip"><span class="lab">${wireSvg(26)}Wrong if</span>${esc(s.trip.short)}</div>
+    <div class="go"><span>Read the story</span><span aria-hidden="true">→</span></div>
+  </a>`).join("");
+}
+
+function side(s, i, x) {
+  const label = s.pair[i];
+  if (!x) return `<div><span class="lab">The other side</span><p class="op">${esc(s.open)}</p></div>`;
+  const bars = x.bars ? `<div class="bars" role="img" aria-label="Extreme poverty: ${x.bars.map(b => `${b[1]}% in ${b[0]}`).join(", ")}">${
+    x.bars.map(b => `<div><em>${b[1]}%</em><i style="height:${(b[1] / 47.5 * 70).toFixed(1)}px"></i><span>${b[0]}</span></div>`).join("")}</div>` : "";
+  return `<div><span class="lab">${esc(label)}</span><div class="v">${x.v}</div><p>${esc(x.t)}<sup class="n">${x.n}</sup></p>${bars}</div>`;
+}
+
+function world(s, i) {
+  const src = s.src.map(d => d.q.map(q => `
+    <figure class="q" style="margin:0"><span class="k">${d.n}</span><div>
+      <blockquote>“${esc(q)}”</blockquote>
+      <cite><span class="p">${pedMark(d.ped)}${esc(PED[d.ped][0])}</span> <a href="${esc(safe(d.url))}" rel="noopener">${esc(d.who)}</a>${d.by ? `, ${esc(d.by)}` : ""} · ${esc(d.title)} · ${esc(dLong(d.date))}</cite>
+    </div></figure>`).join("")).join("");
+  const sources = [...new Set(s.src.map(d => d.who))];
+  const nq = s.src.reduce((a, d) => a + d.q.length, 0);
+  return `
+  <section class="world ${s.c}" id="${s.id}" aria-labelledby="t-${s.id}">
+    <div class="wrap">
+      <div class="w-head">
+        <span class="lab">${NUM[i]} / 04</span>
+        <span class="lab">Thread · ${esc(s.thread)}</span>
+        <span class="lab">Followed since ${esc(monthYear(s.since))} <span class="ill">(illustrative)</span></span>
+        <span class="lab">${s.knots} changes recorded <span class="ill">(illustrative)</span></span>
+        <span class="lab">${s.src.length} source${s.src.length > 1 ? "s" : ""}</span>
+      </div>
+      <div class="w-title">
+        <h2 id="t-${s.id}"><a href="${THREAD}#${s.id}">${esc(s.title)}</a></h2>
+        <div class="bignum" aria-hidden="true">${NUM[i]}</div>
+      </div>
+      <div class="w-body">
+        <div class="claim">
+          <div class="lab">What we think</div>
+          <p class="c">${sup(s.claim)}</p>
+          <p class="m">${sup(s.mech)}</p>
+        </div>
+        <div class="pair">${side(s, 0, SIDES[s.id][0])}${side(s, 1, SIDES[s.id][1])}</div>
+      </div>
+      <div class="quotes" id="q-${s.id}" aria-label="In their words">${src}</div>${nq > 2 ? `<button class="more" type="button" aria-controls="q-${s.id}">Show all ${nq} quotes</button>` : ""}
+      <div class="wirebox">
+        <div class="tag"><span class="lab">${wireSvg(40)}</span><span class="lab">Tripwire</span><b>Holding</b></div>
+        <p class="t"><span class="vh">This reading fails if: </span>${esc(s.trip.text)}</p>
+        <dl><dt>Watching</dt><dd>${esc(s.trip.watch)}</dd><dt>Latest reading</dt><dd>${esc(s.trip.latest[1])}</dd></dl>
+      </div>
+      <div class="follow"><a href="${THREAD}#${s.id}">Follow the thread <span aria-hidden="true">→</span></a><span>With ${esc(sources.join(", "))}</span></div>
+    </div>
+  </section>`;
+}
+
+function docs() {
+  return ED.unheard.map(u => `
+  <article class="doc">
+    <div class="inst">${pedMark(u.ped)}${esc(u.inst)}</div>
+    <div class="meta">${esc(u.kind)} · ${esc(u.id)}${u.date ? ` · ${esc(dLong(u.date))}` : ""}</div>
+    <h3><a href="${esc(safe(u.url))}" rel="noopener">${esc(u.title)}</a></h3>
+    <blockquote>“${esc(u.q)}”</blockquote>
+    <div class="ov" title="Similarity to the closest independent post we read, 0–1">Similarity ${u.overlap.toFixed(2)} <i><b style="width:${(u.overlap * 100).toFixed(0)}%"></b></i></div>
+  </article>`).join("");
+}
+
+function lines() {
+  return ED.lines.map((l, i) => `
+  <a class="line" href="${esc(safe(l.url))}" rel="noopener">
+    <span class="k">${i + 1}</span>
+    <blockquote>“${esc(l.q)}”</blockquote>
+    <span class="by"><b>${esc(l.who)}${l.by ? `, ${esc(l.by)}` : ""}</b>${esc(l.title)} · ${esc(dLong(l.date))}</span>
+  </a>`).join("");
+}
+
+function method() {
+  const m = ED.method;
+  return [[m.feeds, "feeds read"], [m.items, "items found"], [m.kept, "kept after filtering"], [m.drafted, "stories drafted"],
+          [m.challenged, "challenged by a critic"], [m.revised, "revised"], [m.drafted - m.spiked, "ran today"], [m.spiked, "spiked", "x"]]
+    .map(([n, t, c]) => `<li${c ? ` class="${c}"` : ""}><b>${n}</b><span>${t}</span></li>`).join("");
+}
+
+document.getElementById("ed").innerHTML = `<span>Edition <b>${esc(ED.no)}</b></span><span>${esc(ED.date)}</span>`;
+document.getElementById("openp").innerHTML = `${wireSvg(26)}Each story is a thread we follow for months, and each carries a <b>tripwire</b>: the evidence that would prove our reading wrong.`;
+document.getElementById("spectrum").innerHTML = spectrum();
+document.getElementById("worlds").innerHTML = ED.stories.map(world).join("");
+document.getElementById("docs").innerHTML = docs();
+document.getElementById("linelist").innerHTML = lines();
+document.getElementById("sp-t").textContent = ED.spiked.title;
+document.getElementById("sp-w").textContent = ED.spiked.why;
+document.getElementById("meth").innerHTML = method();
+applyName();
+document.querySelectorAll(".more").forEach(b => b.addEventListener("click", () => { document.getElementById(b.getAttribute("aria-controls")).classList.add("all"); }));
+</script>
+</body>
+</html>

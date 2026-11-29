@@ -1,0 +1,685 @@
+<title>Fathom Design Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&family=Gloock&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&family=Azeret+Mono:wght@400;500&family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Onest:wght@400..600&display=swap">
+<style>
+/* Layout: a thin switcher bar over three full-width "worlds". Each world owns its tokens, type and layout. */
+:root{
+  --shell-bg:#ffffff; --shell-fg:#1b1d24; --shell-mute:#62667a; --shell-line:#e6e7ee; --shell-on:#1b1d24; --shell-on-fg:#ffffff;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --shell-bg:#111319; --shell-fg:#e9eaf0; --shell-mute:#9a9eb2; --shell-line:#262a35; --shell-on:#e9eaf0; --shell-on-fg:#111319; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --shell-bg:#111319; --shell-fg:#e9eaf0; --shell-mute:#9a9eb2; --shell-line:#262a35; --shell-on:#e9eaf0; --shell-on-fg:#111319; color-scheme:dark}
+
+body{background:var(--shell-bg);color:var(--shell-fg);font:15px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ---------- shell ---------- */
+.shell{border-bottom:1px solid var(--shell-line);padding-block:18px 14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--shell-bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--shell-bg)}
+.shell .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.shell h1{font-size:13px;font-weight:600;margin:0;letter-spacing:.02em}
+.shell h1 span{color:var(--shell-mute);font-weight:400}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a,.themebtn{font:500 13px/1 system-ui,sans-serif;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--shell-line);color:var(--shell-fg);background:none;cursor:pointer}
+.tabs a[aria-current="page"]{background:var(--shell-on);color:var(--shell-on-fg);border-color:var(--shell-on)}
+.tabs a small{opacity:.6;margin-right:6px}
+.intro{padding-block:28px 8px}
+.intro p{max-width:68ch;margin:0 0 10px;color:var(--shell-mute)}
+.intro p strong{color:var(--shell-fg);font-weight:600}
+
+/* shared specimen scaffolding (structure only, every colour/face comes from the world) */
+.world{padding-block:40px 80px;background:var(--bg);color:var(--ink)}
+.world .wrap{display:grid;gap:56px}
+.brief{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.brief>*{min-width:0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw{display:grid;gap:6px;font:12px/1.3 var(--f-util)}
+.sw i{display:block;height:54px;border-radius:var(--sw-r,0)}
+.sw b{font-weight:500}
+.sw span{color:var(--mute)}
+.label{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.spec-h{margin:0 0 14px}
+.comp{display:grid;gap:14px}
+.comp>.label{border-top:1px solid var(--line);padding-top:10px}
+svg text{font-family:var(--f-util)}
+@media (max-width:820px){.brief{grid-template-columns:1fr}}
+
+/* =========================================================
+   A · CATALOGUE  — the curation as a collection
+   ========================================================= */
+.d-cat{
+  --bg:#ffffff; --ink:#15171c; --mute:#5d6170; --line:#e4e5ea;
+  --mint:#a7ebcd; --mint-ink:#0b7a55; --lilac:#d6c9ff; --lilac-ink:#5b3fd0;
+  --apricot:#ffd0a8; --apricot-ink:#b3541a; --sky:#b6ddff; --sky-ink:#1d64a8;
+  --field:var(--apricot); --field-ink:var(--apricot-ink);
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .d-cat{
+  --bg:#121419; --ink:#eef0f4; --mute:#9ba0b0; --line:#272b35;
+  --mint:#1f5a45; --mint-ink:#7fe3b8; --lilac:#3b2f72; --lilac-ink:#c3b2ff;
+  --apricot:#6a3a1c; --apricot-ink:#ffbf8a; --sky:#173f63; --sky-ink:#9fd0ff}}
+:root[data-theme="dark"] .d-cat{
+  --bg:#121419; --ink:#eef0f4; --mute:#9ba0b0; --line:#272b35;
+  --mint:#1f5a45; --mint-ink:#7fe3b8; --lilac:#3b2f72; --lilac-ink:#c3b2ff;
+  --apricot:#6a3a1c; --apricot-ink:#ffbf8a; --sky:#173f63; --sky-ink:#9fd0ff}
+.d-cat{font-family:var(--f-text)}
+.d-cat h2{font:600 clamp(34px,5vw,58px)/1 var(--f-disp);letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.d-cat .idea{font-size:18px;line-height:1.5;max-width:52ch;margin:0 0 12px}
+.d-cat .rule{font:13px/1.5 var(--f-util);color:var(--mute);max-width:60ch;margin:0}
+.d-cat .acc{font:500 12px/1 var(--f-util);letter-spacing:.04em}
+.cat-type{display:grid;gap:10px}
+.cat-type .t1{font:700 44px/1 var(--f-disp);letter-spacing:-.03em}
+.cat-type .t2{font:400 18px/1.5 var(--f-text)}
+.cat-type .t3{font:400 13px/1.4 var(--f-util);color:var(--mute)}
+/* the object: an item card is a sheet with a coloured accession tab at its corner, not a rounded card */
+.cat-item{display:grid;grid-template-columns:200px minmax(0,1fr);border-top:2px solid var(--ink)}
+.cat-item>*{min-width:0}
+.cat-tab{background:var(--field);color:var(--ink);padding:14px 16px 18px;display:grid;align-content:space-between;gap:28px;min-height:220px}
+.cat-tab .acc{color:var(--field-ink)}
+.cat-tab .big{font:300 68px/.9 var(--f-disp);letter-spacing:-.04em}
+.cat-tab .big small{font:500 14px var(--f-util);letter-spacing:0;margin-left:2px;vertical-align:top}
+.cat-tab .cap{font:12px/1.35 var(--f-util)}
+.cat-body{padding:16px 0 0 28px;display:grid;gap:12px;align-content:start}
+.cat-body .thread{display:flex;flex-wrap:wrap;gap:6px 14px;font:12px/1.3 var(--f-util);color:var(--mute)}
+.cat-body .thread b{color:var(--field-ink);font-weight:500}
+.cat-body h3{font:600 clamp(28px,3.4vw,40px)/1.05 var(--f-disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.cat-body p{font-size:17px;line-height:1.55;margin:0;max-width:62ch}
+sup.ref{font:500 10px var(--f-util);color:var(--field-ink);margin-left:1px}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+.cat-grid>*{min-width:0}
+.cat-quote blockquote{margin:0;font:500 clamp(24px,2.6vw,32px)/1.18 var(--f-disp);letter-spacing:-.015em;text-wrap:pretty}
+.cat-quote blockquote mark{background:var(--sky);color:inherit;padding:0 .08em}
+.cat-who{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.cat-grid>.comp{align-content:start}
+.cat-who .acc{color:var(--mute)}
+.cat-who a{font-weight:600;text-decoration:none}
+.cat-who a:hover{text-decoration:underline}
+.ped{display:inline-block;font:500 10px/1 var(--f-util);letter-spacing:.06em;padding:4px 6px;border:1px solid currentColor}
+.cat-reg{width:100%;border-collapse:collapse;font-size:15px}
+.cat-reg td{border-top:1px solid var(--line);padding:12px 10px 12px 0;vertical-align:baseline}
+.cat-reg td:first-child{font:12px var(--f-util);color:var(--mute);white-space:nowrap;width:1%}
+.cat-reg a{text-decoration:none;font-weight:600}
+.cat-reg a:hover{background:var(--mint)}
+.cat-reg .dom{display:block;font:12px var(--f-util);color:var(--mute);font-weight:400}
+.cat-reg .date{font:12px var(--f-util);color:var(--mute);white-space:nowrap;text-align:right}
+.cat-trip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border:1px solid var(--ink);padding:16px}
+.cat-trip .state{display:grid;gap:6px;justify-items:start}
+.cat-trip .state i{width:14px;height:14px;background:var(--mint-ink);display:block}
+.cat-trip p{margin:0;font-size:16px;line-height:1.5}
+.cat-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.cat-shelf>a{display:grid;gap:10px;align-content:start;padding:14px 16px 20px;text-decoration:none;border-right:1px solid var(--line)}
+.cat-shelf>a:last-child{border-right:0}
+.cat-shelf>a:hover{background:var(--c)}
+.cat-shelf .acc{color:var(--ci)}
+.cat-shelf .n{font:300 40px/1 var(--f-disp);letter-spacing:-.03em}
+.cat-shelf .n small{font:500 12px var(--f-util);letter-spacing:0}
+.cat-shelf h4{font:600 18px/1.15 var(--f-disp);margin:0;letter-spacing:-.01em}
+.cat-shelf span.m{font:12px/1.4 var(--f-util);color:var(--mute)}
+.cat-shelf .chip{width:100%;height:6px;background:var(--c)}
+@media (max-width:820px){
+  .cat-item{grid-template-columns:1fr}.cat-tab{min-height:0}.cat-body{padding-left:0}
+  .cat-grid{grid-template-columns:1fr}.cat-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-shelf>a:nth-child(2){border-right:0}.cat-shelf>a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* =========================================================
+   B · SOUNDING — organised by depth, not by date
+   ========================================================= */
+.d-snd{
+  --bg:#fbfdfe; --ink:#0f2233; --mute:#56697a; --line:#dde7ee;
+  --glass:#7fd8c8; --glass-ink:#0f7d6f; --coral:#ff907c; --coral-ink:#c4432d;
+  --sun:#ffd76e; --iris:#9eabff; --iris-ink:#3e4fd6;
+  --d1:#e4f6f3; --d2:#c6ece6; --d3:#a2ddd5; --d4:#7cc9c2; --d5:#58aeb0;
+  --f-disp:"Gloock",Georgia,serif;
+  --f-text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .d-snd{
+  --bg:#0b1824; --ink:#e6f1f5; --mute:#8ea4b4; --line:#1d3141;
+  --glass:#58c9b8; --glass-ink:#7fe6d6; --coral:#ff8f7b; --coral-ink:#ffab9b;
+  --sun:#f5c95a; --iris:#8796ff; --iris-ink:#b3bcff;
+  --d1:#10283a; --d2:#123346; --d3:#144052; --d4:#16505f; --d5:#19636e}}
+:root[data-theme="dark"] .d-snd{
+  --bg:#0b1824; --ink:#e6f1f5; --mute:#8ea4b4; --line:#1d3141;
+  --glass:#58c9b8; --glass-ink:#7fe6d6; --coral:#ff8f7b; --coral-ink:#ffab9b;
+  --sun:#f5c95a; --iris:#8796ff; --iris-ink:#b3bcff;
+  --d1:#10283a; --d2:#123346; --d3:#144052; --d4:#16505f; --d5:#19636e}
+.d-snd{font-family:var(--f-text)}
+.d-snd h2{font:400 clamp(40px,6vw,72px)/.95 var(--f-disp);margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.d-snd .idea{font-size:18px;line-height:1.55;max-width:52ch;margin:0 0 12px}
+.d-snd .rule{font:13px/1.55 var(--f-util);color:var(--mute);max-width:60ch;margin:0}
+.snd-type .t1{font:400 52px/1 var(--f-disp)}
+.snd-type .t2{font:400 18px/1.55 var(--f-text)}
+.snd-type .t3{font:12px/1.4 var(--f-util);color:var(--mute)}
+.snd-type{display:grid;gap:10px}
+/* a sounding numeral: whole part large, tenths set low and small, as on an Admiralty chart */
+.snum{font-family:var(--f-disp);font-weight:400;white-space:nowrap}
+.snum sub{font-size:.46em;vertical-align:-.05em;margin-left:.04em}
+/* the depth gauge: a fathom scale down the left edge, every section hangs from its depth */
+.snd-page{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 28px}
+.snd-page>*{min-width:0}
+.gauge{position:relative;border-right:1px solid var(--ink)}
+.gauge ol{list-style:none;margin:0;padding:0;position:sticky;top:90px;display:grid;gap:0}
+.gauge li{display:grid;justify-items:end;padding:0 12px 46px 0;position:relative;font:11px/1.2 var(--f-util);color:var(--mute)}
+.gauge li::after{content:"";position:absolute;right:-1px;top:6px;width:9px;border-top:1px solid var(--ink)}
+.gauge li b{font:400 22px/1 var(--f-disp);color:var(--ink)}
+.gauge li.on b{color:var(--coral-ink)}
+.gauge li.on::after{width:16px;border-top:2px solid var(--coral-ink)}
+.layer{display:grid;gap:22px;padding-bottom:44px}
+.layer+.layer{border-top:1px solid var(--line);padding-top:28px}
+.layer-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.layer-h .label{color:var(--glass-ink)}
+.snd-lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.snd-lead>*{min-width:0}
+.snd-lead h3{font:400 clamp(32px,4vw,48px)/1.03 var(--f-disp);margin:0 0 14px;text-wrap:balance}
+.snd-lead p{font-size:17px;line-height:1.6;margin:0 0 12px;max-width:60ch}
+.snd-lead .thread{font:12px/1.4 var(--f-util);color:var(--mute);margin-bottom:12px}
+.snd-lead .thread b{color:var(--glass-ink);font-weight:500}
+.snd-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.snd-big .snum{font-size:clamp(64px,8vw,104px);line-height:.85}
+.snd-big .from{font-size:clamp(30px,3vw,40px);color:var(--mute)}
+.snd-big .arrow{font:20px var(--f-util);color:var(--coral-ink)}
+.snd-cap{font:12px/1.45 var(--f-util);color:var(--mute);margin:8px 0 0}
+.snd-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.snd-row>*{min-width:0}
+.snd-quote{position:relative;padding-left:28px}
+.snd-quote::before{content:"";position:absolute;left:6px;top:8px;bottom:42px;border-left:1px solid var(--coral-ink)}
+.snd-quote::after{content:"";position:absolute;left:1px;bottom:30px;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.snd-quote blockquote{margin:0 0 16px;font:400 clamp(24px,2.5vw,31px)/1.2 var(--f-disp);text-wrap:pretty}
+.snd-quote cite{font:normal 13px/1.4 var(--f-text);display:block}
+.snd-quote cite b{font-weight:600}
+.snd-quote cite span{color:var(--mute);font:12px var(--f-util)}
+.voices{list-style:none;margin:0;padding:0;display:grid}
+.voices li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.voices .buoy{width:12px;height:12px;border-radius:50%;background:var(--b);align-self:center;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--b)}
+.voices a{font-weight:600;text-decoration:none;font-size:15px}
+.voices a:hover{color:var(--glass-ink)}
+.voices .t{grid-column:2;font-size:14px;color:var(--mute);font-style:italic}
+.voices .d{font:12px var(--f-util);color:var(--mute);white-space:nowrap}
+.snd-trip{display:grid;gap:10px}
+.snd-trip p{margin:0;font-size:16px;line-height:1.55}
+.snd-trip .meta{font:12px/1.5 var(--f-util);color:var(--mute)}
+.snd-unheard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.snd-unheard>*{min-width:0}
+.snd-unheard article{display:grid;gap:8px;align-content:start}
+.snd-unheard .src{font:12px var(--f-util);color:var(--iris-ink)}
+.snd-unheard p{margin:0;font-style:italic;font-size:16px;line-height:1.5}
+.snd-unheard .snum{font-size:44px;line-height:1;font-style:normal}
+@media (max-width:820px){
+  .snd-page{grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+  .gauge li{padding-right:6px}.gauge li span{display:none}.gauge li b{font-size:16px}
+  .snd-lead,.snd-row,.snd-unheard{grid-template-columns:1fr}}
+
+/* =========================================================
+   C · GLOSSED — the writers' words frame ours
+   ========================================================= */
+.d-gls{
+  --bg:#ffffff; --ink:#1a1a24; --mute:#5f6072; --line:#e7e6ef;
+  --cb:#cfe0ff; --cb-ink:#2856c9;     /* central banks & institutions */
+  --rs:#ffe3a3; --rs-ink:#9a6400;     /* research papers */
+  --ind:#ffd2e1; --ind-ink:#bf2f63;   /* independent writers */
+  --rubric:#4a4cf0;
+  --f-disp:"Brygada 1918",Georgia,serif;
+  --f-text:"Brygada 1918",Georgia,serif;
+  --f-util:"Onest","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .d-gls{
+  --bg:#15151d; --ink:#ecebf3; --mute:#a2a2b6; --line:#2a2a37;
+  --cb:#233a6e; --cb-ink:#a9c4ff; --rs:#5a4512; --rs-ink:#ffd27a; --ind:#5e2238; --ind-ink:#ff9fbf; --rubric:#9d9fff}}
+:root[data-theme="dark"] .d-gls{
+  --bg:#15151d; --ink:#ecebf3; --mute:#a2a2b6; --line:#2a2a37;
+  --cb:#233a6e; --cb-ink:#a9c4ff; --rs:#5a4512; --rs-ink:#ffd27a; --ind:#5e2238; --ind-ink:#ff9fbf; --rubric:#9d9fff}
+.d-gls{font-family:var(--f-text);font-variant-numeric:oldstyle-nums proportional-nums}
+.d-gls h2{font:500 clamp(38px,5.4vw,64px)/1 var(--f-disp);margin:0 0 16px;letter-spacing:-.015em;text-wrap:balance}
+.d-gls h2 em{font-weight:400}
+.d-gls .idea{font-size:19px;line-height:1.55;max-width:52ch;margin:0 0 12px}
+.d-gls .rule{font:13px/1.55 var(--f-util);color:var(--mute);max-width:60ch;margin:0}
+.gls-type{display:grid;gap:10px}
+.gls-type .t1{font:500 46px/1 var(--f-disp)}
+.gls-type .t2{font:italic 400 20px/1.5 var(--f-text)}
+.gls-type .t3{font:13px/1.4 var(--f-util);color:var(--mute)}
+/* their words carry a soft wash in their source's colour; ours never do */
+.w{background:linear-gradient(transparent 52%,var(--hl) 52%, var(--hl) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.w.cb{--hl:var(--cb)}.w.ind{--hl:var(--ind)}.w.rs{--hl:var(--rs)}
+.gls-leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:36px;border-top:1px solid var(--ink);padding-top:20px}
+.gls-leaf>*{min-width:0}
+.gls-margin{display:grid;gap:22px;align-content:start;font-size:15px;line-height:1.5}
+.gls-margin .side{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gls-margin figure{margin:0;display:grid;gap:6px}
+.gls-margin q{font-style:italic;quotes:none}
+.gls-margin figcaption{font:12px/1.4 var(--f-util);color:var(--mute)}
+.gls-margin figcaption b{color:var(--ink);font-weight:600}
+.gls-margin .n{font:600 11px var(--f-util);color:var(--rubric);margin-right:4px}
+.gls-centre .thread{font:12px/1.4 var(--f-util);color:var(--mute);margin-bottom:12px}
+.gls-centre .thread b{color:var(--rubric);font-weight:600}
+.gls-centre h3{font:500 clamp(30px,3.4vw,42px)/1.05 var(--f-disp);margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.gls-centre p{font-size:19px;line-height:1.6;margin:0 0 14px}
+.gls-centre sup{font:600 10px var(--f-util);color:var(--rubric)}
+.spark{display:inline-block;vertical-align:-2px;margin:0 2px}
+.gls-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.gls-row>*{min-width:0}
+.gls-quote{display:grid;gap:14px}
+.gls-quote blockquote{margin:0;font:italic 400 clamp(26px,3vw,38px)/1.22 var(--f-text);text-wrap:pretty;text-indent:-.42em}
+.byline{font:13px/1.4 var(--f-util)}
+.byline b{font-variant:small-caps;letter-spacing:.04em;font-weight:600;font-size:14px}
+.byline span{color:var(--mute)}
+.gls-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.gls-people>a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;text-decoration:none;align-items:start}
+.gls-people .ini{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--ci);display:grid;place-items:center;font:600 14px var(--f-util)}
+.gls-people b{font-weight:600;font-size:17px;line-height:1.2}
+.gls-people a:hover b{color:var(--rubric)}
+.gls-people span{font:12px/1.4 var(--f-util);color:var(--mute)}
+.gls-people i{font-size:14px;line-height:1.35}
+.gls-trip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:baseline}
+.gls-trip .if{font:italic 500 30px/1 var(--f-disp);color:var(--rubric)}
+.gls-trip p{margin:0;font-size:18px;line-height:1.55}
+.gls-trip .meta{grid-column:2;font:12px/1.5 var(--f-util);color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px var(--f-util);color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:20px;height:9px;background:var(--k);margin-right:6px;vertical-align:-1px}
+@media (max-width:900px){
+  .gls-leaf{grid-template-columns:1fr}.gls-centre{order:-1}
+  .gls-row,.gls-people{grid-template-columns:1fr}}
+
+/* ---------- verdict ---------- */
+.verdict{padding-block:36px 60px;border-top:1px solid var(--shell-line)}
+.verdict h2{font:600 20px/1.3 system-ui,sans-serif;margin:0 0 14px}
+.verdict ol{margin:0;padding-left:20px;max-width:72ch;display:grid;gap:10px;color:var(--shell-mute)}
+.verdict b{color:var(--shell-fg)}
+@media (prefers-reduced-motion:no-preference){
+  .world{animation:rise .35s ease-out both}
+  @keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="shell gut">
+  <div class="wrap">
+    <h1>Fathom <span>· three design directions · Edition 001 content</span></h1>
+    <nav class="tabs" aria-label="Directions">
+      <a href="#catalogue" data-k="catalogue"><small>A</small>Catalogue</a>
+      <a href="#sounding" data-k="sounding"><small>B</small>Sounding</a>
+      <a href="#glossed" data-k="glossed"><small>C</small>Glossed</a>
+      <button class="themebtn" id="theme" type="button">Theme: system</button>
+    </nav>
+  </div>
+</header>
+
+<div class="intro gut"><div class="wrap">
+  <p><strong>Same story, three worlds.</strong> Each direction is built on one idea that only Fathom has, and that idea decides the type, the colour, the numbers, the charts, the quotes and how pages are organised. All content is real Edition 001 material (verbatim quotes, real sources and dates). Switch directions above; the theme button shows each one's dark version.</p>
+</div></div>
+
+<!-- ================= A · CATALOGUE ================= -->
+<section class="world d-cat gut" id="w-catalogue" data-k="catalogue">
+<div class="wrap">
+  <div class="brief">
+    <div>
+      <div class="label spec-h">Direction A</div>
+      <h2>Catalogue</h2>
+      <p class="idea">Fathom is a collection, not a feed. Everything we keep is accessioned like an object in a museum: it gets a number, a shelf and a colour, and it never disappears.</p>
+      <p class="rule">Rule: every item carries an accession number (F·edition·item). Each thread owns one soft colour, used as a flat field in one place only: the tab that holds its number. Everything else is ink on white.</p>
+    </div>
+    <div class="comp">
+      <div class="label">Palette · one soft field + one deep ink per thread</div>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--apricot);box-shadow:inset 0 -10px var(--apricot-ink)"></i><b>India</b><span>apricot</span></div>
+        <div class="sw"><i style="background:var(--lilac);box-shadow:inset 0 -10px var(--lilac-ink)"></i><b>AI capex</b><span>lilac</span></div>
+        <div class="sw"><i style="background:var(--mint);box-shadow:inset 0 -10px var(--mint-ink)"></i><b>Model economics</b><span>mint</span></div>
+        <div class="sw"><i style="background:var(--sky);box-shadow:inset 0 -10px var(--sky-ink)"></i><b>US–China</b><span>sky</span></div>
+      </div>
+      <div class="label">Type</div>
+      <div class="cat-type">
+        <div class="t1">Funnel Display</div>
+        <div class="t2">Funnel Sans for reading. Plain, warm, a little odd in the curves.</div>
+        <div class="t3">Spline Sans Mono · numbers, dates, accession marks · 0123456789</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="label">A story, as an object</div>
+    <article class="cat-item">
+      <div class="cat-tab">
+        <span class="acc">F·001·01</span>
+        <div>
+          <div class="big">2.6<small>%</small></div>
+          <div class="cap">of Indians in extreme poverty, 2023. It was 47.5% in 1993.</div>
+        </div>
+      </div>
+      <div class="cat-body">
+        <div class="thread"><b>Thread: India’s development path</b><span>shelf since Mar 2026 (illustrative)</span><span>4 sources</span></div>
+        <h3>India’s ascent strains its central bank</h3>
+        <p>India has all but ended extreme poverty on a path that trails China’s by about fifteen years, while its central bank strains against the trilemma.<sup class="ref">1 2 3</sup></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="cat-grid">
+    <div class="comp">
+      <div class="label">Chart · columns at their real years, one scale</div>
+      <svg id="cat-chart" viewBox="0 0 520 260" role="img" aria-label="Extreme poverty in India: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023"></svg>
+      <div class="acc" style="color:var(--mute)">Source: Marginal Revolution, 27 Nov 2026, quoting the figures verbatim</div>
+    </div>
+    <div class="comp cat-quote">
+      <div class="label">Quote · their words, our accession</div>
+      <blockquote>“India now has the same GDP per capita China had in late 2009! India has lagged behind China but by <mark>only about 15 years</mark>”</blockquote>
+      <div class="cat-who"><span class="acc">F·001·01·Q2</span><a href="https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html">Marginal Revolution</a><span class="ped">IND</span><span style="color:var(--mute);font-size:13px">“India is on the Move” · 27 Nov 2026</span></div>
+    </div>
+  </div>
+
+  <div class="cat-grid">
+    <div class="comp">
+      <div class="label">Links · the register</div>
+      <table class="cat-reg">
+        <tr><td>Q1</td><td><a href="https://www.noahpinion.blog/p/india-is-quietly-doing-great">India is quietly doing great</a><span class="dom">Noahpinion · independent</span></td><td class="date">11 Nov</td></tr>
+        <tr><td>Q2</td><td><a href="https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html">India is on the Move</a><span class="dom">Marginal Revolution · independent</span></td><td class="date">27 Nov</td></tr>
+        <tr><td>Q3</td><td><a href="https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent">#365 Tunnel Boring Machines Aren’t Boring</a><span class="dom">Anticipating the Unintended · independent · India</span></td><td class="date">25 Oct</td></tr>
+        <tr><td>Q4</td><td><a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586">Economic Resilience, Thinner Buffers, Emerging Risks Globally</a><span class="dom">Reserve Bank of India · Dr. Poonam Gupta, Deputy Governor</span></td><td class="date">28 Oct</td></tr>
+      </table>
+    </div>
+    <div class="comp">
+      <div class="label">Tripwire · what would prove us wrong</div>
+      <div class="cat-trip">
+        <div class="state"><i></i><span class="acc">HOLDING</span></div>
+        <div>
+          <p>If the next official estimate shows extreme poverty rising again, or the rupee steadies without further heavy dollar sales by the RBI, this reading fails.</p>
+          <p class="acc" style="color:var(--mute);margin-top:10px;line-height:1.5">Watching: official poverty estimates; RBI foreign-exchange intervention data</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="label">Organisation · today’s shelf (one tab of colour per thread)</div>
+    <div class="cat-shelf">
+      <a href="#catalogue" style="--c:var(--apricot);--ci:var(--apricot-ink)"><span class="chip"></span><span class="acc">F·001·01</span><span class="n">2.6<small>%</small></span><h4>India’s ascent strains its central bank</h4><span class="m">India’s development path · 4 sources</span></a>
+      <a href="#catalogue" style="--c:var(--lilac);--ci:var(--lilac-ink)"><span class="chip"></span><span class="acc">F·001·02</span><span class="n">+118<small>%</small></span><h4>A trillion-dollar build-out waits on productivity</h4><span class="m">The AI capex cycle · 4 sources</span></a>
+      <a href="#catalogue" style="--c:var(--mint);--ci:var(--mint-ink)"><span class="chip"></span><span class="acc">F·001·03</span><span class="n">40–50<small>%</small></span><h4>Foundation models drift toward commodity</h4><span class="m">The economics of models</span></a>
+      <a href="#catalogue" style="--c:var(--sky);--ci:var(--sky-ink)"><span class="chip"></span><span class="acc">F·001·04</span><span class="n">4</span><h4>American data quietly trains Chinese labs</h4><span class="m">US–China AI transfer · named vendors</span></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= B · SOUNDING ================= -->
+<section class="world d-snd gut" id="w-sounding" data-k="sounding" hidden>
+<div class="wrap">
+  <div class="brief">
+    <div>
+      <div class="label spec-h" style="color:var(--glass-ink)">Direction B</div>
+      <h2>Sounding</h2>
+      <p class="idea">A fathom is a measure of depth. The site is organised the same way: today’s surface at the top, threads a little deeper, primary papers deeper still, the archive at the bottom. You always know how deep you are.</p>
+      <p class="rule">Rule: a fathom scale runs down the left edge of every page. Numbers are set like the soundings on a sea chart, tenths small and low (47₅ means 47.5). Sea-glass colours; the deeper the band, the deeper the tint.</p>
+    </div>
+    <div class="comp">
+      <div class="label">Palette · sea glass on clear water</div>
+      <div class="swatches" style="--sw-r:50% 50% 4px 4px">
+        <div class="sw"><i style="background:var(--glass)"></i><b>Sea glass</b><span>threads, links</span></div>
+        <div class="sw"><i style="background:var(--coral)"></i><b>Coral</b><span>today, the lead line</span></div>
+        <div class="sw"><i style="background:var(--iris)"></i><b>Iris</b><span>primary papers</span></div>
+        <div class="sw"><i style="background:var(--sun)"></i><b>Sun</b><span>strained wires</span></div>
+      </div>
+      <div class="sw" style="grid-template-columns:repeat(5,1fr);gap:0"><i style="background:var(--d1);border-radius:0"></i><i style="background:var(--d2);border-radius:0"></i><i style="background:var(--d3);border-radius:0"></i><i style="background:var(--d4);border-radius:0"></i><i style="background:var(--d5);border-radius:0"></i></div>
+      <div class="label">Type</div>
+      <div class="snd-type">
+        <div class="t1">Gloock <span class="snum">47<sub>5</sub></span></div>
+        <div class="t2">Hanken Grotesk for reading: open, clear, unfussy.</div>
+        <div class="t3">Azeret Mono · scales, dates, sources</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="snd-page">
+    <aside class="gauge" aria-label="Depth">
+      <ol>
+        <li class="on"><b>0</b><span>Surface · today</span></li>
+        <li><b>10</b><span>Threads</span></li>
+        <li><b>100</b><span>Unheard papers</span></li>
+        <li><b>1000</b><span>The archive</span></li>
+      </ol>
+    </aside>
+    <div>
+      <section class="layer">
+        <div class="layer-h"><span class="label">0 fathoms · the surface · Saturday 28 November 2026</span></div>
+        <div class="snd-lead">
+          <div>
+            <div class="thread"><b>India’s development path</b> · followed since Mar 2026 (illustrative)</div>
+            <h3>India’s ascent strains its central bank</h3>
+            <p>India has all but ended extreme poverty on a path that trails China’s by about fifteen years, while its central bank strains against the trilemma.</p>
+            <p style="color:var(--mute);font-size:15px">The RBI has sold around $192 billion across FY25 and FY26 to hold the rupee, and is seen as serving no single objective well.</p>
+          </div>
+          <div>
+            <div class="snd-big" aria-label="Extreme poverty fell from 47.5% to 2.6%">
+              <span class="snum from">47<sub>5</sub></span><span class="arrow">→</span><span class="snum">2<sub>6</sub></span>
+            </div>
+            <p class="snd-cap">Per cent of Indians in extreme poverty, 1993 → 2023. Marginal Revolution, 27 Nov 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer">
+        <div class="layer-h"><span class="label">10 fathoms · the thread</span></div>
+        <div class="snd-row">
+          <div class="comp">
+            <div class="label">Chart · a depth profile: rising toward the surface</div>
+            <svg id="snd-chart" viewBox="0 0 520 300" role="img" aria-label="Extreme poverty drawn as depth: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023, rising toward zero"></svg>
+          </div>
+          <div class="snd-quote">
+            <div class="label" style="margin-bottom:12px">Quote · a lead line drops to its source</div>
+            <blockquote>“India now has the same GDP per capita China had in late 2009! India has lagged behind China but by only about 15 years”</blockquote>
+            <cite><b>Marginal Revolution</b>, “India is on the Move”<br><span>independent · 27 Nov 2026</span></cite>
+          </div>
+        </div>
+        <div class="snd-row">
+          <div class="comp">
+            <div class="label">People · voices, by kind of source</div>
+            <ul class="voices">
+              <li style="--b:var(--iris)"><i class="buoy"></i><a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586">Reserve Bank of India</a><span class="d">28 Oct</span><span class="t">Dr. Poonam Gupta, Deputy Governor · central bank · India</span></li>
+              <li style="--b:var(--glass)"><i class="buoy"></i><a href="https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent">Anticipating the Unintended</a><span class="d">25 Oct</span><span class="t">independent writer · India</span></li>
+              <li style="--b:var(--glass)"><i class="buoy"></i><a href="https://www.noahpinion.blog/p/india-is-quietly-doing-great">Noahpinion</a><span class="d">11 Nov</span><span class="t">independent writer · elsewhere</span></li>
+              <li style="--b:var(--glass)"><i class="buoy"></i><a href="https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html">Marginal Revolution</a><span class="d">27 Nov</span><span class="t">independent writer · elsewhere</span></li>
+            </ul>
+          </div>
+          <div class="comp snd-trip">
+            <div class="label">Tripwire · holding</div>
+            <svg viewBox="0 0 400 46" role="img" aria-label="Wire drawn taut between two posts: holding">
+              <line x1="10" y1="8" x2="10" y2="42" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="390" y1="8" x2="390" y2="42" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="10" y1="14" x2="390" y2="14" stroke="var(--glass-ink)" stroke-width="2"/>
+              <text x="200" y="38" text-anchor="middle" font-size="11" fill="var(--mute)">taut · set 28 Nov 2026</text>
+            </svg>
+            <p>If the next official estimate shows extreme poverty rising again, or the rupee steadies without further heavy dollar sales by the RBI, this reading fails.</p>
+            <div class="meta">Watching: official poverty estimates; RBI foreign-exchange intervention data</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer">
+        <div class="layer-h"><span class="label" style="color:var(--iris-ink)">100 fathoms · unheard: primary research, barely covered</span></div>
+        <div class="snd-unheard">
+          <article><span class="src">RBI · speech · 28 Oct 2026</span><span class="snum">7<sub>0</sub></span><p>“the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent.”</p></article>
+          <article><span class="src">IMF WEO via RBI · Oct 2026</span><span class="snum">3<sub>1</sub></span><p>“projects the global economy to grow at 3.1 per cent in 2026 and 3.4 per cent in 2027.”</p></article>
+          <article><span class="src">Anticipating the Unintended</span><span class="snum">$192<sub>bn</sub></span><p>“We have sold dollars worth around $192 billion across FY25 and FY26 to maintain the currency at a preferred level.”</p></article>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= C · GLOSSED ================= -->
+<section class="world d-gls gut" id="w-glossed" data-k="glossed" hidden>
+<div class="wrap">
+  <div class="brief">
+    <div>
+      <div class="label spec-h">Direction C</div>
+      <h2>Glossed, <em>in colour</em></h2>
+      <p class="idea">The medieval glossed page, rebuilt bright. Our short claim sits in the centre; the writers’ own words frame it in the margins. Colour tells you whose words you are reading.</p>
+      <p class="rule">Rule: italic is always their words, roman is always ours. Their words carry a soft wash in the colour of their kind of source (blue institutions, pink independents, gold research). Our words never carry colour. Numbers sit inside sentences, with a word-sized chart beside them.</p>
+    </div>
+    <div class="comp">
+      <div class="label">Palette · colour means provenance</div>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--cb)"></i><b>Institutions</b><span>central banks</span></div>
+        <div class="sw"><i style="background:var(--ind)"></i><b>Independents</b><span>writers</span></div>
+        <div class="sw"><i style="background:var(--rs)"></i><b>Research</b><span>working papers</span></div>
+        <div class="sw"><i style="background:var(--rubric)"></i><b>Rubric</b><span>our marks only</span></div>
+      </div>
+      <div class="label">Type</div>
+      <div class="gls-type">
+        <div class="t1">Brygada 1918</div>
+        <div class="t2">Its italic is for their words, and only theirs.</div>
+        <div class="t3">Onest · bylines, dates and labels</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp">
+    <div class="label">A leaf · institutions on the left, independents on the right</div>
+    <article class="gls-leaf">
+      <aside class="gls-margin">
+        <div class="side">Institutions</div>
+        <figure>
+          <div><span class="n">4</span><q><span class="w cb">Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent.</span></q></div>
+          <figcaption><b>Reserve Bank of India</b> · Dr. Poonam Gupta, Deputy Governor · 28 Oct</figcaption>
+        </figure>
+        <figure>
+          <div><span class="n">4</span><q><span class="w cb">projects the global economy to grow at 3.1 per cent in 2026</span></q></div>
+          <figcaption><b>Reserve Bank of India</b>, quoting the IMF</figcaption>
+        </figure>
+      </aside>
+      <div class="gls-centre">
+        <div class="thread"><b>India’s development path</b> · Today / History</div>
+        <h3>India’s ascent strains its central bank</h3>
+        <p>India has all but ended extreme poverty, from 47.5% in 1993 to 2.6% in 2023 <svg class="spark" id="gls-spark" width="46" height="16" viewBox="0 0 46 16" role="img" aria-label="falling line"></svg><sup>2</sup>, on a path that trails China’s by about fifteen years.</p>
+        <p>Its central bank strains against the trilemma: it has sold around $192 billion to hold the rupee<sup>3</sup>, and growth is still projected at 7.0% against 3.1% for the world <svg class="spark" id="gls-bars" width="34" height="16" viewBox="0 0 34 16" role="img" aria-label="7.0 against 3.1"></svg><sup>4</sup>.</p>
+      </div>
+      <aside class="gls-margin">
+        <div class="side">Independent writers</div>
+        <figure>
+          <div><span class="n">2</span><q><span class="w ind">Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023</span></q></div>
+          <figcaption><b>Marginal Revolution</b> · 27 Nov</figcaption>
+        </figure>
+        <figure>
+          <div><span class="n">3</span><q><span class="w ind">The central bank is seen as inconsistent in its stance and commitments while no one policy objective has been served well.</span></q></div>
+          <figcaption><b>Anticipating the Unintended</b> · India · 25 Oct</figcaption>
+        </figure>
+      </aside>
+    </article>
+    <div class="key"><span style="--k:var(--cb)">institution</span><span style="--k:var(--ind)">independent writer</span><span style="--k:var(--rs)">research paper</span><span style="--k:transparent">roman, no colour: Fathom</span></div>
+  </div>
+
+  <div class="gls-row">
+    <div class="comp">
+      <div class="label">Chart · a slope, labelled at its ends, no grid</div>
+      <svg id="gls-chart" viewBox="0 0 520 260" role="img" aria-label="Slope: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023"></svg>
+      <div class="byline"><span>Drawn only from the words in quote 2, Marginal Revolution</span></div>
+    </div>
+    <div class="comp gls-quote">
+      <div class="label">Quote · set large, hung into the margin</div>
+      <blockquote>“<span class="w ind">India now has the same GDP per capita China had in late 2009!</span> India has lagged behind China but by only about 15 years”</blockquote>
+      <div class="byline"><b>Marginal Revolution</b> <span>· independent · “India is on the Move” · 27 Nov 2026</span></div>
+    </div>
+  </div>
+
+  <div class="gls-row">
+    <div class="comp">
+      <div class="label">People and links · each voice, coloured by kind</div>
+      <div class="gls-people">
+        <a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586" style="--c:var(--cb);--ci:var(--cb-ink)"><span class="ini">RBI</span><b>Reserve Bank of India</b><span>Dr. Poonam Gupta · 28 Oct</span><i>Economic Resilience, Thinner Buffers, Emerging Risks Globally</i></a>
+        <a href="https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html" style="--c:var(--ind);--ci:var(--ind-ink)"><span class="ini">MR</span><b>Marginal Revolution</b><span>independent · 27 Nov</span><i>India is on the Move</i></a>
+        <a href="https://www.noahpinion.blog/p/india-is-quietly-doing-great" style="--c:var(--ind);--ci:var(--ind-ink)"><span class="ini">NP</span><b>Noahpinion</b><span>independent · 11 Nov</span><i>India is quietly doing great</i></a>
+        <a href="https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent" style="--c:var(--ind);--ci:var(--ind-ink)"><span class="ini">AU</span><b>Anticipating the Unintended</b><span>independent · India · 25 Oct</span><i>#365 Tunnel Boring Machines Aren’t Boring</i></a>
+      </div>
+    </div>
+    <div class="comp">
+      <div class="label">Tripwire · a condition, in our voice</div>
+      <div class="gls-trip">
+        <span class="if">If</span>
+        <p>the next official estimate shows extreme poverty rising again, or the rupee steadies without further heavy dollar sales by the RBI, this reading fails.</p>
+        <span class="meta">Holding · set 28 Nov 2026 · watching official poverty estimates and RBI intervention data</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="verdict gut"><div class="wrap">
+  <h2>How they differ</h2>
+  <ol>
+    <li><b>Catalogue</b> is the most rational and the most scalable. It makes Fathom feel like a collection you can browse for years. Risk: it can turn cool and systematic if the colour tabs are underused.</li>
+    <li><b>Sounding</b> has the strongest identity and the name built in. The depth scale is a navigation system, not decoration. Risk: the metaphor must stay a quiet scale at the edge, never waves or blue gradients.</li>
+    <li><b>Glossed, in colour</b> is the most literary and the most honest about sources: you can see at a glance whose words are whose. It is the glossed-page idea from the earlier rounds, rebuilt with new type and colour. Risk: three-column leaves need care on phones.</li>
+  </ol>
+</div></section>
+
+<script>
+(function(){
+  var P=[[1993,47.5],[2011,27.1],[2023,2.6]];
+  var NS="http://www.w3.org/2000/svg";
+  function el(svg,tag,a,txt){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+  function x(yr,x0,x1){return x0+(yr-1990)/(2026-1990)*(x1-x0)}
+
+  /* A: columns at their real years, 0–50 scale */
+  var s=document.getElementById("cat-chart"),L=50,R=500,T=30,B=220,h=function(v){return B-(v/50)*(B-T)};
+  [0,25,50].forEach(function(v){el(s,"line",{x1:L,x2:R,y1:h(v),y2:h(v),stroke:"var(--line)","stroke-width":1});el(s,"text",{x:L-8,y:h(v)+4,"text-anchor":"end","font-size":11,fill:"var(--mute)"},v+"%")});
+  P.forEach(function(p){var cx=x(p[0],L,R),w=46;
+    el(s,"rect",{x:cx-w/2,y:h(p[1]),width:w,height:B-h(p[1]),fill:"var(--apricot)"});
+    el(s,"rect",{x:cx-w/2,y:h(p[1]),width:w,height:3,fill:"var(--apricot-ink)"});
+    el(s,"text",{x:cx,y:h(p[1])-8,"text-anchor":"middle","font-size":13,"font-weight":500,fill:"var(--ink)"},p[1]+"%");
+    el(s,"text",{x:cx,y:B+18,"text-anchor":"middle","font-size":11,fill:"var(--mute)"},p[0]);});
+  el(s,"line",{x1:L,x2:R,y1:B,y2:B,stroke:"var(--ink)","stroke-width":1.5});
+
+  /* B: depth profile. 0% is the surface at top; deeper means more poverty. Bands every 10 points. */
+  s=document.getElementById("snd-chart");L=56;R=500;T=24;B=274;
+  var d=function(v){return T+(v/50)*(B-T)};
+  for(var i=0;i<5;i++){el(s,"rect",{x:L,y:d(i*10),width:R-L,height:d(10)-d(0),fill:"var(--d"+(i+1)+")"})}
+  [0,10,20,30,40,50].forEach(function(v){el(s,"text",{x:L-8,y:d(v)+4,"text-anchor":"end","font-size":11,fill:"var(--mute)"},v===0?"0 surface":v)});
+  el(s,"line",{x1:L,x2:R,y1:d(0),y2:d(0),stroke:"var(--ink)","stroke-width":1.5});
+  var pts=P.map(function(p){return [x(p[0],L,R),d(p[1])]});
+  el(s,"polyline",{points:pts.map(function(q){return q.join(",")}).join(" "),fill:"none",stroke:"var(--coral-ink)","stroke-width":2.2,"stroke-linejoin":"round"});
+  P.forEach(function(p,j){var q=pts[j],parts=String(p[1]).split(".");
+    el(s,"line",{x1:q[0],x2:q[0],y1:d(0),y2:q[1],stroke:"var(--ink)","stroke-width":1,"stroke-dasharray":"2 3",opacity:.5});
+    el(s,"circle",{cx:q[0],cy:q[1],r:5,fill:"var(--coral)",stroke:"var(--bg)","stroke-width":2});
+    var t=el(s,"text",{x:q[0]+(j===2?-10:10),y:q[1]+(j===2?20:6),"text-anchor":j===2?"end":"start",fill:"var(--ink)","font-family":"Gloock, Georgia, serif","font-size":22});
+    var a=document.createElementNS(NS,"tspan");a.textContent=parts[0];t.appendChild(a);
+    var b=document.createElementNS(NS,"tspan");b.setAttribute("font-size",11);b.setAttribute("dy",4);b.textContent=parts[1];t.appendChild(b);
+    el(s,"text",{x:q[0],y:d(0)-8,"text-anchor":"middle","font-size":11,fill:"var(--mute)"},p[0]);});
+
+  /* C: slopegraph with end labels */
+  s=document.getElementById("gls-chart");L=80;R=440;T=30;B=230;h=function(v){return B-(v/50)*(B-T)};
+  var g=P.map(function(p){return [x(p[0],L,R),h(p[1])]});
+  el(s,"polyline",{points:g.map(function(q){return q.join(",")}).join(" "),fill:"none",stroke:"var(--ind-ink)","stroke-width":2.5,"stroke-linejoin":"round"});
+  P.forEach(function(p,j){var q=g[j];
+    el(s,"circle",{cx:q[0],cy:q[1],r:4.5,fill:"var(--ind-ink)"});
+    el(s,"text",{x:q[0]+(j===0?-12:12),y:q[1]+(j===1?-8:5),"text-anchor":j===0?"end":"start","font-size":18,fill:"var(--ink)","font-family":"Brygada 1918, Georgia, serif"},p[1]+"%");
+    el(s,"text",{x:q[0],y:B+24,"text-anchor":"middle","font-size":12,fill:"var(--mute)"},p[0]);});
+  el(s,"line",{x1:L-40,x2:R+50,y1:B,y2:B,stroke:"var(--line)","stroke-width":1});
+
+  /* C: word-sized graphics */
+  s=document.getElementById("gls-spark");var sp=P.map(function(p){return [2+(p[0]-1993)/30*42, 2+(1-p[1]/50)*12]});
+  el(s,"polyline",{points:sp.map(function(q){return q.join(",")}).join(" "),fill:"none",stroke:"var(--ind-ink)","stroke-width":1.6});
+  el(s,"circle",{cx:sp[2][0],cy:sp[2][1],r:2,fill:"var(--ind-ink)"});
+  s=document.getElementById("gls-bars");
+  el(s,"rect",{x:3,y:16-14,width:11,height:14,fill:"var(--cb-ink)"});
+  el(s,"rect",{x:18,y:16-14*3.1/7,width:11,height:14*3.1/7,fill:"var(--cb)"});
+
+  /* direction switching on the hash */
+  var keys=["catalogue","sounding","glossed"];
+  function show(){var k=location.hash.slice(1);if(keys.indexOf(k)<0)k="catalogue";
+    document.querySelectorAll(".world").forEach(function(w){w.hidden=w.dataset.k!==k});
+    document.querySelectorAll(".tabs a").forEach(function(a){a.toggleAttribute("aria-current",a.dataset.k===k);if(a.dataset.k===k)a.setAttribute("aria-current","page")});}
+  window.addEventListener("hashchange",function(){show();window.scrollTo(0,0)});show();
+
+  /* theme: system → light → dark */
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;
+    if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);
+    btn.textContent="Theme: "+modes[m];});
+})();
+</script>

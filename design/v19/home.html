@@ -1,0 +1,514 @@
+<title>Fathom</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* The front door: Drawer 001 opened. Same desk, paper, index tabs, margin column, spacing (4px steps) and type
+   scale as the object page and the case file. Order: who we are and today's sentence → the drawer (four specimen
+   cards) → the wires (the one inked block) → doors into the other rooms, each a live miniature → rare items →
+   opening lines → colophon. No feed, no hero image: the collection itself is the front. */
+:root{
+  --desk:#f2f3f6; --paper:#ffffff; --ink:#15171c; --ink2:#33363f; --mute:#5b5f6e; --faint:#9a9daa; --line:#e6e7ec; --edge:#d9dbe2; --rule:#15171c; --lit:#f6f7fa;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#b87900; --bad:#d23a2a;
+  --p-bg:#15171c; --p-ink:#eef0f4; --p-mute:#a3a7b6; --p-line:#2c303b; --p-ok:#5fd6a3; --p-warn:#f2b84b; --p-acc:#ffb889;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+  --margin:168px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#0b0d11; --paper:#14171d; --ink:#eceef3; --ink2:#c9ccd6; --mute:#a0a4b4; --faint:#6b6f7e; --line:#252933; --edge:#2b303b; --rule:#eceef3; --lit:#1b1f27;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --p-bg:#1c2029; --p-line:#323744; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0b0d11; --paper:#14171d; --ink:#eceef3; --ink2:#c9ccd6; --mute:#a0a4b4; --faint:#6b6f7e; --line:#252933; --edge:#2b303b; --rule:#eceef3; --lit:#1b1f27;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --p-bg:#1c2029; --p-line:#323744; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--desk);color:var(--ink);font:400 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;margin:0;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4,p,ol,ul,dl,dd,blockquote,figure,figcaption{margin:0}
+ol,ul{padding:0;list-style:none}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1360px;margin:0 auto}
+.lab{font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mono{font:400 12px/16px var(--f-util);color:var(--mute)}
+.acc{font:500 12px/16px var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.illus{display:inline-block;font:500 10px/14px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:1px 6px;white-space:nowrap;vertical-align:2px;font-style:normal}
+.w{font-style:italic;background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px .2em}
+.inst{--hl:var(--w-inst);--hi:var(--w-inst-ink)}.res{--hl:var(--w-res);--hi:var(--w-res-ink)}.ind{--hl:var(--w-ind);--hi:var(--w-ind-ink)}
+.g{font-style:normal;font-family:var(--f-util);color:var(--hi)}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.num{font:300 64px/1 var(--f-disp);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.num .u{font:400 .34em/1 var(--f-text);letter-spacing:0;color:var(--mute);margin-left:.1em}
+.num .pre{font:400 .4em/1 var(--f-text);letter-spacing:0;color:var(--mute);vertical-align:.95em;margin-right:.06em}
+.state{display:inline-flex;gap:var(--s2);align-items:center;font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:var(--ok)}
+.state i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+.state.warn{color:var(--warn)}
+.btn{font:500 12px/16px var(--f-util);background:transparent;border:1px solid var(--edge);color:var(--ink);padding:var(--s2) var(--s3);cursor:pointer;text-decoration:none;border-radius:2px}
+.btn:hover{border-color:var(--ink)}
+.go{font:500 12px/16px var(--f-util);text-decoration:none;display:inline-flex;gap:var(--s2);align-items:center;white-space:nowrap}
+.go::after{content:"→";transition:transform .2s}
+a:hover .go::after,.go:hover::after{transform:translateX(3px)}
+
+/* masthead */
+.mast{padding-block:var(--s5)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5)}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center;font-size:14px}
+.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+
+/* paper and index tabs, as in the case file */
+.file{display:grid;grid-template-columns:minmax(0,1fr) 156px;align-items:start;padding-bottom:var(--s9)}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--edge);padding:var(--s8) var(--s8) var(--s9);position:relative;z-index:1}
+.sheets{display:grid;gap:var(--s10)}
+.binder{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--s5));display:grid;gap:var(--s1);padding-top:var(--s8)}
+.tab{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px var(--s2);text-decoration:none;color:var(--ink);background:var(--t);border:1px solid var(--edge);border-left:0;border-radius:0 6px 6px 0;padding:var(--s3);margin-right:var(--s3);transition:margin .18s ease,background .18s ease}
+.tab b{font:500 11px/16px var(--f-util);color:var(--in-ink)}
+.tab span{font:500 14px/16px var(--f-text)}
+.tab:hover{margin-right:0}
+.tab[aria-current="true"]{background:var(--paper);margin-left:-1px;margin-right:0;z-index:2}
+.tab[aria-current="true"]::before{content:"";position:absolute;left:0;top:var(--s3);bottom:var(--s3);width:2px;background:var(--in-ink)}
+.sheet{scroll-margin-top:var(--s6);min-width:0}
+.sheet-h{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s2) var(--s7);border-top:1px solid var(--rule);padding-top:var(--s4);margin-bottom:var(--s7)}
+.sheet-h .no{font:300 40px/1 var(--f-disp);letter-spacing:-.03em;color:var(--faint);font-variant-numeric:tabular-nums}
+.sheet-h h2{font:600 40px/48px var(--f-disp);letter-spacing:-.025em}
+.sheet-h h2 small{font:400 14px/1 var(--f-util);letter-spacing:0;color:var(--mute);margin-left:var(--s3);vertical-align:.5em}
+.sheet-h p{grid-column:2;color:var(--mute);max-width:62ch;margin-top:var(--s2)}
+
+/* 01 · today */
+.front{display:grid;gap:var(--s8)}
+.dateline{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:var(--s3)}
+.dateline .mono b{color:var(--ink);font-weight:500}
+.ident{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s3) var(--s7)}
+.ident h1{font:500 clamp(30px,3.3vw,44px)/1.14 var(--f-disp);letter-spacing:-.022em;max-width:28ch;text-wrap:pretty}
+.ident h1 .w{font-style:normal;padding:0 .12em}
+.ident h1 em{font-style:normal;border-bottom:2px solid var(--ink)}
+.creed{grid-column:2;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5);font:400 12px/16px var(--f-util);color:var(--mute)}
+.creed li{display:inline-flex;gap:var(--s2);align-items:center}
+.creed .g{font-size:11px}
+.sentence{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s3) var(--s7)}
+.sentence p{font:600 clamp(34px,4.1vw,58px)/1.08 var(--f-disp);letter-spacing:-.035em;text-wrap:pretty;max-width:22em}
+.sentence a{text-decoration:none;background:linear-gradient(var(--c),var(--c)) no-repeat 0 92%/100% .16em;transition:background-size .25s}
+.sentence a:hover{background-size:100% .9em}
+.sentence sup{font:500 11px/1 var(--f-util);letter-spacing:.02em;color:var(--ci);vertical-align:1.6em;margin-left:.2em;white-space:nowrap}
+.sentence .nb{white-space:nowrap}
+.sentence .sep{color:var(--faint);font-weight:300}
+
+/* 02 · the drawer: specimen cards */
+.drawer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s6);padding-top:var(--s5)}
+.spec{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;border:1px solid var(--edge);background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.spec:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 12px 28px -18px rgba(21,23,28,.35)}
+.spec .tabt{position:absolute;left:-1px;top:-29px;height:28px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3);background:var(--c);color:var(--ci);font:500 12px/1 var(--f-util);letter-spacing:.03em;border-radius:5px 5px 0 0}
+.spec .tabt b{font-weight:500;color:var(--ink)}
+.spec .hd{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) var(--s5) 0}
+.spec .fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:end;padding:var(--s5) var(--s5) var(--s4);border-bottom:1px solid var(--line)}
+.spec .fig .num{font-size:88px;line-height:.86}
+.spec .fig .cap{font-size:14px;line-height:20px;color:var(--mute);max-width:24ch;padding-bottom:6px}
+.spec .bd{display:grid;gap:var(--s4);padding:var(--s5);align-content:start}
+.spec h3{font:600 26px/32px var(--f-disp);letter-spacing:-.018em;text-wrap:balance}
+.spec blockquote{font-size:15px;line-height:24px}
+.spec cite{display:block;font:normal 12px/16px var(--f-util);color:var(--mute);margin-top:var(--s2)}
+.spec .ft{display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5);border-top:1px solid var(--line);font:400 12px/16px var(--f-util);color:var(--mute)}
+.spec .ft .gl{display:inline-flex;gap:3px;margin-left:var(--s2)}
+.spec .ft .go{color:var(--ink)}
+.spec::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+
+/* 03 · the wires: the one inked block */
+.wires{border:1px solid var(--p-line);background:var(--p-bg);color:var(--p-ink);padding:var(--s7);margin-inline:calc(var(--s8) * -1);--mute:var(--p-mute);--line:var(--p-line)}
+.wires .top2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s7);align-items:end;border-bottom:1px solid var(--p-line);padding-bottom:var(--s6)}
+.wires h2{font:600 48px/52px var(--f-disp);letter-spacing:-.03em}
+.wires .sub{color:var(--p-mute);margin-top:var(--s2);max-width:56ch}
+.readout{display:flex;gap:var(--s6)}
+.readout div{display:grid;gap:var(--s1);justify-items:end}
+.readout .num{font-size:56px}
+.readout .lab{color:var(--p-mute)}
+.readout .warn .num{color:var(--p-warn)}
+.wl{display:grid}
+.wl>li{display:grid;grid-template-columns:120px minmax(0,1fr) 260px;gap:var(--s3) var(--s6);padding:var(--s5) 0;border-bottom:1px solid var(--p-line);align-items:start}
+.wl>li:last-child{border-bottom:0}
+.wl .lamp{display:inline-flex;gap:var(--s2);align-items:center;font:500 11px/20px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--p-ok)}
+.wl .lamp i{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent)}
+.wl .lamp.warn{color:var(--p-warn)}
+.wl .acc{display:block;color:var(--p-mute);margin-top:var(--s2)}
+.wl h3{font:500 20px/28px var(--f-disp);letter-spacing:-.01em;text-wrap:pretty}
+.wl .meta{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--s1) var(--s3);margin-top:var(--s3);font-size:14px;line-height:22px;color:var(--p-mute)}
+.wl .meta dt{font:500 11px/22px var(--f-util);letter-spacing:.09em;text-transform:uppercase}
+.wl .meta dd{color:var(--p-ink)}
+.wl .gauge svg{display:block;width:100%;height:auto}
+.wl .gauge text{font-family:var(--f-util)}
+.wl .nog{font:400 12px/18px var(--f-util);color:var(--p-mute);border-left:1px solid var(--p-line);padding-left:var(--s3)}
+.swrap{display:block!important;padding:var(--s4) 0!important}
+.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.sw{display:grid;gap:var(--s2);border:1px solid var(--p-line);padding:var(--s3) var(--s4);font:500 16px/22px var(--f-disp)}
+.sw .lamp{font-size:11px}
+.wgrp{font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--p-mute);padding:var(--s6) 0 var(--s2);display:flex;justify-content:space-between;gap:var(--s3);border-bottom:1px solid var(--p-line)}
+.wires .illus{border-color:var(--p-mute);color:var(--p-mute)}
+
+/* 04 · rooms */
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.room{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s4);text-decoration:none;color:var(--ink);border-top:1px solid var(--rule);padding-top:var(--s3)}
+.room .rh{display:flex;justify-content:space-between;align-items:baseline}
+.room .rh b{font:600 22px/28px var(--f-disp);letter-spacing:-.015em}
+.room .pic{aspect-ratio:1/1;background:var(--lit);display:grid;place-items:center;position:relative;overflow:hidden;transition:background .25s}
+.room:hover .pic{background:color-mix(in srgb,var(--lit) 60%,var(--line))}
+.room .pic svg{display:block;width:84%;height:auto;overflow:visible}
+.room .pic .illus{position:absolute;left:var(--s2);bottom:var(--s2)}
+.room p{font-size:14px;line-height:22px;color:var(--mute)}
+.room .go{margin-top:var(--s2);color:var(--ink)}
+.stack{width:66%;margin-right:30px;display:grid;gap:0}
+.stack .pg{background:var(--paper);border:1px solid var(--edge);height:150px;position:relative;padding:var(--s3)}
+.stack .pg .t1{font:600 15px/18px var(--f-disp)}
+.stack .pg .ln{height:5px;background:var(--line);margin-top:8px}
+.stack .pg .sl{position:absolute;right:var(--s3);bottom:var(--s3);border:1px solid var(--ok);outline:1px solid var(--ok);outline-offset:2px;color:var(--ok);font:500 8px/1 var(--f-util);letter-spacing:.08em;padding:4px 6px;text-transform:uppercase}
+.stack .tbs{position:absolute;right:-37px;top:10px;display:grid;gap:3px}
+.stack .tbs i{display:flex;align-items:center;justify-content:center;width:36px;height:20px;border:1px solid var(--edge);border-left:0;border-radius:0 4px 4px 0;font:500 8px/1 var(--f-util);font-style:normal;color:var(--in-ink)}
+
+/* 05 · rare items */
+.rare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.rare li{display:flex}
+.rare a{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--s3);text-decoration:none;border:1px solid var(--edge);padding:var(--s4);width:100%;transition:border-color .2s}
+.rare a:hover{border-color:var(--ink)}
+.rare .tag{display:flex;justify-content:space-between;gap:var(--s2);font:500 11px/16px var(--f-util);color:var(--hi)}
+.rare b{font:600 17px/23px var(--f-disp);letter-spacing:-.008em}
+.rare blockquote{font-size:13.5px;line-height:21px;color:var(--ink2)}
+.cov{display:flex;gap:var(--s3);align-items:center;border-top:1px solid var(--line);padding-top:var(--s3);font:400 11px/15px var(--f-util);color:var(--mute)}
+.cov svg{flex:none}
+
+/* 06 · opening lines */
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s7)}
+.lines a{display:grid;gap:var(--s4);text-decoration:none}
+.lines .q{font:400 italic 26px/38px var(--f-text);letter-spacing:-.01em;text-wrap:pretty}
+.lines .q .w{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 94%,transparent 94%);padding:0 .08em}
+:root[data-theme="dark"] .lines .q .w{background:var(--hl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lines .q .w{background:var(--hl)}}
+.lines .q::before{content:"“";font:300 72px/1 var(--f-text);color:var(--hi);display:block;height:40px;font-style:normal;margin-bottom:var(--s2)}
+.lines .by{display:flex;gap:var(--s2);font:400 12px/18px var(--f-util);color:var(--mute);border-top:1px solid var(--line);padding-top:var(--s3)}
+.lines .by b{font-weight:500;color:var(--ink)}
+.lines a:hover .t{text-decoration:underline}
+
+/* 07 · colophon */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:0}
+.chain li{display:grid;gap:var(--s2);padding-right:var(--s4)}
+.chain .num{font-size:56px}
+.chain .bar{height:var(--h);background:var(--ink);opacity:var(--o);margin-top:var(--s2)}
+.chain .lab{white-space:nowrap}
+.spiked{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s3) var(--s7);margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line)}
+.spiked .st{font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--bad)}
+.spiked s{display:block;font:600 24px/32px var(--f-disp);letter-spacing:-.015em;text-decoration-color:var(--bad);text-decoration-thickness:2px;margin-bottom:var(--s2)}
+.spiked p{color:var(--ink2);max-width:68ch;font-size:16px;line-height:26px}
+
+.foot{padding-block:0 var(--s8);font:400 12px/20px var(--f-util);color:var(--mute)}
+.foot p{max-width:96ch;margin:0 0 var(--s2)}
+
+@media (max-width:1180px){
+  .paper{padding:var(--s7) var(--s6) var(--s8)}
+  .wires{margin-inline:calc(var(--s6) * -1);padding:var(--s6)}
+  .rooms,.rare{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7) var(--s5)}
+  .wl>li{grid-template-columns:110px minmax(0,1fr)}
+  .wl .gauge,.wl .nog{grid-column:2}
+  .sws{grid-template-columns:1fr 1fr}
+  :root{--margin:120px}
+}
+@media (max-width:860px){
+  .file{grid-template-columns:1fr}
+  .binder{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;gap:var(--s1);padding:var(--s2) 0 0;background:var(--desk);order:-1;scrollbar-width:none}
+  .binder::-webkit-scrollbar{display:none}
+  .tab{border:1px solid var(--edge);border-bottom:0;border-radius:6px 6px 0 0;margin:0;padding:var(--s2) var(--s3);flex:none}
+  .tab:hover{margin:0}
+  .tab[aria-current="true"]{margin:0}
+  .tab[aria-current="true"]::before{left:var(--s3);right:var(--s3);top:0;bottom:auto;width:auto;height:2px}
+  .drawer{grid-template-columns:1fr;gap:var(--s8)}
+  .ident,.sentence,.sheet-h,.spiked{grid-template-columns:1fr}
+  .ident .mlab,.sentence .mlab{display:none}
+  .creed,.sheet-h p{grid-column:auto}
+}
+@media (max-width:600px){
+  .gut{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .paper{padding:var(--s6) var(--s4) var(--s8);border-inline:0}
+  .wires{margin-inline:calc(var(--s4) * -1);padding:var(--s6) var(--s4)}
+  .wires .top2{grid-template-columns:1fr}
+  .readout div{justify-items:start}
+  .wires h2{font-size:34px;line-height:38px}
+  .wl>li{grid-template-columns:1fr;gap:var(--s2)}
+  .wl .gauge,.wl .nog{grid-column:auto}
+  .sws{grid-template-columns:1fr 1fr}
+  .sheet-h h2{font-size:32px;line-height:38px}
+  .sheet-h .no{font-size:24px}
+  .sheets{gap:var(--s9)}
+  .sentence p{font-size:38px;line-height:1.05}
+  .ident h1{font-size:26px}
+  .spec .fig{grid-template-columns:1fr;gap:var(--s2)}
+  .spec .fig .num{font-size:72px}
+  .spec .fig .cap{max-width:none}
+  .spec h3{font-size:22px;line-height:28px}
+  .rooms{grid-template-columns:1fr 1fr;gap:var(--s6) var(--s4)}
+  .room .rh b{font-size:18px}
+  .room p{display:none}
+  .rare{grid-template-columns:1fr}
+  .lines{grid-template-columns:1fr;gap:var(--s7)}
+  .lines .q{font-size:21px;line-height:31px}
+  .chain{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .chain .num{font-size:30px}
+  .chain .lab{font-size:9px;letter-spacing:.04em;white-space:normal}
+  .chain li{padding-right:var(--s2)}
+}
+@media print{
+  body{background:#fff}.binder,.nav,#theme{display:none}.file{display:block}.paper{border:0;padding:0}
+  .wires{background:#fff;color:#15171c;--p-ink:#15171c;--p-mute:#5b5f6e;--p-line:#d9dbe2;margin:0;border:1px solid #15171c}
+  .sheet{break-inside:avoid-page}.spec:hover,.room:hover .pic{transform:none;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="mast gut"><div class="wrap top">
+  <a class="word" href="#"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</a>
+  <nav class="nav" aria-label="Site"><a href="https://claude.ai/artifact/DyixB3Vioxq7YWdrwmyes6">Day book</a><a href="https://claude.ai/artifact/NUt1q5LmGE65S5NrpV2dcC">Atlas</a><a href="https://claude.ai/artifact/U24qYokHum8YAkA9VETzxG">Case files</a><button class="btn" id="theme" type="button">Theme: system</button></nav>
+</div></header>
+
+<div class="gut"><div class="wrap file">
+  <main class="paper">
+    <div class="sheets">
+
+      <section class="sheet front" id="s-today" aria-labelledby="h-today">
+        <div class="dateline"><span class="mono"><b>Drawer 001</b> · opened Saturday 28 November 2026</span><span class="mono">4 objects accessioned · 1 withdrawn</span></div>
+        <div class="ident">
+          <div class="mlab"><span class="lab">Who we are</span></div>
+          <div>
+            <h1 id="h-today">Fathom reads the <span class="w inst">primary record</span> and the best <span class="w ind">independent writers</span> on India and the world, keeps every story as a thread with a memory, and says in advance <em>what would prove us wrong</em>.</h1>
+            <ul class="creed"><li><span class="g inst">■</span>institutions</li><li><span class="g res">▲</span>research</li><li><span class="g ind">◆</span>analysts</li><li><span class="g ind">●</span>independent writers</li><li><span class="g ind">○</span>essayists</li><li>every source named, linked and credited</li></ul>
+          </div>
+        </div>
+        <div class="sentence">
+          <div class="mlab"><span class="lab">Today, in one sentence</span></div>
+          <p id="sentence"></p>
+        </div>
+      </section>
+
+      <section class="sheet" id="s-drawer" aria-labelledby="h-drawer">
+        <header class="sheet-h"><span class="no">02</span><h2 id="h-drawer">The drawer <small>4 objects</small></h2><p>Each object is one claim, its figure, the words it rests on and the condition it must survive. Roman is ours; italic and washed is theirs.</p></header>
+        <div class="drawer" id="drawer"></div>
+      </section>
+
+      <section class="sheet" id="s-wires" aria-labelledby="h-wires">
+        <div class="wires">
+          <div class="top2">
+            <div><span class="lab">03 · Tripwires</span><h2 id="h-wires" style="margin-top:var(--s3)">What would change our mind</h2><p class="sub">Every object names the reading that would break it. We watch them, and say so when one trips.</p></div>
+            <div class="readout" id="readout"></div>
+          </div>
+          <ul class="wl" id="wires"></ul>
+        </div>
+      </section>
+
+      <section class="sheet" id="s-rooms" aria-labelledby="h-rooms">
+        <header class="sheet-h"><span class="no">04</span><h2 id="h-rooms">The other rooms</h2><p>The drawer is today. These are the ways into everything that came before.</p></header>
+        <div class="rooms" id="rooms"></div>
+      </section>
+
+      <section class="sheet" id="s-rare" aria-labelledby="h-rare">
+        <header class="sheet-h"><span class="no">05</span><h2 id="h-rare">Rare items <small>4</small></h2><p>Primary research that almost nobody else covered. The dial shows how much of it turned up elsewhere.</p></header>
+        <ul class="rare" id="rare"></ul>
+      </section>
+
+      <section class="sheet" id="s-lines" aria-labelledby="h-lines">
+        <header class="sheet-h"><span class="no">06</span><h2 id="h-lines">Opening lines <small>4</small></h2><p>Long reads worth the time, introduced by each writer’s own first sentence.</p></header>
+        <div class="lines" id="lines"></div>
+      </section>
+
+      <section class="sheet" id="s-colo" aria-labelledby="h-colo">
+        <header class="sheet-h"><span class="no">07</span><h2 id="h-colo">How this drawer was made</h2><p>From everything we read to the four objects above. Every count is real.</p></header>
+        <ol class="chain" id="chain"></ol>
+        <div class="spiked"><span class="st">Withdrawn on review · 1</span><div><s>Nvidia board reinstates Huang citing US input</s><p>Its main source, ChinaTalk’s “Jensen Returns”, is satire. The pipeline read it as news. Our challenger objected to something else (one source carrying the whole claim), so the satire was caught only on review. We are adding a check for fiction and satire before drafting.</p></div></div>
+      </section>
+    </div>
+  </main>
+  <nav class="binder" id="binder" aria-label="Sections"></nav>
+</div></div>
+
+<footer class="foot gut"><div class="wrap">
+  <p><b>Real</b>, from Edition 001: the four objects, their figures, conditions and what we watch, every quote verbatim with its source and link, the rare items and their coverage scores, the opening lines, the withdrawn story and every count in the colophon.</p>
+  <p><b>Illustrative</b>, and marked where it appears: the four strained wires (from the day book’s illustrative threads), the day clock’s hours and the small hive. Only IN·001·01 has a finished object page in this mock, so the other three cards link nowhere yet.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:"IN",mo:"MO",te:"TE",po:"PO",en:"EN"},CN={in:"India",mo:"Money",te:"Technology",po:"Power",en:"Energy"},CO=["in","mo","te","po","en"];
+  var sd=28;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function hm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+  /* REAL: today's four objects (design/v14/edition.js), their conditions and verbatim evidence */
+  var OBJ=[
+    {c:"in",t:"India’s development path",acc:"IN·001·01",h:"India’s ascent strains its central bank",fig:["2.6","%"],cond:"Fails if extreme poverty rises again, or the rupee steadies without heavy dollar sales"},
+    {c:"mo",t:"The AI capex cycle",acc:"MO·001·02",h:"A trillion-dollar build-out waits on productivity",fig:["+118","%"],cond:"Fails if output per hour breaks clearly above its 2004–19 trend"},
+    {c:"te",t:"The economics of models",acc:"TE·001·03",h:"Foundation models drift toward commodity",fig:["40–50","%"],cond:"Fails if users reliably pay more for the frontier"},
+    {c:"po",t:"US–China AI transfer",acc:"PO·001·04",h:"American data quietly trains Chinese labs",fig:["$0.5","bn"],cond:"Fails if the named vendors are shown not to supply these environments"}];
+  var EV=[
+    ["India’s development path","Thirty years of poverty figures, from 47.5% to 2.6%","Marginal Revolution","ind","●","Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"],
+    ["India’s development path","The dollars sold to hold the rupee","Anticipating the Unintended","ind","●","We have sold dollars worth around $192 billion across FY25 and FY26 to maintain the currency at a preferred level."],
+    ["India’s development path","The growth projection for 2026–27 is raised to 7.0%","Reserve Bank of India","inst","■","Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent."],
+    ["The AI capex cycle","Use is rising faster than spending","Net Interest","ind","○","in the four weeks to November 15, it was 27% higher than in the previous four weeks – but spending rose by only 8%."],
+    ["The AI capex cycle","Big-five cloud capex up 118% on a year earlier","Understanding AI","ind","●","That’s 118% more than they spent in the third quarter of 2025"],
+    ["The economics of models","Blind tests can’t tell near-frontier from frontier","Strange Loop Canon","ind","●","in a blind taste test people preferred the model they didn’t know was “almost frontier” at similar rates to what they used frontier models for."]];
+  var RARE=[
+    {pv:"inst",acc:"001·R1",h:"Primary dealers’ share of bond auctions slips from its high",src:"RBI · speech",q:"has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26 and has slightly increased to 58 per cent in the H1 FY 2026-27.",cov:.251,url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592"},
+    {pv:"res",acc:"001·R2",h:"Most pre-registered economics hypotheses never get public results",src:"NBER · w36044",q:"only 42% have publicly available results eight to nine years after pre-registration.",cov:.302,url:"https://www.nber.org/papers/w36044"},
+    {pv:"inst",acc:"001·R3",h:"After supply shocks, people underestimate the central bank’s response",src:"BIS · WP 1398",q:"We find that large adverse supply shocks lead private agents to underestimate how strongly the central bank responds to inflation.",cov:.302,url:"https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events"},
+    {pv:"inst",acc:"001·R4",h:"Time-bound holds on suspected money-mule accounts",src:"RBI · directions",q:"…uniform, time-bound procedure for banks to suo moto place temporary debit holds on amounts or accounts suspected to be linked to money mule activity",cov:.226,url:"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062"}];
+  var LINES=[
+    {src:"Richard Baldwin",g:"●",q:"Since 2008, China out-built America five to one in factories. America out-built China two to one in offices.",title:"China won the factory race. America won the office race.",url:"https://rbaldwin.substack.com/p/china-won-the-factory-race-america"},
+    {src:"The Core · India",g:"◆",q:"Few use the e-rupee, since UPI already does its job.",title:"RBI’s e-rupee has few takers, but the government is forcing its use",url:"https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733"},
+    {src:"Data For India",g:"●",q:"Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends.",title:"How anomalies in temperature and rainfall help us understand climate data",url:"https://www.dataforindia.com/anomalies-measurement/"},
+    {src:"Asimov Press",g:"○",q:"Centivax is building a universal flu vaccine designed to protect against all strains of influenza—past, present, and future.",title:"Making “A Post-Pandemic World”",url:"https://www.asimov.press/p/centivax"}];
+
+  /* threads: the four real ones plus illustrative volume */
+  var NAMES={
+    in:["RBI and the rupee","State finances","India electronics","Monsoon and food prices","Jobs and the informal economy","GST and tax collections","Indian equities and flows","Banking credit growth","Urban housing","Digital public infrastructure","India–Gulf corridor","Fertiliser subsidies","Railways capex"],
+    mo:["Dollar and sanctions","Tariffs and trade diversion","Private credit","Fed and the long end","Japan’s yields","Emerging-market debt","China’s property bust","Gold and reserves","Stablecoins and payments","Shipping rates","European banks"],
+    te:["AI and labour markets","Open-weight models","AI chips and packaging","Inference pricing","Robotics in factories","Cloud margins","Semiconductor fabs in India","Model evaluations","Data-centre cooling","Satellite internet"],
+    po:["Chip export controls","Supply-chain chokepoints","Taiwan strait","Red Sea transit","India–China border trade","Sanctions on Russian oil","EU industrial policy","US industrial subsidies","Quad and the Indo-Pacific","Elections and markets"],
+    en:["Critical minerals","Data-centre power demand","Energy transition","Copper supply","Solar manufacturing","Grid storage","LNG contracts","Coal in India","Nuclear restarts","Green hydrogen","Oil and OPEC"]};
+  var SRC={inst:["a central bank","a statistics office","a ministry","a regulator","a multilateral lender"],res:["a working paper","a research institute","a university study","a think-tank report"],ind:["an independent writer","an analyst’s note","an essayist","a trade newsletter"]};
+  var VERB=["New evidence from ","A data release from ","Commentary from ","A revision noted by ","A dissent from ","Testimony cited by "];
+  var GL={inst:"■",res:"▲",ind:"●"};
+
+  var TH=[],U=[];
+  function hour(){/* two humps: Indian morning and US evening, in IST */var r=rnd();var h=r<.5?6.5+rnd()*5.5:r<.85?17+rnd()*6.5:11+rnd()*6;return Math.min(1439,Math.floor(h*60))}
+  OBJ.forEach(function(o,i){var th={c:o.c,t:o.t,real:1,acc:o.acc,obj:o,u:[]};TH.push(th);
+    th.u.push({k:"acc",m:[540,600,630,660][i],h:"Accessioned as "+o.acc+": "+o.h});
+    th.u.push({k:"cond",m:[541,601,631,661][i],h:"Condition set: "+o.cond});
+    EV.filter(function(e){return e[0]===o.t}).forEach(function(e,j){th.u.push({k:"voice",m:[452,488,515,470,505,520][EV.indexOf(e)],h:e[1],src:e[2],pv:e[3],g:e[4],q:e[5]})})});
+  CO.forEach(function(c){NAMES[c].forEach(function(n){var w=Math.pow(rnd(),2.2),cnt=1+Math.floor(w*19);var th={c:c,t:n,ill:1,u:[]};
+    for(var i=0;i<cnt;i++){var p=["inst","res","ind"][Math.floor(rnd()*3)],s=SRC[p][Math.floor(rnd()*SRC[p].length)];
+      th.u.push({k:"voice",m:hour(),h:VERB[Math.floor(rnd()*VERB.length)]+s,pv:p,g:GL[p],src:""})}
+    if(rnd()<.09){th.u.push({k:"strain",m:hour(),h:"Condition strained: new evidence leans against the claim"});th.strained=1}
+    TH.push(th)})});
+  TH.forEach(function(th){th.u.sort(function(a,b){return a.m-b.m});th.u.forEach(function(u){u.th=th;U.push(u)});th.n=th.u.length;th.lastM=th.u[th.u.length-1].m});
+  if(!TH.some(function(t){return t.strained})){TH[9].u.push({k:"strain",m:1010,h:"Condition strained: new evidence leans against the claim",th:TH[9]});TH[9].strained=1}
+
+
+
+  var OBJ_URL="https://claude.ai/artifact/9PFh7QaFn9NYzUTAr5hmi9",DB="https://claude.ai/artifact/DyixB3Vioxq7YWdrwmyes6",AT="https://claude.ai/artifact/NUt1q5LmGE65S5NrpV2dcC",CF="https://claude.ai/artifact/U24qYokHum8YAkA9VETzxG";
+  var GLY={CENTRAL_BANK:["■","inst"],WORKING_PAPER:["▲","res"],ANALYST_DESK:["◆","ind"],INDIE_BLOG:["●","ind"],INDIE_ESSAY:["○","ind"]};
+
+  /* REAL, from design/v14/edition.js: today's sentence, figures, captions, quote fragments (verbatim substrings), sources and wires */
+  var D=[
+    {c:"in",acc:"IN·001·01",thread:"India’s development path",clause:"India has all but ended extreme poverty while its central bank strains",title:"India’s ascent strains its central bank",
+     fig:["","2.6","%"],cap:"of Indians in extreme poverty in 2023. It was 47.5% in 1993.",q:"all the way down to 2.6 percent in 2023",who:"Marginal Revolution",ped:"INDIE_BLOG",
+     src:["INDIE_BLOG","INDIE_BLOG","INDIE_BLOG","CENTRAL_BANK"],url:OBJ_URL,
+     wire:"Extreme poverty rises again, or the rupee steadies without heavy dollar sales",latest:"Marginal Revolution, 27 Nov: extreme poverty at 2.6% in 2023",watch:"Official poverty estimates; RBI foreign-exchange intervention data",gauge:"poverty"},
+    {c:"mo",acc:"MO·001·02",thread:"The AI capex cycle",clause:"America’s trillion-dollar build-out waits on productivity",title:"A trillion-dollar build-out waits on productivity",
+     fig:["","+118","%"],cap:"capital spending by the five biggest cloud firms, Q3 2026 on Q3 2025.",q:"That’s 118% more than they spent in the third quarter of 2025",who:"Understanding AI",ped:"INDIE_BLOG",
+     src:["ANALYST_DESK","INDIE_BLOG","ANALYST_DESK","INDIE_ESSAY"],
+     wire:"Output per hour breaks clearly above its 2004–19 trend",latest:"The Overshoot, 5 Aug: about 2%, “only slightly above” trend",watch:"BLS productivity and costs releases"},
+    {c:"te",acc:"TE·001·03",thread:"The economics of models",clause:"models drift toward commodity",title:"Foundation models drift toward commodity",
+     fig:["","40–50","%"],cap:"gross margins on running models, before the cost of training the next one.",q:"inference today has 40-50% gross margins",who:"Benedict Evans",ped:"INDIE_BLOG",
+     src:["INDIE_BLOG","INDIE_BLOG"],
+     wire:"Users reliably pay more for the frontier",latest:"Strange Loop Canon, 26 Aug: chosen “at similar rates”",watch:"Model price lists; blind-test arena results"},
+    {c:"po",acc:"PO·001·04",thread:"US–China AI transfer",clause:"American data quietly trains Chinese labs",title:"American data quietly trains Chinese labs",
+     fig:["$","0.5","bn"],cap:"roughly, of American data sold to Chinese AI labs.",q:"selling roughly half a billion dollars worth of data to Chinese AI",who:"ChinaTalk",ped:"ANALYST_DESK",
+     src:["ANALYST_DESK"],
+     wire:"The named vendors are shown not to supply these environments",latest:"ChinaTalk, 11 Nov: “roughly half a billion dollars”",watch:"Vendor disclosures; US rules on data sales"}];
+
+  /* 01 · today's sentence: each clause underlined in its class field, linked to its card */
+  document.getElementById("sentence").innerHTML=D.map(function(d,i){var t=esc(i===0||/^Americ/.test(d.clause)?d.clause:d.clause.charAt(0).toLowerCase()+d.clause.slice(1)),k=t.lastIndexOf(" ");return '<a class="c-'+d.c+'" href="#o-'+d.c+'">'+t.slice(0,k+1)+'<span class="nb">'+t.slice(k+1)+'<sup>'+d.acc+'</sup></span></a>'}).join('<span class="sep">; </span>')+'.';
+
+  /* 02 · the drawer */
+  document.getElementById("drawer").innerHTML=D.map(function(d){var g=GLY[d.ped];
+    return '<a class="spec c-'+d.c+'" id="o-'+d.c+'" href="'+(d.url||"#")+'"><span class="tabt">'+d.acc+' <b>'+CN[d.c]+'</b></span>'
+      +'<span class="hd"><span class="mono">'+esc(d.thread)+'</span><span class="state"><i></i>Holding</span></span>'
+      +'<span class="fig"><span class="num">'+(d.fig[0]?'<span class="pre">'+d.fig[0]+'</span>':'')+d.fig[1]+'<span class="u">'+d.fig[2]+'</span></span><span class="cap">'+esc(d.cap)+'</span></span>'
+      +'<span class="bd"><h3>'+esc(d.title)+'</h3><blockquote><span class="w '+g[1]+'">…'+esc(d.q)+'…</span><cite><span class="g '+g[1]+'">'+g[0]+'</span> '+esc(d.who)+'</cite></blockquote></span>'
+      +'<span class="ft"><span>'+d.src.length+' source'+(d.src.length>1?'s':'')+'<span class="gl">'+d.src.map(function(p){var q=GLY[p];return '<span class="g '+q[1]+'">'+q[0]+'</span>'}).join("")+'</span></span><span class="go">Read the object</span></span></a>'}).join("");
+
+  /* 03 · the wires. Strained first (illustrative, from the day book), then today's four (real). */
+  var STR=TH.filter(function(t){return t.strained});
+  document.getElementById("readout").innerHTML='<div><span class="num">'+(STR.length+4)+'</span><span class="lab">wires</span></div><div class="warn"><span class="num">'+STR.length+'</span><span class="lab">strained</span></div><div><span class="num">0</span><span class="lab">tripped</span></div>';
+  function povGauge(){/* real readings: 47.5% (1993), 27.1% (2011), 2.6% (2023); trips if the next estimate is above 2.6% */
+    var W=280,H=130,x=function(y){return 10+(y-1990)/(2030-1990)*(W-20)},y=function(v){return H-26-v/50*(H-40)};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Extreme poverty: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023. Trips if the next estimate is above 2.6%">';
+    s+='<rect x="'+x(2023)+'" y="'+y(50)+'" width="'+(x(2030)-x(2023))+'" height="'+(y(2.6)-y(50))+'" fill="var(--p-warn)" opacity=".08"/>';
+    s+='<line x1="10" x2="'+(W-10)+'" y1="'+(H-26)+'" y2="'+(H-26)+'" stroke="var(--p-line)"/>';
+    s+='<line x1="'+x(2023)+'" x2="'+(W-10)+'" y1="'+y(2.6)+'" y2="'+y(2.6)+'" stroke="var(--p-warn)" stroke-dasharray="3 3"/><text x="'+(W-10)+'" y="'+(y(50)+10)+'" text-anchor="end" font-size="10" fill="var(--p-warn)">trips in here</text>';
+    var P=[[1993,47.5],[2011,27.1],[2023,2.6]];
+    s+='<polyline fill="none" stroke="var(--p-acc)" stroke-width="1.5" points="'+P.map(function(p){return x(p[0])+','+y(p[1])}).join(" ")+'"/>';
+    P.forEach(function(p,i){s+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3" fill="var(--p-bg)" stroke="var(--p-acc)" stroke-width="1.5"/><text x="'+x(p[0])+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--p-mute)">'+p[0]+'</text>';
+      s+='<text x="'+(x(p[0])+7)+'" y="'+(y(p[1])-7)+'" font-size="10" fill="var(--p-ink)">'+p[1]+'%</text>'});
+    s+='<circle cx="'+x(2027)+'" cy="'+y(2.6)+'" r="4" fill="none" stroke="var(--p-mute)" stroke-dasharray="2 2"/><text x="'+x(2027)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--p-mute)">next</text>';
+    return s+'</svg>'}
+  var wl='<li class="wgrp" style="display:flex;padding-top:var(--s5)"><span>Strained · '+STR.length+' · new evidence leans against the claim</span><span class="illus">illustrative</span></li><li class="swrap"><ul class="sws">'
+    +STR.map(function(t){return '<li class="sw"><span class="lamp warn"><i></i>'+CL[t.c]+'</span><span>'+esc(t.t)+'</span></li>'}).join("")+'</ul></li>'
+    +'<li class="wgrp" style="display:flex"><span>Set today · 4</span><span>from Edition 001</span></li>'
+    +D.map(function(d){return '<li><span><span class="lamp"><i></i>Holding</span><span class="acc">'+d.acc+'</span></span><div><h3>Fails if '+esc(d.wire.charAt(0).toLowerCase()+d.wire.slice(1))+'.</h3><dl class="meta"><dt>Latest</dt><dd>'+esc(d.latest)+'</dd><dt>Watch</dt><dd>'+esc(d.watch)+'</dd></dl></div>'
+      +(d.gauge?'<div class="gauge"><span class="lab" style="color:var(--p-mute)">The reading</span>'+povGauge()+'</div>':'<span class="nog">Set 28 Nov 2026<br>No series of readings yet</span>')+'</li>'}).join("");
+  document.getElementById("wires").innerHTML=wl;
+
+  /* 04 · rooms: four live miniatures */
+  function clockSVG(){var C=100,r0=40,R=94,B=[],max=0,i;for(i=0;i<24;i++){B.push({});CO.forEach(function(c){B[i][c]=0})}
+    U.forEach(function(u){B[Math.floor(u.m/60)][u.th.c]++});B.forEach(function(b){max=Math.max(max,CO.reduce(function(s,c){return s+b[c]},0))});
+    function rad(v){return Math.sqrt(r0*r0+v/max*(R*R-r0*r0))}
+    function pt(r,a){return [(C+r*Math.sin(a)).toFixed(2),(C-r*Math.cos(a)).toFixed(2)]}
+    function sec(a1,a2,ri,ro){var p1=pt(ro,a1),p2=pt(ro,a2),p3=pt(ri,a2),p4=pt(ri,a1);return 'M'+p1+'A'+ro+' '+ro+' 0 0 1 '+p2+'L'+p3+'A'+ri+' '+ri+' 0 0 0 '+p4+'Z'}
+    var s='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="'+R+'" fill="none" stroke="var(--line)"/>';
+    for(i=0;i<24;i++){var a1=i/24*Math.PI*2+.015,a2=(i+1)/24*Math.PI*2-.015,cum=0;CO.forEach(function(c){var v=B[i][c];if(!v)return;s+='<path d="'+sec(a1,a2,rad(cum)+.5,rad(cum+v))+'" fill="var(--'+c+')"/>';cum+=v})}
+    var tot=U.length+RARE.length+LINES.length+1;
+    return s+'<text x="100" y="106" text-anchor="middle" font-size="22" font-weight="300" fill="var(--ink)" font-family="Funnel Display,sans-serif">'+tot+'</text></svg>'}
+  function hiveSVG(){var s2=7;function r2(){s2=(s2*1664525+1013904223)>>>0;return s2/4294967296}
+    var C=100,N=[],E=[],s='<svg viewBox="0 0 200 200" aria-hidden="true"><defs>';
+    CO.forEach(function(c,k){var a=(-90+k*72)*Math.PI/180;for(var j=0;j<11;j++){var r=22+r2()*70;N.push({c:c,k:k,x:C+r*Math.cos(a),y:C+r*Math.sin(a),r:r,a:a})}});
+    for(var e=0;e<70;e++){var A=N[Math.floor(r2()*N.length)],B2=N[Math.floor(r2()*N.length)];if(A===B2)continue;E.push([A,B2,r2()])}
+    E.forEach(function(p,i){s+='<linearGradient id="hg'+i+'" gradientUnits="userSpaceOnUse" x1="'+p[0].x.toFixed(1)+'" y1="'+p[0].y.toFixed(1)+'" x2="'+p[1].x.toFixed(1)+'" y2="'+p[1].y.toFixed(1)+'"><stop offset="0" stop-color="var(--'+p[0].c+'-ink)"/><stop offset="1" stop-color="var(--'+p[1].c+'-ink)"/></linearGradient>'});
+    s+='</defs>';
+    CO.forEach(function(c,k){var a=(-90+k*72)*Math.PI/180;s+='<line x1="'+(C+16*Math.cos(a))+'" y1="'+(C+16*Math.sin(a))+'" x2="'+(C+96*Math.cos(a))+'" y2="'+(C+96*Math.sin(a))+'" stroke="var(--'+c+'-ink)" stroke-width=".8"/>'});
+    E.forEach(function(p,i){var A=p[0],B2=p[1],am=(A.a+B2.a)/2;if(Math.abs(A.a-B2.a)>Math.PI)am+=Math.PI;if(A.k===B2.k)am=A.a+.5;var rr=(A.r+B2.r)/2*.85,cx=C+rr*Math.cos(am),cy=C+rr*Math.sin(am);
+      s+='<path d="M'+A.x.toFixed(1)+','+A.y.toFixed(1)+' Q'+cx.toFixed(1)+','+cy.toFixed(1)+' '+B2.x.toFixed(1)+','+B2.y.toFixed(1)+'" fill="none" stroke="url(#hg'+i+')" stroke-width="'+(.4+p[2]*1.2).toFixed(2)+'" opacity="'+(.25+p[2]*.5).toFixed(2)+'"/>'});
+    N.forEach(function(n){s+='<circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="2.4" fill="var(--'+n.c+')" stroke="var(--'+n.c+'-ink)" stroke-width=".8"/>'});
+    return s+'</svg>'}
+  function plateSVG(){/* real: 47.5% (1993), 27.1% (2011), 2.6% (2023), columns at their years */
+    var W=200,H=170,x=function(y){return 14+(y-1990)/(2026-1990)*(W-28)},y=function(v){return H-24-v/50*(H-44)},s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+    [0,25,50].forEach(function(v){s+='<line x1="10" x2="'+(W-6)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/>'});
+    [[1993,47.5],[2011,27.1],[2023,2.6]].forEach(function(p){s+='<rect x="'+(x(p[0])-9)+'" y="'+y(p[1])+'" width="18" height="'+(y(0)-y(p[1]))+'" fill="var(--in)"/><line x1="'+(x(p[0])-9)+'" x2="'+(x(p[0])+9)+'" y1="'+y(p[1])+'" y2="'+y(p[1])+'" stroke="var(--in-ink)" stroke-width="1.5"/>'
+      +'<text x="'+x(p[0])+'" y="'+(y(p[1])-6)+'" text-anchor="middle" font-size="10" fill="var(--ink)" font-family="Spline Sans Mono,monospace">'+p[1]+'%</text><text x="'+x(p[0])+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--mute)" font-family="Spline Sans Mono,monospace">'+p[0]+'</text>'});
+    return s+'<line x1="10" x2="'+(W-6)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--ink)"/></svg>'}
+  var stack='<div class="stack"><div class="pg"><div class="t1">India’s development path</div><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:44%"></div><span class="sl">Holding</span><span class="tbs"><i style="background:var(--paper)">01</i><i style="background:color-mix(in srgb,var(--in) 90%,var(--paper))">02</i><i style="background:color-mix(in srgb,var(--in) 72%,var(--paper))">03</i><i style="background:color-mix(in srgb,var(--in) 54%,var(--paper))">04</i><i style="background:color-mix(in srgb,var(--in) 38%,var(--paper))">05</i><i style="background:color-mix(in srgb,var(--in) 24%,var(--paper))">06</i></span></div></div>';
+  var R=[["Day book",DB,clockSVG(),"Everything that moved today, "+(U.length+RARE.length+LINES.length+1)+" updates round the clock.","illustrative hours"],
+    ["Atlas",AT,hiveSVG(),"Every thread on five axes, and every place two of them crossed.","illustrative"],
+    ["Case files",CF,stack,"A thread’s whole file: exhibits, log, conditions, people.",""],
+    ["Object",OBJ_URL,plateSVG(),"IN·001·01 in full: the reading, its plates and its sources.",""]];
+  document.getElementById("rooms").innerHTML=R.map(function(r){return '<a class="room" href="'+r[1]+'"><span class="rh"><b>'+r[0]+'</b></span><span class="pic">'+r[2]+(r[4]?'<span class="illus">'+r[4]+'</span>':'')+'</span><span><p>'+r[3]+'</p><span class="go">Enter</span></span></a>'}).join("");
+
+  /* 05 · rare items, with a coverage dial (real overlap scores) */
+  var RK={"001·R1":["■ RBI · speech","inst"],"001·R2":["▲ NBER · w36044","res"],"001·R3":["■ BIS · WP 1398","inst"],"001·R4":["■ RBI · directions","inst"]};
+  function dial(v){var r=14,c=2*Math.PI*r;return '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="'+r+'" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 18 18)"/></svg>'}
+  document.getElementById("rare").innerHTML=RARE.map(function(r){var k=RK[r.acc];return '<li><a class="'+k[1]+'" href="'+r.url+'"><span class="tag"><span>'+k[0]+'</span><span>'+r.acc+'</span></span><b>'+esc(r.h)+'</b><blockquote><span class="w '+k[1]+'">'+esc(r.q)+'</span></blockquote><span class="cov">'+dial(r.cov)+'<span>Covered elsewhere<br><b style="color:var(--ink);font-weight:500">'+r.cov.toFixed(2)+'</b> of 1</span></span></a></li>'}).join("");
+
+  /* 06 · opening lines */
+  var LP={"●":"ind","◆":"ind","○":"ind"};
+  document.getElementById("lines").innerHTML=LINES.map(function(l){return '<a class="ind" href="'+l.url+'"><p class="q"><span class="w ind">'+esc(l.q)+'</span></p><span class="by"><span class="g ind">'+l.g+'</span><span><b>'+esc(l.src)+'</b> · <span class="t">'+esc(l.title)+'</span> →</span></span></a>'}).join("");
+
+  /* 07 · colophon: a narrowing chain, bar height ∝ log of the count */
+  var CH=[[58,"feeds read"],[488,"items in"],[359,"kept"],[5,"drafted"],[4,"accessioned"]];
+  document.getElementById("chain").innerHTML=CH.map(function(c,i){var h=Math.round(8+Math.log10(c[0])/Math.log10(488)*88);return '<li><span class="num">'+c[0]+'</span><span class="lab">'+(i?'→ ':'')+c[1]+'</span><span class="bar" style="--h:'+h+'px;--o:'+(i===4?1:.12+i*.08)+'"></span></li>'}).join("");
+
+  /* binder with scrollspy */
+  var TABS=[["s-today","Today"],["s-drawer","Drawer"],["s-wires","Wires"],["s-rooms","Rooms"],["s-rare","Rare items"],["s-lines","Lines"],["s-colo","Colophon"]];
+  var binder=document.getElementById("binder");
+  binder.innerHTML=TABS.map(function(t,i){return '<a class="tab" href="#'+t[0]+'" style="--t:color-mix(in srgb,var(--in) '+Math.max(12,66-i*9)+'%,var(--paper))"><b>0'+(i+1)+'</b><span>'+t[1]+'</span></a>'}).join("");
+  var tabs=binder.querySelectorAll(".tab");tabs[0].setAttribute("aria-current","true");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;tabs.forEach(function(t){t.setAttribute("aria-current",String(t.getAttribute("href")==="#"+id))});
+      var cur=binder.querySelector('[aria-current="true"]');if(cur&&binder.scrollWidth>binder.clientWidth)binder.scrollTo({left:cur.offsetLeft-12,behavior:"smooth"})}})},{rootMargin:"-30% 0px -60% 0px"});
+    TABS.forEach(function(t){io.observe(document.getElementById(t[0]))})}
+
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],mi=0;
+  btn.addEventListener("click",function(){mi=(mi+1)%3;var r=document.documentElement;if(modes[mi]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[mi]);btn.textContent="Theme: "+modes[mi];});
+})();
+</script>

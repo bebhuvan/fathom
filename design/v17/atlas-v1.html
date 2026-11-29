@@ -1,0 +1,314 @@
+<title>Fathom Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the atlas as a shelf. Threads hang from one rail like book spines, grouped by class, length = objects held.
+   Arcs above the rail join threads that have genuinely touched; weight = how many times. A grid view shows the same data. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200;
+  --en:#b8dcff; --en-ink:#1c62a6;
+  --ok:#0a7650;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74;
+  --en:#173f63; --en-ink:#9fd0ff; --ok:#5fd6a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74;
+  --en:#173f63; --en-ink:#9fd0ff; --ok:#5fd6a3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;align-items:center}
+.nav span{color:var(--mute)}.nav b{font-weight:600}
+.themebtn,.view button{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer}
+.view{display:inline-flex}.view button+button{border-left:0}
+.view button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;padding-block:46px 24px}
+.head>*{min-width:0}
+.head h1{font:600 clamp(52px,8vw,104px)/.86 var(--f-disp);letter-spacing:-.045em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.head p{margin:0 0 12px;font-size:18px;line-height:1.5;max-width:50ch}
+.illus{display:inline-block;font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1.5px dashed var(--mute);padding:4px 7px;color:var(--mute);margin-right:8px}
+.note{font-size:14px;color:var(--mute);margin:0}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;border-top:2px solid var(--rule);padding-top:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--f-util);color:var(--mute)}
+.key span{display:inline-flex;gap:7px;align-items:center}
+.key i{width:12px;height:12px;background:var(--c)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;padding-block:20px 40px;align-items:start}
+.stage>*{min-width:0}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--f-util)}
+.spine{cursor:pointer}
+.spine rect.body{transition:opacity .15s}
+.spine text.nm{font-family:var(--f-text);font-weight:600;fill:var(--ink)}
+.spine:focus{outline:none}
+.spine:focus-visible rect.body{stroke:var(--ink);stroke-width:2}
+.arc{fill:none;transition:opacity .15s,stroke .15s;pointer-events:stroke;cursor:pointer}
+.arc-hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}
+.dim{opacity:.13}
+.fade{opacity:.5}
+.cell{cursor:pointer}
+
+/* the panel: the selected thread as a catalogue card */
+.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:16px;border-top:2px solid var(--rule)}
+.panel .tabrow{display:flex;justify-content:space-between;align-items:center;background:var(--c);padding:8px 12px}
+.panel .tabrow .acc{color:var(--ci)}
+.panel h2{font:600 30px/1.04 var(--f-disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.panel .facts{display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--f-util);color:var(--mute)}
+.panel .facts b{color:var(--ink);font-weight:500}
+.today-obj{display:grid;gap:4px;padding:12px;border:1.5px solid var(--rule);text-decoration:none}
+.today-obj:hover{background:color-mix(in srgb,var(--c) 40%,transparent)}
+.today-obj b{font:600 17px/1.2 var(--f-disp)}
+.state{display:inline-flex;gap:7px;align-items:center;font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase}
+.state i{width:10px;height:10px;background:var(--ok)}
+.links{list-style:none;margin:0;padding:0;display:grid}
+.links li{border-top:1px solid var(--line)}
+.links button{all:unset;box-sizing:border-box;display:grid;gap:4px;padding:11px 0;width:100%;cursor:pointer}
+.links button:hover .to,.links button:focus-visible .to{text-decoration:underline}
+.links button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.links .to{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.links .to i{width:10px;height:10px;background:var(--c);flex:none}
+.links .why{font-size:14px;color:var(--mute);line-height:1.45}
+.str{display:inline-flex;gap:2px;margin-right:6px;vertical-align:-1px}
+.str i{width:8px;height:8px;background:var(--ink)}.str i.off{background:var(--line)}
+.links .n{font:11px var(--f-util);color:var(--mute)}
+.edgecard{display:grid;gap:8px}
+.edgecard .pair{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 18px/1.2 var(--f-disp)}
+.edgecard .pair i{width:12px;height:12px;background:var(--c);display:inline-block;margin-right:6px}
+.edgecard p{margin:0;font-size:16px}
+
+/* browse list */
+.browse{padding-block:34px 30px;border-top:1px solid var(--line)}
+.browse h3{font:600 26px/1.1 var(--f-disp);letter-spacing:-.02em;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.cols>div{min-width:0;display:grid;gap:4px;align-content:start;border-top:6px solid var(--c);padding-top:10px}
+.cols .acc{color:var(--ci);margin-bottom:6px}
+.cols button{all:unset;cursor:pointer;font-size:15px;line-height:1.35;padding:3px 0;display:flex;justify-content:space-between;gap:8px}
+.cols button:hover,.cols button[aria-current="true"]{text-decoration:underline;text-underline-offset:3px}
+.cols button:focus-visible{outline:2px solid var(--ink)}
+.cols button span{font:11px var(--f-util);color:var(--mute)}
+.foot{padding-block:30px 70px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:2px solid var(--rule)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:980px){.stage{grid-template-columns:1fr}.panel{position:static}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.head{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <nav class="nav" aria-label="Site"><span>Day book</span><span>Drawer 001</span><b>Atlas</b><span>Index</span><button class="themebtn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+  <div class="head">
+    <h1><span>Fathom · the atlas</span>Atlas</h1>
+    <div>
+      <p>Every thread we follow hangs on one shelf, grouped by subject. The longer the spine, the more we hold on it. An arc joins two threads that have genuinely touched, heavier the more often. Pick any thread to follow where it leads.</p>
+      <p class="note"><span class="illus">Illustrative</span>These threads and connections are invented to show the design. Only the four marked 001 match today’s drawer.</p>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="key" id="key"></div>
+    <div class="view" role="group" aria-label="View"><button type="button" id="v-shelf" aria-pressed="true">Shelf</button><button type="button" id="v-grid" aria-pressed="false">Grid</button></div>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <div class="stage">
+    <div class="chart" id="chart"></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section class="browse" aria-label="All threads">
+    <h3>Every thread, by class</h3>
+    <div class="cols" id="cols"></div>
+  </section>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>How strength will be measured: by how many times, and in how many independent sources, two threads actually crossed. Each crossing must survive a second model arguing against it. Not by a model’s confidence score.</p>
+  <p>Real: the four 001 objects and their titles. Illustrative: every other thread, all object counts and every connection.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:["IN","India"],mo:["MO","Money & markets"],te:["TE","Technology"],po:["PO","Power & geopolitics"],en:["EN","Energy & materials"]};
+  var ORDER=["in","mo","te","po","en"];
+  /* id, name, class, objects held, today's object */
+  var N=[
+    ["indev","India’s development path","in",14,["IN·001·01","India’s ascent strains its central bank"]],["rbi","RBI and the rupee","in",11],["inelec","India electronics","in",8],["dpi","Digital public infrastructure","in",6],["fiscal","State finances","in",5],
+    ["capex","The AI capex cycle","mo",16,["MO·001·02","A trillion-dollar build-out waits on productivity"]],["tariff","Tariffs and trade diversion","mo",10],["dollar","Dollar and sanctions","mo",7],
+    ["econ","The economics of models","te",9,["TE·001·03","Foundation models drift toward commodity"]],["labour","AI and labour markets","te",7],
+    ["export","Chip export controls","po",12],["usch","US–China AI transfer","po",9,["PO·001·04","American data quietly trains Chinese labs"]],["choke","Supply-chain chokepoints","po",8],
+    ["energy","Energy transition","en",13],["mineral","Critical minerals","en",11],["power","Data-centre power demand","en",9],["climate","Climate and the monsoon","en",6]
+  ];
+  var E=[
+    ["capex","power",4,"The AI build-out drives electricity demand."],["power","energy",3,"Grid and generation plans bend around data centres."],
+    ["mineral","energy",3,"Battery and grid materials set the pace of the transition."],["export","usch",3,"The same firms and the same rules."],
+    ["export","mineral",2,"Mineral export curbs used as leverage against chip controls."],["capex","econ",2,"Capacity spending runs ahead of what users will pay."],
+    ["econ","labour",2,"Cheaper models change which work gets automated."],["inelec","choke",2,"Assembly moves to India; components still pass through chokepoints."],
+    ["indev","inelec",1,"Manufacturing jobs as the missing step in development."],["indev","rbi",2,"Fast growth meets the trilemma."],
+    ["rbi","dollar",2,"Managing the rupee through dollar cycles and sanctions."],["tariff","inelec",2,"Trade diversion as an opening for India."],
+    ["tariff","choke",1,"Tariffs reroute supply chains."],["choke","mineral",1,"Processing capacity, not ore, is the narrow point."],
+    ["dpi","rbi",1,"UPI and the e-rupee."],["fiscal","indev",1,"State finances shape development spending."],
+    ["usch","econ",1,"Cheap Chinese models compete on price."],["climate","energy",1,"Weather sets renewable output."],
+    ["climate","indev",1,"The monsoon and rural incomes."],["export","capex",1,"Controls shape where compute gets built."],["dollar","tariff",1,"Trade policy and dollar strength."]
+  ];
+  var idx={};N.forEach(function(n,i){idx[n[0]]=i});
+  var NS="http://www.w3.org/2000/svg";
+  function el(p,t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function nb(k){return E.filter(function(e){return e[0]===k||e[1]===k})}
+  var chart=document.getElementById("chart"),panel=document.getElementById("panel"),view="shelf",sel="indev",selEdge=null,svg;
+
+  document.getElementById("key").innerHTML=ORDER.map(function(c){return '<span class="c-'+c+'"><i></i>'+CL[c][0]+' '+CL[c][1].replace("&","&amp;")+'</span>'}).join("")
+    +'<span><i style="background:var(--ink);width:14px;height:5px"></i>today’s object</span>';
+
+  /* ---------- shelf: spines hang from a rail; arcs above join them ---------- */
+  function drawShelf(){
+    var narrow=chart.clientWidth<620;chart.innerHTML="";var P={};
+    if(!narrow){
+      var W=1000,rail=300,step=52,gap=26,x=40,sw=34;
+      svg=el(chart,"svg",{viewBox:"0 0 "+W+" 600",role:"img","aria-label":"Shelf of threads with arcs joining connected threads"});
+      var gArcs=el(svg,"g",{}),gSp=el(svg,"g",{});
+      ORDER.forEach(function(c,ci){var grp=N.filter(function(n){return n[2]===c});
+        if(ci)x+=gap;var x0=x;
+        grp.forEach(function(n){P[n[0]]={x:x+sw/2,y:rail};var L=150+n[3]*6;
+          var g=el(gSp,"g",{class:"spine c-"+n[2],tabindex:0,role:"button","data-k":n[0],"aria-label":n[1]+", "+n[3]+" objects"});
+          el(g,"rect",{class:"body",x:x,y:rail+4,width:sw,height:L,fill:"var(--c)"});
+          el(g,"rect",{x:x,y:rail+4,width:sw,height:3,fill:"var(--ci)"});
+          el(g,"text",{class:"nm",x:0,y:0,transform:"translate("+(x+sw/2-4.5)+","+(rail+16)+") rotate(90)","font-size":12.5},n[1]);
+          if(n[4])el(g,"rect",{x:x,y:rail+4+L-14,width:sw,height:14,fill:"var(--ink)"}),el(g,"text",{x:x+sw/2,y:rail+4+L-3.5,"text-anchor":"middle","font-size":9.5,fill:"var(--bg)"},"001");
+          el(g,"text",{x:x+sw/2,y:rail+L+22,"text-anchor":"middle","font-size":10,fill:"var(--mute)"},n[3]);
+          x+=step;});
+        el(svg,"text",{x:x0,y:590,"font-size":11,fill:"var(--ci)",class:"c-"+c,"font-weight":500},CL[c][0]);
+      });
+      el(svg,"line",{x1:20,x2:W-20,y1:rail+2,y2:rail+2,stroke:"var(--ink)","stroke-width":2});
+      el(svg,"text",{x:W-20,y:18,"text-anchor":"end","font-size":10,fill:"var(--mute)"},"number under each spine: objects held");
+      E.forEach(function(e,i){var a=P[e[0]],b=P[e[1]];if(a.x>b.x){var t=a;a=b;b=t}
+        var rx=(b.x-a.x)/2,ry=Math.min(rx*.9,270),d="M"+a.x+" "+rail+" A"+rx+" "+ry+" 0 0 1 "+b.x+" "+rail;
+        arc(gArcs,d,e,i);});
+    }else{
+      var W2=380,railx=200,row=34,y=30,bh=24;
+      var H=30+N.length*row+ORDER.length*22+10;
+      svg=el(chart,"svg",{viewBox:"0 0 "+W2+" "+H,role:"img","aria-label":"Shelf of threads with arcs joining connected threads"});
+      var gA=el(svg,"g",{}),gS=el(svg,"g",{});
+      ORDER.forEach(function(c){var grp=N.filter(function(n){return n[2]===c});
+        el(svg,"text",{x:4,y:y+12,"font-size":10.5,fill:"var(--ci)",class:"c-"+c,"font-weight":500},CL[c][0]+" "+CL[c][1]);y+=20;
+        grp.forEach(function(n){P[n[0]]={x:railx,y:y+bh/2};var L=40+n[3]*7;
+          var g=el(gS,"g",{class:"spine c-"+n[2],tabindex:0,role:"button","data-k":n[0],"aria-label":n[1]});
+          el(g,"rect",{class:"body",x:railx-2-L,y:y,width:L,height:bh,fill:"var(--c)"});
+          el(g,"rect",{x:railx-5,y:y,width:3,height:bh,fill:"var(--ci)"});
+          el(g,"text",{class:"nm",x:railx-(n[4]?20:10),y:y+16,"text-anchor":"end","font-size":12},n[1]);
+          if(n[4])el(g,"rect",{x:railx-15,y:y+7,width:9,height:10,fill:"var(--ink)"});
+          y+=row;});
+        y+=2;});
+      el(svg,"line",{x1:railx,x2:railx,y1:20,y2:H-6,stroke:"var(--ink)","stroke-width":2});
+      E.forEach(function(e,i){var a=P[e[0]],b=P[e[1]];if(a.y>b.y){var t=a;a=b;b=t}
+        var ry=(b.y-a.y)/2,rx=Math.min(ry*.85,W2-railx-10),d="M"+railx+" "+a.y+" A"+rx+" "+ry+" 0 0 1 "+railx+" "+b.y;
+        arc(gA,d,e,i);});
+    }
+    wire();
+  }
+  function arc(g,d,e,i){var same=N[idx[e[0]]][2]===N[idx[e[1]]][2];
+    el(g,"path",{class:"arc","data-e":i,"data-a":e[0],"data-b":e[1],d:d,stroke:same?"var(--"+N[idx[e[0]]][2]+"-ink)":"var(--mute)","stroke-width":.8+e[2]*1.1,"stroke-linecap":"round"});
+    var h=el(g,"path",{class:"arc-hit","data-e":i,d:d});el(h,"title",{},N[idx[e[0]]][1]+" × "+N[idx[e[1]]][1]+": "+e[3]);}
+
+  /* ---------- grid: the same connections as a lower-triangle table ---------- */
+  function drawGrid(){
+    chart.innerHTML="";var narrow=chart.clientWidth<620,cs=narrow?13:24,lw=narrow?150:220,n=N.length,top=30;
+    var order=[];ORDER.forEach(function(c){N.forEach(function(x){if(x[2]===c)order.push(x)})});
+    var pos={};order.forEach(function(x,i){pos[x[0]]=i});
+    var W=lw+n*cs+10,H=top+n*cs+40;
+    svg=el(chart,"svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Grid of connections between threads"});
+    order.forEach(function(x,i){var y=top+i*cs;
+      var g=el(svg,"g",{class:"spine c-"+x[2],tabindex:0,role:"button","data-k":x[0]});
+      el(g,"rect",{class:"body",x:lw-8,y:y+2,width:6,height:cs-4,fill:"var(--c)"});
+      el(g,"text",{class:"nm",x:lw-14,y:y+cs/2+4,"text-anchor":"end","font-size":narrow?10:12.5},x[1]);
+      el(svg,"rect",{x:lw+i*cs+1,y:top-10,width:cs-2,height:6,fill:"var(--"+x[2]+")"});
+      for(var j=0;j<i;j++)el(svg,"rect",{x:lw+j*cs+.5,y:y+.5,width:cs-1,height:cs-1,fill:"none",stroke:"var(--line)"});
+    });
+    E.forEach(function(e,i){var a=pos[e[0]],b=pos[e[1]];var r=Math.max(a,b),c=Math.min(a,b),s=(cs-4)*Math.sqrt(e[2]/4);
+      var same=N[idx[e[0]]][2]===N[idx[e[1]]][2];
+      var cell=el(svg,"rect",{class:"arc cell","data-e":i,"data-a":e[0],"data-b":e[1],x:lw+c*cs+(cs-s)/2,y:top+r*cs+(cs-s)/2,width:s,height:s,fill:same?"var(--"+N[idx[e[0]]][2]+"-ink)":"var(--ink)"});
+      el(cell,"title",{},N[idx[e[0]]][1]+" × "+N[idx[e[1]]][1]+": "+e[3]);
+      var hit=el(svg,"rect",{class:"arc-hit","data-e":i,x:lw+c*cs,y:top+r*cs,width:cs,height:cs,fill:"transparent"});});
+    el(svg,"text",{x:lw,y:H-12,"font-size":10,fill:"var(--mute)"},"square size: how often two threads touched");
+    wire();
+  }
+
+  function wire(){
+    svg.querySelectorAll(".spine").forEach(function(g){var k=g.dataset.k;
+      g.addEventListener("click",function(){select(k)});
+      g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(k)}});
+      g.addEventListener("mouseenter",function(){highlight(k,null)});
+      g.addEventListener("mouseleave",function(){highlight(sel,selEdge)});});
+    svg.querySelectorAll(".arc-hit").forEach(function(h){var i=+h.dataset.e;
+      h.addEventListener("click",function(){selectEdge(i)});
+      h.addEventListener("mouseenter",function(){highlight(null,i)});
+      h.addEventListener("mouseleave",function(){highlight(sel,selEdge)});});
+    highlight(sel,selEdge);
+  }
+  function highlight(k,ei){
+    var keep={};if(k){keep[k]=1;nb(k).forEach(function(e){keep[e[0]]=1;keep[e[1]]=1})}
+    if(ei!=null){keep[E[ei][0]]=1;keep[E[ei][1]]=1}
+    svg.querySelectorAll(".spine").forEach(function(g){g.classList.toggle("fade",!keep[g.dataset.k])});
+    svg.querySelectorAll(".arc").forEach(function(a){var on=ei!=null?(+a.dataset.e===ei):(a.dataset.a===k||a.dataset.b===k);
+      a.classList.toggle("dim",!on);
+      if(view==="shelf")a.style.stroke=on?"var(--ink)":"";});
+  }
+
+  function select(k){sel=k;selEdge=null;renderPanel();highlight(k,null);markList()}
+  function selectEdge(i){selEdge=i;sel=null;renderEdge(i);highlight(null,i);markList()}
+  function strength(w){return '<span class="str" aria-hidden="true">'+[1,2,3,4].map(function(n){return '<i class="'+(n<=w?"":"off")+'"></i>'}).join("")+'</span>'}
+  function linkBtn(other,e){var o=N[idx[other]];return '<li><button type="button" data-go="'+other+'"><span class="to c-'+o[2]+'"><i></i>'+esc(o[1])+'</span><span class="why">'+esc(e[3])+'</span><span class="n">'+strength(e[2])+'touched '+e[2]+' time'+(e[2]>1?"s":"")+'</span></button></li>'}
+  function renderPanel(){var n=N[idx[sel]],ls=nb(sel).sort(function(a,b){return b[2]-a[2]});
+    panel.className="panel c-"+n[2];
+    panel.innerHTML='<div class="tabrow"><span class="acc">'+CL[n[2]][0]+' · '+CL[n[2]][1].replace("&","&amp;")+'</span><span class="acc">'+ls.length+' links</span></div>'
+      +'<h2>'+esc(n[1])+'</h2><div class="facts"><span><b>'+n[3]+'</b> objects held</span><span>illustrative</span></div>'
+      +(n[4]?'<a class="today-obj" href="#"><span class="acc" style="color:var(--ci)">'+n[4][0]+' · in today’s drawer</span><b>'+esc(n[4][1])+'</b><span class="state"><i></i>Holding</span></a>':'')
+      +'<div><div class="lab" style="margin-bottom:6px">Where it leads</div><ul class="links">'+ls.map(function(e){return linkBtn(e[0]===sel?e[1]:e[0],e)}).join("")+'</ul></div>';
+    goWire();}
+  function renderEdge(i){var e=E[i],a=N[idx[e[0]]],b=N[idx[e[1]]];panel.className="panel";
+    panel.innerHTML='<div class="tabrow" style="background:var(--line)"><span class="acc">A crossing</span><span class="acc">'+strength(e[2])+e[2]+'×</span></div>'
+      +'<div class="edgecard"><div class="pair"><span class="c-'+a[2]+'"><i></i>'+esc(a[1])+'</span><span style="color:var(--mute)">×</span><span class="c-'+b[2]+'"><i></i>'+esc(b[1])+'</span></div><p>'+esc(e[3])+'</p>'
+      +'<div class="facts" style="font:12px var(--f-util);color:var(--mute)">touched '+e[2]+' time'+(e[2]>1?"s":"")+' · illustrative</div></div>'
+      +'<div><div class="lab" style="margin-bottom:6px">Open a thread</div><ul class="links">'+[a,b].map(function(o){return '<li><button type="button" data-go="'+o[0]+'"><span class="to c-'+o[2]+'"><i></i>'+esc(o[1])+'</span><span class="n">'+o[3]+' objects</span></button></li>'}).join("")+'</ul></div>';
+    goWire();}
+  function goWire(){panel.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){select(b.dataset.go)})})}
+
+  /* browse list */
+  var cols=document.getElementById("cols");
+  cols.innerHTML=ORDER.map(function(c){return '<div class="c-'+c+'"><span class="acc">'+CL[c][0]+' · '+CL[c][1].replace("&","&amp;")+'</span>'
+    +N.filter(function(n){return n[2]===c}).map(function(n){return '<button type="button" data-k="'+n[0]+'">'+esc(n[1])+'<span>'+(n[4]?"001":nb(n[0]).length+"×")+'</span></button>'}).join("")+'</div>'}).join("");
+  cols.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){select(b.dataset.k);chart.scrollIntoView({behavior:"smooth",block:"start"})})});
+  function markList(){cols.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-current",b.dataset.k===sel)})}
+
+  function draw(){view==="shelf"?drawShelf():drawGrid()}
+  ["shelf","grid"].forEach(function(v){document.getElementById("v-"+v).addEventListener("click",function(){view=v;
+    document.getElementById("v-shelf").setAttribute("aria-pressed",v==="shelf");document.getElementById("v-grid").setAttribute("aria-pressed",v==="grid");draw()})});
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(draw,150)});
+  draw();select("indev");
+
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

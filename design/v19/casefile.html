@@ -1,0 +1,740 @@
+<title>Case File</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* The case file: one thread's whole dossier, set like a catalogue. A sheet of paper on a desk, index tabs on its
+   right edge; a margin column carries labels so the reading column stays clean. One spacing scale (4px steps),
+   one short type scale, numbers set as figures with small units. The tripwires sit in an inked panel: the one
+   loud thing on the page, because it is the one thing that can prove us wrong. */
+:root{
+  --desk:#f2f3f6; --paper:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e6e7ec; --edge:#d9dbe2; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#b87900; --warn-field:#fff1cc; --bad:#d23a2a; --wash-top:50%;
+  /* the tripwire panel is set in the night palette in both themes */
+  --p-bg:#15171c; --p-ink:#eef0f4; --p-mute:#a3a7b6; --p-line:#2c303b; --p-acc:#ffb889; --p-field:#6e3a1a; --p-ok:#5fd6a3; --p-bad:#ff7a6b;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+  --margin:200px; --tab:var(--in);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#0b0d11; --paper:#14171d; --ink:#eceef3; --mute:#a0a4b4; --faint:#6b6f7e; --line:#252933; --edge:#2b303b; --rule:#eceef3;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --warn-field:#33280e; --bad:#ff7a6b; --wash-top:6%;
+  --p-bg:#1c2029; --p-line:#323744; --tab:#4a3122; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0b0d11; --paper:#14171d; --ink:#eceef3; --mute:#a0a4b4; --faint:#6b6f7e; --line:#252933; --edge:#2b303b; --rule:#eceef3;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --warn-field:#33280e; --bad:#ff7a6b; --wash-top:6%;
+  --p-bg:#1c2029; --p-line:#323744; --tab:#4a3122; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--desk);color:var(--ink);font:400 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;margin:0;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ol,ul,dl,dd,blockquote,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1360px;margin:0 auto}
+.lab{font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mono{font:400 12px/16px var(--f-util);color:var(--mute)}
+.acc{font:500 12px/16px var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.illus{display:inline-block;font:500 10px/14px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:1px 6px;white-space:nowrap;vertical-align:2px;font-style:normal}
+.w{font-style:italic;background:linear-gradient(transparent var(--wash-top),var(--hl) var(--wash-top),var(--hl) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+.w.sm{background:var(--hl)}
+.inst{--hl:var(--w-inst);--hi:var(--w-inst-ink)}.res{--hl:var(--w-res);--hi:var(--w-res-ink)}.ind{--hl:var(--w-ind);--hi:var(--w-ind-ink)}
+.g{font-style:normal;font-family:var(--f-util);color:var(--hi)}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+/* figures: light numerals, small units that sit on the baseline, currency raised */
+.num{font:300 64px/1 var(--f-disp);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.num .u{font:400 .36em/1 var(--f-text);letter-spacing:0;color:var(--mute);margin-left:.12em}
+.num .pre{font:400 .42em/1 var(--f-text);letter-spacing:0;color:var(--mute);vertical-align:.95em;margin-right:.08em}
+.state{display:inline-flex;gap:var(--s2);align-items:center;font:500 11px/16px var(--f-util);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.state.warn i{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent)}
+.state.ret{color:var(--mute)}.state.ret i{background:none;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.btn{font:500 12px/16px var(--f-util);background:transparent;border:1px solid var(--edge);color:var(--ink);padding:var(--s2) var(--s3);cursor:pointer;text-decoration:none;border-radius:2px}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* masthead */
+.mast{padding-block:var(--s5)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5)}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px}
+.crumbs{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;font:400 12px/16px var(--f-util);color:var(--mute)}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.crumbs .sep{color:var(--faint)}
+.acts{display:flex;gap:var(--s2)}
+.top .crumbs{margin-left:auto}
+
+/* the paper and its index tabs */
+.file{display:grid;grid-template-columns:minmax(0,1fr) 156px;align-items:start;padding-bottom:var(--s9)}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--edge);padding:var(--s8) var(--s8) var(--s9);position:relative;z-index:1}
+.sheets{display:grid;gap:var(--s10)}
+.binder{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--s5));display:grid;gap:var(--s1);padding-top:var(--s8)}
+.tab{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px var(--s2);text-decoration:none;color:var(--ink);background:var(--t);border:1px solid var(--edge);border-left:0;border-radius:0 6px 6px 0;padding:var(--s3) var(--s3) var(--s3) var(--s3);margin-right:var(--s3);transition:margin .18s ease,background .18s ease}
+.tab b{font:500 11px/16px var(--f-util);color:var(--in-ink);grid-row:span 2}
+.tab span{font:500 14px/16px var(--f-text)}
+.tab em{font:400 11px/16px var(--f-util);font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.tab:hover{margin-right:0}
+.tab[aria-current="true"]{background:var(--paper);margin-left:-1px;margin-right:0;z-index:2;box-shadow:none}
+.tab[aria-current="true"]::before{content:"";position:absolute;left:0;top:var(--s3);bottom:var(--s3);width:2px;background:var(--in-ink)}
+.sheet{scroll-margin-top:var(--s6);min-width:0}
+.sheet-h{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s2) var(--s7);border-top:1px solid var(--rule);padding-top:var(--s4);margin-bottom:var(--s7)}
+.sheet-h .no{font:300 40px/1 var(--f-disp);letter-spacing:-.03em;color:var(--faint);font-variant-numeric:tabular-nums}
+.sheet-h h2{font:600 40px/48px var(--f-disp);letter-spacing:-.025em;display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.sheet-h h2 small{font:500 12px/16px var(--f-util);letter-spacing:.03em;color:var(--in-ink)}
+.sheet-h p{grid-column:2;color:var(--mute);max-width:60ch;margin-top:var(--s2)}
+.row{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s2) var(--s7)}
+.row>*{min-width:0}
+
+/* cover */
+.cover{display:grid;gap:var(--s9)}
+.cover-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s6) var(--s7);align-items:end}
+.fileline{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:var(--s2);background:var(--c);color:var(--ci);font:500 12px/16px var(--f-util);padding:var(--s1) var(--s2) var(--s1) var(--s2)}
+.chip b{font-weight:500;color:var(--ink)}
+.cover h1{font:600 clamp(52px,7.4vw,104px)/.92 var(--f-disp);letter-spacing:-.05em;margin-top:var(--s5);text-wrap:balance;max-width:11ch}
+.seal{border:1px solid var(--ok);outline:1px solid var(--ok);outline-offset:3px;color:var(--ok);padding:var(--s3) var(--s4);display:grid;gap:var(--s1);justify-items:center;text-align:center;min-width:168px;margin:4px}
+.seal .lab{color:var(--ok);font-size:10px;line-height:12px}
+.seal b{font:600 28px/32px var(--f-disp);letter-spacing:-.01em}
+.seal span{font:400 11px/16px var(--f-util)}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:var(--s7)}
+.tally li{padding:var(--s4) var(--s4) 0 0;display:grid;gap:var(--s2)}
+.tally li+li{padding-left:var(--s4);border-left:1px solid var(--line)}
+.tally .num{font-size:40px}
+.tally li>span:last-child{font:400 12px/16px var(--f-util);color:var(--mute)}
+.position .lead{font:500 28px/36px var(--f-disp);letter-spacing:-.015em;max-width:36ch;text-wrap:pretty}
+.position .then{color:var(--mute);max-width:62ch;margin-top:var(--s4)}
+.position .mono{margin-top:var(--s4)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.fig{padding:var(--s4) var(--s5) 0 0;display:grid;gap:var(--s3);align-content:start}
+.fig+.fig{padding-left:var(--s5);border-left:1px solid var(--line)}
+.fig p{font-size:15px;line-height:22px;max-width:24ch}
+.fig .src{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2);font:400 12px/16px var(--f-util);color:var(--mute)}.fig .src [data-ex]{color:var(--faint)}
+
+/* tripwires: the inked panel */
+.wires{background:var(--p-bg);color:var(--p-ink);border:1px solid var(--p-line);padding:var(--s7) var(--s7) var(--s6);display:grid;gap:var(--s7);border-radius:2px}
+.wires .lab{color:var(--p-mute)}
+.wires-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3) var(--s5);align-items:end;border-bottom:1px solid var(--p-line);padding-bottom:var(--s5)}
+.wires-h h2{font:600 40px/48px var(--f-disp);letter-spacing:-.025em;margin-top:var(--s2)}
+.wires-h p{color:var(--p-mute);margin-top:var(--s1)}
+.readout{display:grid;grid-template-columns:repeat(2,auto);gap:var(--s1) var(--s5);text-align:right}
+.readout .num{font-size:40px;color:var(--p-ink)}
+.readout .lab{display:block}
+.wire-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.wire{display:grid;gap:var(--s5);grid-template-rows:auto auto 1fr auto;padding-right:var(--s6)}
+.wire>svg,.wire>.dial{align-self:center}
+.wire+.wire{padding:0 0 0 var(--s6);border-left:1px solid var(--p-line)}
+.wire-top{display:flex;justify-content:space-between;gap:var(--s3);align-items:center}
+.wire-top .acc{color:var(--p-acc)}
+.wire .state{color:var(--p-ok)}.wire .state i{background:var(--p-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--p-ok) 25%,transparent)}
+.wire h3{font:500 24px/32px var(--f-disp);letter-spacing:-.012em;text-wrap:balance;max-width:24ch}
+.wire svg{display:block;width:100%;height:auto;overflow:visible}
+.wire svg text{font-family:var(--f-util)}
+.dial{display:grid;gap:var(--s3)}
+.dial li{display:grid;grid-template-columns:96px minmax(0,1fr) 28px minmax(0,1fr);gap:var(--s3);align-items:center}
+.dial .lab{line-height:16px}
+.dial .now,.dial .trip{font:500 12px/16px var(--f-util);padding:var(--s2) var(--s3);text-align:center}
+.dial .now{background:var(--p-field);color:var(--p-acc)}
+.dial .trip{border:1px dashed var(--p-bad);color:var(--p-bad)}
+.dial svg{width:28px;height:8px}
+.dial-note{font:400 12px/16px var(--f-util);color:var(--p-mute)}
+.wire dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s2) var(--s3);border-top:1px solid var(--p-line);padding-top:var(--s4);font-size:15px;line-height:22px}
+.wire dt{font:500 11px/22px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--p-mute)}
+.wires-f{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s2) var(--s7);border-top:1px solid var(--p-line);padding-top:var(--s5)}
+.wires-f p{font-size:17px;max-width:64ch}
+
+.activity svg{display:block;width:100%;height:auto}
+.activity svg text{font-family:var(--f-util)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font:400 12px/16px var(--f-util);color:var(--mute)}
+.legend span{display:inline-flex;gap:var(--s2);align-items:center}
+.legend i{width:12px;height:12px;background:var(--hl)}
+
+/* exhibits */
+.tools{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--line);margin-bottom:var(--s2)}
+.filters,.seg{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.filter{font:500 12px/16px var(--f-util);background:transparent;border:1px solid var(--edge);padding:var(--s2) var(--s3);cursor:pointer;display:inline-flex;gap:var(--s2);align-items:center;border-radius:2px;color:var(--ink)}
+.filter em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.filter:hover{border-color:var(--ink)}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filter[aria-pressed="true"] em,.filter[aria-pressed="true"] .g{color:var(--paper)}
+.filter:disabled{opacity:.4;cursor:default}
+.seg{gap:0}.seg .btn{border-radius:0}.seg .btn+.btn{margin-left:-1px}
+.egroup>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:var(--margin) minmax(0,1fr) auto;gap:var(--s1) var(--s7);align-items:baseline;padding:var(--s5) 0 var(--s4);border-bottom:1px solid var(--line)}
+.egroup>summary::-webkit-details-marker{display:none}
+.egroup>summary .acc{color:var(--in-ink)}
+.egroup>summary b{font:600 20px/28px var(--f-disp);letter-spacing:-.01em}
+.egroup>summary .ct{font:400 12px/16px var(--f-util);color:var(--mute);white-space:nowrap;display:flex;gap:var(--s2);align-items:baseline}
+.egroup>summary .ct::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .18s}
+.egroup:not([open])>summary .ct::after{transform:translateY(-1px) rotate(-45deg)}
+.egroup>summary:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.esub{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:baseline;padding:var(--s8) 0 var(--s3);border-bottom:1px solid var(--rule)}
+.egroup.early>summary{padding:var(--s3) 0}
+.egroup.early>summary .acc{color:var(--mute);font-weight:400}
+.egroup.early>summary b{font:500 15px/22px var(--f-text)}
+.kinds{display:inline-flex;gap:3px;margin-left:var(--s3);font-size:12px;vertical-align:2px}
+/* wall labels */
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8) var(--s7);padding:var(--s7) 0 var(--s7)}
+.wl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 var(--s4);align-content:start}
+.wl .n{font:300 40px/1 var(--f-disp);letter-spacing:-.03em;color:var(--in-ink);font-variant-numeric:tabular-nums}
+.wl blockquote{font-size:20px;line-height:30px}
+.wl .card{grid-column:2;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);display:grid;gap:2px;font-size:15px;line-height:22px}
+.wl .card b{font-weight:600}
+.wl .card .kind{color:var(--mute)}
+.wl .card a{text-decoration:none;color:var(--ink)}
+.wl .card a:hover{text-decoration:underline}
+.wl .card .acc{color:var(--mute);margin-top:var(--s2);font-weight:400}
+.ghosts{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:var(--s4) var(--s5);padding:var(--s5) 0 var(--s6)}
+.ghost{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s1) var(--s3);font:400 12px/16px var(--f-util);color:var(--mute);align-items:center}
+.ghost .n{grid-row:span 2;font:300 24px/1 var(--f-disp);color:var(--faint);font-variant-numeric:tabular-nums}
+.ghost .bar{height:6px;background:var(--hl)}
+/* rows density */
+.dense .labels{grid-template-columns:1fr;gap:0;padding:var(--s2) 0 var(--s5)}
+.dense .wl{grid-template-columns:56px minmax(0,1fr) 240px 112px;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.dense .wl .n{font-size:20px}
+.dense .wl blockquote{font-size:15px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dense .wl .card{display:contents}
+.dense .wl .card>*{display:none}
+.dense .wl .card b{display:block;font:500 12px/22px var(--f-util);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dense .wl .card .dt{display:block;font:400 12px/22px var(--f-util);color:var(--mute);text-align:right;white-space:nowrap}
+.dense .ghosts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s2) var(--s4)}
+.dense .ghost .bar{display:none}.dense .ghost .n{font-size:16px;grid-row:auto}
+.wl .card .dt{display:inline}
+.empty{color:var(--mute);padding:var(--s5) 0}
+
+/* file log */
+.logtools{display:flex;justify-content:space-between;gap:var(--s3) var(--s5);flex-wrap:wrap;align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font:400 12px/16px var(--f-util);color:var(--mute)}
+.key span{display:inline-flex;gap:var(--s2);align-items:center}
+.mk{display:inline-block;width:10px;height:10px;border:1.5px solid var(--in-ink);background:var(--paper);flex:none}
+.mk.obj{background:var(--in-ink)}
+.mk.x{border-radius:50%}
+.mk.cond{border-color:var(--ok);background:var(--ok);border-radius:50%}
+.mk.turn{border-color:var(--warn);background:var(--warn);transform:rotate(45deg) scale(.9)}
+.month{border-bottom:1px solid var(--line)}
+.month>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:var(--margin) minmax(0,1fr) auto;gap:var(--s1) var(--s7);align-items:baseline;padding:var(--s4) 0}
+.month>summary::-webkit-details-marker{display:none}
+.month>summary .mo{font:600 20px/28px var(--f-disp);letter-spacing:-.01em;white-space:nowrap;display:flex;gap:var(--s3);align-items:baseline}
+.month>summary .mo small{font:500 10px/14px var(--f-util);letter-spacing:.09em;text-transform:uppercase;color:var(--in-ink)}
+.month>summary .sum{font-size:15px;line-height:22px;color:var(--mute)}
+.month>summary .sum b{color:var(--ink);font-weight:500}
+.month>summary .sum .turned{color:var(--warn);font-weight:500}
+.month>summary .tick{display:flex;gap:6px;align-items:center;align-self:center}
+.month>summary:hover .mo{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.entries{position:relative;padding:var(--s2) 0 var(--s6)}
+.entries::before{content:"";position:absolute;left:calc(var(--margin) + var(--s7) + 4px);top:var(--s5);bottom:var(--s7);border-left:1px solid var(--in-ink)}
+.entries>li{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:0 var(--s7);padding:var(--s2) 0}
+.entries .d{font:400 12px/24px var(--f-util);color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.entries .t{position:relative;padding-left:var(--s6);font-size:15px;line-height:24px;min-width:0}
+.entries .t>.mk{position:absolute;left:0;top:7px}
+.entries .t .acc{color:var(--in-ink)}
+.entries li.ill .t{color:var(--mute)}
+/* the change of mind: the old wording on the old track, struck; the rail jogs to the new one */
+.cmind{margin:var(--s3) 0 var(--s4);background:var(--warn-field);padding:var(--s5) var(--s5) var(--s4)}
+.turn-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);align-items:baseline}
+.turn-h h3{font:600 24px/32px var(--f-disp);letter-spacing:-.015em}
+.turn-h .lab{color:var(--warn)}
+.turn-b{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);margin-top:var(--s5);align-items:stretch}
+.turn-b>div{display:grid;gap:var(--s2);align-content:start}
+.turn-b .lab{color:var(--mute)}
+.turn-b p{font:400 20px/30px var(--f-disp);letter-spacing:-.005em}
+.turn-b .was p{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:1.5px}
+.turn-b .now p{font-weight:500;color:var(--ink)}
+.turn-b svg{width:56px;height:100%;min-height:80px;display:block}
+.turn-why{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid color-mix(in srgb,var(--warn) 35%,transparent);display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);font-size:15px;line-height:22px}
+.turn-why .lab{color:var(--warn)}
+.turn-why p{color:var(--mute)}
+.ph{display:grid;gap:var(--s2);padding-top:var(--s1)}.ph i{display:block;height:8px;background:color-mix(in srgb,var(--mute) 22%,transparent)}
+
+/* conditions */
+.conds li{display:grid;grid-template-columns:var(--margin) minmax(0,1fr) 200px 200px;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.conds li.head{padding:0 0 var(--s3);border-bottom:1px solid var(--rule)}
+.conds li.ret>p{color:var(--mute)}
+.conds p{font-size:15px;line-height:22px}
+.conds .dt{font:400 12px/22px var(--f-util);color:var(--mute);font-variant-numeric:tabular-nums}
+.span{display:block;height:4px;background:var(--line);position:relative;margin-top:var(--s2)}
+.span i{position:absolute;top:0;bottom:0}
+.scale{display:flex;justify-content:space-between;font:400 10px/14px var(--f-util);color:var(--faint);margin-top:var(--s1)}
+
+/* contributors */
+.mixwrap{margin-bottom:var(--s6)}
+.mix{display:flex;height:8px;gap:2px}
+.mix i{height:100%}
+.kinds-list>li{display:grid;grid-template-columns:var(--margin) minmax(0,1fr);gap:var(--s3) var(--s7);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.kinds-list>li:first-child{border-top:1px solid var(--rule)}
+.kind-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s3);align-items:baseline;align-content:start}
+.kind-h .g{font-size:14px}
+.kind-h b{font:600 15px/22px var(--f-text)}
+.kind-h .num{grid-column:2;font-size:40px;margin-top:var(--s2)}
+.people>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.people>li:last-child{border-bottom:0}
+.people b{font-weight:600}
+.people small{grid-column:1;font:400 12px/16px var(--f-util);color:var(--mute)}
+.people .k{grid-row:1/3;grid-column:2;display:flex;gap:var(--s2);align-items:center;font:500 12px/16px var(--f-util);font-variant-numeric:tabular-nums}
+.people .k span{display:flex;gap:2px}.people .k i{width:6px;height:16px;background:var(--hl)}
+.people .more{grid-template-columns:1fr;color:var(--mute);font-size:15px}
+
+/* see also */
+.xrefs>li>a{display:grid;grid-template-columns:var(--margin) minmax(0,1fr) auto;gap:var(--s2) var(--s7);padding:var(--s5) 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.xrefs>li:first-child>a{border-top:1px solid var(--rule)}
+.xrefs .chip{justify-self:start}
+.xrefs b{font:600 24px/32px var(--f-disp);letter-spacing:-.015em;display:block}
+.xrefs p{color:var(--mute);margin-top:var(--s1);max-width:56ch}
+.xrefs .cr{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2);font:400 12px/16px var(--f-util);color:var(--mute);white-space:nowrap}
+.xrefs .cr span{display:flex;gap:3px}.xrefs .cr i{width:8px;height:8px;border-radius:50%;background:var(--ci)}
+.xrefs a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+.foot{padding-block:var(--s7) var(--s9);border-top:1px solid var(--edge)}
+.foot ul{display:grid;gap:var(--s2);max-width:96ch}
+.foot li{font:400 12px/20px var(--f-util);color:var(--mute);padding-left:var(--s5);position:relative}
+.foot li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--f)}
+.printnote{display:none}
+
+@media (max-width:1180px){
+  :root{--margin:152px}
+  .paper{padding:var(--s7) var(--s7) var(--s8)}
+  .wires{padding:var(--s6)}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(3){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line);margin-top:var(--s5)}
+  .conds li{grid-template-columns:var(--margin) minmax(0,1fr) 176px}.conds li>:nth-child(4){grid-column:2/-1}
+}
+@media (max-width:980px){
+  .wire-list{grid-template-columns:1fr;gap:var(--s7)}.wire,.wire+.wire{padding:0;border:0}.wire+.wire{border-top:1px solid var(--p-line);padding-top:var(--s7)}
+  .labels{grid-template-columns:1fr}
+  .dense .wl{grid-template-columns:48px minmax(0,1fr) 180px}.dense .wl .card .dt{display:none}
+}
+@media (max-width:760px){
+  :root{--margin:0px}
+  body{font-size:16px;line-height:1.6}
+  .mast{padding-block:var(--s4)}
+  .top .crumbs{order:3;width:100%;margin-left:0}
+  .file{grid-template-columns:1fr;padding-bottom:var(--s8)}
+  .paper{padding:var(--s6) var(--s5) var(--s8);border-top:0}
+  /* the tab strip: folder tabs hanging off the top edge of the paper */
+  .binder{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;order:-1;padding:var(--s2) 0 0;display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none;background:var(--desk);margin:0 calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--edge)}
+  .binder::-webkit-scrollbar{display:none}
+  .tab{flex:none;grid-template-columns:auto auto;grid-template-rows:auto;align-items:baseline;border:1px solid var(--edge);border-bottom:0;border-radius:6px 6px 0 0;padding:var(--s2) var(--s3);margin:0;gap:var(--s2)}
+  .tab b{grid-row:auto;display:none}
+  .tab span{font-size:13px}
+  .tab:hover{margin:0}
+  .tab[aria-current="true"]{margin:0 0 -1px;padding-bottom:calc(var(--s2) + 1px)}
+  .tab[aria-current="true"]::before{left:var(--s3);right:var(--s3);top:0;bottom:auto;width:auto;height:2px}
+  .sheets{gap:var(--s9)}
+  .sheet-h{grid-template-columns:1fr;margin-bottom:var(--s6);gap:var(--s1)}
+  .sheet-h .no{font-size:12px;line-height:16px;font-family:var(--f-util);font-weight:500;color:var(--in-ink);letter-spacing:.06em}
+  .sheet-h .no::before{content:"Sheet "}
+  .sheet-h h2{font-size:32px;line-height:40px}
+  .sheet-h p{grid-column:1;font-size:15px;line-height:22px}
+  .row{grid-template-columns:1fr;gap:var(--s3)}
+  .cover{gap:var(--s8)}
+  .cover-head{grid-template-columns:1fr;gap:var(--s5)}
+  .cover h1{font-size:46px;margin-top:var(--s4)}
+  .seal{justify-self:start;grid-template-columns:auto auto;justify-items:start;text-align:left;gap:0 var(--s4);align-items:center;min-width:0}
+  .seal .lab{grid-column:1/-1}
+  .tally{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s6)}
+  .tally li:nth-child(3){border-left:0;padding-left:0}
+  .tally li:nth-child(n+3){border-top:1px solid var(--line);margin-top:var(--s3)}
+  .tally li{padding-bottom:var(--s3)}
+  .tally .num{font-size:36px}
+  .position .lead{font-size:24px;line-height:32px}
+  /* figures become a list: numeral left, sentence right */
+  .figs{grid-template-columns:1fr}
+  .fig,.fig+.fig{grid-template-columns:120px minmax(0,1fr);gap:var(--s1) var(--s4);padding:var(--s4) 0;border-left:0;margin:0;border-top:1px solid var(--line)}
+  .fig:first-child{border-top:0}
+  .fig:nth-child(n+3){margin-top:0}
+  .fig .num{grid-row:span 2;font-size:44px}
+  .fig p{max-width:none}
+  .wires{margin:0 calc(-1 * var(--s5));padding:var(--s6) var(--s5);gap:var(--s6);border-radius:0}
+  .wires-h{grid-template-columns:1fr}
+  .wires-h h2{font-size:32px;line-height:40px}
+  .readout{text-align:left;justify-content:start}
+  .wires-f{grid-template-columns:1fr}
+  .dial li{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
+  .dial li>.lab{grid-column:1/-1}
+  .dial svg{width:20px}
+  .egroup>summary{grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s4)}
+  .egroup>summary b{grid-column:1/-1;grid-row:2;font-size:18px;line-height:26px}
+  .labels{gap:var(--s7);padding:var(--s6) 0}
+  .wl{grid-template-columns:40px minmax(0,1fr);gap:0 var(--s3)}
+  .wl .n{font-size:28px}
+  .wl blockquote{font-size:18px;line-height:28px}
+  .dense .wl{grid-template-columns:40px minmax(0,1fr);gap:0 var(--s3)}
+  .dense .wl .card b{grid-column:2;font-size:11px;line-height:16px}
+  .ghosts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .month>summary{grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s4)}
+  .month>summary .sum{grid-column:1/-1;grid-row:2}
+  .entries::before{left:68px}
+  .entries>li{grid-template-columns:56px minmax(0,1fr);gap:0 var(--s3)}
+  .entries .t{padding-left:var(--s5)}
+  .cmind{margin:var(--s6) calc(-1 * var(--s5)) var(--s4) calc(-2 * var(--s5) - 68px);padding:var(--s5)}
+  .month>summary .tick{display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--s5));padding:0 var(--s5) var(--s1);width:calc(100% + 2 * var(--s5))}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:none}
+  .turn-b{grid-template-columns:1fr}
+  .turn-b svg{width:100%;height:40px;min-height:0}
+  .turn-why{grid-template-columns:1fr;gap:var(--s1)}
+  .conds li{grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4)}
+  .conds li.head{display:none}
+  .conds li>p{grid-column:1/-1;grid-row:2}
+  .conds li>:nth-child(3){grid-column:1/-1;grid-row:3}
+  .conds li>:nth-child(4){grid-column:1/-1;grid-row:4}.conds li>:nth-child(4)::before{content:"Last checked "}
+  .kinds-list>li{grid-template-columns:1fr}
+  .kind-h{grid-template-columns:auto minmax(0,1fr) auto}.kind-h .num{grid-column:3;margin:0;font-size:32px}
+  .xrefs>li>a{grid-template-columns:minmax(0,1fr) auto}
+  .xrefs .chip{grid-column:1}.xrefs>li>a>div{grid-column:1/-1;grid-row:2}.xrefs .cr{grid-column:2;grid-row:1;flex-direction:row}
+  .xrefs b{font-size:20px;line-height:28px}
+}
+
+/* print: the file without the binder or the controls, every fold open, links spelled out */
+@media print{
+  :root,:root[data-theme]{--desk:#fff;--paper:#fff;--ink:#000;--mute:#333;--line:#bbb;--edge:#fff;--rule:#000;--wash-top:0%;--margin:120px;--p-bg:#fff;--p-ink:#000;--p-mute:#444;--p-line:#bbb;--p-field:#ffd9bf;--p-acc:#b04d12;--p-ok:#0a7650;--p-bad:#d23a2a}
+  .wires{border:1.5px solid #000;display:block}.wires>*+*,.wire>*+*{margin-top:16px}.wire,.wire-list{display:block}.wire+.wire{margin-top:32px}
+  .wire svg{max-width:420px}.activity svg{max-width:480px}
+  body{font-size:10.5pt}
+  .crumbs,.acts,.binder,.tools,.logtools .btn{display:none!important}
+  .file{display:block;padding:0}
+  .paper{border:0;padding:0}
+  .sheets{gap:0}
+  .sheet{break-before:page}.sheet:first-child{break-before:auto}
+  .sheet-h,.wl,.wire,.wires-h,.figs,.activity,.position,.cmind,.xrefs li,.kinds-list li,.conds li{break-inside:avoid}
+  .wl .card a::after,.xrefs a::after{content:" <" attr(href) ">";font:8pt var(--f-util);word-break:break-all;color:#333}
+  .printnote{display:block;font:9pt var(--f-util);color:#333;margin-top:12px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b style="background:var(--in)"></b><b style="background:var(--mo)"></b><b style="background:var(--te)"></b><b style="background:var(--po)"></b></i>Fathom</div>
+    <nav class="crumbs" aria-label="Where you are"><a href="#s-cover">Atlas</a><span class="sep">/</span><a href="#s-cover">India</a><span class="sep">/</span><span>Case file IN/07</span></nav>
+    <div class="acts"><button class="btn" id="print" type="button">Print</button><button class="btn" id="theme" type="button">Theme: system</button></div>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <div class="file">
+    <div class="paper">
+    <div class="sheets" id="sheets">
+
+      <article class="sheet" id="s-cover" aria-label="Cover">
+        <div class="cover">
+          <div>
+            <div class="cover-head">
+              <div>
+                <div class="fileline"><span class="chip c-in">IN <b>India</b></span><span class="mono">File IN/07 · opened March 2026</span><span class="illus">file no. and date illustrative</span></div>
+                <h1>India’s development path</h1>
+              </div>
+              <div class="seal" aria-label="Condition today: holding"><span class="lab">Condition</span><b>Holding</b><span>checked 28 Nov 2026</span></div>
+            </div>
+            <ol class="tally" id="tally"></ol>
+          </div>
+
+          <section class="row position" aria-label="Where we stand">
+            <div><div class="lab">Where we stand</div><div class="mono">our words</div></div>
+            <div>
+              <p class="lead">India has all but ended extreme poverty on a path that trails China’s by about fifteen years, while its central bank strains against the trilemma.</p>
+              <p class="then">Growth carried extreme poverty from 47.5% of people in 1993 to 2.6% in 2023. Meanwhile the RBI has sold around $192 billion to hold the rupee and is seen as serving no single objective well.</p>
+              <p class="mono">As of IN·001·01, accessioned 28 Nov 2026 · rewritten once before publication</p>
+            </div>
+          </section>
+
+          <section aria-label="Key figures">
+            <div class="lab" style="margin-bottom:var(--s3)">The figures the file rests on</div>
+            <ol class="figs">
+              <li class="fig"><span class="num">2.6<span class="u">%</span></span><p>of Indians in extreme poverty in 2023, down from 47.5% in 1993</p><span class="src ind"><span class="g">●</span><span>Marginal Revolution<br><span data-ex="q2"></span></span></span></li>
+              <li class="fig"><span class="num">15<span class="u">years</span></span><p>India’s lag behind China in income per head</p><span class="src ind"><span class="g">●</span><span>Marginal Revolution<br><span data-ex="q3"></span></span></span></li>
+              <li class="fig"><span class="num"><span class="pre">$</span>192<span class="u">bn</span></span><p>in dollars sold by the RBI across FY25 and FY26 to hold the rupee</p><span class="src ind"><span class="g">●</span><span>Anticipating the Unintended<br><span data-ex="q4"></span></span></span></li>
+              <li class="fig"><span class="num">7.0<span class="u">%</span></span><p>projected growth for India in 2026–27, against 3.1% for the world in 2026</p><span class="src inst"><span class="g">■</span><span>Reserve Bank of India<br><span data-ex="q6,q7"></span></span></span></li>
+            </ol>
+          </section>
+
+          <section class="wires" aria-labelledby="wires-t">
+            <div class="wires-h">
+              <div><span class="lab">Tripwires</span><h2 id="wires-t">What would change our mind</h2><p>Two readings we watch. If either trips, this file’s position fails and we say so here.</p></div>
+              <div class="readout"><span class="num">2</span><span class="num">0</span><span class="lab">set</span><span class="lab">tripped</span></div>
+            </div>
+            <ol class="wire-list">
+              <li class="wire">
+                <div class="wire-top"><span class="acc">Wire 01 · poverty</span><span class="state"><i></i>Holding</span></div>
+                <h3>Extreme poverty rises again in the next official estimate</h3>
+                <svg id="g1" viewBox="0 0 480 196" role="img" aria-label="Extreme poverty: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023. The wire trips if the next estimate is higher than 2.6%."></svg>
+                <dl><dt>Now</dt><dd>2.6% in 2023 · Marginal Revolution, 27 Nov</dd><dt>Trips if</dt><dd>the next official estimate is above 2.6%</dd><dt>Watch</dt><dd>Official poverty estimates</dd></dl>
+              </li>
+              <li class="wire">
+                <div class="wire-top"><span class="acc">Wire 02 · the rupee</span><span class="state"><i></i>Holding</span></div>
+                <h3>The rupee steadies without further heavy dollar sales by the RBI</h3>
+                <div class="dial">
+                  <div class="dial-note">Today (FY25–26), and what would trip the wire. Both must change.</div>
+                  <ul class="dial">
+                    <li><span class="lab">Dollar sales</span><span class="now">~$192bn sold</span><svg viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4h24" stroke="var(--p-mute)" stroke-width="1" stroke-dasharray="2 3"/><path d="M22 1l4 3-4 3" fill="none" stroke="var(--p-mute)" stroke-width="1"/></svg><span class="trip">stop</span></li>
+                    <li><span class="lab">The rupee</span><span class="now">kept falling</span><svg viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4h24" stroke="var(--p-mute)" stroke-width="1" stroke-dasharray="2 3"/><path d="M22 1l4 3-4 3" fill="none" stroke="var(--p-mute)" stroke-width="1"/></svg><span class="trip">steadies</span></li>
+                  </ul>
+                </div>
+                <dl><dt>Now</dt><dd>~$192bn sold across FY25 and FY26; the rupee kept falling</dd><dt>Trips if</dt><dd>the rupee holds while the selling stops</dd><dt>Watch</dt><dd>RBI foreign-exchange intervention data</dd></dl>
+              </li>
+            </ol>
+            <div class="wires-f"><div><div class="lab">As published</div><div class="lab" style="color:var(--p-acc)">28 Nov 2026</div></div><p>If the next official estimate shows extreme poverty rising again, or the rupee steadies without further heavy dollar sales by the RBI, this reading fails.</p></div>
+          </section>
+
+          <section class="row activity" aria-label="Intake by month">
+            <div><div class="lab">Intake by month</div><div class="mono">exhibits, by kind of source</div><span class="illus" style="margin-top:var(--s2)">before 28 Nov illustrative</span></div>
+            <div><svg id="act" viewBox="0 0 760 168" role="img" aria-label="Exhibits added to this file each month, by kind of source, March to November 2026"></svg><div class="legend" id="act-key"></div></div>
+          </section>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-exh" aria-labelledby="h-exh">
+        <header class="sheet-h"><span class="no">02</span><h2 id="h-exh">Exhibits <small id="exh-n"></small></h2><p>The words this file rests on, verbatim, hung with the object that used them.</p></header>
+        <div class="tools">
+          <div class="filters" id="filters" role="group" aria-label="Filter by kind of source"></div>
+          <div class="seg" role="group" aria-label="Density"><button class="btn" type="button" data-d="full" aria-pressed="true">Labels</button><button class="btn" type="button" data-d="dense" aria-pressed="false">Rows</button></div>
+        </div>
+        <div id="exhibits"></div>
+      </article>
+
+      <article class="sheet" id="s-log" aria-labelledby="h-log">
+        <header class="sheet-h"><span class="no">03</span><h2 id="h-log">File log <small id="log-n"></small></h2><p>Everything that happened to this file, newest first. Months fold away; this one stays open. <span class="illus">before 28 Nov illustrative</span></p></header>
+        <div class="logtools">
+          <div class="key"><span><i class="mk obj"></i>object accessioned</span><span><i class="mk"></i>exhibit filed</span><span><i class="mk x"></i>crossed a thread</span><span><i class="mk cond"></i>condition</span><span><i class="mk turn"></i>change of mind</span></div>
+          <button class="btn" type="button" id="openall">Open every month</button>
+        </div>
+        <div id="log"></div>
+      </article>
+
+      <article class="sheet" id="s-cond" aria-labelledby="h-cond">
+        <header class="sheet-h"><span class="no">04</span><h2 id="h-cond">Condition reports <small id="cond-n"></small></h2><p>Every test this file has been held to, and how each one ended.</p></header>
+        <ol class="conds" id="conds"></ol>
+      </article>
+
+      <article class="sheet" id="s-people" aria-labelledby="h-ppl">
+        <header class="sheet-h"><span class="no">05</span><h2 id="h-ppl">Contributors <small id="ppl-n"></small></h2><p>Whose words this file holds, by kind of source.</p></header>
+        <div class="mixwrap"><div class="mix" id="mix" role="img" aria-label="Share of exhibits by kind of source"></div><div class="legend" id="mixkey"></div></div>
+        <ol class="kinds-list" id="people"></ol>
+      </article>
+
+      <article class="sheet" id="s-xref" aria-labelledby="h-xr">
+        <header class="sheet-h"><span class="no">06</span><h2 id="h-xr">See also <small id="xr-n"></small></h2><p>Files this one has crossed, and why. <span class="illus">illustrative</span></p></header>
+        <ol class="xrefs" id="xrefs"></ol>
+        <p class="printnote">Printed from Fathom. Quotes are verbatim; every source is linked above.</p>
+      </article>
+    </div>
+    </div>
+    <nav class="binder" id="binder" aria-label="File sections"></nav>
+  </div>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <ul>
+    <li style="--f:var(--ok)">Real (edition 001, 28 Nov 2026): every quote, verbatim, with its source, date and link; the figures; our claim and its draft; the challenger’s objection; the condition and what it watches.</li>
+    <li style="--f:var(--w-ind)">Real quotes, illustrative filing: the three exhibits “held on file” are real items from the same edition, filed under this thread only for the mock.</li>
+    <li style="--f:var(--faint)">Illustrative (marked): the file number and opening date, every log entry and exhibit before 28 Nov (shown by kind and date only, never with invented words), the earlier conditions, the monthly counts and the cross-references.</li>
+  </ul>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function safe(u){return /^https?:\/\//.test(u)?u:"#"}
+  function $(id){return document.getElementById(id)}
+  var KIND={inst:{g:"■",n:"Institution",cls:"inst"},res:{g:"▲",n:"Research",cls:"res"},an:{g:"◆",n:"Analyst",cls:"ind"},ind:{g:"●",n:"Independent writer",cls:"ind"},ess:{g:"○",n:"Essayist",cls:"ind"}};
+  var ORDER=["inst","res","an","ind","ess"];
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function dfmt(d){var p=d.split("-");return +p[2]+" "+MON[+p[1]-1]+" "+p[0]}
+
+  /* real exhibits, verbatim, from edition 001 */
+  var REAL=[
+    {obj:"IN·001·01",q:"q1",k:"ind",who:"Noahpinion",d:"2026-11-11",title:"India is quietly doing great",url:"https://www.noahpinion.blog/p/india-is-quietly-doing-great",text:"extreme poverty in India has mostly been conquered over the last two decades"},
+    {obj:"IN·001·01",q:"q2",k:"ind",who:"Marginal Revolution",d:"2026-11-27",title:"India is on the Move",url:"https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html",text:"Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"},
+    {obj:"IN·001·01",q:"q3",k:"ind",who:"Marginal Revolution",d:"2026-11-27",title:"India is on the Move",url:"https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html",text:"India now has the same GDP per capita China had in late 2009! India has lagged behind China but by only about 15 years"},
+    {obj:"IN·001·01",q:"q4",k:"ind",who:"Anticipating the Unintended",where:"India",d:"2026-10-25",title:"#365 Tunnel Boring Machines Aren’t Boring",url:"https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent",text:"We have sold dollars worth around $192 billion across FY25 and FY26 to maintain the currency at a preferred level."},
+    {obj:"IN·001·01",q:"q5",k:"ind",who:"Anticipating the Unintended",where:"India",d:"2026-10-25",title:"#365 Tunnel Boring Machines Aren’t Boring",url:"https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent",text:"The central bank is seen as inconsistent in its stance and commitments while no one policy objective has been served well."},
+    {obj:"IN·001·01",q:"q6",k:"inst",who:"Reserve Bank of India",by:"Dr. Poonam Gupta, Deputy Governor",where:"India",d:"2026-10-28",title:"Economic Resilience, Thinner Buffers, Emerging Risks Globally: Where Does India Stand?",url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586",text:"The IMF’s latest World Economic Outlook (WEO, October 2026) projects the global economy to grow at 3.1 per cent in 2026 and 3.4 per cent in 2027."},
+    {obj:"IN·001·01",q:"q7",k:"inst",who:"Reserve Bank of India",by:"Dr. Poonam Gupta, Deputy Governor",where:"India",d:"2026-10-28",title:"Economic Resilience, Thinner Buffers, Emerging Risks Globally: Where Does India Stand?",url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586",text:"Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent."},
+    {obj:"held",k:"inst",who:"Reserve Bank of India",by:"Deputy Governor Rohit Jain",where:"India",d:"2026-11-24",title:"Government securities market: the expanding role of primary dealers",url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592",text:"The primary market subscription as a percentage of the notified amount, while being robust, has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26 and has slightly increased to 58 per cent in the H1 FY 2026-27."},
+    {obj:"held",k:"an",who:"The Core",by:"Govindraj Ethiraj",where:"India",d:"2026-11-27",title:"RBI’s e-rupee has few takers, but the government is forcing its use",url:"https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733",text:"Few use the e-rupee, since UPI already does its job."},
+    {obj:"held",k:"ind",who:"Data For India",where:"India",d:"2026-11-23",title:"How anomalies in temperature and rainfall help us understand climate data",url:"https://www.dataforindia.com/anomalies-measurement/",text:"Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends."}
+  ];
+
+  /* illustrative history, seeded so it is the same on every load */
+  var sd=7;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  function pick(){var r=rnd();return r<.27?"inst":r<.36?"res":r<.5?"an":r<.96?"ind":"ess"}
+  function ymk(m){return m[0]+"-"+(m[1]<10?"0":"")+m[1]}
+  var months=[[2026,3],[2026,4],[2026,5],[2026,6],[2026,7],[2026,8],[2026,9],[2026,10]];
+  var XT=["RBI and the rupee","India electronics","Dollar and sanctions"];
+  var objs=[1,1,1,2,1,1,2,1],LOG={},GH=[];
+  months.forEach(function(m,i){var key=ymk(m),es=[];
+    if(i===0)es.push({d:2,type:"open",t:"File opened"});
+    for(var o=0;o<objs[i];o++){var day=3+Math.floor(rnd()*24),acc="early-"+i+"-"+o,n=2+Math.floor(rnd()*3);
+      es.push({d:day,type:"obj",n:n});
+      for(var e=0;e<n;e++)GH.push({obj:acc,k:pick(),d:key+"-"+(day<10?"0":"")+day,ym:key});}
+    if(i===1||i===4||i===7)es.push({d:12+i,type:"x",t:XT[i===1?0:i===4?1:2]});
+    if(i===3)es.push({d:20,type:"cond",t:"First condition set"});
+    if(i===5)es.push({d:18,type:"turn"});
+    if(i===6)es.push({d:9,type:"cond",t:"A condition retired, with its reason"});
+    if(i===7)es.push({d:22,type:"cond",t:"A condition marked strained"});
+    es.sort(function(a,b){return b.d-a.d});LOG[key]=es;});
+
+  var exhibits=[],nGh=GH.length;
+  GH.forEach(function(g,i){g.no=i+1;exhibits.push(g)});
+  REAL.forEach(function(r,i){r.no=nGh+i+1;r.real=true;r.ym="2026-11";exhibits.push(r)});
+  var total=exhibits.length;
+  document.querySelectorAll("[data-ex]").forEach(function(el){var ns=el.dataset.ex.split(",").map(function(q){return REAL.filter(function(r){return r.q===q})[0].no});el.textContent=(ns.length>1?"exhibits ":"exhibit ")+ns.join("–")});
+
+  var nObj=objs.reduce(function(a,b){return a+b},0)+1;
+  $("tally").innerHTML=[[nObj,"objects"],[total,"exhibits"],[2,"changes of mind"],[9,"months open"]].map(function(t){return '<li><span class="num">'+t[0]+'</span><span>'+t[1]+'</span></li>'}).join("");
+
+  /* wire 01: the three real readings, the threshold, and the reading still to come */
+  function drawG1(){var el=$("g1"),W=Math.round(Math.max(280,el.parentNode.clientWidth||480)),H=196;el.setAttribute("viewBox","0 0 "+W+" "+H);
+    var X0=40,X1=W-16,Y0=24,Y1=150,x=function(y){return X0+(y-1993)/(2028-1993)*(X1-X0)},y=function(v){return Y1-(v/50)*(Y1-Y0)};
+    var pts=[[1993,47.5],[2011,27.1],[2023,2.6]],s="";
+    [0,25,50].forEach(function(v){s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--p-line)" stroke-width="1"/><text x="'+(X0-10)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="var(--p-mute)">'+v+'%</text>'});
+    s+='<path d="M'+pts.map(function(p){return x(p[0])+" "+y(p[1])}).join(" L")+' L'+x(2023)+' '+Y1+' L'+x(1993)+' '+Y1+'Z" fill="var(--p-field)" opacity=".55"/>';
+    s+='<polyline fill="none" stroke="var(--p-acc)" stroke-width="2" stroke-linejoin="round" points="'+pts.map(function(p){return x(p[0])+","+y(p[1])}).join(" ")+'"/>';
+    s+='<line x1="'+x(2023)+'" x2="'+X1+'" y1="'+y(2.6)+'" y2="'+y(2.6)+'" stroke="var(--p-bad)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<line x1="'+(X1-128)+'" x2="'+(X1-108)+'" y1="'+(Y0-14)+'" y2="'+(Y0-14)+'" stroke="var(--p-bad)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+X1+'" y="'+(Y0-10)+'" font-size="11" text-anchor="end" fill="var(--p-bad)">trips above 2.6%</text>';
+    s+='<circle cx="'+x(2027)+'" cy="'+y(2.6)+'" r="6" fill="none" stroke="var(--p-mute)" stroke-width="1.5" stroke-dasharray="2 2"/><text x="'+X1+'" y="'+(Y1+40)+'" font-size="11" text-anchor="end" fill="var(--p-mute)">○ next estimate</text>';
+    pts.forEach(function(p,i){var last=i===2;s+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="'+(last?5:4)+'" fill="'+(last?"var(--p-acc)":"var(--p-bg)")+'" stroke="var(--p-acc)" stroke-width="2"/>';
+      s+='<text x="'+(x(p[0])+10)+'" y="'+(y(p[1])-10)+'" font-size="13" font-weight="500" text-anchor="start" fill="var(--p-ink)">'+p[1]+'%</text>';
+      s+='<text x="'+x(p[0])+'" y="'+(Y1+22)+'" font-size="11" text-anchor="middle" fill="var(--p-mute)">'+p[0]+'</text>'});
+    s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y1+'" y2="'+Y1+'" stroke="var(--p-mute)" stroke-width="1"/>';
+    el.innerHTML=s;
+  }
+
+  /* intake by month, stacked by kind of source */
+  function drawAct(){var el=$("act"),W=Math.round(Math.max(280,el.parentNode.clientWidth||760)),narrow=W<560;el.setAttribute("viewBox","0 0 "+W+" 168");
+    var cols=months.map(ymk).concat(["2026-11"]),base=128,top=24,bw=W/cols.length,mx=0,
+      stacks=cols.map(function(c){var o={};ORDER.forEach(function(k){o[k]=0});exhibits.forEach(function(e){if(e.ym===c)o[e.k]++});var n=0;ORDER.forEach(function(k){n+=o[k]});mx=Math.max(mx,n);return o});
+    var col={inst:"var(--w-inst)",res:"var(--w-res)",an:"var(--w-ind)",ind:"var(--w-ind)",ess:"var(--w-ind)"},s="",gap=narrow?8:20;
+    stacks.forEach(function(o,i){var y=base,x=i*bw+gap/2,w=bw-gap,tot=0,last=i===cols.length-1;
+      if(last)s+='<rect x="'+(x-gap/2+1)+'" y="'+(top-20)+'" width="'+(bw-2)+'" height="'+(base-top+20)+'" fill="none" stroke="var(--rule)" stroke-width="1"/>';
+      ORDER.forEach(function(k){var h=o[k]/mx*(base-top);if(h){s+='<rect x="'+x+'" y="'+(y-h)+'" width="'+w+'" height="'+(h-1)+'" fill="'+col[k]+'"/>';y-=h;tot+=o[k]}});
+      s+='<text x="'+(x+w/2)+'" y="'+(y-8)+'" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="500">'+tot+'</text>';
+      var p=cols[i].split("-");s+='<text x="'+(x+w/2)+'" y="'+(base+24)+'" font-size="11" text-anchor="middle" fill="'+(last?"var(--ink)":"var(--mute)")+'">'+MON[+p[1]-1]+'</text>'});
+    s+='<line x1="0" x2="'+W+'" y1="'+(base+.5)+'" y2="'+(base+.5)+'" stroke="var(--rule)" stroke-width="1"/>';
+    el.innerHTML=s;}
+  $("act-key").innerHTML='<span class="inst"><i></i>institution</span><span class="res"><i></i>research</span><span class="ind"><i></i>analysts and writers</span><span>outlined: this month</span>';
+  function draw(){drawG1();drawAct()}
+  draw();var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(draw,120)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+  /* exhibits: filter by kind, fold by object, labels or rows */
+  var filt="all",dens="full",counts={all:total};
+  ORDER.forEach(function(k){counts[k]=exhibits.filter(function(e){return e.k===k}).length});
+  $("exh-n").textContent=total+" on file";
+  var fl=$("filters");
+  fl.innerHTML='<button class="filter" type="button" data-k="all" aria-pressed="true">All <em>'+total+'</em></button>'+ORDER.map(function(k){var K=KIND[k];return '<button class="filter '+K.cls+'" type="button" data-k="'+k+'" aria-pressed="false"'+(counts[k]?"":" disabled")+'><span class="g">'+K.g+'</span>'+K.n+' <em>'+counts[k]+'</em></button>'}).join("");
+  function label(e){var K=KIND[e.k];
+    return '<li class="wl"><span class="n">'+e.no+'</span><blockquote><span class="w '+K.cls+'">'+esc(e.text)+'</span></blockquote>'+
+      '<div class="card '+K.cls+'"><b>'+esc(e.who)+'</b>'+(e.by?'<span>'+esc(e.by)+'</span>':'')+'<span class="kind"><span class="g">'+K.g+'</span> '+K.n+(e.where?', '+esc(e.where):'')+'</span><span><a href="'+esc(safe(e.url))+'">'+esc(e.title)+' ↗</a><span class="dt">, '+dfmt(e.d)+'</span></span><span class="acc">'+(e.q?e.obj+'·'+e.q:'held · not yet in an object')+'</span></div></li>'}
+  function ghost(e){var K=KIND[e.k];return '<li class="ghost '+K.cls+'"><span class="n">'+e.no+'</span><span><span class="g">'+K.g+'</span> '+K.n.toLowerCase()+'</span><span class="bar" aria-hidden="true"></span><span style="grid-column:2">'+dfmt(e.d)+'</span></li>'}
+  function renderEx(){
+    var shown=exhibits.filter(function(e){return filt==="all"||e.k===filt}),groups=[],by={};
+    shown.slice().reverse().forEach(function(e){var g=e.obj;if(!by[g]){by[g]={id:g,items:[]};groups.push(by[g])}by[g].items.push(e)});
+    groups.sort(function(a,b){var o=function(g){return g.id==="IN·001·01"?0:g.id==="held"?1:2};return o(a)-o(b)||(b.items[0].d<a.items[0].d?-1:1)});
+    var early=groups.filter(function(g){return !g.items[0].real}),nEarly=early.reduce(function(n,g){return n+g.items.length},0);
+    var h=groups.map(function(g,i){var first=g.items[0],real=!!first.real,
+      kinds='<span class="kinds">'+g.items.map(function(e){return '<span class="g '+KIND[e.k].cls+'">'+KIND[e.k].g+'</span>'}).join("")+'</span>',
+      tag=g.id==="held"?"Held on file":real?g.id:dfmt(first.d),
+      name=g.id==="held"?'Filed, not yet used in an object <span class="illus">filing illustrative</span>':real?"India’s ascent strains its central bank":'Object, '+MONL[+first.d.slice(5,7)-1]+kinds,
+      when=g.id==="held"?"23–27 Nov 2026":real?"28 Nov 2026":"",
+      cnt=g.items.length+(real?" exhibit"+(g.items.length>1?"s":""):""),
+      sub=(!real&&g===early[0])?'<div class="esub"><span class="lab">Earlier in the file</span><span class="mono">'+early.length+' objects · '+nEarly+' exhibits, shown by kind and date only</span><span class="illus">illustrative</span></div>':"",
+      items=g.items.slice().reverse(),
+      body=real?'<ol class="labels">'+items.map(label).join("")+'</ol>':'<ol class="ghosts">'+items.map(ghost).join("")+'</ol>';
+      return sub+'<details class="egroup'+(real?'':' early')+'"'+(i<2||(filt!=="all"&&i<4)?" open":"")+'><summary><span class="acc">'+esc(tag)+'</span><b>'+name+'</b><span class="ct">'+cnt+(when?' · '+when:'')+'</span></summary>'+body+'</details>'}).join("");
+    var el=$("exhibits");el.innerHTML=h||'<p class="empty">No exhibits of this kind yet.</p>';el.classList.toggle("dense",dens==="dense");}
+  fl.addEventListener("click",function(ev){var b=ev.target.closest(".filter");if(!b||b.disabled)return;filt=b.dataset.k;fl.querySelectorAll(".filter").forEach(function(c){c.setAttribute("aria-pressed",String(c===b))});renderEx()});
+  document.querySelectorAll("[data-d]").forEach(function(b){b.addEventListener("click",function(){dens=b.dataset.d;document.querySelectorAll("[data-d]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderEx()})});
+  renderEx();
+
+  /* file log */
+  var DRAFT="India's poverty reduction and growth trajectory mirror China's 2000s path, but RBI trilemma struggles signal institutional strain.";
+  var PUB="India has all but ended extreme poverty on a path that trails China’s by about fifteen years, while its central bank strains against the trilemma.";
+  var CRITIC="Remove the unsupported 'institutional strain' inference from the claim, or ground it explicitly in [3]'s statement that the RBI is seen as inconsistent and that no policy objective has been served well.";
+  var JOG='<svg viewBox="0 0 56 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0 V38 Q6 50 18 50 H38 Q50 50 50 62 V100" fill="none" stroke="var(--warn)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M6 50 V100" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="2 4" vector-effect="non-scaling-stroke" opacity=".6"/></svg>';
+  var nov=[
+    {d:28,type:"obj",real:true,html:'<span class="acc">IN·001·01</span> accessioned: <b>India’s ascent strains its central bank</b>, with 7 exhibits'},
+    {d:28,type:"turn",real:true},
+    {d:28,type:"cond",real:true,html:'Condition set: extreme poverty rises again, or the rupee steadies without heavy dollar sales'},
+    {d:27,type:"ex",real:true,html:'Exhibit '+(nGh+9)+' filed: <span class="w sm ind">Few use the e-rupee</span>, The Core <span class="illus">filing illustrative</span>'},
+    {d:24,type:"ex",real:true,html:'Exhibit '+(nGh+8)+' filed: an RBI speech on primary dealers <span class="illus">filing illustrative</span>'}];
+  var MK={open:"mk",obj:"mk obj",ex:"mk",x:"mk x",cond:"mk cond",turn:"mk turn"};
+  function turn(e){
+    if(e.real)return '<div class="cmind"><div class="turn-h"><h3>We changed the claim before it ran</h3><span class="lab">Change of mind · 28 Nov 2026</span></div>'+
+      '<div class="turn-b"><div class="was"><span class="lab">Draft · struck</span><p>'+esc(DRAFT)+'</p></div>'+JOG+'<div class="now"><span class="lab">As published</span><p>'+esc(PUB)+'</p></div></div>'+
+      '<div class="turn-why"><span class="lab">The challenger</span><p>'+esc(CRITIC)+'</p></div></div>';
+    return '<div class="cmind"><div class="turn-h"><h3>A change of mind</h3><span class="illus">illustrative</span></div><div class="turn-b"><div class="was"><span class="lab">Earlier view · struck</span><div class="ph"><i style="width:94%"></i><i style="width:70%"></i></div></div>'+JOG+'<div class="now"><span class="lab">Revised view</span><div class="ph"><i style="width:88%"></i><i style="width:56%"></i></div></div></div></div>'}
+  function entry(e,ym){var p=ym.split("-"),d=e.d+" "+MON[+p[1]-1],t;
+    if(e.type==="turn")t=turn(e);
+    else if(e.html)t=e.html;
+    else if(e.type==="obj")t='An object accessioned, with '+e.n+' exhibits';
+    else if(e.type==="x")t='Crossed <b>'+esc(e.t)+'</b>';
+    else t=esc(e.t);
+    return '<li class="'+(e.real?"":"ill")+'"><span class="d">'+d+'</span><div class="t"><i class="'+MK[e.type]+'"></i>'+t+'</div></li>'}
+  function summary(es,ym){var o=es.filter(function(e){return e.type==="obj"}).length,x=es.filter(function(e){return e.type==="x"}),t=es.some(function(e){return e.type==="turn"}),c=es.filter(function(e){return e.type==="cond"}).length,ex=exhibits.filter(function(e){return e.ym===ym}).length,parts=[];
+    if(o)parts.push('<b>'+o+'</b> object'+(o>1?"s":""));parts.push('<b>'+ex+'</b> exhibits');x.forEach(function(e){parts.push('crossed <b>'+esc(e.t)+'</b>')});if(c)parts.push(c+' condition event'+(c>1?"s":""));if(t)parts.push('<span class="turned">a change of mind</span>');
+    return parts.join(" · ")}
+  var keys=["2026-11"].concat(months.map(ymk).reverse()),nEntries=0;
+  $("log").innerHTML=keys.map(function(k,i){var es=k==="2026-11"?nov:LOG[k];nEntries+=es.length;var p=k.split("-");
+    return '<details class="month"'+(i===0?" open":"")+'><summary><span class="mo">'+MONL[+p[1]-1]+' '+p[0]+(i===0?'<small>this month</small>':'')+'</span><span class="sum">'+summary(es,k)+'</span><span class="tick" aria-hidden="true">'+es.map(function(e){return '<i class="'+MK[e.type]+'"></i>'}).join("")+'</span></summary><ol class="entries">'+es.map(function(e){return entry(e,k)}).join("")+'</ol></details>'}).join("");
+  $("log-n").textContent=nEntries+" entries";
+  var ob=$("openall");
+  ob.addEventListener("click",function(){var open=ob.dataset.o!=="1";document.querySelectorAll(".month").forEach(function(d,i){d.open=open||i===0});ob.dataset.o=open?"1":"0";ob.textContent=open?"Fold to this month":"Open every month"});
+
+  /* conditions, with a span across the file's nine months */
+  var CONDS=[
+    {s:"ok",n:"Holding",t:"Extreme poverty rises again in the next official estimate.",when:"28 Nov 2026 – now",chk:"28 Nov · Marginal Revolution: 2.6% in 2023",real:true,a:8,b:9},
+    {s:"ok",n:"Holding",t:"The rupee steadies without further heavy dollar sales by the RBI.",when:"28 Nov 2026 – now",chk:"28 Nov · RBI intervention data",real:true,a:8,b:9},
+    {s:"warn",n:"Strained",t:"An earlier condition, under strain from newer readings.",when:"Jun 2026 – now",chk:"22 Oct 2026",a:3,b:9},
+    {s:"ret",n:"Retired",t:"An earlier condition, retired when the question it tested stopped applying. Kept on file with its reason.",when:"Jun – Sep 2026",chk:"9 Sep 2026",a:3,b:7}];
+  $("cond-n").textContent=CONDS.length+" on record";
+  var colr={ok:"var(--ok)",warn:"var(--warn)",ret:"var(--faint)"};
+  $("conds").innerHTML='<li class="head"><span class="lab">State</span><span class="lab">The condition</span><span class="lab">In force · Mar → Nov</span><span class="lab">Last checked</span></li>'+CONDS.map(function(c){return '<li class="'+(c.s==="ret"?"ret":"")+'"><span class="state '+(c.s==="ok"?"":c.s)+'"><i></i>'+c.n+'</span><p>'+esc(c.t)+(c.real?'':' <span class="illus">illustrative</span>')+'</p><span class="dt">'+c.when+'<span class="span"><i style="left:'+(c.a/9*100)+'%;right:'+((1-c.b/9)*100)+'%;background:'+colr[c.s]+'"></i></span></span><span class="dt">'+esc(c.chk)+'</span></li>'}).join("");
+
+  /* contributors, named only where the words are real */
+  var P={};REAL.forEach(function(r){if(!P[r.who])P[r.who]={who:r.who,k:r.k,by:[],n:0,where:r.where};P[r.who].n++;if(r.by&&P[r.who].by.indexOf(r.by)<0)P[r.who].by.push(r.by)});
+  var ghostBy={};ORDER.forEach(function(k){ghostBy[k]=GH.filter(function(g){return g.k===k}).length});
+  $("ppl-n").textContent=Object.keys(P).length+" named";
+  $("people").innerHTML=ORDER.map(function(k){var K=KIND[k],ps=Object.keys(P).map(function(x){return P[x]}).filter(function(p){return p.k===k}).sort(function(a,b){return b.n-a.n});
+    var list=ps.map(function(p){return '<li><b>'+esc(p.who)+'</b><span class="k">'+p.n+'<span>'+Array(p.n+1).join('<i></i>')+'</span></span><small>'+esc(p.by.length?p.by.join("; "):K.n.toLowerCase())+(p.where?' · '+esc(p.where):'')+'</small></li>'}).join("");
+    if(ghostBy[k])list+='<li class="more">'+(ps.length?'And ':'')+ghostBy[k]+' earlier exhibit'+(ghostBy[k]>1?'s':'')+', unnamed in this mock</li>';
+    if(!list)list='<li class="more">None on file yet.</li>';
+    return '<li class="'+K.cls+'"><div class="kind-h"><span class="g">'+K.g+'</span><b>'+K.n+'</b><span class="num">'+counts[k]+'</span></div><ol class="people">'+list+'</ol></li>'}).join("");
+  var mixc={inst:"var(--w-inst)",res:"var(--w-res)",an:"var(--w-ind-ink)",ind:"var(--w-ind)",ess:"var(--faint)"};
+  $("mix").innerHTML=ORDER.map(function(k){return counts[k]?'<i style="flex:'+counts[k]+';background:'+mixc[k]+'"></i>':""}).join("");
+  $("mixkey").innerHTML=ORDER.filter(function(k){return counts[k]}).map(function(k){return '<span><i style="background:'+mixc[k]+'"></i>'+KIND[k].n.toLowerCase()+' '+Math.round(counts[k]/total*100)+'%</span>'}).join("");
+
+  /* see also */
+  var XR=[["c-in","IN/02","RBI and the rupee",3,"Fast growth meets the trilemma: the same dollar sales appear in both files."],["c-in","IN/03","India electronics",2,"Factory jobs as the step between farm and office that poverty’s fall still depends on."],["c-po","PO/04","Dollar and sanctions",1,"The rupee’s defence is also a question of how much of the world still settles in dollars."]];
+  $("xr-n").textContent=XR.length+" files";
+  $("xrefs").innerHTML=XR.map(function(x){return '<li><a class="'+x[0]+'" href="#s-xref"><span class="chip">'+x[1]+'</span><div><b>'+esc(x[2])+'</b><p>'+esc(x[4])+'</p></div><span class="cr"><span aria-hidden="true">'+Array(x[3]+1).join("<i></i>")+'</span>crossed '+(x[3]===1?"once":x[3]+" times")+'</span></a></li>'}).join("");
+
+  /* index tabs with counts, following your place */
+  var TABS=[["s-cover","Cover","2 wires"],["s-exh","Exhibits",total],["s-log","File log",nEntries],["s-cond","Conditions",CONDS.length],["s-people","People",Object.keys(P).length],["s-xref","See also",XR.length]];
+  var tint=[88,72,58,46,34,24],binder=$("binder");
+  binder.innerHTML=TABS.map(function(t,i){return '<a class="tab" href="#'+t[0]+'" style="--t:color-mix(in srgb,var(--tab) '+tint[i]+'%,var(--paper))"><b>0'+(i+1)+'</b><span>'+t[1]+'</span><em>'+t[2]+'</em></a>'}).join("");
+  var links=binder.querySelectorAll("a");
+  function setCur(id){links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-current",String(on));
+    if(on&&binder.scrollWidth>binder.clientWidth){var l=a.offsetLeft-24;binder.scrollTo({left:l,behavior:"smooth"})}})}
+  setCur("s-cover");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:"-25% 0px -65% 0px"});document.querySelectorAll(".sheet").forEach(function(s){io.observe(s)})}
+
+  /* print opens every fold so the paper copy is the whole file */
+  addEventListener("beforeprint",function(){draw();document.querySelectorAll("details").forEach(function(d){d.dataset.was=d.open?"1":"0";d.open=true})});
+  addEventListener("afterprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=d.dataset.was==="1"});draw()});
+  $("print").addEventListener("click",function(){print()});
+  var btn=$("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

@@ -1,0 +1,107 @@
+/* Fathom v12 — shared type, colour and furniture for every page.
+   Two typefaces only: Newsreader (roman = our words, italic = their words) and Schibsted Grotesk (labels, data). */
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+
+:root{
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif;
+  --paper:#ffffff; --ink:#131729; --ink-2:#434964; --ink-3:#656b88; --ink-4:#a6abbf;
+  --rule:#e2e4ed; --rule-2:#eff0f5;
+  /* one soft, bright colour per thread */
+  --india:#e03f7a; --capex:#3a5ee0; --econ:#8654ec; --china:#ea5c30; --energy:#17977a;
+  /* tripwire states: calm ink while it holds; amber when strained; red when it trips */
+  --hold:#131729; --strain:#d9900b; --strain-t:#8f5d00; --trip:#e03a3a;
+  --mixk:#000; --tintp:6%;
+  --pad:clamp(16px,4vw,56px); --max:1280px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1120; --ink:#eceef7; --ink-2:#b8bcd2; --ink-3:#8e94af; --ink-4:#5a6080;
+  --rule:#262a40; --rule-2:#1a1d30;
+  --india:#ff6f9e; --capex:#7d98ff; --econ:#b08cff; --china:#ff8a5e; --energy:#45cf9e;
+  --hold:#eceef7; --strain:#f2b23a; --strain-t:#f2b23a; --trip:#ff6464; --mixk:#fff; --tintp:11%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1120; --ink:#eceef7; --ink-2:#b8bcd2; --ink-3:#8e94af; --ink-4:#5a6080;
+  --rule:#262a40; --rule-2:#1a1d30;
+  --india:#ff6f9e; --capex:#7d98ff; --econ:#b08cff; --china:#ff8a5e; --energy:#45cf9e;
+  --hold:#eceef7; --strain:#f2b23a; --strain-t:#f2b23a; --trip:#ff6464; --mixk:#fff; --tintp:11%; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:lining-nums}
+a{color:inherit}
+::selection{background:color-mix(in srgb,var(--capex) 22%,transparent)}
+.page{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+/* a thread's colour, darkened (light) or lightened (dark) enough to read as text */
+[style*="--c"]{--cx:color-mix(in srgb,var(--c) 80%,var(--mixk));--tint:color-mix(in srgb,var(--c) var(--tintp),var(--paper))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--capex);outline-offset:3px;border-radius:2px}
+
+/* ---------- masthead ---------- */
+.mast{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:22px 0 20px;border-bottom:1px solid var(--ink)}
+.wm{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink)}
+.wm b{font:560 27px/1 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.wm span{font:500 12.5px var(--sans);color:var(--ink-3);padding-left:14px;border-left:1px solid var(--rule)}
+.mast nav{display:flex;gap:24px;justify-content:flex-end;align-items:center;font:500 13px var(--sans)}
+.mast nav a{text-decoration:none;color:var(--ink-2)}
+.mast nav a:hover,.mast nav a[aria-current]{color:var(--ink)}
+.mast nav a[aria-current]{box-shadow:inset 0 -1.5px 0 var(--ink)}
+.theme{font:500 12.5px var(--sans);color:var(--ink-2);background:none;border:1px solid var(--rule);border-radius:999px;padding:5px 11px 5px 9px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.theme:hover{border-color:var(--ink-3);color:var(--ink)}
+.theme i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+
+/* ---------- shared furniture ---------- */
+.kick{font:600 11px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;border-top:1px solid var(--ink);padding-top:16px;margin:124px 0 40px}
+.sh h2{margin:0;font:330 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 72}
+.sh p{margin:10px 0 0;grid-column:1;font:400 18px/1.5 var(--serif);color:var(--ink-2);max-width:60ch}
+.sh .kick{grid-column:2;grid-row:1;align-self:start;padding-top:6px}
+/* the honesty mark: anything illustrative carries this hatched swatch */
+.illus{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--sans);color:var(--ink-3);white-space:nowrap}
+.illus::before{content:"";width:11px;height:11px;flex:none;border:1px solid var(--ink-4);background:repeating-linear-gradient(135deg,var(--ink-4) 0 1px,transparent 1px 3.5px)}
+.real{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--sans);color:var(--ink-3);white-space:nowrap}
+.real::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--ink-3)}
+/* source pedigree marks */
+.ped{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--ink-3);white-space:nowrap}
+.ped svg{flex:none}
+sup.n{font:700 .5em/0 var(--sans);color:var(--cx,var(--ink-3));margin-left:.12em;letter-spacing:.03em;vertical-align:.95em;cursor:default}
+.cg{white-space:nowrap}
+
+.endnote{margin:110px 0 0;padding:22px 0 90px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:12px 40px;font:500 12.5px/1.55 var(--sans);color:var(--ink-3)}
+.endnote p{margin:0;max-width:86ch}
+.endnote .keys{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+
+@media (max-width:980px){
+  .mast{grid-template-columns:1fr auto auto}.mast nav a{display:none}.mast nav a.keep{display:inline}
+  .wm b{font-size:24px}
+  .sh{grid-template-columns:1fr;margin:96px 0 28px}.sh .kick{grid-column:1;grid-row:auto;padding:0}
+  .endnote{grid-template-columns:1fr}
+}
+@media (max-width:520px){.wm span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- the thread ruler (shared by front, leaf and thread pages) ---------- */
+.rl{position:relative;height:40px;margin:0 9px 0 0}
+.rl .base{position:absolute;right:0;top:17px;height:1.5px;background:color-mix(in srgb,var(--c) 55%,transparent);transform-origin:left center}
+.rl .mt{position:absolute;top:21px;height:4px;width:1px;background:var(--ink-4)}
+.rl .mt.pre{opacity:.45}
+.rl .mt span{position:absolute;top:6px;left:0;transform:translateX(-50%);font:500 10.5px var(--sans);color:var(--ink-3);white-space:nowrap}
+.rl .k{position:absolute;top:11px;height:13px;width:1.5px;margin-left:-.75px;background:var(--c);opacity:.5}
+.rl .d{position:absolute;top:8px;width:19px;height:19px;margin-left:-9.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--c);color:var(--cx);font:700 10px/16px var(--sans);text-align:center;z-index:2;cursor:default;transition:background .2s,color .2s}
+.rl .d.up{top:-14px}
+.rl .d.up::after{content:"";position:absolute;left:50%;top:17px;height:6px;width:1px;background:var(--c)}
+.rl .d.lit,.rl .d:hover{background:var(--c);color:var(--paper)}
+.rl .now{position:absolute;right:-1.5px;top:4px;height:27px;width:3px;background:var(--c);border-radius:1px}
+.rl .now span{position:absolute;bottom:-17px;right:0;font:600 10.5px var(--sans);color:var(--cx);white-space:nowrap}
+.rl.mini{height:26px;margin:0}
+.rl.mini .base{top:12px}.rl.mini .k{top:7px;height:11px}.rl.mini .mt{top:15px;height:3px;opacity:.6}.rl.mini .mt span{display:none}
+.rl.mini .d{top:8.5px;width:8px;height:8px;margin-left:-4px;background:var(--c);border:1.5px solid var(--paper);box-shadow:0 0 0 .5px var(--c)}
+.rl.mini .now{top:2px;height:21px;width:2.5px}
+/* motion with a meaning: time runs left to right up to today, then the sources land on their dates */
+.js .rl .base{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.3,.1,.2,1)}
+.js .rl .k,.js .rl .d,.js .rl .now{opacity:0;transition:opacity .4s calc(.35s + var(--i,0) * 40ms)}
+.js .rl .d{transition:opacity .35s calc(1s + var(--i,0) * 120ms),background .2s,color .2s}
+.js .rl .now{transition-delay:1s}
+.js .in .rl .base{transform:none}.js .in .rl .k{opacity:.5}.js .in .rl .d,.js .in .rl .now{opacity:1}

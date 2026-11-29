@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom — Edition 001</title>
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"iA Mono";src:url(fonts/iAWriterMonoS-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-display:swap}
+
+:root{
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif; --mono:"iA Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --paper:#ffffff; --ink:#161a30; --ink-2:#4a5070; --ink-3:#959bb0; --rule:#e4e6ef;
+  --india:#d93b74; --capex:#3a5fdc; --econ:#8455ef; --china:#e8553c; --energy:#1f9a72;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.cg{white-space:nowrap}
+sup{font:700 .5em var(--sans);color:var(--cx,var(--ink-3));margin-left:.15em;vertical-align:.85em;letter-spacing:.02em}
+.lbl{font:600 12px/1.3 var(--sans);color:var(--cx,var(--ink-3))}
+.page{max-width:1260px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- masthead ---------- */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:20px;padding:24px 0 18px;border-bottom:1px solid var(--rule);font:500 12.5px var(--sans);color:var(--ink-2)}
+.mast .wm{font:600 13px var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mast .ed{text-align:center}
+.mast nav{display:flex;gap:22px;justify-content:flex-end}
+.mast nav a{text-decoration:none;color:var(--ink-3)}
+.mast nav a:hover{color:var(--ink)}
+
+/* ---------- front: the edition in one sentence, then its tripwires ---------- */
+.front{padding:88px 0 0}
+.front h1{margin:0;max-width:23ch;font:300 clamp(36px,5vw,70px)/1.08 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 72;text-wrap:pretty;color:var(--ink)}
+.front h1 a{text-decoration:none;background-image:linear-gradient(var(--c),var(--c));background-size:100% 2px;background-position:0 96%;background-repeat:no-repeat;transition:background-size .25s}
+.front h1 a:hover{background-size:100% 5px}
+.front h1 a sup{font-size:.24em;vertical-align:2.6em;color:var(--c);margin:0 -.1em 0 .12em;letter-spacing:.04em}
+.front h1 .soft{color:var(--ink-3)}
+/* the four threads on one shared time axis: memory at a glance */
+.tl4{margin-top:72px}
+.tl4 .row{display:grid;grid-template-columns:270px minmax(0,1fr) 150px;gap:22px;align-items:center;padding:7px 0;text-decoration:none;--cx:color-mix(in srgb,var(--c) 80%,#000)}
+.tl4 .nm{font:600 13px var(--sans);color:var(--cx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl4 .nm b{font-weight:600;color:var(--c);margin-right:10px;letter-spacing:.04em}
+.tl4 .ct{font:500 12px var(--sans);color:var(--ink-3);text-align:right;white-space:nowrap}
+.tl4 svg{display:block;width:100%;height:24px;overflow:visible}
+.tl4 .row svg{opacity:.85;transition:opacity .2s}
+.tl4 .row:hover svg{opacity:1}
+.tl4 .row:hover .nm{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tl4 .ax{position:relative;height:22px;margin-top:4px}
+.tl4 .ax span{position:absolute;top:6px;transform:translateX(-50%);font:500 11px var(--sans);color:var(--ink-3);white-space:nowrap}
+.tl4 .ax span.end{transform:translateX(-100%);color:var(--ink-2);font-weight:600}
+.tl4 .ax span:first-child{transform:none}
+.tl4 .axl{border-top:1px solid var(--rule)}
+.ledger{margin-top:72px}
+.ledger .hd{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding:14px 0 10px;flex-wrap:wrap;gap:10px}
+.ledger .hd b{font:600 15px var(--sans)}
+.ledger .hd span{font:500 12.5px var(--sans);color:var(--ink-3)}
+.ledger table{width:100%;border-collapse:collapse}
+.ledger th{text-align:left;font:500 11.5px var(--sans);color:var(--ink-3);padding:8px 16px 8px 0;border-bottom:1px solid var(--rule)}
+.ledger td{vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);font:400 15.5px/1.45 var(--serif)}
+.ledger td.n{font:600 12px var(--sans);color:var(--c);width:40px;padding-top:19px}
+.ledger td.cl a{text-decoration:none;font-weight:450}
+.ledger td.cl a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ledger td.tw{font-style:italic;color:var(--ink-2);width:38%}
+.ledger td.w{font:500 12.5px/1.45 var(--sans);color:var(--ink-2);width:17%}
+.ledger td.st{width:110px;font:600 12px var(--sans);white-space:nowrap;padding-top:19px}
+.ledger td.st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:0}
+
+/* ---------- section heads ---------- */
+.sh{display:flex;gap:18px;align-items:baseline;border-top:1px solid var(--ink);padding-top:14px;margin:150px 0 30px;flex-wrap:wrap}
+.sh b{font:600 15px var(--sans)}
+.sh span{font:italic 400 17px var(--serif);color:var(--ink-2)}
+
+/* ---------- a leaf ---------- */
+.leafwrap{padding:140px 0 0;--cx:color-mix(in srgb,var(--c) 80%,#000)}
+/* the thread: every change since it began, today's filled; it runs into the leaf */
+.thread{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-bottom:18px}
+.thread .nm{font:600 13px/1.3 var(--sans);color:var(--cx);white-space:nowrap}
+.thread .nm small{display:block;font-weight:500;color:var(--ink-3)}
+.thread svg{display:block;width:100%;height:30px;overflow:visible}
+.thread .mv{font:italic 400 15px/1.35 var(--serif);color:var(--ink-2);text-align:right;max-width:260px}
+.leaf{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,250px);grid-template-areas:"l m r" "b b b";border-top:2px solid var(--c)}
+.dbl{border-color:color-mix(in srgb,var(--c) 28%,var(--rule))}
+.marg{padding:34px 28px 30px 0}
+.marg.l{grid-area:l;border-right:1px solid color-mix(in srgb,var(--c) 28%,var(--rule))}
+.marg.r{grid-area:r;border-left:1px solid color-mix(in srgb,var(--c) 28%,var(--rule));padding:34px 0 30px 28px}
+.mula{grid-area:m;padding:40px clamp(24px,3.4vw,52px) 40px}
+.bot{grid-area:b;border-top:1px solid color-mix(in srgb,var(--c) 28%,var(--rule));padding:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 34px;font:500 12.5px var(--sans);color:var(--ink-3)}
+.bot .grp{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.bot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.bot a:hover{border-color:var(--cx)}
+.bot .conn a{border:0;display:inline-flex;gap:6px;align-items:center;font-weight:500;color:var(--ink-2)}
+.bot .conn a i{width:8px;height:8px;border-radius:50%;background:var(--d)}
+
+/* the gloss: the writers' own words hang in the margins */
+.q{margin:0 0 30px;font:italic 400 15.5px/1.52 var(--serif);font-variation-settings:"opsz" 16;color:var(--ink);text-wrap:pretty}
+.q:last-child{margin-bottom:0}
+.q .no{display:inline-block;font:700 10.5px/16px var(--sans);font-style:normal;color:#fff;background:var(--cx);border-radius:8px;min-width:16px;text-align:center;padding:0 4px;margin-right:7px;vertical-align:1px}
+.q .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:9px;font:600 12px var(--sans);font-style:normal}
+.q .who a{text-decoration:none;color:var(--cx)}
+.q .who a:hover{text-decoration:underline;text-underline-offset:3px}
+.q .who small{font-weight:500;color:var(--ink-3)}
+.q .who svg{flex:none}
+.marg .none{font:italic 400 14px/1.5 var(--serif);color:var(--ink-3)}
+
+/* the centre: our synthesis */
+.mula h2{margin:0;font:330 clamp(28px,2.9vw,42px)/1.15 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 60;text-wrap:pretty}
+.mula h2 sup{font-size:.36em;color:var(--ink-3);vertical-align:1.25em}
+.mula .mech{margin:22px 0 0;font:400 17.5px/1.6 var(--serif);color:var(--ink-2);font-variation-settings:"opsz" 18;text-wrap:pretty}
+/* the contrast, only when it is real; one side may be left open */
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid var(--rule)}
+.pair .side{padding:18px 22px 4px 0}
+.pair .side + .side{padding:18px 0 4px 22px;border-left:1px solid var(--rule)}
+.plab{display:flex;align-items:center;gap:8px;margin-bottom:14px;font:600 12.5px var(--sans);color:var(--cx)}
+.pair .side + .side .plab{color:var(--ink)}
+.plab svg{flex:none;overflow:visible}
+.pair ul{list-style:none;margin:0;padding:0}
+.pair li{font:400 15.5px/1.45 var(--serif);padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--rule)}
+.pair li:last-child{border:0;margin:0}
+.pair .side + .side li{color:var(--ink-2)}
+.pair .open{position:relative;border-left-style:dashed!important}
+.pair .open p{font:italic 400 14.5px/1.5 var(--serif);color:var(--ink-3);margin:2px 0 0}
+.fig{margin:0 0 18px}
+.fig svg{display:block;width:100%;max-width:250px;height:auto;overflow:visible}
+.fig figcaption{font:italic 400 12.5px/1.45 var(--serif);color:var(--ink-3);margin-top:8px}
+.fig figcaption sup{font-size:.7em}
+svg .lab{font:500 10.5px var(--sans);fill:var(--ink-3)}
+svg .val{font:700 11px var(--sans);fill:var(--ink)}
+/* the tripwire: the claim's own exit condition */
+.trip{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:6px 24px;position:relative;padding-top:18px}
+.trip::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--c);transform-origin:left center;transform:scaleX(0);transition:transform 1.5s cubic-bezier(.3,.1,.2,1) .2s}
+.trip .e{position:absolute;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .5s 1.4s}
+.trip .e.a{left:-4px}.trip .e.b{right:-4px}
+.leafwrap.in .trip::before{transform:scaleX(1)}
+.leafwrap.in .trip .e{opacity:1}
+.trip .t{font:600 12.5px var(--sans);color:var(--cx)}
+.trip .st{font:600 12px var(--sans);color:var(--ink-2);display:flex;align-items:center;gap:7px;white-space:nowrap;justify-self:end}
+.trip .st i{width:7px;height:7px;border-radius:50%;background:var(--c);display:block}
+.trip p{grid-column:1/3;margin:0;font:italic 400 17.5px/1.5 var(--serif);font-variation-settings:"opsz" 18}
+.trip .w{grid-column:1/3;font:500 12.5px var(--sans);color:var(--ink-3)}
+.trip .w b{color:var(--ink-2);font-weight:600}
+
+/* ---------- unheard: raw primary text, margins left empty ---------- */
+.raw{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,250px);border-top:1px solid var(--rule)}
+.raw > .m{min-width:0;grid-column:2;padding:28px clamp(24px,3.4vw,52px) 30px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.raw > .l{padding:28px 28px 0 0;font:600 12.5px/1.4 var(--sans);color:var(--ink-2)}
+.raw > .l small{display:block;font-weight:500;color:var(--ink-3);margin-top:3px}
+.raw h4{margin:0 0 12px;font:400 21px/1.28 var(--serif);letter-spacing:-.008em;font-variation-settings:"opsz" 24}
+.raw h4 a{text-decoration:none}
+.raw h4 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* the excerpt: a document facsimile, numbered like a transcript, with figures and dates picked out */
+.doc{margin:4px 0 0;border:1px solid var(--rule);border-radius:10px;background:linear-gradient(#fbfcfe,#f6f7fb);overflow:hidden;box-shadow:inset 0 1px 0 #fff}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid var(--rule);font:600 11.5px var(--sans);color:var(--ink-2);background:rgba(255,255,255,.7)}
+.doc .dh span{display:flex;align-items:center;gap:8px}
+.doc .dh svg{color:var(--hl)}
+.doc .dh small{font-weight:500;color:var(--ink-3);letter-spacing:.02em}
+.doc ol{margin:0;padding:14px 18px 16px 0;list-style:none;counter-reset:ln;overflow-x:auto}
+.doc li{counter-increment:ln;display:grid;grid-template-columns:44px 1fr;font:400 12.75px/1.85 var(--mono);color:var(--ink);white-space:pre;font-feature-settings:"calt" 0}
+.doc li::before{content:counter(ln);text-align:right;padding-right:16px;color:var(--ink-3);opacity:.65;font-size:11px;border-right:1px solid var(--rule);margin-right:16px}
+.doc mark{background:none;color:var(--hl);font-weight:400;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--hl) 14%,transparent);border-radius:2px}
+.doc li:hover{background:rgba(58,95,220,.04)}
+.raw .cov{margin-top:16px;display:flex;align-items:center;gap:12px;font:500 12px var(--sans);color:var(--ink-3)}
+.raw .cov svg{flex:none}
+
+/* ---------- opening lines ---------- */
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.ln{display:block;text-decoration:none;padding:30px 0 32px;border-top:1px solid var(--rule)}
+.ln q{display:block;font:italic 300 clamp(21px,2vw,27px)/1.32 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 36;quotes:"“" "”";text-wrap:pretty}
+.ln .who{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:16px;font:600 12.5px var(--sans)}
+.ln .who span{font-weight:500;color:var(--ink-3)}
+.ln:hover q{color:var(--ink-2)}
+
+/* ---------- method ---------- */
+.proc{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--rule)}
+.proc div{padding:6px 18px 24px 0;position:relative}
+.proc div + div{padding-left:18px;border-left:1px solid var(--rule)}
+.proc div + div::before{content:"";position:absolute;left:-5px;top:20px;border:4px solid transparent;border-left:5px solid var(--ink-3)}
+.proc b{display:block;font:300 44px/1 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 72;font-feature-settings:"lnum"}
+.proc span{display:block;font:600 12.5px/1.4 var(--sans);color:var(--ink);margin-top:10px}
+.proc small{display:block;font:400 12px/1.4 var(--sans);color:var(--ink-3);margin-top:4px}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin:44px 0 0}
+.promise h3{margin:0;font:600 15px var(--sans)}
+.promise p{margin:10px 0 0;font:400 18px/1.6 var(--serif);color:var(--ink-2)}
+.endnote{margin:80px 0 0;padding:22px 0 90px;border-top:1px solid var(--rule);font:500 12px var(--sans);color:var(--ink-3)}
+
+/* ---------- narrow ---------- */
+@media (max-width:980px){
+  .tl4 .row{grid-template-columns:1fr auto;gap:4px 12px}.tl4 .row svg{grid-column:1/3;grid-row:2}.tl4 .row > span:empty{display:none}.tl4 .row .ax{grid-column:1/3}
+  .mast{grid-template-columns:1fr auto}.mast nav{display:none}.mast .ed{text-align:right}
+  .ledger thead{display:none}.ledger tr{display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .ledger td{border:0;padding:2px 0;width:auto!important}.ledger td.n{grid-row:span 4}
+  .thread{grid-template-columns:1fr}.thread .mv{text-align:left;max-width:none}
+  .leaf{grid-template-columns:1fr;grid-template-areas:"m" "l" "r" "b"}
+  .marg.l,.marg.r{border:0;border-top:1px solid var(--rule);padding:24px 0}
+  .mula{padding:30px 0}
+  .pair{grid-template-columns:1fr}.pair .side + .side{border-left:0!important;border-top:1px solid var(--rule);padding:18px 0 4px}
+  .raw{grid-template-columns:1fr}.raw > .m{grid-column:1;border:0;padding:8px 0 26px}.raw > .l{padding:24px 0 0}
+  .lines{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr}.proc div:nth-child(odd){padding-left:0;border-left:0}.proc div:nth-child(odd)::before{display:none}
+  .promise{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){.trip::before{transform:none;transition:none}.trip .e{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><a class="wm" href="#">Fathom</a><span class="ed">Edition 001 · Saturday, 28 November 2026</span>
+  <nav><a href="atlas.html">Threads</a><a href="#">Dossiers</a><a href="#">Sources</a><a href="#method">Method</a></nav></header>
+
+<section class="front">
+  <h1><span class="soft">Today:</span> <a href="#s0" style="--c:var(--india)">India’s ascent strains its central bank<sup>01</sup></a>; <a href="#s1" style="--c:var(--capex)">a trillion dollars of AI spending waits on productivity<sup>02</sup></a>; <a href="#s2" style="--c:var(--econ)">models drift toward commodity<sup>03</sup></a>; and <a href="#s3" style="--c:var(--china)">American data quietly trains Chinese labs<sup>04</sup></a>.</h1>
+  <div class="tl4" id="tl4" aria-label="The four threads in this edition, on one time axis"></div>
+  <div class="ledger">
+    <div class="hd"><b>Tripwires</b><span>What would prove each claim wrong, and what we are watching for it</span></div>
+    <table><thead><tr><th></th><th>Claim</th><th>Tripwire</th><th>Watching</th><th>Status</th></tr></thead><tbody id="tw"></tbody></table>
+  </div>
+</section>
+
+<div id="leaves"></div>
+
+<div class="sh"><b>Unheard</b><span>Primary research nobody has written about yet. Set down as it reads, margins empty.</span></div>
+<div id="raw"></div>
+
+<div class="sh"><b>Opening lines</b><span>Long pieces worth reading whole, introduced in the writers’ own first words.</span></div>
+<div class="lines" id="lines"></div>
+
+<div class="sh" id="method"><b>How this edition was made</b><span>Every step, counted.</span></div>
+<div class="proc" id="proc"></div>
+<div class="promise">
+  <div><h3>Our promise to writers</h3><p>Your words frame our pages; they never replace them. At most 280 characters from any one piece, always with your name and a link, and never a stand-in for a paywalled essay.</p></div>
+  <div><h3>Our promise to readers</h3><p>Every claim carries the condition that would prove it wrong, and we keep checking it. When a tripwire trips, we say so on the thread, in public.</p></div>
+</div>
+<p class="endnote">Mock-up. Stories, quotes and figures come from Edition Zero; claim wording is hand-edited. Thread histories and connected threads are illustrative until the thread store exists.</p>
+</div>
+
+<script>
+"use strict";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//.test(u)?u:"#";
+const cites=t=>esc(t).replace(/(\S+)\s*((?:\[\d+\])+)([.,;:]?)/g,(_,w,g,p)=>`<span class="cg">${w}<sup>${[...g.matchAll(/\d+/g)].map(m=>m[0]).join(",")}</sup>${p}</span>`);
+/* ---------- visual glosses ---------- */
+const F={};
+F.poverty=(w=190)=>{const h=128,l=16,r=40,t=24,b=24,pts=[[1993,47.5],[2011,27.1],[2023,2.6]];
+  const X=yr=>l+(yr-1993)/30*(w-l-r), Y=v=>t+(1-v/50)*(h-t-b);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Extreme poverty in India: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023">
+  <line x1="${l}" x2="${w-r+18}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)" stroke-width="1"/>
+  <path d="M${pts.map(([a,v])=>X(a)+" "+Y(v)).join(" L")}" fill="none" stroke="var(--c)" stroke-width="2"/>
+  <path d="M${X(1993)} ${Y(0)} L${pts.map(([a,v])=>X(a)+" "+Y(v)).join(" L")} L${X(2023)} ${Y(0)}Z" fill="var(--c)" opacity=".1"/>
+  ${pts.map(([a,v],i)=>`<circle cx="${X(a)}" cy="${Y(v)}" r="3.5" fill="var(--c)"/><text class="val" x="${X(a)+(i==2?8:i==0?-6:0)}" y="${Y(v)+(i==2?4:-9)}" text-anchor="${i==2||i==0?"start":"middle"}">${v}%</text><text class="lab" x="${X(a)}" y="${h-6}" text-anchor="${i==0?"start":"middle"}">${a}</text>`).join("")}</svg>`};
+F.timeline=(w=190)=>{const h=108,l=6,r=6,X=yr=>l+(yr-1970)/60*(w-l-r),y=62;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="China began reforms in 1978, India in 1991">
+  <line x1="${l}" x2="${w-r}" y1="${y}" y2="${y}" stroke="var(--ink-3)" stroke-width="1"/>
+  ${[1970,1980,1990,2000,2010,2020,2030].map(a=>`<line x1="${X(a)}" x2="${X(a)}" y1="${y-3}" y2="${y+3}" stroke="var(--ink-3)"/>`).join("")}
+  <path d="M${X(1978)} 30 V24 H${X(1991)} V30" fill="none" stroke="var(--ink-3)"/><text class="lab" x="${(X(1978)+X(1991))/2}" y="18" text-anchor="middle">13 years</text>
+  <circle cx="${X(1978)}" cy="${y}" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${X(1991)}" cy="${y}" r="5" fill="var(--c)"/>
+  <circle cx="${X(2026)}" cy="${y}" r="2.5" fill="var(--ink)"/>
+  <text class="val" x="${X(1978)}" y="${y-12}" text-anchor="middle">1978</text><text class="val" x="${X(1991)}" y="${y-12}" text-anchor="middle">1991</text>
+  <text class="lab" x="${X(1978)}" y="${y+20}" text-anchor="middle">China</text><text class="lab" x="${X(1991)}" y="${y+20}" text-anchor="middle">India</text><text class="lab" x="${X(2026)}" y="${y+20}" text-anchor="middle">now</text></svg>`};
+const bar=(w,pct,label,fill)=>{const h=58,max=120,X=v=>v/max*w;
+  return `<text class="lab" x="0" y="11">${label}</text>
+  <rect x="0" y="20" width="${w}" height="14" fill="var(--rule)" opacity=".55"/><rect x="0" y="20" width="${Math.max(X(pct),2.5)}" height="14" fill="${fill}"/>
+  <text class="big" x="0" y="58">+${pct}%</text>`};
+F.bar=(w,pct,label,fill)=>`<svg viewBox="0 0 ${w} 62" role="img" aria-label="${label}: up ${pct}%">${bar(w,pct,label,fill)}</svg>`;
+F.pair=(w=240)=>`<svg viewBox="0 0 ${w} 126" role="img" aria-label="Hyperscaler capex up 118%; output per hour up 2%, on the same scale">${bar(w,118,"Hyperscaler capex","var(--c)")}<g transform="translate(0,64)">${bar(w,2,"Output per hour","var(--ink)")}</g></svg>`;
+F.margin=(w=190,unknown=false)=>{const h=unknown?96:70,X=v=>v/100*w,y=30;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${unknown?"Inference margin of 40 to 50 percent, unknown after training costs":"Inference gross margin of 40 to 50 percent"}">
+  <defs><pattern id="hz${w}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--c)" stroke-width="1.2" opacity=".55"/></pattern></defs>
+  <line x1="0" x2="${w}" y1="${y+16}" y2="${y+16}" stroke="var(--ink-3)"/>
+  ${[0,25,50,75,100].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${y+13}" y2="${y+19}" stroke="var(--ink-3)"/><text class="lab" x="${X(v)}" y="${y+32}" text-anchor="${v==0?"start":v==100?"end":"middle"}">${v}%</text>`).join("")}
+  ${unknown?`<rect x="0" y="${y}" width="${X(50)}" height="12" fill="url(#hz${w})"/><rect x="${X(40)}" y="${y}" width="${X(10)}" height="12" fill="none" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="3 2"/><text class="big" x="${X(20)}" y="${y-6}" text-anchor="middle">?</text><text class="lab" x="0" y="${h-4}">after training costs and hardware life</text>`
+   :`<rect x="${X(40)}" y="${y}" width="${X(10)}" height="12" fill="var(--c)"/><text class="val" x="${X(45)}" y="${y-8}" text-anchor="middle">40–50%</text>`}</svg>`};
+F.flow=(w=190)=>{const v=["Mercor","Surge AI","AfterQuery","Turing"],nx=w*.62,ny=50;
+  return `<svg viewBox="0 0 ${w} 104" role="img" aria-label="Mercor, Surge AI, AfterQuery and Turing sell about 500 million dollars of data to Chinese AI labs">
+  ${v.map((n,i)=>{const y=12+i*26;return `<text class="lab" x="0" y="${y+4}">${n}</text><path d="M${w*.36} ${y} C${w*.5} ${y} ${w*.5} ${ny} ${nx-14} ${ny}" fill="none" stroke="var(--c)" stroke-width="1.3" opacity=".7"/><circle cx="${w*.36}" cy="${y}" r="2.5" fill="var(--c)"/>`}).join("")}
+  <circle cx="${nx}" cy="${ny}" r="14" fill="var(--c)"/><text x="${nx}" y="${ny+4}" text-anchor="middle" style="font:700 9.5px Schibsted,sans-serif;fill:#fff">$0.5B</text>
+  <path d="M${nx+16} ${ny} H${w-4}" stroke="var(--ink)" stroke-width="1.3"/><path d="M${w-8} ${ny-4} L${w-3} ${ny} L${w-8} ${ny+4}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  <text class="lab" x="${w}" y="${ny+22}" text-anchor="end">Chinese labs</text></svg>`};
+const pm=(side,open)=>`<svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true">${open
+  ?`<circle cx="4" cy="5" r="3.2" fill="var(--c)"/><path d="M7 5 H17" stroke="var(--c)" stroke-width="1.3"/><path d="M17 5 H23" stroke="var(--c)" stroke-width="1.3" stroke-dasharray="1.5 2"/>`
+  :`<path d="M4 5 H20" stroke="var(--ink-3)" stroke-width="1.2"/><circle cx="4" cy="5" r="3.2" fill="${side==="l"?"var(--c)":"#fff"}" stroke="${side==="l"?"var(--c)":"var(--ink-3)"}" stroke-width="1.2"/><circle cx="20" cy="5" r="3.2" fill="${side==="r"?"var(--ink)":"#fff"}" stroke="${side==="r"?"var(--ink)":"var(--ink-3)"}" stroke-width="1.2"/>`}</svg>`;
+
+
+/* refined glosses: no fills, no KPI numerals, every unknown stated in words */
+F.poverty=(w=290)=>{const h=118,l=18,r=44,t=22,b=22,pts=[[1993,47.5],[2011,27.1],[2023,2.6]];
+  const X=yr=>l+(yr-1993)/30*(w-l-r), Y=v=>t+(1-v/50)*(h-t-b);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Extreme poverty in India: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023">
+  <line x1="${l-6}" x2="${w-r+28}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)"/>
+  <path d="M${pts.map(([a,v])=>X(a)+" "+Y(v)).join(" L")}" fill="none" stroke="var(--c)" stroke-width="1.8"/>
+  ${pts.map(([a,v],i)=>`<circle cx="${X(a)}" cy="${Y(v)}" r="3.2" fill="#fff" stroke="var(--c)" stroke-width="1.8"/><text class="val" x="${X(a)+(i==2?9:i==0?-4:0)}" y="${Y(v)+(i==2?4:-9)}" text-anchor="${i==1?"middle":"start"}">${v}%</text><text class="lab" x="${X(a)}" y="${h-4}" text-anchor="${i==0?"start":"middle"}">${a}</text>`).join("")}</svg>`};
+/* one drawing width for every margin figure, so type sizes match */
+const _tl=F.timeline,_fl=F.flow; F.timeline=()=>_tl(290); F.flow=(w=290)=>_fl(w);
+const bar2=(w,pct,label,fill)=>{const max=120,X=v=>v/max*w;
+  return `<text class="lab" x="0" y="10">${label}</text><rect x="0" y="17" width="${w}" height="7" fill="var(--rule)"/><rect x="0" y="17" width="${Math.max(X(pct),2.5)}" height="7" fill="${fill}"/><text class="val" x="${Math.min(X(pct)+6,w-30)}" y="${pct>100?40:23.5}" ${pct>100?'text-anchor="end"':""}>+${pct}%</text>`};
+F.bar=(_w,pct,label,fill,w=290)=>`<svg viewBox="0 0 ${w} 44" role="img" aria-label="${label}: up ${pct}%">${bar2(w,pct,label,fill)}</svg>`;
+F.pair=(w=300)=>`<svg viewBox="0 0 ${w} 96" role="img" aria-label="Hyperscaler capex up 118%; output per hour up 2%, same scale">${bar2(w,118,"Big-five hyperscaler capex, year on year","var(--c)")}<g transform="translate(0,52)">${bar2(w,2,"US output per hour, year on year","var(--ink)")}</g></svg>`;
+F.margin=(w=290,unknown=false)=>{const X=v=>v/100*w,h=unknown?70:54;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Inference gross margin 40 to 50 percent${unknown?"; margin after training costs not disclosed":""}">
+  <line x1="0" x2="${w}" y1="22" y2="22" stroke="var(--rule)" stroke-width="7"/>
+  <rect x="${X(40)}" y="18.5" width="${X(10)}" height="7" fill="var(--c)"/><text class="val" x="${X(45)}" y="10" text-anchor="middle">40–50%</text>
+  ${[0,50,100].map(v=>`<text class="lab" x="${X(v)}" y="40" text-anchor="${v==0?"start":v==100?"end":"middle"}">${v}%</text>`).join("")}
+  ${unknown?`<path d="M0 52 V58 H${X(50)} V52" fill="none" stroke="var(--ink)" stroke-dasharray="3 3"/><text class="lab" x="0" y="${h}" style="fill:var(--ink)">After training costs: not disclosed</text>`:""}</svg>`};
+const SD=[
+ {c:"india",thread:"India’s development path",knot:12,since:"Mar 2026",moved:"Poverty conquered, policy buffers thinning",
+  title:"India’s quiet ascent strains its central bank",
+  claim:"India has conquered extreme poverty on a path that echoes China’s, but its central bank is straining against the trilemma [2][3].",
+  mech:"Growth and redistribution drove poverty down while the infrastructure and jobs catch-up is still ahead. The RBI is intervening in currency markets, opening swap windows, tightening currency rules and raising rates all at once [1][3].",
+  pair:["Today","History"], figL:[F.poverty(),"Extreme poverty in India, % of people · Marginal Revolution [2]"], figR:[F.timeline(),"When reform began · Marginal Revolution [2]"],
+  L:[{t:"Extreme poverty fell to 2.6% in 2023, from 27.1% in 2011 [2]"},{t:"GDP per capita reached $10,039 (PPP) in 2025 [2]"}],
+  R:[{w:"1978 · 1991",t:"China began reforming under Deng in 1978; India in 1991. The lag still shows in where India now stands [2]"},{w:"1960s →",t:"The trilemma the RBI faces is the Mundell–Fleming one: a stable currency, open capital and independent rates can’t all be had at once [3]"}],
+  bp:"If poverty reduction stalls while growth continues, or RBI actions keep serving no single objective, the China-path reading fails.",
+  src:[[1,"Noahpinion","https://www.noahpinion.blog/p/india-is-quietly-doing-great","Extreme poverty in India has mostly been conquered over the last two decades"],
+       [2,"Marginal Revolution","https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html","Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"],
+       [3,"Anticipating the Unintended","https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent","A country would like to have a stable exchange rate, free movement of capital across its borders and an independent monetary policy."],
+       [4,"RBI Speeches","https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586","While these numbers are below the pre-pandemic (2000–19) average of 3.7 per cent and the 2022–25 average of 3.5 per cent, they show continued resilience"]]},
+ {c:"capex",thread:"The AI capex cycle",knot:15,since:"Feb 2026",moved:"Investment passes $1T; productivity lags",
+  title:"AI investment tops $1 trillion as productivity lags",
+  claim:"America now spends over a trillion dollars a year on data centres, chips and software, while output per hour barely moves [1][3].",
+  mech:"Hyperscalers are pouring record capital into the build-out, pushing this investment to 3.5% of GDP, yet measured productivity sits only slightly above its 2004–2019 trend [1][3].",
+  pair:["Promise","Practice"], figL:[F.bar(184,118,"Big-five hyperscaler capex","var(--c)"),"Q3 2026 against Q3 2025 · Understanding AI [2]"], figR:[F.bar(184,2,"US output per hour","var(--ink)"),"2026Q2 against 2025, on the same scale · The Overshoot [3]"],
+  L:[{t:"Data centre, computer and software spending exceeds $1T a year, about 3.5% of GDP [1]"},{t:"Five hyperscalers spent $230B in Q3, up 118% on the year [2]"}],
+  R:[{t:"Output per hour is only slightly above its 2004–2019 trend [3]"},{t:"Token volumes keep climbing, but that doesn’t yet mean higher lab revenue [4]"}],
+  bp:"BEA and BLS data showing output per hour accelerating well beyond the 2004–2019 trend would undo this.",
+  src:[[1,"Apricitas Economics","https://www.apricitas.io/p/americas-1t-ai-gamble","Combined, spending on data center, computer, & software investment now exceeds $1T annualized and is roughly equivalent to 3.5% of US GDP, another record high."],
+       [2,"Understanding AI","https://www.understandingai.org/p/19-charts-that-explain-the-state","In the third quarter of 2026, Meta, Amazon, Oracle, Google, and Microsoft had $230 billion in capital expenditures."],
+       [3,"The Overshoot","https://theovershoot.co/p/ai-productivity-and-rates-part-i","American workers produced about 2% more goods and services per hour worked in 2026Q2 than in 2025… That would be only slightly above the longer-term trend"],
+       [4,"Net Interest","https://www.netinterest.co/p/supply-and-demand","Token volume is still going up – in the four weeks to November 15, it was 27% higher than in the"]]},
+ {c:"econ",thread:"The economics of models",knot:7,since:"Jul 2026",moved:"A Chinese model offered free at near-frontier quality",
+  title:"Foundation models drift toward commodity",
+  claim:"Model makers still report healthy margins on running their models, but a free rival people can’t tell apart is eroding what anyone will pay [1][2].",
+  mech:"Capex keeps expanding supply while inference gets cheaper. Training costs still far exceed revenue, and in blind tests users pick unknown near-frontier models about as often as famous ones [1][2].",
+  pair:["Claim","Catch"], figL:[F.margin(),"Inference gross margin · Benedict Evans [1]"], figR:[F.margin(190,true),"The same margin, once the costs left out are counted · Benedict Evans [1]"],
+  L:[{t:"Inference runs at 40–50% gross margins [1]"}],
+  R:[{t:"Those margins leave out training costs and assume a hardware life nobody knows [1]"},{t:"GLM-5.3 Flash is offered free up to 100T tokens, at near-frontier quality [2]"}],
+  bp:"Free near-frontier models fail to displace frontier ones because users reliably tell them apart on the tasks that matter.",
+  src:[[1,"Benedict Evans","https://www.ben-evans.com/benedictevans/2026/7/9/ways-to-think-about-token-pricing","inference today has 40-50% gross margins: this includes deprecation of the associated server costs (or the cost of renting them), but we don't really know the asset life"],
+       [2,"Strange Loop Canon","https://www.strangeloopcanon.com/p/who-wins-as-intelligence-commodifies","With 320B total parameters and just 18B active parameters, it outperforms GLM-5.2 across benchmarks"]]},
+ {c:"china",thread:"US–China AI transfer",knot:8,since:"Jul 2025",moved:"Data sales to Chinese labs documented",
+  title:"US data vendors fuel Chinese AI post-training",
+  claim:"American firms are selling roughly half a billion dollars of training data to Chinese AI labs, including the practice environments that teach models new skills [1].",
+  mech:"Vendors supply simulated worlds and grading rubrics for tasks like coding and finance, letting Chinese models practise and improve within a single model generation [1].",
+  pair:["Headline",null], figL:[F.flow(),"Named sellers · ChinaTalk [1]"], openNote:"Nothing yet sets this in a wider frame. We’ve left the other side open rather than invent one.",
+  L:[{t:"Mercor, Surge AI, AfterQuery and Turing named as sellers [1]"},{t:"Roughly $500M of data, including RL environments [1]"}],
+  R:[],
+  bp:"Evidence that the named vendors are not selling RL environments to Chinese labs would falsify this.",
+  src:[[1,"ChinaTalk","https://www.chinatalk.media/p/the-us-is-selling-rl-environments","American data companies like Mercor, Surge AI, AfterQuery, and Turing are selling roughly half a billion dollars worth of data to Chinese AI labs."]]},
+];
+
+
+
+
+/* ---------- source types, from each source's pedigree ---------- */
+const TYPE={"Noahpinion":"blog","Marginal Revolution":"blog","Anticipating the Unintended":"blog","RBI Speeches":"bank","Apricitas Economics":"analyst","Understanding AI":"blog","The Overshoot":"analyst","Net Interest":"essay","Benedict Evans":"blog","Strange Loop Canon":"blog","ChinaTalk":"analyst"};
+const GLY={bank:["Central bank",`<rect x="1" y="1" width="9" height="9" fill="var(--cx)"/>`],analyst:["Analyst",`<path d="M5.5 .5 L10.5 5.5 L5.5 10.5 L.5 5.5Z" fill="var(--cx)"/>`],blog:["Independent",`<circle cx="5.5" cy="5.5" r="4.6" fill="var(--cx)"/>`],essay:["Essayist",`<circle cx="5.5" cy="5.5" r="4" fill="none" stroke="var(--cx)" stroke-width="1.6"/>`]};
+const gly=t=>`<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true">${GLY[t][1]}</svg>`;
+/* ---------- what each tripwire is watching (the data that would trip it) ---------- */
+const WATCH={india:"RBI policy statements; official poverty estimates",capex:"BLS productivity and costs releases",econ:"Model pricing and blind-test results",china:"Vendor disclosures; US rules on data sales"};
+/* ---------- thread memory (illustrative until the thread store exists) ---------- */
+const MONTHS=17, startIdx={"Jul 2025":0,"Mar 2026":8,"Feb 2026":7,"Jul 2026":12};
+function knots(s){const a=startIdx[s.since]??6,n=MONTHS-1;let r=s.knot*131;const rnd=()=>((r=(r*1664525+1013904223)>>>0)/4294967296);
+  return {a,n,pts:Array.from({length:s.knot-1},()=>a+rnd()*(n-a-.5)).sort((p,q)=>p-q)}}
+function threadLine(s){const W=600,{a,n,pts}=knots(s),X=i=>6+(i-a)/(n-a)*(W-12);
+  return `<svg viewBox="0 0 ${W} 30" preserveAspectRatio="none" aria-label="${s.knot} changes recorded on this thread since ${s.since}">
+    <line x1="${X(a)}" x2="${X(n)}" y1="15" y2="15" stroke="var(--c)" stroke-width="1.5" opacity=".4" vector-effect="non-scaling-stroke"/>
+    ${pts.map(p=>`<line x1="${X(p).toFixed(1)}" x2="${X(p).toFixed(1)}" y1="9" y2="21" stroke="var(--c)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}
+    <line x1="${X(n)}" x2="${X(n)}" y1="3" y2="27" stroke="var(--c)" stroke-width="3.5" vector-effect="non-scaling-stroke"/></svg>`};
+const CONN={india:[["RBI and the rupee","india"],["India electronics","india"],["Dollar and sanctions","china"]],
+            capex:[["Data-centre power demand","energy"],["Economics of models","econ"],["Chip export controls","china"]],
+            econ:[["AI capex cycle","capex"],["AI and labour markets","capex"],["US–China AI transfer","china"]],
+            china:[["Chip export controls","china"],["Economics of models","econ"]]};
+
+/* ---------- front: the four threads on one axis (Jul 2025 to today) ---------- */
+(()=>{const W=1000,n=MONTHS-1,X=i=>4+i/n*(W-8);
+  const row=(s,i)=>{const {a,pts}=knots(s);return `<a class="row" href="#s${i}" style="--c:var(--${s.c})"><span class="nm"><b>0${i+1}</b>${esc(s.thread)}</span>
+    <svg viewBox="0 0 ${W} 24" preserveAspectRatio="none" aria-label="${esc(s.thread)}: ${s.knot} changes since ${esc(s.since)}">
+      <line x1="${X(a)}" x2="${X(n)}" y1="12" y2="12" stroke="var(--c)" stroke-width="1.5" opacity=".45" vector-effect="non-scaling-stroke"/>
+      ${pts.map(p=>`<line x1="${X(p).toFixed(1)}" x2="${X(p).toFixed(1)}" y1="7" y2="17" stroke="var(--c)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}
+      <line x1="${X(n)}" x2="${X(n)}" y1="1" y2="23" stroke="var(--c)" stroke-width="3.5" vector-effect="non-scaling-stroke"/></svg>
+    <span class="ct">${s.knot} changes since ${esc(s.since)}</span></a>`};
+  const ticks=[[0,"Jul 2025"],[6,"Jan 2026"],[12,"Jul 2026"],[n,"Today"]];
+  document.getElementById("tl4").innerHTML=SD.map(row).join("")+`<div class="row" style="padding-top:0"><span></span><div class="ax axl">${ticks.map(([m,t],k)=>`<span class="${k===ticks.length-1?"end":""}" style="left:${(X(m)/W*100).toFixed(2)}%">${t}</span>`).join("")}</div><span></span></div>`;
+})();
+
+/* ---------- front: tripwire ledger ---------- */
+document.getElementById("tw").innerHTML=SD.map((s,i)=>`<tr style="--c:var(--${s.c})"><td class="n">0${i+1}</td><td class="cl"><a href="#s${i}">${esc(s.title)}</a></td><td class="tw">${esc(s.bp)}</td><td class="w">${esc(WATCH[s.c])}</td><td class="st"><i></i>Holding · set today</td></tr>`).join("");
+
+/* ---------- leaves ---------- */
+const quote=([n,who,url,q])=>{const t=TYPE[who]||"blog";return `<p class="q"><span class="no">${n}</span>“${esc(q)}”<span class="who">${gly(t)}<a href="${esc(safe(url))}" target="_blank" rel="noopener">${esc(who)}</a><small>${GLY[t][0]}</small></span></p>`};
+const sideHTML=(label,items,fig,first,open)=>`<div class="side"><div class="plab">${pm(first?"l":"r",open)}${esc(label)}</div>${fig?`<figure class="fig">${fig[0]}<figcaption>${cites(fig[1])}</figcaption></figure>`:""}<ul>${items.map(x=>`<li>${cites(x.t)}</li>`).join("")}</ul></div>`;
+document.getElementById("leaves").innerHTML=SD.map((s,i)=>{
+  const half=Math.ceil(s.src.length/2), L=s.src.slice(0,half), R=s.src.slice(half);
+  const pair=s.pair[1]
+    ? `<div class="pair">${sideHTML(s.pair[0],s.L,s.figL,true,false)}${sideHTML(s.pair[1],s.R,s.figR,false,false)}</div>`
+    : `<div class="pair">${sideHTML(s.pair[0],s.L,s.figL,true,true)}<div class="side open"><p>${esc(s.openNote)}</p></div></div>`;
+  return `<section class="leafwrap" id="s${i}" style="--c:var(--${s.c})">
+    <div class="thread"><div class="nm">0${i+1} · ${esc(s.thread)}<small>${s.knot} changes since ${esc(s.since)}</small></div>${threadLine(s)}<div class="mv">${esc(s.moved)}</div></div>
+    <article class="leaf">
+      <aside class="marg l dbl">${L.map(quote).join("")}</aside>
+      <div class="mula">
+        <h2>${cites(s.claim)}</h2>
+        <p class="mech">${cites(s.mech)}</p>
+        ${pair}
+        <div class="trip"><span class="e a"></span><span class="e b"></span><span class="t">Tripwire</span><span class="st"><i></i>Holding · set today</span><p>${esc(s.bp)}</p><span class="w"><b>Watching:</b> ${esc(WATCH[s.c])}</span></div>
+      </div>
+      <aside class="marg r dbl">${R.length?R.map(quote).join(""):`<p class="none">One source so far.</p>`}</aside>
+      <div class="bot dbl">
+        <div class="grp"><span>Read them whole:</span>${s.src.map(x=>`<a href="${esc(safe(x[2]))}" target="_blank" rel="noopener">${esc(x[1])}</a>`).join("")}</div>
+        <div class="grp conn"><span>Connected threads:</span>${(CONN[s.c]||[]).map(([t,c])=>`<a href="atlas.html" style="--d:var(--${c})"><i></i>${esc(t)}</a>`).join("")}</div>
+      </div>
+    </article>
+  </section>`;
+}).join("");
+
+/* ---------- unheard: the primary text itself, verbatim ---------- */
+const UNHEARD=[
+ ["NBER","Working paper w36044","https://www.nber.org/papers/w36044","Beyond publication bias: characterizing and understanding missing results in economics","What scientists choose not to publish can be as important as what they do publish. We measure missing research results at the hypothesis level and use this approach to study under-reporting in economics.",.302],
+ ["Bank for International Settlements","Working paper 1398","https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events","When the unthinkable happens: perceptions of monetary policy in tail events","Public perceptions of monetary policy play a central role in determining the effectiveness of policy actions. Despite central banks’ efforts to improve communication, the public has an incomplete understanding of how policymakers respond to economic shocks.",.302],
+ ["Reserve Bank of India","Directions · 27 Nov","https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062","Amendment directions on suspected money-mule accounts","The Reserve Bank had issued the draft Reserve Bank of India (Know Your Customer) Amendment Directions, 2026 on September 11, 2026, for seeking feedback from stakeholders.",.226],
+];
+const cov=v=>`<svg width="120" height="8" viewBox="0 0 120 8" aria-hidden="true"><rect width="120" height="4" y="2" fill="var(--rule)"/><rect width="${v*120}" height="4" y="2" fill="var(--ink-3)"/></svg>`;
+/* wrap the verbatim text into numbered lines; tint figures and dates so the evidence stands out */
+const wrap=(t,n=64)=>{const out=[];let line="";for(const w of t.split(/\s+/)){if((line+" "+w).trim().length>n){out.push(line);line=w}else line=(line+" "+w).trim()}if(line)out.push(line);return out};
+const mark=l=>esc(l).replace(/(\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b|\b\d+(?:[.,]\d+)*(?:%| percent)?)/g,'<mark>$1</mark>');
+const HL={"NBER":"#2a7de1","Bank for International Settlements":"#1f9a72","Reserve Bank of India":"#d93b74"};
+const KIND=k=>/paper/i.test(k)?"Abstract":/direction|release/i.test(k)?"Press release":"Speech";
+const docIcon=`<svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M1 1h6l3 3v8H1Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 6.5h5M3 9h5" stroke="currentColor" stroke-width="1.2"/></svg>`;
+const doc=(inst,k,x)=>{const L=wrap(x,innerWidth<600?34:64);return `<div class="doc" style="--hl:${HL[inst]||"var(--capex)"}"><div class="dh"><span>${docIcon}${KIND(k)}</span><small>Verbatim · first ${L.length} lines</small></div><ol>${L.map(l=>`<li><span>${mark(l)}</span></li>`).join("")}</ol></div>`};
+document.getElementById("raw").innerHTML=UNHEARD.map(([inst,k,u,t,x,ov])=>`<div class="raw"><div class="l">${esc(inst)}<small>${esc(k)}</small></div><div class="m"><h4><a href="${esc(safe(u))}" target="_blank" rel="noopener">${esc(t)}</a></h4>${doc(inst,k,x)}<div class="cov">${cov(ov)}Closest independent coverage: ${Math.round(ov*100)}% overlap</div></div><div></div></div>`).join("");
+
+/* ---------- opening lines (verbatim first sentences, under 280 characters) ---------- */
+const LINES=[
+ ["Since 2008, China out-built America five to one in factories. America out-built China two to one in offices.","Richard Baldwin","China won the factory race. America won the office race.","https://rbaldwin.substack.com/p/china-won-the-factory-race-america"],
+ ["Few use the e-rupee, since UPI already does its job.","The Core · Govindraj Ethiraj","RBI’s e-rupee has few takers, but the government is forcing its use","https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733"],
+ ["Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends.","Data For India","How anomalies in temperature and rainfall help us understand climate data","https://www.dataforindia.com/anomalies-measurement/"],
+ ["Centivax is building a universal flu vaccine designed to protect against all strains of influenza—past, present, and future.","Asimov Press","Making “A Post-Pandemic World”","https://www.asimov.press/p/centivax"],
+];
+document.getElementById("lines").innerHTML=LINES.map(([q,w,t,u])=>`<a class="ln" href="${esc(safe(u))}" target="_blank" rel="noopener"><q>${esc(q)}</q><div class="who">${esc(w)}<span>${esc(t)} ↗</span></div></a>`).join("");
+
+/* ---------- method ---------- */
+const nQ=SD.reduce((a,s)=>a+s.src.length,0);
+document.getElementById("proc").innerHTML=[
+ ["58","feeds checked","central banks, working papers, writers"],["359","items kept","129 notices and stubs filtered out"],
+ ["4","stories drafted","grouped by meaning, not keyword"],["4","challenged","by a model from a different family"],
+ [String(nQ),"quotes verified","matched word-for-word"],["1","editor","approved the final cut"]
+].map(([b,s,m])=>`<div><b>${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
+
+document.addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll(".leafwrap").forEach(l=>io.observe(l));
+</script>
+</body>
+</html>

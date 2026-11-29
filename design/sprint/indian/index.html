@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title>Fathom · Edition 001</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Newsreader";src:url(../../v14/fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../../v14/fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(../../v14/fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../../fonts/fraunces-normal-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* Palette: rani pink, peacock blue, marigold, leaf green, on white, held by indigo.
+   One thread, one dye. --c is the dye, --cx the same dye deep enough to read as text, --t its wash. */
+:root{
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif; --disp:"Fraunces",var(--serif);
+  --paper:#fff; --indigo:#212a66; --ink:#1b1f47; --ink-2:#454a72; --ink-3:#6c7096; --ink-4:#a9acc6;
+  --rule:#e3e4ee;
+  --rani:#e0457b; --peacock:#0f8197; --marigold:#f0a21e; --leaf:#4b9b3f;
+  --hold:var(--ink);
+  --pad:clamp(16px,4vw,56px); --max:1328px;
+  color-scheme:light;
+}
+.india{--c:var(--rani);--cx:#b3255a;--t:#fdecf2}
+.capex{--c:var(--peacock);--cx:#0a6475;--t:#e4f3f6}
+.econ{--c:var(--marigold);--cx:#925c00;--t:#fef4df}
+.china{--c:var(--leaf);--cx:#2e6c25;--t:#ebf5e7}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+.page{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kick{font:650 11.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--cx,var(--ink-3))}
+sup.n{font:700 .52em/0 var(--sans);color:var(--cx,var(--ink-3));margin-left:.12em;vertical-align:.95em}
+.cg{white-space:nowrap}
+.illus{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--sans);color:var(--ink-3);white-space:nowrap;letter-spacing:0;text-transform:none}
+.illus::before{content:"";width:10px;height:10px;flex:none;border:1px solid var(--ink-4);background:repeating-linear-gradient(135deg,var(--ink-4) 0 1px,transparent 1px 3.5px)}
+.ped{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--ink-3);white-space:nowrap}
+.wire{flex:none;vertical-align:middle}
+
+/* ---------- selvedge: the four dyes as a woven edge, widths fixed, repeated ---------- */
+.selv{height:8px;background:repeating-linear-gradient(90deg,var(--rani) 0 22px,#fff 22px 24px,var(--peacock) 24px 40px,#fff 40px 42px,var(--marigold) 42px 56px,#fff 56px 58px,var(--leaf) 58px 70px,#fff 70px 72px)}
+
+/* ---------- masthead ---------- */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;padding:34px 0 26px}
+.mast .l,.mast .r{font:500 13px/1.5 var(--sans);color:var(--ink-2)}
+.mast .r{text-align:right}
+.mast .l b,.mast .r b{display:block;font-weight:650;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+.wm{text-align:center;text-decoration:none;color:var(--indigo)}
+.wm b{display:block;font:600 clamp(46px,6.4vw,88px)/.9 var(--disp);letter-spacing:-.03em;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0}
+.wm span{display:block;margin-top:12px;font:500 13.5px var(--sans);letter-spacing:.02em;color:var(--ink-2)}
+.dek{margin:0 auto 34px;max-width:46ch;text-align:center;font:400 italic 21px/1.45 var(--serif);color:var(--ink-2)}
+.dek b{font-style:normal;font-weight:500;color:var(--ink)}
+
+/* ---------- the cloth: an indigo frame whose border carries the writers' names ---------- */
+.cloth{position:relative;background:var(--indigo);padding:0 40px;border-radius:2px}
+.cloth .side{position:absolute;top:0;bottom:0;width:40px;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9cdf0;white-space:nowrap}
+.cloth .side.l{left:0;transform:rotate(180deg)}
+.cloth .side.r{right:0}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{display:flex;flex-direction:column;min-width:0}
+.panel:nth-child(n+3){flex-direction:column-reverse}
+.strip{min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;padding:12px 2px;font:600 10.5px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#d7daf5}
+.strip .lab{color:color-mix(in srgb,var(--c) 70%,#fff);margin-right:12px}
+.strip a{text-decoration:none;color:#fff}
+.strip a:hover{text-decoration:underline;text-underline-offset:3px}
+.strip i{font-style:normal;color:var(--c);padding:0 10px}
+.blk{flex:1;display:flex;flex-direction:column;background:var(--t);text-decoration:none;color:var(--ink);padding:30px 34px 28px;
+  border-top:6px solid var(--c);transition:background .25s}
+.panel:nth-child(n+3) .blk{border-top:0;border-bottom:6px solid var(--c)}
+.blk:hover{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.blk:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--c)}
+.blk .top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.blk .no{font:600 12px var(--sans);color:var(--cx)}
+.blk h2{margin:16px 0 0;font:420 clamp(29px,2.75vw,40px)/1.08 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 72;max-width:17ch;text-wrap:balance}
+.blk .moved{margin:12px 0 0;font:400 18px/1.4 var(--serif);color:var(--ink-2)}
+.blk .art{margin:26px 0 22px;margin-top:auto;padding-top:26px}
+.blk .art svg{display:block;width:100%;height:auto;overflow:visible}
+.blk .art .cap{margin-top:8px;font:500 11.5px/1.4 var(--sans);color:var(--ink-3)}
+.blk .trip{display:flex;gap:10px;align-items:flex-start;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 35%,transparent);font:500 13px/1.45 var(--sans);color:var(--ink-2)}
+.blk .trip b{color:var(--ink);font-weight:650}
+.blk .trip .wire{margin-top:2px}
+.blk .go{margin-top:12px;font:650 12px var(--sans);color:var(--cx);letter-spacing:.02em}
+svg text{font-family:var(--sans)}
+.key{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin:14px 0 0;font:500 12px/1.5 var(--sans);color:var(--ink-3)}
+.key span{display:inline-flex;gap:8px;align-items:center}
+
+/* ---------- section heads ---------- */
+.sh{margin:120px 0 36px;display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:end}
+.sh .mk{grid-row:span 2;width:54px;height:54px;align-self:start;margin-top:4px;
+  background:conic-gradient(var(--rani) 0 25%,var(--peacock) 0 50%,var(--marigold) 0 75%,var(--leaf) 0)}
+.sh .mk.sq{background:var(--indigo)}
+.sh h2{margin:0;font:400 clamp(32px,3.4vw,48px)/1.05 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 72}
+.sh p{margin:0;font:400 18px/1.5 var(--serif);color:var(--ink-2);max-width:62ch}
+
+/* ---------- a story leaf ---------- */
+.leaf{margin-top:56px;scroll-margin-top:24px}
+.leaf .band{height:14px;background:
+  repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 14px),var(--t);
+  border-top:4px solid var(--c)}
+.leaf .body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;padding:34px 0 0}
+.leaf h3{margin:12px 0 0;font:400 clamp(30px,3vw,44px)/1.08 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.leaf .claim{margin:20px 0 0;font:400 23px/1.45 var(--serif)}
+.leaf .mech{margin:16px 0 0;font:400 18.5px/1.55 var(--serif);color:var(--ink-2)}
+.leaf .since{margin-top:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:500 12.5px var(--sans);color:var(--ink-3)}
+.tw{align-self:start;background:var(--t);padding:24px 26px 22px;border-left:6px solid var(--c);margin-top:34px}
+.tw .h{display:flex;align-items:center;gap:10px;font:650 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.tw .h em{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-3);margin-left:auto}
+.tw p{margin:12px 0 0;font:400 19px/1.45 var(--serif)}
+.tw .w{margin-top:14px;font:500 13px/1.5 var(--sans);color:var(--ink-2)}
+.tw .w b{font-weight:650;color:var(--ink)}
+.voices{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:30px;border-top:1px solid var(--rule)}
+.voice{padding:22px 24px 6px 0;margin-right:24px;display:flex;flex-direction:column;gap:12px}
+.voice + .voice{padding-left:24px;border-left:1px solid var(--rule);margin-left:-24px}
+.voice .num{font:700 11px var(--sans);color:var(--cx)}
+.voice blockquote{margin:0;font:400 italic 18.5px/1.45 var(--serif);color:var(--ink)}
+.voice blockquote p{margin:0}
+.voice blockquote p + p{margin-top:10px}
+.voice .who{font:650 13.5px/1.4 var(--sans);color:var(--ink)}
+.voice .who a{display:block;font:400 15px/1.35 var(--serif);color:var(--ink-2);text-decoration-color:color-mix(in srgb,var(--c) 60%,transparent);text-underline-offset:3px;margin-top:3px}
+.voice .who a:hover{color:var(--ink)}
+.voice .meta{display:flex;gap:12px;flex-wrap:wrap;font:500 12px var(--sans);color:var(--ink-3)}
+
+/* ---------- unheard: primary documents, printed as a repeat ---------- */
+.repeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--indigo)}
+.doc{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink)}
+.doc + .doc{border-left:1.5px solid var(--indigo)}
+.doc:hover{background:#f3f4fb}
+.doc .inst{font:650 12.5px/1.35 var(--sans)}
+.doc .kind{font:500 12px var(--sans);color:var(--ink-3)}
+.doc h4{margin:0;font:450 20px/1.25 var(--serif);text-wrap:balance}
+.doc:hover h4{text-decoration:underline;text-underline-offset:4px}
+.doc blockquote{margin:auto 0 0;font:400 italic 16.5px/1.45 var(--serif);color:var(--ink-2)}
+
+/* ---------- lines: long reads in the writer's own first sentence ---------- */
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.line{display:grid;grid-template-columns:28px 1fr;gap:0 18px;padding:26px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.line .dot{width:12px;height:12px;margin-top:11px;transform:rotate(45deg);background:var(--indigo)}
+.line blockquote{margin:0;font:400 italic 24px/1.35 var(--serif);text-wrap:pretty}
+.line .who{margin-top:12px;font:650 13px var(--sans)}
+.line .who span{font-weight:500;color:var(--ink-3)}
+.line .t{margin-top:4px;font:400 16px/1.4 var(--serif);color:var(--ink-2)}
+.line:hover .t{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- spiked and method ---------- */
+.close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;margin-top:120px}
+.spk{padding:28px 30px;background:var(--indigo);color:#eef0fb}
+.spk .kick{color:#c9cdf0}
+.spk h3{margin:14px 0 0;font:400 28px/1.2 var(--serif);text-decoration:line-through;text-decoration-color:var(--rani);text-decoration-thickness:2px}
+.spk p{margin:14px 0 0;font:400 17px/1.55 var(--serif);color:#d7daf5}
+.method h3{margin:10px 0 0;font:400 28px/1.2 var(--serif)}
+.method p{margin:10px 0 0;font:400 17px/1.55 var(--serif);color:var(--ink-2);max-width:56ch}
+.count{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:22px;border-top:1.5px solid var(--indigo)}
+.count div{padding:14px 8px 0 0;font:500 11.5px/1.35 var(--sans);color:var(--ink-3)}
+.count b{display:block;font:600 30px/1 var(--disp);color:var(--ink);margin-bottom:6px;font-variation-settings:"opsz" 72}
+.count div:nth-child(9) b{color:var(--rani)}
+footer{margin-top:120px}
+footer .in{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;padding:22px 0 70px;font:500 12.5px/1.6 var(--sans);color:var(--ink-3)}
+footer p{margin:0;max-width:80ch}
+
+/* motion with a meaning: each dye is laid down once, left to right, as a block is pressed */
+.js .art .ink{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.1,.2,1) calc(var(--i,0) * 120ms)}
+.js .art .inky{transform:scaleY(0);transform-box:fill-box;transform-origin:center bottom;transition:transform .9s cubic-bezier(.3,.1,.2,1) calc(var(--i,0) * 160ms)}
+.js .art .fade{opacity:0;transition:opacity .6s calc(.5s + var(--i,0) * 120ms)}
+.js .in .art .ink,.js .in .art .inky{transform:none}.js .in .art .fade{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-width:1100px){
+  .repeat{grid-template-columns:1fr 1fr}.doc:nth-child(3){border-left:0}.doc:nth-child(n+3){border-top:1.5px solid var(--indigo)}
+  .count{grid-template-columns:repeat(5,minmax(0,1fr))}.count div{padding-bottom:14px}
+  .close{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;text-align:center;gap:14px;padding:26px 0 20px}
+  .mast .l,.mast .r{text-align:center}.mast .r{display:none}
+  .mast .l{order:2}
+  .dek{font-size:18.5px;margin-bottom:26px}
+  .cloth{padding:0 8px}
+  .cloth .side{display:none}
+  .field{grid-template-columns:1fr}
+  .panel:nth-child(n+3){flex-direction:column}
+  .panel:nth-child(n+3) .blk{border-bottom:0;border-top:6px solid var(--c)}
+  .panel:last-child{padding-bottom:8px}
+  .strip{min-height:0;padding:14px 4px 10px;font-size:10px}
+  .blk{padding:22px 20px 22px}
+  .blk h2{font-size:29px}
+  .blk .moved{font-size:17px}
+  .leaf .body{grid-template-columns:1fr}
+  .tw{margin-top:8px}
+  .leaf .claim{font-size:20.5px}
+  .voices{grid-template-columns:1fr}
+  .voice,.voice + .voice{padding:20px 0 4px;margin:0;border-left:0}
+  .voice + .voice{border-top:1px solid var(--rule)}
+  .lines{grid-template-columns:1fr}
+  .line blockquote{font-size:21px}
+  .sh{margin-top:88px;grid-template-columns:1fr}.sh .mk{grid-row:auto;width:34px;height:34px}
+  .key{flex-direction:column}
+}
+@media (max-width:560px){
+  .repeat{grid-template-columns:1fr}.doc + .doc{border-left:0;border-top:1.5px solid var(--indigo)}
+  .count{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="selv" aria-hidden="true"></div>
+<div class="page">
+  <header class="mast">
+    <div class="l"><b>Edition <span id="eno"></span></b><span id="edate"></span></div>
+    <a class="wm" href="index.html"><b data-name>Fathom</b><span>India and the world, followed thread by thread</span></a>
+    <div class="r"><b>Today</b>Four threads · four tripwires</div>
+  </header>
+  <p class="dek"><b>Four stories, each a thread we keep following.</b> Each carries the line that would prove it wrong, and the writers who brought it, in their own words.</p>
+
+  <section class="cloth" aria-labelledby="cover-h">
+    <h2 id="cover-h" class="vh">Today’s four stories</h2>
+    <div class="side l" aria-hidden="true" id="sideL"></div>
+    <div class="side r" aria-hidden="true">Every quote verbatim · credited · linked</div>
+    <div class="field" id="field"></div>
+  </section>
+  <div class="key"><span>The border of each story names the writers quoted in it. Figures are drawn only from their words.</span><span class="illus">Hatched: illustrative, not yet real data</span></div>
+
+  <div class="sh"><span class="mk" aria-hidden="true"></span><h2>The four threads</h2><p>Each story in full: our reading, the mechanism, what would prove it wrong, and the passages it stands on.</p></div>
+  <div id="leaves"></div>
+
+  <div class="sh"><span class="mk sq" aria-hidden="true"></span><h2>Unheard</h2><p>Primary documents with almost no independent coverage. Each finding is in the institution’s own words.</p></div>
+  <div class="repeat" id="unheard"></div>
+
+  <div class="sh"><span class="mk" aria-hidden="true"></span><h2>Long reads</h2><p>Worth your evening. Each is introduced by its writer’s own first sentence.</p></div>
+  <div class="lines" id="lines"></div>
+
+  <div class="close" id="method">
+    <div class="spk"><span class="kick">The story we did not run</span><h3 id="spkT"></h3><p id="spkW"></p></div>
+    <div class="method"><span class="kick">How this edition was made</span><h3>From fifty-eight feeds to four stories</h3>
+      <p>Every draft was challenged by a second model and revised before it ran. One was spiked.</p>
+      <div class="count" id="count"></div></div>
+  </div>
+</div>
+<footer><div class="selv" aria-hidden="true"></div><div class="page"><div class="in">
+  <p><span data-name>Fathom</span>. Quotes are short, verbatim and linked to the writer; read them there. Thread start dates and change counts are illustrative until the thread store exists.</p>
+  <p>Edition <span id="eno2"></span></p></div></div></footer>
+
+<script src="../../v14/edition.js"></script>
+<script src="../../v14/site.js"></script>
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+const S = ED.stories;
+const short = n => n.replace(/^Reserve Bank of India$/, "RBI");
+/* keep hyphenated compounds whole so a headline never breaks as "build-/out" */
+const head = t => esc(t).replace(/(\S+-\S+)/g, `<span class="cg">$1</span>`);
+
+/* ---------- figures: every number below is taken from a quoted passage ---------- */
+let uid = 0;
+const weave = (id, col) => `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="${col}"/><path d="M0 0V4" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>`;
+const FIG = {
+  /* Marginal Revolution [2]: 47.5% (1993), 27.1% (2011), 2.6% (2023) */
+  india(s, n) { const p = "w" + (++uid), rows = [[1993, 47.5], [2011, 27.1], [2023, 2.6]], VW = n ? 340 : 520, W = n ? 210 : 400, L = n ? 54 : 60;
+    return { cap: `Share of Indians in extreme poverty · Marginal Revolution`, svg: `<svg viewBox="0 0 ${VW} 150" role="img" aria-label="Extreme poverty in India: 47.5% in 1993, 27.1% in 2011, 2.6% in 2023"><defs>${weave(p, "var(--c)")}</defs>
+      ${rows.map(([y, v], i) => `<text x="0" y="${i * 50 + 27}" font-size="15" font-weight="600" fill="var(--ink-2)">${y}</text>
+        <rect class="ink" style="--i:${i}" x="${L}" y="${i * 50 + 6}" width="${Math.max(3, v / 47.5 * W)}" height="30" fill="url(#${p})"/>
+        <text class="fade" style="--i:${i}" x="${L + Math.max(3, v / 47.5 * W) + 10}" y="${i * 50 + 28}" font-size="${i === 2 ? 22 : 17}" font-weight="700" fill="var(--cx)">${v}%</text>`).join("")}</svg>` }; },
+  /* Understanding AI [2]: $230bn in Q3 2026, 118% more than Q3 2025 */
+  capex(s, n) { const p = "w" + (++uid), base = 54, hi = base * 2.18, B = 140, bw = n ? 78 : 120, g = n ? 14 : 20, tx = 2 * bw + g + (n ? 18 : 26);
+    return { cap: `Capital spending by five hyperscalers, a year apart · Understanding AI`, svg: `<svg viewBox="0 0 ${n ? 340 : 520} 150" role="img" aria-label="Five hyperscalers spent $230 billion in Q3 2026, 118% more than in Q3 2025"><defs>${weave(p, "var(--c)")}</defs>
+      <rect class="inky" style="--i:0" x="0" y="${B - base}" width="${bw}" height="${base}" fill="url(#${p})" opacity=".45"/>
+      <rect class="inky" style="--i:1" x="${bw + g}" y="${B - hi}" width="${bw}" height="${hi}" fill="url(#${p})"/>
+      <text x="0" y="${B - base - 10}" font-size="14" font-weight="600" fill="var(--ink-2)">Q3 2025</text>
+      <text x="${bw + g}" y="${B - hi - 10}" font-size="14" font-weight="600" fill="var(--ink-2)">Q3 2026</text>
+      <text class="fade" style="--i:2" x="${tx}" y="${B - hi + 26}" font-size="${n ? 32 : 40}" font-weight="700" fill="var(--cx)">+118%</text>
+      ${(n ? ["$230 billion", "in one quarter"] : ["$230 billion in one quarter"]).map((t, k) => `<text class="fade" style="--i:3" x="${tx + 2}" y="${B - hi + 52 + k * 19}" font-size="15" font-weight="500" fill="var(--ink-2)">${t}</text>`).join("")}
+      <line x1="0" x2="${n ? 340 : 520}" y1="${B + .5}" y2="${B + .5}" stroke="var(--ink-4)"/></svg>` }; },
+  /* Benedict Evans [1]: inference at 40–50% gross margin, before training the next model */
+  econ(s, n) { const p = "w" + (++uid), r = n ? 52 : 62, cx = r + 8, cy = 72, arc = f => { const a = f * 2 * Math.PI - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const [x4, y4] = arc(.4), [x5, y5] = arc(.5), tx = n ? 136 : 166;
+    const lines = n ? [["gross margin on", "var(--ink-2)"], ["running the models,", "var(--ink-2)"], ["before training", "var(--ink-3)"], ["the next one", "var(--ink-3)"]]
+      : [["gross margin on running the models", "var(--ink-2)"], ["before training the next one, “far larger than revenue”", "var(--ink-3)"]];
+    return { cap: `Inference gross margin, as reported · Benedict Evans`, svg: `<svg viewBox="0 0 ${n ? 340 : 520} 150" role="img" aria-label="Inference runs at 40 to 50 percent gross margins, before the cost of training the next model"><defs>${weave(p, "var(--c)")}</defs>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="color-mix(in srgb,var(--c) 45%,transparent)" stroke-width="1.5"/>
+      <path class="fade" style="--i:0" d="M${cx} ${cy} L${cx} ${cy - r} A${r} ${r} 0 0 1 ${x4} ${y4}Z" fill="url(#${p})"/>
+      <path class="fade" style="--i:1" d="M${cx} ${cy} L${x4} ${y4} A${r} ${r} 0 0 1 ${x5} ${y5}Z" fill="var(--c)" opacity=".38"/>
+      <text class="fade" style="--i:2" x="${tx}" y="${n ? 50 : 74}" font-size="${n ? 32 : 40}" font-weight="700" fill="var(--cx)">40–50%</text>
+      ${lines.map(([t, c], k) => `<text class="fade" style="--i:3" x="${tx + 2}" y="${(n ? 76 : 100) + k * (n ? 19 : 22)}" font-size="15" font-weight="500" fill="${c}">${t}</text>`).join("")}</svg>` }; },
+  /* ChinaTalk [1]: four named sellers, roughly half a billion dollars, to Chinese AI labs */
+  china(s, n) { const names = ["Mercor", "Surge AI", "AfterQuery", "Turing"], kx = n ? 178 : 250, ky = 72, x0 = 96, ke = n ? 210 : 340, tx = ke + 12;
+    return { cap: `Named sellers and the sum, as reported · ChinaTalk`, svg: `<svg viewBox="0 0 ${n ? 340 : 520} 150" role="img" aria-label="Mercor, Surge AI, AfterQuery and Turing sell roughly half a billion dollars of data to Chinese AI labs">
+      ${names.map((nm, i) => { const y = 14 + i * 39; return `<text x="0" y="${y + 5}" font-size="15" font-weight="600" fill="var(--ink-2)">${nm}</text>
+        <path class="ink" style="--i:${i}" d="M${x0} ${y} C ${(x0 + kx) / 2 + 10} ${y}, ${(x0 + kx) / 2} ${ky}, ${kx} ${ky}" fill="none" stroke="var(--c)" stroke-width="3"/>`; }).join("")}
+      <path class="ink" style="--i:4" d="M${kx} ${ky} H ${ke}" stroke="var(--c)" stroke-width="9"/>
+      <circle class="fade" style="--i:4" cx="${kx}" cy="${ky}" r="8" fill="var(--c)"/>
+      <text class="fade" style="--i:5" x="${tx}" y="${n ? 62 : 68}" font-size="${n ? 24 : 28}" font-weight="700" fill="var(--cx)">≈ $0.5bn</text>
+      ${(n ? ["of data to", "Chinese labs"] : ["of data to Chinese labs"]).map((t, k) => `<text class="fade" style="--i:6" x="${tx + 1}" y="${(n ? 84 : 92) + k * 18}" font-size="15" font-weight="500" fill="var(--ink-2)">${t}</text>`).join("")}</svg>` }; },
+};
+
+const writers = s => s.src.map(x => `<a href="${esc(safe(x.url))}" rel="noopener">${esc(short(x.who))}</a>`).join("<i aria-hidden=\"true\">◆</i>");
+
+const narrow = matchMedia("(max-width:560px)");
+function cover() { document.getElementById("field").innerHTML = S.map((s, i) => { const f = FIG[s.id](s, narrow.matches);
+  return `<article class="panel ${s.c}">
+    <div class="strip"><span class="lab">In their words</span>${writers(s)}</div>
+    <a class="blk" href="#story-${s.id}">
+      <div class="top"><span class="kick">${esc(s.thread)}</span><span class="no">0${i + 1}</span></div>
+      <h2>${head(s.title)}</h2>
+      <p class="moved">${esc(s.moved)}.</p>
+      <div class="art">${f.svg}<div class="cap">${esc(f.cap)}</div></div>
+      <div class="trip">${wire("hold", 26)}<span><b>Proved wrong if:</b> ${esc(s.trip.short)}.</span></div>
+      <span class="go">Read the story →</span>
+    </a></article>`; }).join(""); }
+cover();
+narrow.addEventListener?.("change", () => { cover(); document.querySelectorAll(".panel").forEach(p => p.classList.add("in")); });
+
+document.getElementById("leaves").innerHTML = S.map((s, i) => `
+  <article class="leaf ${s.c}" id="story-${s.id}">
+    <div class="band" aria-hidden="true"></div>
+    <div class="body">
+      <div>
+        <span class="kick">0${i + 1} · ${esc(s.thread)}</span>
+        <h3>${head(s.title)}</h3>
+        <p class="claim">${cites(s.claim)}</p>
+        <p class="mech">${cites(s.mech)}</p>
+        <div class="since"><span>Followed since ${dLong(s.since)} · ${s.knots} changes recorded</span><span class="illus">Illustrative</span></div>
+      </div>
+      <aside class="tw" aria-label="Tripwire">
+        <div class="h">${wire("hold", 26)}Tripwire · holding<em>set ${dLong(ED.today)}</em></div>
+        <p>${esc(s.trip.text)}</p>
+        <div class="w"><b>Watching:</b> ${esc(s.trip.watch)}</div>
+      </aside>
+      <div class="voices">${s.src.map(x => `<div class="voice">
+        <span class="num">[${x.n}]</span>
+        <blockquote>${x.q.map(q => `<p>“${esc(q)}”</p>`).join("")}</blockquote>
+        <div class="who">${esc(x.who)}${x.by ? `<span style="font-weight:500;color:var(--ink-3)"> · ${esc(x.by)}</span>` : ""}<a href="${esc(safe(x.url))}" rel="noopener">${esc(x.title)}</a></div>
+        <div class="meta"><span>${dLong(x.date)}</span>${ped(x.ped)}</div></div>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+document.getElementById("unheard").innerHTML = ED.unheard.map(u => `<a class="doc" href="${esc(safe(u.url))}" rel="noopener">
+  <span class="inst">${esc(u.inst)}</span><span class="kind">${ped(u.ped)} · ${esc(u.kind)}, ${esc(u.id)}${u.date ? ` · ${dLong(u.date)}` : ""}</span>
+  <h4>${esc(u.title)}</h4><blockquote>“${esc(u.q)}”</blockquote></a>`).join("");
+
+document.getElementById("lines").innerHTML = ED.lines.map((l, i) => `<a class="line" href="${esc(safe(l.url))}" rel="noopener">
+  <span class="dot" aria-hidden="true"></span><div><blockquote>“${esc(l.q)}”</blockquote>
+  <div class="who">${esc(l.who)}${l.by ? ` <span>· ${esc(l.by)}</span>` : ""} <span>· ${dLong(l.date)}</span></div><div class="t">${esc(l.title)}</div></div></a>`).join("");
+
+document.getElementById("spkT").textContent = ED.spiked.title;
+document.getElementById("spkW").textContent = ED.spiked.why;
+const M = ED.method;
+document.getElementById("count").innerHTML = [[M.feeds, "feeds read"], [M.answered, "answered"], [M.items, "items in"], [M.kept, "kept"], [M.filtered, "filtered out"], [M.drafted, "drafted"], [M.challenged, "challenged"], [M.revised, "revised"], [M.spiked, "spiked"]]
+  .map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join("");
+
+["eno", "eno2"].forEach(id => { document.getElementById(id).textContent = ED.no; });
+document.getElementById("edate").textContent = ED.date;
+document.getElementById("sideL").textContent = `Edition ${ED.no} · ${ED.date}`;
+applyName();
+reveal(".panel", "in", .3);
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<title>Atlas Explorations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Two takes on the atlas. TRANSIT: threads are lines through time, objects are stations, crossings are interchanges,
+   a change of mind is a jog onto a new track. HIVE: one axis per class, threads placed outward by when we began
+   following them (the collection grows like rings), every connection a curve between axes. Hive plots stay legible
+   at hundreds of threads because positions are fixed, not floated. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --ok:#0a7650;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --ok:#5fd6a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --ok:#5fd6a3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.illus{font:500 10px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:2px 5px;white-space:nowrap}
+svg text{font-family:var(--f-util)}
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.btn{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:end;padding-block:40px 24px;border-bottom:2px solid var(--rule)}
+.head>*{min-width:0}
+.head h1{font:600 clamp(44px,7vw,92px)/.88 var(--f-disp);letter-spacing:-.045em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.head p{margin:0 0 8px;font-size:17px;max-width:56ch}
+.view{padding-block:22px 40px}
+.hint{font:12px var(--f-util);color:var(--mute);margin:0 0 10px}
+
+/* TRANSIT */
+.metro{overflow-x:auto;padding-bottom:6px}
+.metro svg{display:block;min-width:1100px;width:100%;height:auto}
+.metro .ln{transition:opacity .15s;cursor:pointer}
+.metro svg.focus .ln:not(.on){opacity:.14}
+.metro svg.focus .ix:not(.on){opacity:.14}
+.metro .ix{transition:opacity .15s}
+.mkey{display:flex;flex-wrap:wrap;gap:8px 22px;font:12px var(--f-util);color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.mkey span{display:inline-flex;gap:8px;align-items:center}
+
+/* HIVE */
+.hive{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.hive>*{min-width:0}
+.hive svg{display:block;width:100%;height:auto}
+.hive .e{fill:none;transition:opacity .15s,stroke .15s}
+.hive svg.focus .e:not(.on){opacity:.06}
+.hive svg.focus .nd:not(.on){opacity:.3}
+.hive .nd{cursor:pointer}
+.hive .nd:focus{outline:none}
+.hive .nd:focus-visible circle{stroke:var(--ink);stroke-width:2.5}
+.hive .ax{cursor:pointer}
+.card{border-top:2px solid var(--rule);display:grid;gap:12px}
+.card .tabrow{display:flex;justify-content:space-between;background:var(--c,var(--line));padding:8px 12px}
+.card .tabrow .acc{color:var(--ci,var(--mute))}
+.card h3{font:600 28px/1.05 var(--f-disp);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--f-util);color:var(--mute)}
+.facts b{color:var(--ink);font-weight:500}
+.leads{list-style:none;margin:0;padding:0;max-height:440px;overflow:auto}
+.leads li{border-top:1px solid var(--line)}
+.leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:8px 0;cursor:pointer;align-items:center;font-size:14.5px}
+.leads button:hover span.nm,.leads button:focus-visible span.nm{text-decoration:underline}
+.leads button:focus-visible{outline:2px solid var(--ink)}
+.leads i{width:10px;height:10px;background:var(--c)}
+.leads .why{grid-column:2/4;font-size:13px;color:var(--mute)}
+.str{display:inline-flex;gap:2px}.str i{width:7px;height:7px;background:var(--ink)}.str i.off{background:var(--line)}
+.find{font:15px var(--f-text);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;border-top:2px solid var(--rule);padding-top:14px}
+.why3 div{font-size:15px;color:var(--mute)}
+.why3 b{display:block;color:var(--ink);font:600 16px/1.3 var(--f-disp);margin-bottom:4px}
+.foot{padding-block:30px 60px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:900px){.hive{grid-template-columns:1fr}.why3{grid-template-columns:1fr}}
+@media (max-width:640px){.head{grid-template-columns:1fr}}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <nav class="tabs" aria-label="Explorations"><a class="btn" href="#transit" data-v="transit">A · Transit map</a><a class="btn" href="#hive" data-v="hive">B · Hive</a><button class="btn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+  <div class="head" id="head"></div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <section class="view" id="v-transit" aria-label="Transit map">
+    <p class="hint">Point at a line to follow it alone. On a phone, scroll sideways along time.</p>
+    <div class="metro" id="metro"></div>
+    <div class="mkey" id="mkey"></div>
+    <div class="why3"><div><b>Memory you can ride</b>Each thread is a line you can follow from the day we began to today. Gaps between stations show how long a story went quiet.</div><div><b>Crossings become places</b>Where two threads met, they share an interchange, dated. That is the atlas’s evidence, put on the map where it happened.</div><div><b>Changes of mind are visible</b>When we revised a view, the line jogs onto a new track and the station records what changed. No other news site shows its own turns.</div></div>
+  </section>
+  <section class="view" id="v-hive" aria-label="Hive" hidden>
+    <div class="hive"><div id="hive"></div><aside class="card" id="hcard" aria-live="polite"></aside></div>
+    <div class="why3"><div><b>Nothing floats</b>Every thread has one fixed place: its class axis, at the distance of when we began following it. The same thread is always in the same spot, so readers learn the map.</div><div><b>Built for hundreds</b>107 threads and about 240 connections here; a thousand would still read, because curves only join axes and fade until you pick something.</div><div><b>Rings of time</b>The faint rings are months. The collection grows outward, so new threads sit at the rim and old ones near the centre.</div></div>
+  </section>
+</main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>Real: the four threads in today’s drawer and their 001 objects. Illustrative: every other thread, all dates, stations, crossings and changes of mind. Reasons are hand-written for some connections; the rest say only how often they crossed.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:"IN",mo:"MO",te:"TE",po:"PO",en:"EN"},CN={in:"India",mo:"Money & markets",te:"Technology",po:"Power & geopolitics",en:"Energy & materials"},ORDER=["in","mo","te","po","en"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function mon(i){var d=new Date(Date.UTC(2025,6+i,1));return d.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})+(d.getUTCMonth()===0||i===0?" "+String(d.getUTCFullYear()).slice(2):"")}
+  var M=17;
+
+  /* ---------------- TRANSIT ---------------- */
+  var L=[
+    {id:"indev",c:"in",t:"India’s development path",st:[3,5,7,8,10,12,14,15,16],today:"IN·001·01"},
+    {id:"rbi",c:"in",t:"RBI and the rupee",st:[1,2,4,6,9,11,13,15]},
+    {id:"dollar",c:"mo",t:"Dollar and sanctions",st:[0,3,5,9,12,15]},
+    {id:"inelec",c:"in",t:"India electronics",st:[6,8,11,14],end:14},
+    {id:"chip",c:"po",t:"Chip export controls",st:[0,2,5,8,10,12,14,16]},
+    {id:"usch",c:"po",t:"US–China AI transfer",st:[11,13,15,16],today:"PO·001·04"},
+    {id:"econ",c:"te",t:"The economics of models",st:[4,7,9,11,13,14,16],today:"TE·001·03",jog:[9,"Mind changed: from “labs keep pricing power” to “price competition is winning”"]},
+    {id:"capex",c:"mo",t:"The AI capex cycle",st:[0,2,4,6,7,9,10,12,13,15,16],today:"MO·001·02"},
+    {id:"labour",c:"te",t:"AI and labour markets",st:[5,8,12,15]},
+    {id:"power",c:"en",t:"Data-centre power demand",st:[2,6,9,11,14,16]},
+    {id:"energy",c:"en",t:"Energy transition",st:[0,4,8,12,16]},
+    {id:"mineral",c:"en",t:"Critical minerals",st:[1,3,7,10,13,16],jog:[13,"Mind changed: from “ore is scarce” to “processing is the narrow point”"]}
+  ];
+  var IX=[["indev","rbi",14,"Fast growth meets the trilemma."],["rbi","dollar",9,"Managing the rupee through dollar cycles."],["indev","inelec",8,"Manufacturing jobs as the missing step."],
+    ["chip","usch",13,"The same firms and the same rules."],["usch","econ",16,"Cheap Chinese models compete on price."],["econ","capex",13,"Capacity spending runs ahead of what users will pay."],
+    ["econ","labour",12,"Cheaper models change which work gets automated."],["capex","power",11,"The AI build-out drives electricity demand."],["power","energy",16,"Grid plans bend around data centres."],
+    ["energy","mineral",8,"Battery materials set the pace of the transition."],["chip","capex",14,"Controls shape where compute gets built."]];
+  function transit(){var LW=250,MW=60,top=56,LH=48,W=LW+M*MW+110,H=top+L.length*LH+46,idx={};L.forEach(function(l,i){idx[l.id]=i});
+    var X=function(m){return LW+m*MW+MW/2},Y=function(i){return top+i*LH+LH/2};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Transit map of twelve threads from July 2025 to November 2026">';
+    for(var m=0;m<M;m++){s+='<text x="'+X(m)+'" y="22" text-anchor="middle" font-size="10.5" fill="'+(m===M-1?"var(--ink)":"var(--mute)")+'" font-weight="'+(m===M-1?600:400)+'">'+mon(m)+'</text>';
+      if(m%3===0||m===M-1)s+='<line x1="'+X(m)+'" x2="'+X(m)+'" y1="32" y2="'+(H-34)+'" stroke="var(--line)" stroke-dasharray="'+(m===M-1?"0":"2 4")+'"/>';}
+    s+='<text x="'+X(M-1)+'" y="'+(H-16)+'" text-anchor="middle" font-size="10.5" fill="var(--ink)" font-weight="600">today</text>';
+    var JO=10;
+    function yAt(l,i,m){return Y(i)+(l.jog&&m>=l.jog[0]?JO:0)}
+    /* lines */
+    L.forEach(function(l,i){var ink="var(--"+l.c+"-ink)",x0=X(l.st[0]),x1=X(l.end!=null?l.end:M-1),y=Y(i),d;
+      if(l.jog){var xj=X(l.jog[0]);d="M"+x0+" "+y+" L"+(xj-JO)+" "+y+" L"+xj+" "+(y+JO)+" L"+x1+" "+(y+JO)}else d="M"+x0+" "+y+" L"+x1+" "+y;
+      s+='<g class="ln" data-id="'+l.id+'"><path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>';
+      if(l.end!=null)s+='<rect x="'+(x1-2)+'" y="'+(y-10)+'" width="4" height="20" fill="'+ink+'"/>';
+      /* label at the line's start, like a terminus board */
+      var lw=Math.min(LW-20,l.t.length*7.4+40);
+      s+='<rect x="'+(LW-lw-14)+'" y="'+(y-12)+'" width="'+lw+'" height="24" rx="12" fill="var(--'+l.c+')"/><text x="'+(LW-lw-2)+'" y="'+(y+4)+'" font-size="10" fill="'+ink+'">'+CL[l.c]+'</text>'
+        +'<text x="'+(LW-lw+20)+'" y="'+(y+4.5)+'" font-size="12.5" fill="var(--ink)" style="font-family:var(--f-text);font-weight:600">'+esc(l.t)+'</text>'
+        +'<line x1="'+(LW-14)+'" x2="'+(x0-6)+'" y1="'+y+'" y2="'+y+'" stroke="'+ink+'" stroke-width="1" stroke-dasharray="1 4"/>';
+      l.st.forEach(function(m){var yy=yAt(l,i,m),last=m===M-1&&l.today;
+        s+='<circle cx="'+X(m)+'" cy="'+yy+'" r="'+(last?8:5)+'" fill="var(--bg)" stroke="'+(last?"var(--ink)":ink)+'" stroke-width="'+(last?3.5:2.5)+'"><title>'+esc(l.t)+': an object, '+mon(m)+(last?" ("+l.today+")":"")+'</title></circle>'});
+      if(l.today)s+='<rect x="'+(X(M-1)+13)+'" y="'+(Y(i)+(l.jog?JO:0)-9)+'" width="'+(l.today.length*7.2+10)+'" height="18" fill="var(--ink)"/><text x="'+(X(M-1)+18)+'" y="'+(Y(i)+(l.jog?JO:0)+4)+'" font-size="10.5" fill="var(--bg)">'+l.today+'</text>';
+      if(l.jog){var xj2=X(l.jog[0]);s+='<text x="'+(xj2+6)+'" y="'+(y+JO+20)+'" font-size="10" fill="'+ink+'">↘ mind changed</text>'}
+      s+='</g>';});
+    /* interchanges drawn over the lines */
+    IX.forEach(function(x){var a=idx[x[0]],b=idx[x[1]],ya=yAt(L[a],a,x[2]),yb=yAt(L[b],b,x[2]),y0=Math.min(ya,yb),y1=Math.max(ya,yb),cx=X(x[2]);
+      s+='<g class="ix" data-a="'+x[0]+'" data-b="'+x[1]+'"><rect x="'+(cx-8)+'" y="'+(y0-8)+'" width="16" height="'+(y1-y0+16)+'" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>'
+        +'<circle cx="'+cx+'" cy="'+ya+'" r="2.5" fill="var(--ink)"/><circle cx="'+cx+'" cy="'+yb+'" r="2.5" fill="var(--ink)"/><title>'+esc(L[a].t)+' × '+esc(L[b].t)+', '+mon(x[2])+': '+esc(x[3])+'</title></g>'});
+    var box=document.getElementById("metro");box.innerHTML=s+'</svg>';
+    var svg=box.querySelector("svg");
+    svg.querySelectorAll(".ln").forEach(function(g){g.addEventListener("mouseenter",function(){var id=g.dataset.id;svg.classList.add("focus");
+        svg.querySelectorAll(".ln").forEach(function(x){x.classList.toggle("on",x.dataset.id===id)});
+        svg.querySelectorAll(".ix").forEach(function(x){var on=x.dataset.a===id||x.dataset.b===id;x.classList.toggle("on",on);if(on)svg.querySelectorAll('.ln[data-id="'+(x.dataset.a===id?x.dataset.b:x.dataset.a)+'"]').forEach(function(y){y.classList.add("on")})})});
+      g.addEventListener("mouseleave",function(){svg.classList.remove("focus")})});
+    document.getElementById("mkey").innerHTML='<span><svg width="28" height="14"><line x1="2" x2="26" y1="7" y2="7" stroke="var(--te-ink)" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="7" r="4" fill="var(--bg)" stroke="var(--te-ink)" stroke-width="2"/></svg>a thread; each station is an object</span>'
+      +'<span><svg width="18" height="30"><rect x="2" y="2" width="14" height="26" rx="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/></svg>interchange: two threads crossed, dated</span>'
+      +'<span><svg width="34" height="18"><path d="M2 4 L14 4 L22 12 L32 12" fill="none" stroke="var(--en-ink)" stroke-width="5" stroke-linejoin="round"/></svg>a jog: we changed our mind</span>'
+      +'<span><svg width="14" height="22"><rect x="5" y="2" width="4" height="18" fill="var(--in-ink)"/></svg>terminus: gone quiet</span>'
+      +'<span><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg>today’s object</span>';}
+
+  /* ---------------- HIVE ---------------- */
+  var NAMES={
+    in:["India’s development path","RBI and the rupee","India electronics","Digital public infrastructure","State finances","Manufacturing incentives","Monsoon and farm incomes","India’s labour market","Cities and urbanisation","India–US trade","GST and indirect tax","Bank credit in India","The informal economy","India’s services exports","Railways and logistics","Indian equity markets","Federal transfers","Welfare and cash transfers","India’s health system","Learning outcomes","Inflation in India","Land and housing","Indian startups","Power sector reform","Judicial capacity","Census and data quality","Remittances","Defence procurement"],
+    mo:["The AI capex cycle","Tariffs and trade diversion","Dollar and sanctions","Fed policy path","Term premium","Private credit","Deposits and bank runs","Emerging-market debt","Yen and Japanese rates","China’s property slump","Euro-area growth","Housing affordability","Inflation expectations","Commodity cycle","Stablecoins and payments","Pension funds","Corporate profits","Sovereign wealth funds","Labour share of income","The productivity puzzle","Venture capital cycle","Gold and central banks"],
+    te:["The economics of models","AI and labour markets","Open-weight models","AI chips and packaging","Inference costs","Robotics","Autonomous vehicles","Cloud concentration","AI in science","Model evaluations","Software jobs","Cybersecurity","Satellite internet","Semiconductor fabs","Quantum computing","Biotech platforms","Digital identity","Platform regulation","AI safety policy","Agents and automation"],
+    po:["Chip export controls","US–China AI transfer","Supply-chain chokepoints","Taiwan strait","Russia sanctions","Red Sea shipping","Indo-Pacific alliances","Gulf energy politics","Africa’s debt and China","Industrial policy race","Migration politics","Elections and populism","Space competition","Undersea cables","EU strategic autonomy","South Asia’s borders","Global South coalitions","WTO and trade rules"],
+    en:["Energy transition","Critical minerals","Data-centre power demand","Climate and the monsoon","Solar manufacturing","Grid storage","Nuclear revival","Oil market","LNG trade","Coal in Asia","Green hydrogen","Electric vehicles","Copper supply","Water stress","Heat and labour","Carbon border taxes","Rare-earth processing","Transmission lines","Food prices and climate"]};
+  var TODAY={"India’s development path":"IN·001·01","The AI capex cycle":"MO·001·02","The economics of models":"TE·001·03","US–China AI transfer":"PO·001·04"};
+  var sd=42;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  var N=[];ORDER.forEach(function(c){NAMES[c].forEach(function(nm,i){N.push({id:N.length,nm:nm,c:c,objs:Math.round(2+(i<3?28:46)*Math.pow(rnd(),1.9)+(i<3?14:0)),start:i<3?Math.floor(rnd()*5):Math.floor(rnd()*16.9),today:TODAY[nm]||null})})});
+  var byName={};N.forEach(function(n){byName[n.nm]=n.id});
+  var E=[],seen={};function add(a,b,w,why){if(a===b)return;var k=Math.min(a,b)+"-"+Math.max(a,b);if(seen[k])return;seen[k]=1;E.push({a:a,b:b,w:w,why:why||""})}
+  IX.forEach(function(x){var nm=function(id){return L.filter(function(l){return l.id===id})[0].t};add(byName[nm(x[0])],byName[nm(x[1])],3,x[3])});
+  N.forEach(function(n){var k=1+Math.floor(rnd()*3.2);for(var i=0;i<k;i++){var pool=rnd()<.55?N.filter(function(m){return m.c===n.c}):N;add(n.id,pool[Math.floor(rnd()*pool.length)].id,1+Math.floor(Math.pow(rnd(),2.2)*4))}});
+  var hsel=null,hq="";
+  function nbs(id){return E.filter(function(e){return e.a===id||e.b===id}).map(function(e){return {n:N[e.a===id?e.b:e.a],e:e}}).sort(function(x,y){return y.e.w-x.e.w})}
+  function hive(){var box=document.getElementById("hive"),W=720,H=720,cx=W/2,cy=H/2+10,r0=46,r1=300;
+    var ang={};ORDER.forEach(function(c,i){ang[c]=-Math.PI/2+i*2*Math.PI/5});
+    var P={};N.forEach(function(n){var r=r0+(n.start+.5)/M*(r1-r0)+((n.id*37)%11-5)*.9;P[n.id]={x:cx+Math.cos(ang[n.c])*r,y:cy+Math.sin(ang[n.c])*r,r:r}});
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Hive plot: five class axes, threads placed by when we began following them, curves for connections">';
+    [0,6,12,16].forEach(function(m){var r=r0+(m+.5)/M*(r1-r0);s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/><text x="'+(cx+4)+'" y="'+(cy+r-4)+'" font-size="9.5" fill="var(--faint)">'+mon(m)+'</text>'});
+    /* edges */
+    E.forEach(function(e,i){var a=P[e.a],b=P[e.b],A=N[e.a],B=N[e.b],d;
+      if(A.c===B.c){var t=ang[A.c]+.32,rm=(a.r+b.r)/2+Math.abs(a.r-b.r)*.15,mx=cx+Math.cos(t)*rm,my=cy+Math.sin(t)*rm;d="M"+a.x+" "+a.y+" Q"+mx+" "+my+" "+b.x+" "+b.y}
+      else{var k=.42;d="M"+a.x+" "+a.y+" Q"+(cx+((a.x+b.x)/2-cx)*k)+" "+(cy+((a.y+b.y)/2-cy)*k)+" "+b.x+" "+b.y}
+      s+='<path class="e" data-a="'+e.a+'" data-b="'+e.b+'" d="'+d+'" stroke="'+(A.c===B.c?"var(--"+A.c+"-ink)":"var(--mute)")+'" stroke-opacity="'+(A.c===B.c?.35:.22)+'" stroke-width="'+(.6+e.w*.55)+'"/>'});
+    /* axes */
+    ORDER.forEach(function(c){var x1=cx+Math.cos(ang[c])*(r0-14),y1=cy+Math.sin(ang[c])*(r0-14),x2=cx+Math.cos(ang[c])*(r1+16),y2=cy+Math.sin(ang[c])*(r1+16);
+      var lx=cx+Math.cos(ang[c])*(r1+40),ly=cy+Math.sin(ang[c])*(r1+40)+4;
+      s+='<g class="ax" data-c="'+c+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--'+c+'-ink)" stroke-width="2"/>'
+        +'<rect x="'+(lx-16)+'" y="'+(ly-13)+'" width="32" height="18" fill="var(--'+c+')"/><text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="11" fill="var(--'+c+'-ink)">'+CL[c]+'</text></g>'});
+    /* threads */
+    N.forEach(function(n){var p=P[n.id],r=2.5+Math.sqrt(n.objs)*.75;
+      s+='<g class="nd" tabindex="0" role="button" data-id="'+n.id+'" aria-label="'+esc(n.nm)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="var(--'+n.c+')" stroke="var(--'+n.c+'-ink)" stroke-width="1.3"><title>'+esc(n.nm)+'</title></circle>'
+        +(n.today?'<rect x="'+(p.x-3)+'" y="'+(p.y-3)+'" width="6" height="6" fill="var(--ink)"/>':'')+'</g>'});
+    s+='<g id="hl"></g>';
+    box.innerHTML=s+'</svg>';var svg=box.querySelector("svg");
+    function label(ids){var g=svg.querySelector("#hl"),h="";ids.forEach(function(id){var n=N[id],p=P[id],right=p.x>=cx,txt=n.nm;
+        var w=txt.length*6.6+12,x=right?p.x+9:p.x-9-w;h+='<rect x="'+x+'" y="'+(p.y-9)+'" width="'+w+'" height="18" fill="var(--bg)" fill-opacity=".92"/><text x="'+(x+6)+'" y="'+(p.y+4)+'" font-size="11" fill="var(--ink)" style="font-family:var(--f-text);font-weight:600">'+esc(txt)+'</text>'});g.innerHTML=h}
+    function focus(id){if(id==null){svg.classList.remove("focus");label(N.filter(function(n){return n.today}).map(function(n){return n.id}));return}
+      var nb={};nb[id]=1;nbs(id).forEach(function(x){nb[x.n.id]=1});svg.classList.add("focus");
+      svg.querySelectorAll(".e").forEach(function(e){var on=+e.dataset.a===id||+e.dataset.b===id;e.classList.toggle("on",on);e.style.stroke=on?"var(--ink)":"";e.style.strokeOpacity=on?.85:""});
+      svg.querySelectorAll(".nd").forEach(function(g){g.classList.toggle("on",!!nb[+g.dataset.id])});
+      label(Object.keys(nb).map(Number).slice(0,14))}
+    function focusAxis(c){svg.classList.add("focus");svg.querySelectorAll(".e").forEach(function(e){var on=N[+e.dataset.a].c===c||N[+e.dataset.b].c===c;e.classList.toggle("on",on);e.style.stroke="";e.style.strokeOpacity=""});
+      svg.querySelectorAll(".nd").forEach(function(g){g.classList.toggle("on",N[+g.dataset.id].c===c)});label([])}
+    svg.querySelectorAll(".nd").forEach(function(g){var id=+g.dataset.id;g.addEventListener("mouseenter",function(){focus(id)});g.addEventListener("mouseleave",function(){focus(hsel)});
+      var pick=function(){hsel=id;focus(id);card(id)};g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}})});
+    svg.querySelectorAll(".ax").forEach(function(g){g.addEventListener("mouseenter",function(){focusAxis(g.dataset.c)});g.addEventListener("mouseleave",function(){focus(hsel)})});
+    hive.focus=focus;focus(hsel);}
+  function strength(w){return '<span class="str" aria-hidden="true">'+[1,2,3,4].map(function(k){return '<i class="'+(k<=w?"":"off")+'"></i>'}).join("")+'</span>'}
+  function card(id){var c=document.getElementById("hcard");
+    if(id==null){c.className="card";c.innerHTML='<div class="tabrow"><span class="acc">'+N.length+' threads · '+E.length+' connections</span><span class="illus">illustrative</span></div><h3>Pick any thread</h3><p>Or point at an axis to see everything that class touches. The four labelled threads are in today’s drawer.</p><input class="find" id="find" type="search" placeholder="Find a thread" aria-label="Find a thread"><ul class="leads" id="found"></ul>';
+      var f=document.getElementById("find");f.addEventListener("input",function(){var q=f.value.toLowerCase().trim(),hits=q?N.filter(function(n){return n.nm.toLowerCase().indexOf(q)>=0}).slice(0,10):[];
+        document.getElementById("found").innerHTML=hits.map(function(n){return '<li><button type="button" data-id="'+n.id+'" class="c-'+n.c+'"><i></i><span class="nm">'+esc(n.nm)+'</span><span class="acc">'+CL[n.c]+'</span></button></li>'}).join("");
+        document.querySelectorAll("#found button").forEach(function(b){b.addEventListener("click",function(){hsel=+b.dataset.id;hive.focus(hsel);card(hsel)})})});return}
+    var n=N[id],list=nbs(id);c.className="card c-"+n.c;
+    c.innerHTML='<div class="tabrow"><span class="acc">'+CL[n.c]+' · '+CN[n.c].replace("&","&amp;")+'</span><span class="acc">'+(n.today||"")+'</span></div><h3>'+esc(n.nm)+'</h3><div class="facts"><span><b>'+n.objs+'</b> objects</span><span>followed since <b>'+mon(n.start)+'</b></span><span><b>'+list.length+'</b> connections</span></div>'
+      +'<ul class="leads">'+list.map(function(x){return '<li><button type="button" data-id="'+x.n.id+'" class="c-'+x.n.c+'"><i></i><span class="nm">'+esc(x.n.nm)+'</span>'+strength(x.e.w)+(x.e.why?'<span class="why">'+esc(x.e.why)+'</span>':'')+'</button></li>'}).join("")+'</ul><button class="btn" type="button" id="clear">Show everything</button>';
+    c.querySelectorAll(".leads button").forEach(function(b){b.addEventListener("click",function(){hsel=+b.dataset.id;hive.focus(hsel);card(hsel)})});
+    document.getElementById("clear").addEventListener("click",function(){hsel=null;hive.focus(null);card(null)});}
+
+  var HEAD={transit:["Transit map","Every thread is a line through time. Each object is a station. Where two threads crossed, they share an interchange, dated. When we changed our mind, the line jogs onto a new track. Today is the last stop."],
+            hive:["Hive","Five axes, one per class. Each thread sits on its class’s axis at the distance of when we began following it, so the collection grows outward like rings. Curves join threads that have touched. Pick one to light up its neighbourhood."]};
+  var drawn={};
+  function show(){var v=location.hash.slice(1);if(v!=="hive")v="transit";
+    document.getElementById("v-transit").hidden=v!=="transit";document.getElementById("v-hive").hidden=v!=="hive";
+    document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    document.getElementById("head").innerHTML='<h1><span>Atlas · exploration '+(v==="transit"?"A":"B")+'</span>'+HEAD[v][0]+'</h1><div><p>'+HEAD[v][1]+'</p><span class="illus">Illustrative network</span></div>';
+    if(!drawn[v]){drawn[v]=1;if(v==="transit")transit();else{hive();card(null)}}}
+  window.addEventListener("hashchange",show);show();
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

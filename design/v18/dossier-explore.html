@@ -1,0 +1,355 @@
+<title>Dossier Explorations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Two takes on the dossier. EXPLODED: one object's claim pulled apart into its clauses, each on its own row, with
+   leader lines out to the exact words it rests on, then reassembled as published. CASE FILE: a thread's whole file,
+   with binder tabs down the right edge: cover, exhibits, file log, conditions, contributors, cross-references. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#c98500; --bad:#d23a2a; --wash-top:50%;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.mono{font-family:var(--f-util)}
+.illus{font:500 10px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:2px 5px;white-space:nowrap}
+.w{font-style:italic;background:linear-gradient(transparent var(--wash-top),var(--hl) var(--wash-top),var(--hl) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.w.inst{--hl:var(--w-inst)}.w.res{--hl:var(--w-res)}.w.ind{--hl:var(--w-ind)}
+.g{font-style:normal;font-family:var(--f-util);font-size:.8em;margin-right:.35em}
+.g.inst{color:var(--w-inst-ink)}.g.ind{color:var(--w-ind-ink)}
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px}
+.btn{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.state{display:inline-flex;gap:7px;align-items:center;font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase}
+.state i{width:10px;height:10px;background:var(--ok)}
+
+/* ================ EXPLODED ================ */
+.xhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:end;padding-block:40px 20px;border-bottom:2px solid var(--rule)}
+.xhead .tab{background:var(--in);padding:14px 16px;display:grid;gap:18px;min-width:190px}
+.xhead .tab .acc{color:var(--in-ink)}
+.xhead .tab b{font:300 64px/.85 var(--f-disp);letter-spacing:-.045em}
+.xhead .tab b small{font:500 12px var(--f-util);letter-spacing:0;margin-left:2px}
+.xhead h1{font:600 clamp(32px,4.4vw,56px)/1 var(--f-disp);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.xhead p{margin:0;color:var(--mute);max-width:62ch}
+.xhead .meta{font:12px var(--f-util);color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.xhead .meta b{color:var(--in-ink);font-weight:500}
+.explode{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);gap:0 64px;padding-block:44px 30px}
+.explode>*{position:relative;z-index:1;min-width:0}
+.explode svg.leaders{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.side{display:grid;gap:26px;align-content:start}
+.ev{display:grid;gap:6px;font-size:15px;line-height:1.45;padding:12px 0;border-top:2px solid var(--rule);background:var(--bg);transition:transform .15s}
+.ev .k{display:flex;justify-content:space-between;gap:8px;font:500 11px var(--f-util);color:var(--mute)}
+.ev .k b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--in);color:var(--in-ink);font-weight:500}
+.ev .src{font:12px/1.4 var(--f-util);color:var(--mute)}
+.ev .src b{color:var(--ink);font-weight:500}
+.ev.lit{transform:translateY(-3px)}
+.ev.lit .w{background:var(--hl)}
+.clauses{display:grid;gap:30px;align-content:center;padding-block:10px}
+.cl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;cursor:default}
+.cl b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--in);color:var(--in-ink);font:500 13px var(--f-util);margin-top:6px}
+.cl span{font:500 clamp(24px,2.6vw,34px)/1.12 var(--f-disp);letter-spacing:-.02em;display:inline;padding-bottom:4px;background:linear-gradient(var(--in-ink),var(--in-ink)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.cl.lit span{background-size:100% 2px}
+.leaders path{fill:none;stroke:var(--faint);stroke-width:1.2;transition:stroke .15s,stroke-width .15s}
+.leaders circle{fill:var(--faint);transition:fill .15s}
+.leaders .lit path{stroke:var(--in-ink);stroke-width:2}
+.leaders .lit circle{fill:var(--in-ink)}
+.reassembled{border-top:2px solid var(--rule);padding-block:16px 10px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px}
+.reassembled p{margin:0;font-size:21px;line-height:1.5;max-width:60ch}
+.reassembled sup{font:500 11px var(--f-util);color:var(--in-ink)}
+.parts{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:22px}
+.parts th{font:500 11px var(--f-util);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--rule)}
+.parts td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.parts td:first-child{font:500 12px var(--f-util);color:var(--in-ink);white-space:nowrap}
+.parts .src{font:12px var(--f-util);color:var(--mute)}
+.phone-x{display:none}
+
+/* ================ CASE FILE ================ */
+.file{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0;padding-block:36px 40px;align-items:start}
+.sheets{min-width:0;display:grid;gap:56px;border:2px solid var(--rule);border-right:0;padding:0 36px 40px}
+.binder{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:3px;border-left:2px solid var(--rule)}
+.binder a{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:center;text-decoration:none;padding:12px 10px;background:var(--t);font:500 12px/1.2 var(--f-util);color:var(--ink);transition:padding .15s}
+.binder a b{font-weight:500;color:var(--in-ink)}
+.binder a:hover{padding-left:16px}
+.binder a[aria-current="true"]{background:var(--ink);color:var(--bg);padding-left:16px}
+.binder a[aria-current="true"] b{color:var(--bg)}
+.sheet{scroll-margin-top:24px}
+.sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--rule);padding:14px 0 10px;margin-bottom:18px}
+.sheet-h h2{font:600 26px/1.1 var(--f-disp);letter-spacing:-.02em;margin:0}
+.sheet-h span{font:12px var(--f-util);color:var(--mute)}
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-top:30px}
+.cover .no{font:500 13px var(--f-util);color:var(--in-ink);display:flex;gap:16px;flex-wrap:wrap}
+.cover h1{font:600 clamp(40px,6vw,78px)/.92 var(--f-disp);letter-spacing:-.04em;margin:14px 0 16px;text-wrap:balance}
+.cover p{margin:0;font-size:18px;max-width:52ch}
+.stamp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--rule);align-self:end}
+.stamp div{padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.stamp div:nth-child(odd){padding-right:12px}
+.stamp b{font:300 34px/1 var(--f-disp);letter-spacing:-.03em}
+.stamp span{font:11px var(--f-util);color:var(--mute)}
+.spark svg{display:block;width:100%;height:auto}
+.exhibits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.exh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-content:start}
+.exh .L{grid-row:span 3;font:300 64px/.85 var(--f-disp);letter-spacing:-.04em;color:var(--in-ink)}
+.exh blockquote{margin:0;font-size:18px;line-height:1.45}
+.exh .src{font:12px/1.4 var(--f-util);color:var(--mute)}
+.exh .src b{color:var(--ink);font-weight:500}
+.exh a{font:600 14px/1.3 var(--f-disp);text-decoration:none}.exh a:hover{text-decoration:underline}
+.log{list-style:none;margin:0;padding:0;position:relative}
+.log::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;border-left:2px solid var(--in-ink)}
+.log li{display:grid;grid-template-columns:100px 36px minmax(0,1fr);gap:0;padding:9px 0;align-items:baseline}
+.log li .d{font:12px var(--f-util);color:var(--mute);text-align:right;padding-right:12px}
+.log li .m{width:12px;height:12px;background:var(--bg);border:2.5px solid var(--in-ink);justify-self:center;position:relative;top:2px}
+.log li.obj .m{background:var(--in)}
+.log li.now .m{background:var(--ink);border-color:var(--ink);width:16px;height:16px}
+.log li.turn .m{border-color:var(--warn);background:var(--warn)}
+.log li .t{font-size:15px}
+.log li.ill .t{color:var(--mute)}
+.log li .t b{font-weight:600}
+.conds{display:grid;gap:0}
+.cond{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.cond p{margin:0}
+.cond .meta{grid-column:2;font:12px var(--f-util);color:var(--mute)}
+.cond.ret{color:var(--mute)}.cond.ret .state i{background:none;outline:1.5px solid var(--faint);outline-offset:-1.5px}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.person{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.person .ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--f-util);background:var(--hl);color:var(--hi)}
+.person b{font-weight:600}
+.person span span{font:12px var(--f-util);color:var(--mute)}
+.person>span:last-child{font:12px var(--f-util);color:var(--mute)}
+.xrefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.xref{display:grid;gap:6px;padding:12px 14px;border:1.5px solid var(--rule);border-left:8px solid var(--c);text-decoration:none}
+.xref .acc{color:var(--ci)}
+.xref b{font:600 17px/1.2 var(--f-disp)}
+.xref span{font-size:14px;color:var(--mute)}
+.xref:hover b{text-decoration:underline}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.foot{padding-block:30px 60px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:980px){
+  .explode{display:none}.phone-x{display:grid;gap:26px;padding-block:30px}
+  .px-cl{display:grid;gap:12px}
+  .px-cl .cl span{font-size:26px}
+  .px-cl .ev{margin-left:46px}
+  .reassembled{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .xhead{grid-template-columns:1fr}
+  .file{grid-template-columns:1fr}.binder{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-left:0;border-bottom:2px solid var(--rule);order:-1;gap:2px;overflow-x:auto}
+  .binder a{grid-template-columns:1fr;padding:8px 6px;text-align:center;font-size:10.5px}.binder a span{display:none}
+  .sheets{border-right:2px solid var(--rule);padding:0 16px 30px}
+  .cover,.exhibits,.people,.xrefs{grid-template-columns:1fr}
+  .log::before{left:78px}.log li{grid-template-columns:62px 36px minmax(0,1fr)}
+  .cond{grid-template-columns:1fr}.cond .meta{grid-column:1}
+  .parts th:nth-child(4),.parts td:nth-child(4){display:none}
+}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b style="background:var(--in)"></b><b style="background:var(--mo)"></b><b style="background:var(--te)"></b><b style="background:var(--po)"></b></i>Fathom</div>
+    <nav class="tabs" aria-label="Explorations"><a class="btn" href="#exploded" data-v="exploded">A · The exploded claim</a><a class="btn" href="#casefile" data-v="casefile">B · The case file</a><button class="btn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+<!-- ================= A · EXPLODED ================= -->
+<section id="v-exploded" aria-label="The exploded claim">
+  <div class="xhead">
+    <div class="tab"><span class="acc">IN · IN·001·01</span><b>2.6<small>%</small></b></div>
+    <div>
+      <div class="lab" style="margin-bottom:8px">Object · exploration A: the exploded claim</div>
+      <h1>India’s ascent strains its central bank</h1>
+      <p>Our claim, taken apart. Each part of the sentence sits on its own line, and a leader runs from it to the exact words it rests on. Point at any part or any quote to trace it.</p>
+      <div class="meta"><span><b>India’s development path</b></span><span>Accessioned 28 Nov 2026</span><span class="state"><i></i>Holding</span></div>
+    </div>
+  </div>
+  <div class="explode" id="explode">
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <div class="side" id="left"></div>
+    <div class="clauses" id="clauses"></div>
+    <div class="side" id="right"></div>
+  </div>
+  <div class="phone-x" id="phonex"></div>
+  <div class="reassembled">
+    <div class="lab">Reassembled, as published</div>
+    <div>
+      <p>India has all but ended extreme poverty<sup>A</sup> on a path that trails China’s by about fifteen years<sup>B</sup>, while its central bank strains against the trilemma<sup>C</sup>. Growth is still projected at 7.0% for 2026–27<sup>D</sup>.</p>
+      <table class="parts"><thead><tr><th>Part</th><th>Our words</th><th>Rests on</th><th>Kind</th></tr></thead><tbody id="parts"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B · CASE FILE ================= -->
+<section id="v-casefile" aria-label="The case file" hidden>
+  <div class="file">
+    <div class="sheets">
+      <article class="sheet" id="s-cover">
+        <div class="cover">
+          <div>
+            <div class="no"><span>FILE IN/07</span><span>THREAD</span><span>OPENED MAR 2026 (ILLUSTRATIVE)</span></div>
+            <h1>India’s development path</h1>
+            <p>How far, how fast and at what cost India is growing out of poverty, followed through the people who measure it and the institutions that manage it.</p>
+          </div>
+          <div style="display:grid;gap:18px">
+            <div class="stamp">
+              <div><b>14</b><span>objects in the file</span></div><div><b>4</b><span>exhibits today</span></div>
+              <div><b>1</b><span>change of mind</span></div><div><span class="state" style="margin-top:6px"><i></i>Holding</span><span>condition today</span></div>
+            </div>
+            <div class="spark"><div class="lab" style="margin-bottom:6px">Objects per month <span class="illus" style="margin-left:6px">illustrative</span></div><svg id="cf-spark" viewBox="0 0 360 70" role="img" aria-label="Objects added to this file each month"></svg></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-exh">
+        <div class="sheet-h"><h2>Exhibits</h2><span>the words today’s object rests on, verbatim</span></div>
+        <div class="exhibits">
+          <div class="exh"><span class="L">A</span><blockquote><span class="w ind">extreme poverty in India has mostly been conquered over the last two decades</span></blockquote><span class="src"><span class="g ind">●</span><b>Noahpinion</b> · independent · 11 Nov 2026</span><a href="https://www.noahpinion.blog/p/india-is-quietly-doing-great">India is quietly doing great ↗</a></div>
+          <div class="exh"><span class="L">B</span><blockquote><span class="w ind">Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023</span></blockquote><span class="src"><span class="g ind">●</span><b>Marginal Revolution</b> · independent · 27 Nov 2026</span><a href="https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html">India is on the Move ↗</a></div>
+          <div class="exh"><span class="L">C</span><blockquote><span class="w ind">The central bank is seen as inconsistent in its stance and commitments while no one policy objective has been served well.</span></blockquote><span class="src"><span class="g ind">●</span><b>Anticipating the Unintended</b> · independent · India · 25 Oct 2026</span><a href="https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent">#365 Tunnel Boring Machines Aren’t Boring ↗</a></div>
+          <div class="exh"><span class="L">D</span><blockquote><span class="w inst">Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent.</span></blockquote><span class="src"><span class="g inst">■</span><b>Reserve Bank of India</b> · Dr. Poonam Gupta, Deputy Governor · 28 Oct 2026</span><a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586">Economic Resilience, Thinner Buffers, Emerging Risks Globally ↗</a></div>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-log">
+        <div class="sheet-h"><h2>File log</h2><span>everything added to this file, oldest first <span class="illus">earlier entries illustrative</span></span></div>
+        <ol class="log">
+          <li class="ill"><span class="d">Mar 2026</span><i class="m"></i><span class="t">File opened</span></li>
+          <li class="obj ill"><span class="d">Apr 2026</span><i class="m"></i><span class="t">An object accessioned</span></li>
+          <li class="obj ill"><span class="d">Jun 2026</span><i class="m"></i><span class="t">An object accessioned · first condition set</span></li>
+          <li class="ill"><span class="d">Jul 2026</span><i class="m"></i><span class="t">Crossed <b>RBI and the rupee</b></span></li>
+          <li class="turn ill"><span class="d">Aug 2026</span><i class="m"></i><span class="t">Change of mind recorded: the earlier view and the revised one, side by side</span></li>
+          <li class="obj ill"><span class="d">Sep 2026</span><i class="m"></i><span class="t">An object accessioned · condition retired</span></li>
+          <li class="obj ill"><span class="d">Oct 2026</span><i class="m"></i><span class="t">An object accessioned</span></li>
+          <li class="now"><span class="d">28 Nov 2026</span><i class="m"></i><span class="t"><b>IN·001·01 India’s ascent strains its central bank</b> · four exhibits · new condition set</span></li>
+        </ol>
+      </article>
+
+      <article class="sheet" id="s-cond">
+        <div class="sheet-h"><h2>Condition reports</h2><span>what would prove the file wrong, now and before</span></div>
+        <div class="conds">
+          <div class="cond"><span class="state"><i></i>Holding</span><p>If the next official estimate shows extreme poverty rising again, or the rupee steadies without further heavy dollar sales by the RBI, this reading fails.</p><span class="meta">Set 28 Nov 2026 · watching official poverty estimates; RBI foreign-exchange intervention data</span></div>
+          <div class="cond ret"><span class="state"><i></i>Retired</span><p>An earlier condition, retired when the question it tested stopped applying. Kept on file with its reason.</p><span class="meta">Jun – Sep 2026 <span class="illus">illustrative</span></span></div>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-people">
+        <div class="sheet-h"><h2>Contributors</h2><span>whose words this file holds</span></div>
+        <div class="people">
+          <div class="person" style="--hl:var(--w-inst);--hi:var(--w-inst-ink)"><span class="ini">RBI</span><span><b>Reserve Bank of India</b><br><span>institution · India</span></span><span>1</span></div>
+          <div class="person" style="--hl:var(--w-ind);--hi:var(--w-ind-ink)"><span class="ini">MR</span><span><b>Marginal Revolution</b><br><span>independent · elsewhere</span></span><span>2</span></div>
+          <div class="person" style="--hl:var(--w-ind);--hi:var(--w-ind-ink)"><span class="ini">AU</span><span><b>Anticipating the Unintended</b><br><span>independent · India</span></span><span>2</span></div>
+          <div class="person" style="--hl:var(--w-ind);--hi:var(--w-ind-ink)"><span class="ini">NP</span><span><b>Noahpinion</b><br><span>independent · elsewhere</span></span><span>1</span></div>
+        </div>
+      </article>
+
+      <article class="sheet" id="s-xref">
+        <div class="sheet-h"><h2>Cross-references</h2><span>see also: files this one has crossed <span class="illus">illustrative</span></span></div>
+        <div class="xrefs">
+          <a class="xref c-in" href="#s-xref"><span class="acc">IN/02 · crossed 3 times</span><b>RBI and the rupee</b><span>Fast growth meets the trilemma.</span></a>
+          <a class="xref c-in" href="#s-xref"><span class="acc">IN/03 · crossed 2 times</span><b>India electronics</b><span>Manufacturing jobs as the missing step in development.</span></a>
+          <a class="xref c-en" href="#s-xref"><span class="acc">EN/04 · crossed 2 times</span><b>Climate and the monsoon</b><span>The monsoon and rural incomes.</span></a>
+          <a class="xref c-in" href="#s-xref"><span class="acc">IN/05 · crossed once</span><b>State finances</b><span>State finances shape development spending.</span></a>
+        </div>
+      </article>
+    </div>
+    <nav class="binder" id="binder" aria-label="File sections">
+      <a href="#s-cover" style="--t:var(--in)"><b>1</b><span>Cover</span></a>
+      <a href="#s-exh" style="--t:color-mix(in srgb,var(--in) 75%,var(--bg))"><b>2</b><span>Exhibits</span></a>
+      <a href="#s-log" style="--t:color-mix(in srgb,var(--in) 60%,var(--bg))"><b>3</b><span>File log</span></a>
+      <a href="#s-cond" style="--t:color-mix(in srgb,var(--in) 45%,var(--bg))"><b>4</b><span>Conditions</span></a>
+      <a href="#s-people" style="--t:color-mix(in srgb,var(--in) 32%,var(--bg))"><b>5</b><span>Contributors</span></a>
+      <a href="#s-xref" style="--t:color-mix(in srgb,var(--in) 20%,var(--bg))"><b>6</b><span>See also</span></a>
+    </nav>
+  </div>
+</section>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>Real: every quote (verbatim), source, date, link and figure; today’s object, its condition and its contributors. Hand-written for the mock: the clause wording and the file’s one-line description.</p>
+  <p>Illustrative (marked): the file number, the opening date, earlier log entries, the retired condition, the monthly counts and the cross-references.</p>
+</div></footer>
+
+<script>
+(function(){
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  /* clauses of our claim, and the verbatim words each rests on */
+  var C=[["A","India has all but ended extreme poverty"],["B","on a path that trails China’s by about fifteen years,"],["C","while its central bank strains against the trilemma."],["D","Growth is still projected at 7.0% for 2026–27."]];
+  var Q=[
+    {id:1,cl:"A",side:"right",pv:"ind",g:"●",who:"Noahpinion",d:"11 Nov",q:"extreme poverty in India has mostly been conquered over the last two decades"},
+    {id:2,cl:"A",side:"right",pv:"ind",g:"●",who:"Marginal Revolution",d:"27 Nov",q:"Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"},
+    {id:3,cl:"B",side:"right",pv:"ind",g:"●",who:"Marginal Revolution",d:"27 Nov",q:"India has lagged behind China but by only about 15 years"},
+    {id:4,cl:"C",side:"left",pv:"ind",g:"●",who:"Anticipating the Unintended",d:"25 Oct",q:"We have sold dollars worth around $192 billion across FY25 and FY26 to maintain the currency at a preferred level."},
+    {id:5,cl:"C",side:"left",pv:"ind",g:"●",who:"Anticipating the Unintended",d:"25 Oct",q:"The central bank is seen as inconsistent in its stance and commitments while no one policy objective has been served well."},
+    {id:6,cl:"D",side:"left",pv:"inst",g:"■",who:"Reserve Bank of India",d:"28 Oct",q:"Third, the projection for India in 2026-27 has been upgraded by 0.6 percentage point to 7.0 per cent."}];
+  function card(q){return '<div class="ev" data-q="'+q.id+'" data-cl="'+q.cl+'"><span class="k"><span>supports part</span><b>'+q.cl+'</b></span><div><span class="w '+q.pv+'">'+esc(q.q)+'</span></div><span class="src"><span class="g '+q.pv+'">'+q.g+'</span><b>'+esc(q.who)+'</b> · '+q.d+'</span></div>'}
+  document.getElementById("clauses").innerHTML=C.map(function(c){return '<div class="cl" data-cl="'+c[0]+'"><b>'+c[0]+'</b><span>'+esc(c[1])+'</span></div>'}).join("");
+  document.getElementById("left").innerHTML=Q.filter(function(q){return q.side==="left"}).map(card).join("");
+  document.getElementById("right").innerHTML=Q.filter(function(q){return q.side==="right"}).map(card).join("");
+  document.getElementById("phonex").innerHTML=C.map(function(c){return '<div class="px-cl"><div class="cl" data-cl="'+c[0]+'"><b>'+c[0]+'</b><span>'+esc(c[1])+'</span></div>'+Q.filter(function(q){return q.cl===c[0]}).map(card).join("")+'</div>'}).join("");
+  document.getElementById("parts").innerHTML=C.map(function(c){var qs=Q.filter(function(q){return q.cl===c[0]});
+    return '<tr><td>'+c[0]+'</td><td>'+esc(c[1].replace(/[,.]$/,""))+'</td><td>'+qs.map(function(q){return esc(q.who)}).filter(function(v,i,a){return a.indexOf(v)===i}).join(", ")+'</td><td class="src">'+qs.map(function(q){return q.pv==="inst"?"institution":"independent"}).filter(function(v,i,a){return a.indexOf(v)===i}).join(", ")+'</td></tr>'}).join("");
+
+  /* leader lines: from the end of each clause row out to its quotes, drawn in the gaps so they never cross text */
+  function leaders(){var box=document.getElementById("explode");if(getComputedStyle(box).display==="none")return;
+    var B=box.getBoundingClientRect(),svg=document.getElementById("leaders"),h="";
+    svg.setAttribute("viewBox","0 0 "+B.width+" "+B.height);
+    Q.forEach(function(q){var cl=box.querySelector('.cl[data-cl="'+q.cl+'"]'),ev=box.querySelector('.ev[data-q="'+q.id+'"]');
+      var tr=cl.querySelector("span").getClientRects(),r=cl.getBoundingClientRect(),e=ev.getBoundingClientRect();
+      var first=tr[0],last=tr[tr.length-1];
+      var ax,ay,bx,by=e.top-B.top+22;
+      if(q.side==="right"){ax=Math.max.apply(null,Array.prototype.map.call(tr,function(t){return t.right}))-B.left+10;ay=last.top-B.top+last.height/2;bx=e.left-B.left-8}
+      else{ax=r.left-B.left-6;ay=first.top-B.top+first.height/2;bx=e.right-B.left+8}
+      var mx=q.side==="right"?(bx-22):(bx+22);
+      h+='<g data-q="'+q.id+'" data-cl="'+q.cl+'"><path d="M'+ax+' '+ay+' L'+mx+' '+ay+' L'+mx+' '+by+' L'+bx+' '+by+'"/><circle cx="'+ax+'" cy="'+ay+'" r="3"/><circle cx="'+bx+'" cy="'+by+'" r="3"/></g>'});
+    svg.innerHTML=h;}
+  function light(cl,on){document.querySelectorAll('[data-cl="'+cl+'"]').forEach(function(el){el.classList.toggle("lit",on)})}
+  document.querySelectorAll(".cl,.ev").forEach(function(el){el.addEventListener("mouseenter",function(){light(el.dataset.cl,true)});el.addEventListener("mouseleave",function(){light(el.dataset.cl,false)})});
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(leaders,100)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(leaders);
+
+  /* case file: monthly objects (illustrative) and the binder that follows your place */
+  (function(){var v=[0,0,0,0,0,0,0,0,1,2,1,0,2,1,3,2,2],s="",mx=3,bw=360/v.length;
+    v.forEach(function(n,i){var h=n/mx*50;s+='<rect x="'+(i*bw+2)+'" y="'+(56-h)+'" width="'+(bw-4)+'" height="'+h+'" fill="'+(i===v.length-1?"var(--in-ink)":"var(--in)")+'"/>'});
+    s+='<line x1="0" x2="360" y1="56" y2="56" stroke="var(--ink)" stroke-width="1.5"/><text x="0" y="69" font-size="9.5" fill="var(--mute)" font-family="Spline Sans Mono, monospace">Jul 25</text><text x="360" y="69" text-anchor="end" font-size="9.5" fill="var(--mute)" font-family="Spline Sans Mono, monospace">Nov 26</text>';
+    document.getElementById("cf-spark").innerHTML=s;})();
+  var links=document.querySelectorAll("#binder a");
+  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+e.target.id))})}})},{rootMargin:"-20% 0px -70% 0px"}):null;
+  document.querySelectorAll(".sheet").forEach(function(s){if(io)io.observe(s)});
+  links[0].setAttribute("aria-current","true");
+
+  function show(){var v=location.hash.slice(1);if(v.indexOf("s-")===0)v="casefile";if(v!=="casefile")v="exploded";
+    document.getElementById("v-exploded").hidden=v!=="exploded";document.getElementById("v-casefile").hidden=v!=="casefile";
+    document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    if(v==="exploded")requestAnimationFrame(leaders);}
+  window.addEventListener("hashchange",show);show();
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

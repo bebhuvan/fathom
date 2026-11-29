@@ -1,0 +1,231 @@
+<title>Day Book Explorations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Two takes on the day book. LOOM: each thread is a lane (warp), the week runs across (weft), every update is a knot;
+   today's column is wide enough to read. TRAY: today as a printer's type case, one compartment per thread, sized by
+   how much moved, columns by class. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --w-inst:#cfe0ff; --w-inst-ink:#2756c8; --w-res:#ffe98c; --w-res-ink:#8a6400; --w-ind:#ffd0e0; --w-ind-ink:#bd2d62;
+  --ok:#0a7650; --warn:#c98500; --bad:#d23a2a; --wash-top:50%;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --w-inst:#22396b; --w-inst-ink:#a9c4ff; --w-res:#5a4710; --w-res-ink:#ffd76a; --w-ind:#5c2137; --w-ind-ink:#ff9fc0;
+  --ok:#5fd6a3; --warn:#f2b84b; --bad:#ff7a6b; --wash-top:6%; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.c-rare{--c:var(--w-inst);--ci:var(--w-inst-ink)}.c-line{--c:var(--w-ind);--ci:var(--w-ind-ink)}
+.w{font-style:italic;background:var(--hl);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.w.inst{--hl:var(--w-inst)}.w.res{--hl:var(--w-res)}.w.ind{--hl:var(--w-ind)}
+.illus{font:500 10px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:2px 5px;white-space:nowrap}
+svg text{font-family:var(--f-util)}
+
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.btn{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:end;padding-block:40px 24px;border-bottom:2px solid var(--rule)}
+.head>*{min-width:0}
+.head h1{font:600 clamp(44px,7vw,92px)/.88 var(--f-disp);letter-spacing:-.045em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.head p{margin:0 0 8px;font-size:17px;max-width:54ch}
+.head .meta{font:12px var(--f-util);color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.view{padding-block:26px 40px}
+
+/* LOOM */
+.loom{overflow-x:auto}
+.loom svg{display:block;width:100%;height:auto}
+.loom .lane{cursor:default}
+.loom .lane:hover .lbg{fill:var(--line);fill-opacity:.5}
+.loom-key{display:flex;flex-wrap:wrap;gap:8px 20px;font:12px var(--f-util);color:var(--mute);padding-top:14px;border-top:1px solid var(--line);margin-top:10px}
+.loom-key span{display:inline-flex;gap:7px;align-items:center}
+
+/* TRAY */
+.tray{display:flex;gap:0;border:2.5px solid var(--rule);height:min(78vh,760px);min-height:560px}
+.col{display:flex;flex-direction:column;min-width:0;border-left:2.5px solid var(--rule)}
+.col:first-child{border-left:0}
+.col-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 10px;border-bottom:2.5px solid var(--rule);font:500 12px var(--f-util);background:var(--bg)}
+.col-h b{color:var(--ci);font-weight:500}
+.col-h span{color:var(--mute)}
+.cells{display:flex;flex-direction:column;flex:1;min-height:0}
+.cell{position:relative;background:var(--c);border-top:1.5px solid var(--rule);padding:9px 10px;display:flex;flex-direction:column;gap:4px;overflow:hidden;min-height:44px;text-decoration:none;transition:filter .15s}
+.cell:first-child{border-top:0}
+.cell:hover{filter:saturate(1.25) brightness(1.02)}
+.cell.ill{background:color-mix(in srgb,var(--c) 45%,var(--bg))}
+.cell .nm{font:600 14px/1.2 var(--f-disp);letter-spacing:-.005em;padding-right:18px}
+.cell .n{position:absolute;right:9px;top:7px;font:500 11px var(--f-util);color:var(--ci)}
+.cell .fig{font:300 clamp(36px,3.6vw,54px)/.9 var(--f-disp);letter-spacing:-.045em;margin-top:auto}
+.cell .fig small{font:500 11px var(--f-util);letter-spacing:0;margin-left:2px}
+.cell .hd{font-size:13px;line-height:1.3}
+.cell .q{font-size:13px;line-height:1.35;margin-top:auto}
+.cell .ks{display:flex;gap:3px;margin-top:auto;flex-wrap:wrap}
+.cell .ks i{width:9px;height:9px;background:var(--ci)}
+.cell .ks i.s{background:var(--warn)}.cell .ks i.a{background:var(--ink)}.cell .ks i.c{background:var(--ok)}
+.cell .acc{font:500 10.5px var(--f-util);color:var(--ci)}
+.tray-key{display:flex;flex-wrap:wrap;gap:8px 20px;font:12px var(--f-util);color:var(--mute);padding-top:14px}
+.tray-key span{display:inline-flex;gap:7px;align-items:center}
+.tray-key i{width:10px;height:10px;display:inline-block}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;border-top:2px solid var(--rule);padding-top:14px}
+.why div{font-size:15px;color:var(--mute)}
+.why b{display:block;color:var(--ink);font:600 16px/1.3 var(--f-disp);margin-bottom:4px}
+.foot{padding-block:30px 60px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:92ch;margin:0 0 6px}
+@media (max-width:760px){
+  .head{grid-template-columns:1fr}
+  .tray{flex-direction:column;height:auto;min-height:0}
+  .col{border-left:0;border-top:2.5px solid var(--rule);flex:none!important}.col:first-child{border-top:0}
+  .cells{flex-direction:row;flex-wrap:wrap}
+  .cell{flex:1 1 46%!important;min-height:96px;border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+  .why{grid-template-columns:1fr}
+}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <nav class="tabs" aria-label="Explorations"><a class="btn" href="#loom" data-v="loom">A · The loom</a><a class="btn" href="#tray" data-v="tray">B · The specimen tray</a><button class="btn" id="theme" type="button">Theme: system</button></nav>
+  </div>
+  <div class="head" id="head"></div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <section class="view" id="v-loom" aria-label="The loom"><div class="loom" id="loom"></div><div class="loom-key" id="loom-key"></div></section>
+  <section class="view" id="v-tray" aria-label="The specimen tray" hidden><div class="tray" id="tray"></div><div class="tray-key" id="tray-key"></div><div class="why" id="tray-why"></div></section>
+</main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>Real: the four objects and their figures and headlines, the conditions, the withdrawn story, every quote, rare item and opening line, from Edition Zero.</p>
+  <p>Illustrative (marked, and drawn paler): other threads that moved, and every count before Saturday. They carry no quotes or figures.</p>
+</div></footer>
+
+<script>
+(function(){
+  var CL={in:"IN",mo:"MO",te:"TE",po:"PO",en:"EN"},CN={in:"India",mo:"Money & markets",te:"Technology",po:"Power & geopolitics",en:"Energy & materials"},ORDER=["in","mo","te","po","en"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  /* threads that moved this week. today: [kinds...]; a = accessioned, c = condition set, s = strained, v = new evidence */
+  var T=[
+    {c:"in",t:"India’s development path",today:"acvvv",acc:"IN·001·01",fig:["2.6","%"],h:"India’s ascent strains its central bank",real:1},
+    {c:"mo",t:"The AI capex cycle",today:"acvv",acc:"MO·001·02",fig:["+118","%"],h:"A trillion-dollar build-out waits on productivity",real:1},
+    {c:"te",t:"The economics of models",today:"acv",acc:"TE·001·03",fig:["40–50","%"],h:"Foundation models drift toward commodity",real:1},
+    {c:"po",t:"US–China AI transfer",today:"ac",acc:"PO·001·04",fig:["$0.5","bn"],h:"American data quietly trains Chinese labs",real:1},
+    {c:"en",t:"Critical minerals",today:"svv",h:"Condition strained"},{c:"po",t:"Chip export controls",today:"vvv"},{c:"en",t:"Data-centre power demand",today:"vv"},
+    {c:"in",t:"RBI and the rupee",today:"vv"},{c:"mo",t:"Dollar and sanctions",today:"vv"},{c:"te",t:"AI and labour markets",today:"vv"},
+    {c:"en",t:"Energy transition",today:"v"},{c:"po",t:"Supply-chain chokepoints",today:"v"},{c:"in",t:"India electronics",today:"v"},{c:"mo",t:"Tariffs and trade diversion",today:"v"},
+    {c:"te",t:"Open-weight models",today:"v"},{c:"en",t:"Copper supply",today:"v"},{c:"po",t:"Taiwan strait",today:"v"},{c:"in",t:"State finances",today:"v"},
+    {c:"mo",t:"Private credit",today:"v"},{c:"te",t:"AI chips and packaging",today:"v"},
+    {c:"in",t:"Monsoon and farm incomes",today:""},{c:"mo",t:"Fed policy path",today:""},{c:"po",t:"Red Sea shipping",today:""}
+  ];
+  var RARE=[{acc:"001·R1",src:"RBI",pv:"inst",q:"has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26"},{acc:"001·R2",src:"NBER",pv:"res",q:"only 42% have publicly available results eight to nine years after pre-registration."},
+    {acc:"001·R3",src:"BIS",pv:"inst",q:"large adverse supply shocks lead private agents to underestimate how strongly the central bank responds to inflation."},{acc:"001·R4",src:"RBI",pv:"inst",q:"temporary debit holds on amounts or accounts suspected to be linked to money mule activity"}];
+  var LINES=[{src:"Richard Baldwin",q:"Since 2008, China out-built America five to one in factories."},{src:"The Core",q:"Few use the e-rupee, since UPI already does its job."},
+    {src:"Data For India",q:"Changes in temperature and rainfall measured against a baseline are a more effective way to understand long-term trends."},{src:"Asimov Press",q:"Centivax is building a universal flu vaccine designed to protect against all strains of influenza—past, present, and future."}];
+  /* illustrative earlier days, seeded so the page is the same every time */
+  var sd=5;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+  T.forEach(function(t){t.week=[];for(var d=0;d<6;d++){var p=t.real?.45:.3;t.week.push(rnd()<p?1+Math.floor(rnd()*rnd()*4):0)}t.week.push(t.today.length);
+    if(t.today.indexOf("a")>=0){/* a new object today: earlier days are where its evidence arrived */}});
+  T[0].week=[0,0,1,0,0,2,5];T[1].week=[1,0,0,2,0,1,4];T[2].week=[0,0,0,0,1,0,3];T[3].week=[0,0,0,0,0,0,2];
+  var DAYS=["Sun 22","Mon 23","Tue 24","Wed 25","Thu 26","Fri 27","Sat 28"];
+  var total=T.reduce(function(s,t){return s+t.today.length},0)+RARE.length+LINES.length+1;
+
+  /* ---------------- LOOM ---------------- */
+  function loom(){var box=document.getElementById("loom"),w=box.clientWidth,narrow=w<760;
+    var days=narrow?[4,5,6]:[0,1,2,3,4,5,6],LW=narrow?148:250,DW=narrow?44:74,TW=narrow?Math.max(150,w-LW-DW*2-8):Math.max(360,w-LW-DW*6-10);
+    var lanes=ORDER.reduce(function(a,c){return a.concat(T.filter(function(t){return t.c===c}).sort(function(x,y){return y.today.length-x.today.length}))},[]);
+    lanes.push({c:"rare",t:"Rare items",week:[1,0,2,0,0,1,4],special:"rare"});lanes.push({c:"line",t:"Opening lines",week:[0,1,0,1,0,1,4],special:"line"});
+    var LH=narrow?30:28,top=84,H=top+lanes.length*LH+30,W=LW+DW*(days.length-1)+TW;
+    var X=function(i){return i===days.length-1?LW+DW*(days.length-1)+18:LW+DW*i+DW/2};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="This week as a loom: one lane per thread, one knot per day it moved">';
+    /* the warp above: totals per day */
+    var tot=days.map(function(d){return lanes.reduce(function(a,l){return a+(l.week[d]||0)},0)}),mx=Math.max.apply(null,tot);
+    days.forEach(function(d,i){var x=X(i),h=tot[i]/mx*38,today=i===days.length-1;
+      s+='<rect x="'+(x-(today?9:7))+'" y="'+(52-h)+'" width="'+(today?18:14)+'" height="'+h+'" fill="'+(today?"var(--ink)":"var(--faint)")+'"/>';
+      s+='<text x="'+x+'" y="'+(46-h)+'" text-anchor="middle" font-size="10.5" fill="var(--mute)">'+tot[i]+'</text>';
+      s+='<text x="'+(today?x-9:x)+'" y="70" text-anchor="'+(today?"start":"middle")+'" font-size="11" fill="'+(today?"var(--ink)":"var(--mute)")+'" font-weight="'+(today?600:400)+'">'+DAYS[d]+(today?" · today":"")+'</text>';
+      s+='<line x1="'+x+'" x2="'+x+'" y1="'+(top-6)+'" y2="'+(H-24)+'" stroke="var(--line)" stroke-width="'+(today?1.5:1)+'"/>';});
+    s+='<line x1="0" x2="'+W+'" y1="'+(top-8)+'" y2="'+(top-8)+'" stroke="var(--ink)" stroke-width="2"/>';
+    var lastC=null;
+    lanes.forEach(function(l,li){var y=top+li*LH+LH/2,ill=!l.real&&!l.special,ink="var(--"+(l.special?(l.special==="rare"?"w-inst-ink":"w-ind-ink"):l.c+"-ink")+")",fld="var(--"+(l.special?(l.special==="rare"?"w-inst":"w-ind"):l.c)+")";
+      if(l.c!==lastC&&li){s+='<line x1="0" x2="'+W+'" y1="'+(y-LH/2)+'" y2="'+(y-LH/2)+'" stroke="var(--line)"/>'}lastC=l.c;
+      s+='<g class="lane"><rect class="lbg" x="0" y="'+(y-LH/2)+'" width="'+W+'" height="'+LH+'" fill="transparent"/>';
+      if(!l.special)s+='<rect x="0" y="'+(y-8)+'" width="22" height="16" fill="'+fld+'"/><text x="11" y="'+(y+4)+'" text-anchor="middle" font-size="9.5" fill="'+ink+'">'+CL[l.c]+'</text>';
+      else s+='<rect x="0" y="'+(y-8)+'" width="22" height="16" fill="'+fld+'"/>';
+      var nm=narrow&&l.t.length>18?l.t.slice(0,17)+"…":l.t;
+      s+='<text x="30" y="'+(y+4.5)+'" font-size="'+(narrow?11:13)+'" fill="'+(ill?"var(--mute)":"var(--ink)")+'" style="font-family:var(--f-text);font-weight:'+(ill?400:600)+'">'+esc(nm)+'</text>';
+      /* the thread itself: faint before its first knot this week, solid after */
+      var first=-1;days.forEach(function(d,i){if(first<0&&l.week[d])first=i});
+      var x0=LW-8,xf=first>=0?X(first):X(days.length-1);
+      s+='<line x1="'+x0+'" x2="'+X(days.length-1)+'" y1="'+y+'" y2="'+y+'" stroke="'+ink+'" stroke-width="1" stroke-opacity=".35" stroke-dasharray="1 3"/>';
+      if(first>=0)s+='<line x1="'+xf+'" x2="'+X(days.length-1)+'" y1="'+y+'" y2="'+y+'" stroke="'+ink+'" stroke-width="2"/>';
+      days.forEach(function(d,i){var n=l.week[d];if(!n)return;var today=i===days.length-1,sz=Math.min(LH-6,6+n*3.2),x=X(i);
+        var stroke=l.today&&today&&l.today.indexOf("s")>=0?"var(--warn)":ink;
+        s+='<rect x="'+(x-sz/2)+'" y="'+(y-sz/2)+'" width="'+sz+'" height="'+sz+'" rx="'+(sz>12?2:1)+'" fill="'+fld+'" stroke="'+stroke+'" stroke-width="'+(stroke==="var(--warn)"?2.5:1.5)+'"><title>'+esc(l.t)+', '+DAYS[d]+': '+n+' update'+(n>1?"s":"")+'</title></rect>';
+        if(today&&l.today&&l.today.indexOf("a")>=0)s+='<rect x="'+(x-sz/2)+'" y="'+(y-sz/2)+'" width="'+sz+'" height="4" fill="var(--ink)"/>';});
+      /* today's words */
+      var tx=X(days.length-1)+18,txt="",col="var(--mute)";
+      if(l.real){txt=(narrow?"":l.acc+"  ")+l.h;col="var(--ink)"}else if(l.special==="rare"){txt=narrow?"4 papers":"4 papers almost nobody has covered";col="var(--ink)"}
+      else if(l.special==="line"){txt=narrow?"4 long reads":"4 long reads, in their writers’ first words";col="var(--ink)"}
+      else if(l.today&&l.today.indexOf("s")>=0){txt="condition strained";col="var(--warn)"}
+      else if(l.today)txt=l.today.length+" new piece"+(l.today.length>1?"s":"")+" of evidence";else txt="quiet today";
+      var maxc=Math.floor((W-tx-6)/(narrow?6.4:7.2));if(txt.length>maxc)txt=txt.slice(0,maxc-1)+"…";
+      if(l.real)s+='<text x="'+tx+'" y="'+(y+4.5)+'" font-size="'+(narrow?11:13)+'" fill="'+col+'" style="font-family:var(--f-text);font-weight:600">'+esc(txt)+'</text>';
+      else s+='<text x="'+tx+'" y="'+(y+4)+'" font-size="11" fill="'+col+'">'+esc(txt)+'</text>';
+      s+='</g>';});
+    s+='<text x="0" y="'+(H-6)+'" font-size="10.5" fill="var(--mute)">'+(narrow?"last three days shown":"Sun 22 – Sat 28 November 2026")+'</text>';
+    box.innerHTML=s+'</svg>';
+    document.getElementById("loom-key").innerHTML='<span><svg width="16" height="12"><rect x="2" y="2" width="8" height="8" fill="var(--in)" stroke="var(--in-ink)" stroke-width="1.5"/></svg>a knot: the thread moved that day, bigger for more</span><span><svg width="16" height="12"><rect x="1" y="1" width="10" height="10" fill="var(--in)" stroke="var(--in-ink)" stroke-width="1.5"/><rect x="1" y="1" width="10" height="3" fill="var(--ink)"/></svg>a new object accessioned</span><span><svg width="16" height="12"><rect x="1" y="1" width="10" height="10" fill="var(--en)" stroke="var(--warn)" stroke-width="2.5"/></svg>condition strained</span><span><svg width="40" height="12"><line x1="0" x2="18" y1="6" y2="6" stroke="var(--ink)" stroke-dasharray="1 3"/><line x1="18" x2="40" y1="6" y2="6" stroke="var(--ink)" stroke-width="2"/></svg>dotted until its first move this week</span><span class="illus">pale names: illustrative</span>';}
+
+  /* ---------------- TRAY ---------------- */
+  function tray(){var cols=ORDER.map(function(c){return {c:c,items:T.filter(function(t){return t.c===c&&t.today.length}).sort(function(a,b){return (b.real?10:0)+b.today.length-(a.real?10:0)-a.today.length})}});
+    cols.push({c:"rare",special:1,items:RARE});cols.push({c:"line",special:1,items:LINES});
+    var h="";
+    cols.forEach(function(col){var n=col.special?col.items.length:col.items.reduce(function(s,t){return s+t.today.length},0);
+      var name=col.c==="rare"?"Rare items":col.c==="line"?"Opening lines":CL[col.c];
+      h+='<div class="col c-'+col.c+'" style="flex:'+(Math.max(n,4)+(col.special?2:0))+'"><div class="col-h"><b>'+name+'</b><span>'+n+'</span></div><div class="cells">';
+      col.items.forEach(function(t){
+        if(col.c==="rare"){h+='<a class="cell" href="#tray" style="flex:1"><span class="acc">'+t.acc+' · '+t.src+'</span><span class="q"><span class="w '+t.pv+'">'+esc(t.q)+'</span></span></a>';return}
+        if(col.c==="line"){h+='<a class="cell" href="#tray" style="flex:1"><span class="acc">'+esc(t.src)+'</span><span class="q"><span class="w ind">'+esc(t.q)+'</span></span></a>';return}
+        var ks=t.today.split("").map(function(k){return '<i class="'+(k==="a"?"a":k==="c"?"c":k==="s"?"s":"")+'"></i>'}).join("");
+        h+='<a class="cell'+(t.real?"":" ill")+'" href="#tray" style="flex:'+(t.real?t.today.length*2+2:t.today.length)+'"><span class="n">'+t.today.length+'</span>'
+          +(t.real?'<span class="acc">'+t.acc+'</span>':'')+'<span class="nm">'+esc(t.t)+'</span>'
+          +(t.real?'<span class="hd">'+esc(t.h)+'</span><span class="fig">'+t.fig[0]+'<small>'+t.fig[1]+'</small></span>':'<span class="ks">'+ks+'</span>')+'</a>';});
+      h+='</div></div>';});
+    document.getElementById("tray").innerHTML=h;
+    document.getElementById("tray-key").innerHTML='<span><i style="background:var(--ink)"></i>accessioned</span><span><i style="background:var(--ok)"></i>condition set</span><span><i style="background:var(--warn)"></i>strained</span><span><i style="background:var(--mo-ink)"></i>new evidence (in the class’s ink)</span><span>Compartment size: how much moved. Column width: the class’s share of the day.</span><span class="illus">pale compartments: illustrative</span>';
+    document.getElementById("tray-why").innerHTML='<div><b>Read it in one look</b>Where the day’s weight fell is the first thing you see: which classes were busy, which threads moved most.</div><div><b>Scales by shrinking</b>On a busy day compartments get smaller and the type case fills in; nothing scrolls off. Small compartments still show their kind marks.</div><div><b>Every compartment opens</b>Each one is a link to that thread’s entries in the day book, so the tray is also the table of contents.</div>';}
+
+  var HEAD={loom:['The loom','Each thread that moved this week is a lane. Every day it moved ties a knot, bigger for more updates. Today’s column is wide enough to read, so the week’s rhythm and today’s news sit on one surface.'],
+            tray:['The specimen tray','Today laid out like a printer’s type case. One column per class, one compartment per thread that moved, sized by how much did. The four new objects take the big compartments; everything else finds its place around them.']};
+  function show(){var v=location.hash.slice(1);if(v!=="tray")v="loom";
+    document.getElementById("v-loom").hidden=v!=="loom";document.getElementById("v-tray").hidden=v!=="tray";
+    document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    document.getElementById("head").innerHTML='<h1><span>Day book · exploration '+(v==="loom"?"A":"B")+'</span>'+HEAD[v][0]+'</h1><div><p>'+HEAD[v][1]+'</p><div class="meta"><span>Saturday 28 November 2026</span><span>'+total+' updates today</span><span class="illus">partly illustrative</span></div></div>';
+    if(v==="loom")loom();else tray();}
+  window.addEventListener("hashchange",show);show();
+  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(!document.getElementById("v-loom").hidden)loom()},150)});
+  var btn=document.getElementById("theme"),modes=["system","light","dark"],m=0;
+  btn.addEventListener("click",function(){m=(m+1)%3;var r=document.documentElement;if(modes[m]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",modes[m]);btn.textContent="Theme: "+modes[m];});
+})();
+</script>

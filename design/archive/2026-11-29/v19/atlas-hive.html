@@ -1,0 +1,443 @@
+<title>Atlas Hive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* The atlas as a hive plot, built for years of accumulation. One axis per class; every thread has one fixed place on
+   its axis, set by the month we began following it, so the collection grows outward like rings. Connections are curves
+   between places. The drawing never moves things around: readers learn where a thread lives. A time scrubber replays
+   the growth; picking a thread lights its curves and walks a trail; the matrix and plain list carry the same data
+   for anyone who would rather not use the drawing. */
+:root{
+  --bg:#ffffff; --ink:#15171c; --mute:#5b5f6e; --faint:#9a9daa; --line:#e5e6ec; --rule:#15171c;
+  --in:#ffc6a0; --in-ink:#b04d12; --mo:#a6eacb; --mo-ink:#0a7650; --te:#d7caff; --te-ink:#5a3dd0; --po:#d6f0a0; --po-ink:#4d7200; --en:#b8dcff; --en-ink:#1c62a6;
+  --edge:#5b5f6e; --eo:1;
+  --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --f-util:"Spline Sans Mono",ui-monospace,"SFMono-Regular",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --edge:#a0a4b4; --eo:.8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121419; --ink:#eef0f4; --mute:#a0a4b4; --faint:#6b6f7e; --line:#272b35; --rule:#eef0f4;
+  --in:#6e3a1a; --in-ink:#ffb889; --mo:#174f3b; --mo-ink:#7fe3b8; --te:#3b2f72; --te-ink:#c4b4ff; --po:#3a4d12; --po-ink:#c4ea74; --en:#173f63; --en-ink:#9fd0ff;
+  --edge:#a0a4b4; --eo:.8; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.lab{font:500 11px/1.2 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.acc{font:500 12px/1 var(--f-util);letter-spacing:.03em;white-space:nowrap}
+.c-in{--c:var(--in);--ci:var(--in-ink)}.c-mo{--c:var(--mo);--ci:var(--mo-ink)}.c-te{--c:var(--te);--ci:var(--te-ink)}.c-po{--c:var(--po);--ci:var(--po-ink)}.c-en{--c:var(--en);--ci:var(--en-ink)}
+.illus{font:500 10px var(--f-util);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--faint);color:var(--mute);padding:2px 5px;white-space:nowrap}
+svg text{font-family:var(--f-util)}
+.btn{font:500 12px var(--f-util);background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.mast{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+.word{font:700 22px/1 var(--f-disp);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.word i{display:grid;grid-template-columns:repeat(4,7px);gap:2px}.word i b{height:14px;background:var(--c)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:end;padding-block:36px 20px;border-bottom:2px solid var(--rule)}
+.head>*{min-width:0}
+.head h1{font:600 clamp(52px,8vw,104px)/.86 var(--f-disp);letter-spacing:-.05em;margin:0}
+.head h1 span{display:block;font:500 12px var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.head p{margin:0 0 12px;font-size:17px;max-width:58ch}
+.modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:12px 0 12px;border-right:1px solid var(--line);padding-left:14px}
+.stats div:first-child{padding-left:0}.stats div:last-child{border-right:0}
+.stats b{display:block;font:600 34px/1 var(--f-disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{font:11px var(--f-util);color:var(--mute);letter-spacing:.04em}
+
+/* hive */
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;padding-block:18px 8px}
+.stage>*{min-width:0}
+#hive svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.e{fill:none}
+.ov .e{stroke:var(--ink);stroke-opacity:.82}
+svg.focus #edges{opacity:.22}
+svg.focus .nd:not(.on){opacity:.28}
+.nd{cursor:pointer}
+.nd .hit{fill:transparent}
+.ax{cursor:pointer}
+.ax:hover rect,.ax.on rect{stroke:var(--ink);stroke-width:1.5}
+
+/* scrubber */
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:end;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.scrub .play{grid-row:1/3;align-self:center;width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:14px}
+.scrub .bars svg{display:block;width:100%;height:46px}
+.scrub input{width:100%;margin:0;accent-color:var(--ink)}
+.scrub .read{grid-column:1/3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px var(--f-util);color:var(--mute)}
+.scrub .read b{color:var(--ink);font-weight:500}
+
+/* card */
+.card{border-top:2px solid var(--rule);display:grid;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:6px}
+.tabrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--c,var(--line));padding:8px 12px}
+.tabrow .acc{color:var(--ci,var(--ink))}
+.card h3{font:600 30px/1.04 var(--f-disp);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.facts div{padding:8px 0 8px 10px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:600 20px/1.1 var(--f-disp);font-variant-numeric:tabular-nums}
+.facts span{font:10.5px var(--f-util);color:var(--mute)}
+.trail{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font:11px var(--f-util);color:var(--mute)}
+.trail button{all:unset;cursor:pointer;padding:3px 6px;background:var(--c);color:var(--ci);font:500 11px var(--f-util);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trail button[aria-current="true"]{outline:1.5px solid var(--ink)}
+.trail button:focus-visible{outline:2px solid var(--ink)}
+.grp h4{margin:6px 0 0;display:flex;justify-content:space-between;font:500 11px var(--f-util);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.leads{list-style:none;margin:0;padding:0}
+.leads li{border-bottom:1px solid var(--line)}
+.leads button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:7px 0;cursor:pointer;align-items:center;font-size:14.5px;line-height:1.3}
+.leads button:hover .nm,.leads button:focus-visible .nm{text-decoration:underline}
+.leads button:focus-visible{outline:2px solid var(--ink)}
+.leads i{width:10px;height:10px;background:var(--c)}
+.leads .why{grid-column:2/4;font-size:13px;color:var(--mute)}
+.leads .acc{color:var(--mute);font-size:11px}
+.str{display:inline-flex;gap:2px}.str i{width:7px;height:7px;background:var(--ink)}.str i.off{background:var(--line)}
+.find{font:15px var(--f-text);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;width:100%}
+.find:focus{border-color:var(--ink);outline:none}
+.sorts{display:flex;gap:4px;flex-wrap:wrap}
+.sorts .btn{padding:5px 8px;font-size:11px}
+.axes{display:flex;flex-wrap:wrap;gap:6px}
+.axes button{all:unset;cursor:pointer;background:var(--c);color:var(--ci);font:500 12px var(--f-util);padding:6px 9px}
+.axes button:focus-visible{outline:2px solid var(--ink)}
+.key{display:grid;gap:7px;font:12px var(--f-util);color:var(--mute)}
+.key span{display:flex;gap:10px;align-items:center}
+.row2{display:flex;gap:6px;flex-wrap:wrap}
+
+/* companions */
+.sec{padding-block:34px 10px}
+.sec>h2{font:600 30px/1 var(--f-disp);letter-spacing:-.025em;margin:0 0 4px}
+.sec>.sub{color:var(--mute);margin:0 0 16px;font-size:15px;max-width:70ch}
+.mx{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px;align-items:start;border-top:2px solid var(--rule);padding-top:16px}
+.mx>*{min-width:0}
+.grid5{display:grid;grid-template-columns:44px repeat(5,58px);grid-auto-rows:58px;gap:3px}
+.grid5 .h{display:grid;place-items:center;font:500 11px var(--f-util)}
+.grid5 .h.c{background:var(--c);color:var(--ci)}
+.grid5 button{all:unset;cursor:pointer;display:grid;place-items:center;position:relative;background:transparent;border:1px solid var(--line)}
+.grid5 button i{display:block;background:var(--edge);opacity:.55}
+.grid5 button.dg i{background:var(--ci);opacity:.8}
+.grid5 button b{position:absolute;right:4px;bottom:3px;font:500 10px var(--f-util);color:var(--mute)}
+.grid5 button[aria-pressed="true"]{border-color:var(--ink);border-width:2px}
+.grid5 button:focus-visible{outline:2px solid var(--ink)}
+.pairs h3{font:600 20px/1.2 var(--f-disp);margin:0 0 8px}
+.pairs ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.pairs li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:start;border-top:1px solid var(--line);padding:8px 0;counter-increment:p}
+.pairs li:before{content:counter(p,decimal-leading-zero);font:11px var(--f-util);color:var(--faint);padding-top:3px}
+.pairs .two{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14.5px}
+.pairs .two button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pairs .two button:hover,.pairs .two button:focus-visible{text-decoration:underline}
+.pairs .two i{width:9px;height:9px;background:var(--c);display:inline-block}
+.pairs .kind{grid-column:2/4;font:11px var(--f-util);color:var(--mute)}
+details.all{border-top:2px solid var(--rule);margin-top:34px}
+details.all summary{cursor:pointer;padding:14px 0;font:600 22px/1.1 var(--f-disp);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+details.all summary::-webkit-details-marker{display:none}
+details.all summary span{font:12px var(--f-util);color:var(--mute)}
+details.all summary:after{content:"+";font:400 24px var(--f-util)}
+details.all[open] summary:after{content:"–"}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-bottom:16px}
+.cols>div{min-width:0}
+.cols h4{margin:0 0 6px;padding:6px 8px;background:var(--c);color:var(--ci);font:500 12px var(--f-util);display:flex;justify-content:space-between}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.cols li button:hover .nm,.cols li button:focus-visible .nm{text-decoration:underline}
+.cols li button:focus-visible{outline:2px solid var(--ink)}
+.cols li .acc{color:var(--mute);font-size:11px;padding-top:2px}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px;border-top:2px solid var(--rule);padding-top:14px}
+.why3 div{font-size:15px;color:var(--mute)}
+.why3 b{display:block;color:var(--ink);font:600 16px/1.3 var(--f-disp);margin-bottom:4px}
+.foot{margin-top:30px;padding-block:24px 60px;font:12px/1.6 var(--f-util);color:var(--mute);border-top:1px solid var(--line)}
+.foot p{max-width:96ch;margin:0 0 6px}
+@media (max-width:1000px){.stage{grid-template-columns:1fr}.card{position:static;max-height:none}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.why3{grid-template-columns:1fr}}
+@media (max-width:760px){.mx{grid-template-columns:1fr}}
+@media (max-width:640px){.head{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.stats div:nth-child(4){border-top:1px solid var(--line)}
+  .grid5{grid-template-columns:34px repeat(5,minmax(0,1fr));grid-auto-rows:auto}.grid5>*{aspect-ratio:1}.grid5 .h:first-child{aspect-ratio:auto}
+  .cols{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.facts div:nth-child(4){border-top:1px solid var(--line)}}
+</style>
+
+<header class="mast gut"><div class="wrap">
+  <div class="top">
+    <div class="word"><i aria-hidden="true"><b class="c-in"></b><b class="c-mo"></b><b class="c-te"></b><b class="c-po"></b></i>Fathom</div>
+    <button class="btn" id="theme" type="button">Theme: system</button>
+  </div>
+  <div class="head">
+    <h1><span>The atlas · every thread, every crossing</span>Atlas</h1>
+    <div>
+      <p>Five axes, one per class. Each thread sits on its class’s axis at the month we began following it, so the collection grows outward like tree rings and a thread never moves. Curves join threads that have touched. Pick one to light up its neighbourhood and walk from there.</p>
+      <div class="modes" role="group" aria-label="Collection size">
+        <button class="btn" type="button" data-mode="now" aria-pressed="true">Now · 17 months</button>
+        <button class="btn" type="button" data-mode="three" aria-pressed="false">Stress test · 3 years</button>
+        <span class="illus">Illustrative network</span>
+      </div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <section class="stage" aria-label="Hive of threads">
+    <div>
+      <div id="hive"></div>
+      <div class="scrub">
+        <button class="btn play" id="play" type="button" aria-label="Play the collection growing">▶</button>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <input type="range" id="month" min="0" max="16" value="16" aria-label="Show the atlas as it stood in a given month">
+        <div class="read" id="read"></div>
+      </div>
+    </div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </section>
+
+  <section class="sec" aria-labelledby="mxh">
+    <h2 id="mxh">Where the classes meet</h2>
+    <p class="sub">Connections counted by the pair of classes they join. The bigger the square, the more crossings. Pick a square for its strongest pairs of threads.</p>
+    <div class="mx"><div class="grid5" id="grid5"></div><div class="pairs" id="pairs"></div></div>
+  </section>
+
+  <details class="all" id="all"><summary>Every thread, as a list <span id="allcount"></span></summary><div class="cols" id="cols"></div></details>
+
+  <div class="why3"><div><b>Nothing floats</b>Every thread has one fixed place: its class axis, at the month we began following it. The same thread is always in the same spot, however big the collection gets, so readers learn the map.</div><div><b>Built for years</b>Switch to the stress test: about four hundred threads and over a thousand connections. It still reads, because curves only join axes, sit faint until something is picked, and the scrubber can take you back to any month.</div><div><b>Walk, don’t search</b>Each connection says why it exists. Click from thread to thread and the trail keeps where you’ve been, like a reader’s path through the stacks.</div></div>
+</div></main>
+
+<footer class="foot gut"><div class="wrap">
+  <p>Real: the four threads in today’s drawer (28 Nov 2026) and their accession numbers IN·001·01, MO·001·02, TE·001·03, PO·001·04. Illustrative and seeded: every other thread, every count and date, every connection and its kind. Reasons are hand-written for a handful of connections as examples of the sentence each would carry; the rest show only their kind and how often the threads crossed.</p>
+  <p>The stress test imagines the collection as if we had been keeping it for three years, with extra threads named by place and topic, to show the drawing at that density. It is not a forecast.</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var CL={in:"IN",mo:"MO",te:"TE",po:"PO",en:"EN"},CN={in:"India",mo:"Money & markets",te:"Technology",po:"Power & geopolitics",en:"Energy & materials"},ORDER=["in","mo","te","po","en"];
+  var KIND={actor:"Shared actor",figure:"Shared figure",cause:"One drives the other",contra:"Pulls the other way",source:"Same primary source"},KORDER=["cause","actor","figure","contra","source"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+  var NAMES={
+    in:["India’s development path","RBI and the rupee","India electronics","Digital public infrastructure","State finances","Manufacturing incentives","Monsoon and farm incomes","India’s labour market","Cities and urbanisation","India–US trade","GST and indirect tax","Bank credit in India","The informal economy","India’s services exports","Railways and logistics","Indian equity markets","Federal transfers","Welfare and cash transfers","India’s health system","Learning outcomes","Inflation in India","Land and housing","Indian startups","Power sector reform","Judicial capacity","Census and data quality","Remittances","Defence procurement"],
+    mo:["The AI capex cycle","Tariffs and trade diversion","Dollar and sanctions","Fed policy path","Term premium","Private credit","Deposits and bank runs","Emerging-market debt","Yen and Japanese rates","China’s property slump","Euro-area growth","Housing affordability","Inflation expectations","Commodity cycle","Stablecoins and payments","Pension funds","Corporate profits","Sovereign wealth funds","Labour share of income","The productivity puzzle","Venture capital cycle","Gold and central banks"],
+    te:["The economics of models","AI and labour markets","Open-weight models","AI chips and packaging","Inference costs","Robotics","Autonomous vehicles","Cloud concentration","AI in science","Model evaluations","Software jobs","Cybersecurity","Satellite internet","Semiconductor fabs","Quantum computing","Biotech platforms","Digital identity","Platform regulation","AI safety policy","Agents and automation"],
+    po:["Chip export controls","US–China AI transfer","Supply-chain chokepoints","Taiwan strait","Russia sanctions","Red Sea shipping","Indo-Pacific alliances","Gulf energy politics","Africa’s debt and China","Industrial policy race","Migration politics","Elections and populism","Space competition","Undersea cables","EU strategic autonomy","South Asia’s borders","Global South coalitions","WTO and trade rules"],
+    en:["Energy transition","Critical minerals","Data-centre power demand","Climate and the monsoon","Solar manufacturing","Grid storage","Nuclear revival","Oil market","LNG trade","Coal in Asia","Green hydrogen","Electric vehicles","Copper supply","Water stress","Heat and labour","Carbon border taxes","Rare-earth processing","Transmission lines","Food prices and climate"]};
+  /* Stress-test names: a place and a topic. Clearly a device, labelled as such on the page. */
+  var STATES=["Tamil Nadu","Uttar Pradesh","Gujarat","Maharashtra","Bihar","Karnataka","Kerala","West Bengal","Odisha","Telangana","Assam","Punjab","Rajasthan"];
+  var PLACES=["Brazil","Indonesia","Turkey","Mexico","South Africa","Korea","the UK","Germany","Vietnam","Nigeria","Saudi Arabia","Poland","Egypt","Bangladesh","Chile","Kenya","Japan","France"];
+  var TOPICS={in:["state finances","power distribution","urban jobs","farm incomes","industrial corridors","school results"],
+    mo:["bond yields","bank lending","housing market","inflation","currency","equity flows"],
+    te:["AI adoption","chip design","data rules","telecoms","startups"],
+    po:["elections","alliances","sanctions","border tensions","industrial policy"],
+    en:["grid build-out","oil and gas","solar","mining","power prices"]};
+  var TODAY={"India’s development path":"IN·001·01","The AI capex cycle":"MO·001·02","The economics of models":"TE·001·03","US–China AI transfer":"PO·001·04"};
+  /* A few connections carry the sentence a real one would: illustrative examples of the reason line. */
+  var WHY=[["India’s development path","RBI and the rupee","cause","Fast growth meets the trilemma."],["RBI and the rupee","Dollar and sanctions","actor","Managing the rupee through dollar cycles."],
+    ["India’s development path","India electronics","cause","Manufacturing jobs as the missing step."],["Chip export controls","US–China AI transfer","actor","The same firms and the same rules."],
+    ["US–China AI transfer","The economics of models","contra","Cheap Chinese models compete on price."],["The economics of models","The AI capex cycle","contra","Capacity spending runs ahead of what users will pay."],
+    ["The economics of models","AI and labour markets","cause","Cheaper models change which work gets automated."],["The AI capex cycle","Data-centre power demand","cause","The AI build-out drives electricity demand."],
+    ["Data-centre power demand","Energy transition","contra","Grid plans bend around data centres."],["Energy transition","Critical minerals","figure","Battery materials set the pace of the transition."],
+    ["Chip export controls","The AI capex cycle","cause","Controls shape where compute gets built."],["India’s development path","India’s labour market","figure","Both turn on the same jobs numbers."]];
+
+  var MODES={now:{M:17,y0:2025,m0:6,extra:0,seed:42},three:{M:36,y0:2023,m0:11,extra:300,seed:7}};
+  var mode="now",D;
+  function build(key){
+    var cfg=MODES[key],M=cfg.M,sd=cfg.seed;function rnd(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}
+    var N=[];
+    function push(nm,c,core){var start=core&&rnd()<.5?Math.floor(rnd()*Math.min(5,M)):Math.floor(Math.pow(rnd(),key==="three"?.8:1)*(M-.1));
+      if(TODAY[nm]&&start>M-4)start=M-6;
+      var age=M-start,objs=Math.max(1,Math.round(1+age*(.4+rnd()*1.6)*(core?1.4:.7))),last=TODAY[nm]?M-1:Math.min(M-1,start+Math.floor(Math.pow(rnd(),.45)*(M-start)));
+      var recent=last>=M-3?Math.max(1,Math.round(rnd()*Math.min(objs,9))):0;
+      N.push({id:N.length,nm:nm,c:c,objs:objs,start:start,last:last,recent:recent,today:TODAY[nm]||null,real:!!TODAY[nm]})}
+    ORDER.forEach(function(c){NAMES[c].forEach(function(nm,i){push(nm,c,i<4)})});
+    if(cfg.extra){var pool=[];ORDER.forEach(function(c){var where=c==="in"?STATES:PLACES;TOPICS[c].forEach(function(t){where.forEach(function(p){pool.push([p+": "+t,c])})})});
+      for(var i=pool.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t}
+      var per={in:0,mo:0,te:0,po:0,en:0},cap=cfg.extra/5;pool.forEach(function(p){if(per[p[1]]<cap){per[p[1]]++;push(p[0],p[1],false)}})}
+    var byName={};N.forEach(function(n){byName[n.nm]=n.id});
+    var E=[],seen={};
+    function add(a,b,w,kind,why){if(a===b||a==null||b==null)return;var k=Math.min(a,b)+"-"+Math.max(a,b);if(seen[k])return;seen[k]=1;
+      var s=Math.max(N[a].start,N[b].start),t=why?Math.max(s,M-1-Math.floor(rnd()*4)):s+Math.floor(Math.pow(rnd(),1.6)*(M-s));
+      E.push({a:a,b:b,w:w,kind:kind,why:why||"",t:Math.min(M-1,t)})}
+    WHY.forEach(function(x){add(byName[x[0]],byName[x[1]],3+(rnd()<.4?1:0),x[2],x[3])});
+    var kinds=[["cause",.27],["actor",.3],["figure",.23],["contra",.1],["source",.1]];
+    function pickKind(){var r=rnd(),acc=0;for(var i=0;i<kinds.length;i++){acc+=kinds[i][1];if(r<acc)return kinds[i][0]}return "actor"}
+    var byC={};ORDER.forEach(function(c){byC[c]=N.filter(function(n){return n.c===c})});
+    N.forEach(function(n){var k=1+Math.floor(rnd()*(key==="three"?3.6:3.2));for(var i=0;i<k;i++){var pool=rnd()<.55?byC[n.c]:N;add(n.id,pool[Math.floor(rnd()*pool.length)].id,1+Math.floor(Math.pow(rnd(),2.2)*4),pickKind())}});
+    var deg={};E.forEach(function(e){deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1});N.forEach(function(n){n.deg=deg[n.id]||0});
+    var adj={};E.forEach(function(e,i){(adj[e.a]=adj[e.a]||[]).push(i);(adj[e.b]=adj[e.b]||[]).push(i)});
+    return {key:key,M:M,y0:cfg.y0,m0:cfg.m0,N:N,E:E,adj:adj};
+  }
+  function mdate(i,long){var d=new Date(Date.UTC(D.y0,D.m0+i,1));return d.toLocaleDateString("en-GB",{month:"short",year:long?"numeric":"2-digit",timeZone:"UTC"})}
+  function lastMoved(n){return n.today?"28 Nov 26":mdate(n.last)}
+
+  /* ------------ state ------------ */
+  var sel=null,axis=null,trail=[],month=0,small=false,sortBy="deg",mxSel=null;
+  var svg,P,nodeEls,edgeEls,ov,hl;
+
+  function geom(){small=document.getElementById("hive").clientWidth<560;
+    return small?{W:360,cx:180,cy:184,r0:20,r1:140,lab:22,fs:10.5,band:2.2,maxLab:5}:{W:780,cx:390,cy:394,r0:40,r1:322,lab:30,fs:11.5,band:4.2,maxLab:12}}
+  var G,ang={};ORDER.forEach(function(c,i){ang[c]=-Math.PI/2+i*2*Math.PI/5});
+
+  function edgePath(e){var a=P[e.a],b=P[e.b],A=D.N[e.a],B=D.N[e.b];
+    if(A.c===B.c){var t=ang[A.c]+.3,rm=(a.r+b.r)/2+Math.abs(a.r-b.r)*.15,mx=G.cx+Math.cos(t)*rm,my=G.cy+Math.sin(t)*rm;return "M"+a.x.toFixed(1)+" "+a.y.toFixed(1)+"Q"+mx.toFixed(1)+" "+my.toFixed(1)+" "+b.x.toFixed(1)+" "+b.y.toFixed(1)}
+    var k=.4;return "M"+a.x.toFixed(1)+" "+a.y.toFixed(1)+"Q"+(G.cx+((a.x+b.x)/2-G.cx)*k).toFixed(1)+" "+(G.cy+((a.y+b.y)/2-G.cy)*k).toFixed(1)+" "+b.x.toFixed(1)+" "+b.y.toFixed(1)}
+
+  function draw(){G=geom();var M=D.M,W=G.W,dense=D.N.length>200;
+    P={};D.N.forEach(function(n){var r=G.r0+(n.start+.5)/M*(G.r1-G.r0)+((n.id*37)%7-3)*.35,off=((n.id%3)-1)*G.band,a=ang[n.c];
+      P[n.id]={x:G.cx+Math.cos(a)*r-Math.sin(a)*off,y:G.cy+Math.sin(a)*r+Math.cos(a)*off,r:r}});
+    var s='<svg viewBox="0 0 '+W+' '+W+'" role="img" aria-label="Hive plot of '+D.N.length+' threads on five class axes. The same data is in the list below.">';
+    /* rings: every January labelled with its year, July as a quieter ring */
+    for(var m=0;m<M;m++){var d=new Date(Date.UTC(D.y0,D.m0+m,1)),mo=d.getUTCMonth();if(mo!==0&&mo!==6&&!(m===0&&mo<10&&mo>2))continue;
+      var r=G.r0+(m+.5)/M*(G.r1-G.r0),yr=mo===0||m===0;
+      s+='<circle cx="'+G.cx+'" cy="'+G.cy+'" r="'+r.toFixed(1)+'" fill="none" stroke="var(--line)" stroke-dasharray="'+(yr?"3 4":"1 6")+'"/>';
+      if(yr||!small)s+='<text x="'+(G.cx+5)+'" y="'+(G.cy+r-4).toFixed(1)+'" font-size="'+(G.fs-1.5)+'" fill="var(--faint)">'+mdate(m)+'</text>'}
+    var rT=G.r0+(M-.5)/M*(G.r1-G.r0);
+    s+='<circle cx="'+G.cx+'" cy="'+G.cy+'" r="'+rT.toFixed(1)+'" fill="none" stroke="var(--ink)" stroke-opacity=".35"/><text x="'+(G.cx+5)+'" y="'+(G.cy+rT+(G.fs+2)).toFixed(1)+'" font-size="'+(G.fs-1)+'" fill="var(--ink)" font-weight="500">today</text>';
+    s+='<g id="edges">';var o1=dense?.17:.32,o2=dense?.075:.17;
+    D.E.forEach(function(e,i){var A=D.N[e.a],B=D.N[e.b],same=A.c===B.c;
+      s+='<path class="e" data-i="'+i+'" d="'+edgePath(e)+'" stroke="'+(same?"var(--"+A.c+"-ink)":"var(--edge)")+'" style="stroke-opacity:calc('+(same?o1:o2)+' * var(--eo))" stroke-width="'+((small?.4:.5)+e.w*(small?.3:.45)).toFixed(2)+'"/>'});
+    s+='</g><g class="ov" id="ov"></g>';
+    ORDER.forEach(function(c){var a=ang[c],x1=G.cx+Math.cos(a)*(G.r0-10),y1=G.cy+Math.sin(a)*(G.r0-10),x2=G.cx+Math.cos(a)*(G.r1+8),y2=G.cy+Math.sin(a)*(G.r1+8),lx=G.cx+Math.cos(a)*(G.r1+G.lab),ly=G.cy+Math.sin(a)*(G.r1+G.lab);
+      s+='<g class="ax" data-c="'+c+'"><line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--'+c+'-ink)" stroke-width="'+(small?1.5:2)+'"/>'
+        +'<rect x="'+(lx-17).toFixed(1)+'" y="'+(ly-10).toFixed(1)+'" width="34" height="20" fill="var(--'+c+')"/><text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="500" fill="var(--'+c+'-ink)">'+CL[c]+'</text><title>'+esc(CN[c])+': list its threads</title></g>'});
+    s+='<g id="nodes">';
+    D.N.forEach(function(n){var p=P[n.id],r=Math.min(small?6:9,(small?1.4:2)+Math.sqrt(n.objs)*(small?.32:.5));
+      s+='<g class="nd" data-id="'+n.id+'"><circle class="hit" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+Math.max(r+2,small?6:5)+'"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="var(--'+n.c+')" stroke="var(--'+n.c+'-ink)" stroke-width="'+(small?.9:1.2)+'"/>'
+        +(n.today?'<rect x="'+(p.x-3).toFixed(1)+'" y="'+(p.y-3).toFixed(1)+'" width="6" height="6" fill="var(--ink)"/>':'')+'<title>'+esc(n.nm)+'</title></g>'});
+    s+='</g><g id="hl"></g></svg>';
+    var box=document.getElementById("hive");box.innerHTML=s;svg=box.querySelector("svg");ov=svg.querySelector("#ov");hl=svg.querySelector("#hl");
+    nodeEls=[];svg.querySelectorAll(".nd").forEach(function(g){nodeEls[+g.dataset.id]=g});
+    edgeEls=[];svg.querySelectorAll("#edges .e").forEach(function(p){edgeEls[+p.dataset.i]=p});
+    svg.querySelectorAll(".nd").forEach(function(g){var id=+g.dataset.id;
+      g.addEventListener("mouseenter",function(){if(!small)light(id)});g.addEventListener("mouseleave",function(){if(!small)restore()});
+      g.addEventListener("click",function(){pick(id,true)})});
+    svg.querySelectorAll(".ax").forEach(function(g){g.addEventListener("click",function(){pickAxis(g.dataset.c)})});
+    applyMonth();restore();
+  }
+  function visN(n){return n.start<=month}
+  function visE(e){return e.t<=month}
+
+  function labels(ids){var h="",boxes=[],fs=G.fs,cw=fs*.6;
+    ids.forEach(function(id,k){if(k>0&&boxes.length>=G.maxLab)return;var n=D.N[id];if(!visN(n))return;var p=P[id],txt=n.nm;
+      if(small&&txt.length>26)txt=txt.slice(0,25)+"…";
+      var w=txt.length*cw+12,hgt=fs+7,right=Math.cos(ang[n.c])>-.2,x=right?p.x+8:p.x-8-w;if(x+w>G.W-2)x=p.x-8-w;if(x<2)x=p.x+8;
+      var y=p.y-hgt/2,clash=boxes.some(function(b){return x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+hgt>b[1]});
+      if(clash&&k>0)return;boxes.push([x,y,w,hgt]);
+      h+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hgt+'" fill="var(--bg)" fill-opacity=".93"'+(k===0&&sel!=null?' stroke="var(--ink)"':'')+'/><text x="'+(x+6).toFixed(1)+'" y="'+(y+hgt-5).toFixed(1)+'" font-size="'+fs+'" fill="var(--ink)" style="font-family:var(--f-text);font-weight:600">'+esc(txt)+'</text>'});
+    hl.innerHTML=h}
+  function neighbours(id){return (D.adj[id]||[]).map(function(i){return D.E[i]}).filter(visE)}
+  function light(id){var es=neighbours(id),on={};on[id]=1;es.forEach(function(e){on[e.a]=1;on[e.b]=1});
+    svg.classList.add("focus");nodeEls.forEach(function(g,i){g.classList.toggle("on",!!on[i])});
+    ov.innerHTML=es.map(function(e){return '<path class="e" d="'+edgePath(e)+'" stroke-width="'+((small?.7:.9)+e.w*(small?.4:.55)).toFixed(2)+'"/>'}).join("");
+    var order=es.slice().sort(function(a,b){return b.w-a.w}).map(function(e){return e.a===id?e.b:e.a});
+    labels([id].concat(order))}
+  function lightAxis(c){svg.classList.add("focus");var on={};
+    D.E.forEach(function(e){if(visE(e)&&(D.N[e.a].c===c||D.N[e.b].c===c)){on[e.a]=on[e.b]=1}});
+    nodeEls.forEach(function(g,i){g.classList.toggle("on",D.N[i].c===c||!!on[i])});
+    ov.innerHTML=D.E.filter(function(e){return visE(e)&&D.N[e.a].c===c&&D.N[e.b].c===c}).map(function(e){return '<path class="e" d="'+edgePath(e)+'" style="stroke:var(--'+c+'-ink);stroke-opacity:.6" stroke-width="'+(.6+e.w*.4).toFixed(2)+'"/>'}).join("");
+    svg.querySelectorAll(".ax").forEach(function(g){g.classList.toggle("on",g.dataset.c===c)});
+    var top=D.N.filter(function(n){return n.c===c&&visN(n)}).sort(function(a,b){return b.deg-a.deg}).slice(0,small?3:6).map(function(n){return n.id});labels(top)}
+  function restore(){svg.querySelectorAll(".ax").forEach(function(g){g.classList.remove("on")});
+    if(sel!=null&&visN(D.N[sel]))return light(sel);if(axis)return lightAxis(axis);
+    svg.classList.remove("focus");ov.innerHTML="";nodeEls.forEach(function(g){g.classList.remove("on")});
+    labels(D.N.filter(function(n){return n.today}).map(function(n){return n.id}))}
+
+  function pick(id,fromTrail){sel=id;axis=null;
+    var at=trail.indexOf(id);if(at>=0&&!fromTrail)trail=trail.slice(0,at+1);else if(trail[trail.length-1]!==id){trail.push(id);if(trail.length>8)trail.shift()}
+    restore();card()}
+  function pickAxis(c){sel=null;axis=c;restore();card()}
+  function clearAll(){sel=null;axis=null;trail=[];restore();card()}
+
+  function strength(w){return '<span class="str" title="crossed '+w+(w>1?" times":" time")+'" aria-label="strength '+w+' of 4">'+[1,2,3,4].map(function(k){return '<i class="'+(k<=w?"":"off")+'"></i>'}).join("")+'</span>'}
+  function tabrowNum(){var n=D.N.filter(visN).length,e=D.E.filter(visE).length;return n+" threads · "+e+" connections"}
+  function card(){var c=document.getElementById("card"),h="";
+    var tr=trail.length>1?'<div class="trail" aria-label="Your trail"><span>Trail</span>'+trail.map(function(id,i){var n=D.N[id];return (i?'<span aria-hidden="true">→</span>':'')+'<button type="button" class="c-'+n.c+'" data-t="'+id+'"'+(id===sel?' aria-current="true"':'')+'>'+esc(n.nm)+'</button>'}).join("")+'</div>':'';
+    if(sel!=null){var n=D.N[sel],es=neighbours(sel);c.className="card c-"+n.c;
+      h='<div class="tabrow"><span class="acc">'+CL[n.c]+' · '+esc(CN[n.c])+'</span>'+(n.today?'<span class="acc">'+n.today+' · today</span>':'<span class="illus">illustrative</span>')+'</div>'+tr
+        +'<h3>'+esc(n.nm)+'</h3><div class="facts"><div><b>'+n.objs+'</b><span>objects</span></div><div><b>'+mdate(n.start)+'</b><span>first followed</span></div><div><b>'+lastMoved(n)+'</b><span>last moved</span></div><div><b>'+es.length+'</b><span>connections</span></div></div>';
+      if(!visN(n))h+='<p>Not yet followed in '+mdate(month,true)+'. Move the scrubber forward.</p>';
+      KORDER.forEach(function(k){var g=es.filter(function(e){return e.kind===k}).sort(function(a,b){return b.w-a.w||D.N[a.a===sel?a.b:a.a].nm.localeCompare(D.N[b.a===sel?b.b:b.a].nm)});if(!g.length)return;
+        h+='<div class="grp"><h4><span>'+KIND[k]+'</span><span>'+g.length+'</span></h4><ul class="leads">'+g.map(function(e){var o=D.N[e.a===sel?e.b:e.a];
+          return '<li><button type="button" data-id="'+o.id+'" class="c-'+o.c+'"><i></i><span class="nm">'+esc(o.nm)+'</span>'+strength(e.w)+(e.why?'<span class="why">'+esc(e.why)+'</span>':'')+'</button></li>'}).join("")+'</ul></div>'});
+      h+='<div class="row2">'+(trail.length>1?'<button class="btn" type="button" id="back">← Back</button>':'')+'<button class="btn" type="button" id="clear">Show everything</button></div>';
+    }else if(axis){var cc=axis,list=D.N.filter(function(n){return n.c===cc&&visN(n)});c.className="card c-"+cc;
+      var inside=D.E.filter(function(e){return visE(e)&&D.N[e.a].c===cc&&D.N[e.b].c===cc}).length,across=D.E.filter(function(e){return visE(e)&&(D.N[e.a].c===cc)!==(D.N[e.b].c===cc)}).length;
+      var S={deg:function(a,b){return b.deg-a.deg},new:function(a,b){return b.start-a.start},act:function(a,b){return b.recent-a.recent||b.last-a.last}};list.sort(function(a,b){return S[sortBy](a,b)||a.nm.localeCompare(b.nm)});
+      h='<div class="tabrow"><span class="acc">'+CL[cc]+' · axis</span><span class="illus">illustrative</span></div><h3>'+esc(CN[cc])+'</h3><div class="facts"><div><b>'+list.length+'</b><span>threads</span></div><div><b>'+inside+'</b><span>within</span></div><div><b>'+across+'</b><span>across classes</span></div><div><b>'+list.filter(function(n){return n.recent}).length+'</b><span>moved lately</span></div></div>'
+        +'<div class="sorts" role="group" aria-label="Sort threads">'+[["deg","Most connected"],["new","Newest"],["act","Most active"]].map(function(s){return '<button class="btn" type="button" data-s="'+s[0]+'" aria-pressed="'+(sortBy===s[0])+'">'+s[1]+'</button>'}).join("")+'</div>'
+        +'<ul class="leads">'+list.map(function(n){var v=sortBy==="deg"?n.deg+" links":sortBy==="new"?mdate(n.start):(n.recent?n.recent+" lately":"quiet");return '<li><button type="button" data-id="'+n.id+'" class="c-'+n.c+'"><i></i><span class="nm">'+esc(n.nm)+'</span><span class="acc">'+v+'</span></button></li>'}).join("")+'</ul>'
+        +'<div class="row2"><button class="btn" type="button" id="clear">Show everything</button></div>';
+    }else{c.className="card";
+      h='<div class="tabrow"><span class="acc">'+tabrowNum()+'</span><span class="illus">illustrative</span></div><h3>Pick any thread</h3>'
+        +'<input class="find" id="find" type="search" placeholder="Find a thread" aria-label="Find a thread" autocomplete="off"><ul class="leads" id="found"></ul>'
+        +'<div class="grp"><h4><span>In today’s drawer</span><span>28 Nov</span></h4><ul class="leads">'+D.N.filter(function(n){return n.today}).map(function(n){return '<li><button type="button" data-id="'+n.id+'" class="c-'+n.c+'"><i></i><span class="nm">'+esc(n.nm)+'</span><span class="acc">'+n.today+'</span></button></li>'}).join("")+'</ul></div>'
+        +'<div class="grp"><h4><span>Or an axis</span></h4></div><div class="axes">'+ORDER.map(function(k){return '<button type="button" class="c-'+k+'" data-c="'+k+'">'+CL[k]+' · '+esc(CN[k])+'</button>'}).join("")+'</div>'
+        +'<div class="key"><span><svg width="22" height="16" aria-hidden="true"><circle cx="6" cy="8" r="3" fill="var(--te)" stroke="var(--te-ink)"/><circle cx="16" cy="8" r="6" fill="var(--te)" stroke="var(--te-ink)"/></svg>a thread; bigger has more objects</span>'
+        +'<span><svg width="22" height="16" aria-hidden="true"><circle cx="11" cy="8" r="6" fill="var(--in)" stroke="var(--in-ink)"/><rect x="8" y="5" width="6" height="6" fill="var(--ink)"/></svg>moved today</span>'
+        +'<span><svg width="22" height="16" aria-hidden="true"><path d="M2 14 Q11 0 20 14" fill="none" stroke="var(--mo-ink)" stroke-width="1.5"/></svg>within a class, in its colour</span>'
+        +'<span><svg width="22" height="16" aria-hidden="true"><path d="M2 14 Q11 0 20 14" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-opacity=".6"/></svg>across classes, grey</span>'
+        +'<span><svg width="22" height="16" aria-hidden="true"><circle cx="11" cy="20" r="16" fill="none" stroke="var(--faint)" stroke-dasharray="3 4"/></svg>rings are months; the rim is today</span></div>';
+    }
+    c.innerHTML=h;
+    c.querySelectorAll("button[data-id]").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.id);if(small)document.getElementById("hive").scrollIntoView({behavior:"smooth",block:"start"})})});
+    c.querySelectorAll("button[data-t]").forEach(function(b){b.addEventListener("click",function(){var id=+b.dataset.t;trail=trail.slice(0,trail.indexOf(id)+1);sel=id;restore();card()})});
+    c.querySelectorAll("button[data-c]").forEach(function(b){b.addEventListener("click",function(){pickAxis(b.dataset.c)})});
+    c.querySelectorAll("button[data-s]").forEach(function(b){b.addEventListener("click",function(){sortBy=b.dataset.s;card()})});
+    var bk=c.querySelector("#back");if(bk)bk.addEventListener("click",function(){trail.pop();sel=trail[trail.length-1];restore();card()});
+    var cl=c.querySelector("#clear");if(cl)cl.addEventListener("click",clearAll);
+    var f=c.querySelector("#find");if(f)f.addEventListener("input",function(){var q=f.value.toLowerCase().trim(),hits=q?D.N.filter(function(n){return n.nm.toLowerCase().indexOf(q)>=0}).slice(0,12):[];
+      var ul=c.querySelector("#found");ul.innerHTML=hits.map(function(n){return '<li><button type="button" data-id="'+n.id+'" class="c-'+n.c+'"><i></i><span class="nm">'+esc(n.nm)+'</span><span class="acc">'+CL[n.c]+(visN(n)?"":" · later")+'</span></button></li>'}).join("")+(q&&!hits.length?'<li><p style="padding:8px 0">Nothing by that name.</p></li>':'');
+      ul.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.id)})})});
+  }
+
+  /* ------------ time ------------ */
+  function bars(){var M=D.M,cnt=[],max=1;for(var m=0;m<M;m++){var row={};ORDER.forEach(function(c){row[c]=0});cnt.push(row)}
+    D.N.forEach(function(n){cnt[n.start][n.c]++});cnt.forEach(function(r){var t=0;ORDER.forEach(function(c){t+=r[c]});max=Math.max(max,t)});
+    var bw=100/M,s='<svg viewBox="0 0 100 46" preserveAspectRatio="none">';
+    cnt.forEach(function(r,m){var y=46;ORDER.forEach(function(c){var h=r[c]/max*42;if(!h)return;y-=h;s+='<rect class="b" data-m="'+m+'" x="'+(m*bw+bw*.12).toFixed(2)+'" y="'+y.toFixed(2)+'" width="'+(bw*.76).toFixed(2)+'" height="'+h.toFixed(2)+'" fill="var(--'+c+'-ink)"/>'})});
+    document.getElementById("bars").innerHTML=s+'</svg>'}
+  function applyMonth(){D.N.forEach(function(n,i){nodeEls[i].style.display=visN(n)?"":"none"});
+    D.E.forEach(function(e,i){edgeEls[i].style.display=visE(e)?"":"none"});
+    document.querySelectorAll("#bars .b").forEach(function(r){r.style.opacity=+r.dataset.m<=month?1:.18});
+    var n=D.N.filter(visN).length,e=D.E.filter(visE).length,newN=D.N.filter(function(x){return x.start===month}).length;
+    document.getElementById("read").innerHTML='<span>'+(month===D.M-1?'<b>Today</b>, 28 Nov 2026':'As it stood in <b>'+mdate(month,true)+'</b>')+'</span><span><b>'+n+'</b> threads · <b>'+e+'</b> connections · <b>'+newN+'</b> begun that month</span>'}
+  function setMonth(m){month=m;document.getElementById("month").value=m;applyMonth();restore();card()}
+  var timer=null,playBtn=document.getElementById("play");
+  function stop(){clearInterval(timer);timer=null;playBtn.textContent="▶";playBtn.setAttribute("aria-label","Play the collection growing")}
+  playBtn.addEventListener("click",function(){if(timer)return stop();var m=month>=D.M-1?0:month;setMonth(m);playBtn.textContent="❚❚";playBtn.setAttribute("aria-label","Pause");
+    timer=setInterval(function(){if(month>=D.M-1)return stop();month++;document.getElementById("month").value=month;applyMonth();restore()},D.M>20?150:240)});
+  document.getElementById("month").addEventListener("input",function(e){stop();setMonth(+e.target.value)});
+
+  /* ------------ companions ------------ */
+  function matrix(){var cnt={},g=document.getElementById("grid5"),max=1;
+    D.E.forEach(function(e){var a=D.N[e.a].c,b=D.N[e.b].c,k=ORDER.indexOf(a)<=ORDER.indexOf(b)?a+b:b+a;cnt[k]=(cnt[k]||0)+1;max=Math.max(max,cnt[k])});
+    var h='<span class="h"></span>'+ORDER.map(function(c){return '<span class="h c c-'+c+'">'+CL[c]+'</span>'}).join("");
+    ORDER.forEach(function(r,i){h+='<span class="h c c-'+r+'">'+CL[r]+'</span>';ORDER.forEach(function(c,j){var k=i<=j?r+c:c+r,v=cnt[k]||0,sz=Math.round(8+Math.sqrt(v/max)*36);
+      h+='<button type="button" class="'+(i===j?"dg c-"+r:"")+'" data-k="'+k+'" aria-pressed="'+(mxSel===k)+'" aria-label="'+esc(CN[r])+' with '+esc(CN[c])+': '+v+' connections"><i style="width:'+sz+'%;height:'+sz+'%"></i><b>'+v+'</b></button>'})});
+    g.innerHTML=h;g.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){mxSel=b.dataset.k;matrix()})});pairs()}
+  function pairs(){var k=mxSel||"mote",a=k.slice(0,2),b=k.slice(2),box=document.getElementById("pairs");
+    var list=D.E.filter(function(e){var x=D.N[e.a].c,y=D.N[e.b].c;return (x===a&&y===b)||(x===b&&y===a)}).sort(function(p,q){return q.w-p.w||(D.N[q.a].deg+D.N[q.b].deg)-(D.N[p.a].deg+D.N[p.b].deg)}).slice(0,6);
+    function tb(n){return '<button type="button" class="c-'+n.c+'" data-id="'+n.id+'"><i></i>'+esc(n.nm)+'</button>'}
+    box.innerHTML='<h3>'+(a===b?'Within '+esc(CN[a]):esc(CN[a])+' × '+esc(CN[b]))+'</h3><ol>'+list.map(function(e){return '<li><span class="two">'+tb(D.N[e.a])+'<span aria-hidden="true">×</span>'+tb(D.N[e.b])+'</span>'+strength(e.w)+'<span class="kind">'+KIND[e.kind]+(e.why?' · '+esc(e.why):'')+'</span></li>'}).join("")+'</ol>';
+    box.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){setMonth(D.M-1);pick(+btn.dataset.id);document.getElementById("hive").scrollIntoView({behavior:"smooth",block:"start"})})})}
+  function listAll(){document.getElementById("allcount").textContent=D.N.length+" threads";
+    document.getElementById("cols").innerHTML=ORDER.map(function(c){var l=D.N.filter(function(n){return n.c===c}).sort(function(a,b){return a.nm.localeCompare(b.nm)});
+      return '<div class="c-'+c+'"><h4><span>'+CL[c]+' · '+esc(CN[c])+'</span><span>'+l.length+'</span></h4><ul>'+l.map(function(n){return '<li><button type="button" data-id="'+n.id+'"><span class="nm">'+esc(n.nm)+'</span><span class="acc">'+n.deg+'</span></button></li>'}).join("")+'</ul></div>'}).join("");
+    document.querySelectorAll("#cols button").forEach(function(b){b.addEventListener("click",function(){setMonth(D.M-1);pick(+b.dataset.id);document.getElementById("hive").scrollIntoView({behavior:"smooth",block:"start"})})})}
+  function stats(){var today=D.N.filter(function(n){return n.today}).length,objs=0;D.N.forEach(function(n){objs+=n.objs});
+    document.getElementById("stats").innerHTML='<div><b>'+D.N.length+'</b><span>threads</span></div><div><b>'+D.E.length.toLocaleString("en-GB")+'</b><span>connections</span></div><div><b>'+objs.toLocaleString("en-GB")+'</b><span>objects in them</span></div><div><b>'+today+'</b><span>moved today, 28 Nov</span></div>'}
+
+  function load(key){stop();mode=key;D=build(key);sel=null;axis=null;trail=[];mxSel=null;month=D.M-1;
+    var r=document.getElementById("month");r.max=D.M-1;r.value=month;
+    document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===key)});
+    stats();bars();draw();card();matrix();listAll()}
+  document.querySelectorAll("[data-mode]").forEach(function(b){b.addEventListener("click",function(){load(b.dataset.mode)})});
+  var wasSmall=null;window.addEventListener("resize",function(){var s=document.getElementById("hive").clientWidth<560;if(s!==wasSmall){wasSmall=s;draw()}});
+  load("now");wasSmall=small;
+  var tb=document.getElementById("theme"),tm=["system","light","dark"],ti=0;
+  tb.addEventListener("click",function(){ti=(ti+1)%3;var r=document.documentElement;if(tm[ti]==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",tm[ti]);tb.textContent="Theme: "+tm[ti]});
+})();
+</script>

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathom — Edition 001</title>
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader.ttf) format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/Newsreader-Italic.ttf) format("truetype");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk.ttf) format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(fonts/SchibstedGrotesk-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+
+:root{
+  --bg:#ffffff; --bg-2:#f6f7fb; --ink:#11131b; --ink-2:#434859; --ink-3:#8b90a1; --rule:#e8e9f0; --rule-2:#d9dbe5;
+  --serif:"Newsreader",Georgia,serif; --sans:"Schibsted",system-ui,sans-serif;
+  --rail:184px; --main:648px; --gap:56px; --margin:296px;
+  /* thread colours: line (bright) and text (deeper, readable) */
+  --t-india:#f59e0b; --t-india-x:#b45309;
+  --t-capex:#3b5bdb; --t-capex-x:#2f49b8;
+  --t-econ:#9061f9; --t-econ-x:#6d3fd6;
+  --t-china:#f0584a; --t-china-x:#c7362a;
+  --t-mineral:#12a679; --t-mineral-x:#0b7a58;
+  --t-energy:#1aa7de; --t-energy-x:#0d7aa6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0f17; --bg-2:#151826; --ink:#eef0f6; --ink-2:#b4b9ca; --ink-3:#737a90; --rule:#21253a; --rule-2:#2c3149;
+  --t-india:#fbb43c; --t-india-x:#fcc463; --t-capex:#6d8cff; --t-capex-x:#93a9ff; --t-econ:#ad8bff; --t-econ-x:#c3abff;
+  --t-china:#ff7a6c; --t-china-x:#ff9a8f; --t-mineral:#2fcf9b; --t-mineral-x:#5de0b5; --t-energy:#3cc3f5; --t-energy-x:#74d5f8;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0f17; --bg-2:#151826; --ink:#eef0f6; --ink-2:#b4b9ca; --ink-3:#737a90; --rule:#21253a; --rule-2:#2c3149;
+  --t-india:#fbb43c; --t-india-x:#fcc463; --t-capex:#6d8cff; --t-capex-x:#93a9ff; --t-econ:#ad8bff; --t-econ-x:#c3abff;
+  --t-china:#ff7a6c; --t-china-x:#ff9a8f; --t-mineral:#2fcf9b; --t-mineral-x:#5de0b5; --t-energy:#3cc3f5; --t-energy-x:#74d5f8;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s}
+a{color:inherit}
+::selection{background:color-mix(in srgb,var(--t-capex) 22%,transparent)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:calc(var(--rail) + var(--main) + var(--gap) + var(--margin) + 64px);margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;gap:28px}
+.wordmark{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-.01em;text-decoration:none;font-variation-settings:"opsz" 72;display:flex;align-items:center;gap:10px}
+.wordmark svg{display:block}
+.nav{display:flex;gap:22px;font-size:13.5px;color:var(--ink-2)}
+.nav a{text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent}
+.nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.nav a:hover{color:var(--ink)}
+.bar .sp{flex:1}
+.theme{appearance:none;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);border-radius:999px;height:30px;padding:0 12px;font:500 12.5px var(--sans);cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--ink-3)}
+
+/* ---------- page grid ---------- */
+.page{position:relative;max-width:calc(var(--rail) + var(--main) + var(--gap) + var(--margin) + 64px);margin:0 auto;padding:0 32px}
+.row{display:grid;grid-template-columns:var(--rail) minmax(0,var(--main)) var(--margin);column-gap:var(--gap);position:relative}
+.row > .r{grid-column:1}
+.row > .m{grid-column:2}
+.row > .g{grid-column:3}
+#weave{position:absolute;left:32px;top:0;width:var(--rail);pointer-events:none;overflow:visible;z-index:1}
+#weave .hit{pointer-events:stroke;cursor:pointer}
+
+.label{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- lead ---------- */
+.lead{padding:88px 0 40px}
+.dateline{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:34px}
+.dateline .d{font:500 13.5px var(--sans);color:var(--ink)}
+.dateline .n{font:500 13.5px var(--sans);color:var(--ink-3)}
+.summary{font-family:var(--serif);font-weight:380;font-size:clamp(30px,3.6vw,44px);line-height:1.16;letter-spacing:-.018em;margin:0;font-variation-settings:"opsz" 60;text-wrap:pretty}
+.summary .lo{color:var(--ink-3)}
+.chip{--c:var(--ink);--cx:var(--ink);color:var(--cx);text-decoration:none;background-image:linear-gradient(var(--c),var(--c));background-size:100% 2px;background-position:0 94%;background-repeat:no-repeat;transition:background-size .25s, color .2s;cursor:pointer}
+.chip:hover,.chip.on{background-size:100% 40%;color:var(--ink);background-image:linear-gradient(color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 26%,transparent))}
+.tally{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--rule)}
+.tally div{display:flex;flex-direction:column;gap:4px}
+.tally b{font:400 30px/1 var(--serif);font-variation-settings:"opsz" 48;letter-spacing:-.02em;font-feature-settings:"lnum","tnum"}
+.tally span{font-size:12.5px;color:var(--ink-3);max-width:15ch;line-height:1.35}
+
+.threads-key{padding-top:118px}
+.threads-key h3{margin:0 0 16px}
+.tk{list-style:none;margin:0;padding:0}
+.tk li{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:2px 8px;padding:9px 0;border-top:1px solid var(--rule);cursor:pointer;transition:opacity .2s}
+.tk li:last-child{border-bottom:1px solid var(--rule)}
+.tk i{width:14px;height:3px;border-radius:2px;background:var(--c)}
+.tk .nm{font-size:13.5px;font-weight:500}
+.tk .ag{font-size:12px;color:var(--ink-3);font-feature-settings:"tnum"}
+.tk .q{grid-column:2/4;font-size:12px;color:var(--ink-3)}
+.tk li.quiet .nm{color:var(--ink-2)}
+.tk li.quiet i{opacity:.55}
+
+/* today marker */
+.today{padding:30px 0 6px}
+.today .m{display:flex;align-items:center;gap:14px}
+.today .m::after{content:"";flex:1;height:1px;background:var(--rule-2)}
+
+/* ---------- soundings ---------- */
+.sd{padding:64px 0 72px;border-bottom:1px solid var(--rule);transition:opacity .35s}
+.sd:last-of-type{border-bottom:0}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:13px}
+.kick .th{color:var(--cx);font-weight:600;text-decoration:none}
+.kick .th:hover{text-decoration:underline;text-underline-offset:3px}
+.kick .dl{color:var(--ink-3)}
+.kick .mv{color:var(--ink-2)}
+.kick .mv::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--c);margin:0 8px 2px 0;vertical-align:middle}
+.ttl{font:600 13px/1.3 var(--sans);color:var(--ink-3);margin:0 0 10px;letter-spacing:.01em}
+.claim{font-family:var(--serif);font-weight:420;font-size:clamp(24px,2.5vw,31px);line-height:1.24;letter-spacing:-.012em;margin:0 0 34px;font-variation-settings:"opsz" 36;text-wrap:pretty}
+sup.ct{font:600 10.5px/1 var(--sans);vertical-align:super;margin-left:2px;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--cx);cursor:pointer;position:relative;top:-.15em;transition:background .15s,color .15s;font-feature-settings:"tnum"}
+sup.ct:hover,sup.ct.on{background:var(--c);color:var(--bg)}
+
+.ledger{margin:0 0 30px}
+.lg-h{display:grid;grid-template-columns:1fr 46px 1fr;margin-bottom:6px}
+.lg-h .label:first-child{text-align:right}
+.lg-r{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;border-top:1px solid var(--rule);padding:13px 0}
+.lg-r:last-child{border-bottom:1px solid var(--rule)}
+.lg-r .s{text-align:right;font-size:14.5px;line-height:1.4;color:var(--ink);font-weight:500}
+.lg-r .x{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.lg-r svg{justify-self:center;overflow:visible}
+
+.mech{font-family:var(--serif);font-size:18.5px;line-height:1.58;color:var(--ink);margin:0 0 26px;font-variation-settings:"opsz" 16;font-weight:400}
+.mech .lbl{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.cg{white-space:nowrap}
+.echo{font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.5;color:var(--ink-2);margin:-8px 0 28px;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.echo b{font:600 11px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.bp{position:relative;padding:18px 22px 18px 22px;border-radius:14px;background:color-mix(in srgb,var(--c) 7%,var(--bg));margin:0 0 30px}
+.bp::before{content:"";position:absolute;inset:0;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);pointer-events:none}
+.bp .label{color:var(--cx);display:block;margin-bottom:8px}
+.bp p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.5;font-variation-settings:"opsz" 16}
+
+.go{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go .label{margin-right:6px}
+.go a{font-size:13px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--rule-2);transition:border-color .2s,background .2s}
+.go a:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.proof{margin-top:22px;font-size:12.5px;color:var(--ink-3);display:flex;gap:16px;flex-wrap:wrap}
+.proof span::before{content:"✓";color:var(--cx);margin-right:6px;font-weight:700}
+
+/* receipts in the margin */
+.rc{list-style:none;margin:0;padding:6px 0 0}
+.rc li{padding:0 0 22px 30px;position:relative;transition:opacity .2s}
+.rc .no{position:absolute;left:0;top:3px;font:600 10.5px/17px var(--sans);min-width:17px;height:17px;text-align:center;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--cx);transition:background .15s,color .15s}
+.rc q{display:block;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.48;color:var(--ink);quotes:"“" "”"}
+.rc .src{margin-top:8px;font-size:12px;line-height:1.4;color:var(--ink-3)}
+.rc .src a{color:var(--ink-2);font-weight:600;text-decoration:none}
+.rc .src a:hover{color:var(--cx);text-decoration:underline;text-underline-offset:2px}
+.rc li.on .no{background:var(--c);color:var(--bg)}
+.rc.dim li:not(.on){opacity:.32}
+.rc-h{margin:0 0 14px}
+
+/* focus: hovering a sounding quiets the others */
+body.focus .sd:not(.hot){opacity:.38}
+
+/* ---------- unheard ---------- */
+.sec{padding:120px 0 24px}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);letter-spacing:-.018em;margin:10px 0 12px;font-variation-settings:"opsz" 60;line-height:1.1}
+.sec .dek{font-family:var(--serif);font-size:18px;color:var(--ink-2);margin:0;line-height:1.5;max-width:52ch;font-variation-settings:"opsz" 16}
+.uh > .m,.uh > .g{border-top:1px solid var(--rule)}
+.uh > .m{padding:30px 0}
+.uh .inst{font-size:12.5px;font-weight:600;color:var(--ink-2);display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.uh .inst .kind{font-weight:500;color:var(--ink-3)}
+.uh h4{margin:0 0 8px;font-family:var(--serif);font-weight:450;font-size:21px;line-height:1.3;letter-spacing:-.008em;font-variation-settings:"opsz" 24}
+.uh h4 a{text-decoration:none}
+.uh h4 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.uh p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55;max-width:62ch}
+.uh .r{display:flex;justify-content:flex-end;padding-top:30px}
+.quiet-meter{display:flex;flex-direction:column;gap:8px;padding-top:34px}
+.quiet-meter .bars{display:flex;gap:3px;align-items:flex-end;height:22px}
+.quiet-meter .bars i{width:5px;border-radius:2px;background:var(--rule-2)}
+.quiet-meter .bars i.f{background:var(--ink-3)}
+.quiet-meter span{font-size:12px;color:var(--ink-3);line-height:1.4}
+
+/* ---------- slow reads ---------- */
+.reads{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:22px}
+.rd{padding:24px 0 26px;border-top:1px solid var(--rule);text-decoration:none;display:block}
+.rd .who{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.rd .tt{font-family:var(--serif);font-size:20px;line-height:1.3;letter-spacing:-.006em;font-variation-settings:"opsz" 24;font-weight:440;margin-bottom:8px}
+.rd .ex{font-size:14px;color:var(--ink-2);line-height:1.5}
+.rd .mn{margin-top:12px;font-size:12px;color:var(--ink-3)}
+.rd:hover .tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- colophon ---------- */
+.colo{padding:110px 0 120px}
+.colo .m{border-top:1px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.colo h5{margin:0 0 10px}
+.colo p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.colo code{font:12.5px ui-monospace,Menlo,monospace;color:var(--ink)}
+
+.rcd{display:none}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1180px){
+  :root{--margin:248px;--gap:40px;--rail:150px}
+}
+@media (max-width:980px){
+  :root{--rail:46px;--gap:18px}
+  .row{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .row > .g{display:none}
+  .page,.bar-in{padding:0 16px}
+  #weave{left:16px}
+  .rcd{display:block;margin-top:24px;border-top:1px solid var(--rule)}
+  .rcd summary{cursor:pointer;padding:14px 0;font-size:13px;font-weight:600;color:var(--ink-2);list-style:none}
+  .rcd summary::-webkit-details-marker{display:none}
+  .rcd summary::after{content:" +";color:var(--ink-3)}
+  .rcd[open] summary::after{content:" −"}
+  .nav{display:none}
+  .lead{padding-top:48px}
+  .reads{grid-template-columns:1fr}
+  .colo .m{grid-template-columns:1fr}
+  .uh .r{display:none}
+  .lg-h{display:none}
+  .lg-r{grid-template-columns:1fr;gap:6px}
+  .lg-r svg{display:none}
+  .lg-r .s{text-align:left}
+  .lg-r .s::before{content:"Signal";display:block;font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cx);margin-bottom:3px}
+  .lg-r .x::before{content:"Drag";display:block;font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+  .tally{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="bar-in">
+  <a class="wordmark" href="#" aria-label="Fathom, home">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 1v8c0 4 12 4 12 8v4" fill="none" stroke="var(--t-capex)" stroke-width="2" stroke-linecap="round"/><path d="M17 1v8c0 4-12 4-12 8v4" fill="none" stroke="var(--t-india)" stroke-width="2" stroke-linecap="round"/></svg>
+    Fathom
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#" aria-current="page">Today</a><a href="#">Threads</a><a href="#">Dossiers</a><a href="#">Sources</a><a href="#">Method</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="theme" id="theme" type="button">Dark</button>
+</div></header>
+
+<main class="page" id="page">
+  <svg id="weave" aria-hidden="true"></svg>
+
+  <section class="row lead" id="lead">
+    <div class="r"></div>
+    <div class="m">
+      <div class="dateline"><span class="d">Saturday, 28 November 2026</span><span class="n">Edition 001</span></div>
+      <p class="summary" id="summary"></p>
+      <div class="tally" id="tally"></div>
+    </div>
+    <aside class="g threads-key">
+      <h3 class="label">Threads we are following</h3>
+      <ul class="tk" id="tk"></ul>
+    </aside>
+  </section>
+
+  <div class="row today" id="today"><div class="r"></div><div class="m"><span class="label">Today’s soundings</span></div></div>
+
+  <div id="soundings"></div>
+
+  <section class="row sec" id="unheard-h">
+    <div class="r"></div>
+    <div class="m">
+      <span class="label">Not yet in the conversation</span>
+      <h2>Unheard</h2>
+      <p class="dek">Primary research from central banks and working-paper series that independent writers haven’t picked up yet. Loose threads, for now.</p>
+    </div>
+  </section>
+  <div id="unheard"></div>
+
+  <section class="row sec" id="reads-h">
+    <div class="r"></div>
+    <div class="m">
+      <span class="label">For the weekend</span>
+      <h2>Slow reads</h2>
+      <p class="dek">Long essays worth reading whole, at the writer’s own site. We point; we don’t summarise.</p>
+      <div class="reads" id="reads"></div>
+    </div>
+  </section>
+
+  <footer class="row colo">
+    <div class="r"></div>
+    <div class="m">
+      <div><h5 class="label">How this edition was made</h5>
+        <p>Feeds from central banks, working-paper series and independent writers were read in full, grouped by meaning, and drafted by one model. A model from a different family then attacked every draft for claims the sources don’t support; all four were revised. Every quote above was matched word-for-word against its source. A human editor approved the final cut.</p></div>
+      <div><h5 class="label">Our promise to writers</h5>
+        <p>We quote at most 280 characters from any one piece, always with your name and a link. We never summarise a paywalled essay or stand in for a single post. If we have done our job, you get the reader.</p></div>
+    </div>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ---- data: Edition Zero output (runs/edition_zero.json); thread history is illustrative ---- */
+const THREADS = {
+  china:  {name:"US–China AI transfer", since:"Jul 2025", knots:7,  col:"china"},
+  india:  {name:"India’s development path", since:"Mar 2026", knots:11, col:"india"},
+  mineral:{name:"Critical minerals", since:"May 2026", knots:9, col:"mineral", quiet:true},
+  capex:  {name:"The AI capex cycle", since:"Feb 2026", knots:14, col:"capex"},
+  econ:   {name:"The economics of models", since:"Jul 2026", knots:6, col:"econ"},
+  energy: {name:"Energy transition", since:"Apr 2026", knots:8, col:"energy", quiet:true},
+};
+/* lane order at the top of the page, and lane swaps in the remembered past (crossings = stories touching) */
+const LANES_TOP = ["mineral","india","china","capex","econ","energy"];
+const SWAPS = [{at:.30,a:"india",b:"china"},{at:.55,a:"capex",b:"econ"},{at:.78,a:"mineral",b:"china"}];
+
+const PED = {INDIE_BLOG:"Independent blog",ANALYST_DESK:"Analyst newsletter",INDIE_ESSAY:"Independent essay",CENTRAL_BANK:"Central bank",WORKING_PAPER:"Working paper"};
+
+const SOUNDINGS = [
+ {th:"india", title:"India’s quiet ascent masks policy tensions", delta:"Poverty conquered, policy buffers thinning",
+  claim:"India’s poverty reduction and growth trajectory mirror China’s 2000s path, but RBI trilemma struggles signal institutional strain [2][3].",
+  ledger:[["Extreme poverty fell to 2.6% by 2023","Must still build high-quality infrastructure and jobs",[2,1]],["GDP per capita reached $10,039 PPP in 2025","RBI interventions fail to resolve the trilemma cleanly",[2,3]]],
+  mech:"Growth and redistribution drove poverty down while infrastructure and employment catch-up remains. RBI’s simultaneous FX intervention, FCNR(B) swap window, tightened currency rules and rate hikes expose trilemma contradictions [1][3].",
+  echo:"India’s 15-year lag behind China mirrors Deng’s 1978 reforms against India’s 1991 [2].",
+  bp:"If poverty reduction stalls while growth continues without redistribution, or RBI actions keep serving no single policy objective, the China-path reading fails.",
+  src:[[1,"Noahpinion","INDIE_BLOG","India is quietly doing great","https://www.noahpinion.blog/p/india-is-quietly-doing-great","Extreme poverty in India has mostly been conquered over the last two decades"],
+       [2,"Marginal Revolution","INDIE_BLOG","India is on the Move","https://marginalrevolution.com/marginalrevolution/2026/11/india-is-on-the-move.html","Extreme poverty in India fell from 47.5 percent in 1993—and 27.1 percent as recently as 2011—all the way down to 2.6 percent in 2023"],
+       [3,"Anticipating the Unintended","INDIE_BLOG","#365 Tunnel Boring Machines Aren’t Boring","https://publicpolicy.substack.com/p/365-tunnel-boring-machines-arent","The Mundell-Fleming trilemma in economics is an AAA problem. A country would like to have a stable exchange rate, free movement of capital across its borders and an independent monetary policy."],
+       [4,"RBI Speeches","CENTRAL_BANK","Economic Resilience, Thinner Buffers, Emerging Risks Globally","https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1586","While these numbers are below the pre-pandemic (2000–19) average of 3.7 per cent and the 2022–25 average of 3.5 per cent, they show continued resilience"]]},
+ {th:"capex", title:"AI investment tops $1 trillion as productivity lags", delta:"Investment hits $1T; productivity lags",
+  claim:"US data centre, computer and software spending exceeds $1 trillion a year while output per hour stays near its 2004–2019 trend [1][3].",
+  ledger:[["Data centre, computer and software spending exceeds $1T annualised","Output per hour only slightly above the 2004–2019 trend",[1,3]],["Five hyperscalers’ Q3 2026 capex hits $230B, up 118% year on year","Higher token volumes don’t necessarily become higher lab revenues",[2,4]]],
+  mech:"Hyperscalers pour record capital into data centres, chips and software, pushing investment to 3.5% of GDP, yet measured productivity gains barely exceed the 2004Q1–2019Q4 trend [1][3].",
+  bp:"BEA/BLS data showing output per hour accelerating well beyond the 2004–2019 trend would undo this.",
+  src:[[1,"Apricitas Economics","ANALYST_DESK","America’s $1T AI Gamble","https://www.apricitas.io/p/americas-1t-ai-gamble","Combined, spending on data center, computer, & software investment now exceeds $1T annualized and is roughly equivalent to 3.5% of US GDP, another record high."],
+       [2,"Understanding AI","INDIE_BLOG","19 charts that explain the state of AI","https://www.understandingai.org/p/19-charts-that-explain-the-state","In the third quarter of 2026, Meta, Amazon, Oracle, Google, and Microsoft had $230 billion in capital expenditures."],
+       [3,"The Overshoot","ANALYST_DESK","AI, Productivity, and Rates: Part I","https://theovershoot.co/p/ai-productivity-and-rates-part-i","American workers produced about 2% more goods and services per hour worked in 2026Q2 than in 2025… That would be only slightly above the longer-term trend"],
+       [4,"Net Interest","INDIE_ESSAY","Supply and Demand","https://www.netinterest.co/p/supply-and-demand","Token volume is still going up – in the four weeks to November 15, it was 27% higher than in the"]]},
+ {th:"econ", title:"Foundation models drift toward commodity infrastructure", delta:"A Chinese model offered free at frontier parity",
+  claim:"Evans argues foundation models face a low-margin commodity fate, while Strange Loop documents a Chinese model matching frontier performance for free [1][2].",
+  ledger:[["Inference gross margins of 40–50%","Unknown asset life and excluded training costs undermine margins",[1]],["GLM-5.3 Flash free up to 100T tokens","Indistinguishability from the frontier erodes pricing power",[2]]],
+  mech:"Trillion-dollar capex expands supply while inference gets cheaper, but training costs still far exceed revenue. Blind tests show users prefer unknown near-frontier models about as often as known ones, collapsing willingness to pay a premium [1][2].",
+  bp:"Free near-frontier models fail to displace frontier ones because users reliably tell them apart on the tasks that matter.",
+  src:[[1,"Benedict Evans","INDIE_BLOG","Ways to think about token pricing","https://www.ben-evans.com/benedictevans/2026/7/9/ways-to-think-about-token-pricing","inference today has 40-50% gross margins: this includes deprecation of the associated server costs (or the cost of renting them), but we don't really know the asset life"],
+       [2,"Strange Loop Canon","INDIE_BLOG","Who Wins As Intelligence Commodifies?","https://www.strangeloopcanon.com/p/who-wins-as-intelligence-commodifies","With 320B total parameters and just 18B active parameters, it outperforms GLM-5.2 across benchmarks"],
+       [3,"Fed Guy","INDIE_ESSAY","Creative Destruction","https://fedguy.com/creative-destruction/","The market is significantly underpricing rate cuts as the rapid improvement of AI tools suggests a rising unemployment rate"],
+       [4,"Interconnects","INDIE_BLOG","Artificial Analysis v5 and the benchmarker’s dilemma","https://www.interconnects.ai/p/artificial-analysis-v5-and-the-benchmarkers",null]]},
+ {th:"china", title:"US data vendors fuel Chinese AI post-training", delta:"RL data sales and robotics data framing exposed",
+  claim:"American firms sell half a billion dollars of data to Chinese labs, including RL environments that enable domain-specific gains within a model generation [1], while robotics advances recast physical roadblocks as data problems [2].",
+  ledger:[["Half a billion dollars of data sold to Chinese labs","Vendor relationships are more complicated than the hawkish framing",[1]],["RL environments drive gains within a generation","RL environments differ fundamentally from distillation",[1]],["Robot autonomy levels defined by commercial viability","Reliability and throughput gate mass deployment",[2]]],
+  mech:"Vendors supply simulated worlds and grading rubrics for coding and finance tasks, letting Chinese models practise and improve; separately, robotics progress turns physical roadblocks into data problems models can absorb [1][2].",
+  bp:"Evidence that the named vendors are not selling RL environments to Chinese labs would falsify the transfer claim.",
+  src:[[1,"ChinaTalk","ANALYST_DESK","Piggybacking to the Frontier","https://www.chinatalk.media/p/the-us-is-selling-rl-environments","American data companies like Mercor, Surge AI, AfterQuery, and Turing are selling roughly half a billion dollars worth of data to Chinese AI labs."],
+       [2,"SemiAnalysis","ANALYST_DESK","Robotics Levels of Autonomy","https://semianalysis.com/2025/07/30/robotics-levels-of-autonomy/","Today, modern AI paradigms convert most robot roadblocks into data problems and push machines toward capabilities once thought impossible."]]},
+];
+
+const UNHEARD = [
+ {inst:"Reserve Bank of India",kind:"Speech · 23 Nov",url:"https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592",t:"Government securities market: deepening liquidity, broadening participation and the expanding role of primary dealers",p:"Deputy Governor Rohit Jain to the Primary Dealers’ Association, on who makes markets in India’s government bonds.",ov:.251},
+ {inst:"Reserve Bank of India",kind:"Directions · 27 Nov",url:"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062",t:"Final directions on suspected money-mule accounts",p:"A uniform, time-bound procedure for banks handling accounts used in cyber-enabled fraud, finalised after a September draft.",ov:.226},
+ {inst:"NBER",kind:"Working paper w36044",url:"https://www.nber.org/papers/w36044",t:"Beyond publication bias: characterizing and understanding missing results in economics",p:"Across 5,057 pre-registered hypotheses from 317 studies, how many results never get reported, and which.",ov:.302},
+ {inst:"Bank for International Settlements",kind:"Working paper 1398",url:"https://www.bis.org/publications/working-paper-1398-when-unthinkable-happens-perceptions-monetary-policy-tail-events",t:"When the unthinkable happens: perceptions of monetary policy in tail events",p:"How the public thinks central banks will react to extreme shocks, and where that understanding breaks.",ov:.302},
+];
+
+const READS = [
+ {who:"Richard Baldwin",t:"China won the factory race. America won the office race.",ex:"Since 2008, China out-built America five to one in factories; America out-built China two to one in offices.",url:"https://rbaldwin.substack.com/p/china-won-the-factory-race-america",mn:"Substack · 1 Nov"},
+ {who:"The Core · Govindraj Ethiraj",t:"RBI’s e-rupee has few takers, but the government is forcing its use",ex:"Maharashtra will now pay tribal aid only in locked e-rupees. What that sets up.",url:"https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733",mn:"The Plinth · 27 Nov"},
+ {who:"Data For India",t:"How anomalies in temperature and rainfall help us understand climate data",ex:"Why change against a baseline says more than absolute numbers, and how the baselines are built.",url:"https://www.dataforindia.com/anomalies-measurement/",mn:"Explainer · 23 Nov"},
+ {who:"Anticipating the Unintended",t:"#368 Engaging in rhetoric",ex:"On the PM’s message to industrialists, new American controls on remote access to AI chips, and a semiconductor coalition.",url:"https://publicpolicy.substack.com/p/368-engaging-in-rhetoric",mn:"Newsletter · 22 Nov"},
+ {who:"Asimov Press",t:"Making “A Post-Pandemic World” — Jake Glanville",ex:"A conversation on Centivax’s attempt at a universal flu vaccine.",url:"https://www.asimov.press/p/centivax",mn:"Interview · 29 Oct"},
+];
+
+/* ---- helpers ---- */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//.test(u) ? u : "#";
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch { return ""; } };
+const cv = k => `--c:var(--t-${k});--cx:var(--t-${k}-x)`;
+const sup = (i,n) => `<sup class="ct" data-s="${i}" data-n="${n}">${n}</sup>`;
+/* keep a run of citations and its trailing punctuation together on one line */
+const cites = (text,i) => esc(text).replace(/(\S+)\s*((?:\[\d+\])+)([.,;:]?)/g,(_,w,grp,p)=>`<span class="cg">${w}${[...grp.matchAll(/\d+/g)].map(m=>sup(i,m[0])).join("")}${p}</span>`);
+
+/* ---- lead ---- */
+$("#summary").innerHTML =
+ `<span class="lo">Today,</span> <a class="chip" data-th="india" style="${cv("india")}" href="#s0">India’s ascent strains its central bank’s toolkit</a>; ` +
+ `<a class="chip" data-th="capex" style="${cv("capex")}" href="#s1">AI capex passes a trillion dollars</a> while productivity barely moves; ` +
+ `<a class="chip" data-th="econ" style="${cv("econ")}" href="#s2">frontier models slide toward commodity</a>; and ` +
+ `<a class="chip" data-th="china" style="${cv("china")}" href="#s3">American data quietly trains Chinese labs</a>.`;
+
+const nSrc = SOUNDINGS.reduce((a,s)=>a+s.src.length,0), nQ = SOUNDINGS.reduce((a,s)=>a+s.src.filter(x=>x[5]).length,0);
+$("#tally").innerHTML = [[nSrc,"sources behind four soundings"],[nQ,"quotes checked word-for-word"],[SOUNDINGS.length,"drafts challenged by a second model"],[UNHEARD.length,"papers nobody’s discussing yet"]]
+  .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+
+$("#tk").innerHTML = LANES_TOP.map(k=>{const t=THREADS[k];return `<li data-th="${k}" class="${t.quiet?"quiet":""}" style="${cv(t.col)}"><i></i><span class="nm">${esc(t.name)}</span><span class="ag">${t.knots}${t.quiet?"":" +1"}</span><span></span><span class="q">${t.quiet?"Quiet today · since "+t.since:"Moved today · since "+t.since}</span></li>`}).join("");
+
+/* ---- soundings ---- */
+$("#soundings").innerHTML = SOUNDINGS.map((s,i)=>{
+  const t=THREADS[s.th];
+  const receipts = s.src.map(([n,name,ped,title,url,q])=>`<li data-n="${n}"><span class="no">${n}</span>${q?`<q>${esc(q)}</q>`:""}<div class="src"><a href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${esc(name)}</a> · ${esc(PED[ped]||"")}<br>${esc(title)}</div></li>`).join("");
+  return `<article class="row sd" id="s${i}" data-th="${s.th}" style="${cv(t.col)}">
+    <div class="r"></div>
+    <div class="m">
+      <div class="kick"><a class="th" href="#" data-th="${s.th}">${esc(t.name)}</a><span class="dl">Knot ${t.knots+1} · since ${t.since}</span><span class="mv">${esc(s.delta)}</span></div>
+      <h3 class="ttl">${esc(s.title)}</h3>
+      <p class="claim" data-knot>${cites(s.claim,i)}</p>
+      <div class="ledger">
+        <div class="lg-h"><span class="label">Signal</span><span></span><span class="label">Drag</span></div>
+        ${s.ledger.map(([a,b,c])=>`<div class="lg-r"><span class="s">${cites(a+" "+c.map(n=>`[${n}]`).join(""),i)}</span><svg width="30" height="12" viewBox="0 0 30 12"><path d="M1 6h28" stroke="var(--rule-2)" stroke-width="1.2"/><circle cx="1" cy="6" r="2.6" fill="var(--c)"/><circle cx="29" cy="6" r="2.6" fill="none" stroke="var(--ink-3)" stroke-width="1.2"/></svg><span class="x">${esc(b)}</span></div>`).join("")}
+      </div>
+      <p class="mech"><span class="lbl">How it works</span>${cites(s.mech,i)}</p>
+      ${s.echo?`<p class="echo"><b>Echo</b>${cites(s.echo,i)}</p>`:""}
+      <div class="bp"><span class="label">What would prove this wrong</span><p>${esc(s.bp)}</p></div>
+      <div class="go"><span class="label">Read the writers</span>${s.src.map(x=>`<a href="${esc(safeUrl(x[4]))}" target="_blank" rel="noopener">${esc(x[1])}</a>`).join("")}</div>
+      <div class="proof"><span>${s.src.filter(x=>x[5]).length} quotes verified verbatim</span><span>Revised after a cross-model challenge</span><span>Editor approved</span></div>
+      <details class="rcd"><summary>Receipts (${s.src.length})</summary><ol class="rc">${receipts}</ol></details>
+    </div>
+    <aside class="g"><h4 class="label rc-h">Receipts</h4><ol class="rc">${receipts}</ol></aside>
+  </article>`;
+}).join("");
+
+/* ---- unheard ---- */
+$("#unheard").innerHTML = UNHEARD.map((u,i)=>{
+  const filled = Math.round(u.ov*10);
+  return `<div class="row uh" data-loose="${i}"><div class="r"></div><div class="m">
+    <div class="inst">${esc(u.inst)} <span class="kind">${esc(u.kind)}</span></div>
+    <h4><a href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">${esc(u.t)}</a></h4>
+    <p>${esc(u.p)}</p></div>
+    <aside class="g quiet-meter"><div class="bars">${Array.from({length:10},(_,k)=>`<i class="${k<filled?"f":""}" style="height:${6+k*1.6}px"></i>`).join("")}</div>
+    <span>Closest independent coverage overlaps ${Math.round(u.ov*100)}%. Nobody has written this up yet.</span></aside></div>`;
+}).join("");
+
+$("#reads").innerHTML = READS.map(r=>`<a class="rd" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener"><div class="who">${esc(r.who)}</div><div class="tt">${esc(r.t)}</div><div class="ex">${esc(r.ex)}</div><div class="mn">${esc(r.mn)} · ${esc(host(r.url))} ↗</div></a>`).join("");
+
+/* ---- the weave: threads run down the left rail, knotting into each sounding ---- */
+const NS="http://www.w3.org/2000/svg";
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
+function rand(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909))>>>0)/4294967296}
+
+function draw(){
+  const svg=$("#weave"), page=$("#page"), pr=page.getBoundingClientRect();
+  const W=svg.getBoundingClientRect().width, narrow=W<100;
+  const y = e => e.getBoundingClientRect().top - pr.top;
+  const yTop=y($("#lead"))+(narrow?18:40), yToday=y($("#today"))+18;
+  const last=$("#soundings").lastElementChild, yEnd=y(last)+last.offsetHeight+(narrow?60:140);
+  svg.setAttribute("height",page.offsetHeight); svg.setAttribute("viewBox",`0 0 ${W} ${page.offsetHeight}`);
+  svg.replaceChildren();
+
+  const gap=narrow?5:16, x0=narrow?4:46, kx=W-(narrow?4:12);
+  const laneX = i => x0+i*gap;
+  const defs=el("defs",{}); svg.append(defs);
+  const g=el("linearGradient",{id:"fade",gradientUnits:"userSpaceOnUse",x1:0,y1:yTop-10,x2:0,y2:yEnd});
+  const span=yEnd-yTop+10;
+  [[0,0],[Math.min(.12,140/span),1],[1-Math.min(.2,220/span),1],[1,0]].forEach(([o,a])=>g.append(el("stop",{offset:o,"stop-color":"#fff","stop-opacity":a})));
+  const mk=el("mask",{id:"fm",maskUnits:"userSpaceOnUse",x:-40,y:0,width:W+80,height:page.offsetHeight});
+  mk.append(el("rect",{x:-40,y:0,width:W+80,height:page.offsetHeight,fill:"url(#fade)"}));
+  defs.append(g,mk);
+
+  const root=el("g",{mask:"url(#fm)"}); svg.append(root);
+  const knotLayer=el("g",{}); svg.append(knotLayer);
+
+  /* month ticks for the remembered past */
+  if(!narrow){
+    ["Aug","Sep","Oct","Nov"].forEach((m,i)=>{
+      const yy=yTop+60+(yToday-yTop-110)*(i/3.4);
+      const tx=el("text",{x:0,y:yy+4,"font-size":10.5,"font-family":"Schibsted, sans-serif","font-weight":600,"letter-spacing":"1.2",fill:"var(--ink-3)"});
+      tx.textContent=m.toUpperCase(); svg.append(tx);
+    });
+    const tt=el("text",{x:0,y:yToday+4,"font-size":10.5,"font-family":"Schibsted, sans-serif","font-weight":700,"letter-spacing":"1.2",fill:"var(--ink)"}); tt.textContent="TODAY"; svg.append(tt);
+  }
+
+  /* lane positions over time */
+  let order=[...LANES_TOP];
+  const lane={}; order.forEach((k,i)=>lane[k]=i);
+  const paths={}; order.forEach(k=>paths[k]=`M${laneX(lane[k])} ${yTop-10}`);
+  const pastH=yToday-yTop;
+  const dy=narrow?40:70;
+
+  SWAPS.forEach(s=>{
+    const yy=yTop+pastH*s.at, ia=lane[s.a], ib=lane[s.b];
+    for(const [k,from,to] of [[s.a,ia,ib],[s.b,ib,ia]]){
+      paths[k]+=` L${laneX(from)} ${yy-dy} C${laneX(from)} ${yy} ${laneX(to)} ${yy-dy*.1} ${laneX(to)} ${yy+dy*.6}`;
+    }
+    lane[s.a]=ib; lane[s.b]=ia;
+  });
+
+  /* knots for today */
+  const knots=[];
+  document.querySelectorAll(".sd").forEach(sd=>{
+    const k=sd.dataset.th, c=sd.querySelector("[data-knot]");
+    const lh=parseFloat(getComputedStyle(c).lineHeight)||32;
+    const yy=y(c)+lh*.55, lx=laneX(lane[k]);
+    paths[k]+=` L${lx} ${yy-dy*1.4} C${lx} ${yy-dy*.5} ${kx} ${yy-dy*.6} ${kx} ${yy} C${kx} ${yy+dy*.6} ${lx} ${yy+dy*.5} ${lx} ${yy+dy*1.4}`;
+    knots.push({k,yy});
+  });
+  order.forEach(k=>paths[k]+=` L${laneX(lane[k])} ${yEnd}`);
+
+  order.forEach(k=>{
+    const t=THREADS[k], col=`var(--t-${t.col})`;
+    const p=el("path",{d:paths[k],fill:"none",stroke:col,"stroke-width":narrow?1.6:2,"stroke-linecap":"round","stroke-opacity":t.quiet?.45:1,"data-th":k,class:"thr"});
+    if(t.quiet) p.setAttribute("stroke-dasharray","1 5");
+    root.append(p);
+  });
+
+  /* remembered knots: small dots on each thread above today (illustrative history) */
+  order.forEach(k=>{
+    const r=rand(k.charCodeAt(0)*97+k.length), t=THREADS[k];
+    const n=Math.min(t.knots,narrow?3:6);
+    for(let i=0;i<n;i++){
+      const yy=yTop+90+r()*(pastH-150);
+      if(SWAPS.some(s=>Math.abs(yTop+pastH*s.at-yy)<dy*1.3)) continue;
+      const li=laneAt(k,yy);
+      root.append(el("circle",{cx:laneX(li),cy:yy,r:narrow?1.6:2.6,fill:"var(--bg)",stroke:`var(--t-${t.col})`,"stroke-width":1.5,"data-th":k,class:"thr"}));
+    }
+  });
+  function laneAt(k,yy){
+    let o=[...LANES_TOP], L={}; o.forEach((q,i)=>L[q]=i);
+    for(const s of SWAPS){ if(yTop+pastH*s.at<yy){const a=L[s.a];L[s.a]=L[s.b];L[s.b]=a;} }
+    return L[k];
+  }
+
+  knots.forEach(({k,yy})=>{
+    const col=`var(--t-${THREADS[k].col})`;
+    knotLayer.append(el("circle",{cx:kx,cy:yy,r:narrow?6:11,fill:col,"fill-opacity":.16,"data-th":k,class:"thr halo"}));
+    knotLayer.append(el("circle",{cx:kx,cy:yy,r:narrow?3.2:5,fill:col,stroke:"var(--bg)","stroke-width":2,"data-th":k,class:"thr"}));
+  });
+
+  /* loose ends for unheard papers: short threads that don't connect to anything yet */
+  document.querySelectorAll(".uh").forEach((u,i)=>{
+    const yy=y(u.querySelector("h4"))+12, r=rand(i*131+7);
+    const x1=narrow?6:W-70, x2=kx;
+    const wob=narrow?4:9;
+    svg.append(el("path",{d:`M${x1} ${yy+wob*1.2} C${x1+(x2-x1)*.3} ${yy-wob*(1+r())} ${x1+(x2-x1)*.6} ${yy+wob*(1+r())} ${x2} ${yy}`,fill:"none",stroke:"var(--ink-3)","stroke-width":1.4,"stroke-linecap":"round","stroke-dasharray":"2 4"}));
+    svg.append(el("circle",{cx:x2,cy:yy,r:narrow?2.4:3.4,fill:"var(--bg)",stroke:"var(--ink-3)","stroke-width":1.4}));
+  });
+  applyFocus(current);
+}
+
+/* ---- focus: one thread at a time ---- */
+let current=null;
+function applyFocus(k){
+  current=k;
+  document.body.classList.toggle("focus",!!k && !!document.querySelector(`.sd[data-th="${k}"]`));
+  document.querySelectorAll(".sd").forEach(s=>s.classList.toggle("hot",s.dataset.th===k));
+  document.querySelectorAll("#weave .thr").forEach(p=>{
+    const on=!k||p.dataset.th===k;
+    p.style.transition="opacity .3s"; p.style.opacity=on?"":".14";
+  });
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.th===k));
+  document.querySelectorAll(".tk li").forEach(li=>li.style.opacity=!k||li.dataset.th===k?"":".4");
+}
+document.addEventListener("pointerover",e=>{
+  const t=e.target.closest("[data-th]");
+  if(t && (t.closest(".sd")||t.closest(".tk")||t.classList.contains("chip"))) applyFocus(t.closest("[data-th]").dataset.th);
+});
+document.addEventListener("pointerout",e=>{
+  if(!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".sd,.tk,.chip")) applyFocus(null);
+});
+
+/* citations light up their receipts */
+document.addEventListener("pointerover",e=>{
+  const c=e.target.closest("sup.ct"); if(!c) return;
+  const sd=c.closest(".sd");
+  sd.querySelectorAll(".rc").forEach(rc=>{rc.classList.add("dim");rc.querySelectorAll("li").forEach(li=>li.classList.toggle("on",li.dataset.n===c.dataset.n))});
+  sd.querySelectorAll(`sup.ct[data-n="${c.dataset.n}"]`).forEach(x=>x.classList.add("on"));
+});
+document.addEventListener("pointerout",e=>{
+  const c=e.target.closest("sup.ct"); if(!c) return;
+  const sd=c.closest(".sd");
+  sd.querySelectorAll(".rc").forEach(rc=>{rc.classList.remove("dim");rc.querySelectorAll("li").forEach(li=>li.classList.remove("on"))});
+  sd.querySelectorAll("sup.ct.on").forEach(x=>x.classList.remove("on"));
+});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#"]'); if(a) e.preventDefault();});
+
+/* theme */
+const btn=$("#theme");
+function setLabel(){const d=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");btn.textContent=d==="dark"?"Light":"Dark"}
+try{const s=localStorage.getItem("theme"); if(s) document.documentElement.dataset.theme=s;}catch{}
+setLabel();
+btn.onclick=()=>{const d=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("theme",d)}catch{}setLabel()};
+
+let raf; const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+addEventListener("resize",redraw);
+document.fonts.ready.then(draw);
+document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",redraw));
+draw();
+</script>
+</body>
+</html>
