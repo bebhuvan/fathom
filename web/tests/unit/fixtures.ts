@@ -1,5 +1,5 @@
 // Small, hand-made pipeline records for the unit tests. Shapes follow src/data/schema.ts.
-import type { EditionFile, NetworkFile, Sounding, Thread } from "../../src/data/schema.ts";
+import type { EditionFile, NetworkFile, Sounding, StreamEntry, Thread } from "../../src/data/schema.ts";
 import type { CollectionInput } from "../../src/data/collection.ts";
 
 export function sounding(over: Partial<Sounding> = {}): Sounding {
@@ -106,6 +106,34 @@ export function input(over: Partial<CollectionInput> = {}): CollectionInput {
     network: emptyNetwork,
     guides: { field_guides: [] },
     needsEye: { held_soundings: [{ packet_id: "pkt-held", sources: [{ item_id: "item-held" }] }] },
+    stream: { edition_slug: "edition-2026-11-28", updated_at: "2026-11-29T00:00:00Z", entries: [wireEntry()] },
+    ...over,
+  };
+}
+
+export function wireEntry(over: Partial<StreamEntry> = {}): StreamEntry {
+  const link = {
+    item_id: "w1",
+    title: "A paper",
+    url: "https://example.org/paper",
+    pdf_url: "",
+    source_name: "NBER Working Papers",
+    provenance_kind: "research" as const,
+    access_state: "OPEN_FULL_PDF",
+    has_paywall: false,
+    published_at: "2026-11-28T07:00:00Z",
+  };
+  return {
+    accession_id: "EC·001·S01",
+    catalogue_class: "EC",
+    cluster_badge: "SILENT_PRIMARY",
+    region_lens: "global",
+    delta_line: "Something moved.",
+    published_at: "2026-11-28T07:00:00Z",
+    source_count: 1,
+    lead_link: link,
+    related_links: [],
+    thread_hook: null,
     ...over,
   };
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildCollection, CollectionError, objectIdFromAccession } from "../../src/data/collection.ts";
-import { edition, input, sounding, thread } from "./fixtures.ts";
+import { edition, input, sounding, thread, wireEntry } from "./fixtures.ts";
 
 test("accession numbers become stable URL segments", () => {
   assert.equal(objectIdFromAccession("GP·001·01"), "gp-001-01");
@@ -193,4 +193,29 @@ test("connections to unknown threads stop the build", () => {
       }),
     ),
   );
+});
+
+test("the wire is attached to its own drawer", () => {
+  const c = buildCollection(input());
+  assert.equal(c.latest.wire?.length, 1);
+});
+
+test("a wire for an unknown edition stops the build", () => {
+  assert.throws(
+    () =>
+      buildCollection(
+        input({ stream: { edition_slug: "edition-2026-12-01", updated_at: "2026-12-01T00:00:00Z", entries: [] } }),
+      ),
+    /not a known edition/,
+  );
+});
+
+test("a wire entry from another drawer, or pointing to an unknown thread, stops the build", () => {
+  const stream = (entry: ReturnType<typeof wireEntry>) => ({
+    edition_slug: "edition-2026-11-28",
+    updated_at: "2026-11-29T00:00:00Z",
+    entries: [entry],
+  });
+  assert.throws(() => buildCollection(input({ stream: stream(wireEntry({ accession_id: "EC·002·S01" })) })));
+  assert.throws(() => buildCollection(input({ stream: stream(wireEntry({ thread_hook: { slug: "nowhere" } })) })));
 });

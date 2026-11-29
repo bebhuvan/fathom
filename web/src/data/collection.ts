@@ -14,6 +14,8 @@ import type {
   NetworkFile,
   OpeningLine,
   Sounding,
+  StreamEntry,
+  StreamFile,
   Thread,
   Unheard,
 } from "./schema.ts";
@@ -31,6 +33,8 @@ export interface CollectionInput {
   network: NetworkFile;
   guides: FieldGuidesFile;
   needsEye: NeedsEyeFile;
+  /** The wire for one edition (the pipeline keeps only the latest edition's). */
+  stream: StreamFile;
 }
 
 export interface DrawerRef {
@@ -61,6 +65,8 @@ export interface Drawer extends DrawerRef {
   lines: OpeningLine[];
   withdrawn: Withdrawn[];
   telemetry: EditionFile["telemetry"];
+  /** Every item that moved for this edition; null when the pipeline no longer has it. */
+  wire: StreamEntry[] | null;
 }
 
 export interface Connection {
@@ -261,9 +267,28 @@ export function buildCollection(input: CollectionInput): Collection {
         reason: gone.reason,
       })),
       telemetry: file.telemetry,
+      wire: null as StreamEntry[] | null,
     };
   });
   drawers.sort((a, b) => b.no - a.no);
+
+  const wireDrawer = drawers.find((d) => d.slug === input.stream.edition_slug);
+  if (wireDrawer === undefined) {
+    throw new CollectionError(`stream.json is for ${input.stream.edition_slug}, which is not a known edition`);
+  }
+  const wireIds = new Set<string>();
+  for (const entry of input.stream.entries) {
+    if (wireIds.has(entry.accession_id)) throw new CollectionError(`Wire entry ${entry.accession_id} appears twice`);
+    wireIds.add(entry.accession_id);
+    if (entry.accession_id.split("·")[1] !== wireDrawer.code) {
+      throw new CollectionError(`Wire entry ${entry.accession_id} is not from drawer ${wireDrawer.code}`);
+    }
+    const hook = entry.thread_hook?.slug;
+    if (hook !== undefined && !threadSlugs.has(hook)) {
+      throw new CollectionError(`Wire entry ${entry.accession_id} points to unknown thread ${hook}`);
+    }
+  }
+  wireDrawer.wire = input.stream.entries;
   const latest = drawers[0];
   if (latest === undefined) throw new CollectionError("No drawers");
 

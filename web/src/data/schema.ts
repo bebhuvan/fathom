@@ -266,3 +266,37 @@ export const needsEyeFile = z.object({
   ),
 });
 export type NeedsEyeFile = z.infer<typeof needsEyeFile>;
+
+const streamLink = z.object({
+  item_id: z.string(),
+  title: z.string(),
+  url: webUrl,
+  pdf_url: optionalWebUrl,
+  source_name: z.string(),
+  provenance_kind: provenanceKind,
+  access_state: z.string(),
+  has_paywall: z.boolean(),
+  published_at: isoDateTime,
+});
+
+/** The day's wire: every item that moved, one machine-written line each, linked to its source. */
+export const streamFile = z.object({
+  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}$/),
+  updated_at: isoDateTime,
+  entries: z.array(
+    z.object({
+      accession_id: z.string().regex(/^[A-Z]{2}·\d{3}·S\d+$/, "expected a wire accession like EC·001·S05"),
+      catalogue_class: classCode,
+      cluster_badge: z.enum(["CONVERGED", "SILENT_PRIMARY", "SIGNAL_DISPATCH"]),
+      region_lens: z.string(),
+      delta_line: z.string().min(1),
+      published_at: isoDateTime,
+      source_count: z.number().int().positive(),
+      lead_link: streamLink,
+      related_links: z.array(streamLink),
+      thread_hook: z.object({ slug: z.string() }).loose().nullable(),
+    }),
+  ),
+});
+export type StreamFile = z.infer<typeof streamFile>;
+export type StreamEntry = StreamFile["entries"][number];
