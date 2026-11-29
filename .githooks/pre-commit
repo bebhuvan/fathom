@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit that contains a secret (API key, token, password). Turned on with:
+#   git config core.hooksPath .githooks
+exec gitleaks git --pre-commit --staged --redact --no-banner
