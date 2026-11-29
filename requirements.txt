@@ -1,0 +1,4 @@
+# Optional packages (core probe_nvidia.py and race_models.py use Python 3 stdlib only)
+nvidia-riva-client>=2.16.0
+pymupdf>=1.24.0
+rapidfuzz>=3.9.0

@@ -1,0 +1,59 @@
+{
+  "description": "Curated Bluesky & Mastodon primary-researcher RSS feeds (all HTTP 200 verified). Strictly ingested as MICROBLOG_RADAR (link & chart convergence radar only; never synthesized as standalone articles).",
+  "accounts": [
+    {
+      "id": "radar-bsky-apricitas",
+      "name": "Joey Politano (Bluesky Radar)",
+      "platform": "bluesky",
+      "region": "global",
+      "beat": "macro-econ",
+      "feed_url": "https://bsky.app/profile/josephpolitano.bsky.social/rss",
+      "site_url": "https://bsky.app/profile/josephpolitano.bsky.social"
+    },
+    {
+      "id": "radar-bsky-jasonfurman",
+      "name": "Jason Furman (Bluesky Radar)",
+      "platform": "bluesky",
+      "region": "global",
+      "beat": "macro-econ",
+      "feed_url": "https://bsky.app/profile/jasonfurman.bsky.social/rss",
+      "site_url": "https://bsky.app/profile/jasonfurman.bsky.social"
+    },
+    {
+      "id": "radar-bsky-adamtooze",
+      "name": "Adam Tooze (Bluesky Radar)",
+      "platform": "bluesky",
+      "region": "global",
+      "beat": "geopolitics",
+      "feed_url": "https://bsky.app/profile/adamtooze.bsky.social/rss",
+      "site_url": "https://bsky.app/profile/adamtooze.bsky.social"
+    },
+    {
+      "id": "radar-bsky-owid",
+      "name": "Our World in Data (Bluesky Radar)",
+      "platform": "bluesky",
+      "region": "global",
+      "beat": "data",
+      "feed_url": "https://bsky.app/profile/ourworldindata.org/rss",
+      "site_url": "https://bsky.app/profile/ourworldindata.org"
+    },
+    {
+      "id": "radar-bsky-simonw",
+      "name": "Simon Willison (Bluesky Radar)",
+      "platform": "bluesky",
+      "region": "global",
+      "beat": "ai-tech",
+      "feed_url": "https://bsky.app/profile/simonwillison.net/rss",
+      "site_url": "https://bsky.app/profile/simonwillison.net"
+    },
+    {
+      "id": "radar-masto-arstechnica",
+      "name": "Ars Technica (Mastodon Tech/Science Radar)",
+      "platform": "mastodon",
+      "region": "global",
+      "beat": "ai-tech",
+      "feed_url": "https://mastodon.social/@arstechnica.rss",
+      "site_url": "https://mastodon.social/@arstechnica"
+    }
+  ]
+}

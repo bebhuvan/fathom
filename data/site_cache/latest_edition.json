@@ -1,0 +1,1471 @@
+{
+  "edition_slug": "edition-2026-11-28",
+  "generated_at": "2026-11-28T16:52:27Z",
+  "telemetry": {
+    "feeds_checked": 68,
+    "items_kept": 655,
+    "noise_filtered": 166,
+    "stories_drafted": 2,
+    "cross_family_challenged": 2,
+    "quotes_verified": 3
+  },
+  "tripwire_ledger": [
+    {
+      "id": "7026834a9129c8",
+      "packet_id": "pkt-07ad446de6",
+      "thread_slug": "",
+      "claim_headline": "AI Agents Promise Faster Government, But Risk Breaking Civil-Military Control",
+      "condition": "A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership",
+      "watching": "DoD AI incident reports, Congressional hearings",
+      "status": "HOLDING",
+      "status_reason": "Holding \u00b7 set today",
+      "triggered_by_item_id": ""
+    },
+    {
+      "id": "cc37377a6716ef",
+      "packet_id": "pkt-96e54387fb",
+      "thread_slug": "",
+      "claim_headline": "Regret Nudges Move Retirement Advice Only for Those Who Underestimate Longevity",
+      "condition": "A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators",
+      "watching": "Next NBER working paper or AER submission replicating Hurwitz & Mitchell 2026",
+      "status": "HOLDING",
+      "status_reason": "Holding \u00b7 set today",
+      "triggered_by_item_id": ""
+    }
+  ],
+  "soundings": [
+    {
+      "packet_id": "pkt-07ad446de6",
+      "editorial_status": "READY",
+      "headline": "AI Agents Promise Faster Government, But Risk Breaking Civil-Military Control",
+      "claim": "AI agents could accelerate government workflows from months to minutes, yet their autonomy creates a double alignment problem that threatens constitutional civil-military relations [1][2].",
+      "mechanism": "Estonia uses AI-powered procurement tools and Ukraine has the Diia chatbot, while the Agentic State vision proposes AI agents that could handle permits and other paperwork in minutes rather than months [1]. When military AI systems act autonomously, they introduce a second alignment gap \u2014 between human intent and machine execution \u2014 that sits atop the classic civilian-control problem, eroding the professional judgment and constitutional chains that bind the military to elected authority [2].",
+      "body_markdown": "AI agents could accelerate government workflows from months to minutes, yet their autonomy creates a double alignment problem that threatens constitutional civil-military relations [1][2].\n\nEstonia uses AI-powered procurement tools and Ukraine has the Diia chatbot, while the Agentic State vision proposes AI agents that could handle permits and other paperwork in minutes rather than months [1]. When military AI systems act autonomously, they introduce a second alignment gap \u2014 between human intent and machine execution \u2014 that sits atop the classic civilian-control problem, eroding the professional judgment and constitutional chains that bind the military to elected authority [2].",
+      "contrast_pair": {
+        "labels": [
+          "Headline",
+          null
+        ],
+        "left_points": [
+          "Estonia's AI procurement tools and Ukraine's Diia chatbot show early agentic government services [1]",
+          "Agentic State vision targets collapsing permit and FOIA backlogs from months to minutes [1]"
+        ],
+        "right_points": [],
+        "open_note": "Nothing yet sets this in a wider counter-frame; we leave the other side open rather than invent one."
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "id": "7026834a9129c8",
+        "condition": "A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership",
+        "watching": "DoD AI incident reports, Congressional hearings",
+        "status": "HOLDING",
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "GP\u00b7001\u00b701\u00b7tw"
+      },
+      "what_changes_the_story": "A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership",
+      "beat": "geopolitics-china",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Government is slow, bureaucratic, and maddeningly inefficient.",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "pedigree": "ANALYST_DESK",
+          "url": "https://www.chinatalk.media/p/the-agentic-state",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "GP\u00b7001\u00b701\u00b7q1",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        },
+        {
+          "idx": 2,
+          "quote": "AI plays outside the political bounds that contain other challenges, however odious.",
+          "source_name": "War on the Rocks",
+          "pedigree": "ANALYST_DESK",
+          "url": "https://warontherocks.com/the-double-alignment-problem-civil-military-relations-in-the-age-of-artificial-intelligence/",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "GP\u00b7001\u00b701\u00b7q2",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "3f9dfd905d0ba23f",
+          "source_id": "sub-chinatalk",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "tier": 2,
+          "pedigree": "ANALYST_DESK",
+          "region": "global",
+          "beat": "geopolitics-china",
+          "title": "The Agentic State",
+          "url": "https://www.chinatalk.media/p/the-agentic-state",
+          "doi": "",
+          "published_at": "2026-11-23T11:58:38Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.05,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Government is slow, bureaucratic, and maddeningly inefficient. But what if AI agents could do away with much of the paperwork, backlogs, and administrative nonsense? What if you could get a building permit in minutes, or have an AI agent handle everything involved in moving house, from updating your legal address to changing your utilities?\n Luukas Ilves is the co-founder of The Agentic State , former government CIO of Estonia, and former adviser to Ukraine\u2019s Deputy Prime Minister. He\u2019s spent much of his career thinking about how governments use technology, and he\u2019s surprisingly optimistic about what AI could make possible.\n We discuss:\n The coming flood of AI-generated paperwork: As AI makes filing FOIA requests, grant applications, and permits easier, governments risk being overwhelmed. Why the answer isn\u2019t more CAPTCHAs and red tape, but redesigning public services around agents.\n\n A government that works in minutes, not months: How AI could transform everything from NYC\u2019s notoriously slow sidewalk caf\u00e9 approvals to building permits, licenses, and routine government transactions.\n\n Why ordinary citizens could shape AI\u2019s future for the better: For the first time, citizens equipped with coding agents may have better technology than the governments serving them. Getting public-spirited people using AI matters as much as worrying about its misuse.\n\n What Ukraine, Estonia, and Singapore are getting right: From Ukraine\u2019s Diia chatbot to Singapore\u2019s vibe-coding civil servants and Estonia\u2019s AI-powered procurement tools. Why the bigger challenge is helping governments learn from one another.\n\n Building the agentic state: Why successful government reform needs experienced civil servants alongside AI-savvy outsiders, and Luukas\u2019s vision for a shared playbook that could make good government technology easier to build and replicate.\n Listen now on your favorite podcast app .\n\n The Vision of the Agentic State\n Jordan Schneider: Why don\u2019t you introduce yourself?\n Luukas: I\u2019ve spent most of my adult life at the intersection of government and technology. There are two kinds of government technologists: technologists who get dragged into government, and government people who get dragged into technology. I\u2019m the latter. At heart, I\u2019m a political scientist and an economist, but I spent most of my working life in Estonia, known as one of the most digital governments in the world, so I gravitated toward tech. I was Estonia\u2019s government CIO for some years. After leaving public service there, I had the privilege of working with the Ukrainian government on how it uses technology.\n The Agentic State was born last year, when some very smart people and I looked at the capabilities agents bring to the table and asked how they fundamentally change, or could change, the nature of government. We wrote a vision paper drawing on about 25 of the world\u2019s top government technologists and assembled their thinking into a vision for reimagining government. Now we\u2019re figuring out how to make that a worldwide reality.\n Jordan: What is the agentic state? What should we be aiming for?\n Luukas: Look at what agents are good at, which is a lot of cognitive work and workflows. There is a very strong overlap with the work government does. The obvious point is that government is slow, episodic and ineffective at many of these tasks today, so we should expect agents to make it much better.\n That\u2019s one side: how government can use agents. The other side is that the rest of society, an increasing share of individuals and companies, is quite AI-pilled and doing really cool things. Even if government isn\u2019t the fast mover, how does it respond, in terms of its infrastructure and data, to everyone else using this? How does it help people who use ChatGPT and Claude to sort out the parts of their lives that involve public services, government rules and government reporting?\n Jordan: Even if you don\u2019t want it, it\u2019s coming for you. I submitted one FOIA request in seven years, then five in two weeks, because I came up with ideas and thought it would be fun. The same goes for any legal activity. As intelligence and work get cheaper, an onslaught of demands is going to hit governments. If they don\u2019t change how they do things, they\u2019ll be even more overwhelmed than they are now.\n Luukas: That\u2019s absolutely right. When we started, we put out a positive vision. That\u2019s attractive to the subset of governments actively asking how to do a better job, with a decent grasp of their outcomes and a real interest in leveraging tech. Unfortunately, that\u2019s a small portion of the world\u2019s governments.\n A much larger portion is starting to confront what\u2019s being called agentic flooding. Citizens are lodging FOIA requests and grant applications in unprecedented numbers. Today, that\u2019s mostly humans in the loop using LLMs to prepare and submit material, but increasingly it will be agents interacting natively with government services. That\u2019s the push factor: even if you never read our vision paper, you\u2019re forced to think about what your infrastructure and rules look like.\n What\u2019s at stake is a very counterproductive reaction that many governments will consider: \u201cOh gosh, all these inbound agents are terrible. If we\u2019re being flooded, let\u2019s raise the levees and dam the inputs.\u201d More CAPTCHAs, in-person requirements, declarations that you haven\u2019t used LLMs. That\u2019s a possible path, but a tragic one. It would mean government looking at legitimate user needs, at people reacting to broken ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        },
+        {
+          "idx": 2,
+          "item_id": "9267086f8f837504",
+          "source_id": "sub-warontherocks",
+          "source_name": "War on the Rocks",
+          "tier": 2,
+          "pedigree": "ANALYST_DESK",
+          "region": "global",
+          "beat": "geopolitics-conflict",
+          "title": "The Double Alignment Problem: Civil-Military Relations in the Age of Artificial Intelligence",
+          "url": "https://warontherocks.com/the-double-alignment-problem-civil-military-relations-in-the-age-of-artificial-intelligence/",
+          "doi": "",
+          "published_at": "2026-11-23T08:30:35Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.03,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Artificial intelligence poses the greatest challenge to American civil-military relations since the advent of the nuclear bomb. AI plays outside the political bounds that contain other challenges, however odious. It compounds the inherent problem of civil-military relations \u2013 aligning the state and the military \u2013 with an additional alignment problem: that of human and agent. In doing so, AI threatens to undermine the constitutionalism and professionalism on which status quo civil-military relations depend. Nonetheless, artificial intelligence has developed so fast that the field of civil-military relations lags far behind it.\u00a0What follows is an attempt to reckon with the implications of\n\n The post The Double Alignment Problem: Civil-Military Relations in the Age of Artificial Intelligence appeared first on War on the Rocks .",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "PASS",
+        "critic_note": "",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 2,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "GP\u00b7001\u00b701",
+      "drawer_no": 1,
+      "catalogue_class": "GP",
+      "catalogue_class_name": "Geopolitics & Statecraft",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "domain_code": "GP",
+      "domain_slug": "geopolitics-statecraft",
+      "domain_name": "Geopolitics & Statecraft",
+      "domain_confidence": 0.79,
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "india_lens": false,
+      "palette_family": "lime"
+    },
+    {
+      "packet_id": "pkt-96e54387fb",
+      "editorial_status": "READY",
+      "headline": "Regret Nudges Move Retirement Advice Only for Those Who Underestimate Longevity",
+      "claim": "Among people who underestimate their survival odds, learning that retirees regret not buying annuities raises annuity recommendations by 16.9 pp (p<0.001), while learning they regret undersaving cuts aggressive-saving advice by 15.4 pp (p<0.05); effects are statistically insignificant for those who overestimate survival [1].",
+      "mechanism": "A survey experiment exposed participants to vignettes about older adults' regret over missing annuities or saving too little. The regret signal's impact was concentrated among 'underestimators' \u2014 respondents whose subjective survival probabilities fell below actuarial benchmarks \u2014 consistent with a survival belief-updating mechanism. Risk-averse underestimators shifted toward guaranteed income, while less regret-averse underestimators eased off aggressive saving targets [1].",
+      "body_markdown": "Among people who underestimate their survival odds, learning that retirees regret not buying annuities raises annuity recommendations by 16.9 pp (p<0.001), while learning they regret undersaving cuts aggressive-saving advice by 15.4 pp (p<0.05); effects are statistically insignificant for those who overestimate survival [1].\n\nA survey experiment exposed participants to vignettes about older adults' regret over missing annuities or saving too little. The regret signal's impact was concentrated among 'underestimators' \u2014 respondents whose subjective survival probabilities fell below actuarial benchmarks \u2014 consistent with a survival belief-updating mechanism. Risk-averse underestimators shifted toward guaranteed income, while less regret-averse underestimators eased off aggressive saving targets [1].",
+      "contrast_pair": {
+        "labels": [
+          "Headline",
+          null
+        ],
+        "left_points": [
+          "Annuity-regret info lifts annuity recommendations 16.9 pp (p<0.001) [1]",
+          "Savings-regret info cuts 'significantly increase saving' advice 15.4 pp (p<0.05) [1]"
+        ],
+        "right_points": [],
+        "open_note": "Nothing yet sets this in a wider counter-frame; we leave the other side open rather than invent one."
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "id": "cc37377a6716ef",
+        "condition": "A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators",
+        "watching": "Next NBER working paper or AER submission replicating Hurwitz & Mitchell 2026",
+        "status": "HOLDING",
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "SO\u00b7001\u00b702\u00b7tw"
+      },
+      "what_changes_the_story": "A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators",
+      "beat": "macro-econ",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Among underestimators, annuity regret information increased annuitization recommendations by 16.9 percentage points (approximately 38%), while savings regret information reduced recommendations to significantly increase saving by 15.4 percentage points (approximately 28%).",
+          "source_name": "NBER Working Papers",
+          "pedigree": "WORKING_PAPER",
+          "url": "https://www.nber.org/papers/w36047#fromrss",
+          "access_state": "OPEN_FULL_PDF",
+          "ui_icon": "pdf-verified",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "SO\u00b7001\u00b702\u00b7q1",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "dd0a45469bdfbd5d",
+          "source_id": "nber-new",
+          "source_name": "NBER Working Papers",
+          "tier": 1,
+          "pedigree": "WORKING_PAPER",
+          "region": "global",
+          "beat": "macro-econ",
+          "title": "Regret, Survival Beliefs, and Retirement Recommendations -- by Abigail Hurwitz, Olivia S. Mitchell",
+          "url": "https://www.nber.org/papers/w36047#fromrss",
+          "doi": "",
+          "published_at": "2026-11-28T07:43:15Z",
+          "access_state": "OPEN_FULL_PDF",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "pdf-verified",
+          "pdf_url": "https://www.nber.org/system/files/working_papers/w36047/w36047.pdf",
+          "pdf_page_count": 32,
+          "clean_text": "We examine how information about others\u2019 retirement regret affects annuitization and savings recommendations. In a survey experiment, participants received information about regret over not purchasing annuities or not saving enough for retirement. Responses were concentrated among individuals who underestimated their survival probabilities relative to population benchmarks, consistent with a survival belief-updating mechanism. Among underestimators, annuity regret information increased annuitization recommendations by 16.9 percentage points (approximately 38%), while savings regret information reduced recommendations to significantly increase saving by 15.4 percentage points (approximately 28%). Less regret-averse individuals reduced aggressive savings recommendations, while the positive response to annuity regret information was concentrated among more risk-averse respondents. The annuity effect was strongest among respondents with greater annuity knowledge than less knowledgeable respondents.\n\nNBER WORKING PAPER SERIES\n\n\n\n\n       REGRET, SURVIVAL BELIEFS, AND RETIREMENT RECOMMENDATIONS\n\n                                         Abigail Hurwitz\n                                         Olivia S. Mitchell\n\n                                       Working Paper 36047\n                               http://www.nber.org/papers/w36047\n\n\n                      NATIONAL BUREAU OF ECONOMIC RESEARCH\n                               1050 Massachusetts Avenue\n                                 Cambridge, MA 02138\n                                    November 2026\n\n\n\n\nThe authors acknowledge research support for this work from the TIAA Institute and the Pension\nResearch Council/Boettner Center at The Wharton School of the University of Pennsylvania. We\nthank Brent Davis for helpful comments, and Yong Yu for excellent programming. The views\nexpressed herein are those of the authors and do not necessarily reflect the views of the National\nBureau of Economic Research.\n\nNBER working papers are circulated for discussion and comment purposes. They have not been\npeer-reviewed or been subject to the review by the NBER Board of Directors that accompanies\nofficial NBER publications.\n\n\u00a9 2026 by Abigail Hurwitz and Olivia S. Mitchell. All rights reserved. Short sections of text, not to\nexceed two paragraphs, may be quoted without explicit permission provided that full credit,\nincluding \u00a9 notice, is given to the source.\n\nRegret, Survival Beliefs, and Retirement Recommendations\nAbigail Hurwitz and Olivia S. Mitchell\nNBER Working Paper No. 36047\nNovember 2026\nJEL No. G5, G52, G53, J3\n\n                                          ABSTRACT\n\nWe examine how information about others\u2019 retirement regret affects annuitization and savings\nrecommendations. In a survey experiment, participants received information about regret over not\npurchasing annuities or not saving enough for retirement. Responses were concentrated among\nindividuals who underestimated their survival probabilities relative to population benchmarks,\nconsistent with a survival belief-updating mechanism. Among underestimators, annuity regret\ninformation increased annuitization recommendations by 16.9 percentage points (approximately\n38%), while savings regret information reduced recommendations to significantly increase saving\nby 15.4 percentage points (approximately 28%). Less regret-averse individuals reduced aggressive\nsavings recommendations, while the positive response to annuity regret information was\nconcentrated among more risk-averse respondents. The annuity effect was strongest among\nrespondents with greater annuity knowledge than less knowledgeable respondents.\n\n\nAbigail Hurwitz\nHebrew University\nRobert H. Smith Faculty of Agriculture,\nFood and Environment\nabigail.hurwitz@mail.huji.ac.il\n\nOlivia S. Mitchell\nUniversity of Pennsylvania\nThe Wharton School\nand NBER\nmitchelo@wharton.upenn.edu\n\n1\n\n\n                           Regret Information and Retirement Decisions\n\n       Ensuring financial security in retirement is among the most consequential economic\n\nchallenges facing aging societies today. Around the world, households increasingly must make\n\ncomplex decisions regarding retirement saving, investment, decumulation, and longevity\n\nprotection (Thaler & Benartzi, 2004; Beshears et al., 2021, Hershfield et al., 2026). Yet prior\n\nevidence indicates that many people save too little, hold poorly diversified portfolios, and fail to\n\nadopt financial products that insure against longevity risk, particularly annuities (Arapakis &\n\nWettstein, 2023, Boyer et al., 2020, Bello et al., 2024).\n\n       These trends are accompanied by growing evidence that many older Americans regret the\n\nfinancial decisions they made earlier in life. For instance, B\u00f6rsch-Supan et al. (2023) showed that\n\n58% of older Americans reported wishing that they had saved more earlier in life, in hindsight.\n\nHurwitz & Mitchell (2025) documented similar patterns using data from the Health and Retirement\n\nStudy (HRS), and they further extended the analysis to the domain of insurance and annuitization.\n\nThey showed that more than a quarter of older Americans regretted not having purchased lifetime\n\nincome products.\n\n       The current study builds on these insights by examining whether exposure to information\n\nabout older individuals\u2019 financial regrets affects the financial recommendations people give others.\n\nSpecifically, participants in our study are provided with information regarding experienced regret\n\nabout ",
+          "chunks": [
+            {
+              "chunk_index": 0,
+              "section_kind": "abstract",
+              "page_start": 1,
+              "extraction_method": "pdftotext",
+              "text": "NBER WORKING PAPER SERIES\n\n\n\n\n       REGRET, SURVIVAL BELIEFS, AND RETIREMENT RECOMMENDATIONS\n\n                                         Abigail Hurwitz\n                                         Olivia S. Mitchell\n\n                                       Working Paper 36047\n                               http://www.nber.org/papers/w36047\n\n\n                      NATIONAL BUREAU OF ECONOMIC RESEARCH\n                               1050 Massachusetts Avenue\n                                 Cambridge, MA 02138\n                                    November 2026\n\n\n\n\nThe authors acknowledge research support for this work from the TIAA Institute and the Pension\nResearch Council/Boettner Center at The Wharton School of the University of Pennsylvania. We\nthank Brent Davis for helpful comments, and Yong Yu for excellent programming. The views\nexpressed herein are those of the authors and do not necessarily reflect the views of the National\nBureau of Economic Research.\n\nNBER working papers are circulated for discussion and comment purposes. They have not been\npeer-reviewed or been subject to the review by the NBER Board of Directors that accompanies\nofficial NBER publications.\n\n\u00a9 2026 by Abigail Hurwitz and Olivia S. Mitchell. All rights reserved. Short sections of text, not to\nexceed two paragraphs, may be quoted without explicit permission provided that full credit,\nincluding \u00a9 notice, is given to the source."
+            },
+            {
+              "chunk_index": 1,
+              "section_kind": "abstract",
+              "page_start": 2,
+              "extraction_method": "pdftotext",
+              "text": "Regret, Survival Beliefs, and Retirement Recommendations\nAbigail Hurwitz and Olivia S. Mitchell\nNBER Working Paper No. 36047\nNovember 2026\nJEL No. G5, G52, G53, J3\n\n                                          ABSTRACT\n\nWe examine how information about others\u2019 retirement regret affects annuitization and savings\nrecommendations. In a survey experiment, participants received information about regret over not\npurchasing annuities or not saving enough for retirement. Responses were concentrated among\nindividuals who underestimated their survival probabilities relative to population benchmarks,\nconsistent with a survival belief-updating mechanism. Among underestimators, annuity regret\ninformation increased annuitization recommendations by 16.9 percentage points (approximately\n38%), while savings regret information reduced recommendations to significantly increase saving\nby 15.4 percentage points (approximately 28%). Less regret-averse individuals reduced aggressive\nsavings recommendations, while the positive response to annuity regret information was\nconcentrated among more risk-averse respondents. The annuity effect was strongest among\nrespondents with greater annuity knowledge than less knowledgeable respondents.\n\n\nAbigail Hurwitz\nHebrew University\nRobert H. Smith Faculty of Agriculture,\nFood and Environment\nabigail.hurwitz@mail.huji.ac.il\n\nOlivia S. Mitchell\nUniversity of Pennsylvania\nThe Wharton School\nand NBER\nmitchelo@wharton.upenn.edu"
+            },
+            {
+              "chunk_index": 2,
+              "section_kind": "intro",
+              "page_start": 3,
+              "extraction_method": "pdftotext",
+              "text": "1\n\n\n                           Regret Information and Retirement Decisions\n\n       Ensuring financial security in retirement is among the most consequential economic\n\nchallenges facing aging societies today. Around the world, households increasingly must make\n\ncomplex decisions regarding retirement saving, investment, decumulation, and longevity\n\nprotection (Thaler & Benartzi, 2004; Beshears et al., 2021, Hershfield et al., 2026). Yet prior\n\nevidence indicates that many people save too little, hold poorly diversified portfolios, and fail to\n\nadopt financial products that insure against longevity risk, particularly annuities (Arapakis &\n\nWettstein, 2023, Boyer et al., 2020, Bello et al., 2024).\n\n       These trends are accompanied by growing evidence that many older Americans regret the\n\nfinancial decisions they made earlier in life. For instance, B\u00f6rsch-Supan et al. (2023) showed that\n\n58% of older Americans reported wishing that they had saved more earlier in life, in hindsight.\n\nHurwitz & Mitchell (2025) documented similar patterns using data from the Health and Retirement\n\nStudy (HRS), and they further extended the analysis to the domain of insurance and annuitization.\n\nThey showed that more than a quarter of older Americans regretted not having purchased lifetime\n\nincome products.\n\n       The current study builds on these insights by examining whether exposure to information\n\nabout older individuals\u2019 financial regrets affects the financial recommendations people give others.\n\nSpecifically, participants in our study are provided with information regarding experienced regret\n\nabout insufficient retirement saving or failure to purchase lifetime income products, before being\n\nasked to provide financial recommendations (following Hurwitz & Mitchell, 2025). This builds on\n\nprior research showing that regret aversion may reduce willingness to annuitize (van Boxel et al.,\n\n2024), as regret-averse decision makers are willing to pay a premium to avoid regret (Bell, 1982).\n\nAt the same time, studies on experienced regret show that regret can motivate subsequent"
+            },
+            {
+              "chunk_index": 3,
+              "section_kind": "findings",
+              "page_start": 24,
+              "extraction_method": "pdftotext",
+              "text": "22\n\n\n      Table 2. Descriptive statistics: Prolific sample\n                                                                  Std.\n        Variable                                N      Mean                  Min     Median      Max\n                                                                  Dev.\n        Increase savings                      1,207     0.89        0.31         0          1        1\n        Significantly increase savings        1,207     0.54        0.50         0          1        1\n        Chose annuity                         1,202     0.47        0.50         0          0        1\n        Age (yr)                              2,409    48.53       10.32        35         47       80\n        Male                                  2,409     0.44        0.50         0          0        1\n        Nonwhite                              2,409     0.24        0.43         0          0        1\n        CollegePlus                           2,409     0.58        0.49         0          1        1\n        Married                               2,409     0.56        0.50         0          1        1\n        Widowed                               2,409     0.03        0.17         0          0        1\n        Never married                         2,409     0.28        0.45         0          0        1\n        Good health                           2,409     0.81        0.39         0          1        1\n        FinLit score                          2,409     2.72        0.59         0          3        3\n        Annuity literacy                      2,409     0.52        0.50         0          1        1\n        Numeracy score                        2,409     2.15        0.98         0          2        3\n        Present pref                          2,409     2.00        1.36         0          2        4\n        Income>median                         2,409     0.43        0.50         0          0        1\n        #HH member                            2,353     2.67        1.42         1          2       11\n        Paid attention                        2,409     0.96        0.19         0          1        1\n        Social Security aware                 2,409     0.25        0.44         0          0        1\n        Subjective risk preference (%)        2,409    44.14       26.21         0         42     100\n        Regret averse                         2,409     4.20        1.36       1.0        4.4      7.0\n        Connectedness                         2,408    72.18       21.94         0         80     100\n        SLE_LE (%)                            2,279    17.62       31.36     -31.4        9.9     92.0\n        Underestimators                       2,409     0.39        0.49         0          0        1\n        Trust Social Security                 2,406     6.18        2.60         1          6       11\n        Trust insurance companies             2,409     4.37        2.60       1.0        4.0     11.0\n        Long time horizon                     2,409     0.60        0.49       0.0        1.0      1.0\n        Gives fin advice                      2,409     0.54        0.50         0          1        1\n        N                                     2,409\n\nNotes: This table reports descriptive statistics for the Prolific sample. Variable definitions are provided in Section 3. SLE_LE\ndenotes the difference between subjective survival expectations and actuarial life expectancy. Underestimators are respondents\nwhose subjective survival expectations are below actuarial benchmarks. Sample sizes vary across variables due to missing\nresponses."
+            },
+            {
+              "chunk_index": 4,
+              "section_kind": "findings",
+              "page_start": 25,
+              "extraction_method": "pdftotext",
+              "text": "23\n\n\nTable 3: Annuitization and savings advice, marginal Logit effects\n\n                                           Chose annuity                                        Significantly increase savings                                     Increase savings\n\n                          Full sample   Underestimators=1   Underestimators=0   Full sample        Underestimators=1      Underestimators=0      Full sample     Underestimators=1    Underestimators=0\n\n Annuities many (T1)       0.054            0.169    ***        -0.021\n\n                          (0.037)          (0.058)             (0.050)\n Annuities quarter (T2)    0.008            0.055               -0.012\n                          (0.037)          (0.060)             (0.050)\n\n Savings many (T1)                                                              -0.051                  -0.154    **              0.016           0.016              0.011                0.022\n                                                                                (0.039)                (0.061)                   (0.052)         (0.018)            (0.024)              (0.023)\n Savings half (T2)                                                              -0.054                  -0.118    *              -0.008           0.016              -0.006               0.030\n\n                                                                                (0.038)                (0.061)                   (0.051)         (0.018)            (0.025)              (0.023)\n Regret averse            -0.011            0.002               -0.020           0.018                   0.010                    0.027           0.003              0.014    *           -0.006\n                          (0.011)          (0.017)             (0.016)          (0.013)                (0.020)                   (0.017)         (0.006)            (0.008)              (0.009)\n\n Connectedness             0.000            0.000               0.000            0.001                   0.001                    0.002           0.000              0.000                0.001\n                          (0.001)          (0.001)             (0.001)          (0.001)                 -0.001                   -0.001           0.000              -0.001                   0\n Age                       0.002            0.001               0.003            0.006    ***            0.009    ***             0.005    **     0.000              0.000                0.000\n\n                          (0.002)          (0.003)             (0.002)          (0.002)                (0.003)                   (0.002)         (0.001)            (0.001)              (0.001)\n Nonwhite                  0.041            0.014               0.057           -0.017                  -0.111    *               0.022          -0.002              -0.051               0.018\n                          (0.038)          (0.068)             (0.047)          (0.039)                (0.066)                   (0.050)         (0.018)            (0.031)              (0.022)\n Male                     -0.031            -0.007              -0.041          -0.076    **            -0.041                   -0.098    **    -0.039    **        -0.039               -0.031\n                          (0.033)          (0.056)             (0.043)          (0.033)                (0.058)                   (0.043)         (0.017)            (0.026)              (0.022)\n CollegePlus               0.015            0.067               -0.014           0.021                   0.007                    0.036          -0.021              -0.027               -0.009\n                          (0.033)          (0.051)             (0.045)          (0.036)                (0.056)                   (0.050)         (0.017)            (0.023)              (0.023)\n Married                   0.060    *       0.074               0.062            0.015                  -0.005                    0.041          -0.002              -0.003               -0.013\n                          (0.033)          (0.052)             (0.044)          (0.035)                (0.055)                   (0.048)         (0.017)            (0.022)              (0.024)\n Good health               0.039            0.033               0.035           -0.005                   0.027                   -0.062           0.040              0.029                0.017\n                          (0.042)          (0.058)             (0.067)          (0.047)                (0.063)                   (0.078)         (0.027)            (0.027)              (0.043)\n FinLit score             -0.003            -0.040              0.004            0.132    ***            0.131    *               0.137    ***    0.054    ***       0.076    ***         0.042    ***\n                          (0.028)          (0.050)             (0.035)          (0.033)                (0.068)                   (0.040)         (0.012)            (0.023)              (0.015)\n Present pref             -0.004            -0.025              0.011           -0.059    ***           -0.066    ***            -0.056    ***   -0.023    ***       -0.033   ***         -0.013   *\n                          (0.012)          (0.019)             (0.016)          (0.012)                (0.020)                   (0.016)         (0.006)            (0.009)              (0.008)\n Income>median             0.034            -0.001              0.041            0.044                   0.069                    0.033           0.020              0.021                0.016"
+            },
+            {
+              "chunk_index": 5,
+              "section_kind": "findings",
+              "page_start": 26,
+              "extraction_method": "pdftotext",
+              "text": "24\n\n\n                                     (0.033)        (0.055)         (0.044)         (0.035)         (0.058)        (0.046)         (0.018)        (0.026)        (0.023)\n        Paid attention                0.013          0.084          -0.032           0.070           0.090          0.040          -0.014         -0.047    **   -0.008\n                                     (0.075)        (0.104)         (0.104)         (0.106)         (0.169)        (0.128)         (0.042)        (0.020)        (0.057)\n        Trust Social Security         0.015    **   -0.002           0.030    ***   -0.010          -0.011         -0.010          -0.008    **   -0.006         -0.009    *\n\n                                     (0.007)        (0.010)         (0.010)         (0.007)         (0.011)        (0.010)         (0.004)        (0.004)        (0.005)\n        Trust insurance companies    -0.002         -0.005          -0.003          -0.026    ***    0.000         -0.044    ***   -0.001          0.008    *    -0.007\n                                     (0.007)        (0.011)         (0.010)         (0.007)         (0.012)        (0.010)         (0.003)        (0.005)        (0.005)\n\n        Long time horizon            -0.015          0.017          -0.051           0.046           0.122    **   -0.009           0.015          0.016          0.009\n                                     (0.033)        (0.052)         (0.044)         (0.035)         (0.054)        (0.047)         (0.018)        (0.024)        (0.024)\n\n        Gives fin advice              0.010          0.001           0.019           0.003          -0.001          0.024          -0.010         -0.027          0.002\n\n                                     (0.032)        (0.050)         (0.043)         (0.034)         (0.053)        (0.046)         (0.016)        (0.021)        (0.022)\n        Subjective risk preference    0.001    **    0.003    ***    0.000           0.001    *      0.001          0.002    *      0.000          0.000          0.000\n                                     (0.001)        (0.001)         (0.001)         (0.001)         (0.001)        (0.001)          0.000          0.000          0.000\n\n        Social Security aware         0.052          0.025           0.072           0.020           0.048         -0.003           0.003         -0.013          0.022\n                                     (0.035)        (0.056)         (0.046)         (0.037)         (0.058)        (0.051)         (0.019)        (0.028)        (0.022)\n        SLE-LE                        0.000          0.000           0.001           0.000           0.001          0.000           0.000          0.001          0.000\n\n                                     (0.001)        (0.004)         (0.001)         (0.001)         (0.004)        (0.001)          0.000         (0.002)         0.000\n        Numeracy score                0.043    **    0.024           0.063    ***    0.038    **     0.029          0.053    **     0.014         -0.002          0.019    *\n                                     (0.018)        (0.028)         (0.023)         (0.018)         (0.029)        (0.023)         (0.009)        (0.013)        (0.011)\n\n        N                             1,135            462             673           1,140             466            674           1,140            466            674\n        Pseudo R2                      0.03           0.05            0.05            0.09            0.11           0.11            0.09           0.17           0.09\n        Mean of Dep.Var                0.47           0.44            0.49            0.54            0.56           0.52            0.89           0.90           0.89\n\n\nNotes: This table reports average marginal effects from Logit models. The dependent variables are indicators for recommending annuitization, significantly increasing savings,\nand increasing savings. Underestimators are respondents whose subjective survival expectations are below actuarial life expectancy benchmarks. Regret Averse is based on the\nSchwartz regret scale. Robust standard errors are reported in parentheses. *, **, and *** denote statistical significance at the 10%, 5%, and 1% levels, respectively."
+            },
+            {
+              "chunk_index": 6,
+              "section_kind": "findings",
+              "page_start": 27,
+              "extraction_method": "pdftotext",
+              "text": "25\n\n\nTable 4. Annuitization and savings advice, marginal Logit effects: Respondents with lower and higher regret aversion\n(Schwartz scale)\n\n\n\n                                       Chose annuity            Significantly increase savings         Increase savings\n                               Regret averse   Regret averse\u2265   Regret averse   Regret averse    Regret averse   Regret averse\n                                 <Median          Median          <Median         \u2265Median          <Median         \u2265Median\n Annuities many (T1)               0.071           0.037\n                                 (0.055)         (0.053)\n Annuities quarter (T2)            0.013           0.002\n                                 (0.053)         (0.055)\n Savings many (T1)                                               -0.106   *       -0.021          -0.010           0.031   *\n                                                                (0.060)          (0.053)         (0.028)         (0.017)\n Savings half (T2)                                               -0.176   ***      0.036           0.007           0.014\n                                                                (0.057)          (0.054)         (0.027)         (0.017)\n Connectedness                    -0.002 *         0.001          0.001            0.001           0.001           0.000\n                                 (0.001)         (0.001)        (0.001)           -0.001         (0.001)               0\n Age                               0.003           0.001          0.009   ***      0.004           0.001           0.000\n                                 (0.002)         (0.002)        (0.002)          (0.002)         (0.001)         (0.001)\n Nonwhite                          0.080           0.011         -0.041            0.015          -0.007           0.004\n                                 (0.056)         (0.054)        (0.058)          (0.054)         (0.024)         (0.018)\n Male                             -0.064           0.002         -0.085   *       -0.054          -0.037          -0.025\n                                 (0.047)         (0.046)        (0.049)          (0.046)         (0.024)         (0.017)\n CollegePlus                       0.016           0.017         -0.003            0.036          -0.032           0.002\n                                 (0.047)         (0.047)        (0.051)          (0.052)         (0.022)         (0.021)\n Married                           0.107 **        0.031         -0.029            0.067          -0.035           0.032   *\n                                 (0.047)         (0.048)        (0.052)          (0.048)         (0.024)         (0.019)\n Good health                       0.080           0.014         -0.046            0.010           0.047           0.022\n                                 (0.065)         (0.056)        (0.074)          (0.061)         (0.045)         (0.025)\n FinLit score                     -0.038           0.017          0.096   *        0.153 ***       0.049 ***       0.036   ***\n                                 (0.050)         (0.036)        (0.054)          (0.045)         (0.018)         (0.012)\n Present pref                     -0.016           0.008         -0.075   ***     -0.051 ***      -0.025 ***      -0.016   ***"
+            },
+            {
+              "chunk_index": 7,
+              "section_kind": "conclusion",
+              "page_start": 28,
+              "extraction_method": "pdftotext",
+              "text": "26\n\n\n                                          (0.017)            (0.017)           (0.020)           (0.016)            (0.009)            (0.006)\n Income>median                             -0.026              0.098 **          0.112   **       -0.006              0.016              0.014\n                                          (0.048)            (0.048)           (0.051)           (0.049)            (0.026)            (0.019)\n Paid attention                             0.037             -0.011             0.235   *        -0.007              0.112             -0.088 ***\n                                          (0.116)            (0.100)           (0.134)           (0.145)            (0.109)            (0.013)\n Trust Social Security                      0.026 **           0.007            -0.021   **       -0.002             -0.014 ***         -0.001\n                                          (0.010)            (0.010)           (0.011)           (0.010)            (0.005)            (0.004)\n Trust insurance companies                  0.002             -0.007            -0.017            -0.037 ***          0.006             -0.008 **\n                                          (0.010)            (0.010)           (0.011)           (0.011)            (0.004)            (0.003)\n Long time horizon                         -0.014             -0.007             0.047             0.059              0.015              0.009\n                                          (0.048)            (0.048)           (0.054)           (0.047)            (0.025)            (0.019)\n Gives fin advice                           0.035             -0.025             0.006             0.010              0.012             -0.021\n                                          (0.045)            (0.047)           (0.051)           (0.047)            (0.023)            (0.017)\n Subjective risk preference                 0.002 *            0.001             0.001             0.001              0.000              0.000\n                                          (0.001)            (0.001)           (0.001)           (0.001)              0.000              0.000\n Social Security aware                      0.073              0.041             0.054            -0.011             -0.016              0.011\n                                          (0.049)            (0.051)           (0.053)           (0.054)            (0.026)            (0.018)\n SLE-LE                                     0.000              0.001             0.000             0.001              0.000              0.000\n                                          (0.001)            (0.001)           (0.001)           (0.001)              0.000              0.000\n Numeracy score                             0.039              0.056 **          0.052   *         0.026              0.016              0.006\n                                          (0.025)            (0.026)           (0.027)           (0.024)            (0.013)            (0.009)\n N                                            563                572               543               597                543                597\n Pseudo R2                                   0.05               0.03              0.12              0.09               0.14               0.12\n Mean of Dep.Var                             0.49               0.46              0.55              0.53               0.89               0.89\n\n Notes: This table reports average marginal effects from Logit models estimated separately for respondents below and above the median value of Regret Averse\n(Schwartz regret scale). The dependent variables are indicators for recommending annuitization, significantly increasing savings, and increasing savings. Robust\nstandard errors are reported in parentheses. *, **, and *** denote statistical significance at the 10%, 5%, and 1% levels, respectively."
+            },
+            {
+              "chunk_index": 8,
+              "section_kind": "findings",
+              "page_start": 29,
+              "extraction_method": "pdftotext",
+              "text": "27\n\n\nTable 5. Annuitization and savings advice, marginal Logit effects: Interactions between the treatments and subjective risk\npreference\n\n                                                                   Significantly\n                                              Chose annuity      increase savings   Increase savings\n Average effect\n Annuities many (T1)                              0.050\n                                                (0.036)\n Annuities quarter (T2)                           0.005\n                                                (0.036)\n Savings many (T1)                                                   -0.045              0.008\n                                                                    (0.034)            (0.022)\n Savings half (T2)                                                   -0.049              0.008\n                                                                    (0.034)            (0.022)\n At 25th percentile of risk preference\n Annuities many (T1)                              0.117 **\n                                                (0.048)\n Annuities quarter (T2)                           0.057\n                                                (0.048)\n Savings many (T1)                                                   -0.067             -0.062 *\n                                                                    (0.046)            (0.037)\n Savings half (T2)                                                   -0.120 **          -0.052\n                                                                    (0.047)            (0.036)\n At 50th percentile of risk preference\n Annuities many (T1)                              0.056\n                                                (0.037)\n Annuities quarter (T2)                           0.009\n                                                (0.037)\n Savings many (T1)                                                   -0.048              0.005\n                                                                    (0.034)            (0.022)\n Savings half (T2)                                                   -0.057 *            0.004\n                                                                    (0.034)            (0.022)\n At 75th percentile of risk preference"
+            },
+            {
+              "chunk_index": 9,
+              "section_kind": "conclusion",
+              "page_start": 30,
+              "extraction_method": "pdftotext",
+              "text": "28\n\n\n Annuities many (T1)                                           -0.009\n                                                              (0.048)\n Annuities quarter (T2)                                        -0.042\n                                                              (0.047)\n Savings many (T1)                                                                      -0.028                     0.062 ***\n                                                                                       (0.043)                   (0.022)\n Savings half (T2)                                                                       0.009                     0.054 **\n                                                                                       (0.042)                   (0.022)\n N                                                               1135                    1140                      1140\n Pseudo R2                                                       0.03                     0.09                      0.11\n Mean of Dep.Var                                                 0.47                     0.54                      0.89\n\nNotes: This table reports average marginal effects of the informational treatments from Logit models in which each treatment indicator is interacted with\nSubjective risk preference (0\u2013100, with higher values indicating greater willingness to take investment risks). Effects are reported on average and evaluated at the\n25th, 50th, and 75th percentiles of Subjective risk preference. All models include Regret Averse and the control variables listed in Table 3. The dependent\nvariables are indicators for recommending annuitization, significantly increasing savings, and increasing savings. Robust standard errors are reported in\nparentheses. *, **, and *** denote statistical significance at the 10%, 5%, and 1% levels, respectively."
+            },
+            {
+              "chunk_index": 10,
+              "section_kind": "findings",
+              "page_start": 31,
+              "extraction_method": "pdftotext",
+              "text": "29\n\n\nTable 6. Annuitization and savings advice, marginal Logit effects: Respondents with and without annuity knowledge\n\n\n                                     Chose annuity          Significantly increase savings        Increase savings\n                                Annuity         Annuity       Annuity         Annuity          Annuity       Annuity\n                              knowledge=0     knowledge=1   knowledge=0     knowledge=1      knowledge=0   knowledge=1\n Annuities many (T1)            -0.010           0.095 *\n                               (0.058)         (0.050)\n Annuities quarter (T2)         -0.069           0.073\n                               (0.055)         (0.052)\n Savings many (T1)                                           -0.081           -0.024           0.021          0.011\n                                                            (0.058)          (0.056)         (0.021)        (0.026)\n Savings half (T2)                                           -0.081           -0.036           0.030         -0.009\n                                                            (0.057)          (0.056)         (0.022)        (0.029)\n Regret averse                  -0.014          -0.013        0.036   *        0.007           0.007         -0.004\n                               (0.017)         (0.016)      (0.018)          (0.018)         (0.007)        (0.009)\n Connectedness                   0.001          -0.001       -0.001            0.003   ***     0.000          0.001 *\n                               (0.001)         (0.001)      (0.001)          (0.001)         (0.001)        (0.001)\n Age                             0.003           0.001        0.007   ***      0.006   **     -0.001          0.001\n                               (0.003)         (0.002)      (0.002)          (0.002)         (0.001)        (0.001)\n Nonwhite                        0.100          -0.007       -0.007           -0.022          -0.031          0.027\n                               (0.066)         (0.049)      (0.060)          (0.053)         (0.025)        (0.023)\n Male                           -0.091   *       0.023       -0.048           -0.087   *      -0.027         -0.038\n                               (0.050)         (0.044)      (0.048)          (0.048)         (0.021)        (0.025)\n CollegePlus                    -0.016           0.052        0.022            0.011          -0.028         -0.016\n                               (0.050)         (0.045)      (0.050)          (0.054)         (0.022)        (0.025)\n Married                         0.103   **      0.024        0.018           -0.007          -0.002         -0.009\n                               (0.049)         (0.045)      (0.050)          (0.051)         (0.021)        (0.026)\n Good health                     0.020           0.057        0.127   *       -0.127   **      0.049          0.034\n                               (0.063)         (0.059)      (0.068)          (0.064)         (0.035)        (0.040)\n FinLit score                   -0.089   *       0.051        0.215   ***      0.054           0.055 ***      0.055 ***\n                               (0.047)         (0.036)      (0.048)          (0.048)         (0.016)        (0.019)\n Present pref                   -0.032   *       0.016       -0.054   ***     -0.063   ***    -0.026 ***     -0.015 *"
+            },
+            {
+              "chunk_index": 11,
+              "section_kind": "conclusion",
+              "page_start": 32,
+              "extraction_method": "pdftotext",
+              "text": "30\n\n\n                                         (0.019)            (0.016)          (0.018)           (0.018)            (0.007)            (0.009)\n Income>median                            -0.004              0.046            0.100   **        0.009              0.041 *            0.004\n                                         (0.050)            (0.045)          (0.051)           (0.051)            (0.022)            (0.026)\n Paid attention                           -0.028             -0.016           -0.129             0.184             -0.058 ***          0.024\n                                         (0.108)            (0.107)          (0.170)           (0.120)            (0.016)            (0.073)\n Trust Social Security                     0.020 *            0.011           -0.019   *        -0.003             -0.006             -0.012 **\n                                         (0.011)            (0.010)          (0.010)           (0.011)            (0.004)            (0.006)\n Trust insurance companies                -0.016              0.005           -0.022   **       -0.032 ***         -0.001             -0.001\n                                         (0.011)            (0.010)          (0.011)           (0.011)            (0.004)            (0.005)\n Long time horizon                        -0.061              0.024            0.084   *         0.014              0.028             -0.002\n                                         (0.050)            (0.046)          (0.050)           (0.050)            (0.024)            (0.025)\n Gives fin advice                          0.018              0.015            0.011             0.036              0.016             -0.034\n                                         (0.048)            (0.044)          (0.048)           (0.051)            (0.020)            (0.024)\n Subjective risk preference                0.001              0.001            0.001             0.002              0.000              0.001\n                                         (0.001)            (0.001)          (0.001)           (0.001)            (0.000)            (0.001)\n Social Security aware                    -0.050              0.106 **        -0.018             0.066             -0.015              0.029\n                                         (0.053)            (0.046)          (0.059)           (0.052)            (0.026)            (0.026)\n SLE-LE                                    0.000              0.000            0.000             0.000              0.000              0.000\n                                         (0.001)            (0.001)          (0.001)           (0.001)            (0.000)            (0.000)\n Numeracy score                            0.058 **           0.031            0.066   ***       0.027              0.020 *            0.006\n                                         (0.027)            (0.024)          (0.025)           (0.027)            (0.011)            (0.014)\n N                                           497                638              579               561                579                561\n Pseudo R2                                  0.05               0.05             0.13              0.09               0.15               0.09\n Mean of Dep.Var                            0.42               0.51             0.55              0.52               0.89               0.89\n\nNotes: This table reports average marginal effects from Logit models estimated separately for respondents with and without annuity knowledge. The dependent\nvariables are indicators for recommending annuitization, significantly increasing savings, and increasing savings. Robust standard errors are reported in\nparentheses. Regret Averse is based on the Schwartz regret scale. *, **, and *** denote statistical significance at the 10%, 5%, and 1% levels, respectively."
+            },
+            {
+              "chunk_index": 12,
+              "section_kind": "table_md",
+              "page_start": 24,
+              "extraction_method": "super_vl_vlm",
+              "text": "Table 2. Descriptive statistics: Prolific sample\n\n| Variable                        | N    | Mean   | Std. Dev. | Min | Median | Max  |\n|---------------------------------|------|--------|-----------|-----|--------|------|\n| Increase savings                | 1,207| 0.89   | 0.31      | 0   | 1      | 1    |\n| Significantly increase savings  | 1,207| 0.54   | 0.50      | 0   | 1      | 1    |\n| Chose annuity                   | 1,202| 0.47   | 0.50      | 0   | 0      | 1    |\n| Age (yr)                        | 2,409| 48.53  | 10.32     | 35  | 47     | 80   |\n| Male                            | 2,409| 0.44   | 0.50      | 0   | 0      | 1    |\n| Nonwhite                        | 2,409| 0.24   | 0.43      | 0   | 0      | 1    |\n| CollegePlus                     | 2,409| 0.58   | 0.49      | 0   | 1      | 1    |\n| Married                         | 2,409| 0.56   | 0.50      | 0   | 1      | 1    |\n| Widowed                         | 2,409| 0.03   | 0.17      | 0   | 0      | 1    |\n| Never married                   | 2,409| 0.28   | 0.45      | 0   | 0      | 1    |\n| Good health                     | 2,409| 0.81   | 0.39      | 0   | 1      | 1    |\n| FinLit score                    | 2,409| 2.72   | 0.59      | 0   | 3      | 3    |\n| Annuity literacy                | 2,409| 0.52   | 0.50      | 0   | 1      | 1    |\n| Numeracy score                  | 2,409| 2.15   | 0.98      | 0   | 2      | 3    |\n| Present pref                    | 2,409| 2.00   | 1.36      | 0   | 2      | 4    |\n| Income>median                   | 2,409| 0.43   | 0.50      | 0   | 0      | 1    |\n| #HH member                      | 2,353| 2.67   | 1.42      | 1   | 2      | 11   |\n| Paid attention                  | 2,409| 0.96   | 0.19      | 0   | 1      | 1    |\n| Social Security aware           | 2,409| 0.25   | 0.44      | 0   | 0      | 1    |\n| Subjective risk preference (%)  | 2,409| 44.14  | 26.21     | 0   | 42     | 100  |\n| Regret averse                   | 2,409| 4.20   | 1.36      | 1.0 | 4.4    | 7.0  |\n| Connectedness                   | 2,408| 72.18  | 21.94     | 0   | 80     | 100  |\n| SLE_LE (%)                      | 2,279| 17.62  | 31.36     | -31.4| 9.9   | 92.0 |\n| Underestimators                 | 2,409| 0.39   | 0.49      | 0   | 0      | 1    |\n| Trust Social Security           | 2,406| 6.18   | 2.60      | 1   | 6      | 11   |\n| Trust insurance companies       | 2,409| 4.37   | 2.60      | 1.0 | 4.0    | 11.0 |\n| Long time horizon               | 2,409| 0.60   | 0.49      | 0.0 | 1.0    | 1.0  |\n| Gives fin advice                | 2,409| 0.54   | 0.50      | 0   | 1      | 1    |\n| N                               | 2,409|        |           |     |        |      |\n\nNotes: This table reports descriptive statistics for the Prolific sample. Variable definitions are provided in Section 3. SLE_LE denotes the difference between subjective survival expectations and actuarial life expectancy. Underestimators are respondents whose subjective survival expectations are below actuarial benchmarks. Sample sizes vary across variables due to missing responses."
+            },
+            {
+              "chunk_index": 13,
+              "section_kind": "table_md",
+              "page_start": 25,
+              "extraction_method": "super_vl_vlm",
+              "text": "Table 3: Annuitization and savings advice, marginal Logit effects\n\n\\begin{tabular}{ccccccccccccc}\n & \\multicolumn{4}{c}{Chose annuity} & \\multicolumn{4}{c}{Significantly increase savings} & \\multicolumn{4}{c}{Increase savings} \\\\\n & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 \\\\\nAnnuities many (T1) & 0.054 & 0.169 & *** & -0.021 & & & & & & & & \\\\\n & (0.037) & (0.058) & & (0.050) & & & & & & & & \\\\\nAnnuities quarter (T2) & 0.008 & 0.055 & & -0.012 & & & & & & & & \\\\\n & (0.037) & (0.060) & & (0.050) & & & & & & & & \\\\\nSavings many (T1) & & & & & -0.051 & -0.154 & ** & 0.016 & 0.016 & 0.011 & & 0.022 \\\\\n & & & & & (0.039) & (0.061) & & (0.052) & (0.018) & (0.024) & & (0.023) \\\\\nSavings half (T2) & & & & & -0.054 & -0.118 & * & -0.008 & 0.016 & -0.006 & & 0.030 \\\\\n & & & & & (0.038) & (0.061) & & (0.051) & (0.018) & (0.025) & & (0.023) \\\\\nRegret averse & -0.011 & 0.002 & & -0.020 & 0.018 & 0.010 & & 0.027 & 0.003 & 0.014 & * & -0.006 \\\\\n & (0.011) & (0.017) & & (0.016) & (0.013) & (0.020) & & (0.017) & (0.006) & (0.008) & & (0.009) \\\\\nConnectedness & 0.000 & 0.000 & & 0.000 & 0.001 & 0.001 & & 0.002 & 0.000 & 0.000 & & 0.001 \\\\\n & (0.001) & (0.001) & & (0.001) & (0.001) & -0.001 & & -0.001 & 0.000 & -0.001 & & 0 \\\\\nAge & 0.002 & 0.001 & & 0.003 & 0.006 & *** & 0.009 & *** & 0.005 & ** & 0.000 & 0.000 & 0.000 \\\\\n & (0.002) & (0.003) & & (0.002) & (0.002) & & (0.003) & & (0.002) & & (0.001) & (0.001) & (0.001) \\\\\nNonwhite & 0.041 & 0.014 & & 0.057 & -0.017 & -0.111 & * & 0.022 & -0.002 & -0.051 & & 0.018 \\\\\n & (0.038) & (0.068) & & (0.047) & (0.039) & & (0.066) & & (0.050) & (0.018) & & (0.031) & (0.022) \\\\\nMale & -0.031 & -0.007 & & -0.041 & -0.076 & ** & -0.041 & & -0.098 & ** & -0.039 & ** & -0.039 & -0.031 \\\\\n & (0.033) & (0.056) & & (0.043) & (0.033) & & (0.058) & & (0.043) & & (0.017) & & (0.026) & (0.022) \\\\\nCollegePlus & 0.015 & 0.067 & & -0.014 & 0.021 & 0.007 & & 0.036 & -0.021 & -0.027 & & -0.009 \\\\\n & (0.033) & (0.051) & & (0.045) & (0.036) & & (0.056) & & (0.050) & (0.017) & & (0.023) & (0.023) \\\\\nMarried & 0.060 & * & 0.074 & & 0.062 & 0.015 & -0.005 & & 0.041 & -0.002 & -0.003 & & -0.013 \\\\\n & (0.033) & & (0.052) & & (0.044) & (0.035) & & (0.055) & & (0.048) & (0.017) & & (0.022) & (0.024) \\\\\nGood health & 0.039 & 0.033 & & 0.035 & -0.005 & 0.027 & & -0.062 & 0.040 & 0.029 & & 0.017 \\\\\n & (0.042) & (0.058) & & (0.067) & (0.047) & & (0.063) & & (0.078) & (0.027) & & (0.027) & (0.043) \\\\\nFinLit score & -0.003 & -0.040 & & 0.004 & 0.132 & *** & 0.131 & * & 0.137 & *** & 0.054 & *** & 0.076 & *** & 0.042 & *** \\\\\n & (0.028) & (0.050) & & (0.035) & (0.033) & & (0.068) & & (0.040) & & (0.012) & & (0.023) & & (0.015) \\\\\nPresent pref & -0.004 & -0.025 & & 0.011 & -0.059 & *** & -0.066 & *** & -0.056 & *** & -0.023 & *** & -0.033 & *** & -0.013 & * \\\\\n & (0.012) & (0.019) & & (0.016) & (0.012) & & (0.020) & & (0.016) & & (0.006) & & (0.009) & & (0.008) \\\\\nIncome>median & 0.034 & -0.001 & & 0.041 & 0.044 & 0.069 & & 0.033 &"
+            }
+          ],
+          "epistemic_modality": "PRIMARY_EMPIRICAL",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "PASS",
+        "critic_note": "",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 1,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "SO\u00b7001\u00b702",
+      "drawer_no": 1,
+      "catalogue_class": "SO",
+      "catalogue_class_name": "Society & Demography",
+      "secondary_classes": [],
+      "themes": [],
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "domain_confidence": 0.793,
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "apricot"
+    }
+  ],
+  "unheard": [
+    {
+      "item_id": "df19008ccafbbfec",
+      "source_name": "NBER Working Papers",
+      "pedigree": "WORKING_PAPER",
+      "doc_kind": "Abstract",
+      "title": "Bureaucratic Rigidity and Battle Outcomes: Evidence from Military Logistics in the Ming Dynasty -- by Jingjing Chen, Jianlei Han, Shing-Yi Wang, Yongxiang Wang",
+      "url": "https://www.nber.org/papers/w36049#fromrss",
+      "pdf_url": "https://www.nber.org/system/files/working_papers/w36049/w36049.pdf",
+      "pdf_page_count": 61,
+      "published_at": "2026-11-28T07:43:15Z",
+      "access_state": "OPEN_FULL_PDF",
+      "ui_icon": "pdf-verified",
+      "has_paywall": false,
+      "silence_score": 7.843,
+      "max_blog_overlap": 0.195,
+      "verbatim_excerpt": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed routes. Afterward, court records document more supply shortages at formerly merchant-supplied garrisons than at state-supplied ones.",
+      "question": "Did a 1492 Ming military logistics reform reduce battle victory rates?",
+      "finding": "The reform reduced victory rates near formerly merchant-supplied garrisons, with declines largest in longer wars, walled-city defenses, and routes crossing more prefectures or exposed to floods, droughts, or rugged terrain.",
+      "why_it_matters": "Shows how rigid bureaucratic rules can undermine state effectiveness even when intended to improve accountability.",
+      "verbatim_quote": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed",
+      "literature_trail": [],
+      "accession_id": "001\u00b7R1",
+      "catalogue_class": "HI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "HI",
+      "domain_slug": "history-institutions",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "india_lens": false,
+      "palette_family": "apricot"
+    },
+    {
+      "item_id": "e9121512c90ed9d4",
+      "source_name": "eLife (Biotech & Quantitative Biology)",
+      "pedigree": "ACADEMIC_JOURNAL",
+      "doc_kind": "Abstract",
+      "title": "Investigation of disease-relevant lysine acetylation sites in \u03b1-synuclein enabled by non-canonical amino acid mutagenesis",
+      "url": "https://doi.org/10.7554/elife.109043.3",
+      "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2025/01/22/2025.01.21.634178.full.pdf",
+      "pdf_page_count": 22,
+      "published_at": "2026-11-27T00:00:00Z",
+      "access_state": "OPEN_FULL_PDF",
+      "ui_icon": "pdf-verified",
+      "has_paywall": false,
+      "silence_score": 7.678,
+      "max_blog_overlap": 0.142,
+      "verbatim_excerpt": "Aggregates of \u03b1-synuclein (\u03b1S) are hallmarks of synucleinopathies, including Parkinson\u2019s disease (PD) and multiple system atrophy (MSA). We have recently shown that \u03b1S lysine acetylation in the soluble monomer pool varies between healthy controls, PD, and MSA patients.",
+      "question": "Does lysine acetylation of alpha-synuclein affect its aggregation and membrane binding?",
+      "finding": "Acetylation at lysines 12, 43, and 80 strongly affected aggregation and membrane binding, with K80 acetylation inhibiting aggregation without harming monomer function.",
+      "why_it_matters": "Identifying K80 acetylation as protective could lead to new Parkinson's disease treatments.",
+      "verbatim_quote": "Collectively, our biochemical and cell biological investigations indicated that acetylation of K80 could inhibit aggregation without conferring negative effects on monomer function in healthy cells.",
+      "literature_trail": [
+        {
+          "work_id": "W1496790952",
+          "title": "\u03b1-Synuclein is phosphorylated in synucleinopathy lesions",
+          "authors": [
+            "Hideo Fujiwara",
+            "Masato Hasegawa",
+            "Naoshi Dohmae"
+          ],
+          "year": "2002",
+          "venue": "Nature Cell Biology",
+          "url": "https://doi.org/10.1038/ncb748",
+          "oa_pdf_url": ""
+        },
+        {
+          "work_id": "W1990473626",
+          "title": "\u03b1-Synuclein Promotes SNARE-Complex Assembly in Vivo and in Vitro",
+          "authors": [
+            "Jacqueline Burr\u00e9",
+            "Manu Sharma",
+            "Theodoros Tsetsenis"
+          ],
+          "year": "2010",
+          "venue": "Science",
+          "url": "https://doi.org/10.1126/science.1195227",
+          "oa_pdf_url": ""
+        },
+        {
+          "work_id": "W2023245921",
+          "title": "Conformational properties of \u03b1-synuclein in its free and lipid-associated states 1 1Edited by P. E. Wright",
+          "authors": [
+            "David Eliezer",
+            "Esin Kutluay",
+            "Robert Bussell"
+          ],
+          "year": "2001",
+          "venue": "Journal of Molecular Biology",
+          "url": "https://doi.org/10.1006/jmbi.2001.4538",
+          "oa_pdf_url": ""
+        }
+      ],
+      "accession_id": "001\u00b7R2",
+      "catalogue_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "science-and-biotech"
+      ],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold"
+    },
+    {
+      "item_id": "f1681aa9d09c529f",
+      "source_name": "RBI Speeches",
+      "pedigree": "CENTRAL_BANK",
+      "doc_kind": "Speech",
+      "title": "MSMEs as Catalysts for Building a Resilient and Inclusive Economy \u2013 Address by Shri Sanjay Malhotra, Governor at the SME Finance & Investment Summit on November 27, 2026 -",
+      "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1593",
+      "pdf_url": "",
+      "pdf_page_count": 0,
+      "published_at": "2026-11-27T12:20:00Z",
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "silence_score": 5.241,
+      "max_blog_overlap": 0.331,
+      "verbatim_excerpt": "I have a personal connection with this sector. As a young officer, I worked with it at a time when a separate Ministry for small-scale industries was first created in 1999. A great deal has changed in the quarter century since then, but the drive and resilience of our small entrepreneurs have not.",
+      "question": "How do MSMEs contribute to India's economy and employment?",
+      "finding": "MSMEs account for about 31% of GDP, 35% of manufacturing output, nearly half of merchandise exports, and provide livelihoods to over 45 crore people.",
+      "why_it_matters": "MSMEs are vital for inclusive growth, job creation, and building resilient domestic supply chains across India.",
+      "verbatim_quote": "I have a personal connection with this sector.",
+      "literature_trail": [],
+      "accession_id": "001\u00b7R3",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "institution",
+      "provenance_wash": "institution",
+      "provenance_glyph": "\u25a0",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "slate"
+    }
+  ],
+  "paper_to_pulse": [
+    {
+      "item_id": "df19008ccafbbfec",
+      "source_name": "NBER Working Papers",
+      "pedigree": "WORKING_PAPER",
+      "doc_kind": "Abstract",
+      "title": "Bureaucratic Rigidity and Battle Outcomes: Evidence from Military Logistics in the Ming Dynasty -- by Jingjing Chen, Jianlei Han, Shing-Yi Wang, Yongxiang Wang",
+      "url": "https://www.nber.org/papers/w36049#fromrss",
+      "pdf_url": "https://www.nber.org/system/files/working_papers/w36049/w36049.pdf",
+      "pdf_page_count": 61,
+      "published_at": "2026-11-28T07:43:15Z",
+      "access_state": "OPEN_FULL_PDF",
+      "ui_icon": "pdf-verified",
+      "has_paywall": false,
+      "silence_score": 7.843,
+      "max_blog_overlap": 0.195,
+      "verbatim_excerpt": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed routes. Afterward, court records document more supply shortages at formerly merchant-supplied garrisons than at state-supplied ones.",
+      "question": "Did a 1492 Ming military logistics reform reduce battle victory rates?",
+      "finding": "The reform reduced victory rates near formerly merchant-supplied garrisons, with declines largest in longer wars, walled-city defenses, and routes crossing more prefectures or exposed to floods, droughts, or rugged terrain.",
+      "why_it_matters": "Shows how rigid bureaucratic rules can undermine state effectiveness even when intended to improve accountability.",
+      "verbatim_quote": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed",
+      "literature_trail": [],
+      "accession_id": "001\u00b7R1",
+      "catalogue_class": "HI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "HI",
+      "domain_slug": "history-institutions",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "india_lens": false,
+      "palette_family": "apricot"
+    },
+    {
+      "item_id": "e9121512c90ed9d4",
+      "source_name": "eLife (Biotech & Quantitative Biology)",
+      "pedigree": "ACADEMIC_JOURNAL",
+      "doc_kind": "Abstract",
+      "title": "Investigation of disease-relevant lysine acetylation sites in \u03b1-synuclein enabled by non-canonical amino acid mutagenesis",
+      "url": "https://doi.org/10.7554/elife.109043.3",
+      "pdf_url": "https://www.biorxiv.org/content/biorxiv/early/2025/01/22/2025.01.21.634178.full.pdf",
+      "pdf_page_count": 22,
+      "published_at": "2026-11-27T00:00:00Z",
+      "access_state": "OPEN_FULL_PDF",
+      "ui_icon": "pdf-verified",
+      "has_paywall": false,
+      "silence_score": 7.678,
+      "max_blog_overlap": 0.142,
+      "verbatim_excerpt": "Aggregates of \u03b1-synuclein (\u03b1S) are hallmarks of synucleinopathies, including Parkinson\u2019s disease (PD) and multiple system atrophy (MSA). We have recently shown that \u03b1S lysine acetylation in the soluble monomer pool varies between healthy controls, PD, and MSA patients.",
+      "question": "Does lysine acetylation of alpha-synuclein affect its aggregation and membrane binding?",
+      "finding": "Acetylation at lysines 12, 43, and 80 strongly affected aggregation and membrane binding, with K80 acetylation inhibiting aggregation without harming monomer function.",
+      "why_it_matters": "Identifying K80 acetylation as protective could lead to new Parkinson's disease treatments.",
+      "verbatim_quote": "Collectively, our biochemical and cell biological investigations indicated that acetylation of K80 could inhibit aggregation without conferring negative effects on monomer function in healthy cells.",
+      "literature_trail": [
+        {
+          "work_id": "W1496790952",
+          "title": "\u03b1-Synuclein is phosphorylated in synucleinopathy lesions",
+          "authors": [
+            "Hideo Fujiwara",
+            "Masato Hasegawa",
+            "Naoshi Dohmae"
+          ],
+          "year": "2002",
+          "venue": "Nature Cell Biology",
+          "url": "https://doi.org/10.1038/ncb748",
+          "oa_pdf_url": ""
+        },
+        {
+          "work_id": "W1990473626",
+          "title": "\u03b1-Synuclein Promotes SNARE-Complex Assembly in Vivo and in Vitro",
+          "authors": [
+            "Jacqueline Burr\u00e9",
+            "Manu Sharma",
+            "Theodoros Tsetsenis"
+          ],
+          "year": "2010",
+          "venue": "Science",
+          "url": "https://doi.org/10.1126/science.1195227",
+          "oa_pdf_url": ""
+        },
+        {
+          "work_id": "W2023245921",
+          "title": "Conformational properties of \u03b1-synuclein in its free and lipid-associated states 1 1Edited by P. E. Wright",
+          "authors": [
+            "David Eliezer",
+            "Esin Kutluay",
+            "Robert Bussell"
+          ],
+          "year": "2001",
+          "venue": "Journal of Molecular Biology",
+          "url": "https://doi.org/10.1006/jmbi.2001.4538",
+          "oa_pdf_url": ""
+        }
+      ],
+      "accession_id": "001\u00b7R2",
+      "catalogue_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "science-and-biotech"
+      ],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold"
+    },
+    {
+      "item_id": "f1681aa9d09c529f",
+      "source_name": "RBI Speeches",
+      "pedigree": "CENTRAL_BANK",
+      "doc_kind": "Speech",
+      "title": "MSMEs as Catalysts for Building a Resilient and Inclusive Economy \u2013 Address by Shri Sanjay Malhotra, Governor at the SME Finance & Investment Summit on November 27, 2026 -",
+      "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1593",
+      "pdf_url": "",
+      "pdf_page_count": 0,
+      "published_at": "2026-11-27T12:20:00Z",
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "silence_score": 5.241,
+      "max_blog_overlap": 0.331,
+      "verbatim_excerpt": "I have a personal connection with this sector. As a young officer, I worked with it at a time when a separate Ministry for small-scale industries was first created in 1999. A great deal has changed in the quarter century since then, but the drive and resilience of our small entrepreneurs have not.",
+      "question": "How do MSMEs contribute to India's economy and employment?",
+      "finding": "MSMEs account for about 31% of GDP, 35% of manufacturing output, nearly half of merchandise exports, and provide livelihoods to over 45 crore people.",
+      "why_it_matters": "MSMEs are vital for inclusive growth, job creation, and building resilient domestic supply chains across India.",
+      "verbatim_quote": "I have a personal connection with this sector.",
+      "literature_trail": [],
+      "accession_id": "001\u00b7R3",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "institution",
+      "provenance_wash": "institution",
+      "provenance_glyph": "\u25a0",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "slate"
+    }
+  ],
+  "opening_lines": [
+    {
+      "item_id": "358681f7622aea35",
+      "source_name": "Data For India",
+      "pedigree": "INDIE_BLOG",
+      "beat": "economics",
+      "title": "How India samples its affluent households",
+      "url": "https://www.dataforindia.com/affluent-sampling/",
+      "published_at": "2026-11-11T10:30:40Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "verbatim_quote": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "accession_id": "001\u00b7L1",
+      "catalogue_class": "SO",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "apricot"
+    },
+    {
+      "item_id": "bd0b181ae854719b",
+      "source_name": "Cloudflare Engineering & Radar Blog",
+      "pedigree": "ANALYST_DESK",
+      "beat": "chokepoints-net",
+      "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
+      "url": "https://blog.cloudflare.com/phpaftershell-waf-protection/",
+      "published_at": "2026-11-20T20:00:45Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "verbatim_quote": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "accession_id": "001\u00b7L2",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
+    },
+    {
+      "item_id": "2fa793b5990818f3",
+      "source_name": "Don't Worry About the Vase",
+      "pedigree": "INDIE_BLOG",
+      "beat": "tech",
+      "title": "Fable and Mythos 5.2: The System Card",
+      "url": "https://thezvi.substack.com/p/fable-and-mythos-52-the-system-card",
+      "published_at": "2026-11-11T16:25:17Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "verbatim_quote": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "accession_id": "001\u00b7L3",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
+    },
+    {
+      "item_id": "8f912997d1f723a0",
+      "source_name": "The Core (Govindraj Ethiraj)",
+      "pedigree": "ANALYST_DESK",
+      "beat": "india-economy",
+      "title": "RBI's E-Rupee Has Few Takers, But The Government Is Forcing Its Use",
+      "url": "https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733",
+      "published_at": "2026-11-27T08:53:09Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "verbatim_quote": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "accession_id": "001\u00b7L4",
+      "catalogue_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "mint"
+    }
+  ],
+  "slow_desk": [
+    {
+      "item_id": "358681f7622aea35",
+      "source_name": "Data For India",
+      "pedigree": "INDIE_BLOG",
+      "beat": "economics",
+      "title": "How India samples its affluent households",
+      "url": "https://www.dataforindia.com/affluent-sampling/",
+      "published_at": "2026-11-11T10:30:40Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "verbatim_quote": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "accession_id": "001\u00b7L1",
+      "catalogue_class": "SO",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "apricot"
+    },
+    {
+      "item_id": "bd0b181ae854719b",
+      "source_name": "Cloudflare Engineering & Radar Blog",
+      "pedigree": "ANALYST_DESK",
+      "beat": "chokepoints-net",
+      "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
+      "url": "https://blog.cloudflare.com/phpaftershell-waf-protection/",
+      "published_at": "2026-11-20T20:00:45Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "verbatim_quote": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "accession_id": "001\u00b7L2",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
+    },
+    {
+      "item_id": "2fa793b5990818f3",
+      "source_name": "Don't Worry About the Vase",
+      "pedigree": "INDIE_BLOG",
+      "beat": "tech",
+      "title": "Fable and Mythos 5.2: The System Card",
+      "url": "https://thezvi.substack.com/p/fable-and-mythos-52-the-system-card",
+      "published_at": "2026-11-11T16:25:17Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "verbatim_quote": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "accession_id": "001\u00b7L3",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
+    },
+    {
+      "item_id": "8f912997d1f723a0",
+      "source_name": "The Core (Govindraj Ethiraj)",
+      "pedigree": "ANALYST_DESK",
+      "beat": "india-economy",
+      "title": "RBI's E-Rupee Has Few Takers, But The Government Is Forcing Its Use",
+      "url": "https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733",
+      "published_at": "2026-11-27T08:53:09Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "verbatim_quote": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "accession_id": "001\u00b7L4",
+      "catalogue_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "mint"
+    }
+  ],
+  "outbound_convergence": [
+    {
+      "external_url": "https://arxiv.org/abs/1706.03762",
+      "host": "arxiv.org",
+      "distinct_source_count": 3,
+      "cited_by": [
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Understanding Positional Embeddings in Modern LLMs",
+          "post_url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-constructionphysics",
+          "source_name": "Construction Physics",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Understanding the AI That Drives Robots",
+          "post_url": "https://www.construction-physics.com/p/understanding-the-ai-that-drives",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Language Models for Text Classification: From Bag-of-Words to Jev",
+          "post_url": "https://magazine.sebastianraschka.com/p/classifier-history-and-jev",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "A Visual Guide to Attention Variants in Modern LLMs",
+          "post_url": "https://magazine.sebastianraschka.com/p/visual-attention-variants",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-arpitrage",
+          "source_name": "Arpitrage",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "1. Three Rules for AI in Finance",
+          "post_url": "https://arpitrage.substack.com/p/1-three-rules-for-ai-in-finance",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
+      "host": "anthropic.com",
+      "distinct_source_count": 3,
+      "cited_by": [
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "AI R&D Is Accelerating Towards Potential RSI in 2027",
+          "post_url": "https://thezvi.substack.com/p/ai-r-and-d-is-accelerating-towards",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Why agent swarms could be the next \u201cscaling law\u201d",
+          "post_url": "https://www.understandingai.org/p/why-agent-swarms-could-be-the-next",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-interconnects",
+          "source_name": "Interconnects",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Debating RSI, the US-China Gap, and Jaggedness with JS Denain of Epoch AI",
+          "post_url": "https://www.interconnects.ai/p/debating-rsi-the-us-china-gap-and",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-interconnects",
+          "source_name": "Interconnects",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Why I still haven\u2019t bought into true RSI",
+          "post_url": "https://www.interconnects.ai/p/where-i-stand-on-rsi",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+      "host": "typesafe.ai",
+      "distinct_source_count": 3,
+      "cited_by": [
+        {
+          "source_id": "sw-interconnects",
+          "source_name": "Interconnects",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US & China",
+          "post_url": "https://www.interconnects.ai/p/latest-open-artifacts-25-deepseek",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Language Models for Text Classification: From Bag-of-Words to Jev",
+          "post_url": "https://magazine.sebastianraschka.com/p/classifier-history-and-jev",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-stockviz",
+          "source_name": "Stockviz",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Trusting Models",
+          "post_url": "https://stockviz.substack.com/p/trusting-models",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.nber.org/papers/w34851",
+      "host": "nber.org",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-rbaldwin",
+          "source_name": "Richard Baldwin Substack",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "India Has the Office Jobs. America Has the Pay.",
+          "post_url": "https://rbaldwin.substack.com/p/india-has-the-office-jobs-america",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-arpitrage",
+          "source_name": "Arpitrage",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "7. AI: A Normal Technology?",
+          "post_url": "https://arpitrage.substack.com/p/7-ai-a-normal-technology",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://gwern.net/scaling-hypothesis",
+      "host": "gwern.net",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-braddelong",
+          "source_name": "Grasping Reality",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The \u201cAI\u201d Stock Index: CHART OF THE DAY",
+          "post_url": "https://braddelong.substack.com/p/the-ai-stock-index-chart-of-the-day",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sw-constructionphysics",
+          "source_name": "Construction Physics",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "How to Train Your Robot",
+          "post_url": "https://www.construction-physics.com/p/how-to-train-your-robot",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://openai.com/index/learning-to-reason-with-llms",
+      "host": "openai.com",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-braddelong",
+          "source_name": "Grasping Reality",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The \u201cAI\u201d Stock Index: CHART OF THE DAY",
+          "post_url": "https://braddelong.substack.com/p/the-ai-stock-index-chart-of-the-day",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Controlling Reasoning Effort in LLMs",
+          "post_url": "https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sub-aheadofai",
+          "source_name": "Ahead of AI (Sebastian Raschka)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Categories of Inference-Time Scaling for Improved LLM Reasoning",
+          "post_url": "https://magazine.sebastianraschka.com/p/categories-of-inference-time-scaling",
+          "ui_icon": "paywall-lock"
+        }
+      ]
+    },
+    {
+      "external_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis",
+      "host": "leanprover-community.github.io",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Claude and Levent Alp\u00f6ge Prove the Riemann Hypothesis",
+          "post_url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "An Anthropic mathematician just solved math\u2019s most famous problem",
+          "post_url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+          "ui_icon": "paywall-lock"
+        }
+      ]
+    },
+    {
+      "external_url": "https://alpo.ge/remark.pdf",
+      "host": "alpo.ge",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Claude and Levent Alp\u00f6ge Prove the Riemann Hypothesis",
+          "post_url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "An Anthropic mathematician just solved math\u2019s most famous problem",
+          "post_url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+          "ui_icon": "paywall-lock"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.derekthompson.org/p/this-is-an-insane-scandal-how-jensen",
+      "host": "derekthompson.org",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The five most important debates in AI right now",
+          "post_url": "https://www.understandingai.org/p/the-five-most-important-debates-in",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy",
+          "post_url": "https://thezvi.substack.com/p/jensen-huang-resigns-after-having",
+          "ui_icon": "paywall-lock"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "host": "anthropic.com",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The five most important debates in AI right now",
+          "post_url": "https://www.understandingai.org/p/the-five-most-important-debates-in",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sw-interconnects",
+          "source_name": "Interconnects",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Debating RSI, the US-China Gap, and Jaggedness with JS Denain of Epoch AI",
+          "post_url": "https://www.interconnects.ai/p/debating-rsi-the-us-china-gap-and",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai",
+      "host": "planned-obsolescence.org",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The five most important debates in AI right now",
+          "post_url": "https://www.understandingai.org/p/the-five-most-important-debates-in",
+          "ui_icon": "paywall-lock"
+        },
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "AI R&D Is Accelerating Towards Potential RSI in 2027",
+          "post_url": "https://thezvi.substack.com/p/ai-r-and-d-is-accelerating-towards",
+          "ui_icon": "open-article"
+        }
+      ]
+    },
+    {
+      "external_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+      "host": "metr.org",
+      "distinct_source_count": 2,
+      "cited_by": [
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "On Dwarkesh Patel\u2019s November 2026 Podcast With Paul Christiano",
+          "post_url": "https://thezvi.substack.com/p/on-dwarkesh-patels-november-2026",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-noahpinion",
+          "source_name": "Noahpinion",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Does it really matter if there\u2019s an intelligence explosion?",
+          "post_url": "https://www.noahpinion.blog/p/does-it-really-matter-if-theres-an",
+          "ui_icon": "open-article"
+        },
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "AI R&D Is Accelerating Towards Potential RSI in 2027",
+          "post_url": "https://thezvi.substack.com/p/ai-r-and-d-is-accelerating-towards",
+          "ui_icon": "open-article"
+        }
+      ]
+    }
+  ],
+  "thread_updates": [],
+  "tripwire_updates": [],
+  "new_crossings": [],
+  "router_stats": {
+    "cache_hits": 101,
+    "api_calls": 31,
+    "failovers": 0,
+    "bisections": 0
+  },
+  "catalogue": {
+    "drawer_no": 1,
+    "drawer_code": "001",
+    "domains": {
+      "EC": {
+        "code": "EC",
+        "slug": "macro-markets",
+        "name": "Macro & Markets",
+        "palette_family": "mint",
+        "description": "Central banks, inflation, sovereign debt, labor markets, trade balances, and financial plumbing"
+      },
+      "GP": {
+        "code": "GP",
+        "slug": "geopolitics-statecraft",
+        "name": "Geopolitics & Statecraft",
+        "palette_family": "lime",
+        "description": "Alliances, conflict, sanctions, export controls, maritime chokepoints, and military strategy"
+      },
+      "AI": {
+        "code": "AI",
+        "slug": "ai-computing",
+        "name": "AI & Computing",
+        "palette_family": "lilac",
+        "description": "Frontier models, semiconductors, cybersecurity, software systems, and machine-verified math proofs"
+      },
+      "EN": {
+        "code": "EN",
+        "slug": "energy-minerals",
+        "name": "Energy, Grid & Minerals",
+        "palette_family": "lime",
+        "description": "Power grids, critical minerals, solar/nuclear hardware, and industrial decarbonization"
+      },
+      "SC": {
+        "code": "SC",
+        "slug": "science-biology",
+        "name": "Science & Biology",
+        "palette_family": "gold",
+        "description": "Quantitative biology, neuroscience, medicine, clinical translation, physics, and chemistry"
+      },
+      "HI": {
+        "code": "HI",
+        "slug": "history-institutions",
+        "name": "History, Law & Institutions",
+        "palette_family": "apricot",
+        "description": "Economic and military history, bureaucracy, courts, regulatory design, and state capacity"
+      },
+      "SO": {
+        "code": "SO",
+        "slug": "society-demography",
+        "name": "Society & Demography",
+        "palette_family": "apricot",
+        "description": "Fertility, longevity, household surveys, migration, education, and urban systems"
+      },
+      "VA": {
+        "code": "VA",
+        "slug": "varia",
+        "name": "Varia",
+        "palette_family": "slate",
+        "description": "Open inquiry, cross-disciplinary essays, and items not forced into a narrow subject box"
+      }
+    },
+    "classes": {
+      "EC": {
+        "code": "EC",
+        "slug": "macro-markets",
+        "name": "Macro & Markets",
+        "palette_family": "mint",
+        "description": "Central banks, inflation, sovereign debt, labor markets, trade balances, and financial plumbing"
+      },
+      "GP": {
+        "code": "GP",
+        "slug": "geopolitics-statecraft",
+        "name": "Geopolitics & Statecraft",
+        "palette_family": "lime",
+        "description": "Alliances, conflict, sanctions, export controls, maritime chokepoints, and military strategy"
+      },
+      "AI": {
+        "code": "AI",
+        "slug": "ai-computing",
+        "name": "AI & Computing",
+        "palette_family": "lilac",
+        "description": "Frontier models, semiconductors, cybersecurity, software systems, and machine-verified math proofs"
+      },
+      "EN": {
+        "code": "EN",
+        "slug": "energy-minerals",
+        "name": "Energy, Grid & Minerals",
+        "palette_family": "lime",
+        "description": "Power grids, critical minerals, solar/nuclear hardware, and industrial decarbonization"
+      },
+      "SC": {
+        "code": "SC",
+        "slug": "science-biology",
+        "name": "Science & Biology",
+        "palette_family": "gold",
+        "description": "Quantitative biology, neuroscience, medicine, clinical translation, physics, and chemistry"
+      },
+      "HI": {
+        "code": "HI",
+        "slug": "history-institutions",
+        "name": "History, Law & Institutions",
+        "palette_family": "apricot",
+        "description": "Economic and military history, bureaucracy, courts, regulatory design, and state capacity"
+      },
+      "SO": {
+        "code": "SO",
+        "slug": "society-demography",
+        "name": "Society & Demography",
+        "palette_family": "apricot",
+        "description": "Fertility, longevity, household surveys, migration, education, and urban systems"
+      },
+      "VA": {
+        "code": "VA",
+        "slug": "varia",
+        "name": "Varia",
+        "palette_family": "slate",
+        "description": "Open inquiry, cross-disciplinary essays, and items not forced into a narrow subject box"
+      }
+    },
+    "emergent_domain_proposals": [],
+    "deaccessioned": [
+      {
+        "accession_id": "AI\u00b7001\u00b7X1",
+        "packet_id": "pkt-49c2376059",
+        "domain_code": "AI",
+        "domain_name": "AI & Computing",
+        "region_lens": "global",
+        "catalogue_class": "AI",
+        "headline": "AI Proves Riemann Hypothesis, Yudkowsky Sees Uranium",
+        "reason": "The contrast_pair is forced: 'Promise' vs 'Practice' is not a genuine opposition, and the right point misattributes the rival manuscript. Source [1] attributes the 940-page manuscript to Alessandro Maria Masullo and says it is 'far from ready and has a bunch of problems'; source [2]'s preview instead refers to a 'rival 900-page draft proof written without AI assistance' without naming its author. Replace the right point with: \"A rival roughly 900-page draft proof written without AI assistance is still being worked through by mathematicians [2]\", or use Masullo's 940-page manuscript with the 'far from ready' characterization from [1]. Also change 'Forecasters had previously expected this milestone around 2035' to 'Forecasters still had Riemann at 2035 one week earlier' [1]."
+      }
+    ]
+  },
+  "stream_summary": {
+    "total_entries": 20,
+    "domain_breakdown": {
+      "EC": 5,
+      "GP": 1,
+      "AI": 4,
+      "EN": 0,
+      "SC": 2,
+      "HI": 1,
+      "SO": 0,
+      "VA": 7
+    },
+    "region_breakdown": {
+      "india": 4,
+      "china-asia": 3,
+      "us-eu": 1,
+      "global": 12
+    },
+    "badge_breakdown": {
+      "CONVERGED": 2,
+      "SILENT_PRIMARY": 11,
+      "SIGNAL_DISPATCH": 7
+    }
+  }
+}

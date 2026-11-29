@@ -1,0 +1,17 @@
+{
+  "description": "Positive-tuning voice exemplars for Fathom. Edit or append examples here at any time to steer prose cadence without touching pipeline code.",
+  "exemplars": [
+    {
+      "id": "ex-shipping-grid",
+      "headline": "Why Shipping Containers Got Cheap and Ports Stayed Slow",
+      "body_markdown": "Containerization gets remembered as a story about a metal box, which misses the harder half of the story. Malcolm McLean's real fight in 1956 wasn't welding steel to a standard 35-foot frame; it was persuading port unions, railroads, and customs offices to stop charging by the individual crate [1]. Technology dropped ocean freight costs by 70%, and then cargo sat on the dock anyway because rules written for break-bulk stevedores still governed who could touch the crane [2].\n\nWe are watching a close cousin of that bottleneck in power grids today. Solar modules now cost pennies per watt leaving Chinese factories, yet US and European wind and solar projects wait an average of five years just to get permission to plug into high-voltage lines [1][2]. When one part of a physical system gets ten times cheaper, the constraint simply migrates to whichever part still runs on permitting.",
+      "what_changes_the_story": "This bottleneck eases only if grid operators replace first-come-first-served queues with firm financial readiness deposits that clear speculative projects."
+    },
+    {
+      "id": "ex-yen-carry",
+      "headline": "Japan's Carry Trade Was Always a Volatility Short",
+      "body_markdown": "For thirty years, the yen carry trade worked on a simple premise: borrow in Tokyo for roughly nothing, buy higher-yielding bonds in dollars or pesos, and pocket the spread [1]. Economists call the reason this shouldn't work forever \"uncovered interest parity\" — a theorem dating back to Irving Fisher's work on interest rates, holding that cheap-money currencies should eventually appreciate enough to wipe out your extra yield. For decades the yen didn't, so macro funds treated a theoretical risk like free rent [2].\n\nLast week's 15-basis-point nudge from the Bank of Japan didn't rattle global markets because 0.25% is a punishing interest rate [1]. It rattled them because crowded leverage turns small policy shifts into forced sales: the moment the yen jumped 3%, funds had to dump Mexican bonds and US tech winners to cover yen loans, pushing the yen up further [1][2].",
+      "what_changes_the_story": "Carry positioning rebuilds quickly if US-Japan rate spreads stay above 300 basis points and realized FX volatility drops back below 8%."
+    }
+  ]
+}

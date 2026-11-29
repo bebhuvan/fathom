@@ -1,0 +1,195 @@
+{
+  "probed_at": "2026-11-28T04:38:33Z",
+  "total_tested": 14,
+  "working_count": 10,
+  "results": [
+    {
+      "model": "google/gemma-3-12b-it",
+      "working": false,
+      "http_status": 404,
+      "param_recipe": "reasoning_effort=low",
+      "latency_s": 0.13,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'uY1dk-GYs4DV2zkZCrX2RjciaZFe59mYgeicf1dzJlw'\"}"
+    },
+    {
+      "model": "google/gemma-3-4b-it",
+      "working": false,
+      "http_status": 404,
+      "param_recipe": "reasoning_effort=low",
+      "latency_s": 0.11,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'uY1dk-GYs4DV2zkZCrX2RjciaZFe59mYgeicf1dzJlw'\"}"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "reasoning_effort=low",
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "latency_s": 4.18,
+      "finish_reason": "stop",
+      "content_len": 69,
+      "reasoning_len": 262,
+      "json_ok": true,
+      "sample": "{\"ok\":true,\"model_note\":\"Limited integration, scale, and investment\"}"
+    },
+    {
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "reasoning_effort=low",
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "latency_s": 38.48,
+      "finish_reason": "stop",
+      "content_len": 64,
+      "reasoning_len": 1571,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Lack scale and advanced technology\"}"
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "working": false,
+      "http_status": null,
+      "param_recipe": "plain",
+      "latency_s": 40.05,
+      "error": "The read operation timed out"
+    },
+    {
+      "model": "nvidia/ising-calibration-1.5-31b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "reasoning_effort=low",
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "latency_s": 0.84,
+      "finish_reason": "stop",
+      "content_len": 72,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Limited R&D, low-tech focus, poor scaling.\"}"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "enable_thinking=false",
+      "extra_params": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "latency_s": 0.49,
+      "finish_reason": "stop",
+      "content_len": 76,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Supply chain fragmentation hinders integration\"}"
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "enable_thinking=false",
+      "extra_params": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "latency_s": 1.26,
+      "finish_reason": "stop",
+      "content_len": 66,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Lack deep-tier ecosystem, scale, R&D\"}"
+    },
+    {
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "plain",
+      "extra_params": {},
+      "latency_s": 0.41,
+      "finish_reason": "stop",
+      "content_len": 69,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Quality consistency remains challenging\"}"
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "enable_thinking=false",
+      "extra_params": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "latency_s": 0.49,
+      "finish_reason": "stop",
+      "content_len": 60,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Supply chain depth, skill gaps\"}"
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "enable_thinking=false",
+      "extra_params": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "latency_s": 0.58,
+      "finish_reason": "stop",
+      "content_len": 55,
+      "reasoning_len": 0,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Lower scale and tech gaps\"}"
+    },
+    {
+      "model": "poolside/laguna-xs-2.1",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "reasoning_effort=low",
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "latency_s": 4.68,
+      "finish_reason": "stop",
+      "content_len": 59,
+      "reasoning_len": 2835,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Skills and infrastructure lag\"}"
+    },
+    {
+      "model": "stepfun-ai/step-5-preview",
+      "working": true,
+      "http_status": 200,
+      "param_recipe": "reasoning_effort=low",
+      "extra_params": {
+        "reasoning_effort": "low"
+      },
+      "latency_s": 8.04,
+      "finish_reason": "stop",
+      "content_len": 60,
+      "reasoning_len": 685,
+      "json_ok": true,
+      "sample": "{\"ok\": true, \"model_note\": \"Limited tech scale and quality\"}"
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "working": false,
+      "http_status": null,
+      "param_recipe": "plain",
+      "latency_s": 40.06,
+      "error": "The read operation timed out"
+    }
+  ]
+}

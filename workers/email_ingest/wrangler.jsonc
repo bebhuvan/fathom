@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fathom-email-ingest",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "r2_buckets": [
+    {
+      "binding": "FATHOM_EMAIL_BUCKET",
+      "bucket_name": "fathom-email-drops"
+    }
+  ]
+}

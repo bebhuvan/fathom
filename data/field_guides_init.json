@@ -1,0 +1,110 @@
+{
+  "field_guides": [
+    {
+      "slug": "ai-and-power",
+      "title": "AI, Compute & State Power",
+      "subtitle": "Export controls, hyperscaler capex, model unit economics, and whether intelligence shows up in GDP.",
+      "lens_summary": "Tracks physical compute bottlenecks (packaging, HBM, transformers), US-China diffusion, model commoditization, and enterprise productivity.",
+      "sort_order": 1,
+      "threads": [
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?"
+        },
+        {
+          "slug": "export-controls-vs-open-weight-diffusion",
+          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?"
+        },
+        {
+          "slug": "economics-of-foundation-models",
+          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?"
+        }
+      ]
+    },
+    {
+      "slug": "critical-minerals",
+      "title": "Critical Minerals & Midstream Bottlenecks",
+      "subtitle": "Why mining is dispersed while refining, smelting, and magnet-making sit in a handful of zip codes.",
+      "lens_summary": "Follows gallium, germanium, rare earths, copper, and lithium processing monopolies and industrial statecraft.",
+      "sort_order": 2,
+      "threads": [
+        {
+          "slug": "midstream-refining-concentration",
+          "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?"
+        }
+      ]
+    },
+    {
+      "slug": "grid-and-green-transition",
+      "title": "The Grid & Industrial Transition",
+      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and carbon border taxes.",
+      "lens_summary": "Connects Chinese clean-tech manufacturing deflation with grid physics, nuclear/gas baseload, and EU CBAM trade friction.",
+      "sort_order": 3,
+      "threads": [
+        {
+          "slug": "cheap-panels-slow-grids",
+          "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?"
+        },
+        {
+          "slug": "datacenter-power-and-grid-allocation",
+          "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?"
+        }
+      ]
+    },
+    {
+      "slug": "chokepoints",
+      "title": "Chokepoints & Weaponized Networks",
+      "subtitle": "Subsea cables, straits, payment rails, dollar swap lines, insurance clubs, and rules of origin.",
+      "lens_summary": "Applies network-interdependence analysis to shipping corridors, sanctions plumbing, and tariff-circumvention routes.",
+      "sort_order": 4,
+      "threads": [
+        {
+          "slug": "tariff-rerouting-vs-real-relocation",
+          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?"
+        },
+        {
+          "slug": "dollar-hegemony-and-sanctions-plumbing",
+          "question": "Do financial sanctions and reserve freezes fracture dollar settlement, or entrench dollar liquidity via offshore workarounds?"
+        }
+      ]
+    },
+    {
+      "slug": "india-in-the-world",
+      "title": "India in the World Economy",
+      "subtitle": "Structural poverty reduction, manufacturing value-add, the RBI's trilemma balancing act, and state capacity.",
+      "lens_summary": "Situates India's growth, external balances, and industrial policy inside global trade and capital-flow shifts.",
+      "sort_order": 5,
+      "threads": [
+        {
+          "slug": "rbi-impossible-trinity",
+          "question": "How long can the RBI lean against rupee depreciation while managing domestic liquidity and domestic inflation simultaneously?"
+        },
+        {
+          "slug": "india-electronics-value-add",
+          "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?"
+        },
+        {
+          "slug": "india-structural-growth-and-jobs",
+          "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?"
+        }
+      ]
+    },
+    {
+      "slug": "science-and-biotech",
+      "title": "Science, Math & Bio Inflections",
+      "subtitle": "Formalized AI mathematics, programmable biology, clinical bottlenecks, and scientific replication.",
+      "lens_summary": "Follows verified capability jumps in theorem proving, therapeutics, and research methodology where lab breakthroughs meet real-world validation.",
+      "sort_order": 6,
+      "threads": [
+        {
+          "slug": "ai-formal-math-and-scientific-discovery",
+          "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?"
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?"
+        }
+      ]
+    }
+  ]
+}

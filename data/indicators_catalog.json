@@ -1,0 +1,95 @@
+{
+  "indicators": [
+    {
+      "id": "owid-solar-pv-cost",
+      "provider": "OWID",
+      "title": "Solar PV Module Cost ($/W)",
+      "unit": "$/W (constant USD)",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices.csv",
+      "source_page": "https://ourworldindata.org/grapher/solar-pv-prices",
+      "entities": ["World"],
+      "value_col_index": 3,
+      "min_year": 2000,
+      "guide_slug": "grid-and-green-transition",
+      "thread_slug": "cheap-panels-slow-grids"
+    },
+    {
+      "id": "owid-installed-solar",
+      "provider": "OWID",
+      "title": "Installed Solar PV Capacity (GW)",
+      "unit": "GW",
+      "url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity.csv",
+      "source_page": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+      "entities": ["China", "United States", "India"],
+      "value_col_index": 3,
+      "min_year": 2010,
+      "guide_slug": "grid-and-green-transition",
+      "thread_slug": "cheap-panels-slow-grids"
+    },
+    {
+      "id": "owid-extreme-poverty-ind-chn",
+      "provider": "OWID",
+      "title": "Share of Population in Extreme Poverty ($3/day)",
+      "unit": "%",
+      "url": "https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty.csv",
+      "source_page": "https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty",
+      "entities": ["India", "China"],
+      "value_col_index": 3,
+      "min_year": 1993,
+      "guide_slug": "india-in-the-world",
+      "thread_slug": ""
+    },
+    {
+      "id": "wb-india-fx-reserves",
+      "provider": "WB",
+      "title": "India Total Reserves (incl. Gold)",
+      "unit": "USD Billions",
+      "wb_countries": "IND",
+      "wb_indicator": "FI.RES.TOTL.CD",
+      "scale": 1e-9,
+      "source_page": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD?locations=IN",
+      "min_year": 2012,
+      "guide_slug": "india-in-the-world",
+      "thread_slug": "rbi-impossible-trinity"
+    },
+    {
+      "id": "wb-hightech-exports",
+      "provider": "WB",
+      "title": "High-Technology Exports",
+      "unit": "USD Billions",
+      "wb_countries": "IND;VNM",
+      "wb_indicator": "TX.VAL.TECH.CD",
+      "scale": 1e-9,
+      "source_page": "https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN",
+      "min_year": 2013,
+      "guide_slug": "india-in-the-world",
+      "thread_slug": "india-electronics-value-add"
+    },
+    {
+      "id": "wb-gross-fixed-capex",
+      "provider": "WB",
+      "title": "Gross Fixed Capital Formation (% of GDP)",
+      "unit": "% of GDP",
+      "wb_countries": "USA;IND;CHN",
+      "wb_indicator": "NE.GDI.FTOT.ZS",
+      "scale": 1.0,
+      "source_page": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+      "min_year": 2010,
+      "guide_slug": "ai-and-power",
+      "thread_slug": "trillion-dollar-ai-productivity-gap"
+    },
+    {
+      "id": "wb-fdi-inflows-gdp",
+      "provider": "WB",
+      "title": "Net FDI Inflows (% of GDP)",
+      "unit": "% of GDP",
+      "wb_countries": "IND;VNM;MEX",
+      "wb_indicator": "BX.KLT.DINV.WD.GD.ZS",
+      "scale": 1.0,
+      "source_page": "https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS",
+      "min_year": 2012,
+      "guide_slug": "chokepoints",
+      "thread_slug": "tariff-rerouting-vs-real-relocation"
+    }
+  ]
+}

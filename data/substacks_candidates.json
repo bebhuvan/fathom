@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-11-28",
+  "deduplicated_against": "/home/bebhuvan/Documents/Bhuvan/A main projects/smallweb/data/blogs.json",
+  "existing_smallweb_count": 174,
+  "overlap_count": 0,
+  "notes": "Curated high-signal Substacks and independent feeds NOT currently in smallweb.blog. Substack-hosted feeds may throttle CI/datacenter IPs (HTTP 403/429) and should route through SUBSTACK_PROXY_URL (substack-rss-proxy-kit).",
+  "candidates": [
+    {
+      "id": "chartbook",
+      "name": "Chartbook (Adam Tooze)",
+      "beat": "global-macro",
+      "url": "https://adamtooze.substack.com",
+      "feed": "https://adamtooze.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Unmatched synthesis of global macro, European/Chinese industrial policy, energy transitions, and economic history."
+    },
+    {
+      "id": "apricitas",
+      "name": "Apricitas Economics (Joey Politano)",
+      "beat": "global-macro",
+      "url": "https://www.apricitas.io",
+      "feed": "https://www.apricitas.io/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Chart-dense empirical macroeconomics covering trade flows, labor markets, manufacturing capex, and inflation."
+    },
+    {
+      "id": "theovershoot",
+      "name": "The Overshoot (Matthew C. Klein)",
+      "beat": "global-macro",
+      "url": "https://theovershoot.co",
+      "feed": "https://theovershoot.co/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Balance-of-payments and cross-border trade/capital flow forensics; pairs naturally with PIIE and BIS papers."
+    },
+    {
+      "id": "netinterest",
+      "name": "Net Interest (Marc Rubinstein)",
+      "beat": "finance",
+      "url": "https://www.netinterest.co",
+      "feed": "https://www.netinterest.co/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Deep financial-institution mechanics, market structure, and historical banking parallels."
+    },
+    {
+      "id": "thediff",
+      "name": "The Diff (Byrne Hobart)",
+      "beat": "finance-tech",
+      "url": "https://www.thediff.co",
+      "feed": "https://www.thediff.co/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Inflections in finance, tech, capital allocation, and second-order business model shifts."
+    },
+    {
+      "id": "fedguy",
+      "name": "Fed Guy (Joseph Wang)",
+      "beat": "central-banks",
+      "url": "https://fedguy.com",
+      "feed": "https://fedguy.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Former NY Fed trader explaining central bank plumbing, repo/liquidity, and Treasury issuance."
+    },
+    {
+      "id": "macromusings",
+      "name": "Macro Musings (David Beckworth)",
+      "beat": "central-banks",
+      "url": "https://macromusings.substack.com",
+      "feed": "https://macromusings.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Monetary policy regimes, NGDP, and central bank research interviews + notes."
+    },
+    {
+      "id": "doomberg",
+      "name": "Doomberg",
+      "beat": "energy-commodities",
+      "url": "https://newsletter.doomberg.com",
+      "feed": "https://newsletter.doomberg.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Industrial physics of energy, chemicals, grid bottlenecks, and commodity supply chains."
+    },
+    {
+      "id": "chinatalk",
+      "name": "ChinaTalk (Jordan Schneider)",
+      "beat": "geopolitics-china",
+      "url": "https://www.chinatalk.media",
+      "feed": "https://www.chinatalk.media/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "US-China tech competition, semiconductor export controls, and Chinese primary-source translations."
+    },
+    {
+      "id": "pekingnology",
+      "name": "Pekingnology (Zichen Wang)",
+      "beat": "geopolitics-china",
+      "url": "https://www.pekingnology.com",
+      "feed": "https://www.pekingnology.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Direct translations and context from Chinese policy intellectuals, ministries, and regulators."
+    },
+    {
+      "id": "sinocism",
+      "name": "Sinocism (Bill Bishop)",
+      "beat": "geopolitics-china",
+      "url": "https://sinocism.com",
+      "feed": "https://sinocism.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "High-signal daily tracking of Chinese elite politics, industrial directives, and diplomatic posture."
+    },
+    {
+      "id": "gingerriver",
+      "name": "Ginger River Review",
+      "beat": "geopolitics-china",
+      "url": "https://www.gingerriver.com",
+      "feed": "https://www.gingerriver.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Primary-source translations of Chinese policy memos and domestic economic debates."
+    },
+    {
+      "id": "statecraft",
+      "name": "Statecraft (Santi Ruiz)",
+      "beat": "state-capacity",
+      "url": "https://www.statecraft.pub",
+      "feed": "https://www.statecraft.pub/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Oral histories and operational playbooks of how policy and state capacity actually got executed."
+    },
+    {
+      "id": "worksinprogress",
+      "name": "Works in Progress",
+      "beat": "state-capacity",
+      "url": "https://www.worksinprogress.news",
+      "feed": "https://www.worksinprogress.news/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Long-form essays on technological progress, infrastructure, regulation, and economic history."
+    },
+    {
+      "id": "ifp",
+      "name": "Institute for Progress (IFP)",
+      "beat": "state-capacity",
+      "url": "https://www.ifp.org",
+      "feed": "https://www.ifp.org/feed/",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Concrete US science, immigration, energy permitting, and biosecurity policy memos."
+    },
+    {
+      "id": "samfreedman",
+      "name": "Comment Is Freed (Sam Freedman)",
+      "beat": "state-capacity",
+      "url": "https://samf.substack.com",
+      "feed": "https://samf.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Sharp UK/comparative governance and public-administration mechanics."
+    },
+    {
+      "id": "warontherocks",
+      "name": "War on the Rocks",
+      "beat": "geopolitics-conflict",
+      "url": "https://warontherocks.com",
+      "feed": "https://warontherocks.com/feed/",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Serious defense, Indo-Pacific strategy, and military logistics analysis without cable-news noise."
+    },
+    {
+      "id": "phillipspobrien",
+      "name": "Phillips's Newsletter (Phillips O'Brien)",
+      "beat": "geopolitics-conflict",
+      "url": "https://phillipspobrien.substack.com",
+      "feed": "https://phillipspobrien.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Strategic/industrial-warfare tracking of modern conflicts, air defense, and munitions supply."
+    },
+    {
+      "id": "scholarsstage",
+      "name": "The Scholar's Stage (Tanner Greer)",
+      "beat": "geopolitics-history",
+      "url": "https://scholars-stage.org",
+      "feed": "https://scholars-stage.org/feed/",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Cross-cultural strategic thought, East Asian history, and institutional statecraft."
+    },
+    {
+      "id": "semianalysis",
+      "name": "SemiAnalysis (Dylan Patel)",
+      "beat": "semiconductors-ai",
+      "url": "https://semianalysis.com",
+      "feed": "https://semianalysis.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Ground-truth supply-chain, datacenter power, HBM packaging, and AI accelerator economics."
+    },
+    {
+      "id": "fabricatedknowledge",
+      "name": "Fabricated Knowledge (Doug O'Laughlin)",
+      "beat": "semiconductors",
+      "url": "https://www.fabricatedknowledge.com",
+      "feed": "https://www.fabricatedknowledge.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Semiconductor cycle fundamentals, foundry economics, and equipment bottlenecks."
+    },
+    {
+      "id": "asianometry",
+      "name": "Asianometry (Jon Y)",
+      "beat": "semiconductors-history",
+      "url": "https://asianometry.substack.com",
+      "feed": "https://asianometry.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Deep industrial histories of East Asian electronics, fabs, and manufacturing ecosystems."
+    },
+    {
+      "id": "aheadofai",
+      "name": "Ahead of AI (Sebastian Raschka)",
+      "beat": "ai-research",
+      "url": "https://magazine.sebastianraschka.com",
+      "feed": "https://magazine.sebastianraschka.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Clear technical synthesis of open-weight architectures, reasoning models, and training papers."
+    },
+    {
+      "id": "latentspace",
+      "name": "Latent Space (swyx)",
+      "beat": "ai-engineering",
+      "url": "https://www.latent.space",
+      "feed": "https://www.latent.space/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Applied AI engineering patterns, model benchmarks, and practitioner discourse."
+    },
+    {
+      "id": "aisnakeoil",
+      "name": "AI Snake Oil (Narayanan & Kapoor)",
+      "beat": "ai-critique",
+      "url": "https://www.aisnakeoil.com",
+      "feed": "https://www.aisnakeoil.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Empirical skepticism on AI hype, predictive validity, and evaluation rigor."
+    },
+    {
+      "id": "chinai",
+      "name": "ChinAI Newsletter (Jeffrey Ding)",
+      "beat": "ai-china",
+      "url": "https://chinai.substack.com",
+      "feed": "https://chinai.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Weekly translations of Chinese AI strategy, talent pipelines, and industrial adoption."
+    },
+    {
+      "id": "dwarkesh",
+      "name": "Dwarkesh Podcast Newsletter",
+      "beat": "ai-deep",
+      "url": "https://www.dwarkesh.com",
+      "feed": "https://www.dwarkesh.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Full-text transcripts and show notes of frontier AI, history, and economics interviews."
+    },
+    {
+      "id": "pragmaticengineer",
+      "name": "The Pragmatic Engineer (Gergely Orosz)",
+      "beat": "tech-industry",
+      "url": "https://newsletter.pragmaticengineer.com",
+      "feed": "https://newsletter.pragmaticengineer.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Global engineering labor markets, big-tech org shifts, and infrastructure realities."
+    },
+    {
+      "id": "irrationalanalysis",
+      "name": "Irrational Analysis",
+      "beat": "semiconductors-tech",
+      "url": "https://irrationalanalysis.substack.com",
+      "feed": "https://irrationalanalysis.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Blunt, deeply technical teardowns of chip packaging, silicon roadmaps, and AI hardware claims."
+    },
+    {
+      "id": "asimovpress",
+      "name": "Asimov Press",
+      "beat": "science-bio",
+      "url": "https://www.asimov.press",
+      "feed": "https://www.asimov.press/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Rigorous long-form essays on biotechnology, lab automation, and scientific progress."
+    },
+    {
+      "id": "asteriskmag",
+      "name": "Asterisk Magazine",
+      "beat": "science-society",
+      "url": "https://asteriskmag.com",
+      "feed": "https://asteriskmag.com/feed",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "High-craft empirical essays across forecasting, institutions, bio, and social science."
+    },
+    {
+      "id": "rootsofprogress",
+      "name": "The Roots of Progress (Jason Crawford)",
+      "beat": "history-tech",
+      "url": "https://rootsofprogress.org",
+      "feed": "https://rootsofprogress.org/feed",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Industrial and scientific progress history — pairs well with Anton Howes and Construction Physics."
+    },
+    {
+      "id": "theindiacable",
+      "name": "The India Cable",
+      "beat": "india-policy",
+      "url": "https://www.theindiacable.com",
+      "feed": "https://www.theindiacable.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Daily Indian political economy, institutional developments, and foreign policy curation."
+    },
+    {
+      "id": "capitalmind",
+      "name": "Capitalmind (Deepak Shenoy et al.)",
+      "beat": "india-markets",
+      "url": "https://www.capitalmind.in",
+      "feed": "https://www.capitalmind.in/feed",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Data-backed Indian capital markets, SEBI/RBI rule breakdowns, and corporate filings."
+    },
+    {
+      "id": "thecore",
+      "name": "The Core (Govindraj Ethiraj)",
+      "beat": "india-economy",
+      "url": "https://www.thecore.in",
+      "feed": "https://www.thecore.in/feed",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML",
+      "why": "Indian supply chains, manufacturing, credit, and business reporting beyond press-release journalism."
+    },
+    {
+      "id": "takshashila-substack",
+      "name": "Techno-Geopolitics / Takshashila",
+      "beat": "india-geopolitics",
+      "url": "https://takshashila.substack.com",
+      "feed": "https://takshashila.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Indian perspective on semiconductors, export controls, AI governance, and Indo-Pacific strategy."
+    },
+    {
+      "id": "shrutirajagopalan",
+      "name": "Get Down and Shruti (Shruti Rajagopalan)",
+      "beat": "india-policy",
+      "url": "https://shruti.substack.com",
+      "feed": "https://shruti.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Political economy of Indian reforms, state capacity, and Ideas of India essays/links."
+    },
+    {
+      "id": "suyashrai",
+      "name": "Suyash Rai",
+      "beat": "india-policy",
+      "url": "https://suyashrai.substack.com",
+      "feed": "https://suyashrai.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Deep Indian financial regulation, fiscal federalism, and public-administration scholarship."
+    },
+    {
+      "id": "arvindsubramanian",
+      "name": "Arvind Subramanian",
+      "beat": "india-economy",
+      "url": "https://arvindsubramanian.substack.com",
+      "feed": "https://arvindsubramanian.substack.com/feed",
+      "requires_proxy": true,
+      "probe_status": "HTTP 200 XML",
+      "why": "Former CEA on Indian trade policy, tariffs, growth accounting, and global macro."
+    },
+    {
+      "id": "theken",
+      "name": "The Ken",
+      "beat": "india-business",
+      "url": "https://the-ken.com",
+      "feed": "https://the-ken.com/feed/",
+      "requires_proxy": false,
+      "probe_status": "HTTP 200 XML (note: articles are paywalled; use only RSS summary/metadata, never bypass paywalls)",
+      "why": "Deep investigative Indian tech/business reporting — useful as metadata/headline signal."
+    }
+  ]
+}

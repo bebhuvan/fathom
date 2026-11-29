@@ -1,0 +1,46 @@
+{
+  "packet_id": "pkt-2026-11-trade-india-01",
+  "topic": "Trade Rerouting, US/EU Tariffs & India's Intermediate-Goods Paradox",
+  "sources": [
+    {
+      "idx": 1,
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "source_name": "Kiel Institute (IfW) Working Paper Brief",
+      "title": "Trade Diversion Under Bilateral Tariff Escalation: Intermediate Inputs in Asian Supply Chains",
+      "date": "2026-11-18",
+      "url": "https://ideas.repec.org/s/zbw/ifwkwp.html",
+      "text": "Using HS-6 customs-level bilateral trade flows from 2018 to 2025, we show that US tariffs on direct Chinese final goods increased imports from Vietnam, Mexico, and India by 19.4% across targeted electronics and electrical machinery lines. However, input-output decomposition reveals that upstream Chinese intermediate components embodied in those third-country exports rose simultaneously from 14.2% to 27.8% of gross export value. Domestic value-added in assembly hubs expanded far slower than headline export growth, leaving third-country exporters exposed to secondary rules-of-origin investigations."
+    },
+    {
+      "idx": 2,
+      "pedigree": "CENTRAL_BANK",
+      "tier": 1,
+      "source_name": "RBI Monthly Bulletin — State of the Economy",
+      "title": "Merchandise Trade Dynamics and Electronics Component Imports",
+      "date": "2026-11-21",
+      "url": "https://rbi.org.in/Bulletin_rss.xml",
+      "text": "India's electronics exports crossed USD 34.6 billion on a trailing twelve-month basis, led by mobile handset assembly and telecom equipment. At the same time, imports of electronic components, populated printed circuit boards, and industrial machinery from East Asia rose 16.8% year-on-year, keeping the net bilateral trade deficit with China above USD 88 billion. Domestic component ecosystem deepening remains concentrated in casings, chargers, and passive elements, while active semiconductors and precision display modules remain predominantly imported."
+    },
+    {
+      "idx": 3,
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "source_name": "CEPR / VoxEU Policy Column",
+      "title": "Why Rules-of-Origin Audits Are Becoming the New Tariff Wall",
+      "date": "2026-11-24",
+      "url": "https://cepr.org/rss/vox-content",
+      "text": "Preferential market access increasingly hinges not on headline MFN tariff schedules, which average under 4% in OECD manufacturing, but on cumulative regional value content (RVC) thresholds. Where RVC floors rise from 35% to 50% in bilateral trade negotiations, assembly-heavy economies face abrupt margin compression unless sub-tier supplier clusters co-locate within 24 months."
+    },
+    {
+      "idx": 4,
+      "pedigree": "INDIE_SYNTHESIS",
+      "tier": 3,
+      "source_name": "Smallweb / Indie Policy Essay",
+      "title": "PLI's Second Act Requires Boring Component Logistics, Not Final-Assembly Ribbon Cuttings",
+      "date": "2026-11-26",
+      "url": "https://smallweb.blog",
+      "text": "Policy commentary still celebrates gross export headlines as proof that China+1 manufacturing has permanently anchored in Tamil Nadu and Uttar Pradesh. Yet factory-floor operators point out that inverted duty structures on specialized inputs and slow customs clearance for bonded component repairs penalize sub-assembly suppliers relative to finished-product importers. Without fixing input tariffs and port dwell times, higher headline exports mechanically pull in higher East Asian component imports."
+    }
+  ]
+}

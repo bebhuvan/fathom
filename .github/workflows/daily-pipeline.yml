@@ -1,0 +1,79 @@
+name: Fathom Daily Pipeline
+
+on:
+  schedule:
+    # Daily morning edition: 00:30 UTC (06:00 AM IST)
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fathom-daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  compile-daily-edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install poppler PDF utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils zstd
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Fathom package
+        run: pip install -e ".[dev]"
+
+      - name: Run offline unit & contract gates before live calls
+        run: pytest -m "unit or contract"
+
+      - name: Restore SQLite memory from Cloudflare R2 (if configured)
+        if: env.R2_BUCKET_ENDPOINT != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_ENDPOINT: ${{ secrets.R2_BUCKET_ENDPOINT }}
+        run: |
+          aws s3 cp "${R2_BUCKET_ENDPOINT}/fathom.db.zst" data/fathom.db.zst --endpoint-url "${R2_ENDPOINT_URL}" || true
+          if [ -f data/fathom.db.zst ]; then
+            zstd -d -f data/fathom.db.zst -o data/fathom.db
+          fi
+
+      - name: Execute daily ingest, enrichment, synthesis & atomic verification
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUBSTACK_PROXY_URL: ${{ secrets.SUBSTACK_PROXY_URL || 'https://smallweb-rss.pages.dev/api/fetch-rss' }}
+          NIM_RPM_CEILING: '28'
+        run: fathom run-daily --max-pdfs 12 --max-packets 5 --min-healthy 25
+
+      - name: Persist updated SQLite memory to Cloudflare R2 (if configured)
+        if: env.R2_BUCKET_ENDPOINT != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_ENDPOINT: ${{ secrets.R2_BUCKET_ENDPOINT }}
+        run: |
+          sqlite3 data/fathom.db "PRAGMA wal_checkpoint(TRUNCATE);"
+          zstd -T0 -3 -f data/fathom.db -o data/fathom.db.zst
+          aws s3 cp data/fathom.db.zst "${R2_BUCKET_ENDPOINT}/fathom.db.zst" --endpoint-url "${R2_ENDPOINT_URL}"
+
+      - name: Commit verified site_cache snapshots
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/site_cache/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(edition): update verified Fathom site_cache"
+            git pull --rebase
+            git push
+          fi

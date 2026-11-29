@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fathom-curation"
+version = "0.1.0"
+description = "Fathom — Multi-modal curation engine with epistemic provenance, PDF/OCR waterfall, and calibrated NIM routing."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "feedparser>=6.0.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+audio = [
+    "nvidia-riva-client>=2.28.0",
+]
+
+[project.scripts]
+fathom = "fathom.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["fathom*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: fast deterministic offline unit tests (<1s, zero network)",
+    "contract: mocked fixture & protocol tests for NIM, proxy, OpenAlex, and PDF gates",
+    "live: opt-in live API & feed integration smoke tests",
+]
+addopts = "-m 'not live' -q"

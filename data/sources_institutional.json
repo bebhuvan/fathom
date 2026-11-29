@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-11-28",
+  "notes": "Live-probed institutional, central bank, working-paper, and policy think-tank ingestion catalog. Only verified endpoints and documented access paths are listed.",
+  "sources": [
+    {
+      "id": "nber-new",
+      "name": "NBER Working Papers (New This Week)",
+      "region": "global",
+      "pedigree": "WORKING_PAPER",
+      "tier": 1,
+      "access_method": "rss_plus_legitimate_pdf",
+      "feed_url": "https://back.nber.org/rss/new.xml",
+      "secondary_feed_url": "https://back.nber.org/rss/digest.xml",
+      "probe_status": "HTTP 200 XML (24 items in live probe; digest.xml returned 0 items)",
+      "pdf_access": {
+        "rule": "Recent NBER papers are free to residents/institutions in developing countries including India (via recognized IP or registration with NBER), or up to 3 free/yr otherwise; papers older than 18 months are open access.",
+        "open_preprint_fallback": "OpenAlex API (source ID S2809516038) and RePEc series RePEc:nbr:nberwo / NEP RSS feeds often link to author-posted open-access preprints."
+      }
+    },
+    {
+      "id": "ecb-research",
+      "name": "ECB Research & Working Papers",
+      "region": "global",
+      "pedigree": "CENTRAL_BANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://www.ecb.europa.eu/rss/rbu.html",
+      "secondary_feed_url": "https://www.ecb.europa.eu/rss/pub.html",
+      "blog_feed_url": "https://www.ecb.europa.eu/rss/blog.html",
+      "directory_url": "https://www.ecb.europa.eu/home/html/rss.en.html",
+      "probe_status": "HTTP 200 RSS/XML (rbu.html, pub.html, blog.html all live)",
+      "pdf_access": {
+        "rule": "Open access HTML + PDF on ecb.europa.eu; Economic Bulletin HTML index at https://www.ecb.europa.eu/press/economic-bulletin/html/index.en.html"
+      }
+    },
+    {
+      "id": "rbi-bulletin",
+      "name": "RBI Monthly Bulletin & Publications",
+      "region": "india",
+      "pedigree": "CENTRAL_BANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://rbi.org.in/Bulletin_rss.xml",
+      "secondary_feeds": [
+        "https://rbi.org.in/pressreleases_rss.xml",
+        "https://rbi.org.in/speeches_rss.xml",
+        "https://rbi.org.in/notifications_rss.xml",
+        "https://rbi.org.in/Publication_rss.xml",
+        "https://rbi.org.in/AnnualReportMain_rss.xml"
+      ],
+      "directory_url": "https://www.rbi.org.in/Scripts/rss.aspx",
+      "probe_status": "HTTP 200 XML (note: singular Publication_rss.xml works; publications_rss.xml is 404)",
+      "pdf_access": {
+        "rule": "Fully open access HTML + PDF attachments linked from BS_ViewBulletin.aspx / AnnualReportPublications.aspx"
+      }
+    },
+    {
+      "id": "cepr-voxeu",
+      "name": "CEPR / VoxEU Columns",
+      "region": "global",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://cepr.org/rss/vox-content",
+      "probe_status": "HTTP 200 RSS/XML (50 items); cepr.org/publications/discussion-papers returned HTTP 403 to raw script",
+      "pdf_access": {
+        "rule": "VoxEU policy columns are open HTML; CEPR Discussion Papers often have open versions indexed via RePEc NEP feeds and OpenAlex."
+      }
+    },
+    {
+      "id": "bis-wp",
+      "name": "Bank for International Settlements (BIS) Working Papers & Speeches",
+      "region": "global",
+      "pedigree": "CENTRAL_BANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://www.bis.org/doclist/wppubls.rss",
+      "secondary_feed_url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "probe_status": "HTTP 200 RDF/RSS (25 items); note rss_all_categories.rss returned 404",
+      "pdf_access": {
+        "rule": "Fully open access PDFs and HTML on bis.org"
+      }
+    },
+    {
+      "id": "bruegel",
+      "name": "Bruegel (European Economic Policy)",
+      "region": "global",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://www.bruegel.org/rss.xml",
+      "probe_status": "HTTP 200 RSS/XML (10 items)",
+      "pdf_access": {
+        "rule": "Open access policy briefs, blog posts, and downloadable PDFs"
+      }
+    },
+    {
+      "id": "icrier",
+      "name": "ICRIER (Indian Council for Research on International Economic Relations)",
+      "region": "india",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://icrier.org/feed/",
+      "probe_status": "HTTP 200 RSS/XML (10 items)",
+      "pdf_access": {
+        "rule": "Open access working papers and policy briefs with direct PDF downloads"
+      }
+    },
+    {
+      "id": "repec-nep",
+      "name": "RePEc New Economics Papers (NEP) — Cross-Institution Aggregator",
+      "region": "global",
+      "pedigree": "WORKING_PAPER",
+      "tier": 1,
+      "access_method": "rss",
+      "feed_url": "https://nep.repec.org/rss/nep-dev.rss.xml",
+      "secondary_feeds": [
+        "https://nep.repec.org/rss/nep-int.rss.xml",
+        "https://nep.repec.org/rss/nep-cba.rss.xml",
+        "https://nep.repec.org/rss/nep-mon.rss.xml",
+        "https://nep.repec.org/rss/nep-ind.rss.xml"
+      ],
+      "directory_url": "https://nep.repec.org/",
+      "probe_status": "HTTP 200 RDF/RSS on nep-dev, nep-int, nep-cba",
+      "pdf_access": {
+        "rule": "Captures Kiel Working Papers (IfW), NIPFP, NCAER, CEPR, ECB, and NBER via RePEc series handles without scraping bot-gated institutional sites."
+      }
+    },
+    {
+      "id": "kiel-ifw",
+      "name": "Kiel Institute for the World Economy (IfW Kiel)",
+      "region": "global",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "repec_nep_and_directory",
+      "directory_url": "https://ideas.repec.org/s/zbw/ifwkwp.html",
+      "probe_status": "kielinstitut.de returned HTTP 403 to script; econstor.eu OAI-PMH shows anti-bot PoW gate (do not bypass); ideas.repec.org/s/zbw/ifwkwp.html is HTTP 200",
+      "pdf_access": {
+        "rule": "Use RePEc NEP subject RSS feeds (nep-int, nep-dev) + IDEAS/RePEc series page or OpenAlex API to discover Kiel Working Papers and their open-access PDFs."
+      }
+    },
+    {
+      "id": "nipfp",
+      "name": "NIPFP (National Institute of Public Finance and Policy)",
+      "region": "india",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "html_plus_repec",
+      "url": "https://www.nipfp.org.in/",
+      "directory_url": "https://ideas.repec.org/s/npf/wpaper.html",
+      "probe_status": "HTTP 200 HTML on nipfp.org.in and ideas.repec.org/s/npf/wpaper.html",
+      "pdf_access": {
+        "rule": "Open access PDFs linked from NIPFP publication pages and RePEc series RePEc:npf:wpaper"
+      }
+    },
+    {
+      "id": "imf-openalex",
+      "name": "IMF Working Papers (via OpenAlex / IMF eLibrary)",
+      "region": "global",
+      "pedigree": "WORKING_PAPER",
+      "tier": 1,
+      "access_method": "api_openalex",
+      "api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S4210171147&sort=publication_date:desc",
+      "probe_status": "imf.org/en/News/rss-list returned HTTP 403 to script; OpenAlex IMF Working Paper source S4210171147 is live JSON (is_oa=True, 9071 works)",
+      "pdf_access": {
+        "rule": "OpenAlex returns OA URLs and abstracts cleanly in JSON without hitting WAF blocks."
+      }
+    },
+    {
+      "id": "piie-aei-brookings",
+      "name": "PIIE, AEI, Brookings, Carnegie India, PRS India (WAF/HTML-Gated Group)",
+      "region": "global_and_india",
+      "pedigree": "THINK_TANK",
+      "tier": 1,
+      "access_method": "email_newsletter_ingest_or_proxy",
+      "urls": {
+        "piie": "https://www.piie.com/",
+        "aei": "https://www.aei.org/",
+        "brookings": "https://www.brookings.edu/",
+        "carnegie_india": "https://carnegieendowment.org/india",
+        "prs_india": "https://prsindia.org/"
+      },
+      "probe_status": "PIIE and AEI returned HTTP 403 to raw Python script; Brookings /feed/ returned HTML interstitial; Carnegie India & PRS home returned HTML (PRS /policy/analytical-reports returned HTTP 500)",
+      "pdf_access": {
+        "rule": "Do NOT fight Cloudflare/bot gates. Best reliable automated path: subscribe a dedicated Fathom ingest email (e.g., Cloudflare Email Routing -> Worker) to PIIE Update, AEI topic digests, Brookings Hutchins Roundup, and Carnegie India alerts, or monitor via Cloudflare-proxied/browser-assisted RSS where permitted."
+      }
+    }
+  ]
+}

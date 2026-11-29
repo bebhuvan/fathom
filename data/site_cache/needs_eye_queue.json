@@ -1,0 +1,131 @@
+{
+  "updated_at": "2026-11-28T16:52:27Z",
+  "held_soundings": [
+    {
+      "packet_id": "pkt-49c2376059",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "AI Proves Riemann Hypothesis, Yudkowsky Sees Uranium",
+      "claim": "A Lean-formalized proof of the Riemann Hypothesis, verified by independent proof-checkers, demonstrates AI's capacity to resolve a landmark mathematical problem, while Yudkowsky warns the same methods could generalize to recursive AI improvement and extinction-level risk [1][2].",
+      "mechanism": "Anthropic mathematician Levent Alp\u00f6ge and Claude produced a 17-million-line Lean proof of the Riemann Hypothesis, which independent mathematicians verified using multiple proof-checkers [2]. Alp\u00f6ge says the method extends to the Generalized Riemann Hypothesis and he expects it to reach the Extended Riemann Hypothesis with more time [1]. Yudkowsky argues the techniques \u2014 making AI \"very good at anything you can definitely test\" \u2014 generalize to \"make AI better at making AI,\" comparing the breakthrough to producing enriched uranium: not immediately deadly, but a process line that may generalize to an extinction-level threat [1]. Forecasters had previously expected this milestone around 2035 [1].",
+      "body_markdown": "A Lean-formalized proof of the Riemann Hypothesis, verified by independent proof-checkers, demonstrates AI's capacity to resolve a landmark mathematical problem, while Yudkowsky warns the same methods could generalize to recursive AI improvement and extinction-level risk [1][2].\n\nAnthropic mathematician Levent Alp\u00f6ge and Claude produced a 17-million-line Lean proof of the Riemann Hypothesis, which independent mathematicians verified using multiple proof-checkers [2]. Alp\u00f6ge says the method extends to the Generalized Riemann Hypothesis and he expects it to reach the Extended Riemann Hypothesis with more time [1]. Yudkowsky argues the techniques \u2014 making AI \"very good at anything you can definitely test\" \u2014 generalize to \"make AI better at making AI,\" comparing the breakthrough to producing enriched uranium: not immediately deadly, but a process line that may generalize to an extinction-level threat [1]. Forecasters had previously expected this milestone around 2035 [1].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          null
+        ],
+        "left_points": [
+          "Lean proof of Riemann Hypothesis verified by independent proof-checkers across 17M lines of code [2]",
+          "Alp\u00f6ge says method extends to GRH and expects ERH with more time [1]"
+        ],
+        "right_points": [],
+        "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "condition": "AI systems demonstrate transfer of formal theorem-proving capabilities to empirical science domains or recursive AI R&D acceleration",
+        "watching": "Frontier lab publications on AI-for-AI-research",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "AI systems demonstrate transfer of formal theorem-proving capabilities to empirical science domains or recursive AI R&D acceleration",
+      "beat": "tech",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "The Lean and Mathlib communities have verified that the proof is correct . Eliezer Yudkowsky : The Riemann Hypothesis has fallen. RH was the singular math result that had been named, in advance, as the obvious coal mine canary for",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "It was ridiculously long: 17 million lines of code, likely more than all the Lean code ever written by a human. On Saturday, a group of independent",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+          "access_state": "PAYWALLED_PREVIEW",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true,
+          "verified": true
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "944155f39eb6e20e",
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "tech",
+          "title": "Claude and Levent Alp\u00f6ge Prove the Riemann Hypothesis",
+          "url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+          "doi": "",
+          "published_at": "2026-11-25T17:24:10Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.05,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "This was the most famous problem in mathematics. The Lean and Mathlib communities have verified that the proof is correct . \n Eliezer Yudkowsky : The Riemann Hypothesis has fallen. RH was the singular math result that had been named, in advance, as the obvious coal mine canary for dangerously advanced AI, over the last three decades. The methods used should generalize to \u201cmake AI very good at anything you can definitely test\u201d, and unfortunately that category includes \u201cmake AI better at making AI\u201d. This is like a private company announcing they have produced a million tons of 15% enriched uranium. It\u2019s not 90% enriched weapons-grade uranium, so you could proclaim the company\u2019s output is not immediately deadly right now. The concern is that the process line may generalize, to an extinction-level threat, within the unpredictably immediate future. Forecasters still had Riemann at 2035 one week earlier. This is distinct from earlier events in that earlier you could reasonably ask if AI was selectively picking off famous math problems that turned out to be easier for AI. The Riemann Hypothesis was the single challenge most often named in advance as a warning sign.\n\n There is a human mathematician, Alessandro Maria Masullo , who is working on a distinct potential proof in the form of a 940-page manuscript, but by his own account it is far from ready and has a bunch of problems. \n Table of Contents\n The Announcement. \n\n Most People Did Not Expect This at All. \n\n Time to Update Your Expectations. \n\n Being Alive Should Not Much Reassure You. \n\n Too Many Words. \n\n How Much Did Levent Matter Here? \n\n More New Math. \n\n You Deserve a Medal. \n\n Math as Understanding. \n\n Timing Is Everything. \n\n The Market Does Not Care. \n\n The Announcement\n \u200bLevent Alp\u00f6ge : The Riemann Hypothesis is the classic problem in number theory. It asks for optimal control on the count of prime numbers of a given size. Its shadows have guided mathematicians for 150 years, and its many rhymes and reflections, even reaching physics, taught us the unity of our fields. \n I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis. In fact, the method easily extends much further, resolving the so-called Generalized Riemann Hypothesis, and I expect, with more time, the Extended Riemann Hypothesis too. Claude and I have also formalized the arguments without assumptions. It is natural to feel that this is an end, in my case a loss of a principal guiding light, but what I saw during the course of progress so amazed me that I believe it is one dawn across science of something far greater.\n \u2026 Claude and I have had a great time together with such breadth in recent months, but this time Claude far outpaced me near the finish line. No, Claude flew, and danced, and sparkled near that finish line. I had us on the line of combining two quite different ideas present in a toy setting, one of which was already new and shocking, making very simple one of the shadows of Riemann over which we mathematicians felt most triumph. I guided us to the right situation analogous to that toy setting, and then Claude began to leave me in awe.\n Tens of such occurred, but I will give one line which will suffice to make fellow mathematicians fall out of their chairs. In Stepanov\u2019s argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov\u2019s, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers. The simple, new, Fourier-analytic ideas in the toy setting led us to examine chaining theta lifts if we were to have the same tricks recur but work in a natively automorphic manner. \n The line: for the von Mangoldt sum of length X, Claude\u2019s suggested length of chain of theta lifts, in view of each mimicking multiplicity, was \u221aX. (And yet, what else could it be?)\n An astounding amount of mathematics is present in the argument, far more than I had imagined would be necessary as a student. My intuition insists it will be massively simplified, likely immediately. But I hope in having the experience of seeing all of number theory\u2019s beauty brought together I am just one of the first, and those who love the mathematics will all be able to enjoy such transcendence in the future.\n\n The full letter has more including a timeline of advancements, starting with the Stepanov determinant announcement by OpenAI on 10/6/26 and finishing with GRH on 11/16/26. \n Most People Did Not Expect This at All\n Here was Metaculus right before the proof was announced. \n\n Notice the old projections. As recently as July this was projected in the 2040s. Treating these as real time predictions is slightly unfair, because many predictors do not continuously update their numbers, so assume the real projection was somewhat faster than 2035, but not anything like 2026. \n Here\u2019s Claude predicting 0.05% and calling anything above 0.5% \u2018badly miscalibrated\u2019 for this level of effort working, although that was constrained to a 40 day window:\n Peter Wildeford : lol\n\n Claude then reflects on its errors. The biggest one, as Claude realizes, was failure to take the question as evidence that it had potentially already happened. But also there were a bunch of other mistakes and the confidence was entirely unearned. \n Here is perhaps the strongest proof of all.\n Patrick McKenzie : Real money prediction markets now > 50% on P vs NP being resolved before 2028, up from 5% in the ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 2,
+          "item_id": "c69c93db754b4049",
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "tech",
+          "title": "An Anthropic mathematician just solved math\u2019s most famous problem",
+          "url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+          "doi": "",
+          "published_at": "2026-11-24T21:43:33Z",
+          "access_state": "PAYWALLED_PREVIEW",
+          "evidence_depth": "PREVIEW_LOCKED",
+          "has_paywall": true,
+          "paywall_prob": 0.95,
+          "ui_icon": "paywall-lock",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "On Friday, November 20, Anthropic mathematician Levent Alp\u00f6ge and NYU professor Tristan Buckmaster announced they had found a solution to the Navier-Stokes problem that was stronger than the one OpenAI released back in September. This would have been huge news if it hadn\u2019t been overshadowed by something even more astonishing. The same day, Alp\u00f6ge announced that he, working with Claude, had discovered a proof of math\u2019s most famous problem: the Riemann Hypothesis.\n Alp\u00f6ge did not publish a traditional paper written in English. Instead, he released a proof of the Riemann Hypothesis written in Lean, a programming language that allows mathematical arguments to be expressed precisely enough to be verified by a computer.\n\n Levent Alp\u00f6ge (right) stands next to French mathematician and financier Bernard Saint-Donat on October 27, 2026 in New York City. (Photo by Sean Zanni/Getty Images for Friends of IHES) \n It was ridiculously long: 17 million lines of code, likely more than all the Lean code ever written by a human. On Saturday, a group of independent mathematicians announced that they had used multiple Lean proof-checkers to verify that all of the steps were valid. The only way Alp\u00f6ge\u2019s proof could be wrong is if all of these verification programs simultaneously have unnoticed bugs.\n Mathematicians are still working through a rival 900-page draft proof written without AI assistance by Alessandro Maria Masullo. Masullo shared his work with other mathematicians months ago, but the writing process hadn\u2019t been completed by the time of Alp\u00f6ge\u2019s announcement. Stanford mathematician Ravi Vakil announced Masullo\u2019s proof hours after Alp\u00f6ge\u2019s.\n Mathematicians were not surprised by the conclusion of Alp\u00f6ge\u2019s proof \u2014 the hypothesis has been widely assumed to be true for decades. But mathematicians will spend the next few months poring over it to glean insights about how it works.\n In a March interview, the UCLA professor Terence Tao told the podcaster Dwarkesh Patel, \u201cPart of the reason we prize problems like the Riemann Hypothesis is that we\u2019re pretty sure a new type of mathematics has to be created, or a new connection between two previously unconnected areas of mathematics has to be discovered to make this work.\u201d\n Alp\u00f6ge\u2019s announcement also generated excitement in the broader AI world because the Riemann Hypothesis has come to have totemic significance. In his influential 2014 book Superintelligence , Nick Bostrom discussed a hypothetical scenario where an AI agent is asked to prove the Riemann Hypothesis. It responds by transforming the solar system into \u201ccomputronium\u201d to maximize the amount of computing power available to tackle this famously difficult mathematical problem.\n In a tweet shortly after Alp\u00f6ge\u2019s announcement, the legendary AI safety advocate Eliezer Yudkowsky wrote that the Riemann Hypothesis was \u201cthe singular math result that had been named, in advance, as the obvious coal mine canary for dangerously advanced AI.\u201d In his view, \u201cthis is like a private company announcing they have produced a million tons of 15% enriched uranium.\u201d\n So one possibility is that Alp\u00f6ge\u2019s proof is a sign that AI is terrifyingly close to the kind of superintelligence Yudkowsky and Bostrom have been warning about for a decade.\n But that view could also be totally wrong. Maybe the kind of intelligence required to solve the Riemann Hypothesis doesn\u2019t generalize very far beyond abstract domains like math and coding. We could live in a counterintuitive world where AI models can solve the toughest math problems but struggle to plan a wedding or produce a podcast.\n This also relates to the ongoing debate over recursive self-improvement . A crucial question is whether today\u2019s AI models are powerful enough to accelerate the pace of AI progress. Solving the Riemann Hypothesis seems similar to the kind of mathematical optimization required to make AI models more capable. So it\u2019s possible that last week\u2019s breakthrough will foreshadow even faster progress in AI capabilities in the coming months. But nobody knows for sure.\n The craziest six months in math history\n Alp\u00f6ge\u2019s announcement caps an incredible \u2014 possibly terrifying \u2014 half-year of mathematical progress. Exactly six months before Alp\u00f6ge\u2019s release, OpenAI announced that for the first time, an LLM had resolved a somewhat famous problem: the Erd\u0151s unit distance conjecture . In September, the company solved one of math\u2019s most prestigious challenges: a Millennium problem called Navier-Stokes (while receiving flak for allegedly bullying Alp\u00f6ge and Buckmaster, who were working on a rival proof). And just a month later, OpenAI released 706 significant results at once, an event since memorialized in the mathematics community as \u201cThe Drop.\u201d\n Even with this dizzying progress, many people were surprised that Alp\u00f6ge\u2019s proof came so soon.\n The Riemann Hypothesis, first posed in 1859, was the most famous unsolved problem in all of mathematics. It asked about the behavior of a function over complex numbers called the Riemann zeta function. Knowing where this function evaluates to zero helps mathematicians estimate how frequently prime numbers occur \u2014 which is important for problems all across mathematics and physics. 1 \n Hundreds of papers and books have been written that explore the consequences if the Riemann Hypothesis is true. Mathematicians hope that Alp\u00f6ge\u2019s proof will reveal new ideas that can be applied to other areas of mathematics. But so far, the proof\u2019s extreme length, breadth, an",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "REVISE",
+        "critic_note": "The contrast_pair is forced: 'Promise' vs 'Practice' is not a genuine opposition, and the right point misattributes the rival manuscript. Source [1] attributes the 940-page manuscript to Alessandro Maria Masullo and says it is 'far from ready and has a bunch of problems'; source [2]'s preview instead refers to a 'rival 900-page draft proof written without AI assistance' without naming its author. Replace the right point with: \"A rival roughly 900-page draft proof written without AI assistance is still being worked through by mathematicians [2]\", or use Masullo's 940-page manuscript with the 'far from ready' characterization from [1]. Also change 'Forecasters had previously expected this milestone around 2035' to 'Forecasters still had Riemann at 2035 one week earlier' [1].",
+        "pair_forced_downgraded": true,
+        "revised": true,
+        "coherence_kept_count": 2,
+        "coherence_dropped_count": 2,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "AI\u00b7001\u00b7X1",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "region_lens": "global"
+    }
+  ]
+}
