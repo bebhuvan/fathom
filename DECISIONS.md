@@ -162,3 +162,18 @@ the first story, past editions). The connections map joins when it is built.
 A source title in `stream.json` arrived double-encoded ("Seekersâ€™"). The build prints every such
 case as "fix in the pipeline" and publishes the text as received. Rejected: repairing it in the site
 (would silently change source data); stopping the build (one apostrophe should not block an edition).
+
+## 19. The feed reader repairs double-encoded text at the door (29 Nov 2026)
+
+RePEc's NEP feeds send some text double-encoded: their own feed bytes contain "â€™" where the
+paper says ’ (checked against the live feed on 29 Nov). `fathom/ingest/encoding.py` reverses this in
+`html_to_text_and_tail`, the one function every feed title and text passes through. The repair only
+touches runs that decode as valid UTF-8 and leaves correct text alone (tests in
+`tests/unit/test_encoding_repair.py`). This restores the writer's own text, so it does not break the
+"quotes are verbatim" rule; it undoes a publisher's error.
+The 16 records already stored were repaired once by `scripts/repair_double_encoding.py`, after a
+backup in `data/backups/`. `items.content_hash` was kept, because it keys cached embeddings and
+re-embedding would cost money for an apostrophe. The site's "fix in the pipeline" warning
+(decision 18) stays as a safety net for new sources.
+Rejected: the `ftfy` package (a dependency for a 40-line, well-tested function); repairing in the
+site (the pipeline's database and search would stay wrong).

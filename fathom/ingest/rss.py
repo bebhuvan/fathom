@@ -20,6 +20,7 @@ from typing import Callable
 import feedparser
 
 from fathom.config import FathomConfig
+from fathom.ingest.encoding import repair_double_encoding
 from fathom.ingest.net_guard import safe_urlopen
 from fathom.ingest.urls import canonicalize_url, extract_doi, extract_outbound_links
 
@@ -71,7 +72,8 @@ def html_to_text_and_tail(raw_html: str) -> tuple[str, str]:
     (last 700 chars BEFORE boilerplate stripping) so the Paywall Classifier sees both
     `Already a paid subscriber?` and trailing `Read more` cliffs.
     """
-    txt = html.unescape(raw_html or "")
+    # Some publishers send double-encoded text ("â€™" for ’); restore it before anything reads it.
+    txt = repair_double_encoding(html.unescape(raw_html or ""))
     txt = re.sub(r"<script[^>]*>[\s\S]*?</script>", " ", txt, flags=re.I)
     txt = re.sub(r"<style[^>]*>[\s\S]*?</style>", " ", txt, flags=re.I)
     txt = re.sub(r"</(?:p|div|li|br|h\d|tr|blockquote)>", "\n", txt, flags=re.I)
