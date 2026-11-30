@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fathom · The subject index</title>
+<meta name="description" content="Direction C: the edition laid out like a thumb-indexed reference book, one band per subject.">
+<style>
+@font-face{font-family:"Funnel Display";src:url(fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnel-sans-latin-wght-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url(fonts/spline-sans-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+ --desk:#f2f3f6;--paper:#fff;--ink:#15171c;--ink2:#33363f;--mute:#5b5f6e;--faint:#8a8d9a;--line:#e6e7ec;--edge:#d9dbe2;--lit:#f6f7fa;
+ --ec:#a6eacb;--ec-ink:#0a7650;--gp:#d6f0a0;--gp-ink:#4d7200;--ai:#d7caff;--ai-ink:#5a3dd0;--en:#b8dcff;--en-ink:#1c62a6;
+ --sc:#a3e6e6;--sc-ink:#0b6b6b;--hi:#ffc6a0;--hi-ink:#b04d12;--so:#ffbdb4;--so-ink:#b3261e;--va:#d5dae3;--va-ink:#4a5568;
+ --w-inst:#cfe0ff;--w-inst-ink:#2756c8;--w-res:#ffe98c;--w-res-ink:#8a6400;--w-ind:#ffd0e0;--w-ind-ink:#bd2d62;
+ --ok:#0a7650;--warn:#9a6500;--bad:#d23a2a;
+ --p-bg:#15171c;--p-ink:#eef0f4;--p-mute:#a3a7b6;--p-line:#2c303b;--p-ok:#5fd6a3;--p-warn:#f2b84b;--p-bad:#ff7a6b;
+ --f-disp:"Funnel Display","Helvetica Neue",Arial,sans-serif;--f-text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;--f-util:"Spline Sans Mono",ui-monospace,Menlo,monospace;
+ --pad:64px;
+}
+.c-ec{--c:var(--ec);--ci:var(--ec-ink);--slot:0}.c-gp{--c:var(--gp);--ci:var(--gp-ink);--slot:1}
+.c-ai{--c:var(--ai);--ci:var(--ai-ink);--slot:2}.c-en{--c:var(--en);--ci:var(--en-ink);--slot:3}
+.c-sc{--c:var(--sc);--ci:var(--sc-ink);--slot:4}.c-hi{--c:var(--hi);--ci:var(--hi-ink);--slot:5}
+.c-so{--c:var(--so);--ci:var(--so-ink);--slot:6}.c-va{--c:var(--va);--ci:var(--va-ink);--slot:7}
+.inst{--hl:var(--w-inst);--wi:var(--w-inst-ink)}.res{--hl:var(--w-res);--wi:var(--w-res-ink)}.ind{--hl:var(--w-ind);--wi:var(--w-ind-ink)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 18px/1.6 var(--f-text);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+h1,h2,h3,p,blockquote,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.mono{font:400 13px/1.5 var(--f-util);color:var(--mute)}
+.mono b{font-weight:500;color:var(--ink)}
+.g{font-style:normal;font-family:var(--f-util);color:var(--wi,var(--mute));font-size:.8em}
+.w{font-style:italic;background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .2em;border-radius:1px}
+.ul{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:.16em;text-underline-offset:.11em;text-decoration-skip-ink:none}
+.ul:hover{text-decoration-color:var(--ci)}
+.top{max-width:1260px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.word{font:700 25px/1 var(--f-disp);letter-spacing:-.03em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.word i{display:flex;gap:2px}.word i b{width:5px;height:19px;border-radius:1px;background:var(--c)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink2)}.nav a[aria-current]{color:var(--ink);font-weight:600}
+.file{max-width:1260px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 132px}
+.paper{grid-column:1;grid-row:1;background:var(--paper);border:1px solid var(--edge);padding:var(--pad);min-width:0}
+.tabs{grid-column:2;grid-row:1;position:sticky;top:24px;align-self:start;margin-top:56px;display:flex;flex-direction:column;gap:6px}
+.tabs a{display:block;margin-left:-1px;padding:10px 14px 10px 16px;background:var(--lit);border:1px solid var(--edge);border-left:0;border-radius:0 8px 8px 0;font:500 14px/1.25 var(--f-text);text-decoration:none;color:var(--ink2)}
+.tabs a:first-child{background:var(--paper);color:var(--ink);font-weight:600}
+.tabs a:hover{color:var(--ink);background:var(--paper)}
+.dateline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kicker{font:500 22px/1.3 var(--f-disp);letter-spacing:-.01em;color:var(--mute)}
+.sec{margin-top:128px;scroll-margin-top:24px}
+.sh{font:500 44px/1.08 var(--f-disp);letter-spacing:-.03em}
+.sh small{font:400 18px/1 var(--f-text);letter-spacing:0;color:var(--mute);margin-left:12px;vertical-align:.5em}
+.lede{font-size:19px;color:var(--ink2);max-width:40em;margin-top:12px}
+
+/* a story is a file folder: a tab at its subject's place, a body that holds the story */
+.folders{display:flex;flex-direction:column;gap:48px;margin-top:48px}
+.ftab{display:inline-flex;align-items:center;gap:8px;margin-left:calc((100% - 220px) * var(--slot) / 7);min-width:220px;padding:10px 22px 8px;background:var(--c);color:var(--ink);font:600 16px/1.2 var(--f-disp);letter-spacing:-.005em;text-decoration:none;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);border-radius:6px 6px 0 0}
+.fbody{border:1px solid var(--edge);border-top:4px solid var(--c);background:var(--paper);padding:36px 40px 0}
+.fgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.fh{font:500 38px/1.1 var(--f-disp);letter-spacing:-.03em}
+.fh a{text-decoration:none}.fh a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.claim{margin-top:16px;font-size:19px;color:var(--ink2)}
+.q{font-size:20px;line-height:1.5}
+.q + .q{margin-top:20px}
+.cite{display:block;margin-top:8px;font:400 14px/1.4 var(--f-text);color:var(--mute);font-style:normal}
+.cite a{color:var(--mute)}
+.ffoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:32px -40px 0;padding:16px 40px;border-top:1px solid var(--line);font-size:15px}
+.ffoot .go{font-weight:600;text-decoration:none}.ffoot .go:hover{text-decoration:underline}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ok)}
+.state::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.glyphs{letter-spacing:.2em;font-family:var(--f-util);font-size:13px}
+
+/* the one dark panel */
+.panel{background:var(--p-bg);color:var(--p-ink);margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:var(--pad)}
+.panel .kicker{color:var(--p-mute)}
+.panel .sh{color:var(--p-ink)}
+.panel .state{color:var(--p-ok)}
+.tally{display:flex;gap:40px;flex-wrap:wrap}
+.tally div{display:flex;flex-direction:column}
+.tally b{font:300 64px/1 var(--f-disp);letter-spacing:-.04em}
+.tally span{font-size:15px;color:var(--p-mute);margin-top:6px}
+.tally .warn b{color:var(--p-warn)}.tally .bad b{color:var(--p-bad)}
+.tests{margin-top:48px;display:flex;flex-direction:column;gap:40px}
+.test{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-top:28px;border-top:1px solid var(--p-line)}
+.test .who{font:600 15px/1.3 var(--f-disp);color:var(--c)}
+.test p{font:400 26px/1.3 var(--f-disp);letter-spacing:-.015em}
+.test dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:16px 0 0;font-size:15px}
+.test dt{color:var(--p-mute)}.test dd{margin:0}
+
+/* the lower half: research, long reads, more to explore, how it was made */
+.research{margin-top:48px;display:flex;flex-direction:column;gap:64px}
+.rs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.rs .meta{display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--mute)}
+.chip{display:inline-block;align-self:flex-start;padding:3px 10px;background:var(--c);color:var(--ink);font:600 13px/1.4 var(--f-disp);border-radius:4px}
+.rs h3{font:500 28px/1.15 var(--f-disp);letter-spacing:-.02em}
+.rs h3 a{text-decoration:none}.rs h3 a:hover{text-decoration:underline}
+.rs .q{margin-top:16px}
+.rs .ours{margin-top:14px;font-size:17px;color:var(--ink2)}
+.cov{display:flex;align-items:center;gap:8px}
+.reads{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}
+.rd .q{font-size:23px;line-height:1.45}
+.rd .by{margin-top:14px;font-size:15px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+.rd .by a{color:var(--ink);font-weight:600;text-decoration:none}.rd .by a:hover{text-decoration:underline}
+.more{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.more a{text-decoration:none;display:block}
+.more h3{font:500 30px/1.1 var(--f-disp);letter-spacing:-.02em}
+.more a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+.more p{margin-top:10px;font-size:16px;color:var(--ink2)}
+.sbar{display:flex;height:14px;margin-top:18px;gap:2px}
+.sbar i{background:var(--c);display:block}
+.made{margin-top:28px;font:400 30px/1.4 var(--f-disp);letter-spacing:-.015em;max-width:30em;color:var(--ink2)}
+.made b{font-weight:500;color:var(--ink)}
+.pulled{margin-top:32px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;font-size:16px;color:var(--ink2)}
+.pulled s{font:500 22px/1.3 var(--f-disp);color:var(--ink);text-decoration-thickness:2px}
+.pulled p{margin-top:8px;max-width:44em}
+.foot{max-width:1260px;margin:0 auto;padding:0 24px 64px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+ .fgrid{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:860px){
+ :root{--pad:20px}
+ body{font-size:17px}
+ .top{padding:16px;flex-direction:column;align-items:flex-start;gap:12px}
+ .nav{gap:4px 16px;font-size:14px}
+ .file{display:block;padding:0}
+ .paper{border-left:0;border-right:0;padding-top:28px}
+ .tabs{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;margin:0;gap:0;padding:0 16px;background:var(--desk);border-top:1px solid var(--edge);scrollbar-width:none}
+ .tabs a{margin:0 4px 0 0;border:1px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 13px 8px;white-space:nowrap;font-size:13px;flex:none}
+ .sec{margin-top:96px}
+ .sh{font-size:34px}
+ .ftab{min-width:0;margin-left:0;padding:9px 18px 7px;font-size:15px}
+ .fbody{padding:24px 20px 0}
+ .fh{font-size:29px}
+ .claim{font-size:17px}
+ .q{font-size:18px}
+ .ffoot{margin:24px -20px 0;padding:14px 20px}
+ .tally{gap:28px}.tally b{font-size:48px}
+ .test{grid-template-columns:1fr;gap:12px}
+ .test p{font-size:22px}
+ .rs,.pulled{grid-template-columns:1fr;gap:14px}
+ .rs .meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px}
+ .rs h3{font-size:24px}
+ .reads{grid-template-columns:1fr;gap:44px}
+ .rd .q{font-size:20px}
+ .more{grid-template-columns:1fr;gap:36px}
+ .more h3{font-size:27px}
+ .made{font-size:23px}
+ .foot{padding:24px 16px 48px}
+}
+
+.file{grid-template-columns:minmax(0,1fr) 172px}
+.thumbs{margin-top:0;top:0;gap:0;padding-top:96px}
+.thumbs a{display:flex;flex-direction:column;justify-content:center;gap:2px;height:76px;padding:0 16px 0 18px;border:0;border-radius:0 12px 12px 0;background:var(--c);color:var(--ink);font:600 16px/1.15 var(--f-disp);margin-bottom:4px;transition:transform .12s}
+.thumbs a:first-child{background:var(--c)}
+.thumbs a span{font:400 12px/1.3 var(--f-util);color:var(--ink2)}
+.thumbs a:hover{background:var(--c);transform:translateX(6px)}
+.thumbs a.none{background:var(--lit);color:var(--faint)}
+.say{margin-top:56px;font:500 64px/1.07 var(--f-disp);letter-spacing:-.04em;max-width:15em}
+.mission{margin-top:36px;font-size:20px;color:var(--ink2);max-width:36em}
+.index{margin-top:96px}
+.index-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.band{margin-top:112px;scroll-margin-top:24px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.bh h2{font:500 72px/1 var(--f-disp);letter-spacing:-.045em;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:16px;text-underline-offset:8px;text-decoration-skip-ink:none}
+.bh p{font:400 14px/1.4 var(--f-util);color:var(--mute)}
+.band .folders{margin-top:40px}
+.entries{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.entry .what{font:500 14px/1.3 var(--f-text);color:var(--mute)}
+.entry h3{margin-top:6px;font:500 24px/1.2 var(--f-disp);letter-spacing:-.02em}
+.entry h3 a{text-decoration:none}.entry h3 a:hover{text-decoration:underline}
+.entry .q{margin-top:12px;font-size:18px}
+.entry .ours{margin-top:10px;font-size:16px;color:var(--ink2)}
+.loglist{margin-top:40px;columns:2;column-gap:56px}
+.loglist li{break-inside:avoid;padding:0 0 18px;font-size:16px;line-height:1.5}
+.loglist .src{display:block;font:400 13px/1.4 var(--f-util);color:var(--mute);margin-bottom:2px}
+.loghead{margin-top:44px;font:500 14px/1.3 var(--f-text);color:var(--mute)}
+.loghead + .loglist{margin-top:14px}
+.tests-sec{margin-top:128px}
+.tests-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+@media (max-width:1100px){.entries{grid-template-columns:1fr}.loglist{columns:1}}
+@media (max-width:860px){
+ .thumbs{padding:0 16px}
+ .thumbs a{height:auto;padding:9px 14px 8px;border-radius:8px 8px 0 0;margin:0 4px 0 0;font-size:14px;flex-direction:row;align-items:baseline;gap:8px}
+ .thumbs a:hover{transform:none}
+ .thumbs a span{font-size:11px}
+ .say{font-size:38px;margin-top:32px}
+ .mission{font-size:17px}
+ .index{margin-top:56px}
+ .band{margin-top:88px}
+ .bh h2{font-size:44px;text-decoration-thickness:11px;text-underline-offset:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="word" href="#"><i aria-hidden="true"><b class="c-ec"></b><b class="c-gp"></b><b class="c-ai"></b><b class="c-en"></b></i>Fathom</a><nav class="nav" aria-label="Site"><a href="#" aria-current="page">Today</a><a href="#">Today’s log</a><a href="#">Ongoing questions</a><a href="#">Connections</a><a href="#">Past editions</a><a href="#">Search</a></nav></header>
+<div class="file">
+<nav class="tabs thumbs" aria-label="Subjects"><a class="c-ec" href="#b-ec">Economy<span>9 today</span></a><a class="c-gp" href="#b-gp">Geopolitics<span>2 today</span></a><a class="c-ai" href="#b-ai">AI<span>3 today</span></a><a class="c-en" href="#b-en">Energy<span>2 today</span></a><a class="c-sc" href="#b-sc">Science<span>3 today</span></a><a class="c-hi" href="#b-hi">History<span>2 today</span></a><a class="c-so" href="#b-so">Society<span>5 today</span></a><a class="c-va" href="#b-va">Other<span>7 today</span></a></nav>
+<main class="paper" id="main">
+
+<section id="s-today">
+ <div class="dateline mono"><span><b>Edition 1</b> · Saturday 28 November 2026</span><span>2 stories published · 1 pulled before publishing</span></div>
+ <h1 class="say"><a class="ul c-gp" href="#">AI agents promise faster government, but risk breaking civil-military control</a>; and <a class="ul c-so" href="#">regret nudges move retirement advice only for those who underestimate longevity</a>.</h1>
+ <p class="mission">Fathom reads the primary record and the best independent writers on India and the world, follows every story as an ongoing question, and says in advance what would prove us wrong.</p>
+</section>
+<section class="panel tests-sec" id="s-tests"><div class="tests-head"><h2 class="sh">What would prove us wrong</h2><div class="tally"><div><b>2</b><span>tests</span></div><div class="warn"><b>0</b><span>under pressure</span></div><div class="bad"><b>0</b><span>proved wrong</span></div></div></div><div class="tests"><div class="test c-gp"><div class="who">Geopolitics<br><span class="state ok">Still holds</span></div>
+<div><p>A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership.</p><dl><dt>Story</dt><dd>AI Agents Promise Faster Government, But Risk Breaking Civil-Military Control</dd><dt>We’re checking</dt><dd>DoD AI incident reports, Congressional hearings</dd></dl></div></div><div class="test c-so"><div class="who">Society<br><span class="state ok">Still holds</span></div>
+<div><p>A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators.</p><dl><dt>Story</dt><dd>Regret Nudges Move Retirement Advice Only for Those Who Underestimate Longevity</dd><dt>We’re checking</dt><dd>Next NBER working paper or AER submission replicating Hurwitz &amp; Mitchell 2026</dd></dl></div></div></div></section>
+<div class="index"><section class="band c-ec" id="b-ec"><div class="bh"><h2>Economy &amp; markets</h2><p>1 long read · 8 log lines</p></div>
+<div class="entries"><article class="entry ind"><p class="what">Long read · <span class="g">◆</span> The Core (Govindraj Ethiraj) · 5 min</p>
+<h3><a href="https://www.thecore.in/opinion/the-plinth/india-e-rupee-cbdc-mandatory-welfare-maharashtra-tribal-aid-874733" rel="noopener">RBI&#x27;s E-Rupee Has Few Takers, But The Government Is Forcing Its Use</a></h3><blockquote class="q"><span class="w">On November 19, Maharashtra&#x27;s tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.</span></blockquote></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> RePEc Monetary Economics (NEP-MON)</span>Simple text and visual communication effectively influence firms&#x27; inflation expectations and central bank credibility, while complex text messaging fails to yield similar effects</li><li class="inst"><span class="src"><span class="g">■</span> RBI Speeches</span>RBI Governor Sanjay Malhotra addressed MSMEs as catalysts for a resilient and inclusive economy at the SME Finance &amp; Investment Summit on November 27, 2026</li><li class="inst"><span class="src"><span class="g">■</span> RBI Regulatory Notifications</span>RBI issued amendment directions on November 27, 2026, mandating banks to place temporary debit holds on suspected money mule accounts to prevent cyber-enabled financial frauds</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Labor &amp; Demography (NEP-LAB)</span>A field experiment embedded wage and benefit information from an employer-review platform on job ads for 265,000 users of a Swiss job-board network</li><li class="inst"><span class="src"><span class="g">■</span> RBI Regulatory Notifications</span>RBI issued directions on November 27, 2026, governing cash withdrawal transactions through ATMs and point of sale terminals for all scheduled commercial banks</li><li class="inst"><span class="src"><span class="g">■</span> RBI Research Publications</span>The Reserve Bank of India issued certificates of authorisation under the Payment and Settlement Systems Act, 2007 for setting up and operating payment systems in India</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Monetary Economics (NEP-MON)</span>A capped floor dating method preserves high-inflation contractions and adds positive-growth years below 3 percent and more than two percentage points below trend across 139 emerging economies</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Monetary Economics (NEP-MON)</span>A monetary policy shock raises the cost of domestic-currency funding one for one on impact in Uruguay&#x27;s bimonetary banking system, affecting new loan pricing</li></ul></section><section class="band c-gp" id="b-gp"><div class="bh"><h2>Geopolitics</h2><p>1 story · 1 log line</p></div>
+<div class="folders">
+<article class="folder c-gp">
+ <a class="ftab" href="#">Geopolitics</a>
+ <div class="fbody">
+  <div class="fgrid">
+   <div><h3 class="fh"><a href="#">AI Agents Promise Faster Government, But Risk Breaking Civil-Military Control</a></h3><p class="claim">AI agents could accelerate government workflows from months to minutes, yet their autonomy creates a double alignment problem that threatens constitutional civil-military relations.</p></div>
+   <div><blockquote class="q ind"><span class="w">Government is slow, bureaucratic, and maddeningly inefficient.</span><span class="cite"><span class="g" aria-hidden="true">◆</span> <a href="https://www.chinatalk.media/p/the-agentic-state" rel="noopener">ChinaTalk (Jordan Schneider)</a></span></blockquote><blockquote class="q ind"><span class="w">AI plays outside the political bounds that contain other challenges, however odious.</span><span class="cite"><span class="g" aria-hidden="true">◆</span> <a href="https://warontherocks.com/the-double-alignment-problem-civil-military-relations-in-the-age-of-artificial-intelligence/" rel="noopener">War on the Rocks</a></span></blockquote></div>
+  </div>
+  <div class="ffoot"><span>2 sources <span class="glyphs" aria-hidden="true">◆ ◆</span> · Test: <span class="state ok">Still holds</span></span><a class="go" href="#">Read the story →</a></div>
+ </div>
+</article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> RePEc Development (NEP-DEV)</span>Mexican municipalities with greater export concentration in US-tariff-targeted products experienced significantly larger nearshoring effects during the 2018-19 US-China trade disruptions</li></ul></section><section class="band c-ai" id="b-ai"><div class="bh"><h2>AI &amp; computing</h2><p>2 long reads · 1 log line</p></div>
+<div class="entries"><article class="entry ind"><p class="what">Long read · <span class="g">◆</span> Cloudflare Engineering &amp; Radar Blog · 5 min</p>
+<h3><a href="https://blog.cloudflare.com/phpaftershell-waf-protection/" rel="noopener">How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws</a></h3><blockquote class="q"><span class="w">On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP&#x27;s default file-based session handler that can lead to remote code execution.</span></blockquote></article><article class="entry ind"><p class="what">Long read · <span class="g">●</span> Don&#x27;t Worry About the Vase · 5 min</p>
+<h3><a href="https://thezvi.substack.com/p/fable-and-mythos-52-the-system-card" rel="noopener">Fable and Mythos 5.2: The System Card</a></h3><blockquote class="q"><span class="w">It’s that time again: Introducing the world’s most powerful model, Claude Mythos 5.2.</span></blockquote></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> NBER Working Papers</span>AlphaFold2, released in 2021, predicts protein three-dimensional structures, reshaping how structural biologists choose between new questions and deepening existing ones</li></ul></section><section class="band c-en" id="b-en"><div class="bh"><h2>Energy &amp; minerals</h2><p>2 log lines</p></div>
+<p class="loghead">From today’s log</p><ul class="loglist"><li class="inst"><span class="src"><span class="g">■</span> US EIA Today in Energy</span>Global electricity generation more than doubled from 15.1 trillion kWh in 2000 to 31.8 trillion kWh in 2025, driven by population and economic growth</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Energy Economics (NEP-ENE)</span>Dedicated battery vessels separate batteries from host ships, coupling at ports to recharge and making battery-electric shipping economical for deep-sea fleets</li></ul></section><section class="band c-sc" id="b-sc"><div class="bh"><h2>Science</h2><p>1 research paper · 2 log lines</p></div>
+<div class="entries"><article class="entry res"><p class="what">Overlooked research · <span class="g">▲</span> eLife (Biotech &amp; Quantitative Biology) · Barely covered elsewhere</p>
+<h3><a href="https://doi.org/10.7554/elife.109043.3" rel="noopener">Investigation of disease-relevant lysine acetylation sites in α-synuclein enabled by non-canonical amino acid mutagenesis</a></h3><blockquote class="q"><span class="w">Aggregates of α-synuclein (αS) are hallmarks of synucleinopathies, including Parkinson’s disease (PD) and multiple system atrophy (MSA).</span></blockquote><p class="ours">Identifying K80 acetylation as protective could lead to new Parkinson&#x27;s disease treatments.</p></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> bioRxiv Neuroscience Preprints</span>Photoacoustic tomography tracks microvascular rarefaction and impaired cerebral oxygen delivery in aging mouse brains, validated against microvascular and microglial histology</li><li class="res"><span class="src"><span class="g">▲</span> bioRxiv Neuroscience Preprints</span>Hemodynamic responses measured with fNIRS scale with transcranial direct current stimulation intensity up to 6 mA across 14 healthy adults</li></ul></section><section class="band c-hi" id="b-hi"><div class="bh"><h2>History &amp; institutions</h2><p>1 research paper · 1 log line</p></div>
+<div class="entries"><article class="entry res"><p class="what">Overlooked research · <span class="g">▲</span> NBER Working Papers · Barely covered elsewhere</p>
+<h3><a href="https://www.nber.org/papers/w36049#fromrss" rel="noopener">Bureaucratic Rigidity and Battle Outcomes: Evidence from Military Logistics in the Ming Dynasty</a></h3><blockquote class="q"><span class="w">Bureaucratic rules meant to improve accountability can undermine state effectiveness.</span></blockquote><p class="ours">Shows how rigid bureaucratic rules can undermine state effectiveness even when intended to improve accountability.</p></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> NBER Working Papers</span>A 1492 Ming reform shifting military grain delivery from salt merchants to a state relay system caused more supply shortages at formerly merchant-supplied garrisons</li></ul></section><section class="band c-so" id="b-so"><div class="bh"><h2>Society</h2><p>1 story · 1 long read · 3 log lines</p></div>
+<div class="folders">
+<article class="folder c-so">
+ <a class="ftab" href="#">Society</a>
+ <div class="fbody">
+  <div class="fgrid">
+   <div><h3 class="fh"><a href="#">Regret Nudges Move Retirement Advice Only for Those Who Underestimate Longevity</a></h3><p class="claim">Among people who underestimate their survival odds, learning that retirees regret not buying annuities raises annuity recommendations by 16.9 pp (p&lt;0.001), while learning they regret undersaving cuts aggressive-saving advice by 15.4 pp (p&lt;0.05); effects are statistically insignificant for those who overestimate survival.</p></div>
+   <div><blockquote class="q res"><span class="w">Among underestimators, annuity regret information increased annuitization recommendations by 16.9 percentage points (approximately 38%), while savings regret information reduced recommendations to significantly increase saving by 15.4 percentage points (approximately 28%).</span><span class="cite"><span class="g" aria-hidden="true">▲</span> <a href="https://www.nber.org/papers/w36047#fromrss" rel="noopener">NBER Working Papers</a></span></blockquote></div>
+  </div>
+  <div class="ffoot"><span>1 source <span class="glyphs" aria-hidden="true">▲</span> · Test: <span class="state ok">Still holds</span></span><a class="go" href="#">Read the story →</a></div>
+ </div>
+</article></div><div class="entries"><article class="entry ind"><p class="what">Long read · <span class="g">●</span> Data For India · 5 min</p>
+<h3><a href="https://www.dataforindia.com/affluent-sampling/" rel="noopener">How India samples its affluent households</a></h3><blockquote class="q"><span class="w">India&#x27;s Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.</span></blockquote></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> RePEc Labor &amp; Demography (NEP-LAB)</span>In 2024, 315,000 H-2A temporary seasonal work visas were issued to agricultural workers in the US, with earnings high but working conditions contested</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Economic &amp; Institutional History (NEP-HIS)</span>The Paradox of Inequality persists during the Malthusian epoch because elite reproductive success dilutes inherited wealth while narrowing disparities over time</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Environmental &amp; Resource Economics (NEP-ENV)</span>New AI methods test whether education mediates the relationship between renewable energy consumption and ecological footprint across sub-Saharan African countries</li></ul></section><section class="band c-va" id="b-va"><div class="bh"><h2>Other</h2><p>1 research paper · 6 log lines</p></div>
+<div class="entries"><article class="entry inst"><p class="what">Overlooked research · <span class="g">■</span> RBI Speeches · Barely covered elsewhere</p>
+<h3><a href="https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1593" rel="noopener">MSMEs as Catalysts for Building a Resilient and Inclusive Economy – Address by Shri Sanjay Malhotra, Governor at the SME Finance &amp; Investment Summit on November 27, 2026 -</a></h3><blockquote class="q"><span class="w">I have a personal connection with this sector.</span></blockquote><p class="ours">MSMEs are vital for inclusive growth, job creation, and building resilient domestic supply chains across India.</p></article></div><p class="loghead">From today’s log</p><ul class="loglist"><li class="res"><span class="src"><span class="g">▲</span> NBER Working Papers</span>US capital task productivity grew about 5 percentage points per year faster than labor task productivity, showing past automation&#x27;s role in future AI-driven growth explosions</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Macroeconomics (NEP-MAC)</span>Contract information from titles and descriptions predicts lifetime trading volume and dispute risk for 802,863 resolved Polymarket markets listed between January 2023 and May 2026</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Macroeconomics (NEP-MAC)</span>What pays beyond the degree? A systematic review of educational credentials and early-career earnings</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Economic &amp; Institutional History (NEP-HIS)</span>Local inheritance institutions determined whether the European Marriage Pattern reflected economic distress or female empowerment centuries before the demographic transition</li><li class="res"><span class="src"><span class="g">▲</span> RePEc Energy Economics (NEP-ENE)</span>Governance moderates the relationship between migrant remittances and electricity access across 40 sub-Saharan African countries between 1990 and 2022</li><li class="inst"><span class="src"><span class="g">■</span> European Council on Foreign Relations (ECFR)</span>Ali al-Amoudi, born in Khan Younis in 1975, served as Yahya Sinwar&#x27;s chief of staff in Hamas&#x27; Izz al-Din al-Qassam Brigades starting in 2017</li></ul></section></div>
+<section class="sec" id="s-more"><h2 class="sh">More to explore</h2><div class="more">
+<a href="#"><h3>Today’s log</h3><p>24 lines from 14 sources: everything that came in worth noting, one line each.</p><div class="sbar" aria-hidden="true"><i class="c-ec" style="flex:8"></i><i class="c-gp" style="flex:1"></i><i class="c-ai" style="flex:1"></i><i class="c-en" style="flex:2"></i><i class="c-sc" style="flex:2"></i><i class="c-hi" style="flex:1"></i><i class="c-so" style="flex:3"></i><i class="c-va" style="flex:6"></i></div></a>
+<a href="#"><h3>Ongoing questions</h3><p>13 questions we follow for months. Every story belongs to one.</p><div class="sbar" aria-hidden="true"><i class="c-ec" style="flex:3"></i><i class="c-gp" style="flex:2"></i><i class="c-ai" style="flex:3"></i><i class="c-en" style="flex:3"></i><i class="c-sc" style="flex:2"></i></div></a>
+<a href="#"><h3>Connections map</h3><p>13 questions on one ring, 1 connection that held up.</p></a>
+</div></section>
+<section class="sec" id="s-made"><h2 class="sh">How today’s edition was made</h2><p class="made">We checked <b>68</b> sources, kept <b>655</b> items and set <b>166</b> aside as noise. We drafted <b>2</b> stories, had each checked by a second AI model from a different company, checked <b>3</b> quotes word for word, and published <b>2</b>.</p><div class="pulled"><span>Pulled before publishing</span><div><s>AI Proves Riemann Hypothesis, Yudkowsky Sees Uranium</s><p>Why: The contrast_pair is forced: &#x27;Promise&#x27; vs &#x27;Practice&#x27; is not a genuine opposition, and the right point misattributes the rival manuscript.</p></div></div></section>
+</main>
+</div>
+<footer class="foot"><span>Fathom · Edition 1 · Design mock-up v20, built from the pipeline’s real output</span><span>Our words are in plain type. Writers’ own words are in italics, highlighted.</span></footer>
+
+</body>
+</html>

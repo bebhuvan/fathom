@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fathom · v20 home directions</title>
+<style>
+@font-face{font-family:"Funnel Display";src:url(fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800}
+:root{--desk:#f2f3f6;--ink:#15171c;--mute:#5b5f6e;--edge:#d9dbe2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.55 "Funnel Sans",Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:40px 24px 96px}
+h1{font:500 48px/1.05 "Funnel Display",Arial,sans-serif;letter-spacing:-.03em;margin:0}
+h2{font:500 30px/1.1 "Funnel Display",Arial,sans-serif;letter-spacing:-.02em;margin:0}
+p{margin:12px 0 0;max-width:46em;color:#33363f}
+.grid{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}
+.d h2 a{text-decoration:none}.d h2 a:hover{text-decoration:underline}
+.d p{font-size:16px}
+.frame{--s:.46;margin-top:18px;width:calc(1280px * var(--s));height:calc(1500px * var(--s));overflow:hidden;border:1px solid var(--edge);background:#fff}
+.frame iframe{width:1280px;height:1500px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.phones{margin-top:96px}
+.prow{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pf{--s:.72;width:calc(390px * var(--s));height:calc(1300px * var(--s));overflow:hidden;border:1px solid var(--edge);background:#fff}
+.pf iframe{width:390px;height:1300px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.prow b{display:block;font:500 18px/1.3 "Funnel Display",Arial,sans-serif;margin-bottom:8px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.prow{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.frame{--s:.27}.pf{--s:.42}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Four ideas for the home page</h1>
+<p>Each one keeps the Catalogue: white paper on a grey desk, index tabs on the paper’s edge, stories as file folders with subject tabs, one dark “What would prove us wrong” panel, the underlined headline sentence and writers’ words in italics with a wash. They differ in where the page gets its presence. All four are built from Edition 1’s real data. Open one to read it at full size.</p>
+
+<div class="grid">
+ <section class="d"><h2><a href="a-counter.html">A · Claim and counter</a></h2>
+  <p>Today’s headlines as one huge sentence, and straight under it, on black, the sentence that would prove it wrong.</p>
+  <div class="frame"><iframe src="a-counter.html" title="Direction A at desktop size" loading="lazy" tabindex="-1"></iframe></div></section>
+ <section class="d"><h2><a href="b-rose.html">B · The day’s rose</a></h2>
+  <p>The edition as one bold circular picture: eight subject petals, each sized by what really came in today, with the stories pinned on it.</p>
+  <div class="frame"><iframe src="b-rose.html" title="Direction B at desktop size" loading="lazy" tabindex="-1"></iframe></div></section>
+ <section class="d"><h2><a href="c-index.html">C · The subject index</a></h2>
+  <p>A reference book: coloured thumb tabs down the paper’s edge, and the whole day laid out subject by subject under big underlined names.</p>
+  <div class="frame"><iframe src="c-index.html" title="Direction C at desktop size" loading="lazy" tabindex="-1"></iframe></div></section>
+ <section class="d"><h2><a href="d-words.html">D · In their words</a></h2>
+  <p>The writers speak first, as large as their sentence allows; our headline and claim answer underneath.</p>
+  <div class="frame"><iframe src="d-words.html" title="Direction D at desktop size" loading="lazy" tabindex="-1"></iframe></div></section>
+</div>
+
+<section class="phones"><h2>On a phone (390px)</h2>
+ <div class="prow">
+  <div><b>A · Claim and counter</b><div class="pf"><iframe src="a-counter.html" title="Direction A on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+  <div><b>B · The day’s rose</b><div class="pf"><iframe src="b-rose.html" title="Direction B on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+  <div><b>C · The subject index</b><div class="pf"><iframe src="c-index.html" title="Direction C on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+  <div><b>D · In their words</b><div class="pf"><iframe src="d-words.html" title="Direction D on a phone" loading="lazy" tabindex="-1"></iframe></div></div>
+ </div>
+</section>
+</main>
+</body>
+</html>

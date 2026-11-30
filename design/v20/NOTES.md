@@ -1,0 +1,93 @@
+# v20 · Four ideas for the home page
+
+Open `index.html` to compare them side by side, or open each page on its own. Screenshots at 1280px and
+390px are in `shots/`.
+
+The brief: the home page needs presence and style, "not safe, not boring, not cliché". Five attempts on
+30 Nov (branch `design/refined`) were rejected: the built home (a plain blog with colour), a "refined"
+pass (lost the folders), wide third-cut folders (clumsy), calmer folders with the lead story open (too
+safe), and a ring dial of counts beside the flag (not working).
+
+## What all four keep
+
+- White paper on a cool grey desk, with index tabs on the paper's right edge (a sticky strip on phones).
+- Stories as **file folders**: a trapezoid subject tab sitting at that subject's fixed place along the top
+  (Economy far left, Other far right), so with eight stories the tabs step across the page like a real
+  drawer, and same-subject stories line up.
+- One dark **"What would prove us wrong"** panel.
+- The **underlined headline sentence**, writers' words in **italics with a wash**, Funnel Display, Funnel
+  Sans and Spline Sans Mono, the soft subject colours, big type and generous space.
+- The words from `docs/plain-language.md`.
+
+No numbered sections, no rules under section titles, no uppercase monospace labels: section titles are
+plain words in Funnel Display. Monospace is used only for the date line and log sources.
+
+## A · Claim and counter (`a-counter.html`)
+
+The page is a statement and its test. Today's headlines are set as one huge sentence (80px), each clause
+underlined in its subject's colour. Directly under it, the dark panel runs edge to edge and answers in the
+same way: "And we are proved wrong if…" followed by each story's test as one sentence, underlined in the
+same colours, with a green light where each still holds. Folders, research and long reads follow.
+
+From the subject: Fathom's whole promise is that every claim comes with the thing that would break it. Here
+the claim and its test are the first two things you see, one white and one black.
+
+## B · The day's rose (`b-rose.html`)
+
+The bold circular picture he liked in v19, made from real data and used as the front page, not a decoration
+beside it. A rose of eight petals, one per subject, always in the same place around the circle; a petal's
+area is how many of today's 33 items (2 stories, 3 research papers, 4 long reads, 24 log lines) belong to
+that subject. Numbered dots pin today's stories to their petals, and the same numbers sit in the headline
+sentence underneath. The edition number sits in the middle.
+
+From the subject: Florence Nightingale's rose diagram (1858), drawn to win an argument with evidence.
+Unlike the rejected ring dial, it is one shape with one meaning (where today's attention fell), shown large.
+
+## C · The subject index (`c-index.html`)
+
+The home page as a thumb-indexed reference book. The index tabs on the paper's edge become eight coloured
+thumb tabs, one per subject with today's count, always in the same order. The page under the headline
+sentence and the tests is the whole day, subject by subject: a huge subject name underlined in its colour,
+then that subject's stories (folders), research, long reads and log lines. A subject with nothing today
+shows one line, "Nothing today".
+
+From the subject: a catalogue you can thumb. It also answers "what came in on energy today?" without a
+separate page.
+
+## D · In their words (`d-words.html`)
+
+The writers speak first. Each story folder opens with its sources' own words, set as large as their length
+allows (96px for a short line, down to 34px for a long one), in italics with the wash; our headline and claim
+answer underneath under "What we make of it". After the tests, the research abstracts and long reads'
+first sentences form a wall of their words, each tagged with its subject.
+
+From the subject: Fathom's rule that our words are plain and theirs are italic and highlighted, turned into
+the page's voice. Its presence is the writers' sentences at poster scale.
+
+## One story, eight stories
+
+- **A**: the sentence grows a clause per story; at eight it is long, so the sentence would drop to about
+  56px past four stories. The counter-sentence grows the same way.
+- **B**: one story is one dot; eight are eight dots, possibly two on one petal (they sit side by side).
+  The rose itself does not depend on the story count.
+- **C**: stories go to their subject's band; empty subjects collapse to one line.
+- **D**: one folder per story; at eight the page is long but each folder is one screen.
+
+Not demonstrated with eight: that would need invented stories.
+
+## Real and not
+
+Everything is Edition 1's real data from `data/site_cache/`: headlines, claims, quotes (word for word),
+sources, tests, research, long reads, 24 log lines, 13 questions, 1 connection, the pipeline's counts and
+the pulled story. Nothing is illustrative.
+
+Two adjustments, both ours to decide in a port: headlines are lower-cased for the running sentence (the
+pipeline sends title case; acronyms kept, proper nouns would need the pipeline's help), and research
+abstracts are cut to their first sentence.
+
+## How it's built
+
+`build.py` reads the cache and writes the four pages (`python3 design/v20/build.py` from the repo root).
+`shoot.sh` takes the screenshots (Chromium and ImageMagick). The fonts are copied into `fonts/` from
+`web/public/fonts/` with their OFL licences, because `design/fonts/` doesn't have the Funnel faces.
+Light mode only; dark mode not attempted.
