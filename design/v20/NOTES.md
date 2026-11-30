@@ -91,3 +91,30 @@ abstracts are cut to their first sentence.
 `shoot.sh` takes the screenshots (Chromium and ImageMagick). The fonts are copied into `fonts/` from
 `web/public/fonts/` with their OFL licences, because `design/fonts/` doesn't have the Funnel faces.
 Light mode only; dark mode not attempted.
+
+## B2 · The day's rose, second pass (`b2-rose.html`)
+
+Bhuvanesh picked the rose (30 Nov) and asked to push it further and to make the stories and headlines
+better. The first pass, `b-rose.html`, stays for comparison.
+
+- **One tile per item.** Each petal is a stack of equal-area tiles, one for each story, research paper,
+  long read and log line on that subject, so you can count them. Stories are the deep tiles at the heart,
+  in the subject's darker shade. The numbered badges are gone.
+- **Names on the rim.** Subject names run around a ring outside the petals, like a dial, using the same full
+  names as everywhere else. On phones the ring is replaced by a key under the rose.
+- **The rose opens.** Point at a petal or tap it (or its key entry on a phone): the other petals dim and the
+  side panel lists that subject's story, research, long reads and first log lines, with a link to the rest.
+- **Stories carry their petal.** Each story has its own small rose, with only its petal lit and the story's
+  deep tile showing, next to a large sentence-case headline. The claim runs at a reading width, and the quotes sit
+  underneath in a row.
+- **Fixes from the fresh-eyes review.** No box around the stories (tab plus subject-coloured rule only, text on
+  the column edge). Headlines appear twice, not three times (the tests panel names the subject instead).
+  No stray glyphs in the story footers. Zeros greyed out in the tests count. No "Today" tab repeating the menu.
+  No colour bars in More to explore. No trailing dash on a research title.
+- **Quote washes take the story's subject colour** instead of the source's kind (pink, gold, blue). A green
+  Geopolitics story now has green-washed quotes. The glyph (■ ▲ ◆ ● ○) still says what kind of source it
+  is. This departs from `web/DESIGN.md`'s source-kind washes and would need a decision before porting.
+
+The small script that drives the rose is inline here for the mock-up; the site's security policy forbids
+inline scripts, so a port moves it into a file. Without JavaScript the rose and the stories still show; only the
+petal panel does not open.

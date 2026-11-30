@@ -93,8 +93,8 @@ def first_sentence(text):
 def title_and_authors(title):
     if " -- by " in title:
         t, a = title.split(" -- by ", 1)
-        return t, a
-    return title, ""
+        return t.strip(" -–"), a
+    return title.strip(" -–"), ""
 
 
 def plural(n, one, many):
@@ -980,7 +980,325 @@ def build_d():
     )
 
 
+# ---------------------------------------------------------------- B2: the day's rose, second pass
+
+B2_CSS = """
+.file{grid-template-columns:minmax(0,1fr) 150px}
+.b2 .w{background:var(--c)}
+.b2 .g{color:var(--ink2)}
+.rfig{margin:0;overflow:hidden}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px;align-items:center;margin-top:24px}
+.rose2{width:100%;height:auto;display:block;overflow:visible;margin-left:-24px}
+.rose2 .tile{stroke:#fff;stroke-width:2}
+.rose2 .pet{cursor:pointer;outline:none}
+.rose2 .tile{transition:opacity .15s}
+.rose2.dim .pet .tile,.rose2.dim .pet .rim{opacity:.25}
+.rose2.dim .pet.on .tile,.rose2.dim .pet.on .rim{opacity:1}
+.rose2 .pet:focus-visible .tile{stroke:var(--ink)}
+.rose2 .rim{font:500 19px var(--f-text);fill:var(--ink)}
+.rose2 .rim tspan{fill:var(--mute);font-weight:400}
+.rose2 .hubl{font:500 18px var(--f-text);fill:var(--mute)}
+.rose2 .hub{font:300 150px var(--f-disp);letter-spacing:-.05em;fill:var(--ink)}
+.explore{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:420px}
+.xp{display:none}
+.xp.on{display:block}
+.xp h2{font:500 30px/1.1 var(--f-disp);letter-spacing:-.025em}
+.xp h2 span{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:8px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.xp .tl{margin-top:10px;font-size:15px;color:var(--mute)}
+.xp ul{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.xp li{font-size:15px;line-height:1.45;color:var(--ink2)}
+.xp li b{display:block;font:500 13px/1.4 var(--f-text);color:var(--mute)}
+.xp li.st{color:var(--ink);font:500 18px/1.25 var(--f-disp)}
+.xp li.st b{font-family:var(--f-text)}
+.xp .more-x{margin-top:16px;font-size:15px}
+.xp p.cap{margin-top:14px;font-size:16px;color:var(--ink2)}
+.xp p.hint{margin-top:14px;font-size:15px;color:var(--mute)}
+.rkey{display:none}
+.say-wrap{margin-top:72px}
+.say{margin-top:14px;font:500 66px/1.06 var(--f-disp);letter-spacing:-.04em;max-width:14.5em}
+.mission{margin-top:40px;font-size:19px;color:var(--ink2);max-width:38em}
+
+.stories{margin-top:56px;display:flex;flex-direction:column;gap:112px}
+.story .ftab{min-width:240px;margin-left:calc((100% - 240px) * var(--slot) / 7)}
+.story .rule{height:5px;background:var(--c)}
+.sgrid{display:grid;grid-template-columns:184px minmax(0,1fr);gap:48px;margin-top:36px}
+.shead h3{font:500 52px/1.05 var(--f-disp);letter-spacing:-.04em;max-width:15em}
+.shead h3 a{text-decoration:none}
+.shead h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:6px;text-underline-offset:6px}
+.mini{width:184px;height:184px;display:block}
+.mini .tile{stroke:#fff;stroke-width:4}
+.mini .ghost{opacity:.55}
+.emb{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.sbody{margin-top:24px}
+.sbody .claim{margin:0;font-size:21px;line-height:1.55;color:var(--ink2);max-width:36em}
+.qs{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 40px}
+.qs .q{font-size:22px;line-height:1.45}
+.qs .q + .q{margin-top:0}
+.b2 blockquote.q{margin-left:-.2em}
+.b2 blockquote.q .cite{margin-left:.2rem}
+.sfoot{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px;color:var(--ink2)}
+.sfoot .go{margin-left:auto;font-weight:600;color:var(--ink);text-decoration:none}
+.sfoot .go:hover{text-decoration:underline}
+
+.tests-sec{margin-top:128px}
+.tests-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.tally .zero b{color:var(--p-mute)}
+.t2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-top:28px;border-top:1px solid var(--p-line)}
+.t2 .who{font:600 17px/1.3 var(--f-disp);color:var(--c);display:flex;flex-direction:column;gap:8px}
+.t2 p{font:400 30px/1.25 var(--f-disp);letter-spacing:-.02em}
+.t2 .chk{margin-top:14px;font-size:16px;color:var(--p-mute)}
+.t2 .chk span{color:var(--p-ink)}
+
+.more2{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.more2 a{text-decoration:none;display:block}
+.more2 h3{font:500 30px/1.1 var(--f-disp);letter-spacing:-.02em}
+.more2 a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+.more2 p{margin-top:10px;font-size:16px;color:var(--ink2)}
+
+@media (max-width:1100px){
+ .sgrid{grid-template-columns:120px minmax(0,1fr);gap:32px}
+ .mini{width:120px;height:120px}
+ .hero2{grid-template-columns:1fr;gap:16px}
+ .rose2{margin-left:0;max-width:640px}
+ .explore{min-height:0}
+ .say{font-size:52px}
+}
+@media (max-width:860px){
+ .rose2 .rim{display:none}
+ .rose2{width:122%;max-width:none;margin:-8% 0 -8% -11%}
+ .rkey{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:18px}
+ .rkey button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}
+ .rkey i{width:12px;height:12px;border-radius:2px;background:var(--c);flex:none}
+ .rkey span{margin-left:auto;color:var(--mute)}
+ .say-wrap{margin-top:56px}
+ .say{font-size:38px;letter-spacing:-.035em}
+ .mission{font-size:17px}
+ .stories{gap:80px;margin-top:40px}
+ .story .ftab{min-width:0;margin-left:0}
+ .sgrid{grid-template-columns:1fr;gap:16px;margin-top:22px}
+ .shead h3{font-size:33px}
+ .mini{width:104px;height:104px}
+ .emb{flex-direction:row;align-items:center;gap:14px}
+ .sbody{margin-top:16px}
+ .sbody .claim{font-size:17px}.qs .q{font-size:19px}
+ .sfoot .go{margin-left:0}
+ .t2{grid-template-columns:1fr;gap:10px}
+ .t2 p{font-size:23px}
+ .more2{grid-template-columns:1fr;gap:36px}
+}
+"""
+
+
+def _items(c):
+    """A subject's items in the order the rose draws them, hub outward."""
+    out = [("story", s["sentence"]) for s in stories if s["subj"] == c]
+    out += [("research", r["title"]) for r in research if r["subj"] == c]
+    out += [("read", r["title"]) for r in reads if r["subj"] == c]
+    out += [("log", x["line"]) for x in log if x["subj"] == c]
+    return out
+
+
+def _arc(cx, cy, r, a0, a1, sweep=1):
+    p0 = f"{cx + r * math.cos(a0):.1f},{cy + r * math.sin(a0):.1f}"
+    p1 = f"{cx + r * math.cos(a1):.1f},{cy + r * math.sin(a1):.1f}"
+    return p0, p1, f"A{r:.1f},{r:.1f} 0 0 {sweep} {p1}"
+
+
+def _tile(cx, cy, r0, r1, a0, a1):
+    o0, _, outer = _arc(cx, cy, r1, a0, a1, 1)
+    i1 = f"{cx + r0 * math.cos(a1):.1f},{cy + r0 * math.sin(a1):.1f}"
+    i0 = f"{cx + r0 * math.cos(a0):.1f},{cy + r0 * math.sin(a0):.1f}"
+    return f"M{i0} L{o0} {outer} L{i1} A{r0:.1f},{r0:.1f} 0 0 0 {i0}Z"
+
+
+def rose2_svg(mini_for=None):
+    """The day's rose: eight petals, one tile per item, each tile the same area.
+    Stories are the deep tiles at the heart of their petal."""
+    mini = mini_for is not None
+    cx = cy = 400
+    r_in, r_max = (70, 330) if mini else (112, 300)
+    counts = {c: len(_items(c)) for c in ORDER}
+    k = (r_max**2 - r_in**2) / (max(counts.values()) or 1)
+    step = 2 * math.pi / len(ORDER)
+    gap = 0.016 if not mini else 0.03
+    out = []
+    for i, c in enumerate(ORDER):
+        a0 = -math.pi / 2 + i * step + gap
+        a1 = a0 + step - 2 * gap
+        items = _items(c)
+        tiles = ""
+        for j, (kind, text) in enumerate(items):
+            r0 = math.sqrt(r_in**2 + k * j)
+            r1 = math.sqrt(r_in**2 + k * (j + 1))
+            if mini:
+                fill = ("var(--ci)" if kind == "story" else "var(--c)") if c == mini_for else "var(--line)"
+            else:
+                fill = "var(--ci)" if kind == "story" else "var(--c)"
+            tiles += f'<path class="tile" d="{_tile(cx, cy, r0, r1, a0, a1)}" fill="{fill}"/>'
+        if not items:
+            tiles = f'<path class="tile" d="{_tile(cx, cy, r_in, r_in + 6, a0, a1)}" fill="var(--line)"/>'
+        if mini:
+            out.append(f'<g class="c-{c.lower()}{"" if c == mini_for else " ghost"}">{tiles}</g>')
+            continue
+        label = f"{e(NAMES[c])} <tspan>{len(items)}</tspan>"
+        mid = (a0 + a1) / 2
+        bottom = math.sin(mid) > 0.2
+        rl = r_max + (44 if bottom else 26)
+        if bottom:
+            p0, _, arc = _arc(cx, cy, rl, a1 + gap, a0 - gap, 0)
+        else:
+            p0, _, arc = _arc(cx, cy, rl, a0 - gap, a1 + gap, 1)
+        out.append(
+            f'<a class="pet c-{c.lower()}" href="#x-{c.lower()}" data-s="{c.lower()}" aria-label="{e(NAMES[c])}: {tally_words(TALLY[c])}">'
+            f"<title>{e(NAMES[c])}: {tally_words(TALLY[c])}</title>{tiles}"
+            f'<path id="arc-{c.lower()}" d="M{p0} {arc}" fill="none"/>'
+            f'<text class="rim"><textPath href="#arc-{c.lower()}" startOffset="50%" text-anchor="middle">{label}</textPath></text></a>'
+        )
+    if mini:
+        return f'<svg class="mini" viewBox="60 60 680 680" aria-hidden="true">{"".join(out)}</svg>'
+    hub = (
+        f'<text class="hubl" x="{cx}" y="{cy - 66}" text-anchor="middle">Edition</text>'
+        f'<text class="hub" x="{cx}" y="{cy + 52}" text-anchor="middle">{EDITION_NO}</text>'
+    )
+    total = sum(counts.values())
+    return (
+        f'<svg class="rose2" viewBox="20 20 760 760" role="img" aria-label="Today by subject: {total} items in eight petals, one tile each">'
+        + "".join(out)
+        + hub
+        + "</svg>"
+    )
+
+
+KIND_WORD = {"story": "Story", "research": "Overlooked research", "read": "Long read", "log": "Log"}
+
+
+def explorer():
+    total = sum(len(_items(c)) for c in ORDER)
+    key = "".join(
+        f'<button class="c-{c.lower()}" data-s="{c.lower()}" type="button"><i></i>{e(NAMES[c])}<span>{len(_items(c))}</span></button>'
+        for c in ORDER
+    )
+    panels = f"""<div class="xp on" id="x-all"><h2>Today, by subject</h2>
+<p class="cap">Every item in today’s edition and log is one tile: {plural(len(stories), "story", "stories")} (the deep tiles at the heart), {len(research)} overlooked research papers, {len(reads)} long reads and {len(log)} log lines, {total} in all. A petal’s size is how much came in on that subject.</p>
+<p class="hint">Point at a petal, or tap it, to see what’s in it.</p><div class="rkey">{key}</div></div>"""
+    for c in ORDER:
+        items = _items(c)
+        lis = ""
+        for kind, text in items[:5]:
+            cls = ' class="st"' if kind == "story" else ""
+            lis += f"<li{cls}><b>{KIND_WORD[kind]}</b>{e(text)}</li>"
+        rest = len(items) - 5
+        more = f'<p class="more-x"><a href="#">{rest} more in today’s log →</a></p>' if rest > 0 else ""
+        panels += f"""<div class="xp c-{c.lower()}" id="x-{c.lower()}"><h2><span>{e(NAMES[c])}</span></h2><p class="tl">{tally_words(TALLY[c])}</p><ul>{lis}</ul>{more}</div>"""
+    return f'<div class="explore" aria-live="polite">{panels}</div>'
+
+
+def story2(s):
+    c = s["subj"].lower()
+    quotes = "".join(quote(q) for q in s["quotes"])
+    label, tone = STATE[s["state"]]
+    n_subject = len(_items(s["subj"]))
+    return f"""
+<article class="story c-{c}">
+ <a class="ftab" href="#">{e(NAMES[s["subj"]])}</a>
+ <div class="rule"></div>
+ <div class="sgrid">
+  <div class="emb">{rose2_svg(mini_for=s["subj"])}<span>One of {n_subject} items on {e(NAMES[s["subj"]].lower() if s["subj"] != "AI" else NAMES[s["subj"]])} today</span></div>
+  <div>
+   <div class="shead"><h3><a href="#">{e(s["sentence"])}</a></h3></div>
+   <div class="sbody"><p class="claim">{e(s["claim"])}</p><div class="qs">{quotes}</div></div>
+   <div class="sfoot"><span>{plural(len(s["sources"]), "source", "sources")}</span><span class="state {tone}">Test {label.lower()}</span><a class="go" href="#">Read the story →</a></div>
+  </div>
+ </div>
+</article>"""
+
+
+def tests2():
+    n = len(stories)
+    warn = sum(1 for s in stories if s["state"] == "STRAINED")
+    bad = sum(1 for s in stories if s["state"] == "TRIPPED")
+    tally = (
+        f'<div class="tally"><div><b>{n}</b><span>{"test" if n == 1 else "tests"}</span></div>'
+        f'<div class="{"warn" if warn else "zero"}"><b>{warn}</b><span>under pressure</span></div>'
+        f'<div class="{"bad" if bad else "zero"}"><b>{bad}</b><span>proved wrong</span></div></div>'
+    )
+    rows = "".join(
+        f"""<div class="t2 c-{s["subj"].lower()}"><div class="who">{e(NAMES[s["subj"]])}{state_label(s["state"])}</div>
+<div><p>{e(s["test"])}.</p><p class="chk">We’re checking <span>{e(s["watching"])}</span></p></div></div>"""
+        for s in stories
+    )
+    return tally, f'<div class="tests">{rows}</div>'
+
+
+def more2():
+    return f"""<div class="more2">
+<a href="#"><h3>Today’s log</h3><p>{len(log)} lines from {log_sources} sources: everything that came in worth noting, one line each.</p></a>
+<a href="#"><h3>Ongoing questions</h3><p>{len(questions)} questions we follow for months. Every story belongs to one.</p></a>
+<a href="#"><h3>Connections map</h3><p>{len(questions)} questions on one ring, {plural(connections, "connection", "connections")} that held up.</p></a>
+</div>"""
+
+
+B2_JS = """<script>
+(function(){
+  var rose=document.querySelector('.rose2'), panels=document.querySelectorAll('.xp');
+  function show(id){
+    panels.forEach(function(p){p.classList.toggle('on', p.id==='x-'+id);});
+    rose.classList.toggle('dim', id!=='all');
+    rose.querySelectorAll('.pet').forEach(function(a){a.classList.toggle('on', a.dataset.s===id);});
+  }
+  rose.querySelectorAll('.pet').forEach(function(a){
+    a.addEventListener('mouseenter',function(){show(a.dataset.s);});
+    a.addEventListener('focus',function(){show(a.dataset.s);});
+    a.addEventListener('click',function(ev){ev.preventDefault();show(a.dataset.s);});
+  });
+  rose.addEventListener('mouseleave',function(){show('all');});
+  document.querySelectorAll('.rkey button').forEach(function(b){
+    b.addEventListener('click',function(){show(b.dataset.s);});
+  });
+})();
+</script>"""
+
+
+def build_b2():
+    tally, tests = tests2()
+    research_html = research_block().replace('<span class="mono">', '<span>')
+    body = f"""
+<div class="b2">
+<section id="s-today">
+ {dateline()}
+ <div class="hero2"><figure class="rfig">{rose2_svg()}</figure>{explorer()}</div>
+ <div class="say-wrap"><p class="kicker">Today we say</p>{headline_sentence("say")}</div>
+ <p class="mission">{e(MISSION)}</p>
+</section>
+<section class="sec" id="s-stories"><h2 class="sh">The stories</h2>
+<div class="stories">{"".join(story2(s) for s in stories)}</div></section>
+<section class="panel tests-sec" id="s-tests"><div class="tests-head"><h2 class="sh">What would prove us wrong</h2>{tally}</div>{tests}</section>
+<section class="sec" id="s-research"><h2 class="sh">Overlooked research</h2>
+<p class="lede">Research almost nobody else wrote about. Its own words first, then ours.</p>{research_html}</section>
+<section class="sec" id="s-reads"><h2 class="sh">Long reads</h2>
+<p class="lede">Long pieces worth the time, introduced only by each writer’s own first sentence.</p>{reads_block()}</section>
+<section class="sec" id="s-more"><h2 class="sh">More to explore</h2>{more2()}</section>
+<section class="sec" id="s-made"><h2 class="sh">How today’s edition was made</h2>{made_block()}</section>
+</div>"""
+    tabs = [
+        ("#s-stories", "Stories", ""),
+        ("#s-tests", "Tests", ""),
+        ("#s-research", "Research", ""),
+        ("#s-reads", "Long reads", ""),
+        ("#s-more", "More", ""),
+        ("#s-made", "How it was made", ""),
+    ]
+    return page(
+        "The day’s rose, second pass",
+        "Direction B, second pass: the rose built from one tile per item, and opened by subject.",
+        B2_CSS,
+        section_tabs(tabs),
+        body,
+        B2_JS,
+    )
+
+
 if __name__ == "__main__":
-    for name, fn in [("a-counter", build_a), ("b-rose", build_b), ("c-index", build_c), ("d-words", build_d)]:
+    for name, fn in [("a-counter", build_a), ("b-rose", build_b), ("c-index", build_c), ("d-words", build_d), ("b2-rose", build_b2)]:
         (OUT / f"{name}.html").write_text(fn())
         print("wrote", name)
