@@ -33,6 +33,8 @@ site, and a test (`tests/output/output.test.ts`) fails if they reappear in our l
 | Pulled before publishing                    | `edition.pulled` (pipeline: deaccessioned)    | A story stopped at review, with the reason                 |
 | The day's log                               | `edition.log` (pipeline: stream)              | Everything that came in, one line each                     |
 | More to explore                             | `MoreToExplore`                               | Ways into the rest of the site                             |
+| Connections map                             | `connectionsMap` (`src/data/map.ts`)          | Every question on one ring, lines for proven connections   |
+| Search                                      | `searchDocuments` (`src/data/search.ts`)      | Search over what we publish, nothing else                  |
 | Reference GP-001-01                         | `readableReference`                           | Subject · edition · story; permanent, for citing           |
 
 `src/data/schema.ts` keeps the pipeline's field names, because it describes the pipeline's files.
@@ -113,6 +115,15 @@ yet"), the status box, the counts, how it was made, sources, related, and the re
 The question page: the story so far, timeline, tests, stories, key data, and connections with their
 evidence.
 
+The connections map (`/connections/`): every ongoing question as a numbered dot on a ring, grouped by
+topic (a grey arc behind each group), coloured by subject; a line for each connection that held up,
+thicker the more often it has been seen. The picture is drawn at build time as SVG; the numbered list
+under it is the accessible version. A sparse map is shown sparse.
+
+Search (`/search/`): one plain form; results are written by `public/search.js` as text, never HTML,
+from `/search-index.json`. Every word must match; title matches rank first. Without JavaScript the
+page says so and points to the lists.
+
 ## Honesty rules
 
 The build enforces what a machine can check (`src/data/collection.ts` and the tests):
@@ -124,14 +135,19 @@ The build enforces what a machine can check (`src/data/collection.ts` and the te
 4. Material from held-back or pulled stories is left out of ongoing questions, and the build says so.
 5. Garbled text in the pipeline's data is reported by the build, not hidden or silently changed.
 6. Nothing on the public site is illustrative. Mock-ups stay in `../design/`. A picture that would
-   need data we don't have (the mock-ups' day clock, the hive map) is left out until the data exists.
-7. Writers are always named and linked; quotes stay short so they never replace the original.
-8. Every story page says its words were drafted by one AI model and checked by another.
-9. A saved offline copy always says it is a saved copy, with the date it was saved.
+   need data we don't have (the mock-ups' day clock) is left out until the data exists. The mock-ups'
+   hive is replaced by the connections map, which draws only real questions and proven connections.
+7. Search finds only what the site publishes; the pipeline's raw feed items are not searchable.
+8. Writers are always named and linked; quotes stay short so they never replace the original.
+9. Every story page says its words were drafted by one AI model and checked by another.
+10. A saved offline copy always says it is a saved copy, with the date it was saved.
+11. A connection is shown only with evidence we can publish; one left with none is left out.
+12. Search is fresh or says it failed: the offline copy never answers a search.
 
 ## Accessibility and speed
 
 - One `h1` per page; landmarks; a skip link; visible focus; `prefers-reduced-motion` and
   `prefers-color-scheme` respected.
 - No inline styles or scripts (the security policy forbids them); per-item colour comes from classes.
-- Under 50 KB of JavaScript per page (today about 2 KB); fonts subset; figures as inline SVG.
+- Under 50 KB of JavaScript per page (about 2 KB; the search page adds about 5 KB and fetches its
+  index only when you search); fonts subset; figures as inline SVG.

@@ -342,15 +342,31 @@ export function buildCollection(input: CollectionInput): Collection {
   }));
   const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
 
-  for (const edge of input.network.edges) {
+  // A connection is shown only with evidence we can publish: reports from held-back stories are
+  // dropped, and a connection left with no evidence is left out.
+  const edges = input.network.edges.flatMap((edge) => {
     for (const end of [edge.thread_a, edge.thread_b]) {
       if (!questionSlugs.has(end)) throw new CollectionError(`Connection points to unknown question ${end}`);
     }
-  }
+    const receipts = edge.receipts.filter((r) => !held.itemIds.has(r.item_id));
+    const where = `connection ${edge.thread_a} / ${edge.thread_b}`;
+    if (receipts.length < edge.receipts.length) {
+      quarantine.push({
+        where,
+        what: `${edge.receipts.length - receipts.length} piece(s) of evidence`,
+        why: "they belong to a story the pipeline held back",
+      });
+    }
+    if (receipts.length === 0) {
+      quarantine.push({ where, what: "the whole connection", why: "it has no evidence we can show" });
+      return [];
+    }
+    return [{ ...edge, receipts }];
+  });
 
   const questions: Question[] = input.threads.map((raw) => {
     const thread = cleanQuestion(raw, held, quarantine);
-    const connections: Connection[] = input.network.edges
+    const connections: Connection[] = edges
       .filter((e) => e.thread_a === thread.slug || e.thread_b === thread.slug)
       .map((e) => ({
         otherSlug: e.thread_a === thread.slug ? e.thread_b : e.thread_a,

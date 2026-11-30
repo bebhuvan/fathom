@@ -1,7 +1,7 @@
 ---
 import { site } from "../site.config.ts";
 
-export type Current = "today" | "log" | "questions" | "editions";
+export type Current = "today" | "log" | "questions" | "connections" | "editions" | "search";
 interface Props {
   current?: Current | undefined;
   logHref: string | null;
@@ -33,8 +33,14 @@ const here = (name: Current) => (current === name ? "page" : undefined);
       <a href="/questions/" aria-current={here("questions")}>
         Ongoing questions
       </a>
+      <a href="/connections/" aria-current={here("connections")}>
+        Connections
+      </a>
       <a href="/editions/" aria-current={here("editions")}>
         Past editions
+      </a>
+      <a href="/search/" aria-current={here("search")}>
+        Search
       </a>
       <button class="btn theme" type="button" data-theme-toggle hidden>
         Theme: system

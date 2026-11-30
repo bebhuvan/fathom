@@ -2,6 +2,7 @@
 // Today's log: everything that came in for an edition, one line each, grouped by subject. The line
 // is machine-written from the source; the link goes to the source itself.
 import type { StreamEntry } from "../data/schema.ts";
+import { itemAnchor } from "../data/search.ts";
 import {
   count,
   formatDay,
@@ -46,7 +47,7 @@ const groups = subjectOrder
           ).values(),
         ];
         return (
-          <li>
+          <li id={itemAnchor("e", e.accession_id)}>
             <p class="line">{e.delta_line}</p>
             <p class="mono src">
               <span class={`g ${k.wash}`} aria-hidden="true">

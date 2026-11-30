@@ -1,0 +1,67 @@
+---
+// Search over everything the site publishes. The form works as a plain link (/search/?q=…) so a
+// search can be shared; the results need JavaScript, and the page says so when it is off.
+import Page from "../layouts/Page.astro";
+import { getCollection } from "../data/load.ts";
+import { searchDocuments } from "../data/search.ts";
+import { count } from "../components/vocabulary.ts";
+
+const docs = searchDocuments(await getCollection());
+const n = (kind: string) => docs.filter((d) => d.kind === kind).length;
+---
+
+<Page
+  title="Search"
+  description="Search every story, ongoing question, piece of overlooked research, long read and log line on the site."
+  path="/search/"
+  current="search"
+  noindex
+  scripts={["/search.js"]}
+>
+  <div class="gut">
+    <div class="wrap file solo">
+      <main class="paper" id="main">
+        <header class="section-h">
+          <span class="no" aria-hidden="true">
+            ?
+          </span>
+          <h1 class="h1-section">Search</h1>
+          <p>
+            Everything we have published: {count(n("story"), "story", "stories")},{" "}
+            {count(n("question"), "ongoing question", "ongoing questions")},{" "}
+            {count(n("research"), "piece", "pieces")} of overlooked research,{" "}
+            {count(n("longread"), "long read", "long reads")} and {count(n("log"), "line", "lines")} from the
+            day’s log.
+          </p>
+        </header>
+        <form class="search" action="/search/" method="get" role="search" data-search>
+          <label for="q" class="lab">
+            Search for
+          </label>
+          <div class="search-row">
+            <input
+              id="q"
+              name="q"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="A word, a name, a place"
+              data-search-input
+            />
+            <button class="btn" type="submit">
+              Search
+            </button>
+          </div>
+        </form>
+        <noscript>
+          <p class="empty">
+            Search needs JavaScript, which is off in your browser. Everything is also reachable from
+            <a href="/questions/">Ongoing questions</a> and <a href="/editions/">Past editions</a>.
+          </p>
+        </noscript>
+        <p class="search-status mono" role="status" aria-live="polite" data-search-status></p>
+        <ol class="search-results" data-search-results></ol>
+      </main>
+    </div>
+  </div>
+</Page>

@@ -2,6 +2,7 @@
 // Long reads, introduced only by the writer's own first sentence. No summary of ours.
 import type { OpeningLine } from "../data/schema.ts";
 import { formatDay, sourceKinds } from "./vocabulary.ts";
+import { itemAnchor } from "../data/search.ts";
 
 interface Props {
   items: OpeningLine[];
@@ -13,7 +14,7 @@ const { items } = Astro.props;
   {items.map((l) => {
     const k = sourceKinds[l.provenance_kind];
     return (
-      <a href={l.url} rel="noopener" class={k.wash}>
+      <a href={l.url} rel="noopener" class={k.wash} id={itemAnchor("l", l.accession_id)}>
         <p class="q">
           <span class="w">{l.opening_line}</span>
         </p>

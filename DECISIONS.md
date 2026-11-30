@@ -155,7 +155,8 @@ Rejected: keeping the museum words with a glossary (makes every reader do the wo
 timestamp), not when we logged them, so a 24-hour clock of "when it moved" would mislead. The log
 shows what is true: items by subject, by kind, newest first. "More to explore" on the home page lists
 only parts of the site that exist, with pictures from real counts (today's log, ongoing questions,
-the first story, past editions). The connections map joins when it is built.
+the first story, past editions). The connections map joins when it is built (it did, replacing the
+first story: decision 21).
 
 ## 18. Garbled text is reported, not fixed by the site (29 Nov 2026)
 
@@ -177,3 +178,42 @@ re-embedding would cost money for an apostrophe. The site's "fix in the pipeline
 (decision 18) stays as a safety net for new sources.
 Rejected: the `ftfy` package (a dependency for a 40-line, well-tested function); repairing in the
 site (the pipeline's database and search would stay wrong).
+
+## 20. Search is hand-written, over published material only (30 Nov 2026)
+
+`/search/` searches stories, ongoing questions, overlooked research, long reads and log lines. The
+index (`/search-index.json`, about 20 KB today) is built from the same checked collection as the
+pages, so nothing held back or pulled can be found. Matching runs in the browser in
+`public/search.js` (about 5 KB, no dependency): every word must appear, ignoring case and accents;
+title matches rank first. Results are written as text, never HTML. The form is a plain GET to
+`/search/?q=…`, so a search can be shared; the security policy's `form-action` moved from `'none'`
+to `'self'` to allow it. The service worker never answers `/search-index.json` from a saved copy
+(offline, search says it could not load rather than showing old results) and does not save search
+links as pages.
+Rejected: Pagefind (a dependency and a build step for a few hundred short items; revisit when the
+index passes about 1 MB); the pipeline's own `search_index.json` (600 raw feed items never reviewed
+for publishing, with long excerpts of other people's text); a server-side search (needs a server).
+
+## 21. The connections map is a ring of real questions (30 Nov 2026)
+
+`/connections/` replaces the mock-ups' hive. Every ongoing question is a numbered dot on one ring,
+grouped by topic and coloured by subject; each connection that held up (`network.json` edges, with
+their evidence) is a line across the ring. It is drawn at build time as SVG, so it needs no
+JavaScript. Today it shows 13 questions and 1 connection, and looks that sparse on purpose. On the
+home page it takes the place of "Today's first story" in More to explore, which repeated the stories
+just above it.
+A connection needs evidence we can publish: reports from held-back stories are removed, and a
+connection left with none is left out and listed in the build log (this also applies to question
+pages).
+Rejected: a force-directed layout (needs a library or script, and moves between builds); hiding the
+map until it is fuller (the brief is to show what is true).
+
+## 22. The home keeps the mock-up's larger type and spacing (30 Nov 2026)
+
+Shown the v19 mock-up home and the built home side by side, Bhuvanesh chose "the one with the bigger
+text and the more spaced out things", the mock-up. Most sizes were already shared; the built home
+now also takes the mock-up's larger story cards (30px headlines, 17px quotes, more padding and
+space between cards) and its 38px headline sentence on phones. The mock-up's big figure numbers
+(such as "2.6%") appear only when a story carries a real figure; today's stories have none.
+Rejected: copying the mock-up's sample stories or made-up figures to fill the cards.
+

@@ -167,3 +167,43 @@ test("our labels use plain words, not the retired museum vocabulary", () => {
     }
   }
 });
+
+test("forms may only submit to this site", async () => {
+  const headers = await readFile(join(DIST, "_headers"), "utf8");
+  assert.match(headers, /form-action 'self'/);
+});
+
+test("search: the page, its script and an index of only our own pages", async () => {
+  const page = pages.find((p) => p.file === "search/index.html");
+  assert.ok(page, "search page missing");
+  assert.match(page.html, /<script type="module" src="\/search.js"><\/script>/);
+  assert.match(page.html, /<form[^>]+action="\/search\/"[^>]+method="get"/);
+  const script = await readFile(join(DIST, "search.js"), "utf8");
+  assert.doesNotMatch(
+    script,
+    /innerHTML|outerHTML|insertAdjacentHTML|document\.write/,
+    "results must be text",
+  );
+  const index = JSON.parse(await readFile(join(DIST, "search-index.json"), "utf8")) as Array<{
+    kind: string;
+    url: string;
+  }>;
+  assert.ok(index.length > 0);
+  const pagePaths = new Set(pages.map((p) => "/" + p.file.replace(/index\.html$/, "")));
+  for (const doc of index) {
+    const path = doc.url.split("#")[0] ?? "";
+    assert.ok(pagePaths.has(path), `search result points to a page that does not exist: ${doc.url}`);
+  }
+  for (const doc of index.filter((d) => d.url.includes("#"))) {
+    const [path, anchor] = doc.url.split("#");
+    const target = pages.find((p) => "/" + p.file.replace(/index\.html$/, "") === path);
+    assert.ok(target?.html.includes(`id="${anchor}"`), `no anchor ${doc.url}`);
+  }
+});
+
+test("the connections map draws one dot per ongoing question", () => {
+  const map = pages.find((p) => p.file === "connections/index.html");
+  assert.ok(map, "connections page missing");
+  const questions = pages.filter((p) => /^questions\/[^/]+\/index\.html$/.test(p.file)).length;
+  assert.equal((map.html.match(/<circle /g) ?? []).length, questions);
+});

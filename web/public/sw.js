@@ -47,6 +47,8 @@ sw.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== sw.location.origin) return;
+  // Search must be fresh or say it failed: the index is never answered from a saved copy.
+  if (url.pathname === "/search-index.json") return;
   if (url.pathname.startsWith("/_astro/") || url.pathname.startsWith("/fonts/")) {
     event.respondWith(cacheFirst(request));
   } else {
@@ -80,7 +82,9 @@ async function networkFirst(request, isPage) {
   const cache = await caches.open(PAGES);
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    // A shared search link (/search/?q=…) is not saved as a page of its own, so it cannot push saved
+    // stories out; offline, it falls back to the saved /search/ page below.
+    if (response.ok && new URL(request.url).search === "") {
       await cache.put(request, stamp(response));
       if (isPage) await trim(cache);
     }

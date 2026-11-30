@@ -23,6 +23,8 @@ interface Props {
   /** ISO times, for articles. */
   published?: string;
   modified?: string;
+  /** Extra scripts from /public that only this page needs, loaded as modules. */
+  scripts?: string[];
 }
 
 const {
@@ -35,6 +37,7 @@ const {
   current,
   published,
   modified,
+  scripts = [],
 } = Astro.props;
 const fullTitle = title === undefined ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
 const canonical = new URL(path, site.url).href;
@@ -96,6 +99,9 @@ const logHref = latest.log ? `/editions/${latest.code}/log/` : null;
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
     )}
     <script src="/site.js" defer></script>
+    {scripts.map((src) => (
+      <script is:inline type="module" src={src} />
+    ))}
   </head>
   <body>
     <a class="skip" href="#main">

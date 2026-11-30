@@ -52,6 +52,7 @@ export function sitePaths(collection: Collection): Array<{ path: string; lastmod
   return [
     { path: "/", lastmod: collection.latest.date },
     { path: "/questions/", lastmod: collection.latest.date },
+    { path: "/connections/", lastmod: collection.latest.date },
     { path: "/editions/", lastmod: collection.latest.date },
     ...collection.editions.map((e) => ({ path: `/editions/${e.code}/`, lastmod: e.date })),
     ...collection.editions

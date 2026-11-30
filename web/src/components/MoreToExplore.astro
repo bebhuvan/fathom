@@ -1,10 +1,11 @@
 ---
 // "More to explore": ways into the rest of the site, each with a small picture drawn from real data.
-// A part of the site appears here only once its page exists (the connections map does not yet).
+// A part of the site appears here only once its page exists.
 import type { Collection } from "../data/collection.ts";
 import SectionHeader from "./SectionHeader.astro";
 import SubjectBar from "./SubjectBar.astro";
-import { count, subjectName, subjectTone, testStates } from "./vocabulary.ts";
+import { connectionsMap, MAP_SIZE } from "../data/map.ts";
+import { count, subjectTone } from "./vocabulary.ts";
 
 interface Props {
   collection: Collection;
@@ -13,7 +14,7 @@ interface Props {
 const { collection, no } = Astro.props;
 const edition = collection.latest;
 const log = edition.log ?? [];
-const lead = edition.stories[0];
+const map = connectionsMap(collection);
 const questions = collection.questions;
 const spineW = 200 / Math.max(questions.length, 1);
 ---
@@ -70,28 +71,30 @@ const spineW = 200 / Math.max(questions.length, 1);
       </span>
       <span class="go">See all questions</span>
     </a>
-    {lead && (
-      <a
-        class={`explore-item wide-on-phone ${subjectTone(lead.sounding.catalogue_class)}`}
-        href={`/stories/${lead.id}/`}
-      >
-        <span class="rh">
-          <b>Today’s first story</b>
-        </span>
-        <span class="pic">
-          <span class="mini">
-            <span class="chip">{subjectName(lead.sounding.catalogue_class)}</span>
-            <span class="mt">{lead.sounding.headline}</span>
-            <span class={`state ${testStates[lead.sounding.tripwire.status].tone}`}>
-              <i />
-              {testStates[lead.sounding.tripwire.status].label}
-            </span>
-          </span>
-        </span>
-        <span class="rp">The claim, every source in its own words, and the test it must survive.</span>
-        <span class="go">Read it</span>
-      </a>
-    )}
+    <a class="explore-item" href="/connections/">
+      <span class="rh">
+        <b>Connections map</b>
+      </span>
+      <span class="pic">
+        <svg
+          viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
+          class="map-mini"
+          role="img"
+          aria-label={`${count(map.dots.length, "question", "questions")} and ${count(map.lines.length, "connection", "connections")} between them`}
+        >
+          {map.lines.map((l) => (
+            <path class="line" d={l.path} />
+          ))}
+          {map.dots.map((d) => (
+            <circle class={subjectTone(d.question.subject)} cx={d.x} cy={d.y} r="22" />
+          ))}
+        </svg>
+      </span>
+      <span class="rp">
+        How the questions connect: {count(map.lines.length, "link", "links")} so far, each backed by a source.
+      </span>
+      <span class="go">Open the map</span>
+    </a>
     <a class="explore-item" href="/editions/">
       <span class="rh">
         <b>Past editions</b>

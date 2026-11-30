@@ -101,7 +101,7 @@ subjects, not a subject of its own.)
 | Home | Today · Drawer · Tripwires · Rare items · Opening lines · How it was made · Threads | **Today · Stories · Tests · More · Research · Long reads · How it was made** |
 | Story | Object · Condition · How it was made · Sources · Where it sits | **Story · Test · How it was made · Sources · Related** |
 | Ongoing question | The question · Chronicle · Tripwires · Objects · Indicator · Connections | **Question · Timeline · Tests · Stories · Key data · Connections** |
-| Navigation | Today · Threads · Drawers | **Today · Ongoing questions · Past editions** |
+| Navigation | Today · Threads · Drawers | **Today · Today's log · Ongoing questions · Connections · Past editions · Search** |
 
 ## Settled
 

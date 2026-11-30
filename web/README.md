@@ -59,6 +59,8 @@ Addresses never change once published (story references are permanent). Words fo
 | `/questions/` and `/questions/<slug>/`                 | All ongoing questions; one question                                               |
 | `/editions/` and `/editions/001/`                      | Past editions; one edition                                                        |
 | `/editions/001/log/`                                   | The day's log for an edition (only for editions the pipeline still has a log for) |
+| `/connections/`                                        | Connections map: every ongoing question, and the connections between them         |
+| `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads                |
 | `/feed.xml`                                            | Atom feed of stories                                                              |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                                 |
 | `/design/`                                             | The design reference (not indexed)                                                |
