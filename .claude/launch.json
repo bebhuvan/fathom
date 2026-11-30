@@ -27,6 +27,24 @@
         "import functools,http.server as h\nclass H(h.SimpleHTTPRequestHandler):\n    extensions_map={**h.SimpleHTTPRequestHandler.extensions_map,'.html':'text/html; charset=utf-8'}\nh.ThreadingHTTPServer(('127.0.0.1',4330),functools.partial(H,directory='design')).serve_forever()"
       ],
       "port": 4330
+    },
+    {
+      "name": "fathom-refined",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": [
+        "x",
+        "-C",
+        "../fathom-refined/web",
+        "--",
+        "pnpm",
+        "astro",
+        "preview",
+        "--port",
+        "4323",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 4323
     }
   ]
 }
