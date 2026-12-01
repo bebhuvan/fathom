@@ -113,7 +113,9 @@ better. The first pass, `b-rose.html`, stays for comparison.
   No colour bars in More to explore. No trailing dash on a research title.
 - **Quote washes take the story's subject colour** instead of the source's kind (pink, gold, blue). A green
   Geopolitics story now has green-washed quotes. The glyph (■ ▲ ◆ ● ○) still says what kind of source it
-  is. This departs from `web/DESIGN.md`'s source-kind washes and would need a decision before porting.
+  is. This departs from `web/DESIGN.md`'s source-kind washes. **Decided 1 Dec 2026: Bhuvanesh chose the
+  subject colour.** The port must update `web/DESIGN.md` and add an entry to `DECISIONS.md` (rejected: the
+  source-kind washes, because a story's quotes then clashed with its own subject colour).
 
 The small script that drives the rose is inline here for the mock-up; the site's security policy forbids
 inline scripts, so a port moves it into a file. Without JavaScript the rose and the stories still show; only the
