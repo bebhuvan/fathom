@@ -2,7 +2,9 @@
 # Desktop (1280) and phone (390) screenshots of each direction, trimmed to the page's height.
 set -euo pipefail
 cd "$(dirname "$0")"
-for n in a-counter b-rose b2-rose c-index d-words; do
+pages=("$@")
+[ ${#pages[@]} -eq 0 ] && pages=(a-counter b-rose b2-rose b2-rose-1-story b2-rose-8-stories c-index d-words)
+for n in "${pages[@]}"; do
   for v in desktop:1280 phone:390; do
     name=${v%%:*}; w=${v##*:}
     out=shots/$n-$name.png
@@ -12,4 +14,4 @@ for n in a-counter b-rose b2-rose c-index d-words; do
     magick "$out" -crop "${w}x${h}+0+0" +repage "$out"
   done
 done
-identify shots/*.png
+for n in "${pages[@]}"; do identify shots/$n-*.png; done

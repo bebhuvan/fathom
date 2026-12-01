@@ -120,3 +120,32 @@ better. The first pass, `b-rose.html`, stays for comparison.
 The small script that drives the rose is inline here for the mock-up; the site's security policy forbids
 inline scripts, so a port moves it into a file. Without JavaScript the rose and the stories still show; only the
 petal panel does not open.
+
+### B2 · after the eight-story test and the second review (1 Dec)
+
+`stress.py` writes two test pages, each with a banner saying it is not real: `b2-rose-1-story.html` (Edition 1
+with its first story only) and `b2-rose-8-stories.html` (the two real stories repeated under other subjects
+and test states to make eight). They exist to check the layout and are not for publishing.
+
+Fixed after the test and a second fresh-eyes review:
+
+- "Under pressure" and "Proved wrong" were showing green; they now show amber and red.
+- The headline sentence steps down in size past three stories and again past five, so eight fit on about a
+  screen. On phones the sentence now comes before the rose, so the news is the first thing you read.
+- Each story's small rose lights only that story's tile, so two stories on one subject look different.
+- The tests panel lists trouble first (proved wrong, then under pressure) and links each test to its story.
+- Story tiles are a deeper shade of the subject's own colour, no longer the dark "ink" shades, one of which
+  was the same green as "Still holds".
+- The rose's centre shows the day's total (33 items) instead of a third copy of the edition number.
+- Clicking or tapping a petal keeps it open until you click it again, press Esc or pick "All subjects".
+  Hovering only previews. The phone key stays visible, with 44px tap targets.
+- Better for screen readers and keyboards: the rose is a group of controls, not a picture; a short spoken
+  line reports the chosen subject; petals have a clear focus ring.
+- Busy petals keep their colour, because the white lines between tiles thin out as tiles get thin.
+- Story headlines are always underlined in their subject colour. The caption has a small picture key (story
+  tile, other tile). The panel's "more" line says what is left. The panel's items link to their place on the
+  page, and the bare coverage score is gone.
+- Research and Long reads sections, and their tabs, only appear when there is something in them.
+- Back on the grid: no negative margins on the rose or quotes; index tabs back to their normal width.
+
+Left as is: side rim labels still read sideways, and the 8-story phone page is long (about 16,000px).

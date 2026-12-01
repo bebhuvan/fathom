@@ -72,6 +72,7 @@ ul,ol{padding:0;list-style:none}
 .ffoot .go{font-weight:600;text-decoration:none}.ffoot .go:hover{text-decoration:underline}
 .state{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ok)}
 .state::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.state.warn{color:var(--warn)}.state.bad{color:var(--bad)}
 .glyphs{letter-spacing:.2em;font-family:var(--f-util);font-size:13px}
 
 /* the one dark panel */
@@ -79,6 +80,7 @@ ul,ol{padding:0;list-style:none}
 .panel .kicker{color:var(--p-mute)}
 .panel .sh{color:var(--p-ink)}
 .panel .state{color:var(--p-ok)}
+.panel .state.warn{color:var(--p-warn)}.panel .state.bad{color:var(--p-bad)}
 .tally{display:flex;gap:40px;flex-wrap:wrap}
 .tally div{display:flex;flex-direction:column}
 .tally b{font:300 64px/1 var(--f-disp);letter-spacing:-.04em}
