@@ -80,6 +80,8 @@ def _normalize_shared_link_key(url: str) -> str:
         "bsky.app",
         "mastodon.social",
         "news.ycombinator.com",
+        "techmeme.com",
+        "mediagazer.com",
         "linkedin.com",
         "facebook.com",
         "substack.com",
@@ -874,9 +876,10 @@ def assemble_edition_candidates(
         by_indie_src[it["source_id"]].append(it)
     indie_candidates: list[dict] = []
     for _, s_list in by_indie_src.items():
-        indie_candidates.extend(s_list[:2])
+        s_list.sort(key=lambda x: x["published_ts"], reverse=True)
+        indie_candidates.extend(s_list[:1])
     indie_candidates.sort(key=lambda x: (x["published_ts"], x["char_len"]), reverse=True)
-    indie_candidates = indie_candidates[:80]
+    indie_candidates = indie_candidates[:180]
 
     indie_judge = DecisionJudge(conn, router=router)
     indie_scores = indie_judge.score_pool(indie_candidates, max_live_calls=20)

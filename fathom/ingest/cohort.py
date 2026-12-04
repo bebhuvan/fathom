@@ -503,7 +503,7 @@ def build_rss_cohort(config: FathomConfig, *, include_radar: bool = True) -> lis
         ("nicholasgruen", "Nicholas Gruen", 3, "INDIE_ESSAY", "global", "econ-policy", "https://nicholasgruen.substack.com/feed", "https://nicholasgruen.substack.com", True, False, "auto"),
 
         # --- Major Publications (honest paywall-aware RSS) & India Publications ---
-        ("ft-alphaville", "FT Alphaville", 2, "ANALYST_DESK", "global", "finance", "https://www.ft.com/alphaville?format=rss", "https://www.ft.com/alphaville", False, False, "freemium"),
+        ("ft-alphaville", "FT Alphaville (Further Reading)", 2, "ANALYST_DESK", "global", "finance", "https://ftav.substack.com/feed", "https://ftav.substack.com", True, False, "always_open"),
         ("ft-international", "Financial Times", 2, "ANALYST_DESK", "global", "global-macro", "https://www.ft.com/rss/home/international", "https://www.ft.com", False, False, "hard_paywall"),
         ("economist-fin", "The Economist (Finance & Economics)", 2, "ANALYST_DESK", "global", "macro-econ", "https://www.economist.com/finance-and-economics/rss.xml", "https://www.economist.com/finance-and-economics", False, False, "hard_paywall"),
         ("economist-lead", "The Economist (Leaders)", 2, "ANALYST_DESK", "global", "geopolitics", "https://www.economist.com/leaders/rss.xml", "https://www.economist.com/leaders", False, False, "hard_paywall"),
@@ -573,6 +573,14 @@ def build_rss_cohort(config: FathomConfig, *, include_radar: bool = True) -> lis
         ("puliyabaazi", "Puliyabaazi", 3, "INDIE_ESSAY", "india", "india-policy", "https://puliyabaazi.substack.com/feed", "https://puliyabaazi.substack.com", True, False, "auto"),
         ("filtercoffee", "Filter Coffee", 3, "INDIE_ESSAY", "india", "india-tech", "https://filtercoffee.substack.com/feed", "https://filtercoffee.substack.com", True, False, "auto"),
         ("finshots", "Finshots", 2, "ANALYST_DESK", "india", "india-markets", "https://finshots.in/rss/", "https://finshots.in", False, False, "always_open"),
+        ("theideasletter", "The Ideas Letter", 2, "INDIE_ESSAY", "global", "history", "https://www.theideasletter.org/feed/?post_type=essay", "https://www.theideasletter.org", False, False, "always_open"),
+        ("ruxandrabiotech", "Writing Ruxandra Bio (Ruxandra Teslo)", 3, "INDIE_ESSAY", "global", "science-bio", "https://www.writingruxandrabio.com/feed", "https://www.writingruxandrabio.com", True, False, "auto"),
+        ("google-research", "Google Research Blog", 2, "ANALYST_DESK", "global", "ai-research", "https://research.google/blog/rss/", "https://research.google/blog/", False, False, "always_open"),
+        ("theconversation", "The Conversation (Global Curated Desk)", 2, "ANALYST_DESK", "global", "culture", "https://theconversation.com/global/home-page.atom", "https://theconversation.com/global", False, False, "always_open"),
+        ("niemanlab", "Nieman Lab", 2, "ANALYST_DESK", "global", "tech", "https://www.niemanlab.org/feed/", "https://www.niemanlab.org", False, False, "always_open"),
+        ("jacobin", "Jacobin Magazine", 2, "INDIE_ESSAY", "global", "econ-policy", "https://jacobin.com/feed/", "https://jacobin.com", False, False, "always_open"),
+        ("bostonreview", "Boston Review (Essays)", 2, "INDIE_ESSAY", "global", "culture", "https://www.bostonreview.net/feed/?post_type=article", "https://www.bostonreview.net", False, False, "always_open"),
+        ("bostonreview-forum", "Boston Review (Forums)", 2, "INDIE_ESSAY", "global", "state-capacity", "https://www.bostonreview.net/feed/?post_type=forum", "https://www.bostonreview.net", False, False, "always_open"),
     ]
     for sid, name, tier, ped, reg, beat, feed, site, proxy, exp_pdf, pw_mode in inst:
         cohort.append(

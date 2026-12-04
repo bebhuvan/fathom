@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T09:18:37Z",
+  "updated_at": "2026-12-04T10:28:26Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -245,9 +245,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -545,9 +545,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "programmable-biotech-and-clinical-translation",
@@ -875,6 +875,33 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7003\u00b7S44",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC",
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC",
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world",
+        "science-and-biotech"
+      ],
+      "headline": "AI models confidently hallucinate medical, legal, and education answers, prompting Indians to verify outputs before trusting them",
+      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
+      "source_name": "The Daily Brief by Zerodha",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7003\u00b7S43",
       "kind": "stream",
       "domain_code": "EC",
@@ -923,6 +950,30 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "SC\u00b7003\u00b7S45",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "Anthropic researcher Levent Alp\u00f6ge claims Claude AI proved the Riemann Hypothesis in a November 20 note",
+      "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+      "source_name": "What's New (Terence Tao)",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EN\u00b7003\u00b7S35",
       "kind": "stream",
       "domain_code": "EN",
@@ -960,6 +1011,31 @@
         "ai-and-power"
       ],
       "headline": "US AI slowdown would not necessarily slow Chinese labs, which may keep advancing at roughly the same speed regardless of US regulation",
+      "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+      "source_name": "ChinaTalk (Jordan Schneider)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S46",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "US AI slowdown may not slow Chinese AI labs, which could keep advancing at roughly the same speed",
       "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
       "source_name": "ChinaTalk (Jordan Schneider)",
       "provenance_glyph": "\u25c6",
@@ -1055,7 +1131,7 @@
         "chokepoints",
         "grid-and-green-transition"
       ],
-      "headline": "Pattern recognition of 157,608 annual bilateral trade flows (2017-2025) across 17 HS codes maps battery material dynamics in lithium, cobalt, nickel, graphite, manganese, and finished lithium-ion accumulators",
+      "headline": "Pattern recognition of 157,608 annual bilateral trade flows across 17 HS codes maps battery material dynamics in global lithium-ion trade networks",
       "url": "https://arxiv.org/pdf/2612.02530.pdf",
       "source_name": "arXiv Economics & Quantitative Finance",
       "provenance_glyph": "\u25b2",
@@ -1082,6 +1158,32 @@
         "india-in-the-world"
       ],
       "headline": "GTA VI soundtrack debuted at No. 1 on Billboard 200 with 1.65 lakh equivalent album units",
+      "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
+      "source_name": "Filter Coffee",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S47",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "GTA VI soundtrack debuts at No. 1 on Billboard 200 with 1.65 lakh equivalent album units and 80.79 million streams",
       "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
       "source_name": "Filter Coffee",
       "provenance_glyph": "\u25cb",
@@ -1129,31 +1231,10 @@
       "themes": [
         "india-in-the-world"
       ],
-      "headline": "The internet killed original fiction, according to Works in Progress Issue 27",
+      "headline": "The internet killed original fiction as AI-generated content floods digital publishing platforms",
       "url": "https://www.worksinprogress.news/p/why-is-pop-culture-dying",
       "source_name": "Works in Progress",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7003\u00b7S06",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Dengue transmission in Brazil varies unevenly across municipalities between 2010-2016 and 2017-2022 due to socio-ecological factors",
-      "url": "https://www.medrxiv.org/content/10.64898/2026.11.30.26369295v1.full.pdf",
-      "source_name": "medRxiv Epidemiology & Public Health",
-      "provenance_glyph": "\u25b2",
       "thread_slug": "",
       "secondary_thread_slug": ""
     }

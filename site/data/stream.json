@@ -1,32 +1,32 @@
 {
   "edition_slug": "edition-2026-12-04",
-  "updated_at": "2026-12-04T09:18:36Z",
+  "updated_at": "2026-12-04T10:28:25Z",
   "total_entries": 26,
   "domain_breakdown": {
     "EC": 4,
     "GP": 0,
-    "AI": 6,
+    "AI": 7,
     "EN": 3,
     "SC": 3,
     "HI": 2,
     "SO": 1,
-    "VA": 7
+    "VA": 6
   },
   "region_breakdown": {
-    "india": 6,
+    "india": 5,
     "china-asia": 1,
     "us-eu": 1,
-    "global": 18
+    "global": 19
   },
   "class_breakdown": {
     "EC": 4,
     "GP": 0,
-    "AI": 6,
+    "AI": 7,
     "EN": 3,
     "SC": 3,
     "HI": 2,
     "SO": 1,
-    "VA": 7
+    "VA": 6
   },
   "badge_breakdown": {
     "CONVERGED": 10,
@@ -35,8 +35,8 @@
   },
   "entries": [
     {
-      "cluster_id": "stm-75f3a1286fc5",
-      "accession_id": "AI\u00b7003\u00b7S37",
+      "cluster_id": "stm-e057da860b11",
+      "accession_id": "AI\u00b7003\u00b7S44",
       "domain_code": "AI",
       "domain_slug": "ai-computing",
       "domain_name": "AI & Computing",
@@ -62,7 +62,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 2.012,
-      "delta_line": "Flipkart's IPO remains delayed as Walmart's stake and strategic plans hold the key to its public listing",
+      "delta_line": "AI models confidently hallucinate medical, legal, and education answers, prompting Indians to verify outputs before trusting them",
       "published_at": "2026-12-04T02:19:23Z",
       "published_ts": 1796350763,
       "lead_link": {
@@ -85,10 +85,10 @@
       },
       "related_links": [
         {
-          "item_id": "4d4d4b0adb6aea5e",
-          "title": "Why is Flipkart\u2019s IPO taking so long? Walmart may hold the key",
-          "url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
-          "article_url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
+          "item_id": "e838d1f4c61ac720",
+          "title": "AI models are confident liars. Indians must ask 3 questions before trusting them",
+          "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
+          "article_url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
           "pdf_url": "",
           "source_id": "theprint-opinion",
           "source_name": "ThePrint Opinion",
@@ -100,7 +100,7 @@
           "access_state": "PAYWALLED_PREVIEW",
           "ui_icon": "paywall-lock",
           "has_paywall": true,
-          "published_at": "2026-12-03T06:21:07Z"
+          "published_at": "2026-12-03T06:26:22Z"
         },
         {
           "item_id": "2428171254a584e0",
@@ -121,10 +121,10 @@
           "published_at": "2026-12-04T02:30:43Z"
         },
         {
-          "item_id": "ec1fce417d0f3009",
-          "title": "What was coding?",
-          "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
-          "article_url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too",
+          "item_id": "2cf7f0f33790a98e",
+          "title": "Should women be kings?",
+          "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
+          "article_url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
           "pdf_url": "",
           "source_id": "aeon",
           "source_name": "Aeon Essays",
@@ -136,13 +136,13 @@
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
-          "published_at": "2026-12-01T11:00:00Z"
+          "published_at": "2026-12-03T11:00:00Z"
         },
         {
-          "item_id": "449ab5fb52a36992",
-          "title": "The Molecular Secrets of the Water Bear\u2019s Remarkable Resilience",
-          "url": "https://nautil.us/the-molecular-secrets-of-the-water-bears-remarkable-resilience-1287313/",
-          "article_url": "https://nautil.us/the-molecular-secrets-of-the-water-bears-remarkable-resilience-1287313/",
+          "item_id": "4b4779823e12ff75",
+          "title": "New Evidence Suggests Exposing Babies to Nuts Curbs Serious Food Allergies Later",
+          "url": "https://nautil.us/new-evidence-suggests-exposing-babies-to-nuts-curbs-serious-food-allergies-later-1287309/",
+          "article_url": "https://nautil.us/new-evidence-suggests-exposing-babies-to-nuts-curbs-serious-food-allergies-later-1287309/",
           "pdf_url": "",
           "source_id": "nautilus",
           "source_name": "Nautilus",
@@ -154,7 +154,7 @@
           "access_state": "PAYWALLED_PREVIEW",
           "ui_icon": "paywall-lock",
           "has_paywall": true,
-          "published_at": "2026-12-03T21:00:00Z"
+          "published_at": "2026-12-03T20:00:00Z"
         }
       ],
       "source_count": 5,
@@ -188,7 +188,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.782,
-      "delta_line": "The internet killed original fiction, according to Works in Progress Issue 27",
+      "delta_line": "The internet killed original fiction as AI-generated content floods digital publishing platforms",
       "published_at": "2026-12-02T14:40:47Z",
       "published_ts": 1796222447,
       "lead_link": {
@@ -271,97 +271,6 @@
       "secondary_thread_hook": null
     },
     {
-      "cluster_id": "stm-4671304716e4",
-      "accession_id": "AI\u00b7003\u00b7S38",
-      "domain_code": "AI",
-      "domain_slug": "ai-computing",
-      "domain_name": "AI & Computing",
-      "domain_confidence": 0.69,
-      "secondary_domains": [
-        "EC",
-        "HI"
-      ],
-      "region_lens": "india",
-      "india_lens": true,
-      "palette_family": "lilac",
-      "catalogue_class": "AI",
-      "catalogue_class_name": "AI & Computing",
-      "secondary_classes": [
-        "EC",
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "cluster_badge": "CONVERGED",
-      "half_life": "arc",
-      "information_gain": 1.832,
-      "delta_line": "GTA VI soundtrack debuted at No. 1 on Billboard 200 with 1.65 lakh equivalent album units",
-      "published_at": "2026-12-03T02:30:31Z",
-      "published_ts": 1796265031,
-      "lead_link": {
-        "item_id": "84d2c43e804265ac",
-        "title": "Is the map of India changing? \ud83d\udd8a\ufe0f",
-        "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
-        "article_url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
-        "pdf_url": "",
-        "source_id": "filtercoffee",
-        "source_name": "Filter Coffee",
-        "tier": 3,
-        "pedigree": "INDIE_ESSAY",
-        "provenance_kind": "essayist",
-        "provenance_wash": "writer",
-        "provenance_glyph": "\u25cb",
-        "access_state": "OPEN_FULL_TEXT",
-        "ui_icon": "open-article",
-        "has_paywall": false,
-        "published_at": "2026-12-03T02:30:31Z"
-      },
-      "related_links": [
-        {
-          "item_id": "2cf7f0f33790a98e",
-          "title": "Should women be kings?",
-          "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
-          "article_url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
-          "pdf_url": "",
-          "source_id": "aeon",
-          "source_name": "Aeon Essays",
-          "tier": 2,
-          "pedigree": "INDIE_ESSAY",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "published_at": "2026-12-03T11:00:00Z"
-        },
-        {
-          "item_id": "4b4779823e12ff75",
-          "title": "New Evidence Suggests Exposing Babies to Nuts Curbs Serious Food Allergies Later",
-          "url": "https://nautil.us/new-evidence-suggests-exposing-babies-to-nuts-curbs-serious-food-allergies-later-1287309/",
-          "article_url": "https://nautil.us/new-evidence-suggests-exposing-babies-to-nuts-curbs-serious-food-allergies-later-1287309/",
-          "pdf_url": "",
-          "source_id": "nautilus",
-          "source_name": "Nautilus",
-          "tier": 2,
-          "pedigree": "INDIE_ESSAY",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb",
-          "access_state": "PAYWALLED_PREVIEW",
-          "ui_icon": "paywall-lock",
-          "has_paywall": true,
-          "published_at": "2026-12-03T20:00:00Z"
-        }
-      ],
-      "source_count": 3,
-      "edition_accession_id": "",
-      "thread_hook": null,
-      "secondary_thread_hook": null
-    },
-    {
       "cluster_id": "stm-68fb4e6eb946",
       "accession_id": "AI\u00b7003\u00b7S03",
       "domain_code": "AI",
@@ -379,7 +288,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.863,
-      "delta_line": "NSA advises immediate transition to post-quantum cryptography to protect national security systems",
+      "delta_line": "NSA advises immediate transition to post-quantum cryptography to protect national security systems from quantum threats",
       "published_at": "2026-12-03T12:13:29Z",
       "published_ts": 1796300009,
       "lead_link": {
@@ -444,6 +353,100 @@
       "secondary_thread_hook": null
     },
     {
+      "cluster_id": "stm-a5f02bafe48b",
+      "accession_id": "SC\u00b7003\u00b7S45",
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "domain_confidence": 0.807,
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold",
+      "catalogue_class": "SC",
+      "catalogue_class_name": "Science & Biology",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "cluster_badge": "CONVERGED",
+      "half_life": "lindy",
+      "information_gain": 1.778,
+      "delta_line": "Anthropic researcher Levent Alp\u00f6ge claims Claude AI proved the Riemann Hypothesis in a November 20 note",
+      "published_at": "2026-12-03T17:22:28Z",
+      "published_ts": 1796318548,
+      "lead_link": {
+        "item_id": "a2ae384694ef12cc",
+        "title": "Who owns the embedding of your mathematics?",
+        "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+        "article_url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+        "pdf_url": "",
+        "source_id": "terencetao",
+        "source_name": "What's New (Terence Tao)",
+        "tier": 1,
+        "pedigree": "ACADEMIC_JOURNAL",
+        "provenance_kind": "research",
+        "provenance_wash": "research",
+        "provenance_glyph": "\u25b2",
+        "access_state": "OPEN_FULL_TEXT",
+        "ui_icon": "open-article",
+        "has_paywall": false,
+        "published_at": "2026-12-03T17:22:28Z"
+      },
+      "related_links": [
+        {
+          "item_id": "ff1ca86cc219f01d",
+          "title": "What Are Authors For?",
+          "url": "https://www.bostonreview.net/articles/what-are-authors-for/",
+          "article_url": "https://www.bostonreview.net/articles/what-are-authors-for/",
+          "pdf_url": "",
+          "source_id": "bostonreview",
+          "source_name": "Boston Review (Essays)",
+          "tier": 2,
+          "pedigree": "INDIE_ESSAY",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "published_at": "2026-12-02T16:09:19Z"
+        },
+        {
+          "item_id": "d28f1d77d9daa848",
+          "title": "It's the End of Mathematics As We Know It. I Feel Fine.",
+          "url": "https://www.persuasion.community/p/i-am-a-mathematician-here-is-how",
+          "article_url": "https://www.persuasion.community/p/i-am-a-mathematician-here-is-how",
+          "pdf_url": "",
+          "source_id": "persuasion",
+          "source_name": "Persuasion",
+          "tier": 2,
+          "pedigree": "INDIE_ESSAY",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "access_state": "PAYWALLED_PREVIEW",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true,
+          "published_at": "2026-12-02T23:55:28Z"
+        }
+      ],
+      "source_count": 3,
+      "edition_accession_id": "",
+      "thread_hook": {
+        "slug": "ai-formal-math-and-scientific-discovery",
+        "guide_slug": "science-and-biotech",
+        "guide_title": "Science, Math & Bio Inflections",
+        "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?"
+      },
+      "secondary_thread_hook": null
+    },
+    {
       "cluster_id": "stm-3b02fc84139e",
       "accession_id": "EC\u00b7003\u00b7S28",
       "domain_code": "EC",
@@ -461,7 +464,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.95,
-      "delta_line": "BIS Working Paper 1403 examines monetary policy with high public debt held by leveraged financial intermediaries",
+      "delta_line": "BIS Working Paper 1403 finds high public debt held by leveraged intermediaries tightens leverage constraints via duration risk",
       "published_at": "2026-12-02T00:00:00Z",
       "published_ts": 1796169600,
       "lead_link": {
@@ -511,7 +514,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.95,
-      "delta_line": "Ignoring hemispheric homology miscalibrates parcel-level null models and cross-validation of brain maps",
+      "delta_line": "Ignoring hemispheric homology miscalibrates parcel-level null models and cross-validation of brain maps, simulation study finds",
       "published_at": "2026-12-02T00:00:00Z",
       "published_ts": 1796169600,
       "lead_link": {
@@ -556,7 +559,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.86,
-      "delta_line": "Medicaid prior authorization reduces prescription drug use through administrative burden rather than prices",
+      "delta_line": "Medicaid prior authorization reduces prescription drug use through administrative burden rather than price mechanisms",
       "published_at": "2026-12-03T13:27:19Z",
       "published_ts": 1796304439,
       "lead_link": {
@@ -584,6 +587,106 @@
       "secondary_thread_hook": null
     },
     {
+      "cluster_id": "stm-176ab96fe6e4",
+      "accession_id": "AI\u00b7003\u00b7S46",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "domain_confidence": 0.891,
+      "secondary_domains": [
+        "EC",
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "india_lens": false,
+      "palette_family": "lilac",
+      "catalogue_class": "AI",
+      "catalogue_class_name": "AI & Computing",
+      "secondary_classes": [
+        "EC",
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "cluster_badge": "CONVERGED",
+      "half_life": "arc",
+      "information_gain": 1.708,
+      "delta_line": "US AI slowdown may not slow Chinese AI labs, which could keep advancing at roughly the same speed",
+      "published_at": "2026-12-03T10:58:26Z",
+      "published_ts": 1796295506,
+      "lead_link": {
+        "item_id": "91170e761e832307",
+        "title": "If US AI slows down, what happens to Chinese AI?",
+        "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+        "article_url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+        "pdf_url": "",
+        "source_id": "sub-chinatalk",
+        "source_name": "ChinaTalk (Jordan Schneider)",
+        "tier": 2,
+        "pedigree": "ANALYST_DESK",
+        "provenance_kind": "analyst",
+        "provenance_wash": "writer",
+        "provenance_glyph": "\u25c6",
+        "access_state": "OPEN_FULL_TEXT",
+        "ui_icon": "open-article",
+        "has_paywall": false,
+        "published_at": "2026-12-03T10:58:26Z"
+      },
+      "related_links": [
+        {
+          "item_id": "7aec696573554e07",
+          "title": "AI macroeconomics",
+          "url": "https://www.grumpy-economist.com/p/ai-macroeconomics",
+          "article_url": "https://www.grumpy-economist.com/p/ai-macroeconomics",
+          "pdf_url": "",
+          "source_id": "sw-grumpyeconomist",
+          "source_name": "The Grumpy Economist",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "published_at": "2026-12-02T23:21:57Z"
+        },
+        {
+          "item_id": "4d383af22fc868f1",
+          "title": "Max Weber in Silicon Valley?",
+          "url": "https://www.theideasletter.org/essay/max-weber-in-silicon-valley/",
+          "article_url": "https://www.theideasletter.org/essay/max-weber-in-silicon-valley/",
+          "pdf_url": "",
+          "source_id": "theideasletter",
+          "source_name": "The Ideas Letter",
+          "tier": 2,
+          "pedigree": "INDIE_ESSAY",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "access_state": "PAYWALLED_PREVIEW",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true,
+          "published_at": "2026-12-03T19:54:37Z"
+        }
+      ],
+      "source_count": 3,
+      "edition_accession_id": "",
+      "thread_hook": {
+        "slug": "export-controls-vs-open-weight-diffusion",
+        "guide_slug": "ai-and-power",
+        "guide_title": "AI, Compute & State Power",
+        "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?"
+      },
+      "secondary_thread_hook": {
+        "slug": "datacenter-power-and-grid-allocation",
+        "guide_slug": "grid-and-green-transition",
+        "guide_title": "The Grid, Climate & Industrial Transition",
+        "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?"
+      }
+    },
+    {
       "cluster_id": "stm-209007afd940",
       "accession_id": "SC\u00b7003\u00b7S30",
       "domain_code": "SC",
@@ -601,7 +704,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.86,
-      "delta_line": "Evolutionary computation models N-player trust games for counterfactual analysis of group lending dynamics",
+      "delta_line": "Evolutionary computation models N-player trust games to analyze counterfactual group lending dynamics under full-repayment loan renewal rules",
       "published_at": "2026-12-03T05:00:00Z",
       "published_ts": 1796274000,
       "lead_link": {
@@ -646,7 +749,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.68,
-      "delta_line": "Swedish matched employer-employee data (2002-2012) reveals sex-, education-, and country-of-birth-segmented inter-occupational labour flows drive regional diversification",
+      "delta_line": "Swedish matched employer-employee data from 2002-2012 reveals segmented inter-occupation labour flows shape regional diversification by sex, education, and origin",
       "published_at": "2026-12-04T08:57:07Z",
       "published_ts": 1796374627,
       "lead_link": {
@@ -691,7 +794,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.68,
-      "delta_line": "Bayesian learning-to-rank pipeline converts unstructured narratives into uncertainty-aware performance metrics for data envelopment analysis",
+      "delta_line": "Bayesian learning-to-rank pipeline converts unstructured narratives into uncertainty-aware performance measures for data envelopment analysis",
       "published_at": "2026-12-04T05:00:00Z",
       "published_ts": 1796360400,
       "lead_link": {
@@ -744,7 +847,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.68,
-      "delta_line": "Pattern recognition of 157,608 annual bilateral trade flows (2017-2025) across 17 HS codes maps battery material dynamics in lithium, cobalt, nickel, graphite, manganese, and finished lithium-ion accumulators",
+      "delta_line": "Pattern recognition of 157,608 annual bilateral trade flows across 17 HS codes maps battery material dynamics in global lithium-ion trade networks",
       "published_at": "2026-12-03T05:00:00Z",
       "published_ts": 1796274000,
       "lead_link": {
@@ -789,7 +892,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.59,
-      "delta_line": "Alternating regret of o(sqrt(T)) is achievable for general Online Convex Optimization, resolving Cevher et al.'s open question for adversarial OLO",
+      "delta_line": "Researchers prove alternating regret bounds extend from online linear optimization to general online convex optimization problems",
       "published_at": "2026-12-04T08:51:26Z",
       "published_ts": 1796374286,
       "lead_link": {
@@ -834,7 +937,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.68,
-      "delta_line": "Ethiopian Demographic and Health Survey 2000-2025 shows infertility trends among married women driven by multilevel contextual and biological determinants",
+      "delta_line": "Ethiopian Demographic and Health Survey data tracks infertility trends and multilevel determinants among married women from 2000 to 2025",
       "published_at": "2026-12-02T00:00:00Z",
       "published_ts": 1796169600,
       "lead_link": {
@@ -862,60 +965,62 @@
       "secondary_thread_hook": null
     },
     {
-      "cluster_id": "stm-03737a9b9789",
-      "accession_id": "SC\u00b7003\u00b7S42",
-      "domain_code": "SC",
-      "domain_slug": "science-biology",
-      "domain_name": "Science & Biology",
-      "domain_confidence": 0.807,
+      "cluster_id": "stm-30fc407c8c4f",
+      "accession_id": "AI\u00b7003\u00b7S47",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "domain_confidence": 0.69,
       "secondary_domains": [
-        "AI"
+        "EC",
+        "SC"
       ],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "gold",
-      "catalogue_class": "SC",
-      "catalogue_class_name": "Science & Biology",
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "lilac",
+      "catalogue_class": "AI",
+      "catalogue_class_name": "AI & Computing",
       "secondary_classes": [
-        "AI"
+        "EC",
+        "SC"
       ],
       "themes": [
         "ai-and-power",
-        "science-and-biotech"
+        "india-in-the-world"
       ],
       "cluster_badge": "CONVERGED",
-      "half_life": "lindy",
-      "information_gain": 1.778,
-      "delta_line": "Anthropic mathematician Levent Alp\u00f6ge and AI model Claude posted a four-page proof of the Riemann hypothesis on November 20, 2026",
-      "published_at": "2026-12-03T17:22:28Z",
-      "published_ts": 1796318548,
+      "half_life": "arc",
+      "information_gain": 1.832,
+      "delta_line": "GTA VI soundtrack debuts at No. 1 on Billboard 200 with 1.65 lakh equivalent album units and 80.79 million streams",
+      "published_at": "2026-12-03T02:30:31Z",
+      "published_ts": 1796265031,
       "lead_link": {
-        "item_id": "a2ae384694ef12cc",
-        "title": "Who owns the embedding of your mathematics?",
-        "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
-        "article_url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+        "item_id": "84d2c43e804265ac",
+        "title": "Is the map of India changing? \ud83d\udd8a\ufe0f",
+        "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
+        "article_url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
         "pdf_url": "",
-        "source_id": "terencetao",
-        "source_name": "What's New (Terence Tao)",
-        "tier": 1,
-        "pedigree": "ACADEMIC_JOURNAL",
-        "provenance_kind": "research",
-        "provenance_wash": "research",
-        "provenance_glyph": "\u25b2",
+        "source_id": "filtercoffee",
+        "source_name": "Filter Coffee",
+        "tier": 3,
+        "pedigree": "INDIE_ESSAY",
+        "provenance_kind": "essayist",
+        "provenance_wash": "writer",
+        "provenance_glyph": "\u25cb",
         "access_state": "OPEN_FULL_TEXT",
         "ui_icon": "open-article",
         "has_paywall": false,
-        "published_at": "2026-12-03T17:22:28Z"
+        "published_at": "2026-12-03T02:30:31Z"
       },
       "related_links": [
         {
-          "item_id": "d28f1d77d9daa848",
-          "title": "It's the End of Mathematics As We Know It. I Feel Fine.",
-          "url": "https://www.persuasion.community/p/i-am-a-mathematician-here-is-how",
-          "article_url": "https://www.persuasion.community/p/i-am-a-mathematician-here-is-how",
+          "item_id": "449ab5fb52a36992",
+          "title": "The Molecular Secrets of the Water Bear\u2019s Remarkable Resilience",
+          "url": "https://nautil.us/the-molecular-secrets-of-the-water-bears-remarkable-resilience-1287313/",
+          "article_url": "https://nautil.us/the-molecular-secrets-of-the-water-bears-remarkable-resilience-1287313/",
           "pdf_url": "",
-          "source_id": "persuasion",
-          "source_name": "Persuasion",
+          "source_id": "nautilus",
+          "source_name": "Nautilus",
           "tier": 2,
           "pedigree": "INDIE_ESSAY",
           "provenance_kind": "essayist",
@@ -924,45 +1029,35 @@
           "access_state": "PAYWALLED_PREVIEW",
           "ui_icon": "paywall-lock",
           "has_paywall": true,
-          "published_at": "2026-12-02T23:55:28Z"
+          "published_at": "2026-12-03T21:00:00Z"
         }
       ],
       "source_count": 2,
       "edition_accession_id": "",
-      "thread_hook": {
-        "slug": "ai-formal-math-and-scientific-discovery",
-        "guide_slug": "science-and-biotech",
-        "guide_title": "Science, Math & Bio Inflections",
-        "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?"
-      },
+      "thread_hook": null,
       "secondary_thread_hook": null
     },
     {
-      "cluster_id": "stm-ba2112bb7a9e",
-      "accession_id": "EC\u00b7003\u00b7S43",
+      "cluster_id": "stm-f2073c9de584",
+      "accession_id": "EC\u00b7003\u00b7S48",
       "domain_code": "EC",
       "domain_slug": "macro-markets",
       "domain_name": "Macro & Markets",
       "domain_confidence": 0.632,
-      "secondary_domains": [
-        "AI"
-      ],
+      "secondary_domains": [],
       "region_lens": "india",
       "india_lens": true,
       "palette_family": "mint",
       "catalogue_class": "EC",
       "catalogue_class_name": "Macro & Markets",
-      "secondary_classes": [
-        "AI"
-      ],
+      "secondary_classes": [],
       "themes": [
-        "india-in-the-world",
-        "ai-and-power"
+        "india-in-the-world"
       ],
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.87,
-      "delta_line": "Tata Steel proposes acquisition of APL Apollo amid unhappy relatives, while AI models confidently lie on education, healthcare, and legal guidance",
+      "delta_line": "Tata Steel proposes acquisition of APL Apollo while Flipkart's IPO timing remains uncertain as Walmart's stake factors into the decision",
       "published_at": "2026-12-04T01:30:34Z",
       "published_ts": 1796347834,
       "lead_link": {
@@ -985,10 +1080,10 @@
       },
       "related_links": [
         {
-          "item_id": "e838d1f4c61ac720",
-          "title": "AI models are confident liars. Indians must ask 3 questions before trusting them",
-          "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
-          "article_url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
+          "item_id": "4d4d4b0adb6aea5e",
+          "title": "Why is Flipkart\u2019s IPO taking so long? Walmart may hold the key",
+          "url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
+          "article_url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
           "pdf_url": "",
           "source_id": "theprint-opinion",
           "source_name": "ThePrint Opinion",
@@ -1000,93 +1095,13 @@
           "access_state": "PAYWALLED_PREVIEW",
           "ui_icon": "paywall-lock",
           "has_paywall": true,
-          "published_at": "2026-12-03T06:26:22Z"
+          "published_at": "2026-12-03T06:21:07Z"
         }
       ],
       "source_count": 2,
       "edition_accession_id": "",
       "thread_hook": null,
       "secondary_thread_hook": null
-    },
-    {
-      "cluster_id": "stm-d338aaa8e195",
-      "accession_id": "AI\u00b7003\u00b7S10",
-      "domain_code": "AI",
-      "domain_slug": "ai-computing",
-      "domain_name": "AI & Computing",
-      "domain_confidence": 0.891,
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "india_lens": false,
-      "palette_family": "lilac",
-      "catalogue_class": "AI",
-      "catalogue_class_name": "AI & Computing",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "cluster_badge": "CONVERGED",
-      "half_life": "arc",
-      "information_gain": 1.708,
-      "delta_line": "US AI slowdown would not necessarily slow Chinese labs, which may keep advancing at roughly the same speed regardless of US regulation",
-      "published_at": "2026-12-03T10:58:26Z",
-      "published_ts": 1796295506,
-      "lead_link": {
-        "item_id": "91170e761e832307",
-        "title": "If US AI slows down, what happens to Chinese AI?",
-        "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
-        "article_url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
-        "pdf_url": "",
-        "source_id": "sub-chinatalk",
-        "source_name": "ChinaTalk (Jordan Schneider)",
-        "tier": 2,
-        "pedigree": "ANALYST_DESK",
-        "provenance_kind": "analyst",
-        "provenance_wash": "writer",
-        "provenance_glyph": "\u25c6",
-        "access_state": "OPEN_FULL_TEXT",
-        "ui_icon": "open-article",
-        "has_paywall": false,
-        "published_at": "2026-12-03T10:58:26Z"
-      },
-      "related_links": [
-        {
-          "item_id": "7aec696573554e07",
-          "title": "AI macroeconomics",
-          "url": "https://www.grumpy-economist.com/p/ai-macroeconomics",
-          "article_url": "https://www.grumpy-economist.com/p/ai-macroeconomics",
-          "pdf_url": "",
-          "source_id": "sw-grumpyeconomist",
-          "source_name": "The Grumpy Economist",
-          "tier": 3,
-          "pedigree": "INDIE_BLOG",
-          "provenance_kind": "writer",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cf",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "published_at": "2026-12-02T23:21:57Z"
-        }
-      ],
-      "source_count": 2,
-      "edition_accession_id": "",
-      "thread_hook": {
-        "slug": "export-controls-vs-open-weight-diffusion",
-        "guide_slug": "ai-and-power",
-        "guide_title": "AI, Compute & State Power",
-        "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?"
-      },
-      "secondary_thread_hook": {
-        "slug": "datacenter-power-and-grid-allocation",
-        "guide_slug": "grid-and-green-transition",
-        "guide_title": "The Grid, Climate & Industrial Transition",
-        "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?"
-      }
     },
     {
       "cluster_id": "stm-7a7154ed068b",
@@ -1106,7 +1121,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.924,
-      "delta_line": "Senate Republicans grilled Nvidia CEO Jensen Huang as aggressively as Democrats during his Dec. 3 Banking Committee testimony",
+      "delta_line": "Senate Republicans grilled Nvidia CEO Jensen Huang aggressively during his Dec. 3 Banking Committee testimony, diverging from Trump's praise",
       "published_at": "2026-12-04T00:31:27Z",
       "published_ts": 1796344287,
       "lead_link": {
@@ -1176,7 +1191,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.702,
-      "delta_line": "National Science Foundation launched X-Labs, a $1.5 billion initiative to fund big scientific research bets",
+      "delta_line": "National Science Foundation launched X-Labs, a $1.5 billion initiative funding big scientific research bets within its new technology directorate",
       "published_at": "2026-12-01T14:05:26Z",
       "published_ts": 1796133926,
       "lead_link": {
@@ -1247,7 +1262,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "arc",
       "information_gain": 2.072,
-      "delta_line": "How Are Consumers and Power Distribution Companies Benefiting from Smart Meters in India?",
+      "delta_line": "CEEW report examines consumer and power distribution company benefits from smart meters in India",
       "published_at": "2026-12-03T04:45:00Z",
       "published_ts": 1796273100,
       "lead_link": {
@@ -1292,7 +1307,7 @@
       "cluster_badge": "SILENT_PRIMARY",
       "half_life": "lindy",
       "information_gain": 2.142,
-      "delta_line": "Bank of England study finds sales equal to 1% of UK gilt supply raise 10-year yields by around 3.2 basis points",
+      "delta_line": "Bank of England study finds sales of 1% of UK gilt supply raise 10-year yields by around 3.2 basis points",
       "published_at": "2026-12-03T09:00:00Z",
       "published_ts": 1796288400,
       "lead_link": {
@@ -1349,7 +1364,7 @@
       "cluster_badge": "SIGNAL_DISPATCH",
       "half_life": "arc",
       "information_gain": 2.08,
-      "delta_line": "Data For India blog discusses rising energy demand driven by industrialization, urbanization, and changing consumption patterns",
+      "delta_line": "Data For India blog outlines rising energy demand driven by industrialization, urbanization, and changing consumption patterns",
       "published_at": "2026-12-01T11:39:25Z",
       "published_ts": 1796125165,
       "lead_link": {
@@ -1439,7 +1454,7 @@
       "cluster_badge": "CONVERGED",
       "half_life": "arc",
       "information_gain": 1.675,
-      "delta_line": "Astral Codex Ten discusses Netflix show The Altruists about Sam Bankman-Fried and Caroline Ellison",
+      "delta_line": "Astral Codex Ten discusses Netflix show The Altruists about Sam Bankman-Fried and Caroline Ellison within effective altruist circles",
       "published_at": "2026-12-02T06:57:11Z",
       "published_ts": 1796194631,
       "lead_link": {
@@ -1486,6 +1501,51 @@
       "secondary_thread_hook": null
     },
     {
+      "cluster_id": "stm-e33fc2dd306c",
+      "accession_id": "AI\u00b7003\u00b7S49",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "domain_confidence": 0.887,
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac",
+      "catalogue_class": "AI",
+      "catalogue_class_name": "AI & Computing",
+      "secondary_classes": [],
+      "themes": [],
+      "cluster_badge": "SIGNAL_DISPATCH",
+      "half_life": "arc",
+      "information_gain": 2.012,
+      "delta_line": "Google Research introduces MedGemma 2, an open health AI model built on Gemma 4 with medical tool calling and grounding",
+      "published_at": "2026-12-03T17:11:00Z",
+      "published_ts": 1796317860,
+      "lead_link": {
+        "item_id": "73987d8880bdf872",
+        "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+        "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "article_url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "pdf_url": "",
+        "source_id": "google-research",
+        "source_name": "Google Research Blog",
+        "tier": 2,
+        "pedigree": "ANALYST_DESK",
+        "provenance_kind": "analyst",
+        "provenance_wash": "writer",
+        "provenance_glyph": "\u25c6",
+        "access_state": "OPEN_FULL_TEXT",
+        "ui_icon": "open-article",
+        "has_paywall": false,
+        "published_at": "2026-12-03T17:11:00Z"
+      },
+      "related_links": [],
+      "source_count": 1,
+      "edition_accession_id": "",
+      "thread_hook": null,
+      "secondary_thread_hook": null
+    },
+    {
       "cluster_id": "stm-1dc95d67fb04",
       "accession_id": "AI\u00b7003\u00b7S20",
       "domain_code": "AI",
@@ -1503,7 +1563,7 @@
       "cluster_badge": "SIGNAL_DISPATCH",
       "half_life": "lindy",
       "information_gain": 2.009,
-      "delta_line": "Beyond Imitation essay argues acting as if superintelligence arrives in 2027 changes spending priorities",
+      "delta_line": "Karthik Tadepalli argues acting as if superintelligence arrives in 2027 matters because short timelines change spending priorities",
       "published_at": "2026-12-03T07:56:32Z",
       "published_ts": 1796284592,
       "lead_link": {
@@ -1548,7 +1608,7 @@
       "cluster_badge": "SIGNAL_DISPATCH",
       "half_life": "arc",
       "information_gain": 2.086,
-      "delta_line": "Elizabeth line ridership outside central London stations shows only 15% of trips originate beyond Greater London",
+      "delta_line": "TfL station counts show only 15% of Elizabeth line ridership outside central London originates outside Greater London",
       "published_at": "2026-12-01T04:59:24Z",
       "published_ts": 1796101164,
       "lead_link": {
@@ -1568,53 +1628,6 @@
         "ui_icon": "open-article",
         "has_paywall": false,
         "published_at": "2026-12-01T04:59:24Z"
-      },
-      "related_links": [],
-      "source_count": 1,
-      "edition_accession_id": "",
-      "thread_hook": null,
-      "secondary_thread_hook": null
-    },
-    {
-      "cluster_id": "stm-947f262911a0",
-      "accession_id": "VA\u00b7003\u00b7S22",
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "domain_confidence": 0.266,
-      "secondary_domains": [],
-      "region_lens": "india",
-      "india_lens": true,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "catalogue_class_name": "Varia",
-      "secondary_classes": [],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "cluster_badge": "SIGNAL_DISPATCH",
-      "half_life": "lindy",
-      "information_gain": 1.955,
-      "delta_line": "SEBI changes closing auction session and F&O settlement price calculation effective December 7, 2026",
-      "published_at": "2026-12-02T08:34:45Z",
-      "published_ts": 1796200485,
-      "lead_link": {
-        "item_id": "0d1f07ed69a1ce40",
-        "title": "Changes to Closing Auction Session (CAS)",
-        "url": "https://zerodha.com/z-connect/general/changes-to-closing-auction-session-cas",
-        "article_url": "https://zerodha.com/z-connect/general/changes-to-closing-auction-session-cas",
-        "pdf_url": "",
-        "source_id": "zerodha-zconnect",
-        "source_name": "Z-Connect (Nithin Kamath & Zerodha)",
-        "tier": 3,
-        "pedigree": "INDIE_ESSAY",
-        "provenance_kind": "essayist",
-        "provenance_wash": "writer",
-        "provenance_glyph": "\u25cb",
-        "access_state": "OPEN_FULL_TEXT",
-        "ui_icon": "open-article",
-        "has_paywall": false,
-        "published_at": "2026-12-02T08:34:45Z"
       },
       "related_links": [],
       "source_count": 1,

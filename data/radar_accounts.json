@@ -63,6 +63,15 @@
       "beat": "ai-tech",
       "feed_url": "https://hnrss.org/best",
       "site_url": "https://news.ycombinator.com/best"
+    },
+    {
+      "id": "radar-techmeme",
+      "name": "Techmeme (Link Convergence Radar)",
+      "platform": "techmeme",
+      "region": "global",
+      "beat": "ai-tech",
+      "feed_url": "https://www.techmeme.com/feed.xml",
+      "site_url": "https://www.techmeme.com"
     }
   ]
 }

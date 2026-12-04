@@ -1,6 +1,6 @@
 {
   "edition_slug": "edition-2026-12-04",
-  "generated_at": "2026-12-04T09:23:34Z",
+  "generated_at": "2026-12-04T10:33:27Z",
   "catalogue": {
     "drawer_no": 3,
     "drawer_code": "003",
@@ -2306,6 +2306,36 @@
   ],
   "opening_lines": [
     {
+      "item_id": "500589f7b75a82a0",
+      "source_name": "Chips and Cheese",
+      "pedigree": "ANALYST_DESK",
+      "beat": "semiconductors",
+      "title": "Qualcomm\u2019s Oryon 3 Reaches the Top",
+      "url": "https://chipsandcheese.com/p/qualcomms-oryon-3-reaches-the-top",
+      "published_at": "2026-11-26T02:14:27Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "verbatim_quote": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "hook": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "accession_id": "003\u00b7L9",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "slate",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6"
+    },
+    {
       "item_id": "fd9fa004150c4c37",
       "source_name": "Data For India",
       "pedigree": "INDIE_BLOG",
@@ -2430,6 +2460,68 @@
       "provenance_glyph": "\u25cb"
     },
     {
+      "item_id": "5db371743d968b77",
+      "source_name": "Ahead of AI (Sebastian Raschka)",
+      "pedigree": "INDIE_ESSAY",
+      "beat": "ai-research",
+      "title": "Understanding Positional Embeddings in Modern LLMs",
+      "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "published_at": "2026-11-15T12:10:37Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "verbatim_quote": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "hook": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "accession_id": "003\u00b7L10",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "essayist",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cb"
+    },
+    {
+      "item_id": "b6655505c2d9839c",
+      "source_name": "Richard Baldwin Substack",
+      "pedigree": "INDIE_BLOG",
+      "beat": "economics",
+      "title": "India Has the Office Jobs. America Has the Pay.",
+      "url": "https://rbaldwin.substack.com/p/india-has-the-office-jobs-america",
+      "published_at": "2026-11-27T16:33:12Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "Where would you look for a job that depends on exporting office work? London?",
+      "verbatim_quote": "Where would you look for a job that depends on exporting office work? London?",
+      "hook": "Where would you look for a job that depends on exporting office work? London?",
+      "accession_id": "003\u00b7L11",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": true,
+      "palette_family": "slate",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf"
+    },
+    {
       "item_id": "f0c94396f434e6ab",
       "source_name": "Net Interest (Marc Rubinstein)",
       "pedigree": "INDIE_ESSAY",
@@ -2458,102 +2550,40 @@
       "provenance_kind": "essayist",
       "provenance_wash": "writer",
       "provenance_glyph": "\u25cb"
-    },
-    {
-      "item_id": "df4ea92cf866c191",
-      "source_name": "Pedestrian Observations (Alon Levy)",
-      "pedigree": "INDIE_BLOG",
-      "beat": "state-capacity",
-      "title": "Commuter Rail Demand is Urban",
-      "url": "https://pedestrianobservations.com/2026/11/30/commuter-rail-demand-is-urban/",
-      "published_at": "2026-12-01T04:59:24Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "verbatim_quote": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "hook": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "accession_id": "003\u00b7L6",
-      "domain_code": "HI",
-      "domain_slug": "history-institutions",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "apricot",
-      "catalogue_class": "HI",
-      "secondary_classes": [],
-      "themes": [],
-      "provenance_kind": "writer",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25cf"
-    },
-    {
-      "item_id": "ae0e3fd7eb8a1acd",
-      "source_name": "Beyond Imitation (Karthik Tadepalli)",
-      "pedigree": "INDIE_ESSAY",
-      "beat": "development",
-      "title": "You should act like superintelligence is coming in 2027",
-      "url": "https://blog.karthiktadepalli.com/p/timelines-work",
-      "published_at": "2026-12-03T07:56:32Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "verbatim_quote": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "hook": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "accession_id": "003\u00b7L7",
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "secondary_classes": [],
-      "themes": [],
-      "provenance_kind": "essayist",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25cb"
-    },
-    {
-      "item_id": "4bcd061588301517",
-      "source_name": "The Core (Govindraj Ethiraj)",
-      "pedigree": "ANALYST_DESK",
-      "beat": "india-economy",
-      "title": "External Factors Are Weighing Once Again On Indian Markets",
-      "url": "https://www.thecore.in/podcasts/external-factors-are-weighing-once-again-on-indian-markets-875098",
-      "published_at": "2026-12-03T00:30:30Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "verbatim_quote": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "hook": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "accession_id": "003\u00b7L8",
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "india_lens": true,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "secondary_classes": [],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "provenance_kind": "analyst",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25c6"
     }
   ],
   "slow_desk": [
     {
+      "item_id": "500589f7b75a82a0",
+      "source_name": "Chips and Cheese",
+      "pedigree": "ANALYST_DESK",
+      "beat": "semiconductors",
+      "title": "Qualcomm\u2019s Oryon 3 Reaches the Top",
+      "url": "https://chipsandcheese.com/p/qualcomms-oryon-3-reaches-the-top",
+      "published_at": "2026-11-26T02:14:27Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "verbatim_quote": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "hook": "Qualcomm\u2019s laptop effort had humble beginnings. Their early Arm-based laptops used cell phone SoCs, and suffered from noticeably poor performance even against lower end Intel chips.",
+      "accession_id": "003\u00b7L9",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "slate",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6"
+    },
+    {
       "item_id": "fd9fa004150c4c37",
       "source_name": "Data For India",
       "pedigree": "INDIE_BLOG",
@@ -2678,6 +2708,68 @@
       "provenance_glyph": "\u25cb"
     },
     {
+      "item_id": "5db371743d968b77",
+      "source_name": "Ahead of AI (Sebastian Raschka)",
+      "pedigree": "INDIE_ESSAY",
+      "beat": "ai-research",
+      "title": "Understanding Positional Embeddings in Modern LLMs",
+      "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "published_at": "2026-11-15T12:10:37Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "verbatim_quote": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "hook": "This article explains how LLMs encode and process token position information by covering classic and contemporary methods like RoPE.",
+      "accession_id": "003\u00b7L10",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "essayist",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cb"
+    },
+    {
+      "item_id": "b6655505c2d9839c",
+      "source_name": "Richard Baldwin Substack",
+      "pedigree": "INDIE_BLOG",
+      "beat": "economics",
+      "title": "India Has the Office Jobs. America Has the Pay.",
+      "url": "https://rbaldwin.substack.com/p/india-has-the-office-jobs-america",
+      "published_at": "2026-11-27T16:33:12Z",
+      "read_minutes": 5,
+      "access_state": "OPEN_FULL_TEXT",
+      "ui_icon": "open-article",
+      "has_paywall": false,
+      "opening_line": "Where would you look for a job that depends on exporting office work? London?",
+      "verbatim_quote": "Where would you look for a job that depends on exporting office work? London?",
+      "hook": "Where would you look for a job that depends on exporting office work? London?",
+      "accession_id": "003\u00b7L11",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": true,
+      "palette_family": "slate",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf"
+    },
+    {
       "item_id": "f0c94396f434e6ab",
       "source_name": "Net Interest (Marc Rubinstein)",
       "pedigree": "INDIE_ESSAY",
@@ -2706,98 +2798,6 @@
       "provenance_kind": "essayist",
       "provenance_wash": "writer",
       "provenance_glyph": "\u25cb"
-    },
-    {
-      "item_id": "df4ea92cf866c191",
-      "source_name": "Pedestrian Observations (Alon Levy)",
-      "pedigree": "INDIE_BLOG",
-      "beat": "state-capacity",
-      "title": "Commuter Rail Demand is Urban",
-      "url": "https://pedestrianobservations.com/2026/11/30/commuter-rail-demand-is-urban/",
-      "published_at": "2026-12-01T04:59:24Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "verbatim_quote": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "hook": "I wrote a year and a half ago about how ridership on the Berlin S-Bahn was predominantly urban , to the point that ridership density at city limits was only one quarter the peak density in city center.",
-      "accession_id": "003\u00b7L6",
-      "domain_code": "HI",
-      "domain_slug": "history-institutions",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "apricot",
-      "catalogue_class": "HI",
-      "secondary_classes": [],
-      "themes": [],
-      "provenance_kind": "writer",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25cf"
-    },
-    {
-      "item_id": "ae0e3fd7eb8a1acd",
-      "source_name": "Beyond Imitation (Karthik Tadepalli)",
-      "pedigree": "INDIE_ESSAY",
-      "beat": "development",
-      "title": "You should act like superintelligence is coming in 2027",
-      "url": "https://blog.karthiktadepalli.com/p/timelines-work",
-      "published_at": "2026-12-03T07:56:32Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "verbatim_quote": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "hook": "I have previously argued that I don\u2019t expect superintelligence in 2027 . But how important is it whether superintelligence arrives in 2027 or 2029?",
-      "accession_id": "003\u00b7L7",
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "secondary_classes": [],
-      "themes": [],
-      "provenance_kind": "essayist",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25cb"
-    },
-    {
-      "item_id": "4bcd061588301517",
-      "source_name": "The Core (Govindraj Ethiraj)",
-      "pedigree": "ANALYST_DESK",
-      "beat": "india-economy",
-      "title": "External Factors Are Weighing Once Again On Indian Markets",
-      "url": "https://www.thecore.in/podcasts/external-factors-are-weighing-once-again-on-indian-markets-875098",
-      "published_at": "2026-12-03T00:30:30Z",
-      "read_minutes": 5,
-      "access_state": "OPEN_FULL_TEXT",
-      "ui_icon": "open-article",
-      "has_paywall": false,
-      "opening_line": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "verbatim_quote": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "hook": "On Episode 1049 of The Core Report, financial journalist Govindraj Ethiraj talks to Shankar Sharma, veteran investor and founder of GQ FinXRay as well as Ramesh Damani, veteran Indian stock market investor and a member of the Bombay Stock Exchange (BSE).",
-      "accession_id": "003\u00b7L8",
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "india_lens": true,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "secondary_classes": [],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "provenance_kind": "analyst",
-      "provenance_wash": "writer",
-      "provenance_glyph": "\u25c6"
     }
   ],
   "stream_summary": {
@@ -2805,12 +2805,12 @@
     "class_breakdown": {
       "EC": 4,
       "GP": 0,
-      "AI": 6,
+      "AI": 7,
       "EN": 3,
       "SC": 3,
       "HI": 2,
       "SO": 1,
-      "VA": 7
+      "VA": 6
     },
     "badge_breakdown": {
       "CONVERGED": 10,
@@ -2820,11 +2820,20 @@
   },
   "outbound_convergence": [
     {
-      "external_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4903302",
+      "external_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7609365",
       "normalized_key": "papers.ssrn.com/sol3/papers.cfm",
       "host": "papers.ssrn.com",
-      "distinct_source_count": 9,
+      "distinct_source_count": 10,
       "cited_by": [
+        {
+          "source_id": "niemanlab",
+          "source_name": "Nieman Lab",
+          "pedigree": "ANALYST_DESK",
+          "post_title": "Local news funding builds learning in",
+          "post_url": "https://www.niemanlab.org/2026/12/local-news-funding-builds-learning-in/",
+          "ui_icon": "open-article",
+          "item_id": "84d65999f4e407f3"
+        },
         {
           "source_id": "theargument",
           "source_name": "The Argument (Jerusalem Demsas)",
@@ -2869,77 +2878,6 @@
           "post_url": "https://thinkablereview.substack.com/p/shutting-conservatives-out-of-the",
           "ui_icon": "open-article",
           "item_id": "0fdffb1326541597"
-        },
-        {
-          "source_id": "sub-aisnakeoil",
-          "source_name": "AI Snake Oil (Narayanan & Kapoor)",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "Management consulting is not a thin wrapper on intelligence",
-          "post_url": "https://www.normaltech.ai/p/management-consulting-is-not-a-thin",
-          "ui_icon": "open-article",
-          "item_id": "b02f3140b1858ec5"
-        }
-      ]
-    },
-    {
-      "external_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
-      "normalized_key": "metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
-      "host": "metr.org",
-      "distinct_source_count": 7,
-      "cited_by": [
-        {
-          "source_id": "sub-chinatalk",
-          "source_name": "ChinaTalk (Jordan Schneider)",
-          "pedigree": "ANALYST_DESK",
-          "post_title": "If US AI slows down, what happens to Chinese AI?",
-          "post_url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
-          "ui_icon": "open-article",
-          "item_id": "91170e761e832307"
-        },
-        {
-          "source_id": "sub-latentspace",
-          "source_name": "Latent Space (swyx)",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
-          "post_url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
-          "ui_icon": "open-article",
-          "item_id": "a64a3cb75df5889a"
-        },
-        {
-          "source_id": "beyondimitation",
-          "source_name": "Beyond Imitation (Karthik Tadepalli)",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "R&D compute explains much of Anthropic\u2019s acceleration",
-          "post_url": "https://blog.karthiktadepalli.com/p/rnd-compute",
-          "ui_icon": "open-article",
-          "item_id": "44023b3d239c744a"
-        },
-        {
-          "source_id": "sub-dwarkesh",
-          "source_name": "Dwarkesh Podcast Newsletter",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "Responding to objections to recursive self-improvement",
-          "post_url": "https://www.dwarkesh.com/p/rsiobjections",
-          "ui_icon": "open-article",
-          "item_id": "391fd3bd5f92d8b9"
-        },
-        {
-          "source_id": "sw-conspicuouscognition",
-          "source_name": "Conspicuous Cognition",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "The Crazy AI People Are Directionally Correct",
-          "post_url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
-          "ui_icon": "open-article",
-          "item_id": "f3e71d319f7e0e1a"
-        },
-        {
-          "source_id": "sw-thezvi",
-          "source_name": "Don't Worry About the Vase",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "On Dwarkesh Patel\u2019s November 2026 Podcast With Paul Christiano",
-          "post_url": "https://thezvi.substack.com/p/on-dwarkesh-patels-november-2026",
-          "ui_icon": "open-article",
-          "item_id": "2ed7ebc720354977"
         }
       ]
     },
@@ -2947,7 +2885,7 @@
       "external_url": "https://alpo.ge/remark.pdf",
       "normalized_key": "alpo.ge/remark.pdf",
       "host": "alpo.ge",
-      "distinct_source_count": 6,
+      "distinct_source_count": 7,
       "cited_by": [
         {
           "source_id": "terencetao",
@@ -2977,6 +2915,15 @@
           "item_id": "d28f1d77d9daa848"
         },
         {
+          "source_id": "bostonreview",
+          "source_name": "Boston Review (Essays)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "What Are Authors For?",
+          "post_url": "https://www.bostonreview.net/articles/what-are-authors-for/",
+          "ui_icon": "open-article",
+          "item_id": "ff1ca86cc219f01d"
+        },
+        {
           "source_id": "sw-thezvi",
           "source_name": "Don't Worry About the Vase",
           "pedigree": "INDIE_BLOG",
@@ -2993,15 +2940,68 @@
           "post_url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
           "ui_icon": "paywall-lock",
           "item_id": "c69c93db754b4049"
+        }
+      ]
+    },
+    {
+      "external_url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+      "normalized_key": "metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+      "host": "metr.org",
+      "distinct_source_count": 7,
+      "cited_by": [
+        {
+          "source_id": "sub-chinatalk",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "pedigree": "ANALYST_DESK",
+          "post_title": "If US AI slows down, what happens to Chinese AI?",
+          "post_url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+          "ui_icon": "open-article",
+          "item_id": "91170e761e832307"
         },
         {
           "source_id": "sub-latentspace",
           "source_name": "Latent Space (swyx)",
           "pedigree": "INDIE_ESSAY",
-          "post_title": "[AINews] Riemann Hypothesis proved...twice independently",
-          "post_url": "https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/",
-          "ui_icon": "paywall-lock",
-          "item_id": "036b48798994563a"
+          "post_title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
+          "post_url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+          "ui_icon": "open-article",
+          "item_id": "a64a3cb75df5889a"
+        },
+        {
+          "source_id": "ruxandrabiotech",
+          "source_name": "Writing Ruxandra Bio (Ruxandra Teslo)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Building an unpopular world",
+          "post_url": "https://www.writingruxandrabio.com/p/building-an-unpopular-world",
+          "ui_icon": "open-article",
+          "item_id": "471ae46691a53f01"
+        },
+        {
+          "source_id": "beyondimitation",
+          "source_name": "Beyond Imitation (Karthik Tadepalli)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "R&D compute explains much of Anthropic\u2019s acceleration",
+          "post_url": "https://blog.karthiktadepalli.com/p/rnd-compute",
+          "ui_icon": "open-article",
+          "item_id": "44023b3d239c744a"
+        },
+        {
+          "source_id": "sub-dwarkesh",
+          "source_name": "Dwarkesh Podcast Newsletter",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Responding to objections to recursive self-improvement",
+          "post_url": "https://www.dwarkesh.com/p/rsiobjections",
+          "ui_icon": "open-article",
+          "item_id": "391fd3bd5f92d8b9"
+        },
+        {
+          "source_id": "sw-conspicuouscognition",
+          "source_name": "Conspicuous Cognition",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The Crazy AI People Are Directionally Correct",
+          "post_url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
+          "ui_icon": "open-article",
+          "item_id": "f3e71d319f7e0e1a"
         }
       ]
     },
@@ -3068,6 +3068,68 @@
       ]
     },
     {
+      "external_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis",
+      "normalized_key": "leanprover-community.github.io/blog/posts/riemann-hypothesis",
+      "host": "leanprover-community.github.io",
+      "distinct_source_count": 6,
+      "cited_by": [
+        {
+          "source_id": "bostonreview",
+          "source_name": "Boston Review (Essays)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "What Are Authors For?",
+          "post_url": "https://www.bostonreview.net/articles/what-are-authors-for/",
+          "ui_icon": "open-article",
+          "item_id": "ff1ca86cc219f01d"
+        },
+        {
+          "source_id": "notboring",
+          "source_name": "Not Boring (Packy McCormick)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "Weekly Dose of Optimism #221",
+          "post_url": "https://www.notboring.co/p/weekly-dose-of-optimism-221",
+          "ui_icon": "paywall-lock",
+          "item_id": "3fe26b0c38f4e6d8"
+        },
+        {
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "Claude and Levent Alp\u00f6ge Prove the Riemann Hypothesis",
+          "post_url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+          "ui_icon": "open-article",
+          "item_id": "944155f39eb6e20e"
+        },
+        {
+          "source_id": "sw-understandingai",
+          "source_name": "Understanding AI",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "An Anthropic mathematician just solved math\u2019s most famous problem",
+          "post_url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
+          "ui_icon": "paywall-lock",
+          "item_id": "c69c93db754b4049"
+        },
+        {
+          "source_id": "silverbulletin",
+          "source_name": "Silver Bulletin (Nate Silver)",
+          "pedigree": "ANALYST_DESK",
+          "post_title": "AI is moving way too fast",
+          "post_url": "https://www.natesilver.net/p/ai-is-moving-way-too-fast",
+          "ui_icon": "open-article",
+          "item_id": "463ecfe24a165f1f"
+        },
+        {
+          "source_id": "sw-conspicuouscognition",
+          "source_name": "Conspicuous Cognition",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "The Crazy AI People Are Directionally Correct",
+          "post_url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
+          "ui_icon": "open-article",
+          "item_id": "f3e71d319f7e0e1a"
+        }
+      ]
+    },
+    {
       "external_url": "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math",
       "normalized_key": "scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math",
       "host": "scientificamerican.com",
@@ -3121,59 +3183,6 @@
       ]
     },
     {
-      "external_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis",
-      "normalized_key": "leanprover-community.github.io/blog/posts/riemann-hypothesis",
-      "host": "leanprover-community.github.io",
-      "distinct_source_count": 5,
-      "cited_by": [
-        {
-          "source_id": "notboring",
-          "source_name": "Not Boring (Packy McCormick)",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "Weekly Dose of Optimism #221",
-          "post_url": "https://www.notboring.co/p/weekly-dose-of-optimism-221",
-          "ui_icon": "paywall-lock",
-          "item_id": "3fe26b0c38f4e6d8"
-        },
-        {
-          "source_id": "sw-thezvi",
-          "source_name": "Don't Worry About the Vase",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "Claude and Levent Alp\u00f6ge Prove the Riemann Hypothesis",
-          "post_url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
-          "ui_icon": "open-article",
-          "item_id": "944155f39eb6e20e"
-        },
-        {
-          "source_id": "sw-understandingai",
-          "source_name": "Understanding AI",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "An Anthropic mathematician just solved math\u2019s most famous problem",
-          "post_url": "https://www.understandingai.org/p/an-anthropic-mathematician-just-solved",
-          "ui_icon": "paywall-lock",
-          "item_id": "c69c93db754b4049"
-        },
-        {
-          "source_id": "silverbulletin",
-          "source_name": "Silver Bulletin (Nate Silver)",
-          "pedigree": "ANALYST_DESK",
-          "post_title": "AI is moving way too fast",
-          "post_url": "https://www.natesilver.net/p/ai-is-moving-way-too-fast",
-          "ui_icon": "open-article",
-          "item_id": "463ecfe24a165f1f"
-        },
-        {
-          "source_id": "sw-conspicuouscognition",
-          "source_name": "Conspicuous Cognition",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "The Crazy AI People Are Directionally Correct",
-          "post_url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
-          "ui_icon": "open-article",
-          "item_id": "f3e71d319f7e0e1a"
-        }
-      ]
-    },
-    {
       "external_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2173547",
       "normalized_key": "pib.gov.in/PressReleasePage.aspx",
       "host": "pib.gov.in",
@@ -3214,50 +3223,6 @@
           "post_url": "https://blog.theleapjournal.org/2026/11/who-owns-frontier-technologies.html",
           "ui_icon": "open-article",
           "item_id": "9808103fe30341d2"
-        }
-      ]
-    },
-    {
-      "external_url": "https://news.ycombinator.com/item?id=50651617",
-      "normalized_key": "news.ycombinator.com/item",
-      "host": "news.ycombinator.com",
-      "distinct_source_count": 4,
-      "cited_by": [
-        {
-          "source_id": "sw-seangoedecke",
-          "source_name": "Sean Goedecke",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "AI mathematics does not rely on brute force",
-          "post_url": "https://seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/",
-          "ui_icon": "open-article",
-          "item_id": "de3c6da76e148597"
-        },
-        {
-          "source_id": "sub-latentspace",
-          "source_name": "Latent Space (swyx)",
-          "pedigree": "INDIE_ESSAY",
-          "post_title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
-          "post_url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
-          "ui_icon": "open-article",
-          "item_id": "02ead28402522c12"
-        },
-        {
-          "source_id": "sw-simonwillison",
-          "source_name": "Simon Willison",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "ty 1.0",
-          "post_url": "https://simonwillison.net/2026/Dec/1/ty/",
-          "ui_icon": "open-article",
-          "item_id": "6b995ca8e5320783"
-        },
-        {
-          "source_id": "sw-lucumr",
-          "source_name": "Armin Ronacher",
-          "pedigree": "INDIE_BLOG",
-          "post_title": "Abolish Lock Poisoning",
-          "post_url": "https://lucumr.pocoo.org/2026/11/25/poisoning/",
-          "ui_icon": "open-article",
-          "item_id": "d0119a1867df637d"
         }
       ]
     },
@@ -3407,6 +3372,41 @@
           "post_url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
           "ui_icon": "open-article",
           "item_id": "3a169a92ac557a5e"
+        },
+        {
+          "source_id": "sub-latentspace",
+          "source_name": "Latent Space (swyx)",
+          "pedigree": "INDIE_ESSAY",
+          "post_title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
+          "post_url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
+          "ui_icon": "open-article",
+          "item_id": "02ead28402522c12"
+        },
+        {
+          "source_id": "filippovalsorda",
+          "source_name": "Filippo Valsorda (Cryptography)",
+          "pedigree": "INDIE_BLOG",
+          "post_title": "What to Make of the NSA Advisory",
+          "post_url": "https://words.filippo.io/nsa-advisory/",
+          "ui_icon": "open-article",
+          "item_id": "3b7ad3739aebf1b1"
+        }
+      ]
+    },
+    {
+      "external_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and",
+      "normalized_key": "nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and",
+      "host": "nsa.gov",
+      "distinct_source_count": 3,
+      "cited_by": [
+        {
+          "source_id": "cloudflare-blog",
+          "source_name": "Cloudflare Engineering & Radar Blog",
+          "pedigree": "ANALYST_DESK",
+          "post_title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+          "post_url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "ui_icon": "open-article",
+          "item_id": "5e639dbfca2c22c3"
         },
         {
           "source_id": "sub-latentspace",
