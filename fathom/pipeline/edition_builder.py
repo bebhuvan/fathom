@@ -231,9 +231,10 @@ def build_and_export_edition(
     config: FathomConfig,
     router: NIMRouter,
     *,
-    max_packets: int = 5,
-    max_papers: int = 4,
-    max_indies: int = 4,
+    max_packets: int = 7,
+    max_papers: int = 8,
+    max_indies: int = 8,
+    max_stream: int = 26,
     refresh_open_data: bool = True,
 ) -> dict:
     seed_field_guides(conn, config)
@@ -351,7 +352,7 @@ def build_and_export_edition(
         router,
         edition_slug=edition_slug,
         soundings=ready_soundings,
-        max_entries=20,
+        max_entries=max_stream,
     )
 
     # Adjudicate earned cross-domain connections across BOTH Soundings and Stream clusters

@@ -67,6 +67,7 @@ def cmd_compose(args: argparse.Namespace, config: FathomConfig) -> int:
         max_packets=args.max_packets,
         max_papers=args.max_papers,
         max_indies=args.max_indies,
+        max_stream=args.max_stream,
         refresh_open_data=not args.skip_open_data,
     )
     site_stats = render_static_site(config)
@@ -97,6 +98,9 @@ def cmd_run_daily(args: argparse.Namespace, config: FathomConfig) -> int:
         config,
         router,
         max_packets=args.max_packets,
+        max_papers=args.max_papers,
+        max_indies=args.max_indies,
+        max_stream=args.max_stream,
     )
     site_stats = render_static_site(config)
     print(json.dumps({"ok": True, "ingest": ing_stats, "edition": ed_stats, "site": site_stats}, indent=2))
@@ -309,15 +313,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_idx.add_argument("--limit", type=int, default=250)
 
     p_cmp = sub.add_parser("compose", help="Compile Glossed-Leaf edition, update Threads/Tripwires/Crossings, & render site")
-    p_cmp.add_argument("--max-packets", type=int, default=5)
-    p_cmp.add_argument("--max-papers", type=int, default=4)
-    p_cmp.add_argument("--max-indies", type=int, default=4)
+    p_cmp.add_argument("--max-packets", type=int, default=7)
+    p_cmp.add_argument("--max-papers", type=int, default=8)
+    p_cmp.add_argument("--max-indies", type=int, default=8)
+    p_cmp.add_argument("--max-stream", type=int, default=26)
     p_cmp.add_argument("--skip-open-data", action="store_true")
 
     p_day = sub.add_parser("run-daily", help="Run full daily pipeline (ingest -> verify -> enrich -> compose -> render)")
     p_day.add_argument("--sources", default="")
-    p_day.add_argument("--max-pdfs", type=int, default=12)
-    p_day.add_argument("--max-packets", type=int, default=5)
+    p_day.add_argument("--max-pdfs", type=int, default=20)
+    p_day.add_argument("--max-packets", type=int, default=7)
+    p_day.add_argument("--max-papers", type=int, default=8)
+    p_day.add_argument("--max-indies", type=int, default=8)
+    p_day.add_argument("--max-stream", type=int, default=26)
     p_day.add_argument("--min-healthy", type=int, default=20)
 
     p_srch = sub.add_parser("search", help="Run hybrid Ocean + Stream search (FTS5 + PDF chunks + vectors + reranker)")

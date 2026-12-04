@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T16:52:27Z",
+  "updated_at": "2026-12-04T02:47:55Z",
   "threads": [
     {
       "slug": "india-structural-growth-and-jobs",
@@ -117,7 +117,16 @@
         "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
       },
       "tripwires": [],
-      "connected_threads": [],
+      "connected_threads": [
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+        }
+      ],
       "nodes": []
     },
     {
@@ -258,7 +267,16 @@
       "knot_count": 0,
       "visual": null,
       "tripwires": [],
-      "connected_threads": [],
+      "connected_threads": [
+        {
+          "slug": "export-controls-vs-open-weight-diffusion",
+          "guide_slug": "ai-and-power",
+          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+        }
+      ],
       "nodes": []
     },
     {

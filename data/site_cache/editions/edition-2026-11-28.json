@@ -62,7 +62,8 @@
         "condition": "A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership",
         "watching": "DoD AI incident reports, Congressional hearings",
         "status": "HOLDING",
-        "status_reason": "Holding \u00b7 set today"
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "GP\u00b7001\u00b701\u00b7tw"
       },
       "what_changes_the_story": "A military AI system takes a lethal or escalatory action without explicit human authorization that is subsequently ratified as lawful by civilian leadership",
       "beat": "geopolitics-china",
@@ -77,7 +78,11 @@
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
-          "verified": true
+          "verified": true,
+          "locator": "GP\u00b7001\u00b701\u00b7q1",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
         },
         {
           "idx": 2,
@@ -88,7 +93,11 @@
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
-          "verified": true
+          "verified": true,
+          "locator": "GP\u00b7001\u00b701\u00b7q2",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
         }
       ],
       "origin_context": [],
@@ -116,7 +125,10 @@
           "pdf_page_count": 0,
           "clean_text": "Government is slow, bureaucratic, and maddeningly inefficient. But what if AI agents could do away with much of the paperwork, backlogs, and administrative nonsense? What if you could get a building permit in minutes, or have an AI agent handle everything involved in moving house, from updating your legal address to changing your utilities?\n Luukas Ilves is the co-founder of The Agentic State , former government CIO of Estonia, and former adviser to Ukraine\u2019s Deputy Prime Minister. He\u2019s spent much of his career thinking about how governments use technology, and he\u2019s surprisingly optimistic about what AI could make possible.\n We discuss:\n The coming flood of AI-generated paperwork: As AI makes filing FOIA requests, grant applications, and permits easier, governments risk being overwhelmed. Why the answer isn\u2019t more CAPTCHAs and red tape, but redesigning public services around agents.\n\n A government that works in minutes, not months: How AI could transform everything from NYC\u2019s notoriously slow sidewalk caf\u00e9 approvals to building permits, licenses, and routine government transactions.\n\n Why ordinary citizens could shape AI\u2019s future for the better: For the first time, citizens equipped with coding agents may have better technology than the governments serving them. Getting public-spirited people using AI matters as much as worrying about its misuse.\n\n What Ukraine, Estonia, and Singapore are getting right: From Ukraine\u2019s Diia chatbot to Singapore\u2019s vibe-coding civil servants and Estonia\u2019s AI-powered procurement tools. Why the bigger challenge is helping governments learn from one another.\n\n Building the agentic state: Why successful government reform needs experienced civil servants alongside AI-savvy outsiders, and Luukas\u2019s vision for a shared playbook that could make good government technology easier to build and replicate.\n Listen now on your favorite podcast app .\n\n The Vision of the Agentic State\n Jordan Schneider: Why don\u2019t you introduce yourself?\n Luukas: I\u2019ve spent most of my adult life at the intersection of government and technology. There are two kinds of government technologists: technologists who get dragged into government, and government people who get dragged into technology. I\u2019m the latter. At heart, I\u2019m a political scientist and an economist, but I spent most of my working life in Estonia, known as one of the most digital governments in the world, so I gravitated toward tech. I was Estonia\u2019s government CIO for some years. After leaving public service there, I had the privilege of working with the Ukrainian government on how it uses technology.\n The Agentic State was born last year, when some very smart people and I looked at the capabilities agents bring to the table and asked how they fundamentally change, or could change, the nature of government. We wrote a vision paper drawing on about 25 of the world\u2019s top government technologists and assembled their thinking into a vision for reimagining government. Now we\u2019re figuring out how to make that a worldwide reality.\n Jordan: What is the agentic state? What should we be aiming for?\n Luukas: Look at what agents are good at, which is a lot of cognitive work and workflows. There is a very strong overlap with the work government does. The obvious point is that government is slow, episodic and ineffective at many of these tasks today, so we should expect agents to make it much better.\n That\u2019s one side: how government can use agents. The other side is that the rest of society, an increasing share of individuals and companies, is quite AI-pilled and doing really cool things. Even if government isn\u2019t the fast mover, how does it respond, in terms of its infrastructure and data, to everyone else using this? How does it help people who use ChatGPT and Claude to sort out the parts of their lives that involve public services, government rules and government reporting?\n Jordan: Even if you don\u2019t want it, it\u2019s coming for you. I submitted one FOIA request in seven years, then five in two weeks, because I came up with ideas and thought it would be fun. The same goes for any legal activity. As intelligence and work get cheaper, an onslaught of demands is going to hit governments. If they don\u2019t change how they do things, they\u2019ll be even more overwhelmed than they are now.\n Luukas: That\u2019s absolutely right. When we started, we put out a positive vision. That\u2019s attractive to the subset of governments actively asking how to do a better job, with a decent grasp of their outcomes and a real interest in leveraging tech. Unfortunately, that\u2019s a small portion of the world\u2019s governments.\n A much larger portion is starting to confront what\u2019s being called agentic flooding. Citizens are lodging FOIA requests and grant applications in unprecedented numbers. Today, that\u2019s mostly humans in the loop using LLMs to prepare and submit material, but increasingly it will be agents interacting natively with government services. That\u2019s the push factor: even if you never read our vision paper, you\u2019re forced to think about what your infrastructure and rules look like.\n What\u2019s at stake is a very counterproductive reaction that many governments will consider: \u201cOh gosh, all these inbound agents are terrible. If we\u2019re being flooded, let\u2019s raise the levees and dam the inputs.\u201d More CAPTCHAs, in-person requirements, declarations that you haven\u2019t used LLMs. That\u2019s a possible path, but a tragic one. It would mean government looking at legitimate user needs, at people reacting to broken ",
           "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
         },
         {
           "idx": 2,
@@ -140,7 +152,10 @@
           "pdf_page_count": 0,
           "clean_text": "Artificial intelligence poses the greatest challenge to American civil-military relations since the advent of the nuclear bomb. AI plays outside the political bounds that contain other challenges, however odious. It compounds the inherent problem of civil-military relations \u2013 aligning the state and the military \u2013 with an additional alignment problem: that of human and agent. In doing so, AI threatens to undermine the constitutionalism and professionalism on which status quo civil-military relations depend. Nonetheless, artificial intelligence has developed so fast that the field of civil-military relations lags far behind it.\u00a0What follows is an attempt to reckon with the implications of\n\n The post The Double Alignment Problem: Civil-Military Relations in the Age of Artificial Intelligence appeared first on War on the Rocks .",
           "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
         }
       ],
       "audit": {
@@ -154,7 +169,23 @@
         "coherence_dropped_count": 0,
         "epistemic_violations": []
       },
-      "running_thread": null
+      "running_thread": null,
+      "accession_id": "GP\u00b7001\u00b701",
+      "drawer_no": 1,
+      "catalogue_class": "GP",
+      "catalogue_class_name": "Geopolitics & Statecraft",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "domain_code": "GP",
+      "domain_slug": "geopolitics-statecraft",
+      "domain_name": "Geopolitics & Statecraft",
+      "domain_confidence": 0.79,
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "india_lens": false,
+      "palette_family": "lime"
     },
     {
       "packet_id": "pkt-96e54387fb",
@@ -184,7 +215,8 @@
         "condition": "A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators",
         "watching": "Next NBER working paper or AER submission replicating Hurwitz & Mitchell 2026",
         "status": "HOLDING",
-        "status_reason": "Holding \u00b7 set today"
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "SO\u00b7001\u00b702\u00b7tw"
       },
       "what_changes_the_story": "A replication finds statistically significant regret-vignette effects on annuity or savings recommendations among survival overestimators",
       "beat": "macro-econ",
@@ -199,7 +231,11 @@
           "access_state": "OPEN_FULL_PDF",
           "ui_icon": "pdf-verified",
           "has_paywall": false,
-          "verified": true
+          "verified": true,
+          "locator": "SO\u00b7001\u00b702\u00b7q1",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
         }
       ],
       "origin_context": [],
@@ -326,7 +362,10 @@
               "text": "Table 3: Annuitization and savings advice, marginal Logit effects\n\n\\begin{tabular}{ccccccccccccc}\n & \\multicolumn{4}{c}{Chose annuity} & \\multicolumn{4}{c}{Significantly increase savings} & \\multicolumn{4}{c}{Increase savings} \\\\\n & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 & Full sample & \\multicolumn{2}{c}{Underestimators=1} & Underestimators=0 \\\\\nAnnuities many (T1) & 0.054 & 0.169 & *** & -0.021 & & & & & & & & \\\\\n & (0.037) & (0.058) & & (0.050) & & & & & & & & \\\\\nAnnuities quarter (T2) & 0.008 & 0.055 & & -0.012 & & & & & & & & \\\\\n & (0.037) & (0.060) & & (0.050) & & & & & & & & \\\\\nSavings many (T1) & & & & & -0.051 & -0.154 & ** & 0.016 & 0.016 & 0.011 & & 0.022 \\\\\n & & & & & (0.039) & (0.061) & & (0.052) & (0.018) & (0.024) & & (0.023) \\\\\nSavings half (T2) & & & & & -0.054 & -0.118 & * & -0.008 & 0.016 & -0.006 & & 0.030 \\\\\n & & & & & (0.038) & (0.061) & & (0.051) & (0.018) & (0.025) & & (0.023) \\\\\nRegret averse & -0.011 & 0.002 & & -0.020 & 0.018 & 0.010 & & 0.027 & 0.003 & 0.014 & * & -0.006 \\\\\n & (0.011) & (0.017) & & (0.016) & (0.013) & (0.020) & & (0.017) & (0.006) & (0.008) & & (0.009) \\\\\nConnectedness & 0.000 & 0.000 & & 0.000 & 0.001 & 0.001 & & 0.002 & 0.000 & 0.000 & & 0.001 \\\\\n & (0.001) & (0.001) & & (0.001) & (0.001) & -0.001 & & -0.001 & 0.000 & -0.001 & & 0 \\\\\nAge & 0.002 & 0.001 & & 0.003 & 0.006 & *** & 0.009 & *** & 0.005 & ** & 0.000 & 0.000 & 0.000 \\\\\n & (0.002) & (0.003) & & (0.002) & (0.002) & & (0.003) & & (0.002) & & (0.001) & (0.001) & (0.001) \\\\\nNonwhite & 0.041 & 0.014 & & 0.057 & -0.017 & -0.111 & * & 0.022 & -0.002 & -0.051 & & 0.018 \\\\\n & (0.038) & (0.068) & & (0.047) & (0.039) & & (0.066) & & (0.050) & (0.018) & & (0.031) & (0.022) \\\\\nMale & -0.031 & -0.007 & & -0.041 & -0.076 & ** & -0.041 & & -0.098 & ** & -0.039 & ** & -0.039 & -0.031 \\\\\n & (0.033) & (0.056) & & (0.043) & (0.033) & & (0.058) & & (0.043) & & (0.017) & & (0.026) & (0.022) \\\\\nCollegePlus & 0.015 & 0.067 & & -0.014 & 0.021 & 0.007 & & 0.036 & -0.021 & -0.027 & & -0.009 \\\\\n & (0.033) & (0.051) & & (0.045) & (0.036) & & (0.056) & & (0.050) & (0.017) & & (0.023) & (0.023) \\\\\nMarried & 0.060 & * & 0.074 & & 0.062 & 0.015 & -0.005 & & 0.041 & -0.002 & -0.003 & & -0.013 \\\\\n & (0.033) & & (0.052) & & (0.044) & (0.035) & & (0.055) & & (0.048) & (0.017) & & (0.022) & (0.024) \\\\\nGood health & 0.039 & 0.033 & & 0.035 & -0.005 & 0.027 & & -0.062 & 0.040 & 0.029 & & 0.017 \\\\\n & (0.042) & (0.058) & & (0.067) & (0.047) & & (0.063) & & (0.078) & (0.027) & & (0.027) & (0.043) \\\\\nFinLit score & -0.003 & -0.040 & & 0.004 & 0.132 & *** & 0.131 & * & 0.137 & *** & 0.054 & *** & 0.076 & *** & 0.042 & *** \\\\\n & (0.028) & (0.050) & & (0.035) & (0.033) & & (0.068) & & (0.040) & & (0.012) & & (0.023) & & (0.015) \\\\\nPresent pref & -0.004 & -0.025 & & 0.011 & -0.059 & *** & -0.066 & *** & -0.056 & *** & -0.023 & *** & -0.033 & *** & -0.013 & * \\\\\n & (0.012) & (0.019) & & (0.016) & (0.012) & & (0.020) & & (0.016) & & (0.006) & & (0.009) & & (0.008) \\\\\nIncome>median & 0.034 & -0.001 & & 0.041 & 0.044 & 0.069 & & 0.033 &"
             }
           ],
-          "epistemic_modality": "PRIMARY_EMPIRICAL"
+          "epistemic_modality": "PRIMARY_EMPIRICAL",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
         }
       ],
       "audit": {
@@ -340,7 +379,21 @@
         "coherence_dropped_count": 0,
         "epistemic_violations": []
       },
-      "running_thread": null
+      "running_thread": null,
+      "accession_id": "SO\u00b7001\u00b702",
+      "drawer_no": 1,
+      "catalogue_class": "SO",
+      "catalogue_class_name": "Society & Demography",
+      "secondary_classes": [],
+      "themes": [],
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "domain_confidence": 0.793,
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "apricot"
     }
   ],
   "unheard": [
@@ -364,7 +417,21 @@
       "finding": "The reform reduced victory rates near formerly merchant-supplied garrisons, with declines largest in longer wars, walled-city defenses, and routes crossing more prefectures or exposed to floods, droughts, or rugged terrain.",
       "why_it_matters": "Shows how rigid bureaucratic rules can undermine state effectiveness even when intended to improve accountability.",
       "verbatim_quote": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed",
-      "literature_trail": []
+      "literature_trail": [],
+      "accession_id": "001\u00b7R1",
+      "catalogue_class": "HI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "HI",
+      "domain_slug": "history-institutions",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "india_lens": false,
+      "palette_family": "apricot"
     },
     {
       "item_id": "e9121512c90ed9d4",
@@ -426,7 +493,23 @@
           "url": "https://doi.org/10.1006/jmbi.2001.4538",
           "oa_pdf_url": ""
         }
-      ]
+      ],
+      "accession_id": "001\u00b7R2",
+      "catalogue_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "science-and-biotech"
+      ],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold"
     },
     {
       "item_id": "f1681aa9d09c529f",
@@ -448,7 +531,23 @@
       "finding": "MSMEs account for about 31% of GDP, 35% of manufacturing output, nearly half of merchandise exports, and provide livelihoods to over 45 crore people.",
       "why_it_matters": "MSMEs are vital for inclusive growth, job creation, and building resilient domestic supply chains across India.",
       "verbatim_quote": "I have a personal connection with this sector.",
-      "literature_trail": []
+      "literature_trail": [],
+      "accession_id": "001\u00b7R3",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "institution",
+      "provenance_wash": "institution",
+      "provenance_glyph": "\u25a0",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "slate"
     }
   ],
   "paper_to_pulse": [
@@ -472,7 +571,21 @@
       "finding": "The reform reduced victory rates near formerly merchant-supplied garrisons, with declines largest in longer wars, walled-city defenses, and routes crossing more prefectures or exposed to floods, droughts, or rugged terrain.",
       "why_it_matters": "Shows how rigid bureaucratic rules can undermine state effectiveness even when intended to improve accountability.",
       "verbatim_quote": "Bureaucratic rules meant to improve accountability can undermine state effectiveness. We study a 1492 Ming dynasty reform that shifted military grain delivery from salt merchants to a state relay system with prefecture-to-prefecture handovers and fixed",
-      "literature_trail": []
+      "literature_trail": [],
+      "accession_id": "001\u00b7R1",
+      "catalogue_class": "HI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "HI",
+      "domain_slug": "history-institutions",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "india_lens": false,
+      "palette_family": "apricot"
     },
     {
       "item_id": "e9121512c90ed9d4",
@@ -534,7 +647,23 @@
           "url": "https://doi.org/10.1006/jmbi.2001.4538",
           "oa_pdf_url": ""
         }
-      ]
+      ],
+      "accession_id": "001\u00b7R2",
+      "catalogue_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "science-and-biotech"
+      ],
+      "provenance_kind": "research",
+      "provenance_wash": "research",
+      "provenance_glyph": "\u25b2",
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold"
     },
     {
       "item_id": "f1681aa9d09c529f",
@@ -556,7 +685,23 @@
       "finding": "MSMEs account for about 31% of GDP, 35% of manufacturing output, nearly half of merchandise exports, and provide livelihoods to over 45 crore people.",
       "why_it_matters": "MSMEs are vital for inclusive growth, job creation, and building resilient domestic supply chains across India.",
       "verbatim_quote": "I have a personal connection with this sector.",
-      "literature_trail": []
+      "literature_trail": [],
+      "accession_id": "001\u00b7R3",
+      "catalogue_class": "VA",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "institution",
+      "provenance_wash": "institution",
+      "provenance_glyph": "\u25a0",
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "slate"
     }
   ],
   "opening_lines": [
@@ -574,7 +719,23 @@
       "has_paywall": false,
       "opening_line": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
       "verbatim_quote": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
-      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts."
+      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "accession_id": "001\u00b7L1",
+      "catalogue_class": "SO",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "apricot"
     },
     {
       "item_id": "bd0b181ae854719b",
@@ -590,7 +751,21 @@
       "has_paywall": false,
       "opening_line": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
       "verbatim_quote": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
-      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution."
+      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "accession_id": "001\u00b7L2",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
     },
     {
       "item_id": "2fa793b5990818f3",
@@ -606,7 +781,23 @@
       "has_paywall": false,
       "opening_line": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
       "verbatim_quote": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
-      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2."
+      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "accession_id": "001\u00b7L3",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
     },
     {
       "item_id": "8f912997d1f723a0",
@@ -622,7 +813,23 @@
       "has_paywall": false,
       "opening_line": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
       "verbatim_quote": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
-      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027."
+      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "accession_id": "001\u00b7L4",
+      "catalogue_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "mint"
     }
   ],
   "slow_desk": [
@@ -640,7 +847,23 @@
       "has_paywall": false,
       "opening_line": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
       "verbatim_quote": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
-      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts."
+      "hook": "India's Household Consumption Expenditure Survey (HCES) tracks household spending and provides data to assess living standards, estimate poverty and inequality, and inform national accounts.",
+      "accession_id": "001\u00b7L1",
+      "catalogue_class": "SO",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "apricot"
     },
     {
       "item_id": "bd0b181ae854719b",
@@ -656,7 +879,21 @@
       "has_paywall": false,
       "opening_line": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
       "verbatim_quote": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
-      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution."
+      "hook": "On November 19, 2026, the security research company depthfirst disclosed phpAfterShell (CVE-2026-126714) , a vulnerability in PHP's default file-based session handler that can lead to remote code execution.",
+      "accession_id": "001\u00b7L2",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
     },
     {
       "item_id": "2fa793b5990818f3",
@@ -672,7 +909,23 @@
       "has_paywall": false,
       "opening_line": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
       "verbatim_quote": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
-      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2."
+      "hook": "It\u2019s that time again: Introducing the world\u2019s most powerful model, Claude Mythos 5.2.",
+      "accession_id": "001\u00b7L3",
+      "catalogue_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power"
+      ],
+      "provenance_kind": "writer",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25cf",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lilac"
     },
     {
       "item_id": "8f912997d1f723a0",
@@ -688,7 +941,23 @@
       "has_paywall": false,
       "opening_line": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
       "verbatim_quote": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
-      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027."
+      "hook": "On November 19, Maharashtra's tribal development department issued guidelines to pay welfare aid under its Nucleus Budget scheme in digital rupees from April 1, 2027.",
+      "accession_id": "001\u00b7L4",
+      "catalogue_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "provenance_kind": "analyst",
+      "provenance_wash": "writer",
+      "provenance_glyph": "\u25c6",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "india_lens": true,
+      "palette_family": "mint"
     }
   ],
   "outbound_convergence": [
@@ -1041,5 +1310,162 @@
     "api_calls": 31,
     "failovers": 0,
     "bisections": 0
+  },
+  "catalogue": {
+    "drawer_no": 1,
+    "drawer_code": "001",
+    "domains": {
+      "EC": {
+        "code": "EC",
+        "slug": "macro-markets",
+        "name": "Macro & Markets",
+        "palette_family": "mint",
+        "description": "Central banks, inflation, sovereign debt, labor markets, trade balances, and financial plumbing"
+      },
+      "GP": {
+        "code": "GP",
+        "slug": "geopolitics-statecraft",
+        "name": "Geopolitics & Statecraft",
+        "palette_family": "lime",
+        "description": "Alliances, conflict, sanctions, export controls, maritime chokepoints, and military strategy"
+      },
+      "AI": {
+        "code": "AI",
+        "slug": "ai-computing",
+        "name": "AI & Computing",
+        "palette_family": "lilac",
+        "description": "Frontier models, semiconductors, cybersecurity, software systems, and machine-verified math proofs"
+      },
+      "EN": {
+        "code": "EN",
+        "slug": "energy-minerals",
+        "name": "Energy, Grid & Minerals",
+        "palette_family": "lime",
+        "description": "Power grids, critical minerals, solar/nuclear hardware, and industrial decarbonization"
+      },
+      "SC": {
+        "code": "SC",
+        "slug": "science-biology",
+        "name": "Science & Biology",
+        "palette_family": "gold",
+        "description": "Quantitative biology, neuroscience, medicine, clinical translation, physics, and chemistry"
+      },
+      "HI": {
+        "code": "HI",
+        "slug": "history-institutions",
+        "name": "History, Law & Institutions",
+        "palette_family": "apricot",
+        "description": "Economic and military history, bureaucracy, courts, regulatory design, and state capacity"
+      },
+      "SO": {
+        "code": "SO",
+        "slug": "society-demography",
+        "name": "Society & Demography",
+        "palette_family": "apricot",
+        "description": "Fertility, longevity, household surveys, migration, education, and urban systems"
+      },
+      "VA": {
+        "code": "VA",
+        "slug": "varia",
+        "name": "Varia",
+        "palette_family": "slate",
+        "description": "Open inquiry, cross-disciplinary essays, and items not forced into a narrow subject box"
+      }
+    },
+    "classes": {
+      "EC": {
+        "code": "EC",
+        "slug": "macro-markets",
+        "name": "Macro & Markets",
+        "palette_family": "mint",
+        "description": "Central banks, inflation, sovereign debt, labor markets, trade balances, and financial plumbing"
+      },
+      "GP": {
+        "code": "GP",
+        "slug": "geopolitics-statecraft",
+        "name": "Geopolitics & Statecraft",
+        "palette_family": "lime",
+        "description": "Alliances, conflict, sanctions, export controls, maritime chokepoints, and military strategy"
+      },
+      "AI": {
+        "code": "AI",
+        "slug": "ai-computing",
+        "name": "AI & Computing",
+        "palette_family": "lilac",
+        "description": "Frontier models, semiconductors, cybersecurity, software systems, and machine-verified math proofs"
+      },
+      "EN": {
+        "code": "EN",
+        "slug": "energy-minerals",
+        "name": "Energy, Grid & Minerals",
+        "palette_family": "lime",
+        "description": "Power grids, critical minerals, solar/nuclear hardware, and industrial decarbonization"
+      },
+      "SC": {
+        "code": "SC",
+        "slug": "science-biology",
+        "name": "Science & Biology",
+        "palette_family": "gold",
+        "description": "Quantitative biology, neuroscience, medicine, clinical translation, physics, and chemistry"
+      },
+      "HI": {
+        "code": "HI",
+        "slug": "history-institutions",
+        "name": "History, Law & Institutions",
+        "palette_family": "apricot",
+        "description": "Economic and military history, bureaucracy, courts, regulatory design, and state capacity"
+      },
+      "SO": {
+        "code": "SO",
+        "slug": "society-demography",
+        "name": "Society & Demography",
+        "palette_family": "apricot",
+        "description": "Fertility, longevity, household surveys, migration, education, and urban systems"
+      },
+      "VA": {
+        "code": "VA",
+        "slug": "varia",
+        "name": "Varia",
+        "palette_family": "slate",
+        "description": "Open inquiry, cross-disciplinary essays, and items not forced into a narrow subject box"
+      }
+    },
+    "emergent_domain_proposals": [],
+    "deaccessioned": [
+      {
+        "accession_id": "AI\u00b7001\u00b7X1",
+        "packet_id": "pkt-49c2376059",
+        "domain_code": "AI",
+        "domain_name": "AI & Computing",
+        "region_lens": "global",
+        "catalogue_class": "AI",
+        "headline": "AI Proves Riemann Hypothesis, Yudkowsky Sees Uranium",
+        "reason": "The contrast_pair is forced: 'Promise' vs 'Practice' is not a genuine opposition, and the right point misattributes the rival manuscript. Source [1] attributes the 940-page manuscript to Alessandro Maria Masullo and says it is 'far from ready and has a bunch of problems'; source [2]'s preview instead refers to a 'rival 900-page draft proof written without AI assistance' without naming its author. Replace the right point with: \"A rival roughly 900-page draft proof written without AI assistance is still being worked through by mathematicians [2]\", or use Masullo's 940-page manuscript with the 'far from ready' characterization from [1]. Also change 'Forecasters had previously expected this milestone around 2035' to 'Forecasters still had Riemann at 2035 one week earlier' [1]."
+      }
+    ]
+  },
+  "stream_summary": {
+    "total_entries": 20,
+    "domain_breakdown": {
+      "EC": 5,
+      "GP": 1,
+      "AI": 4,
+      "EN": 0,
+      "SC": 2,
+      "HI": 1,
+      "SO": 0,
+      "VA": 7
+    },
+    "region_breakdown": {
+      "india": 4,
+      "china-asia": 3,
+      "us-eu": 1,
+      "global": 12
+    },
+    "badge_breakdown": {
+      "CONVERGED": 2,
+      "SILENT_PRIMARY": 11,
+      "SIGNAL_DISPATCH": 7
+    }
   }
 }

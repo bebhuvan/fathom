@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T11:41:31Z",
+  "updated_at": "2026-12-04T02:47:55Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -202,7 +202,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -282,9 +282,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 4
     },
     {
       "slug": "india-electronics-value-add",
@@ -362,9 +362,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "programmable-biotech-and-clinical-translation",
@@ -431,7 +431,47 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EN\u00b7001\u00b7S38",
+      "accession_id": "EN\u00b7003\u00b7S18",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "critical-minerals",
+        "chokepoints"
+      ],
+      "headline": "Cross-border ownership lowers refiners' effective ore costs and softens competition in the lithium supply chain, mine and refinery data shows",
+      "url": "https://d.repec.org/n?u=RePEc:arx:papers:2611.08430&r=&r=int",
+      "source_name": "RePEc International Trade (NEP-INT)",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "midstream-refining-concentration",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7003\u00b7S25",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "A 17% US tariff on Indian garments may still leave exporters disadvantaged against suppliers from over 52 economies, GTRI report warns",
+      "url": "https://www.thecore.in/business/the-17-us-tariff-deal-may-leave-indian-garments-costlier-875126",
+      "source_name": "The Core (Govindraj Ethiraj)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7003\u00b7S08",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -440,57 +480,15 @@
       "primary_class": "EN",
       "secondary_classes": [],
       "themes": [
+        "critical-minerals",
         "chokepoints",
         "grid-and-green-transition"
       ],
-      "headline": "Dedicated battery vessels separate batteries from host ships, coupling at ports to recharge and making battery-electric shipping economical for deep-sea fleets",
-      "url": "https://d.repec.org/n?u=RePEc:een:camaaa:2026-95&r=&r=ene",
-      "source_name": "RePEc Energy Economics (NEP-ENE)",
+      "headline": "Pattern recognition of 157,608 annual bilateral trade flows (2017-2025) across 17 HS codes reveals tightly coupled battery-material trade networks, arXiv study finds",
+      "url": "https://arxiv.org/abs/2612.02530",
+      "source_name": "arXiv Economics & Quantitative Finance",
       "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "VA\u00b7001\u00b7S23",
-      "kind": "stream",
-      "domain_code": "VA",
-      "domain_name": "Varia",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "VA",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "US capital task productivity grew about 5 percentage points per year faster than labor task productivity, showing past automation's role in future AI-driven growth explosions",
-      "url": "https://www.nber.org/papers/w36050#fromrss",
-      "source_name": "NBER Working Papers",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "trillion-dollar-ai-productivity-gap",
-      "secondary_thread_slug": "india-structural-growth-and-jobs"
-    },
-    {
-      "accession_id": "AI\u00b7001\u00b7S02",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "AlphaFold2, released in 2021, predicts protein three-dimensional structures, reshaping how structural biologists choose between new questions and deepening existing ones",
-      "url": "https://www.nber.org/system/files/working_papers/w36045/w36045.pdf",
-      "source_name": "NBER Working Papers",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
+      "thread_slug": "tariff-rerouting-vs-real-relocation",
       "secondary_thread_slug": ""
     }
   ],

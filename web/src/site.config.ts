@@ -10,7 +10,7 @@ export const site = {
    * The public address, used for canonical links, the sitemap and the feed. It must be set before
    * the first deploy (the domain depends on the final name). Override with SITE_URL when building.
    */
-  url: process.env["SITE_URL"] ?? "https://fathom.invalid",
+  url: process.env["SITE_URL"] ?? "https://fathom.bebhuvan.com",
   locale: "en-IN",
   timeZone: "Asia/Kolkata",
   /** Where the pipeline writes its output, relative to this folder. Override with FATHOM_DATA_DIR. */

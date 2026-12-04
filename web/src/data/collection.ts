@@ -183,10 +183,15 @@ function checkStory(sounding: Sounding, edition: EditionFile, path: string): voi
     );
   }
   const figures = sounding.figures;
-  if (figures !== null && (figures.left != null || figures.right != null)) {
-    throw new CollectionError(
-      `${where} carries a figure, and the site has no figure renderer yet. Build one (numbers only from the quotes) before publishing.`,
-    );
+  if (figures !== null) {
+    const receiptIdxs = new Set(sounding.receipts.map((r) => r.idx));
+    for (const fig of [figures.left, figures.right]) {
+      if (fig !== null && !receiptIdxs.has(fig.source_idx)) {
+        throw new CollectionError(
+          `${where} carries a figure citing source [${fig.source_idx}], which has no verified quote.`,
+        );
+      }
+    }
   }
   const [subject, editionCode] = sounding.accession_id.split("·");
   if (subject !== sounding.catalogue_class || editionCode !== edition.catalogue.drawer_code) {

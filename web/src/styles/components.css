@@ -1424,3 +1424,63 @@
 .map-mini circle {
   fill: var(--c);
 }
+
+/* Quote-verified story figures */
+.story-fig {
+  margin: var(--s4) 0 0;
+  padding: var(--s3);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-2, var(--paper));
+}
+.story-figs {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.fig-svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-bottom: var(--s2);
+}
+.fig-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fig-dot,
+.fig-bar {
+  fill: var(--ink);
+}
+.fig-track {
+  stroke: var(--rule);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.fig-val {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.fig-lab {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink-3);
+}
+.fig-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.fig-src {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-decoration: underline;
+}

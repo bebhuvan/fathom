@@ -5,6 +5,7 @@ import Page from "../../layouts/Page.astro";
 import SectionTabs from "../../components/SectionTabs.astro";
 import SubjectChip from "../../components/SubjectChip.astro";
 import Quote from "../../components/Quote.astro";
+import FigureCard from "../../components/FigureCard.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
 import StoryCard from "../../components/StoryCard.astro";
 import TestPanel from "../../components/TestPanel.astro";
@@ -174,6 +175,7 @@ const tabs = [
                             <li>{stripCitations(pt)}</li>
                           ))}
                         </ul>
+                        {s.figures?.left && <FigureCard figure={s.figures.left} />}
                       </div>
                       <div>
                         <h3>The other side</h3>
@@ -188,7 +190,14 @@ const tabs = [
                             No counter-view found yet. We leave this open rather than invent one.
                           </p>
                         )}
+                        {s.figures?.right && <FigureCard figure={s.figures.right} />}
                       </div>
+                    </div>
+                  )}
+                  {(!pair || leftLabel === null) && (s.figures?.left || s.figures?.right) && (
+                    <div class="story-figs">
+                      {s.figures?.left && <FigureCard figure={s.figures.left} />}
+                      {s.figures?.right && <FigureCard figure={s.figures.right} />}
                     </div>
                   )}
                 </div>

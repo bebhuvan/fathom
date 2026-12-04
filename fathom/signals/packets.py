@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 import urllib.parse
@@ -309,7 +310,7 @@ def assemble_edition_candidates(
         if sims and sims[0][2] >= 0.37:
             top_score, top_match, _ = sims[0]
             cross_b = 0.06 if (a["tier"] != top_match["tier"] and 1 in (a["tier"], top_match["tier"])) else 0.0
-            india_b = 0.03 if ("india" in (a["region"], top_match["region"])) else 0.0
+            india_b = 0.06 if ("india" in (a["region"], top_match["region"])) else 0.0
             anchor_candidates.append((top_score + cross_b + india_b, a, sims[:8]))
 
     anchor_candidates.sort(key=lambda x: x[0], reverse=True)
@@ -393,13 +394,20 @@ def assemble_edition_candidates(
         )
 
     # 2. Disproportionate Silence ("Unheard" / "Paper to Pulse")
+    procedural_notice_re = re.compile(
+        r"\b(?:certificates?\s+of\s+authorisation|automated\s+teller\s+machines?|corrigendum|"
+        r"tender\s+notice|auction\s+result|underwriting\s+auction|press\s+release:\s*auction|"
+        r"master\s+direction\s*[–—-]\s*amendment|list\s+of\s+holidays|caution\s+advice|recruitment\s+for)\b",
+        re.I,
+    )
     tier1_unused = [
         it
         for it in embedded_items
         if it["tier"] == 1
         and it["id"] not in used_ids
         and it["access_state"] in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value)
-        and it["char_len"] >= 500
+        and (it["access_state"] == AccessState.OPEN_FULL_PDF.value or it["char_len"] >= 900)
+        and not procedural_notice_re.search(it["title"] or "")
     ]
     silence_ranked = []
     for p in tier1_unused:
@@ -441,8 +449,10 @@ def assemble_edition_candidates(
     paper_to_pulse = []
     seen_p_src: set[str] = set()
     for s_score, max_bs, p in silence_ranked:
-        if len(paper_to_pulse) >= 4:
+        if len(paper_to_pulse) >= 8:
             break
+        if s_score < 2.6:
+            continue
         if p["source_id"] in seen_p_src or p["id"] in used_ids:
             continue
         seen_p_src.add(p["source_id"])
@@ -469,15 +479,20 @@ def assemble_edition_candidates(
         and (ref_now - it["published_ts"]) <= now_cutoff_sec
         and it["source_id"] not in {"sub-theindiacable"}
     ]
+    indie_candidates = indie_pool[:60]
     indie_judge = DecisionJudge(conn, router=router)
-    indie_scores = indie_judge.score_pool(indie_pool[:40], max_live_calls=15)
+    indie_scores = indie_judge.score_pool(indie_candidates, max_live_calls=20)
     indie_pool = [
-        it for it in indie_pool
-        if indie_scores[it["id"]].is_promo_or_roundup_prob < 0.55
+        it
+        for it in indie_candidates
+        if it["id"] in indie_scores
+        and indie_scores[it["id"]].is_promo_or_roundup_prob < 0.55
+        and indie_scores[it["id"]].information_gain >= 1.6
     ]
     indie_pool.sort(
         key=lambda x: (
             indie_scores[x["id"]].information_gain * 2.4
+            + min(x["char_len"], 12000) / 6000.0
             + min(x["numeric_density"], 10.0) * 0.15
             + (0.75 if x["region"] == "india" or indie_scores[x["id"]].region_lens == "india" else 0.0)
         ),
@@ -486,7 +501,7 @@ def assemble_edition_candidates(
     indie_long_reads = []
     seen_i_src: set[str] = set()
     for it in indie_pool:
-        if len(indie_long_reads) >= 5:
+        if len(indie_long_reads) >= 8:
             break
         if it["source_id"] in seen_i_src:
             continue

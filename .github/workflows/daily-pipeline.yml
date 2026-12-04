@@ -54,7 +54,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SUBSTACK_PROXY_URL: ${{ secrets.SUBSTACK_PROXY_URL || 'https://smallweb-rss.pages.dev/api/fetch-rss' }}
           NIM_RPM_CEILING: '28'
-        run: fathom run-daily --max-pdfs 12 --max-packets 5 --min-healthy 25
+        run: fathom run-daily --max-pdfs 20 --max-packets 7 --max-papers 8 --max-indies 8 --max-stream 26 --min-healthy 25
 
       - name: Persist updated SQLite memory to Cloudflare R2 (if configured)
         if: env.R2_BUCKET_ENDPOINT != ''

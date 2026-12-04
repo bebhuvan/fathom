@@ -1,0 +1,110 @@
+---
+// CSP-safe renderer for quote-verified story figures. Never injects raw HTML or inline styles.
+import type { FigureItem } from "../data/schema.ts";
+
+interface Props {
+  figure: FigureItem;
+}
+
+const { figure } = Astro.props;
+const pts = figure.points ?? [];
+const unit = figure.unit ?? "";
+
+function formatVal(v: number): string {
+  const abs = Math.abs(v);
+  const str = Number.isInteger(abs) ? String(abs) : Number(abs.toFixed(2)).toString();
+  const sign = v < 0 ? "−" : "";
+  if (unit === "%" || unit === "pp" || unit === "x") return `${sign}${str}${unit}`;
+  if (unit.startsWith("$")) return `${sign}$${str}${unit.slice(1)}`;
+  return unit ? `${sign}${str} ${unit}` : `${sign}${str}`;
+}
+
+const W = 280;
+const maxBar = Math.max(1e-6, ...pts.map((p) => Math.abs(p.value)));
+const trendMin = pts.length > 0 ? Math.min(...pts.map((p) => p.value)) : 0;
+const trendMax = pts.length > 0 ? Math.max(...pts.map((p) => p.value)) : 1;
+const trendSpan = Math.max(1e-6, trendMax - trendMin);
+const trendPoints = pts.map((p, i) => {
+  const x = pts.length === 1 ? W / 2 : 18 + (i / (pts.length - 1)) * (W - 36);
+  const y = 46 - ((p.value - trendMin) / trendSpan) * 28;
+  return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), label: p.label, val: formatVal(p.value) };
+});
+const polyline = trendPoints.map((p) => `${p.x},${p.y}`).join(" ");
+
+const rangePt = pts[0];
+const rangeHigh = rangePt?.high ?? null;
+const rangeTop = rangePt ? Math.max(1e-6, (rangeHigh ?? rangePt.value) * 1.35) : 1;
+const rangeX1 = rangePt ? Math.max(0, Math.min(W, (rangePt.value / rangeTop) * W)) : 0;
+const rangeX2 =
+  rangePt && rangeHigh !== null
+    ? Math.max(rangeX1 + 4, Math.min(W, (rangeHigh / rangeTop) * W))
+    : rangeX1 + 6;
+---
+
+<figure class="story-fig">
+  {figure.kind === "trend" && trendPoints.length >= 2 && (
+    <svg class="fig-svg" viewBox={`0 0 ${W} 68`} role="img" aria-label={figure.caption}>
+      <polyline class="fig-line" points={polyline} />
+      {trendPoints.map((p) => (
+        <g>
+          <circle class="fig-dot" cx={p.x} cy={p.y} r="3" />
+          <text class="fig-val" x={p.x} y={p.y - 7} text-anchor="middle">
+            {p.val}
+          </text>
+          <text class="fig-lab" x={p.x} y="62" text-anchor="middle">
+            {p.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )}
+  {figure.kind === "bar_compare" && pts.length >= 1 && (
+    <svg class="fig-svg" viewBox={`0 0 ${W} ${pts.length * 26 + 8}`} role="img" aria-label={figure.caption}>
+      {pts.map((p, i) => {
+        const y = i * 26 + 4;
+        const barW = Math.max(4, Math.round((Math.abs(p.value) / maxBar) * (W - 110)));
+        return (
+          <g>
+            <text class="fig-lab" x="0" y={y + 13}>
+              {p.label}
+            </text>
+            <rect class="fig-bar" x="84" y={y + 3} width={barW} height="12" rx="2" />
+            <text class="fig-val" x={88 + barW} y={y + 13}>
+              {formatVal(p.value)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  )}
+  {figure.kind === "range" && rangePt && (
+    <svg class="fig-svg" viewBox={`0 0 ${W} 52`} role="img" aria-label={figure.caption}>
+      <line class="fig-track" x1="0" x2={W} y1="24" y2="24" />
+      <rect
+        class="fig-bar"
+        x={Number(rangeX1.toFixed(1))}
+        y="20"
+        width={Number(Math.max(5, rangeX2 - rangeX1).toFixed(1))}
+        height="8"
+        rx="2"
+      />
+      <text class="fig-val" x={Number(((rangeX1 + rangeX2) / 2).toFixed(1))} y="13" text-anchor="middle">
+        {rangeHigh !== null
+          ? `${formatVal(rangePt.value)}–${formatVal(rangeHigh)}`
+          : formatVal(rangePt.value)}
+      </text>
+      <text class="fig-lab" x="0" y="44" text-anchor="start">
+        0
+      </text>
+      <text class="fig-lab" x={W} y="44" text-anchor="end">
+        {formatVal(Number(rangeTop.toFixed(1)))}
+      </text>
+    </svg>
+  )}
+  <figcaption class="fig-cap">
+    <span>{figure.caption}</span>
+    <a class="fig-src" href={`#n${figure.source_idx}`}>
+      source {figure.source_idx}
+    </a>
+  </figcaption>
+</figure>

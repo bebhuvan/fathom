@@ -141,6 +141,10 @@ def verify_and_render_figure(
     return {
         "side": side,
         "kind": kind,
+        "title": title,
+        "unit": unit,
+        "points": clean_pts,
+        "unknown_note": unknown_note,
         "svg": svg,
         "caption": caption,
         "source_idx": src_idx,

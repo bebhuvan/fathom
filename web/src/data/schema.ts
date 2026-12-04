@@ -65,6 +65,24 @@ const tripwire = z.object({
 });
 export type Tripwire = z.infer<typeof tripwire>;
 
+const figurePoint = z.object({
+  label: z.string(),
+  value: z.number().finite(),
+  high: z.number().finite().nullable().optional(),
+});
+
+const figureItem = z.object({
+  side: z.enum(["left", "right"]),
+  kind: z.enum(["trend", "bar_compare", "range"]),
+  caption: z.string().min(1),
+  source_idx: z.number().int().positive(),
+  title: z.string().optional(),
+  unit: z.string().optional(),
+  points: z.array(figurePoint).optional(),
+  unknown_note: z.string().optional(),
+});
+export type FigureItem = z.infer<typeof figureItem>;
+
 const sounding = z.object({
   packet_id: z.string(),
   editorial_status: z.string(),
@@ -79,9 +97,7 @@ const sounding = z.object({
       open_note: z.string().optional(),
     })
     .nullable(),
-  // No figure renderer exists yet because no real figure has shipped. Until one does, a figure in
-  // the data stops the build (see collection.ts) rather than being silently dropped.
-  figures: z.object({ left: z.unknown(), right: z.unknown() }).nullable(),
+  figures: z.object({ left: figureItem.nullable(), right: figureItem.nullable() }).nullable(),
   tripwire: tripwire,
   receipts: z.array(receipt),
   sources: z.array(source),

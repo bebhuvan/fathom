@@ -35,12 +35,36 @@ test("an unverified quote stops the build", () => {
   );
 });
 
-test("a figure stops the build until there is an honest figure renderer", () => {
-  const bad = sounding({ figures: { left: { values: [1, 2] }, right: null } });
+test("a figure citing a source without a verified quote stops the build", () => {
+  const bad = sounding({
+    figures: {
+      left: { side: "left", kind: "range", caption: "Test figure", source_idx: 99 },
+      right: null,
+    },
+  });
   assert.throws(
     () => buildCollection(input({ editions: [{ file: edition({}, [bad]), origin: "latest", path: "x" }] })),
     /figure/,
   );
+});
+
+test("a figure backed by a verified quote is accepted", () => {
+  const good = sounding({
+    figures: {
+      left: {
+        side: "left",
+        kind: "range",
+        caption: "Verified range",
+        source_idx: 1,
+        points: [{ label: "2026", value: 3.2 }],
+      },
+      right: null,
+    },
+  });
+  const c = buildCollection(
+    input({ editions: [{ file: edition({}, [good]), origin: "latest", path: "x" }] }),
+  );
+  assert.equal(c.stories[0]?.sounding.figures?.left?.caption, "Verified range");
 });
 
 test("a reference that does not match its subject or edition stops the build", () => {
