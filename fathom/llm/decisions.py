@@ -23,7 +23,7 @@ from fathom.catalogue import (
     VARIA_CONFIDENCE_FLOOR,
     classify_domain_and_lenses,
 )
-from fathom.llm.router import NIMRouter
+from fathom.llm.router import NIMRouter, parse_json_object
 from fathom.models import AccessState
 
 PROMO_OR_ROUNDUP_RE = re.compile(
@@ -202,13 +202,144 @@ def _heuristic_score_item(item: dict) -> ItemDecisionScore:
     )
 
 
+MINIMAX_BATCH_JUDGE_SYSTEM = (
+    "You are the Editorial Curation Judge for Fathom, an eclectic intellectual magazine. "
+    "Evaluate each item in the input array and return ONLY valid JSON: "
+    "{\"scores\": {\"<id>\": {\"information_gain\": 0.0-3.0, \"primary_class\": \"EC|GP|AI|EN|SC|HI|SO|VA\", "
+    "\"domain_confidence\": 0.0-1.0, \"half_life\": \"pulse|arc|lindy\", \"is_promo_prob\": 0.0-1.0, \"india_prob\": 0.0-1.0}}}.\n"
+    "Calibration rubric for information_gain (generalist intellectual payoff, NOT narrow trade-group formalities):\n"
+    "  - 0.2 to 1.0: Ceremonial/trade-association speech, routine central-bank auction/circular, PR, link roundup, or narrow insider notice.\n"
+    "  - 1.1 to 1.7: Competent domain update, standard commentary, or single-company news recap.\n"
+    "  - 1.8 to 2.4: Sharp non-obvious causal mechanism, counter-intuitive empirical finding, or deep cross-disciplinary essay.\n"
+    "  - 2.5 to 3.0: Landmark primary paper/dataset, formal proof, or paradigm-challenging synthesis.\n"
+    "Domains: EC (Macro/Markets), GP (Geopolitics/Statecraft), AI (AI/Computing), EN (Energy/Climate/Minerals), "
+    "SC (Science/Bio), HI (History/Law/Institutions), SO (Society/Demography), VA (Varia/Culture/Philosophy)."
+)
+
+
 class DecisionJudge:
-    """Unified calibrated decision engine (`gemini-decision-1` when configured + SQLite cache + fallback)."""
+    """Unified calibrated decision engine (`gemini-decision-1` or batched `minimax-m3.1-flash` + SQLite cache + fallback)."""
 
     def __init__(self, conn: sqlite3.Connection, router: NIMRouter | None = None) -> None:
         self.conn = conn
         self.router = router
         self.live_gemini_enabled = bool(router and router.config.gemini_api_key)
+        self.live_minimax_enabled = bool(router and router.config.nvidia_api_key and not router.config.gemini_api_key)
+
+    def _get_cached_score(self, item: dict) -> ItemDecisionScore | None:
+        item_id = str(item["id"])
+        chash = str(item.get("content_hash") or item_id)
+        row = self.conn.execute(
+            """
+            SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
+                   half_life, information_gain, primary_class, domain_confidence, region_lens, secondary_classes_json
+            FROM decision_scores
+            WHERE item_id = ? AND content_hash = ?
+            """,
+            (item_id, chash),
+        ).fetchone()
+        if not row or str(row["primary_class"]) not in CATALOGUE_CLASSES:
+            return None
+        backend = str(row["judge_backend"])
+        is_llm_judged = backend in ("gemini-decision-1", "minimax-m3.1-flash")
+        live_any = self.live_gemini_enabled or self.live_minimax_enabled
+        if not is_llm_judged and live_any:
+            return None
+        if backend not in ("gemini-decision-1", "minimax-m3.1-flash", "calibrated-fallback-v3"):
+            return None
+        d_det = classify_domain_and_lenses(
+            region=str(item.get("region") or ""),
+            beat=str(item.get("beat") or ""),
+            title=str(item.get("title") or ""),
+            text=str(item.get("clean_text") or ""),
+        )
+        return ItemDecisionScore(
+            item_id=item_id,
+            judge_backend=backend,
+            is_primary_prob=float(row["is_primary_prob"]),
+            is_promo_or_roundup_prob=float(row["is_promo_or_roundup_prob"]),
+            india_transmission_prob=float(row["india_transmission_prob"]),
+            half_life=str(row["half_life"]),
+            information_gain=float(row["information_gain"]),
+            primary_class=str(row["primary_class"]),
+            domain_confidence=float(row["domain_confidence"]),
+            region_lens=str(row["region_lens"] or d_det["region_lens"]),
+            secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
+            themes=d_det["themes"],
+        )
+
+    def _score_batch_minimax(self, batch: list[dict]) -> dict[str, ItemDecisionScore]:
+        if not batch or self.router is None:
+            return {}
+        payload = [
+            {
+                "id": str(it["id"]),
+                "source": f"{it.get('source_name', '')} ({it.get('pedigree', '')}, tier={it.get('tier', 3)})",
+                "title": str(it.get("title") or "")[:200],
+                "excerpt": str(it.get("clean_text") or "")[:650],
+            }
+            for it in batch
+        ]
+        try:
+            raw, _ = self.router.chat_role(
+                "cross_family_critic",
+                [
+                    {"role": "system", "content": MINIMAX_BATCH_JUDGE_SYSTEM},
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+                ],
+                json_mode=True,
+                max_tokens=1600,
+            )
+            parsed = parse_json_object(raw) or {}
+            scores_map = parsed.get("scores") if isinstance(parsed.get("scores"), dict) else {}
+        except Exception:
+            scores_map = {}
+
+        results: dict[str, ItemDecisionScore] = {}
+        for it in batch:
+            iid = str(it["id"])
+            entry = scores_map.get(iid)
+            if not isinstance(entry, dict) or "information_gain" not in entry:
+                continue
+            d_det = classify_domain_and_lenses(
+                region=str(it.get("region") or ""),
+                beat=str(it.get("beat") or ""),
+                title=str(it.get("title") or ""),
+                text=str(it.get("clean_text") or ""),
+            )
+            heur = _heuristic_score_item(it)
+            try:
+                ig = round(max(0.1, min(3.0, float(entry.get("information_gain", heur.information_gain)))), 3)
+                raw_dom = str(entry.get("primary_class") or d_det["domain_code"]).upper()
+                dom_conf = round(max(0.0, min(1.0, float(entry.get("domain_confidence", 0.65)))), 3)
+                p_cls = "VA" if (raw_dom not in CATALOGUE_CLASSES or dom_conf < VARIA_CONFIDENCE_FLOOR) else raw_dom
+                hl = str(entry.get("half_life") or heur.half_life).lower()
+                if hl not in ("pulse", "arc", "lindy"):
+                    hl = heur.half_life
+                p_promo = round(max(heur.is_promo_or_roundup_prob, min(1.0, float(entry.get("is_promo_prob", 0.05)))), 3)
+                p_ind = round(max(0.0, min(1.0, float(entry.get("india_prob", heur.india_transmission_prob)))), 3)
+                reg_lens = "india" if p_ind >= 0.65 else d_det["region_lens"]
+            except Exception:
+                continue
+
+            chash = str(it.get("content_hash") or iid)
+            scored = ItemDecisionScore(
+                item_id=iid,
+                judge_backend="minimax-m3.1-flash",
+                is_primary_prob=heur.is_primary_prob if p_promo < 0.5 else round(max(0.08, heur.is_primary_prob - 0.4), 3),
+                is_promo_or_roundup_prob=p_promo,
+                india_transmission_prob=p_ind,
+                half_life=hl,
+                information_gain=ig,
+                primary_class=p_cls,
+                domain_confidence=dom_conf,
+                region_lens=reg_lens,
+                secondary_classes=[c for c in d_det["secondary_domains"] if c != p_cls][:2],
+                themes=d_det["themes"],
+            )
+            self._persist_score(chash, scored, entry)
+            results[iid] = scored
+        return results
 
     def score_item(self, item: dict, *, allow_live_api: bool = True) -> ItemDecisionScore:
         item_id = str(item["id"])
@@ -219,36 +350,33 @@ class DecisionJudge:
             title=str(item.get("title") or ""),
             text=str(item.get("clean_text") or ""),
         )
-
-        row = self.conn.execute(
-            """
-            SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
-                   half_life, information_gain, primary_class, domain_confidence, region_lens, secondary_classes_json
-            FROM decision_scores
-            WHERE item_id = ? AND content_hash = ?
-            """,
-            (item_id, chash),
-        ).fetchone()
-        if (
-            row
-            and str(row["primary_class"]) in CATALOGUE_CLASSES
-            and str(row["judge_backend"]) in ("gemini-decision-1", "calibrated-fallback-v3")
-            and (str(row["judge_backend"]) == "gemini-decision-1" or not (self.live_gemini_enabled and allow_live_api))
-        ):
-            return ItemDecisionScore(
-                item_id=item_id,
-                judge_backend=str(row["judge_backend"]),
-                is_primary_prob=float(row["is_primary_prob"]),
-                is_promo_or_roundup_prob=float(row["is_promo_or_roundup_prob"]),
-                india_transmission_prob=float(row["india_transmission_prob"]),
-                half_life=str(row["half_life"]),
-                information_gain=float(row["information_gain"]),
-                primary_class=str(row["primary_class"]),
-                domain_confidence=float(row["domain_confidence"]),
-                region_lens=str(row["region_lens"] or d_det["region_lens"]),
-                secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
-                themes=d_det["themes"],
-            )
+        cached = self._get_cached_score(item)
+        if cached is not None:
+            return cached
+        if not allow_live_api:
+            row = self.conn.execute(
+                """
+                SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
+                       half_life, information_gain, primary_class, domain_confidence, region_lens, secondary_classes_json
+                FROM decision_scores WHERE item_id = ? AND content_hash = ?
+                """,
+                (item_id, chash),
+            ).fetchone()
+            if row and str(row["primary_class"]) in CATALOGUE_CLASSES and str(row["judge_backend"]) == "calibrated-fallback-v3":
+                return ItemDecisionScore(
+                    item_id=item_id,
+                    judge_backend=str(row["judge_backend"]),
+                    is_primary_prob=float(row["is_primary_prob"]),
+                    is_promo_or_roundup_prob=float(row["is_promo_or_roundup_prob"]),
+                    india_transmission_prob=float(row["india_transmission_prob"]),
+                    half_life=str(row["half_life"]),
+                    information_gain=float(row["information_gain"]),
+                    primary_class=str(row["primary_class"]),
+                    domain_confidence=float(row["domain_confidence"]),
+                    region_lens=str(row["region_lens"] or d_det["region_lens"]),
+                    secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
+                    themes=d_det["themes"],
+                )
 
         if self.live_gemini_enabled and allow_live_api and self.router is not None:
             doc = (
@@ -311,6 +439,28 @@ class DecisionJudge:
 
     def score_pool(self, items: list[dict], *, max_live_calls: int = 80) -> dict[str, ItemDecisionScore]:
         out: dict[str, ItemDecisionScore] = {}
+        if self.live_minimax_enabled and max_live_calls > 0:
+            to_batch: list[dict] = []
+            for it in items:
+                cached = self._get_cached_score(it)
+                if cached is not None:
+                    out[str(it["id"])] = cached
+                else:
+                    to_batch.append(it)
+
+            batches_used = 0
+            for start in range(0, len(to_batch), 10):
+                chunk = to_batch[start : start + 10]
+                if batches_used < max_live_calls:
+                    batches_used += 1
+                    scored_chunk = self._score_batch_minimax(chunk)
+                    out.update(scored_chunk)
+                for it in chunk:
+                    iid = str(it["id"])
+                    if iid not in out:
+                        out[iid] = self.score_item(it, allow_live_api=False)
+            return out
+
         live_used = 0
         for it in items:
             allow_live = self.live_gemini_enabled and (live_used < max_live_calls)

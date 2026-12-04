@@ -14,10 +14,14 @@ from fathom.guards.epistemic_guard import audit_draft_epistemics
 from fathom.ingest.openalex import OpenAlexClient
 from fathom.ingest.pdf_waterfall import derive_direct_pdf_candidates, extract_landing_page_pdf_urls
 from fathom.ingest.rss import _extract_readable_article_html, html_to_text_and_tail, parse_feed_bytes
-from fathom.llm.decisions import _heuristic_score_item
+from fathom.llm.decisions import DecisionJudge, _heuristic_score_item
 from fathom.models import AccessState
+from fathom.pipeline.edition_builder import rank_soundings_with_minimax
 from fathom.signals.packets import (
+    _is_syndicated_duplicate_pair,
     _load_prior_published_exclusions,
+    _resonance_score,
+    _title_containment,
     _title_token_jaccard,
     compute_outbound_convergence,
 )
@@ -344,6 +348,95 @@ def test_institutional_pdf_discovery_bis_repec_fed_and_openalex() -> None:
     assert len(hn_conv) == 1
     assert hn_conv[0]["external_url"] == "https://huggingface.co/Qwen/Qwen4-35B-A3B"
     assert hn_conv[0]["distinct_source_count"] == 2
+
+
+@pytest.mark.unit
+def test_minimax_editorial_judge_containment_dedup_and_resonance_curve(tmp_path) -> None:
+    # 1. Exact BIS + RBI syndicated primary-dealer speech caught by asymmetric containment (`1.0`)
+    bis_speech = {
+        "title": "Government securities market: deepening liquidity, broadening participation and strengthening resilience - the expanding role of primary dealers",
+        "pedigree": "CENTRAL_BANK",
+    }
+    rbi_speech = {
+        "title": "Government Securities Market: Deepening Liquidity, Broadening Participation and Strengthening Resilience – the Expanding Role of Primary Dealers - Address by Shri Rohit Jain, Deputy Governor at the Primary Dealers’ Association of India (PDAI) Seminar 2026 on November 23, 2026 in Mumbai -",
+        "pedigree": "CENTRAL_BANK",
+    }
+    assert _title_containment(bis_speech["title"], rbi_speech["title"]) == 1.0
+    assert _is_syndicated_duplicate_pair(bis_speech, rbi_speech, 0.8166) is True
+
+    # 2. Inverted-U resonance curve prefers 0.62 cross-pedigree synthesis over 0.82 same-pedigree echo
+    wp = {"pedigree": "WORKING_PAPER"}
+    essay = {"pedigree": "INDIE_ESSAY"}
+    assert _resonance_score(wp, essay, 0.62) > _resonance_score(bis_speech, rbi_speech, 0.82)
+
+    # 3. Batched MiniMax DecisionJudge (`minimax-m3.1-flash`) + Editor-in-Chief Sounding Ranker
+    from fathom.llm.router import NIMRouter
+
+    db_p = tmp_path / "mm.db"
+    conn = open_db(db_p)
+    cfg = FathomConfig(root_dir=tmp_path, db_path=db_p, nvidia_api_key="nvapi-test", gemini_api_key="")
+
+    def fake_mm_transport(url: str, headers: dict, body: bytes, timeout: int) -> tuple[int, str]:
+        req = json.loads(body.decode("utf-8"))
+        sys_txt = (req.get("messages") or [{}])[0].get("content", "")
+        if "Editor-in-Chief" in sys_txt:
+            return 200, json.dumps({"choices": [{"message": {"content": '{"ordered_packet_ids": ["pkt-strong", "pkt-routine"]}'}}]})
+        return 200, json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "scores": {
+                                        "it-pdai": {
+                                            "information_gain": 0.9,
+                                            "primary_class": "EC",
+                                            "domain_confidence": 0.88,
+                                            "half_life": "pulse",
+                                            "is_promo_prob": 0.1,
+                                            "india_prob": 0.95,
+                                        },
+                                        "it-weber": {
+                                            "information_gain": 2.45,
+                                            "primary_class": "HI",
+                                            "domain_confidence": 0.82,
+                                            "half_life": "lindy",
+                                            "is_promo_prob": 0.03,
+                                            "india_prob": 0.05,
+                                        },
+                                    }
+                                }
+                            )
+                        }
+                    }
+                ]
+            }
+        )
+
+    router = NIMRouter(cfg, conn=conn, transport=fake_mm_transport, sleeper=lambda _: None)
+    judge = DecisionJudge(conn, router=router)
+    scored = judge.score_pool(
+        [
+            {"id": "it-pdai", "content_hash": "h1", "title": "PDAI Seminar Address", "clean_text": "Remarks to dealers.", "pedigree": "CENTRAL_BANK", "tier": 1},
+            {"id": "it-weber", "content_hash": "h2", "title": "Max Weber in Silicon Valley?", "clean_text": "Charisma and bureaucracy in tech.", "pedigree": "INDIE_ESSAY", "tier": 2},
+        ],
+        max_live_calls=2,
+    )
+    assert scored["it-pdai"].judge_backend == "minimax-m3.1-flash"
+    assert scored["it-pdai"].information_gain == 0.9
+    assert scored["it-weber"].information_gain == 2.45
+    assert scored["it-weber"].primary_class == "HI"
+
+    ranked = rank_soundings_with_minimax(
+        router,
+        [
+            {"packet_id": "pkt-routine", "headline": "Routine Speech", "claim": "Dealers met."},
+            {"packet_id": "pkt-strong", "headline": "Breakthrough Synthesis", "claim": "Big shift."},
+        ],
+    )
+    assert [s["packet_id"] for s in ranked] == ["pkt-strong", "pkt-routine"]
+
 
 
 

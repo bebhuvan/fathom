@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:28:26Z",
+  "updated_at": "2026-12-04T11:07:50Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -721,19 +721,7 @@
             ],
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Share of Population in Extreme Poverty ($3/day)\" data-source=\"https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Share of Population in Extreme Poverty ($3/day)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">1993</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2023</text><path d=\"M10.0,57.5 L110.5,58.7 L156.1,72.8 L174.4,81.7 L274.9,107.7 L284.0,110.9\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"110.9\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,22.0 L37.4,39.4 L64.8,44.4 L92.2,57.1 L119.6,74.8 L147.0,83.0 L165.3,89.5 L174.4,95.8 L183.5,98.7 L192.7,106.8 L201.8,108.5 L210.9,110.6 L220.1,111.5 L229.2,112.1 L238.3,113.1 L247.5,114.0 L256.6,114.0 L265.7,114.0 L274.9,114.0\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"274.9\" cy=\"114.0\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"113.9\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 2.5724</text><text x=\"280.9\" y=\"117.0\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 0</text></svg>"
           },
-          "tripwires": [
-            {
-              "id": "e9e66a7f1dc9ab",
-              "packet_id": "pkt-4f8bed5adf",
-              "claim_headline": "India's Primary Dealers Buy Less, Still Own the Market",
-              "condition": "PD primary-market subscription falls below 50% of notified amount for two consecutive quarters",
-              "watching": "RBI quarterly primary dealer performance data",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-04T04:09:19Z"
-            }
-          ],
+          "tripwires": [],
           "connected_threads": [],
           "nodes": [
             {
@@ -918,16 +906,43 @@
           "slug": "ai-formal-math-and-scientific-discovery",
           "guide_slug": "science-and-biotech",
           "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-          "story_so_far": "",
+          "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics. This raises the core question: does machine-verified theorem proving matter if no human can read it?",
           "status": "OPEN",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-11-28T16:39:23Z",
-          "knot_count": 0,
+          "updated_at": "2026-12-04T11:01:56Z",
+          "knot_count": 1,
           "visual": null,
-          "tripwires": [],
+          "tripwires": [
+            {
+              "id": "d2692478ab8c32",
+              "packet_id": "pkt-0c1be8cec2",
+              "claim_headline": "The Proof No One Can Read",
+              "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
+              "watching": "MathOverflow or arXiv survey papers",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-04T11:01:59Z"
+            }
+          ],
           "connected_threads": [],
-          "nodes": []
+          "nodes": [
+            {
+              "id": "5aeac91bd61445",
+              "event_date": "2026-12-04",
+              "transition_type": "OPENED",
+              "headline": "AI proves Riemann Hypothesis in unreadable Lean",
+              "body_note": "A machine-verified proof of the Riemann Hypothesis compiles cleanly, yet no human understands the argument. This shifts the governing question from whether AI can prove theorems to whether verification without comprehension counts as progress.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "a2ae384694ef12cc",
+                "de3c6da76e148597",
+                "ff1ca86cc219f01d"
+              ]
+            }
+          ]
         },
         {
           "slug": "programmable-biotech-and-clinical-translation",

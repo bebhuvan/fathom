@@ -1,6 +1,6 @@
 {
   "edition_slug": "edition-2026-12-04",
-  "generated_at": "2026-12-04T10:33:27Z",
+  "generated_at": "2026-12-04T11:07:50Z",
   "catalogue": {
     "drawer_no": 3,
     "drawer_code": "003",
@@ -135,25 +135,14 @@
     ]
   },
   "telemetry": {
-    "feeds_checked": 281,
-    "items_kept": 3500,
-    "noise_filtered": 648,
+    "feeds_checked": 342,
+    "items_kept": 4196,
+    "noise_filtered": 749,
     "stories_drafted": 6,
     "cross_family_challenged": 6,
-    "quotes_verified": 12
+    "quotes_verified": 13
   },
   "tripwire_ledger": [
-    {
-      "id": "e9e66a7f1dc9ab",
-      "packet_id": "pkt-4f8bed5adf",
-      "thread_slug": "india-household-savings-and-market-depth",
-      "claim_headline": "India's Primary Dealers Buy Less, Still Own the Market",
-      "condition": "PD primary-market subscription falls below 50% of notified amount for two consecutive quarters",
-      "watching": "RBI quarterly primary dealer performance data",
-      "status": "HOLDING",
-      "status_reason": "Holding \u00b7 set today",
-      "triggered_by_item_id": ""
-    },
     {
       "id": "d8c8ec313c8678",
       "packet_id": "pkt-9191df32f1",
@@ -208,118 +197,158 @@
       "status": "HOLDING",
       "status_reason": "Holding \u00b7 set today",
       "triggered_by_item_id": ""
+    },
+    {
+      "id": "d2692478ab8c32",
+      "packet_id": "pkt-0c1be8cec2",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "claim_headline": "The Proof No One Can Read",
+      "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
+      "watching": "MathOverflow or arXiv survey papers",
+      "status": "HOLDING",
+      "status_reason": "Holding \u00b7 set today",
+      "triggered_by_item_id": ""
     }
   ],
   "soundings": [
     {
-      "packet_id": "pkt-4f8bed5adf",
+      "packet_id": "pkt-0c1be8cec2",
       "editorial_status": "READY",
-      "headline": "India's Primary Dealers Buy Less, Still Own the Market",
-      "claim": "Primary Dealers' primary-market subscription fell from 65% to 54% before rising to 58% in H1 FY 2026-27, yet they still drive about 60% of secondary-market turnover in dated Central Government securities [1][2].",
-      "mechanism": "The RBI's 21 authorised Primary Dealers are expected to meet bidding commitments in dated-securities auctions, hit success ratios in T-bill auctions, and provide two-way, market-aligned quotes on the NDS-OM platform across odd-lot and RFQ segments. Their primary-market subscription as a percentage of notified amounts dipped as supply increased, while their secondary-market presence remains dominant across dated securities, T-bills, and state government paper [1][2].",
-      "body_markdown": "Primary Dealers' primary-market subscription fell from 65% to 54% before rising to 58% in H1 FY 2026-27, yet they still drive about 60% of secondary-market turnover in dated Central Government securities [1][2].\n\nThe RBI's 21 authorised Primary Dealers are expected to meet bidding commitments in dated-securities auctions, hit success ratios in T-bill auctions, and provide two-way, market-aligned quotes on the NDS-OM platform across odd-lot and RFQ segments. Their primary-market subscription as a percentage of notified amounts dipped as supply increased, while their secondary-market presence remains dominant across dated securities, T-bills, and state government paper [1][2].",
+      "headline": "The Proof No One Can Read",
+      "claim": "Anthropic's AI produced a Lean proof of the Riemann Hypothesis spanning 17 million lines that compiles and matches the conjecture, yet its author admits he does not understand it.",
+      "mechanism": "Levent Alp\u00f6ge announced a proof of the Riemann Hypothesis and GRH for Dirichlet L-functions built with Claude, delivered as a 175,187-file Lean archive rather than a narrative paper [3]. The argument descends from Stepanov's elementary proof for curves over finite fields, replacing multiplicity with a chain of theta lifts between unitary groups [3]. Verification has so far consisted of checking that the code compiles, contains no detectable bugs, and correctly encapsulates the conjecture\u2014replacing human comprehension with mechanistic validation [1].",
+      "body_markdown": "Anthropic's AI produced a Lean proof of the Riemann Hypothesis spanning 17 million lines that compiles and matches the conjecture, yet its author admits he does not understand it.\n\nLevent Alp\u00f6ge announced a proof of the Riemann Hypothesis and GRH for Dirichlet L-functions built with Claude, delivered as a 175,187-file Lean archive rather than a narrative paper [3]. The argument descends from Stepanov's elementary proof for curves over finite fields, replacing multiplicity with a chain of theta lifts between unitary groups [3]. Verification has so far consisted of checking that the code compiles, contains no detectable bugs, and correctly encapsulates the conjecture\u2014replacing human comprehension with mechanistic validation [1].",
       "contrast_pair": {
         "labels": [
-          "Headline",
+          "Promise",
           null
         ],
         "left_points": [
-          "Subscription dropped from 65% (FY 2024-25) to 54% (FY 2025-26) before edging to 58% in H1 FY 2026-27 [2]",
-          "State government securities participation fell from 45% to 41% over the same window [2]"
+          "AI proofs are often developed in natural language and formalized in Lean afterward [2]"
         ],
         "right_points": [],
         "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
       },
       "figures": {
         "left": null,
-        "right": {
-          "side": "right",
-          "kind": "bar_compare",
-          "title": "PD share of secondary-market turnover",
-          "unit": "%",
-          "points": [
-            {
-              "label": "Dated central govt securit",
-              "value": 60.0,
-              "high": null
-            },
-            {
-              "label": "Treasury Bills",
-              "value": 45.0,
-              "high": null
-            },
-            {
-              "label": "State govt securities",
-              "value": 50.0,
-              "high": null
-            }
-          ],
-          "unknown_note": "",
-          "svg": "<svg viewBox=\"0 0 290 138\" role=\"img\" aria-label=\"PD share of secondary-market turnover: Dated central govt securit 60%; Treasury Bills 45%; State govt securities 50%\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Dated central govt securit</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">60%</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">Treasury Bills</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"147.5\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"153.5\" y=\"24.5\">45%</text></g><g transform=\"translate(0,92)\"><text class=\"lab\" x=\"0\" y=\"11\">State govt securities</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"163.8\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"169.8\" y=\"24.5\">50%</text></g></svg>",
-          "caption": "PD share of secondary-market turnover \u00b7 RBI Speeches [2]",
-          "source_idx": 2,
-          "locator": "EC\u00b7003\u00b701\u00b7p1"
-        }
+        "right": null
       },
       "tripwire": {
-        "id": "e9e66a7f1dc9ab",
-        "condition": "PD primary-market subscription falls below 50% of notified amount for two consecutive quarters",
-        "watching": "RBI quarterly primary dealer performance data",
+        "id": "d2692478ab8c32",
+        "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
+        "watching": "MathOverflow or arXiv survey papers",
         "status": "HOLDING",
         "status_reason": "Holding \u00b7 set today",
-        "locator": "EC\u00b7003\u00b701\u00b7tw"
+        "locator": "SC\u00b7003\u00b707\u00b7tw"
       },
-      "what_changes_the_story": "PD primary-market subscription falls below 50% of notified amount for two consecutive quarters",
-      "beat": "central-banks",
-      "india_linked": true,
+      "what_changes_the_story": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
+      "beat": "culture",
+      "india_linked": false,
       "receipts": [
         {
           "idx": 1,
-          "quote": "Address by Mr Rohit Jain, Deputy Governor of the Reserve Bank of India, at the Primary Dealers\u2019 Association of India (PDAI) Seminar 2026, Mumbai, 23 November 2026.",
-          "source_name": "BIS Central Bankers' Speeches",
-          "pedigree": "CENTRAL_BANK",
-          "url": "https://www.bis.org/speeches/20261203-government-securities-market-deepening-liquidity-broadening-participation-and-strengthening-resilience-expanding-role",
+          "quote": "material that Alp\u00f6ge admits he doesn\u2019t understand",
+          "source_name": "Boston Review (Essays)",
+          "pedigree": "INDIE_ESSAY",
+          "url": "https://www.bostonreview.net/articles/what-are-authors-for/",
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
           "verified": true,
-          "locator": "EC\u00b7003\u00b701\u00b7q1",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0"
+          "locator": "SC\u00b7003\u00b707\u00b7q1",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
         },
         {
           "idx": 2,
-          "quote": "Their turnover accounts for about 60 per cent of the overall secondary market turnover 1 in dated Central Government securities, 45 per cent in T-Bills, and about 50 per cent in State Government Securities.",
-          "source_name": "RBI Speeches",
-          "pedigree": "CENTRAL_BANK",
-          "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592",
+          "quote": "AI models produce proofs in a human-like way and then verify with Lean later",
+          "source_name": "Sean Goedecke",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/",
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
           "verified": true,
-          "locator": "EC\u00b7003\u00b701\u00b7q2",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0"
+          "locator": "SC\u00b7003\u00b707\u00b7q2",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf"
+        },
+        {
+          "idx": 3,
+          "quote": "a Lean archive of about 17 million lines in 175,187 files",
+          "source_name": "What's New (Terence Tao)",
+          "pedigree": "ACADEMIC_JOURNAL",
+          "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "SC\u00b7003\u00b707\u00b7q3",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
         }
       ],
-      "origin_context": [],
+      "origin_context": [
+        {
+          "title": "Lean (proof assistant)",
+          "extract": "Lean is a proof assistant and a functional programming language. It is based on the calculus of constructions with inductive types, the foundational type theory developed with the Rocq theorem prover. It is a free and open-source software project hosted on GitHub. Development is currently supported by the nonprofit Lean Focused Research Organization (FRO).",
+          "url": "https://en.wikipedia.org/wiki/Lean_(proof_assistant)",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        },
+        {
+          "title": "Riemann hypothesis",
+          "extract": "In mathematics, the Riemann hypothesis is the theorem that the Riemann zeta function has its zeros only at the negative even integers and at complex numbers with real part. First posed in 1859 by Bernhard Riemann, pure mathematicians considered the hypothesis to be one of the most important open problems in the field. It is important in number theory because it implies bounds on the distribution of prime numbers. The name is also used for some closely related analogues such as the Riemann hypothesis for curves over finite fields, which was proved by Andr\u00e9 Weil around 1940.",
+          "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        }
+      ],
       "literature_trail": [],
       "sources": [
         {
           "idx": 1,
-          "item_id": "d13dcf14c2ff329a",
-          "source_id": "bis-speeches",
-          "source_name": "BIS Central Bankers' Speeches",
-          "tier": 1,
-          "pedigree": "CENTRAL_BANK",
+          "item_id": "ff1ca86cc219f01d",
+          "source_id": "bostonreview",
+          "source_name": "Boston Review (Essays)",
+          "tier": 2,
+          "pedigree": "INDIE_ESSAY",
           "region": "global",
-          "beat": "central-banks",
-          "title": "Government securities market: deepening liquidity, broadening participation and strengthening resilience - the expanding role of primary dealers",
-          "url": "https://www.bis.org/speeches/20261203-government-securities-market-deepening-liquidity-broadening-participation-and-strengthening-resilience-expanding-role",
+          "beat": "culture",
+          "title": "What Are Authors For?",
+          "url": "https://www.bostonreview.net/articles/what-are-authors-for/",
           "doi": "",
-          "published_at": "2026-12-03T00:00:00Z",
+          "published_at": "2026-12-02T16:09:19Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.05,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "On November 20, a short note published online by Anthropic mathematics researcher Levent Alp\u00f6ge declared that the most famous conjecture in mathematics, the Riemann Hypothesis, had finally been proven with the help of Claude, Anthropic\u2019s AI model. (Just which version of Claude he used he did not disclose, but it is certainly not public, available only to insiders.) The four-page announcement\u2014in which Alp\u00f6ge describes how Claude \u201cflew, and danced, and sparkled near [the] finish line\u201d of the proof\u2014has thrilled and devastated a mathematical community already reeling from the many dozens of significant AI results announced in the last few months.\n\n No one is able to answer a simple question: Just who is the author of this proof?\n\n Alp\u00f6ge\u2019s proof\u2014or should that be \u201cClaude\u2019s proof\u201d?\u2014does not resemble mathematical proofs as you might remember them from high school algebra or geometry. It is not a written document with a sequence of equations, text, and diagrams. In fact, it does not adopt any of the professional conventions of mathematical research papers. On the contrary, it is written in a mathematical formalization language called Lean; it contains no narrative pointers to guide the reader through its strategy; it makes no references to the works of other mathematicians on which it depends; and it is massively bloated, running to seventeen million lines of code.\n\n Mathematicians have been warning, with increasing urgency, that AI will produce lengthy \u201cproofs\u201d of important results that not only generate no insight but that no human can even understand. As Michael Harris wrote in these pages earlier this year, numerous mathematicians have shared the \u201cnightmare\u201d of the Riemann Hypothesis being resolved by \u201ca million-line proof that no less definitively marks the defeat of human understanding.\u201d Now this particular nightmare seems to have become a waking reality. Brian Conrad, a mathematician at Stanford, called the publication of material that Alp\u00f6ge admits he doesn\u2019t understand \u201cfrankly completely outrageous.\u201d\n\n Traditional mathematical proof depends on human understanding, human reading, and human discussion. With the Alp\u00f6ge/Claude result, this process has been replaced by mechanistic validation. In the days after the proof was released, teams of both paid professionals and volunteers worked around the clock to \u201cverify\u201d it\u2014by checking , for instance, that the code compiles; that it incorporates no readily detectable bugs; and that the formal statement that has been proven is a correct and complete encapsulation of the conjecture. So far, the code appears to have passed all these tests, and few mathematicians seem to harbor any serious belief that the Alp\u00f6ge/Claude proof will be found to be invalid. Making sense of it, however, is another matter.\n\n The proof marks the culmination of years of work in mathematical formalization in general and Lean in particular. Originally developed in 2013 by Leonardo de Moura, a researcher at Microsoft, the open-source software is now supported by an unusual corporate structure: a Focused Research Organization (FRO). The model, developed by MIT scientists in 2020 and backed by billionaires such as Eric Schmidt and Ken Griffin, aims to \u201c unblock \u201d progress in science and technology. FROs are set up as nonprofits, but their purpose is to advance the basic science and technical research on which corporate profits depend\u2014hence their lavish funding by Big Tech. This July, Amazon announced it was committing to \u201csubstantial, long-term financial support\u201d for the Lean FRO.\n\n Are we witnessing the corporate capture of the mathematical imagination? Perhaps most alarming at this moment is the outrageous political economy of AI-assisted mathematics, in which tech insiders like Alp\u00f6ge have access to unreleased internal models and a near-limitless supply of compute, while at the bottom of the chain, over 60 percent of early-career mathematicians who use AI report paying out-of-pocket for premium subscriptions to ChatGPT and Claude just to try to keep up. Others worry about their field of research catching the attention of the big labs and being scooped, or even that their work might itself be directly assimilated into model training. Just two months ago, New York University\u2019s Tristan Buckmaster\u2014working with Alp\u00f6ge on the Navier-Stokes equation (like the Riemann Hypothesis, the subject of another Millennium Prize problem)\u2014 accused OpenAI of having benefited from ideas he had typed into ChatGPT.\n\n Mathematicians\u2019 profound anxiety about the future of their work and their discipline sets the stage for the second dramatic event of November 20. Just hours after Alp\u00f6ge\u2019s note came another post , by Ravi Vakil, another Stanford mathematician and current president of the American Mathematical Society, announcing a second proof of the Riemann Hypothesis (in fact, a stronger version), by mathematician Alessandro Masullo.\n\n Masullo is a former PhD student of Conrad, himself a student of Andrew Wiles (of Fermat\u2019s Last Theorem fame ). Masullo had been working on his Riemann proof\u2014without AI assistance\u2014for twelve years and claimed to have largely completed it, save for a few gaps left to patch. Vakil and Conrad had been planning to bring Masullo to Stanford for a year-long stay in order to bring the proof up to a standard that could be shared with other mathematicians. But the publication of the Alp\u00f6ge/Claude proof drove Vakil to break with convention and publish Masullo\u2019s scrappy, unfinished draft n",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
+        },
+        {
+          "idx": 2,
+          "item_id": "de3c6da76e148597",
+          "source_id": "sw-seangoedecke",
+          "source_name": "Sean Goedecke",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "tech",
+          "title": "AI mathematics does not rely on brute force",
+          "url": "https://seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/",
+          "doi": "",
+          "published_at": "2026-12-04T00:00:00Z",
           "access_state": "OPEN_FULL_TEXT",
           "evidence_depth": "FULL_DOCUMENT",
           "has_paywall": false,
@@ -327,26 +356,26 @@
           "ui_icon": "open-article",
           "pdf_url": "",
           "pdf_page_count": 0,
-          "clean_text": "Address by Mr Rohit Jain, Deputy Governor of the Reserve Bank of India, at the Primary Dealers\u2019 Association of India (PDAI) Seminar 2026, Mumbai, 23 November 2026.",
+          "clean_text": "There is a common view that AI \u201ccreativity\u201d relies on brute force 1 : generating millions of candidate ideas that are then tested against some non-AI verifier. For instance, you might explain the recent flood of AI-driven results in mathematics by saying that AI models are guessing at millions of candidate proofs and then checking them through Lean 2 to try and luck into a correct one. If this is correct, the fact that Claude can prove the Riemann Hypothesis is no more proof of creativity than the fact that my GPU can (theoretically) produce a valid hash for a Bitcoin block. Is it correct? No. AI mathematics does not rely on brute force.\n\n Our evidence on how AI proofs are generated is limited, because most of this happens behind closed doors in the labs, but I think what evidence we do have comes down decisively in the \u201cAI models produce proofs in a human-like way and then verify with Lean later\u201d camp:\n\n In OpenAI\u2019s August proofs drop , they describe the proofs being found, then \u201cprepared into manuscripts\u201d with human assistance, and only after that being formalized in Lean. If Lean was used as part of the proof-discovery process, the formalization would have happened first.\n\n OpenAI\u2019s October proofs drop explicitly claims that the ETH disproof was discovered in \u201cnatural language\u201d on October 16 and then formalized on October 17, and that their proof of the local smoothing conjecture was likewise formalized the day after it was discovered.\n\n Mathematician Kevin Buzzard says he was told by OpenAI that their May disproof of the Unit Distance conjecture was not formalized in Lean (and that the formalization was done by a separate group a week later).\n\n In the same post , Kevin Buzzard relays the experience of his colleague Akhil Mathew who generated an important counterexample with Sol and had to then go to Fable to produce the Lean formalization.\n\n Anthropic\u2019s lower-bound work on the Riemann Hypothesis (before the actual proof) was supposedly produced informally , and then formalized in Lean after Claude wrote the result up in human language.\n\n For that same result, Anthropic released an actual subagent transcript that you can read here : it does not contain \u201cLean\u201d or \u201cformalization\u201d or any Lean code, but it does contain a ton of natural-language reasoning.\n\n There are some people trying the brute force approach. DeepMind\u2019s AlphaProof attempts a formalized approach with some success, and Harmonic\u2019s Aristotle kind of does both formal search and natural-language work at the same time. This is definitely a natural idea to have. But it doesn\u2019t appear to be the dominant idea in AI-driven mathematics, and definitely isn\u2019t behind the results that are making headlines.\n\n There\u2019s also a sense in which AI natural-language proofs use a kind of brute force, simply by trying a lot of different kinds of human-like reasoning on the problem. So far it seems like AI proofs have not yet generated any brand new mathematical ideas, which lends support to this view. If LLMs are simply combining existing mathematical ideas into a proof, is it fair to describe it as a brute force approach? I suppose so 3 , but not a way that would helpfully explain away why LLMs can suddenly do mathematics. It\u2019s pretty clear that LLMs combine existing mathematical ideas like human mathematicians do, not like brute-force solvers do.\n\n Given all that, why do people like the brute force explanation so much? This is straying into diagnosis , but it seems to me that it helps people preserve their existing belief that it is impossible in principle for AI to have any kind of creative insight. If your notion of an LLM is that it memorizes and regurgitates fragments of human text 4 , the idea that Claude 5 can prove the Riemann Hypothesis is the kind of revelation that could shatter your entire worldview, unless you\u2019re able to explain it away. Claude didn\u2019t really have an idea for a proof \u2014 it stole the ideas of other mathematicians 6 , or the proof itself is nonsense 7 , or, as a last resort, it simply stamped out millions of candidate proofs and happened to get lucky by finding one that passed the Lean check.\n\n I don\u2019t literally mean the CS all-possible-candidates definition of brute force, but the colloquial definition of \u201cfar more candidate ideas than a human could or would want to check\u201d.\n\n \u21a9 \n\n Lean is a programming language for formalizing and automatically checking mathematical proofs. Since you can write any proof as a computer program , it\u2019s possible to conclusively demonstrate the correctness of any proof by formalizing it in Lean.\n\n \u21a9 \n\n In the sense that bringing to bear the superhuman speed of a LLM on any problem has \u201cbrute force vibes\u201d, or that you might describe John von Neumann as a \u201cbrute force\u201d mathematician.\n\n \u21a9 \n\n Always false, but never more false than in today\u2019s age of RLVR.\n\n \u21a9 \n\n With assistance from Levent Alp\u00f6ge, of course.\n\n \u21a9 \n\n If you believe this, do you also think that 2026 was bound to be an annus mirabilis for mathematics whether we had LLMs or not? That\u2019d be a big coincidence, don\u2019t you think?\n\n \u21a9 \n\n Most of these takes seem to come from a misunderstanding of how Lean works: if you start with the standard axioms, and you\u2019re targeting the existing definition of the problem (i.e. not one you made up just for the proof), then the chance that the proof is wrong is vanishingly small.\n\n \u21a9",
           "chunks": [],
-          "epistemic_modality": "PRIMARY_EMPIRICAL",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0"
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf"
         },
         {
-          "idx": 2,
-          "item_id": "3190e43792d10417",
-          "source_id": "rbi-speeches",
-          "source_name": "RBI Speeches",
+          "idx": 3,
+          "item_id": "a2ae384694ef12cc",
+          "source_id": "terencetao",
+          "source_name": "What's New (Terence Tao)",
           "tier": 1,
-          "pedigree": "CENTRAL_BANK",
-          "region": "india",
-          "beat": "india-macro",
-          "title": "Government Securities Market: Deepening Liquidity, Broadening Participation and Strengthening Resilience \u2013 the Expanding Role of Primary Dealers - Address by Shri Rohit Jain, Deputy Governor at the Primary Dealers\u2019 Association of India (PDAI) Seminar 2026 on November 23, 2026 in Mumbai -",
-          "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1592",
+          "pedigree": "ACADEMIC_JOURNAL",
+          "region": "global",
+          "beat": "science-bio",
+          "title": "Who owns the embedding of your mathematics?",
+          "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
           "doi": "",
-          "published_at": "2026-11-24T11:00:00Z",
+          "published_at": "2026-12-03T17:22:28Z",
           "access_state": "OPEN_FULL_TEXT",
           "evidence_depth": "FULL_DOCUMENT",
           "has_paywall": false,
@@ -354,12 +383,12 @@
           "ui_icon": "open-article",
           "pdf_url": "",
           "pdf_page_count": 0,
-          "clean_text": "Distinguished guests, members of the Primary Dealer community, colleagues from the Reserve Bank, ladies, and gentlemen. It is a pleasure to be amongst all of you today. I would like to thank Shri Pareed Sunil, Chairman, PDAI and other office bearers of PDAI for organizing this event and inviting me to address you.\n I wish to use today\u2019s opportunity to discuss the present state of the Government securities market and also flag some of the challenges and potential opportunities before us. I will also lay out certain expectations that RBI has from the Primary Dealers.\n The Primary Dealer System\n 2. The Reserve Bank of India introduced the Primary Dealer (PD) system in 1996 with three overarching objectives: to strengthen the market infrastructure for Government Securities, to widen the investor base for these Securities, and to deepen liquidity in the secondary market. Today, 21 PDs are authorised by the Reserve Bank, comprising of seven Standalone PDs and fourteen bank PDs operating departmentally within banks. I would like to acknowledge the constructive engagement between the Reserve Bank and Primary Dealers, and appreciate the consistent support, professionalism and commitment demonstrated by them.\n 3. Over the years, PDs have contributed to the borrowing programme of Central and State Governments by way of participation in the primary auctions and secondary market. PDs perform various functions, namely, participation in Underwriting Auctions and meeting the bidding commitments in auctions of dated Central Government securities and achieving the success ratios in Treasury Bills auctions. In addition, PDs are also expected to actively support the secondary market by ensuring two-way and market-aligned quotes on the Negotiated Dealing System\u2013Order Matching (NDS-OM) platform through both the Odd-lot and Request for Quote (RFQ) segments, so as to serve retail investors.\n 4. In keeping with the growth of the PD system, RBI has laid down a robust regulatory framework for the PD system which focuses on strong capital buffers to absorb unexpected losses, robust risk management practices, and profitability for sound financial health.\n Performance in the Primary Market\n 5. In terms of participation in the primary market auction, I am pleased to note that PDs\u2019 overall performance has been fairly good with more than 50 per cent of subscription of the notified amounts in the last few years. PDs have discharged their bidding commitments in auctions notwithstanding the increase in supply. The primary market subscription as a percentage of the notified amount, while being robust, has come down from the high of 65 per cent in FY 2024-25 to 54 per cent in FY 2025-26 and has slightly increased to 58 per cent in the H1 FY 2026-27. In the State Government Securities, PDs\u2019 average participation in the last two years was 45 per cent which has come down to 41 per cent in H1 of FY 2026-27. In Treasury Bill auctions, the participation has been healthy ranging between 73 per cent and 76 per cent during the same periods.\n Performance in the Secondary Market\n 6. In the secondary market, PDs continue to be major participants for market making. Their turnover accounts for about 60 per cent of the overall secondary market turnover 1 in dated Central Government securities, 45 per cent in T-Bills, and about 50 per cent in State Government Securities. Since the launch of the Retail Direct Market Making Scheme in November 2021, PDs have made a modest turnover of \u20b98,438 crore 2 of executed trades with Retail Direct gilt account holders. \n 7. Beyond their market making role, PDs are a vital partner for the Reserve Bank in assessing market conditions and providing valuable inputs in the runup to the announcement of Central Government\u2019s borrowing calendar for dated securities. The PD system in India has demonstrated resilience and has supported the Reserve Bank in the management of the overall borrowing programme of the Government in a smooth and non-disruptive manner.\n Recent Developments in G-Sec market\n 8. Let me now turn to some of the recent developments and challenges in the G-Sec market. On the supply side, the borrowing requirements of both the Central Government and State Governments have steadily increased over the years. Accordingly, even a small increase in yields can have a meaningful impact on the Government\u2019s interest burden. On the demand side, India\u2019s G-Sec market remains largely domestic and institution-driven. Banks, insurers, provident funds, and pension funds continue to be the principal holders of government securities. Commercial banks remain the largest holders of government securities, accounting for 35 per cent of holdings as at end-March 2026, followed by insurers and provident funds. While this participation provides stability and depth to the market, the institutional capacity to absorb longer tenor issuances is relatively limited.\n 9. Asset managers and other investors are increasingly becoming more selective on duration, liquidity, and mark-to-market risk. In an uncertain interest-rate environment, market participants may be hesitant to take duration risk which can make it more challenging to issue longer-dated securities at attractive yields. Insurance companies and pension funds have historically provided the most consistent demand for longer-dated paper. However, it has been observed that demand from banks, insurers and pension funds for long-term sovereign debt has marginally declined, with insurance ",
+          "clean_text": "[This is a guest post by Paul-Olivier Dehaye ( PersonalData.IO , Data.Foundation and Hestia.ai ). \u2014 T.] \n\n \u201cIf you don\u2019t have an opinion on your own cognition, someone in Silicon Valley is going to come along and create one for you. And they\u2019re going to say `Your cognition is the same as my embedding, and I can replace you with it\u2019.\u201d \u2014 Barry O\u2019Reilly, talk of 1 December 2026 \n\nBarry O\u2019Reilly said this two days ago, in a talk on the philosophy of software architecture. It is not surprising that a software architect got there first. After all, software is cognition made explicit: the reasoning of its authors, written down so that a machine can carry it out. I only heard his sentence this week, but it unlocked something: a way of retracing my own life, my actions and my perspective as a mathematician. That is what I want to share here, today, with an audience of mathematicians.\n\nToday is 3 December 2026. Ten years ago to the day, the story that became the Cambridge Analytica\u2013Facebook scandal broke ( original , English ). I had spent the year before researching it, it really exploded in March 2018, which led to a one day wipe off of over $100 billion off Facebook\u2019s market value after its second-quarter results of 2018. For years, I kept on chasing the evidence, much of it with David Carroll , who used European data protection law to demand his own profile from a company that had built one without asking; part of that quest ended up in a Netflix documentary, The Great Hack . In October 2026, a New Mexico court ordered Meta to pay $25 billion in a case that traces straight back to it.\n\nI used to do number theory. I now spend my time helping people get their data back from platforms, through PersonalData.IO , a Swiss public-interest association for data protection rights that I founded: lately Uber drivers, whose data I use to reverse-engineer the algorithms that set their pay and their dismissals, feeding hundreds of labour lawsuits in France and class actions across Europe. Embeddings are not new to this work either. In 2021, during the Digipower investigation run with the Finnish innovation fund Sitra , I explained to EU parliamentarians and data regulators what their embedding data was worth, and helped them request their \u201cworld2vec\u201d data (see Sitra\u2019s final report ). The findings are in two technical reports ( one , two ; on world2vec, see p. 119 of the case studies report ). Together these define what we call the Digipower methodology: coached access requests, technical audits and collective analysis of what comes back. This post is about why mathematicians, of all people, should start doing the same thing with the AI systems they now think with.\n\n \u2014 1. Seeing patterns, building scaffolds \u2014 \n\nOn 20 November, Levent Alp\u00f6ge announced a proof of the Riemann Hypothesis, and of GRH for Dirichlet -functions, found with Claude. It came as a Lean archive of about 17 million lines in 175,187 files and a four-page note , not as a paper. The note is short enough that the most instructive thing in it is easy to miss: how the idea was built up.\n\nThe architecture, as he tells it, is a descendant of Stepanov\u2019s elementary proof of the Riemann Hypothesis for curves over finite fields. Stepanov builds an auxiliary polynomial vanishing to high order at every rational point; multiplicity is what turns a trivial bound into a square-root one. Over there is no obvious notion of multiplicity \u2014 Alp\u00f6ge compares it to differentiating whole numbers. The replacement is a chain of theta lifts between totally definite unitary groups, , each lift standing in for one unit of multiplicity, with of order for a von Mangoldt sum of length .\n\nAlp\u00f6ge built the argument progressively, drawing on his own knowledge, on Claude and on OpenAI\u2019s published work. His route was to take two quite different ideas that both worked in a toy setting, most likely the function-field case, where Stepanov\u2019s argument already settles the Riemann hypothesis, and combine them. He then steered the work to the situation over the integers that corresponds to that toy setting, and Claude did much of the work from there. One ingredient came from OpenAI\u2019s Siegel-zero manuscript, which he saw as \u201cStepanov without multiplicity.\u201d Over the integers the multiplicity has to come from somewhere else, and in his argument it builds up through a chain of theta lifts. A footnote in the same note sketches a short proof of Deligne\u2019s bound for Frobenius eigenvalues, which others have since written out in full.\n\nSo the proof was not one flash of insight. It came from seeing a pattern \u2014 Stepanov, in places where nobody had named him \u2014 and building a scaffold around it from whatever was at hand: his own background, Claude, OpenAI\u2019s manuscripts. How much of it was inherited is now measurable: a preprint posted on 1 December examined 58 steps of the Lean proof and found an earlier documented technique behind every one of them. In 48, an earlier argument already performs the whole inference. The scaffold was wasteful at first. Seventeen million lines of Lean is not an elegant object, and Alp\u00f6ge himself says he intends to explain and simplify it. But a scaffold does not need to be elegant to hold the building up while it is being built.\n\n \u2014 2. Reasoning about reasonings \u2014 \n\nThere is a level above this way of working, and I think it is the real lesson. Alp\u00f6ge was reasoning about reasonings: treating arguments themselves as objects that can be compared, classified and transported. That is",
           "chunks": [],
-          "epistemic_modality": "PRIMARY_EMPIRICAL",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0"
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2"
         }
       ],
       "audit": {
@@ -369,17 +398,17 @@
         "critic_note": "",
         "pair_forced_downgraded": false,
         "revised": true,
-        "coherence_kept_count": 2,
-        "coherence_dropped_count": 0,
+        "coherence_kept_count": 3,
+        "coherence_dropped_count": 1,
         "epistemic_violations": []
       },
       "running_thread": {
-        "slug": "india-household-savings-and-market-depth",
-        "guide_slug": "india-in-the-world",
-        "guide_title": "India in the World Economy",
-        "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?",
+        "slug": "ai-formal-math-and-scientific-discovery",
+        "guide_slug": "science-and-biotech",
+        "guide_title": "Science, Math & Bio Inflections",
+        "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
         "operation": "OPENED",
-        "moved": "Primary Dealers Still Anchor G-Sec Market",
+        "moved": "AI proves Riemann Hypothesis in unreadable Lean",
         "since": "2026-12-04",
         "knot_count": 1,
         "node_dates": [
@@ -388,21 +417,218 @@
         "visual": null,
         "connected_threads": []
       },
-      "accession_id": "EC\u00b7003\u00b701",
+      "accession_id": "SC\u00b7003\u00b707",
       "drawer_no": 3,
-      "domain_code": "EC",
-      "domain_slug": "macro-markets",
-      "domain_name": "Macro & Markets",
-      "domain_confidence": 0.883,
+      "domain_code": "SC",
+      "domain_slug": "science-biology",
+      "domain_name": "Science & Biology",
+      "domain_confidence": 0.723,
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "gold",
+      "catalogue_class": "SC",
+      "catalogue_class_name": "Science & Biology",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "science-and-biotech",
+        "ai-and-power"
+      ]
+    },
+    {
+      "packet_id": "pkt-c875a2200b",
+      "editorial_status": "READY",
+      "headline": "Climate Change Made This Super El Ni\u00f1o 6.5 Times More Likely",
+      "claim": "Human-caused climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels [1][2].",
+      "mechanism": "The study isolates climate change's fingerprint by using the Relative Oceanic Ni\u00f1o Index (RONI), which strips out background tropical warming to compare the current event against a pre-industrial baseline [1]. This reveals that circulation changes \u2014 not just warmer oceans \u2014 amplified the event to a forecast peak of 3.23\u00b0C RONI, far above the 2015-16 peak of ~2.5\u00b0C [1]. Meanwhile, the broader warming baseline pushed November 2026 to 2.05\u00b0C above preindustrial in ERA5, the first of 1,043 months to breach 2\u00b0C, with 15 individual days above that threshold [2].",
+      "body_markdown": "Human-caused climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels [1][2].\n\nThe study isolates climate change's fingerprint by using the Relative Oceanic Ni\u00f1o Index (RONI), which strips out background tropical warming to compare the current event against a pre-industrial baseline [1]. This reveals that circulation changes \u2014 not just warmer oceans \u2014 amplified the event to a forecast peak of 3.23\u00b0C RONI, far above the 2015-16 peak of ~2.5\u00b0C [1]. Meanwhile, the broader warming baseline pushed November 2026 to 2.05\u00b0C above preindustrial in ERA5, the first of 1,043 months to breach 2\u00b0C, with 15 individual days above that threshold [2].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          "Practice"
+        ],
+        "left_points": [
+          "Attribution science isolates climate change's role: 6.5x likelihood increase and +0.61\u00b0C intensity via RONI methodology [1]"
+        ],
+        "right_points": [
+          "Independent expert warns of 'well-known' discrepancy between modeled El Ni\u00f1o simulations and historical observations, urging results be taken with 'more than a pinch of salt' [1]"
+        ],
+        "open_note": ""
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "id": "cf2bcb2112da8b",
+        "condition": "Observed peak RONI for 2026-27 El Ni\u00f1o falls below 2.5\u00b0C (2015-16 level)",
+        "watching": "WMO/NOAA ENSO diagnostic updates",
+        "status": "HOLDING",
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "EN\u00b7003\u00b706\u00b7tw"
+      },
+      "what_changes_the_story": "Observed peak RONI for 2026-27 El Ni\u00f1o falls below 2.5\u00b0C (2015-16 level)",
+      "beat": "energy",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "They forecast that the event will reach a chart-topping maximum magnitude of 3.23C, marking the highest peak three-month average RONI for any El Ni\u00f1o event on record.",
+          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
+          "pedigree": "ANALYST_DESK",
+          "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "EN\u00b7003\u00b706\u00b7q1",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        },
+        {
+          "idx": 2,
+          "quote": "November 2026 is even more gobsmacking, smashing the prior record warm month by a huge margin and coming in at 2.05C above preindustrial (1850-1900) levels",
+          "source_name": "The Climate Brink",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://www.theclimatebrink.com/p/the-first-month-above-2c",
+          "access_state": "PAYWALLED_PREVIEW",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true,
+          "verified": true,
+          "locator": "EN\u00b7003\u00b706\u00b7q2",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf"
+        }
+      ],
+      "origin_context": [
+        {
+          "title": "2026\u20132027 El Ni\u00f1o event",
+          "extract": "The 2026\u20132027 El Ni\u00f1o is the ongoing El Ni\u00f1o event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Ni\u00f1o on record, with it being classified as a \"very strong El Ni\u00f1o\", also known as a Super El Ni\u00f1o, and rarely called a \"Behemoth\" El Ni\u00f1o. The 2026\u20132027 El Ni\u00f1o is expected to peak in December 2026 or January 2027 and will likely continue past March 2027.",
+          "url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        },
+        {
+          "title": "El Ni\u00f1o\u2013Southern Oscillation",
+          "extract": "El Ni\u00f1o\u2013Southern Oscillation (ENSO) is a global climate phenomenon that manifests as fluctuations in sea surface temperatures over the tropical Pacific Ocean. The warming phase of the sea surface temperature is known as \"El Ni\u00f1o\" and the cooling phase as \"La Ni\u00f1a\". It affects the climate of much of the tropics and subtropics, and has links (teleconnections) to higher-latitude regions of the world. The Southern Oscillation is the accompanying atmospheric oscillation, which is coupled with the sea temperature change. Numerous atmospheric characteristics respond to the oscillation including wind, surface air pressure and cloudiness.",
+          "url": "https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        }
+      ],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "0c299203062bf414",
+          "source_id": "carbonbrief",
+          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
+          "tier": 2,
+          "pedigree": "ANALYST_DESK",
+          "region": "global",
+          "beat": "energy",
+          "title": "Climate change has made powerful El Ni\u00f1o \u20186.5 times more likely\u2019",
+          "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
+          "doi": "",
+          "published_at": "2026-12-01T13:12:09Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Print article \n\n Share \n\n The \u201csuper El Ni\u00f1o\u201d currently underway in the Pacific Ocean has been made stronger and more likely by human-caused climate change.\n\n This is according to new research, published in Environmental Research Letters , that uses the science of \u201c extreme event attribution \u201d to determine the impact of climate change on the event.\n\n Using models to forecast how the climate pattern will unfold in the coming months, the authors determine that the \u201cexceptional\u201d 2026-27 El Ni\u00f1o will peak at a record-breaking 3.23C.\u00a0\n\n The study uses a measure of strength that removes the background effect of warming on the world\u2019s oceans, allowing the authors to isolate how the other effects of climate change \u2013 such as changes in atmospheric and oceanic circulation \u2013 are affecting the ongoing El Ni\u00f1o.\n\n The study shows that \u201cthere is a clear human fingerprint on this event\u201d, the lead author tells Carbon Brief.\u00a0\n\n The forecasted event was made 6.5 times more likely and 0.61C \u201cstronger\u201d due to human-caused climate change, according to the study.\n\n An expert who was not involved in the research says the results should be taken with \u201cmore than a pinch of salt\u201d, warning that there is a \u201cwell-known\u201d discrepancy between historical observations of El Ni\u00f1o and the simulations of the event produced by models.\n\n \u2018Super El Ni\u00f1o\u2019\n\n El Ni\u00f1o is the warm phase of a recurring climate pattern in the tropical Pacific called the El Ni\u00f1o-Southern Oscillation (ENSO).\u00a0\n\n The ongoing \u201c super El Ni\u00f1o \u201d has already broken a number of records and fuelled wildfires in Indonesia and \u201c super typhoons \u201d in the west Pacific. The event is also expected to contribute to record \u2013 or near-record \u2013 global temperatures in 2026 and 2027.\u00a0\n\n Scientists have historically tracked the strength of an El Ni\u00f1o by monitoring temperatures in a section of the central Pacific called the Ni\u00f1o3.4. Traditionally, this deviation is measured using the Oceanic Ni\u00f1o index (ONI), which tracks how far conditions in Ni\u00f1o3.4 depart from normal on a three-month running average.\u00a0\n\n However, many forecasting centres are switching to a new index called the relative Oceanic Ni\u00f1o index (RONI), which also calculates a three-month average, but adjusts for tropical ocean warming linked to human-caused climate change.\u00a0\n\n Membership\n\n Connect with our community\n\n Join CB+\n\n Lead study author Aditya Sengupta , a PhD student at the University of Melbourne \u2019s school of geography, tells Carbon Brief that the researchers used the RONI index because it allowed the authors to better compare the present-day El Ni\u00f1o event with those in a pre-industrial world. This, he says, is because it removes \u201cbackground warming in the tropics\u201d.\n\n To simulate the unfolding El Ni\u00f1o, the authors ran a series of seasonal forecasts from the North American Multi-Model Ensemble \u2013 which brings together multiple models from North American modelling centres. They ran the simulations from October 2026 for several months.\n\n They forecast that the event will reach a chart-topping maximum magnitude of 3.23C, marking the highest peak three-month average RONI for any El Ni\u00f1o event on record. For comparison, the 2015-16 El Ni\u00f1o had a peak RONI just under 2.5C.\n\n The plot below shows the peak RONI for every El Nino since 1870 that topped out above 1C, based on four different sea surface temperature datasets.\n\n The strongest El Ni\u00f1o events since 1850, based on the peak RONI. For the 2026-27 El Ni\u00f1o, RONI is based on weather forecasts, while the RONI for other El Ni\u00f1o events are based on observations. The dot shows the central estimate, while the bar shows the range of peak RONI shown across the different temperature models or datasets. The events are categorised as \u201cvery strong\u201d (with a RONI of 2C or above), \u201cstrong\u201d (1.5-1.49C) and \u201cmoderate\u201d (1-1.49C). Source: Sengupta ( 2026 ). \n\n Human influence\n\n The authors use attribution methods to calculate the impact of climate change on the record-breaking El Ni\u00f1o.\n\n Attribution is a fast-growing field of climate science that aims to identify the \u201cfingerprint\u201d of climate change on extreme-weather events, by using models to compare the world as it is today to a \u201ccounterfactual\u201d world without the influence of human-caused climate change.\u00a0\n\n Sengupta tells Carbon Brief this study marks the first attribution of the 2026-27 El Ni\u00f1o, adding that \u201cto the best of our knowledge, it is also one of the first attributions of an El Ni\u00f1o event in itself\u201d.\u00a0\n\n The authors selected models from the fifth and sixth coupled model intercomparison projects (CMIP) \u2013 groups of model simulations used by scientists around the world, which feed into assessment reports of the Intergovernmental Panel on Climate Change (IPCC).\u00a0\n\n To understand more about the impact of climate change on El Ni\u00f1o, the scientists first needed to find models that could accurately simulate all three components of ENSO \u2013 the warm El Ni\u00f1o phase, cool La Ni\u00f1a phase and the neutral phase.\n\n They study authors selected models that could accurately reproduce a characteristic of ENSO called \u201cskewness\u201d, which quantifies how El Ni\u00f1o and La Ni\u00f1a differ in strength and frequency.\n\n From these 18 models, the authors ran simulations hundreds of times under both pre-industrial climatic conditions and today\u2019s conditions, to determine how likely an El Ni\u00f1o event as strong as the one currently unfolding in the Pacific would be in each.\n\n By comparing these values, the authors were able determine the impact of climate change on the even",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6"
+        },
+        {
+          "idx": 2,
+          "item_id": "db7aeccba733548a",
+          "source_id": "sw-theclimatebrink",
+          "source_name": "The Climate Brink",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "science",
+          "title": "The first month above 2C",
+          "url": "https://www.theclimatebrink.com/p/the-first-month-above-2c",
+          "doi": "",
+          "published_at": "2026-12-02T12:02:06Z",
+          "access_state": "PAYWALLED_PREVIEW",
+          "evidence_depth": "PREVIEW_LOCKED",
+          "has_paywall": true,
+          "paywall_prob": 0.85,
+          "ui_icon": "paywall-lock",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Back in 2023 I described September\u2019s global temperatures as \u201c absolutely gobsmackingly bananas \u201d. But in many ways November 2026 is even more gobsmacking, smashing the prior record warm month by a huge margin and coming in at 2.05C above preindustrial (1850-1900) levels in the ERA5 dataset .\n Subscribe now \n This makes it the first of the 1,043 months in the record (which starts in 1940) to reach 2C, and it beat the prior record \u2013 1.77C, set in December 2023 \u2013 by a full 0.27C. 1 \n\n The 24 largest monthly global temperature anomalies in ERA5, ranked, plus November 2026. \n This is the largest margin by which the record for any month has been broken in ERA5 (relative to the 1850-1900 baseline period), well above the 0.19C jump in March 1990. 2 If we stack up every month since 1940 by its temperature, we can see just how far outside of our past experience November sits.\n\n Every month in ERA5 since 1940, stacked by global temperature anomaly, with November 2026 on its own at the right. Months in 2026 are highlighted by black outlines. \n The daily data tell a similar story. Before this month the world had seen only five days above 2C (two in November 2023 and three in February 2024), while November 2026 had 15 of them and the warmest \u2013 November 28th \u2013 reached 2.3C.\n So what happened? Back in 2023 record warmth showed up well before El Ni\u00f1o had peaked and proved quite hard to fully explain. This time around there is at least an obvious culprit, as we are in the middle of what is shaping up to be the strongest El Ni\u00f1o in the instrumental record , with sea surface temperatures in the central tropical Pacific (the Ni\u00f1o 3.4 region) running around half a degree above the prior monthly record set in November 2015. And that El Ni\u00f1o is sitting on top of a long-term warming trend that has been speeding up .\n To see how the two combine we can look at monthly temperatures since 1970 (the grey line) alongside the long-term trend (in black), with each very strong El Ni\u00f1o event shown in red and its warmest month labelled.\n\n Monthly ERA5 global temperature anomalies since 1970 with the long-term quadratic trend and the peak month of the 1997-98, 2015-16, 2023-24 and 2026 El Ni\u00f1o events. \n Here we see that the peak month of each earlier big El Ni\u00f1o ended up around 0.35C to 0.45C above the long-term trend. November 2026 was 0.59C above it, a bit bigger than the 0.45C in February 2016 (as we might expect from a stronger event). 3 What has changed is the baseline; the long-term trend has risen from around 1.14C in early 2016 to 1.48C today (a gain of 0.34C in under 11 years), and the rate of warming in this fit is now 0.34C per decade, roughly twice the 1970 to 2000 rate. Put a 2016-sized spike on top of today\u2019s trend and you end up at around 1.9C, with this year\u2019s larger spike doing the rest.\n Unfortunately we may not have seen the worst of it yet. Global temperatures tend to lag conditions in the tropical Pacific by around three months, and the Ni\u00f1o 3.4 region was as warm in November as it was in October. I would not be surprised to see another month or two above 2C before this event is over, and 2026 is now running neck and neck with 2024 (both at around 1.6C) to be the warmest year on record in ERA5. 2027 will almost certainly surpass it to be the warmest year on record, and probably by a wide margin .\n From the first month to the long-term average\n Of course, a single month above 2C does not mean that the world has passed the Paris Agreement goal of limiting warming to well below 2C. Those targets refer to long-term warming, which the IPCC defines as a 20-year average, and by that measure the world today is at around 1.4C to 1.5C.\n However, the first month above a threshold has so far arrived one to two decades before the long-term average, with a shorter gap when warming is faster. The figure below shows daily global temperatures since 1940 along with the first day and month above 1C, 1.5C and 2C, and the year when the 20-year average reached (or is projected to reach) each level.\n\n Daily ERA5 global temperature anomalies since 1940 and their 20-year average, with the first day and first month above 1.0C, 1.5C and 2.0C. \n The world saw its first month above 1C in March 1990, and the 20-year average got there 21 years later in 2011 (the average of 2001 to 2020). The first month above 1.5C was January 2016, and if recent warming trends continue the 20-year average will reach 1.5C between 2026 and 2029 \u2013 a gap of only 10 to 12 years. 4 The gap has shrunk mainly because the world is warming faster; it takes the trend 25 years to catch up with a half-degree spike at 0.2C per decade, but only around 15 years at today\u2019s rate.\n Applying the same approach to 2C suggests that the long-term average will get there between 2043 and 2047 (the earlier date assumes warming continues at the faster rate of 0.34C per decade, vs the 0.28C we\u2019ve seen over the past 30 years). These dates are simple extrapolations rather than scenario projections, and the trend over the next two decades will depend on what happens to our emissions. But if recent warming rates continue a month like November 2026 will be pretty ordinary by the late 2040s, and the warmest months of a big El Ni\u00f1o in that world would be touching 2.5C.\n Thanks for reading The Climate Brink! Subscribe for free to receive new posts and support our work.\n\n 1 These numbers come from ERA5, which is the only dataset to report this quickly. Other groups will publish their November esti",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "PASS",
+        "critic_note": "",
+        "pair_forced_downgraded": false,
+        "revised": false,
+        "coherence_kept_count": 2,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": {
+        "slug": "emissions-plateau-vs-warming-acceleration",
+        "guide_slug": "grid-and-green-transition",
+        "guide_title": "The Grid, Climate & Industrial Transition",
+        "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
+        "operation": "OPENED",
+        "moved": "Super El Ni\u00f1o 6.5 Times More Likely",
+        "since": "2026-12-04",
+        "knot_count": 1,
+        "node_dates": [
+          "2026-12-04"
+        ],
+        "visual": null,
+        "connected_threads": [
+          {
+            "slug": "india-structural-growth-and-jobs",
+            "guide_slug": "india-in-the-world",
+            "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?",
+            "crossings_count": 1,
+            "link_kind": "SHARED_MECHANISM",
+            "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau."
+          }
+        ]
+      },
+      "accession_id": "EN\u00b7003\u00b706",
+      "drawer_no": 3,
+      "domain_code": "EN",
+      "domain_slug": "energy-minerals",
+      "domain_name": "Energy, Grid & Minerals",
+      "domain_confidence": 0.915,
       "secondary_domains": [],
-      "region_lens": "india",
-      "india_lens": true,
-      "palette_family": "mint",
-      "catalogue_class": "EC",
-      "catalogue_class_name": "Macro & Markets",
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "lime",
+      "catalogue_class": "EN",
+      "catalogue_class_name": "Energy, Grid & Minerals",
       "secondary_classes": [],
       "themes": [
-        "india-in-the-world"
+        "grid-and-green-transition"
       ]
     },
     {
@@ -569,6 +795,182 @@
       "palette_family": "lime",
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
+      "secondary_classes": [],
+      "themes": []
+    },
+    {
+      "packet_id": "pkt-a6e5293cf8",
+      "editorial_status": "READY",
+      "headline": "The Future Arrives as a Whirr, Not a Bang",
+      "claim": "EVs arrived a decade late and mundanely in Singapore, while AI has arrived without the cultural furniture to make it feel ordinary [1][2].",
+      "mechanism": "The author recalls that in 2014 it seemed plausible most cars would be electric by 2020 and driverless by 2025, but scaling from prototype to profitable reliability proved harder than expected [1]. By 2026 the shift is visible but quiet: 11% of Singapore's registered fleet is fully electric and 60% of new purchases are electric, creeping forward at a pace that feels both slow and fast [1]. AI, by contrast, has produced a capability leap whose normalizing rituals, language, and social infrastructure \u2014 the \"furniture\" \u2014 have not been built, leaving users in a mansion with nowhere to sit and an ontological crisis of insufficient categories [2].",
+      "body_markdown": "EVs arrived a decade late and mundanely in Singapore, while AI has arrived without the cultural furniture to make it feel ordinary [1][2].\n\nThe author recalls that in 2014 it seemed plausible most cars would be electric by 2020 and driverless by 2025, but scaling from prototype to profitable reliability proved harder than expected [1]. By 2026 the shift is visible but quiet: 11% of Singapore's registered fleet is fully electric and 60% of new purchases are electric, creeping forward at a pace that feels both slow and fast [1]. AI, by contrast, has produced a capability leap whose normalizing rituals, language, and social infrastructure \u2014 the \"furniture\" \u2014 have not been built, leaving users in a mansion with nowhere to sit and an ontological crisis of insufficient categories [2].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          "Practice"
+        ],
+        "left_points": [
+          "2014 recollection: it seemed plausible most cars electric by 2020, driverless by 2025 [1]",
+          "AI framed as civilizational rupture (\"breaking the world\") [2]"
+        ],
+        "right_points": [
+          "2026 Singapore reality: 11% of fleet EV, 60% of new sales EV \u2014 revolution as mundane whirr [1]",
+          "AI lacks normalizing cultural furniture; users face ontological crisis without new categories [2]"
+        ],
+        "open_note": ""
+      },
+      "figures": {
+        "left": {
+          "side": "left",
+          "kind": "bar_compare",
+          "title": "Singapore EV adoption vs 2014 expectations",
+          "unit": "%",
+          "points": [
+            {
+              "label": "Fleet share 2026",
+              "value": 11.0,
+              "high": null
+            },
+            {
+              "label": "New sales share 2026",
+              "value": 60.0,
+              "high": null
+            }
+          ],
+          "unknown_note": "2033 projection (>50% fleet) is conditional on trends holding an",
+          "svg": "<svg viewBox=\"0 0 290 92\" role=\"img\" aria-label=\"Singapore EV adoption vs 2014 expectations: Fleet share 2026 11%; New sales share 2026 60%\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Fleet share 2026</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"36.0\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"42.0\" y=\"24.5\">11%</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">New sales share 2026</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">60%</text></g></svg>",
+          "caption": "Singapore EV adoption vs 2014 expectations \u00b7 Funhouse Mirror (Visakan Veerasamy) [1]",
+          "source_idx": 1,
+          "locator": "VA\u00b7003\u00b705\u00b7p1"
+        },
+        "right": null
+      },
+      "tripwire": {
+        "id": "211b631fa0a87c",
+        "condition": "Singapore new EV purchase share stalls below 30% for two consecutive quarters",
+        "watching": "Singapore LTA quarterly vehicle statistics",
+        "status": "HOLDING",
+        "status_reason": "Holding \u00b7 set today",
+        "locator": "VA\u00b7003\u00b705\u00b7tw"
+      },
+      "what_changes_the_story": "Singapore new EV purchase share stalls below 30% for two consecutive quarters",
+      "beat": "culture",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Now it's 2026, and 11% of all registered cars in Singapore are fully electric. More significantly, about 60% of all newly purchased cars are fully electric",
+          "source_name": "Funhouse Mirror (Visakan Veerasamy)",
+          "pedigree": "INDIE_ESSAY",
+          "url": "https://visakanv.substack.com/p/the-slow-whirr-of-the-future",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "VA\u00b7003\u00b705\u00b7q1",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
+        },
+        {
+          "idx": 2,
+          "quote": "An ontological crisis occurs when the kinds your umwelt is equipped with prove insufficient in both quantity and variety to cover the realities it is encountering.",
+          "source_name": "Contraptions (Venkatesh Rao)",
+          "pedigree": "INDIE_ESSAY",
+          "url": "https://contraptions.venkateshrao.com/p/the-future-needs-furniture",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true,
+          "locator": "VA\u00b7003\u00b705\u00b7q2",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "8ac56703aa1816e6",
+          "source_id": "funhousemirror",
+          "source_name": "Funhouse Mirror (Visakan Veerasamy)",
+          "tier": 3,
+          "pedigree": "INDIE_ESSAY",
+          "region": "global",
+          "beat": "culture",
+          "title": "the slow \u2018whirr\u2019 of the future",
+          "url": "https://visakanv.substack.com/p/the-slow-whirr-of-the-future",
+          "doi": "",
+          "published_at": "2026-11-26T04:26:27Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "I wanna think for a bit about what it means to live in the future. I was sending my kid to preschool this morning when I heard the distinctive \u2018whirr\u2019 of an electric car going past us, and it got me thinking about how the once-hotly anticipated future is already here, and there\u2019s not much fanfare about it, it\u2019s almost too mundane to talk about.\n I\u2019ve lived long enough now to have witnessed how past predictions of the future have played out. I remember very clearly when it was 2014\u2013 I was living in the north of Singapore (Yishun), commuting to work daily via bus and train, and I remember watching lots of TED talks. I remember there was a lot of hype about the future of electric cars and driverless cars. I remember being excited by news that we had working prototypes of driverless cars in Singapore . It seemed plausible that by 2020 most of the cars in the world would be electric, and that maybe by 2025 people wouldn\u2019t be manually driving cars anymore. \n Then 2020 came and went, and it seemed like the prophesized revolution was mostly hype-driven optimism, and it probably wasn\u2019t going to happen. The technical difficulties had been understated\u2013 getting from 99% reliability to 99.9% reliability turns out to be harder than the first 99%. And implementing it profitably and at scale is a whole separate challenge. \n\n evergreen. \n Now it\u2019s 2026, and 11% of all registered cars in Singapore are fully electric. More significantly, about 60% of all newly purchased cars are fully electric \u2013 if trends hold (and I think it\u2019s reasonable to expect they might accelerate?), we should see Singapore having >50% fully electric cars in 2033. Singapore has about 180 petrol stations, and about a quarter of them could become unprofitable. It seems fair to say that the change that we over-hyped a decade ago is now actually upon us, creeping forward one day at a time, at a pace that seems somehow really slow and really fast simultaneously. 1 \n\n in 2014, this image would\u2019ve seemed kinda sci-fi. in 2026, it seems kinda mundane. (via Straits Times ) \n\n When I was a kid in 90s Singapore, I remember being mesmerized by video game arcades\u2013 the bright lights in the darkness, the cacophony of sounds, the buzz of activity amongst players and spectators. (Looking back, I think part of the draw for me was that it felt a bit transgressive for a young boy to be in there, like it was a place more for older boys and young men.)\n\n I remember a particular pattern would be\u2013 I\u2019d be going to the mall to watch a movie, either with my mom and/or brother or my friends, and we\u2019d go a little early to make sure we got good seats for whatever movie we wanted to watch, and then we\u2019d spend the 30-60mins of free time playing arcade games, spending maybe about $5 in tokens, maybe up to $10. And we\u2019d eat McDonald\u2019s, either before or after the movie. Those were some perfect experiences. At the time, it seemed to me like movies and video games were things that had existed forever, and would continue to exist forever. Surely someday I\u2019d be bringing my own kids or even grandkids along for the same movie-arcade-mcdonalds ritual? \n But now the arcades are gone, and increasingly the movie cinemas seem to be emptying out, too:\n\n At least McDonald\u2019s seems like it\u2019s still going strong. For now.\n Going back to arcades for a bit\u2013 I did live through the transition when arcades became less popular than PC gaming. I vaguely remember my first time, it was at Bedok Princess building (which no longer exists) \u2013 a friend and I were going to the video game arcade there, and he brought me along to the LAN shop afterwards. \n\n They had a cinema, a LAN shop, a video game arcade, and a McDonald\u2019s. All you could possibly want. \n We played Counter-Strike. I had no idea what I was doing, and died repeatedly, with a kill/death ratio of maybe 1:20 or something, but I found it exhilarating nonetheless, and would subsequently spend probably hundreds of hours at LAN shops with my friends in my teenage years. (I talk about this in more detail in are you having fun, son? ) Looking back now, what tugs at me is that I don\u2019t actually know what was the last time that I went to the LAN shop with the boys. And yeah, I know I could organize a meetup on purpose and probably drum up some interest for old time\u2019s sake, but it won\u2019t be the same, because we\u2019re different people now, and the world is different too.\n\n It\u2019s always been interesting to me how people talk about all of this. Part of it is I think I\u2019m always looking for a sense of occasion, a sense of ceremony, and that tends to be absent, or at least a lot smaller than I hope(d). Like, when decades-old small businesses that have accumulated lots of history end up shutting down, it pains me that they tend to pass so silently\u2013 maybe you\u2019ll see a post on Facebook or Instagram with people saying \u201cthanks for the memories\u201d, but that\u2019s typically about it. I feel like we don\u2019t do enough collectively to at least hold on to bits of history. And I get it, most people don\u2019t have the time and energy to do much about this, they have lives to live, bills to pay, obligations to meet. So maybe this is me clarifying my own vocation for myself \u2013 if nobody else is going to do it the way I want it done, I could make more of an effort to do my part in memorializing the contexts that have collapsed , and in contextualizing what is going on.\n\n the closing day of Tec-Drome, a games shop run by Mr. Woo for 30 years at Sim Lim Square (via William Ow ) \n Aside from a sense ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
+        },
+        {
+          "idx": 2,
+          "item_id": "831988c1f0360474",
+          "source_id": "contraptions",
+          "source_name": "Contraptions (Venkatesh Rao)",
+          "tier": 3,
+          "pedigree": "INDIE_ESSAY",
+          "region": "global",
+          "beat": "tech",
+          "title": "The Future Needs Furniture",
+          "url": "https://contraptions.venkateshrao.com/p/the-future-needs-furniture",
+          "doi": "",
+          "published_at": "2026-11-24T23:45:45Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "A few weeks ago Yancey Strickler wrote an essay called \u201cThe Breaking of the World\u201d \u2060 about the strange sadness of watching abilities that once helped constitute a life become things machines can simply do. \u201cAI is breaking the world from what it has been to what it is becoming,\u201d he wrote. He compared himself to a racecar driver in a world of driverless cars, or someone proud of being good at directions after Google Maps.\n As you\u2019ll know if you\u2019ve been following my writing these last few years, I have had almost exactly the opposite reaction to AI. I\u2019m gleefully turning monstrous in the Gramsci Gap . But I do care about the predicament who are struggling with the condition, not least because many of them, like Yancey, are friends.\n On my blyg (increasingly you\u2019ll see my backend rough-draft thinking there, heavily entangled with AI) I responded :\n I think I feel at home in the emerging world in a way I never did in the world that\u2019s going away. To extend Yancey\u2019s line of analogies, I was like a photographer in a world where the camera has not yet been invented, struggling to learn painting. A surfer who lived far from the ocean. Etc etc.\n\n What Yancey was describing struck me as a fresh bout of something I first called future nausea \u2060 back in 2012: The disorientation that appears when reality changes faster than our sense of normalcy can absorb it.\n But there is a twist now. In 2012 I was interested in how the future gets normalized almost before we notice it has arrived, starving us of the magical novelty science fiction primes us to expect. This time the normalization machinery seems to be lagging badly. The future has arrived with too few normalizing elements. My metaphor in the response to Yancey was that we had upgraded from a small tent to a mansion, but the mansion did not have enough furniture yet.\n This reminds me of a bit of silliness from my trip to Puerto Rico in 2003, my first to a Spanish-speaking place. Everywhere we went, I kept seeing the word muebles on signage. I know very little Spanish and my wife (then girlfriend) didn\u2019t know much more, but neither of us knew what that meant (this was in the days before Google Translate). We eventually figured out it means furniture. For whatever reason, there was a lot of furniture-related commerce in Puerto Rico in 2003. \n The bit of silliness was this: I started doing a bit where I\u2019d refer to everything I didn\u2019t know the Spanish word for as muebles. As in, let\u2019s get some muebles for dinner. Or do you want to go to that muebles by the beach? I continued with the bit even after we figured out what the word was, and for a while after the trip, until my wife threw some muebles at me to make me stop.\n The Reify-Ramify Loop\n It strikes me that overloading concepts and words to uselessness is a natural human reaction to an ontological crisis, when the categories of your umwelt prove insufficient in some ways (that\u2019s another foreign word I learned recently, ht: ). Polysemy and concept creep are friends during an ontological crisis.\n An adult navigating a foreign language is mostly just figuring out new words for familiar things, plus a few strange rules of grammar, but a child acquiring language provides a deeper illustration. A child who only knows dogs and encounters a cat for the first time might refer to it as doggie until the suitably reified abstract category animal is formed , and is subsequently ramified into two peer kinds, cat and dog .\n Conceptual ontogenesis is, at its simplest, a constantly operating encounter \u2014> abstraction \u2014> reification \u2014> ramification loop, which creates an expanding and diverging umwelt.\n\n An ontological crisis occurs when the kinds your umwelt is equipped with prove insufficient in both quantity and variety to cover the realities it is encountering. \n The shallowest variety which I\u2019ll call an ontological crisis of the first kind, is when you have the right number of the right kinds of kinds, but they have the wrong names. It\u2019s a crisis of labels.\n Linguistic strangeness encountered in adulthood is a familiar example. Now that we have powerful translation AIs (covering more than linguistic translations), this sort of crisis barely registers anymore. Google Translate makes any unfamiliar human language familiar. ChatGPT ELI5s anything to you. My muebles bit would seem merely annoying and silly today.\n A deeper crisis occurs when you have the wrong number and kinds of categories but are growing in ways where you expect that, and can accommodate a growing, reifying-ramifying umwelt in a growing, ramifying brain, such as that of a child. \n This is an ontological crisis of the second kind . It tends to be extended rather than acute \u2014 growing pains, we call them. It\u2019s a crisis of learning.\n AIs have alleviated this kind of crisis for adults too. Claude Code makes any unfamiliar computing language accessible through human natural language. Your own brain may not be able to comprehend all the things you can manipulate, but your development environment now has the requisite plasticity that your brain doesn\u2019t. It\u2019s almost as good as Neo going \u201cnow I know kung-fu\u201d in the Matrix. \n The trouble starts with the third kind.\n Ontological Crises of the Third Kind\n The reason our vibecoding relationship with Claude Code works so well is indifference . You don\u2019t care about the distinctions the latent crisis is about. When I tell Claude Code, \u201cbuild me this app,\u201d I don\u2019t really care whether it gets built in Node, Python, or Rust. If the",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "PASS",
+        "critic_note": "",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 2,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "VA\u00b7003\u00b705",
+      "drawer_no": 3,
+      "domain_code": "VA",
+      "domain_slug": "varia",
+      "domain_name": "Varia",
+      "domain_confidence": 0.344,
+      "secondary_domains": [],
+      "region_lens": "global",
+      "india_lens": false,
+      "palette_family": "slate",
+      "catalogue_class": "VA",
+      "catalogue_class_name": "Varia",
       "secondary_classes": [],
       "themes": []
     },
@@ -908,374 +1310,6 @@
       "catalogue_class_name": "Geopolitics & Statecraft",
       "secondary_classes": [],
       "themes": []
-    },
-    {
-      "packet_id": "pkt-a6e5293cf8",
-      "editorial_status": "READY",
-      "headline": "The Future Arrives as a Whirr, Not a Bang",
-      "claim": "EVs arrived a decade late and mundanely in Singapore, while AI has arrived without the cultural furniture to make it feel ordinary [1][2].",
-      "mechanism": "The author recalls that in 2014 it seemed plausible most cars would be electric by 2020 and driverless by 2025, but scaling from prototype to profitable reliability proved harder than expected [1]. By 2026 the shift is visible but quiet: 11% of Singapore's registered fleet is fully electric and 60% of new purchases are electric, creeping forward at a pace that feels both slow and fast [1]. AI, by contrast, has produced a capability leap whose normalizing rituals, language, and social infrastructure \u2014 the \"furniture\" \u2014 have not been built, leaving users in a mansion with nowhere to sit and an ontological crisis of insufficient categories [2].",
-      "body_markdown": "EVs arrived a decade late and mundanely in Singapore, while AI has arrived without the cultural furniture to make it feel ordinary [1][2].\n\nThe author recalls that in 2014 it seemed plausible most cars would be electric by 2020 and driverless by 2025, but scaling from prototype to profitable reliability proved harder than expected [1]. By 2026 the shift is visible but quiet: 11% of Singapore's registered fleet is fully electric and 60% of new purchases are electric, creeping forward at a pace that feels both slow and fast [1]. AI, by contrast, has produced a capability leap whose normalizing rituals, language, and social infrastructure \u2014 the \"furniture\" \u2014 have not been built, leaving users in a mansion with nowhere to sit and an ontological crisis of insufficient categories [2].",
-      "contrast_pair": {
-        "labels": [
-          "Promise",
-          "Practice"
-        ],
-        "left_points": [
-          "2014 recollection: it seemed plausible most cars electric by 2020, driverless by 2025 [1]",
-          "AI framed as civilizational rupture (\"breaking the world\") [2]"
-        ],
-        "right_points": [
-          "2026 Singapore reality: 11% of fleet EV, 60% of new sales EV \u2014 revolution as mundane whirr [1]",
-          "AI lacks normalizing cultural furniture; users face ontological crisis without new categories [2]"
-        ],
-        "open_note": ""
-      },
-      "figures": {
-        "left": {
-          "side": "left",
-          "kind": "bar_compare",
-          "title": "Singapore EV adoption vs 2014 expectations",
-          "unit": "%",
-          "points": [
-            {
-              "label": "Fleet share 2026",
-              "value": 11.0,
-              "high": null
-            },
-            {
-              "label": "New sales share 2026",
-              "value": 60.0,
-              "high": null
-            }
-          ],
-          "unknown_note": "2033 projection (>50% fleet) is conditional on trends holding an",
-          "svg": "<svg viewBox=\"0 0 290 92\" role=\"img\" aria-label=\"Singapore EV adoption vs 2014 expectations: Fleet share 2026 11%; New sales share 2026 60%\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Fleet share 2026</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"36.0\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"42.0\" y=\"24.5\">11%</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">New sales share 2026</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">60%</text></g></svg>",
-          "caption": "Singapore EV adoption vs 2014 expectations \u00b7 Funhouse Mirror (Visakan Veerasamy) [1]",
-          "source_idx": 1,
-          "locator": "VA\u00b7003\u00b705\u00b7p1"
-        },
-        "right": null
-      },
-      "tripwire": {
-        "id": "211b631fa0a87c",
-        "condition": "Singapore new EV purchase share stalls below 30% for two consecutive quarters",
-        "watching": "Singapore LTA quarterly vehicle statistics",
-        "status": "HOLDING",
-        "status_reason": "Holding \u00b7 set today",
-        "locator": "VA\u00b7003\u00b705\u00b7tw"
-      },
-      "what_changes_the_story": "Singapore new EV purchase share stalls below 30% for two consecutive quarters",
-      "beat": "culture",
-      "india_linked": false,
-      "receipts": [
-        {
-          "idx": 1,
-          "quote": "Now it's 2026, and 11% of all registered cars in Singapore are fully electric. More significantly, about 60% of all newly purchased cars are fully electric",
-          "source_name": "Funhouse Mirror (Visakan Veerasamy)",
-          "pedigree": "INDIE_ESSAY",
-          "url": "https://visakanv.substack.com/p/the-slow-whirr-of-the-future",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true,
-          "locator": "VA\u00b7003\u00b705\u00b7q1",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb"
-        },
-        {
-          "idx": 2,
-          "quote": "An ontological crisis occurs when the kinds your umwelt is equipped with prove insufficient in both quantity and variety to cover the realities it is encountering.",
-          "source_name": "Contraptions (Venkatesh Rao)",
-          "pedigree": "INDIE_ESSAY",
-          "url": "https://contraptions.venkateshrao.com/p/the-future-needs-furniture",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true,
-          "locator": "VA\u00b7003\u00b705\u00b7q2",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb"
-        }
-      ],
-      "origin_context": [],
-      "literature_trail": [],
-      "sources": [
-        {
-          "idx": 1,
-          "item_id": "8ac56703aa1816e6",
-          "source_id": "funhousemirror",
-          "source_name": "Funhouse Mirror (Visakan Veerasamy)",
-          "tier": 3,
-          "pedigree": "INDIE_ESSAY",
-          "region": "global",
-          "beat": "culture",
-          "title": "the slow \u2018whirr\u2019 of the future",
-          "url": "https://visakanv.substack.com/p/the-slow-whirr-of-the-future",
-          "doi": "",
-          "published_at": "2026-11-26T04:26:27Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "clean_text": "I wanna think for a bit about what it means to live in the future. I was sending my kid to preschool this morning when I heard the distinctive \u2018whirr\u2019 of an electric car going past us, and it got me thinking about how the once-hotly anticipated future is already here, and there\u2019s not much fanfare about it, it\u2019s almost too mundane to talk about.\n I\u2019ve lived long enough now to have witnessed how past predictions of the future have played out. I remember very clearly when it was 2014\u2013 I was living in the north of Singapore (Yishun), commuting to work daily via bus and train, and I remember watching lots of TED talks. I remember there was a lot of hype about the future of electric cars and driverless cars. I remember being excited by news that we had working prototypes of driverless cars in Singapore . It seemed plausible that by 2020 most of the cars in the world would be electric, and that maybe by 2025 people wouldn\u2019t be manually driving cars anymore. \n Then 2020 came and went, and it seemed like the prophesized revolution was mostly hype-driven optimism, and it probably wasn\u2019t going to happen. The technical difficulties had been understated\u2013 getting from 99% reliability to 99.9% reliability turns out to be harder than the first 99%. And implementing it profitably and at scale is a whole separate challenge. \n\n evergreen. \n Now it\u2019s 2026, and 11% of all registered cars in Singapore are fully electric. More significantly, about 60% of all newly purchased cars are fully electric \u2013 if trends hold (and I think it\u2019s reasonable to expect they might accelerate?), we should see Singapore having >50% fully electric cars in 2033. Singapore has about 180 petrol stations, and about a quarter of them could become unprofitable. It seems fair to say that the change that we over-hyped a decade ago is now actually upon us, creeping forward one day at a time, at a pace that seems somehow really slow and really fast simultaneously. 1 \n\n in 2014, this image would\u2019ve seemed kinda sci-fi. in 2026, it seems kinda mundane. (via Straits Times ) \n\n When I was a kid in 90s Singapore, I remember being mesmerized by video game arcades\u2013 the bright lights in the darkness, the cacophony of sounds, the buzz of activity amongst players and spectators. (Looking back, I think part of the draw for me was that it felt a bit transgressive for a young boy to be in there, like it was a place more for older boys and young men.)\n\n I remember a particular pattern would be\u2013 I\u2019d be going to the mall to watch a movie, either with my mom and/or brother or my friends, and we\u2019d go a little early to make sure we got good seats for whatever movie we wanted to watch, and then we\u2019d spend the 30-60mins of free time playing arcade games, spending maybe about $5 in tokens, maybe up to $10. And we\u2019d eat McDonald\u2019s, either before or after the movie. Those were some perfect experiences. At the time, it seemed to me like movies and video games were things that had existed forever, and would continue to exist forever. Surely someday I\u2019d be bringing my own kids or even grandkids along for the same movie-arcade-mcdonalds ritual? \n But now the arcades are gone, and increasingly the movie cinemas seem to be emptying out, too:\n\n At least McDonald\u2019s seems like it\u2019s still going strong. For now.\n Going back to arcades for a bit\u2013 I did live through the transition when arcades became less popular than PC gaming. I vaguely remember my first time, it was at Bedok Princess building (which no longer exists) \u2013 a friend and I were going to the video game arcade there, and he brought me along to the LAN shop afterwards. \n\n They had a cinema, a LAN shop, a video game arcade, and a McDonald\u2019s. All you could possibly want. \n We played Counter-Strike. I had no idea what I was doing, and died repeatedly, with a kill/death ratio of maybe 1:20 or something, but I found it exhilarating nonetheless, and would subsequently spend probably hundreds of hours at LAN shops with my friends in my teenage years. (I talk about this in more detail in are you having fun, son? ) Looking back now, what tugs at me is that I don\u2019t actually know what was the last time that I went to the LAN shop with the boys. And yeah, I know I could organize a meetup on purpose and probably drum up some interest for old time\u2019s sake, but it won\u2019t be the same, because we\u2019re different people now, and the world is different too.\n\n It\u2019s always been interesting to me how people talk about all of this. Part of it is I think I\u2019m always looking for a sense of occasion, a sense of ceremony, and that tends to be absent, or at least a lot smaller than I hope(d). Like, when decades-old small businesses that have accumulated lots of history end up shutting down, it pains me that they tend to pass so silently\u2013 maybe you\u2019ll see a post on Facebook or Instagram with people saying \u201cthanks for the memories\u201d, but that\u2019s typically about it. I feel like we don\u2019t do enough collectively to at least hold on to bits of history. And I get it, most people don\u2019t have the time and energy to do much about this, they have lives to live, bills to pay, obligations to meet. So maybe this is me clarifying my own vocation for myself \u2013 if nobody else is going to do it the way I want it done, I could make more of an effort to do my part in memorializing the contexts that have collapsed , and in contextualizing what is going on.\n\n the closing day of Tec-Drome, a games shop run by Mr. Woo for 30 years at Sim Lim Square (via William Ow ) \n Aside from a sense ",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb"
-        },
-        {
-          "idx": 2,
-          "item_id": "831988c1f0360474",
-          "source_id": "contraptions",
-          "source_name": "Contraptions (Venkatesh Rao)",
-          "tier": 3,
-          "pedigree": "INDIE_ESSAY",
-          "region": "global",
-          "beat": "tech",
-          "title": "The Future Needs Furniture",
-          "url": "https://contraptions.venkateshrao.com/p/the-future-needs-furniture",
-          "doi": "",
-          "published_at": "2026-11-24T23:45:45Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "clean_text": "A few weeks ago Yancey Strickler wrote an essay called \u201cThe Breaking of the World\u201d \u2060 about the strange sadness of watching abilities that once helped constitute a life become things machines can simply do. \u201cAI is breaking the world from what it has been to what it is becoming,\u201d he wrote. He compared himself to a racecar driver in a world of driverless cars, or someone proud of being good at directions after Google Maps.\n As you\u2019ll know if you\u2019ve been following my writing these last few years, I have had almost exactly the opposite reaction to AI. I\u2019m gleefully turning monstrous in the Gramsci Gap . But I do care about the predicament who are struggling with the condition, not least because many of them, like Yancey, are friends.\n On my blyg (increasingly you\u2019ll see my backend rough-draft thinking there, heavily entangled with AI) I responded :\n I think I feel at home in the emerging world in a way I never did in the world that\u2019s going away. To extend Yancey\u2019s line of analogies, I was like a photographer in a world where the camera has not yet been invented, struggling to learn painting. A surfer who lived far from the ocean. Etc etc.\n\n What Yancey was describing struck me as a fresh bout of something I first called future nausea \u2060 back in 2012: The disorientation that appears when reality changes faster than our sense of normalcy can absorb it.\n But there is a twist now. In 2012 I was interested in how the future gets normalized almost before we notice it has arrived, starving us of the magical novelty science fiction primes us to expect. This time the normalization machinery seems to be lagging badly. The future has arrived with too few normalizing elements. My metaphor in the response to Yancey was that we had upgraded from a small tent to a mansion, but the mansion did not have enough furniture yet.\n This reminds me of a bit of silliness from my trip to Puerto Rico in 2003, my first to a Spanish-speaking place. Everywhere we went, I kept seeing the word muebles on signage. I know very little Spanish and my wife (then girlfriend) didn\u2019t know much more, but neither of us knew what that meant (this was in the days before Google Translate). We eventually figured out it means furniture. For whatever reason, there was a lot of furniture-related commerce in Puerto Rico in 2003. \n The bit of silliness was this: I started doing a bit where I\u2019d refer to everything I didn\u2019t know the Spanish word for as muebles. As in, let\u2019s get some muebles for dinner. Or do you want to go to that muebles by the beach? I continued with the bit even after we figured out what the word was, and for a while after the trip, until my wife threw some muebles at me to make me stop.\n The Reify-Ramify Loop\n It strikes me that overloading concepts and words to uselessness is a natural human reaction to an ontological crisis, when the categories of your umwelt prove insufficient in some ways (that\u2019s another foreign word I learned recently, ht: ). Polysemy and concept creep are friends during an ontological crisis.\n An adult navigating a foreign language is mostly just figuring out new words for familiar things, plus a few strange rules of grammar, but a child acquiring language provides a deeper illustration. A child who only knows dogs and encounters a cat for the first time might refer to it as doggie until the suitably reified abstract category animal is formed , and is subsequently ramified into two peer kinds, cat and dog .\n Conceptual ontogenesis is, at its simplest, a constantly operating encounter \u2014> abstraction \u2014> reification \u2014> ramification loop, which creates an expanding and diverging umwelt.\n\n An ontological crisis occurs when the kinds your umwelt is equipped with prove insufficient in both quantity and variety to cover the realities it is encountering. \n The shallowest variety which I\u2019ll call an ontological crisis of the first kind, is when you have the right number of the right kinds of kinds, but they have the wrong names. It\u2019s a crisis of labels.\n Linguistic strangeness encountered in adulthood is a familiar example. Now that we have powerful translation AIs (covering more than linguistic translations), this sort of crisis barely registers anymore. Google Translate makes any unfamiliar human language familiar. ChatGPT ELI5s anything to you. My muebles bit would seem merely annoying and silly today.\n A deeper crisis occurs when you have the wrong number and kinds of categories but are growing in ways where you expect that, and can accommodate a growing, reifying-ramifying umwelt in a growing, ramifying brain, such as that of a child. \n This is an ontological crisis of the second kind . It tends to be extended rather than acute \u2014 growing pains, we call them. It\u2019s a crisis of learning.\n AIs have alleviated this kind of crisis for adults too. Claude Code makes any unfamiliar computing language accessible through human natural language. Your own brain may not be able to comprehend all the things you can manipulate, but your development environment now has the requisite plasticity that your brain doesn\u2019t. It\u2019s almost as good as Neo going \u201cnow I know kung-fu\u201d in the Matrix. \n The trouble starts with the third kind.\n Ontological Crises of the Third Kind\n The reason our vibecoding relationship with Claude Code works so well is indifference . You don\u2019t care about the distinctions the latent crisis is about. When I tell Claude Code, \u201cbuild me this app,\u201d I don\u2019t really care whether it gets built in Node, Python, or Rust. If the",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS",
-          "provenance_kind": "essayist",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cb"
-        }
-      ],
-      "audit": {
-        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "critic_model": "minimaxai/minimax-m3.1-flash",
-        "critic_verdict": "PASS",
-        "critic_note": "",
-        "pair_forced_downgraded": false,
-        "revised": true,
-        "coherence_kept_count": 2,
-        "coherence_dropped_count": 0,
-        "epistemic_violations": []
-      },
-      "running_thread": null,
-      "accession_id": "VA\u00b7003\u00b705",
-      "drawer_no": 3,
-      "domain_code": "VA",
-      "domain_slug": "varia",
-      "domain_name": "Varia",
-      "domain_confidence": 0.344,
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "slate",
-      "catalogue_class": "VA",
-      "catalogue_class_name": "Varia",
-      "secondary_classes": [],
-      "themes": []
-    },
-    {
-      "packet_id": "pkt-c875a2200b",
-      "editorial_status": "READY",
-      "headline": "Climate Change Made This Super El Ni\u00f1o 6.5 Times More Likely",
-      "claim": "Human-caused climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels [1][2].",
-      "mechanism": "The study isolates climate change's fingerprint by using the Relative Oceanic Ni\u00f1o Index (RONI), which strips out background tropical warming to compare the current event against a pre-industrial baseline [1]. This reveals that circulation changes \u2014 not just warmer oceans \u2014 amplified the event to a forecast peak of 3.23\u00b0C RONI, far above the 2015-16 peak of ~2.5\u00b0C [1]. Meanwhile, the broader warming baseline pushed November 2026 to 2.05\u00b0C above preindustrial in ERA5, the first of 1,043 months to breach 2\u00b0C, with 15 individual days above that threshold [2].",
-      "body_markdown": "Human-caused climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels [1][2].\n\nThe study isolates climate change's fingerprint by using the Relative Oceanic Ni\u00f1o Index (RONI), which strips out background tropical warming to compare the current event against a pre-industrial baseline [1]. This reveals that circulation changes \u2014 not just warmer oceans \u2014 amplified the event to a forecast peak of 3.23\u00b0C RONI, far above the 2015-16 peak of ~2.5\u00b0C [1]. Meanwhile, the broader warming baseline pushed November 2026 to 2.05\u00b0C above preindustrial in ERA5, the first of 1,043 months to breach 2\u00b0C, with 15 individual days above that threshold [2].",
-      "contrast_pair": {
-        "labels": [
-          "Promise",
-          "Practice"
-        ],
-        "left_points": [
-          "Attribution science isolates climate change's role: 6.5x likelihood increase and +0.61\u00b0C intensity via RONI methodology [1]"
-        ],
-        "right_points": [
-          "Independent expert warns of 'well-known' discrepancy between modeled El Ni\u00f1o simulations and historical observations, urging results be taken with 'more than a pinch of salt' [1]"
-        ],
-        "open_note": ""
-      },
-      "figures": {
-        "left": null,
-        "right": null
-      },
-      "tripwire": {
-        "id": "cf2bcb2112da8b",
-        "condition": "Observed peak RONI for 2026-27 El Ni\u00f1o falls below 2.5\u00b0C (2015-16 level)",
-        "watching": "WMO/NOAA ENSO diagnostic updates",
-        "status": "HOLDING",
-        "status_reason": "Holding \u00b7 set today",
-        "locator": "EN\u00b7003\u00b706\u00b7tw"
-      },
-      "what_changes_the_story": "Observed peak RONI for 2026-27 El Ni\u00f1o falls below 2.5\u00b0C (2015-16 level)",
-      "beat": "energy",
-      "india_linked": false,
-      "receipts": [
-        {
-          "idx": 1,
-          "quote": "They forecast that the event will reach a chart-topping maximum magnitude of 3.23C, marking the highest peak three-month average RONI for any El Ni\u00f1o event on record.",
-          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
-          "pedigree": "ANALYST_DESK",
-          "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true,
-          "locator": "EN\u00b7003\u00b706\u00b7q1",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6"
-        },
-        {
-          "idx": 2,
-          "quote": "November 2026 is even more gobsmacking, smashing the prior record warm month by a huge margin and coming in at 2.05C above preindustrial (1850-1900) levels",
-          "source_name": "The Climate Brink",
-          "pedigree": "INDIE_BLOG",
-          "url": "https://www.theclimatebrink.com/p/the-first-month-above-2c",
-          "access_state": "PAYWALLED_PREVIEW",
-          "ui_icon": "paywall-lock",
-          "has_paywall": true,
-          "verified": true,
-          "locator": "EN\u00b7003\u00b706\u00b7q2",
-          "provenance_kind": "writer",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cf"
-        }
-      ],
-      "origin_context": [
-        {
-          "title": "2026\u20132027 El Ni\u00f1o event",
-          "extract": "The 2026\u20132027 El Ni\u00f1o is the ongoing El Ni\u00f1o event, with its onset declared on 2 June 2026 by the World Meteorological Organization (WMO). It is the strongest El Ni\u00f1o on record, with it being classified as a \"very strong El Ni\u00f1o\", also known as a Super El Ni\u00f1o, and rarely called a \"Behemoth\" El Ni\u00f1o. The 2026\u20132027 El Ni\u00f1o is expected to peak in December 2026 or January 2027 and will likely continue past March 2027.",
-          "url": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-          "primary_doc_url": "",
-          "primary_doc_title": ""
-        },
-        {
-          "title": "El Ni\u00f1o\u2013Southern Oscillation",
-          "extract": "El Ni\u00f1o\u2013Southern Oscillation (ENSO) is a global climate phenomenon that manifests as fluctuations in sea surface temperatures over the tropical Pacific Ocean. The warming phase of the sea surface temperature is known as \"El Ni\u00f1o\" and the cooling phase as \"La Ni\u00f1a\". It affects the climate of much of the tropics and subtropics, and has links (teleconnections) to higher-latitude regions of the world. The Southern Oscillation is the accompanying atmospheric oscillation, which is coupled with the sea temperature change. Numerous atmospheric characteristics respond to the oscillation including wind, surface air pressure and cloudiness.",
-          "url": "https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation",
-          "primary_doc_url": "",
-          "primary_doc_title": ""
-        }
-      ],
-      "literature_trail": [],
-      "sources": [
-        {
-          "idx": 1,
-          "item_id": "0c299203062bf414",
-          "source_id": "carbonbrief",
-          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
-          "tier": 2,
-          "pedigree": "ANALYST_DESK",
-          "region": "global",
-          "beat": "energy",
-          "title": "Climate change has made powerful El Ni\u00f1o \u20186.5 times more likely\u2019",
-          "url": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
-          "doi": "",
-          "published_at": "2026-12-01T13:12:09Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "clean_text": "Print article \n\n Share \n\n The \u201csuper El Ni\u00f1o\u201d currently underway in the Pacific Ocean has been made stronger and more likely by human-caused climate change.\n\n This is according to new research, published in Environmental Research Letters , that uses the science of \u201c extreme event attribution \u201d to determine the impact of climate change on the event.\n\n Using models to forecast how the climate pattern will unfold in the coming months, the authors determine that the \u201cexceptional\u201d 2026-27 El Ni\u00f1o will peak at a record-breaking 3.23C.\u00a0\n\n The study uses a measure of strength that removes the background effect of warming on the world\u2019s oceans, allowing the authors to isolate how the other effects of climate change \u2013 such as changes in atmospheric and oceanic circulation \u2013 are affecting the ongoing El Ni\u00f1o.\n\n The study shows that \u201cthere is a clear human fingerprint on this event\u201d, the lead author tells Carbon Brief.\u00a0\n\n The forecasted event was made 6.5 times more likely and 0.61C \u201cstronger\u201d due to human-caused climate change, according to the study.\n\n An expert who was not involved in the research says the results should be taken with \u201cmore than a pinch of salt\u201d, warning that there is a \u201cwell-known\u201d discrepancy between historical observations of El Ni\u00f1o and the simulations of the event produced by models.\n\n \u2018Super El Ni\u00f1o\u2019\n\n El Ni\u00f1o is the warm phase of a recurring climate pattern in the tropical Pacific called the El Ni\u00f1o-Southern Oscillation (ENSO).\u00a0\n\n The ongoing \u201c super El Ni\u00f1o \u201d has already broken a number of records and fuelled wildfires in Indonesia and \u201c super typhoons \u201d in the west Pacific. The event is also expected to contribute to record \u2013 or near-record \u2013 global temperatures in 2026 and 2027.\u00a0\n\n Scientists have historically tracked the strength of an El Ni\u00f1o by monitoring temperatures in a section of the central Pacific called the Ni\u00f1o3.4. Traditionally, this deviation is measured using the Oceanic Ni\u00f1o index (ONI), which tracks how far conditions in Ni\u00f1o3.4 depart from normal on a three-month running average.\u00a0\n\n However, many forecasting centres are switching to a new index called the relative Oceanic Ni\u00f1o index (RONI), which also calculates a three-month average, but adjusts for tropical ocean warming linked to human-caused climate change.\u00a0\n\n Membership\n\n Connect with our community\n\n Join CB+\n\n Lead study author Aditya Sengupta , a PhD student at the University of Melbourne \u2019s school of geography, tells Carbon Brief that the researchers used the RONI index because it allowed the authors to better compare the present-day El Ni\u00f1o event with those in a pre-industrial world. This, he says, is because it removes \u201cbackground warming in the tropics\u201d.\n\n To simulate the unfolding El Ni\u00f1o, the authors ran a series of seasonal forecasts from the North American Multi-Model Ensemble \u2013 which brings together multiple models from North American modelling centres. They ran the simulations from October 2026 for several months.\n\n They forecast that the event will reach a chart-topping maximum magnitude of 3.23C, marking the highest peak three-month average RONI for any El Ni\u00f1o event on record. For comparison, the 2015-16 El Ni\u00f1o had a peak RONI just under 2.5C.\n\n The plot below shows the peak RONI for every El Nino since 1870 that topped out above 1C, based on four different sea surface temperature datasets.\n\n The strongest El Ni\u00f1o events since 1850, based on the peak RONI. For the 2026-27 El Ni\u00f1o, RONI is based on weather forecasts, while the RONI for other El Ni\u00f1o events are based on observations. The dot shows the central estimate, while the bar shows the range of peak RONI shown across the different temperature models or datasets. The events are categorised as \u201cvery strong\u201d (with a RONI of 2C or above), \u201cstrong\u201d (1.5-1.49C) and \u201cmoderate\u201d (1-1.49C). Source: Sengupta ( 2026 ). \n\n Human influence\n\n The authors use attribution methods to calculate the impact of climate change on the record-breaking El Ni\u00f1o.\n\n Attribution is a fast-growing field of climate science that aims to identify the \u201cfingerprint\u201d of climate change on extreme-weather events, by using models to compare the world as it is today to a \u201ccounterfactual\u201d world without the influence of human-caused climate change.\u00a0\n\n Sengupta tells Carbon Brief this study marks the first attribution of the 2026-27 El Ni\u00f1o, adding that \u201cto the best of our knowledge, it is also one of the first attributions of an El Ni\u00f1o event in itself\u201d.\u00a0\n\n The authors selected models from the fifth and sixth coupled model intercomparison projects (CMIP) \u2013 groups of model simulations used by scientists around the world, which feed into assessment reports of the Intergovernmental Panel on Climate Change (IPCC).\u00a0\n\n To understand more about the impact of climate change on El Ni\u00f1o, the scientists first needed to find models that could accurately simulate all three components of ENSO \u2013 the warm El Ni\u00f1o phase, cool La Ni\u00f1a phase and the neutral phase.\n\n They study authors selected models that could accurately reproduce a characteristic of ENSO called \u201cskewness\u201d, which quantifies how El Ni\u00f1o and La Ni\u00f1a differ in strength and frequency.\n\n From these 18 models, the authors ran simulations hundreds of times under both pre-industrial climatic conditions and today\u2019s conditions, to determine how likely an El Ni\u00f1o event as strong as the one currently unfolding in the Pacific would be in each.\n\n By comparing these values, the authors were able determine the impact of climate change on the even",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6"
-        },
-        {
-          "idx": 2,
-          "item_id": "db7aeccba733548a",
-          "source_id": "sw-theclimatebrink",
-          "source_name": "The Climate Brink",
-          "tier": 3,
-          "pedigree": "INDIE_BLOG",
-          "region": "global",
-          "beat": "science",
-          "title": "The first month above 2C",
-          "url": "https://www.theclimatebrink.com/p/the-first-month-above-2c",
-          "doi": "",
-          "published_at": "2026-12-02T12:02:06Z",
-          "access_state": "PAYWALLED_PREVIEW",
-          "evidence_depth": "PREVIEW_LOCKED",
-          "has_paywall": true,
-          "paywall_prob": 0.85,
-          "ui_icon": "paywall-lock",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "clean_text": "Back in 2023 I described September\u2019s global temperatures as \u201c absolutely gobsmackingly bananas \u201d. But in many ways November 2026 is even more gobsmacking, smashing the prior record warm month by a huge margin and coming in at 2.05C above preindustrial (1850-1900) levels in the ERA5 dataset .\n Subscribe now \n This makes it the first of the 1,043 months in the record (which starts in 1940) to reach 2C, and it beat the prior record \u2013 1.77C, set in December 2023 \u2013 by a full 0.27C. 1 \n\n The 24 largest monthly global temperature anomalies in ERA5, ranked, plus November 2026. \n This is the largest margin by which the record for any month has been broken in ERA5 (relative to the 1850-1900 baseline period), well above the 0.19C jump in March 1990. 2 If we stack up every month since 1940 by its temperature, we can see just how far outside of our past experience November sits.\n\n Every month in ERA5 since 1940, stacked by global temperature anomaly, with November 2026 on its own at the right. Months in 2026 are highlighted by black outlines. \n The daily data tell a similar story. Before this month the world had seen only five days above 2C (two in November 2023 and three in February 2024), while November 2026 had 15 of them and the warmest \u2013 November 28th \u2013 reached 2.3C.\n So what happened? Back in 2023 record warmth showed up well before El Ni\u00f1o had peaked and proved quite hard to fully explain. This time around there is at least an obvious culprit, as we are in the middle of what is shaping up to be the strongest El Ni\u00f1o in the instrumental record , with sea surface temperatures in the central tropical Pacific (the Ni\u00f1o 3.4 region) running around half a degree above the prior monthly record set in November 2015. And that El Ni\u00f1o is sitting on top of a long-term warming trend that has been speeding up .\n To see how the two combine we can look at monthly temperatures since 1970 (the grey line) alongside the long-term trend (in black), with each very strong El Ni\u00f1o event shown in red and its warmest month labelled.\n\n Monthly ERA5 global temperature anomalies since 1970 with the long-term quadratic trend and the peak month of the 1997-98, 2015-16, 2023-24 and 2026 El Ni\u00f1o events. \n Here we see that the peak month of each earlier big El Ni\u00f1o ended up around 0.35C to 0.45C above the long-term trend. November 2026 was 0.59C above it, a bit bigger than the 0.45C in February 2016 (as we might expect from a stronger event). 3 What has changed is the baseline; the long-term trend has risen from around 1.14C in early 2016 to 1.48C today (a gain of 0.34C in under 11 years), and the rate of warming in this fit is now 0.34C per decade, roughly twice the 1970 to 2000 rate. Put a 2016-sized spike on top of today\u2019s trend and you end up at around 1.9C, with this year\u2019s larger spike doing the rest.\n Unfortunately we may not have seen the worst of it yet. Global temperatures tend to lag conditions in the tropical Pacific by around three months, and the Ni\u00f1o 3.4 region was as warm in November as it was in October. I would not be surprised to see another month or two above 2C before this event is over, and 2026 is now running neck and neck with 2024 (both at around 1.6C) to be the warmest year on record in ERA5. 2027 will almost certainly surpass it to be the warmest year on record, and probably by a wide margin .\n From the first month to the long-term average\n Of course, a single month above 2C does not mean that the world has passed the Paris Agreement goal of limiting warming to well below 2C. Those targets refer to long-term warming, which the IPCC defines as a 20-year average, and by that measure the world today is at around 1.4C to 1.5C.\n However, the first month above a threshold has so far arrived one to two decades before the long-term average, with a shorter gap when warming is faster. The figure below shows daily global temperatures since 1940 along with the first day and month above 1C, 1.5C and 2C, and the year when the 20-year average reached (or is projected to reach) each level.\n\n Daily ERA5 global temperature anomalies since 1940 and their 20-year average, with the first day and first month above 1.0C, 1.5C and 2.0C. \n The world saw its first month above 1C in March 1990, and the 20-year average got there 21 years later in 2011 (the average of 2001 to 2020). The first month above 1.5C was January 2016, and if recent warming trends continue the 20-year average will reach 1.5C between 2026 and 2029 \u2013 a gap of only 10 to 12 years. 4 The gap has shrunk mainly because the world is warming faster; it takes the trend 25 years to catch up with a half-degree spike at 0.2C per decade, but only around 15 years at today\u2019s rate.\n Applying the same approach to 2C suggests that the long-term average will get there between 2043 and 2047 (the earlier date assumes warming continues at the faster rate of 0.34C per decade, vs the 0.28C we\u2019ve seen over the past 30 years). These dates are simple extrapolations rather than scenario projections, and the trend over the next two decades will depend on what happens to our emissions. But if recent warming rates continue a month like November 2026 will be pretty ordinary by the late 2040s, and the warmest months of a big El Ni\u00f1o in that world would be touching 2.5C.\n Thanks for reading The Climate Brink! Subscribe for free to receive new posts and support our work.\n\n 1 These numbers come from ERA5, which is the only dataset to report this quickly. Other groups will publish their November esti",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS",
-          "provenance_kind": "writer",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cf"
-        }
-      ],
-      "audit": {
-        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "critic_model": "minimaxai/minimax-m3.1-flash",
-        "critic_verdict": "PASS",
-        "critic_note": "",
-        "pair_forced_downgraded": false,
-        "revised": false,
-        "coherence_kept_count": 2,
-        "coherence_dropped_count": 0,
-        "epistemic_violations": []
-      },
-      "running_thread": {
-        "slug": "emissions-plateau-vs-warming-acceleration",
-        "guide_slug": "grid-and-green-transition",
-        "guide_title": "The Grid, Climate & Industrial Transition",
-        "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
-        "operation": "OPENED",
-        "moved": "Super El Ni\u00f1o 6.5 Times More Likely",
-        "since": "2026-12-04",
-        "knot_count": 1,
-        "node_dates": [
-          "2026-12-04"
-        ],
-        "visual": null,
-        "connected_threads": [
-          {
-            "slug": "india-structural-growth-and-jobs",
-            "guide_slug": "india-in-the-world",
-            "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?",
-            "crossings_count": 1,
-            "link_kind": "SHARED_MECHANISM",
-            "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau."
-          }
-        ]
-      },
-      "accession_id": "EN\u00b7003\u00b706",
-      "drawer_no": 3,
-      "domain_code": "EN",
-      "domain_slug": "energy-minerals",
-      "domain_name": "Energy, Grid & Minerals",
-      "domain_confidence": 0.915,
-      "secondary_domains": [],
-      "region_lens": "global",
-      "india_lens": false,
-      "palette_family": "lime",
-      "catalogue_class": "EN",
-      "catalogue_class_name": "Energy, Grid & Minerals",
-      "secondary_classes": [],
-      "themes": [
-        "grid-and-green-transition"
-      ]
     }
   ],
   "unheard": [
@@ -2803,19 +2837,19 @@
   "stream_summary": {
     "total_entries": 26,
     "class_breakdown": {
-      "EC": 4,
-      "GP": 0,
-      "AI": 7,
-      "EN": 3,
-      "SC": 3,
+      "EC": 3,
+      "GP": 3,
+      "AI": 9,
+      "EN": 2,
+      "SC": 4,
       "HI": 2,
-      "SO": 1,
-      "VA": 6
+      "SO": 2,
+      "VA": 1
     },
     "badge_breakdown": {
-      "CONVERGED": 10,
+      "CONVERGED": 6,
       "SILENT_PRIMARY": 12,
-      "SIGNAL_DISPATCH": 4
+      "SIGNAL_DISPATCH": 8
     }
   },
   "outbound_convergence": [
@@ -3450,6 +3484,13 @@
       "node_added": true,
       "node_id": "7d9d52f48014f3",
       "node_headline": "Super El Ni\u00f1o 6.5 Times More Likely"
+    },
+    {
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "operation": "OPENED",
+      "node_added": true,
+      "node_id": "5aeac91bd61445",
+      "node_headline": "AI proves Riemann Hypothesis in unreadable Lean"
     }
   ],
   "tripwire_updates": [],

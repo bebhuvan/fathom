@@ -95,12 +95,60 @@ def _normalize_shared_link_key(url: str) -> str:
     return f"{host}{path}"
 
 
+_TITLE_STOPWORDS = {
+    "crosspost", "partial", "the", "and", "for", "with", "from", "that", "this",
+    "into", "over", "under", "about", "address", "remarks", "speech", "lecture",
+}
+
+
+def _title_tokens(t: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]{3,}", (t or "").lower()) if w not in _TITLE_STOPWORDS}
+
+
 def _title_token_jaccard(t1: str, t2: str) -> float:
-    w1 = {w for w in re.findall(r"[a-z0-9]{3,}", (t1 or "").lower()) if w not in {"crosspost", "partial", "the", "and", "for", "with", "from"}}
-    w2 = {w for w in re.findall(r"[a-z0-9]{3,}", (t2 or "").lower()) if w not in {"crosspost", "partial", "the", "and", "for", "with", "from"}}
+    w1, w2 = _title_tokens(t1), _title_tokens(t2)
     if not w1 or not w2:
         return 0.0
     return len(w1 & w2) / max(1, len(w1 | w2))
+
+
+def _title_containment(t1: str, t2: str) -> float:
+    """Asymmetric containment `|A ∩ B| / min(|A|, |B|)` catching reposts with appended speaker/venue suffixes."""
+    w1, w2 = _title_tokens(t1), _title_tokens(t2)
+    shortest = min(len(w1), len(w2))
+    if shortest < 5:
+        return 0.0
+    return len(w1 & w2) / shortest
+
+
+def _is_syndicated_duplicate_pair(a: dict, b: dict, raw_cos: float) -> bool:
+    if raw_cos >= 0.88:
+        return True
+    if _title_token_jaccard(a.get("title", ""), b.get("title", "")) >= 0.72:
+        return True
+    if _title_containment(a.get("title", ""), b.get("title", "")) >= 0.82 and raw_cos >= 0.55:
+        return True
+    if a.get("pedigree") == "CENTRAL_BANK" and b.get("pedigree") == "CENTRAL_BANK" and raw_cos >= 0.75:
+        return True
+    return False
+
+
+def _resonance_score(a: dict, b: dict, raw_cos: float) -> float:
+    """
+    Inverted-U semantic resonance curve (`Relevance × PerspectiveDistance`):
+      - Peaks around `0.48..0.68` across distinct pedigrees (`WORKING_PAPER` + `INDIE_ESSAY`, etc.)
+      - Tapers above `0.70` and penalizes same-pedigree near-echoes (`raw_cos >= 0.74`) so mirror rewrites
+        never outrank genuine cross-perspective collisions.
+    """
+    if raw_cos <= 0.68:
+        base = raw_cos
+    else:
+        base = 0.68 - (raw_cos - 0.68) * 0.45
+    if a.get("pedigree") == b.get("pedigree") and raw_cos >= 0.74:
+        base -= 0.16
+    elif a.get("pedigree") != b.get("pedigree") and 0.42 <= raw_cos <= 0.72:
+        base += 0.045
+    return base
 
 
 def _load_chunks_for_item(conn: sqlite3.Connection, item_id: str) -> list[DocumentChunk]:
@@ -410,11 +458,29 @@ def load_factual_pool(
         and it["id"] not in excluded
         and not CROSSPOST_TITLE_RE.search(it["title"])
     ]
+    # Pre-balance per source before LLM batch scoring so MiniMax's call budget covers the diverse frontier!
+    pre_by_src: dict[str, list[dict]] = defaultdict(list)
+    for it in recent_candidates:
+        pre_by_src[it["source_id"]].append(it)
+    balanced_for_judge: list[dict] = []
+    for _, s_list in pre_by_src.items():
+        s_list.sort(
+            key=lambda x: (
+                (1 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0),
+                x["published_ts"],
+                min(x["char_len"], 10000),
+            ),
+            reverse=True,
+        )
+        cap = 4 if s_list and s_list[0].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL") else 2
+        balanced_for_judge.extend(s_list[:cap])
+    balanced_for_judge.sort(key=lambda x: x["published_ts"], reverse=True)
+
     judge = DecisionJudge(conn, router=router)
-    scores_by_id = judge.score_pool(recent_candidates, max_live_calls=25 if router else 0)
+    scores_by_id = judge.score_pool(balanced_for_judge, max_live_calls=22 if router else 0)
 
     by_src: dict[str, list[dict]] = defaultdict(list)
-    for it in recent_candidates:
+    for it in balanced_for_judge:
         sc = scores_by_id.get(it["id"])
         if sc and sc.is_promo_or_roundup_prob >= 0.55:
             continue
@@ -620,6 +686,8 @@ def assemble_edition_candidates(
     for i, a in enumerate(embedded_items):
         if a["access_state"] not in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value):
             continue
+        if float(a.get("information_gain", 1.5)) < 1.30:
+            continue
         va = vecs[a["id"]]
         if prior_leaf_vecs and max(cosine_similarity(va, pv) for pv in prior_leaf_vecs) >= 0.80:
             continue
@@ -627,11 +695,13 @@ def assemble_edition_candidates(
         for j, b in enumerate(embedded_items):
             if i == j or b["source_id"] == a["source_id"]:
                 continue
+            if float(b.get("information_gain", 1.5)) < 1.15:
+                continue
             if _source_family_key(a["source_id"]) == _source_family_key(b["source_id"]) and a["tier"] == 1 and b["tier"] == 1:
                 continue
             raw_cos = cosine_similarity(va, vecs[b["id"]])
             # Block near-duplicate crossposts / syndicated copies from pretending to be independent sources!
-            if raw_cos >= 0.88 or _title_token_jaccard(a["title"], b["title"]) >= 0.72:
+            if _is_syndicated_duplicate_pair(a, b, raw_cos):
                 continue
             shares_link = (a["id"], b["id"]) in shared_link_pairs
             bonus = 0.0
@@ -640,20 +710,22 @@ def assemble_edition_candidates(
             if a["tier"] != b["tier"] and 1 in (a["tier"], b["tier"]):
                 bonus += 0.065
             elif a["tier"] != b["tier"]:
-                bonus += 0.03
+                bonus += 0.035
             if a["region"] != b["region"]:
                 bonus += 0.025
             if a["access_state"] == AccessState.OPEN_FULL_PDF.value:
-                bonus += 0.025
-            sims.append((raw_cos + bonus, b, raw_cos, shares_link))
+                bonus += 0.03
+            res_val = _resonance_score(a, b, raw_cos)
+            ig_pair = max(0.0, float(b.get("information_gain", 1.4)) - 1.3) * 0.08
+            sims.append((res_val + bonus + ig_pair, b, raw_cos, shares_link))
         sims.sort(key=lambda x: x[0], reverse=True)
         if sims and (sims[0][2] >= 0.38 or sims[0][3]):
             top_score, top_match, _, top_shared = sims[0]
             cross_b = 0.075 if (a["tier"] != top_match["tier"] and 1 in (a["tier"], top_match["tier"])) else 0.0
-            india_b = 0.06 if ("india" in (a["region"], top_match["region"])) else 0.0
+            india_b = 0.05 if ("india" in (a["region"], top_match["region"])) else 0.0
             conv_b = 0.08 if top_shared else 0.0
             radar_b = 0.055 if (a["id"] in radar_backed_ids or top_match["id"] in radar_backed_ids) else 0.0
-            ig_b = min(0.12, max(0.0, float(a.get("information_gain", 1.4)) - 1.3) * 0.08)
+            ig_b = min(0.18, max(0.0, float(a.get("information_gain", 1.4)) - 1.3) * 0.14)
             anchor_candidates.append((top_score + cross_b + india_b + conv_b + radar_b + ig_b, a, sims[:8]))
 
     anchor_candidates.sort(key=lambda x: x[0], reverse=True)
@@ -699,7 +771,12 @@ def assemble_edition_candidates(
             if pref in seen_pref:
                 continue
             c_val = cosine_similarity(vecs[anchor["id"]], vecs[cand["id"]])
-            if c_val >= 0.88 or _title_token_jaccard(anchor["title"], cand["title"]) >= 0.72:
+            if _is_syndicated_duplicate_pair(anchor, cand, c_val):
+                continue
+            if any(
+                _is_syndicated_duplicate_pair(ec, cand, cosine_similarity(vecs[ec["id"]], vecs[cand["id"]]))
+                for _, ec in companions
+            ):
                 continue
             shares_link = (anchor["id"], cand["id"]) in shared_link_pairs
             # Require genuine cross-encoder + embedding agreement (or shared citation + semantic fit)

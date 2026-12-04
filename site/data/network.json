@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:28:26Z",
+  "updated_at": "2026-12-04T11:07:50Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -225,9 +225,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -541,11 +541,11 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-      "story_so_far": "",
+      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics. This raises the core question: does machine-verified theorem proving matter if no human can read it?",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
       "weight": 3
     },
@@ -950,27 +950,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "SC\u00b7003\u00b7S45",
+      "accession_id": "AI\u00b7003\u00b7S45",
       "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
       "secondary_domains": [
-        "AI"
+        "SC"
       ],
       "region_lens": "global",
-      "primary_class": "SC",
+      "primary_class": "AI",
       "secondary_classes": [
-        "AI"
+        "SC"
       ],
       "themes": [
         "ai-and-power",
         "science-and-biotech"
       ],
-      "headline": "Anthropic researcher Levent Alp\u00f6ge claims Claude AI proved the Riemann Hypothesis in a November 20 note",
+      "headline": "Anthropic mathematician Levent Alp\u00f6ge claims Claude helped prove the Riemann Hypothesis in a November 20 note",
       "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
       "source_name": "What's New (Terence Tao)",
       "provenance_glyph": "\u25b2",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -1023,19 +1023,17 @@
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "EC",
-        "HI"
+        "EC"
       ],
       "region_lens": "china-asia",
       "primary_class": "AI",
       "secondary_classes": [
-        "EC",
-        "HI"
+        "EC"
       ],
       "themes": [
         "ai-and-power"
       ],
-      "headline": "US AI slowdown may not slow Chinese AI labs, which could keep advancing at roughly the same speed",
+      "headline": "US AI slowdown debate asks whether Chinese labs would pace frontier or keep advancing at same speed",
       "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
       "source_name": "ChinaTalk (Jordan Schneider)",
       "provenance_glyph": "\u25c6",
@@ -1060,6 +1058,32 @@
         "india-in-the-world"
       ],
       "headline": "ThePrint, Aeon, and Nautilus publish essays on AI reliability, the history of coding, and early nut exposure preventing food allergies",
+      "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
+      "source_name": "ThePrint Opinion",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S51",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP",
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP",
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "AI models confidently lie, Indians must ask three questions before trusting them",
       "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
       "source_name": "ThePrint Opinion",
       "provenance_glyph": "\u25c6",
@@ -1110,131 +1134,6 @@
       "url": "https://arxiv.org/pdf/2612.02472.pdf",
       "source_name": "arXiv AI, Computation & Machine Learning",
       "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7003\u00b7S32",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "critical-minerals",
-        "chokepoints",
-        "grid-and-green-transition"
-      ],
-      "headline": "Pattern recognition of 157,608 annual bilateral trade flows across 17 HS codes maps battery material dynamics in global lithium-ion trade networks",
-      "url": "https://arxiv.org/pdf/2612.02530.pdf",
-      "source_name": "arXiv Economics & Quantitative Finance",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S38",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC",
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC",
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "GTA VI soundtrack debuted at No. 1 on Billboard 200 with 1.65 lakh equivalent album units",
-      "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
-      "source_name": "Filter Coffee",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S47",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC",
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC",
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "GTA VI soundtrack debuts at No. 1 on Billboard 200 with 1.65 lakh equivalent album units and 80.79 million streams",
-      "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
-      "source_name": "Filter Coffee",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7003\u00b7S26",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Terence Tao releases four new interviews and talks spanning November 9 to November 15, 2026",
-      "url": "https://terrytao.wordpress.com/2026/12/02/even-more-of-my-interviews-and-talks/",
-      "source_name": "What's New (Terence Tao)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "VA\u00b7003\u00b7S01",
-      "kind": "stream",
-      "domain_code": "VA",
-      "domain_name": "Varia",
-      "secondary_domains": [
-        "EC",
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "VA",
-      "secondary_classes": [
-        "EC",
-        "AI"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "The internet killed original fiction as AI-generated content floods digital publishing platforms",
-      "url": "https://www.worksinprogress.news/p/why-is-pop-culture-dying",
-      "source_name": "Works in Progress",
-      "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     }
