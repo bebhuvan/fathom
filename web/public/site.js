@@ -52,10 +52,24 @@
   });
 
   if ("serviceWorker" in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      const brokenCss = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
+        (el) => el instanceof HTMLLinkElement && el.sheet === null,
+      );
+      if (brokenCss) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch((error) => {
-        console.warn("Offline reading is unavailable:", error);
-      });
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((reg) => reg.update())
+        .catch((error) => {
+          console.warn("Offline reading is unavailable:", error);
+        });
     });
   }
 })();

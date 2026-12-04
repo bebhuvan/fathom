@@ -7,7 +7,7 @@
 //   from the cache when present.
 // - Everything else: network first, saved copy only when offline.
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `fathom-pages-${VERSION}`;
 const ASSETS = `fathom-assets-${VERSION}`;
 const MAX_PAGES = 40;
@@ -23,9 +23,24 @@ sw.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(PAGES);
+      const assetCache = await caches.open(ASSETS);
+      const cssUrls = new Set();
       for (const url of PRECACHE) {
         const response = await fetch(url, { cache: "no-cache" });
-        if (response.ok) await cache.put(url, stamp(response));
+        if (!response.ok) continue;
+        if ((response.headers.get("content-type") ?? "").includes("text/html")) {
+          const html = await response.clone().text();
+          for (const m of html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="(\/_astro\/[^"]+\.css)"/g)) {
+            if (m[1]) cssUrls.add(m[1]);
+          }
+        }
+        await cache.put(url, stamp(response));
+      }
+      for (const cssUrl of cssUrls) {
+        const cssResp = await fetch(cssUrl, { cache: "no-cache" });
+        if (cssResp.ok && (cssResp.headers.get("content-type") ?? "").includes("text/css")) {
+          await assetCache.put(cssUrl, cssResp);
+        }
       }
       await sw.skipWaiting();
     })(),
@@ -73,7 +88,9 @@ async function cacheFirst(request) {
   const hit = await cache.match(request);
   if (hit) return hit;
   const response = await fetch(request);
-  if (response.ok) await cache.put(request, response.clone());
+  const ct = response.headers.get("content-type") ?? "";
+  const validAsset = !request.url.endsWith(".css") || ct.includes("text/css");
+  if (response.ok && validAsset) await cache.put(request, response.clone());
   return response;
 }
 
@@ -81,7 +98,7 @@ async function cacheFirst(request) {
 async function networkFirst(request, isPage) {
   const cache = await caches.open(PAGES);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     // A shared search link (/search/?q=…) is not saved as a page of its own, so it cannot push saved
     // stories out; offline, it falls back to the saved /search/ page below.
     if (response.ok && new URL(request.url).search === "") {
