@@ -89,7 +89,7 @@ def _upsert_item_and_chunks(
     router: NIMRouter | None = None,
     resolve_pdfs: bool = True,
     max_pdfs_counter: list[int] | None = None,
-    max_pdfs_limit: int = 12,
+    max_pdfs_limit: int = 15,
 ) -> tuple[dict, bool]:
     """Upsert one ingested item + optional verified PDF chunks; returns `(item_dict, is_new)`."""
     item_id = hashlib.sha256(f"{source['id']}|{canonical_url}".encode("utf-8")).hexdigest()[:16]
@@ -267,7 +267,7 @@ def run_incremental_ingest(
     include_openalex: bool = True,
     include_radar: bool = True,
     resolve_pdfs: bool = True,
-    max_pdfs_per_run: int = 12,
+    max_pdfs_per_run: int = 120,
     source_filter: set[str] | None = None,
 ) -> dict:
     """
@@ -357,7 +357,7 @@ def run_incremental_ingest(
         src_new = 0
         src_pdf_counter = [0]
         for entry in out.entries:
-            allow_src_pdf = resolve_pdfs and (src_pdf_counter[0] < 3) and (pdf_counter[0] < max_pdfs_per_run)
+            allow_src_pdf = resolve_pdfs and (src_pdf_counter[0] < 15) and (pdf_counter[0] < max_pdfs_per_run)
             item_dict, was_new = _upsert_item_and_chunks(
                 conn,
                 source=src,
@@ -374,10 +374,10 @@ def run_incremental_ingest(
                 pdf_enclosure_url=entry.pdf_enclosure_url,
                 is_substack_html=entry.is_substack_html,
                 openalex_client=oa_client,
-                router=router,
+                router=None,
                 resolve_pdfs=allow_src_pdf,
                 max_pdfs_counter=src_pdf_counter,
-                max_pdfs_limit=3,
+                max_pdfs_limit=15,
             )
             if allow_src_pdf and item_dict.get("pdf_resolved"):
                 pdf_counter[0] += 1
@@ -443,7 +443,7 @@ def run_incremental_ingest(
             src_new = 0
             oa_pdf_counter = [0]
             for w in works:
-                allow_oa_pdf = resolve_pdfs and (oa_pdf_counter[0] < 3) and (pdf_counter[0] < max_pdfs_per_run)
+                allow_oa_pdf = resolve_pdfs and (oa_pdf_counter[0] < 10) and (pdf_counter[0] < max_pdfs_per_run)
                 body_txt = w.abstract_text or f"{w.title} ({w.venue_name}, {w.published_date})"
                 item_dict, was_new = _upsert_item_and_chunks(
                     conn,
@@ -460,10 +460,10 @@ def run_incremental_ingest(
                     config=config,
                     openalex_pdf_urls=w.candidate_pdf_urls,
                     openalex_client=oa_client,
-                    router=router,
+                    router=None,
                     resolve_pdfs=allow_oa_pdf,
                     max_pdfs_counter=oa_pdf_counter,
-                    max_pdfs_limit=3,
+                    max_pdfs_limit=10,
                 )
                 if allow_oa_pdf and item_dict.get("pdf_resolved"):
                     pdf_counter[0] += 1

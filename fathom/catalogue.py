@@ -101,62 +101,83 @@ GUIDE_TO_CLASS: dict[str, str] = {
     "critical-minerals": "EN",
     "grid-and-green-transition": "EN",
     "chokepoints": "GP",
+    "global-macro-and-debt": "EC",
     "india-in-the-world": "EC",
+    "institutions-and-state-capacity": "HI",
     "science-and-biotech": "SC",
+    "society-and-demography": "SO",
 }
 
 GUIDE_SECONDARY_CLASSES: dict[str, list[str]] = {
-    "ai-and-power": ["GP", "EC"],
+    "ai-and-power": ["GP", "EC", "SO"],
     "critical-minerals": ["GP", "AI"],
     "grid-and-green-transition": ["EC", "AI"],
     "chokepoints": ["EC"],
+    "global-macro-and-debt": ["HI", "GP"],
     "india-in-the-world": ["HI", "GP"],
+    "institutions-and-state-capacity": ["EC", "EN"],
     "science-and-biotech": ["AI"],
+    "society-and-demography": ["EC", "HI"],
 }
 
 # Domain lexical cues (used for deterministic scoring & secondary-domain tagging)
 _DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
     "EC": re.compile(
-        r"\b(?:central\s+bank|federal\s+reserve|fomc|ecb|rbi|monetary|inflation|interest\s+rate|"
-        r"treasury\s+yield|sovereign\s+debt|fiscal|euro\s+area|gdp|current\s+account|balance\s+of\s+payments|"
-        r"exchange\s+rate|rupee|cbdc|digital\s+rupee|msme|msmes|sme\s+finance|fdi|wages|credit|banking|banks|"
-        r"government\s+securities|liquidity|export\s+surge|nearshoring|manufacturing\s+jobs|macroeconom)\b",
+        r"\b(?:central\s+bank|federal\s+reserve|fomc|ecb|rbi|monetary|inflation|interest\s+rates?|"
+        r"treasury\s+yields?|sovereign\s+debt|public\s+debt|fiscal|euro\s+area|gdp|current\s+account|balance\s+of\s+payments|"
+        r"exchange\s+rates?|rupee|cbdc|digital\s+rupee|msme|msmes|sme\s+finance|fdi|wages|credit|banking|banks|"
+        r"government\s+securities|liquidity|export\s+surge|nearshoring|manufacturing|macroeconom\w*|"
+        r"recessions?|financial\s+cris[ie]s|bond\s+markets?|hedge\s+funds?|stablecoins?|tariffs?|importers?|exporters?|"
+        r"productivity|r&d|capital\s+flows?|asset\s+pricing|commodit(?:y|ies)|depreciation|valuation|"
+        r"payment\s+systems?|remittances?|economic\s+development|commercial\s+farming|agricultur\w*|firms?|derivatives?)\b",
         re.I,
     ),
     "GP": re.compile(
-        r"\b(?:geopolit|sanction|tariff|export\s+control|chokepoint|strait|red\s+sea|taiwan|south\s+china\s+sea|"
-        r"pentagon|civil-military|military\s+alliance|nato|warfare|deterrence|diplomacy|transshipment|"
-        r"rules\s+of\s+origin|national\s+security|espionage|foreign\s+policy)\b",
+        r"\b(?:geopolit\w*|geoeconomic\w*|sanctions?|tariff\s+war|export\s+controls?|chokepoints?|strait|hormuz|red\s+sea|taiwan|south\s+china\s+sea|"
+        r"pentagon|civil-military|military\s+alliance|combined\s+arms|nato|warfare|\bwar\b|deterrence|diplomacy|diplomatic|summit|putin|\bxi\b|transshipment|"
+        r"rules\s+of\s+origin|national\s+security|espionage|foreign\s+policy|nuclear\s+proliferation|arms\s+control|"
+        r"great\s+power|middle\s+powers?|sovereignty|insurgency|defense\s+industrial|ukraine|russia)\b",
         re.I,
     ),
     "AI": re.compile(
-        r"\b(?:artificial\s+intelligence|llm|llms|claude|openai|anthropic|deepseek|gemini|nvidia|gpu|h100|gb200|"
-        r"blackwell|semiconductor|tsmc|asml|wafer|hbm|lean\s+proof|theorem\s+proving|riemann\s+hypothesis|"
-        r"alphafold\d*|cloudflare|waf|cve-\d+|vulnerability|remote\s+code\s+execution|open-weight|agentic)\b",
+        r"\b(?:artificial\s+intelligence|\bai\b|llm|llms|claude|openai|anthropic|deepseek|gemini|nvidia|gpus?|h100|gb200|"
+        r"blackwell|semiconductors?|tsmc|asml|wafers?|hbm\w*|lean\s+proof|theorem\s+proving|formaliz\w+\s+math\w*|"
+        r"alphafold\d*|cloudflare|waf|cve-\d+|vulnerabilit(?:y|ies)|remote\s+code\s+execution|open-weight\w*|agentic|"
+        r"coding\s+agents?|language\s+models?|softmax|attention\s+mechanism|autoregressive|inference|cryptograph\w*|"
+        r"post-quantum|encryption|exploit\s+generation|compilers?|distributed\s+systems?|software|open[- ]source|\bfoss\b|"
+        r"databases?|duckdb|linux|protocols?|algorithm\w*|machine\s+learning|neural\s+networks?)\b",
         re.I,
     ),
     "EN": re.compile(
-        r"\b(?:lithium|cobalt|rare\s+earth|gallium|germanium|antimony|graphite|nickel|copper|critical\s+mineral|"
-        r"refining\s+monopoly|solar\s+module|battery\s+pack|kwh|grid\s+queue|interconnection|transformer|"
-        r"electricity\s+demand|gigawatt|megawatt|nuclear\s+reactor|lng|decarboniz|clean\s+energy)\b",
+        r"\b(?:lithium|cobalt|rare\s+earths?|gallium|germanium|antimony|graphite|nickel|copper|critical\s+minerals?|"
+        r"refining\s+monopoly|solar|wind\s+power|wind\s+and\s+solar|hydropower|rooftop\s+pv|battery|batteries|kwh|\btwh\b|"
+        r"grid\s+queues?|grids?|interconnection|transformers?|electricity|thermal\s+substitution|gas\s+storage|natural\s+gas|"
+        r"gigawatts?|megawatts?|nuclear\s+reactors?|nuclear\s+power|lng|decarboniz\w*|clean\s+energy|green\s+energy|clean-tech|"
+        r"emissions?|co2|carbon\s+border|cbam|fossil[- ]fuels?|warming|2°c|el\s+niño|climate\s+change|electric\s+vehicles?|\bevs?\b)\b",
         re.I,
     ),
     "SC": re.compile(
-        r"\b(?:synuclein|parkinson|astrocyte|oligodendrocyte|cortical|mouse|mice|mutagenesis|lysine|"
-        r"acetylation|protein\s+three-dimensional|structural\s+biolog|crispr|gene\s+editing|mrna|vaccine|"
-        r"clinical\s+trial|cell\s+biolog|biochemical|neuroscience|pathogen|genome|molecular)\b",
+        r"\b(?:synuclein|parkinson|astrocytes?|oligodendrocytes?|cortical|mouse|mice|mutagenesis|lysine|"
+        r"acetylation|proteins?|structural\s+biolog\w*|biolog\w*|crispr|gene\s+editing|mrna|vaccines?|"
+        r"clinical\s+trials?|cell\s+biolog\w*|cells?|neurons?|neural\s+circuits?|brain|biochemical|neuroscience|"
+        r"pathogens?|genomes?|genomic\w*|molecular|epidemiolog\w*|therapeutics?|oncolog\w*|cancer|immunolog\w*|"
+        r"patients?|diseases?|mortality|species|evolution\w*|quantum\s+mechanics|physics|chemistry|astrophysic\w*|zeta\s+values|mathematic\w*)\b",
         re.I,
     ),
     "HI": re.compile(
-        r"\b(?:dynasty|ming\s+dynasty|\b1[4-8]\d{2}\b|nineteenth\s+century|twentieth\s+century|historical\s+evidence|"
-        r"empire|garrison|salt\s+merchants|court\s+records|bureaucratic\s+rigidity|constitutional|"
-        r"procurement\s+reform|administrative\s+state|supreme\s+court|antitrust\s+law|treaty|colonial)\b",
+        r"\b(?:dynast(?:y|ies)|ming\s+dynasty|\b1[4-8]\d{2}\b|nineteenth\s+century|twentieth\s+century|historical\s+evidence|"
+        r"empires?|garrisons?|salt\s+merchants|court\s+records|bureaucratic|bureaucrac(?:y|ies)|constitutional|"
+        r"procurement\s+reform|public\s+procurement|permitting\s+reform|permitting|nepa|injunctions?|litigation|"
+        r"administrative\s+state|state\s+capacity|supreme\s+court|antitrust|treat(?:y|ies)|colonial|statutory|"
+        r"congress\b|senate\b|parliament\b|elections?|polling|regulatory|regulation|rail\s+transit|commuter\s+rail)\b",
         re.I,
     ),
     "SO": re.compile(
         r"\b(?:household\s+consumption|expenditure\s+survey|affluent\s+households|poverty|inequality|"
-        r"retirement\s+regret|annuitization|annuities|survival\s+probabilities|life\s+expectancy|longevity|"
-        r"fertility|birth\s+rate|demographic|migration|tribal\s+welfare|education|schooling|housing\s+supply)\b",
+        r"retirement|annuitization|annuities|survival\s+probabilities|life\s+expectancy|longevity|"
+        r"fertility|birth\s+rates?|demographic\w*|migration|immigration|tribal\s+welfare|education|schooling|tuition|"
+        r"housing\s+supply|non-college\s+workers|labor\s+supply|working-age\s+population|occupational|mental\s+health|"
+        r"loneliness|social\s+networks?|public\s+health|welfare)\b",
         re.I,
     ),
 }
@@ -262,15 +283,19 @@ def classify_domain_and_lenses(
 
     # Beat hints are mild priors (0.9) so actual content (`title` + `body`) always wins when an NBER feed posts history or bio!
     if any(k in b for k in ("bio", "science")):
-        raw_scores["SC"] += 1.4
-    elif any(k in b for k in ("ai", "semi", "cyber", "net", "tech")):
-        raw_scores["AI"] += 1.1
-    elif any(k in b for k in ("mineral", "energy", "climate", "grid")):
-        raw_scores["EN"] += 1.3
+        raw_scores["SC"] += 1.25
+    elif any(k in b for k in ("ai", "semi", "cyber", "chokepoints-net", "tech")):
+        raw_scores["AI"] += 1.05
+    elif any(k in b for k in ("mineral", "energy", "climate", "grid", "industrial")):
+        raw_scores["EN"] += 1.2
     elif any(k in b for k in ("geo", "conflict", "chokepoint")):
-        raw_scores["GP"] += 1.2
-    elif any(k in b for k in ("macro", "econ", "central", "finance", "dev")):
-        raw_scores["EC"] += 0.75
+        raw_scores["GP"] += 1.15
+    elif any(k in b for k in ("history", "state-capacity", "law", "india-policy")):
+        raw_scores["HI"] += 1.05
+    elif any(k in b for k in ("demograph", "society", "india-development", "psych")):
+        raw_scores["SO"] += 1.05
+    elif any(k in b for k in ("macro", "econ", "central", "finance", "markets", "trade", "dev")):
+        raw_scores["EC"] += 0.85
 
     # Title matches carry 2x weight over body matches
     for dom, pat in _DOMAIN_PATTERNS.items():
@@ -499,8 +524,8 @@ def allocate_accession_id(
         (edition_slug, object_kind, object_key),
     ).fetchone()
     if existing:
-        # Upgrade legacy 4-box prefixes (`IN`/`MO`/`TE`/`PO`) cleanly if re-enriched under 8-domain grammar
-        if str(existing["class_code"]) not in CATALOGUE_CLASSES:
+        # Keep class prefix of accession_id strictly synchronized with `cls` when re-compiling an edition
+        if str(existing["class_code"]) != cls and object_kind in ("SOUNDING", "STREAM", "DEACCESSIONED"):
             d_no = int(existing["drawer_no"])
             sq = int(existing["seq_no"])
             new_acc = (
@@ -509,8 +534,6 @@ def allocate_accession_id(
                 else f"{cls}·{d_no:03d}·S{sq:02d}"
                 if object_kind == "STREAM"
                 else f"{cls}·{d_no:03d}·X{sq}"
-                if object_kind == "DEACCESSIONED"
-                else str(existing["accession_id"])
             )
             conn.execute(
                 "UPDATE accession_ledger SET accession_id = ?, class_code = ? WHERE edition_slug = ? AND object_kind = ? AND object_key = ?",

@@ -80,6 +80,7 @@ class FathomConfig:
     # Credentials
     nvidia_api_key: str = ""
     gemini_api_key: str = ""
+    openalex_api_key: str = ""
 
     # Proxy & Feed Fetching (modeled on smallweb/scripts/lib/fetch-config.js)
     substack_proxy_url: str = DEFAULT_PROXY_URL
@@ -116,6 +117,7 @@ class FathomConfig:
 
         nvidia_key = src.get("NVIDIA_API_KEY", "").strip()
         gemini_key = src.get("GEMINI_API_KEY", "").strip()
+        openalex_key = src.get("OPENALEX_API_KEY", "").strip()
         if not nvidia_key:
             warnings.append("NVIDIA_API_KEY is unset; live NIM calls will be unavailable")
 
@@ -129,6 +131,7 @@ class FathomConfig:
             site_cache_dir=ROOT_DIR / "data" / "site_cache",
             nvidia_api_key=nvidia_key,
             gemini_api_key=gemini_key,
+            openalex_api_key=openalex_key,
             substack_proxy_url=proxy_url,
             feed_concurrency=_parse_int(src.get("FEED_CONCURRENCY"), 8, min_val=1),
             substack_batch_size=_parse_int(src.get("SUBSTACK_BATCH_SIZE"), 3, min_val=1),

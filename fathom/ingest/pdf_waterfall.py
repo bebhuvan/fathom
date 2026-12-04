@@ -39,7 +39,8 @@ from fathom.ingest.urls import extract_arxiv_id, extract_doi, extract_nber_id, n
 from fathom.llm.router import NIMRouter
 from fathom.models import DocumentChunk, PDFResolutionResult
 
-PDF_UA = "Mozilla/5.0 (compatible; FathomAcademicReader/0.2; +https://smallweb.blog; mailto:contact@smallweb.blog)"
+PDF_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+UNPAYWALL_UA = "FathomAcademicReader/0.2 (+https://fathom.bebhuvan.com; mailto:contact@smallweb.blog)"
 UNPAYWALL_EMAIL = "contact@smallweb.blog"
 
 PdfBytesFetcher = Callable[[str, int, int], tuple[int, bytes, str]]
@@ -52,16 +53,17 @@ def _default_pdf_fetcher(url: str, timeout: int, max_bytes: int) -> tuple[int, b
         url,
         headers={
             "User-Agent": PDF_UA,
-            "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.5",
+            "Accept": "application/pdf,application/octet-stream;q=0.9,text/html;q=0.7,*/*;q=0.5",
         },
     )
     try:
         with safe_urlopen(req, timeout=timeout, context=ctx) as resp:
             ct = resp.headers.get("Content-Type", "")
+            final_url = getattr(resp, "url", "") or url
             data = resp.read(max_bytes + 1)
             if len(data) > max_bytes:
                 return 413, b"", "pdf_exceeds_max_bytes"
-            return resp.status, data, ct
+            return resp.status, data, f"{ct}|{final_url}"
     except UnsafeTargetError as exc:
         return 403, b"", f"ssrf_blocked:{exc}"
     except urllib.error.HTTPError as exc:
@@ -76,9 +78,9 @@ def lookup_unpaywall_pdf_urls(doi: str, timeout: int = 10) -> list[str]:
     if not clean_doi or not clean_doi.startswith("10."):
         return []
     url = f"https://api.unpaywall.org/v2/{urllib.parse.quote(clean_doi, safe='/')}?email={UNPAYWALL_EMAIL}"
-    req = urllib.request.Request(url, headers={"User-Agent": PDF_UA, "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": UNPAYWALL_UA, "Accept": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with safe_urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="replace"))
     except Exception:
         return []
@@ -127,14 +129,47 @@ def derive_direct_pdf_candidates(item_url: str, pdf_enclosure_url: str = "", out
     if arxiv_id:
         _push(f"https://arxiv.org/pdf/{arxiv_id}.pdf")
 
-    m_bis = re.match(r"^(https?://www\.bis\.org/(?:publ|review)/[a-z0-9_]+)\.htm$", item_url, re.I)
+    # JMLR diamond-OA papers (`http://jmlr.org/papers/v27/26-1976.html` -> `https://www.jmlr.org/papers/volume27/26-1976/26-1976.pdf`)
+    m_jmlr = re.match(r"^https?://(?:www\.)?jmlr\.org/papers/v(\d+)/([A-Za-z0-9_\-]+)\.html$", item_url.split("?")[0], re.I)
+    if m_jmlr:
+        _push(f"https://www.jmlr.org/papers/volume{m_jmlr.group(1)}/{m_jmlr.group(2)}/{m_jmlr.group(2)}.pdf")
+
+    m_bis = re.match(r"^(https?://www\.bis\.org/(?:publ|review|publications)/[a-z0-9_\-]+?)(?:\.htm)?$", item_url.split("?")[0], re.I)
     if m_bis:
         _push(f"{m_bis.group(1)}.pdf")
 
-    # Federal Reserve FEDS Notes / Working papers (`.../feds/2026/2026012.htm` -> `.pdf`)
-    m_fed = re.match(r"^(https?://www\.federalreserve\.gov/econres/feds/\d{4}/[a-z0-9]+)\.htm$", item_url, re.I)
+    # RePEc NEP working-paper redirector (`https://d.repec.org/n?u=RePEc:...`) + embedded arXiv/NBER handles
+    m_repec_arx = re.search(r"RePEc:arx:papers:(\d{4}\.\d{4,5}(?:v\d+)?)", item_url, re.I)
+    if m_repec_arx:
+        _push(f"https://arxiv.org/pdf/{m_repec_arx.group(1)}.pdf")
+    m_repec_nber = re.search(r"RePEc:nbr:nberwo:(\d{4,6})", item_url, re.I)
+    if m_repec_nber:
+        nid = f"w{m_repec_nber.group(1)}"
+        _push(f"https://www.nber.org/system/files/working_papers/{nid}/{nid}.pdf")
+    if re.match(r"^https?://d\.repec\.org/n\?", item_url, re.I):
+        _push(item_url)
+
+    # Federal Reserve FEDS Notes / Working papers & IFDP (`.../feds/2026/2026012.htm` -> `.pdf`, or slug `.htm` landing probe)
+    m_fed = re.match(r"^(https?://www\.federalreserve\.gov/econres/(?:feds|ifdp)/\d{4}/[a-z0-9]+)\.htm$", item_url, re.I)
     if m_fed:
         _push(f"{m_fed.group(1)}.pdf")
+    elif re.match(r"^https?://www\.federalreserve\.gov/econres/(?:feds|ifdp)/[a-z0-9_\-/]+\.htm$", item_url.split("?")[0], re.I):
+        _push(item_url.split("?")[0])
+
+    # RBI official publication landing pages (`AnnualReportPublications.aspx` / `PublicationsView.aspx` -> `rbidocs.rbi.org.in` PDF)
+    if re.match(r"^https?://(?:www\.)?rbi\.org\.in/scripts/(?:AnnualReportPublications|PublicationsView|BS_ViewBulletin)\.aspx\?", item_url, re.I):
+        _push(item_url)
+
+    # bioRxiv & medRxiv open preprints (`.../content/10.1101/...` or `10.64898/...` -> `.full.pdf`)
+    m_rxiv = re.match(r"^(https?://(?:www\.)?(?:bio|med)rxiv\.org/content/10\.\d{4,9}/[A-Za-z0-9._\-]+?)(?:\.full(?:\.pdf)?)?$", item_url.split("?")[0], re.I)
+    if m_rxiv:
+        _push(f"{m_rxiv.group(1)}.full.pdf")
+
+    # PLOS OA journals (`.../article?id=10.1371/journal...` -> printable PDF)
+    if "journals.plos.org" in item_url.lower() and "id=10.1371/" in item_url.lower():
+        m_plos = re.search(r"(https?://journals\.plos\.org/[^/?#]+)/article\?id=(10\.1371/[^&#\s]+)", item_url, re.I)
+        if m_plos:
+            _push(f"{m_plos.group(1)}/article/file?id={m_plos.group(2)}&type=printable")
 
     item_host = normalize_host(item_url)
     allowed_doc_hosts = {item_host}
@@ -147,6 +182,51 @@ def derive_direct_pdf_candidates(item_url: str, pdf_enclosure_url: str = "", out
                 _push(out_u)
 
     return candidates
+
+
+def extract_landing_page_pdf_urls(landing_url: str, html_bytes: bytes) -> list[str]:
+    """
+    Extract sanctioned open PDF links from an academic/institutional HTML landing page:
+      1. HighWire `<meta name="citation_pdf_url" content="...">`
+      2. Same-institution (or `rbidocs.rbi.org.in`) `<a href="...pdf">` links
+    Never follows unrelated third-party footnote links.
+    """
+    if not html_bytes or is_valid_pdf_bytes(html_bytes):
+        return []
+    head_txt = html_bytes[:350_000].decode("utf-8", errors="replace")
+    found: list[str] = []
+    seen: set[str] = set()
+
+    base_host = normalize_host(landing_url)
+    allowed_hosts = {base_host}
+    if base_host.endswith("rbi.org.in"):
+        allowed_hosts.add("rbidocs.rbi.org.in")
+
+    def _add(raw_u: str, allow_cross_repo: bool = False) -> None:
+        resolved = urllib.parse.urljoin(landing_url, (raw_u or "").strip())
+        if not is_safe_public_http_url(resolved) or resolved in seen or resolved == landing_url:
+            return
+        cand_host = normalize_host(resolved)
+        if not allow_cross_repo:
+            if not cand_host or not any(cand_host == h or cand_host.endswith(f".{h}") for h in allowed_hosts if h):
+                return
+        seen.add(resolved)
+        found.append(resolved)
+
+    for m in re.finditer(
+        r'<meta\b[^>]*name=["\']citation_pdf_url["\'][^>]*content=["\']([^"\']+)["\']'
+        r'|<meta\b[^>]*content=["\']([^"\']+)["\'][^>]*name=["\']citation_pdf_url["\']',
+        head_txt,
+        re.I,
+    ):
+        _add(m.group(1) or m.group(2) or "", allow_cross_repo=True)
+
+    for m in re.finditer(r'href=["\']([^"\'#]+\.pdf(?:\?[^"\'#]*)?)["\']', head_txt, re.I):
+        _add(m.group(1), allow_cross_repo=(base_host == "d.repec.org"))
+        if len(found) >= 4:
+            break
+
+    return found[:4]
 
 
 def has_garbled_encoding(text: str) -> bool:
@@ -249,17 +329,22 @@ def extract_pdf_multimodal(
     ocr_used = 0
     vlm_used = 0
 
-    for pno in range(1, cap_pages + 1):
-        try:
-            txt = subprocess.check_output(
-                ["pdftotext", "-layout", "-f", str(pno), "-l", str(pno), str(pdf_path), "-"],
-                text=True,
-                errors="replace",
-                timeout=12,
-            ).strip()
-        except Exception:
-            txt = ""
+    try:
+        bulk_txt = subprocess.check_output(
+            ["pdftotext", "-layout", "-f", "1", "-l", str(cap_pages), str(pdf_path), "-"],
+            text=True,
+            errors="replace",
+            timeout=25,
+        )
+        raw_pages = bulk_txt.split("\f")[:cap_pages]
+    except Exception:
+        raw_pages = []
 
+    if len(raw_pages) < cap_pages:
+        raw_pages.extend([""] * (cap_pages - len(raw_pages)))
+
+    for pno in range(1, cap_pages + 1):
+        txt = raw_pages[pno - 1].strip()
         method = "pdftotext"
         if (len(txt) < 140 or has_garbled_encoding(txt)) and router is not None and ocr_used < config.max_ocr_pages_per_pdf:
             img = _render_page_jpeg(pdf_path, pno)
@@ -472,8 +557,11 @@ def resolve_and_extract_pdf(
 
     config.pdf_cache_dir.mkdir(parents=True, exist_ok=True)
     last_reason = "no_valid_pdf"
+    idx = 0
 
-    for cand_url, source_tag in tried:
+    while idx < len(tried) and idx < 12:
+        cand_url, source_tag = tried[idx]
+        idx += 1
         file_hash = hashlib.sha256(cand_url.encode("utf-8")).hexdigest()[:20]
         cached_pdf = config.pdf_cache_dir / f"{item_id}_{file_hash}.pdf"
 
@@ -489,9 +577,14 @@ def resolve_and_extract_pdf(
                 if status in (401, 403):
                     last_reason = f"waf_or_auth_{status}"
                 elif status == 200:
+                    eff_landing = meta.split("|", 1)[1] if "|" in str(meta) else cand_url
+                    discovered = extract_landing_page_pdf_urls(eff_landing or cand_url, raw_bytes)
+                    for disc_u in discovered:
+                        if all(disc_u != existing_u for existing_u, _ in tried):
+                            tried.append((disc_u, "landing_citation_pdf"))
                     last_reason = "html_interstitial_not_pdf"
                 else:
-                    last_reason = f"fetch_failed_{meta}"
+                    last_reason = f"fetch_failed_{str(meta).split('|', 1)[0]}"
 
         if pdf_bytes_ok:
             pages, chunks, ocr_n, vlm_n = extract_pdf_multimodal(
@@ -513,3 +606,127 @@ def resolve_and_extract_pdf(
             last_reason = f"pdf_too_sparse_{total_chars}_chars"
 
     return PDFResolutionResult(resolved=False, failure_reason=last_reason)
+
+
+def upgrade_candidate_item_pdf(
+    conn: sqlite3.Connection,
+    item: dict,
+    config: FathomConfig,
+    *,
+    openalex_client: OpenAlexClient | None = None,
+    router: NIMRouter | None = None,
+) -> bool:
+    """
+    Lazily resolve & extract full PDF chunks for a shortlisted `ABSTRACT_ONLY` Tier-1 candidate
+    (`arXiv`, `NBER`, `bioRxiv`, `medRxiv`, `PLOS`, `Fed`, `BIS`, `OpenAlex`, `RePEc`),
+    updating `items`, `document_chunks`, and `item` in-place when verified `%PDF-` succeeds.
+    """
+    if item.get("access_state") != "ABSTRACT_ONLY":
+        return False
+    prev_status = str(item.get("pdf_status") or "")
+    if prev_status.startswith(("waf_or_auth_", "pdf_too_sparse")):
+        return False
+
+    oa = openalex_client or OpenAlexClient()
+    pub_at = str(item.get("published_at") or "")
+    pub_yr = int(pub_at[:4]) if len(pub_at) >= 4 and pub_at[:4].isdigit() else None
+    allow_title_oa = str(item.get("pedigree") or "") in ("WORKING_PAPER", "ACADEMIC_JOURNAL")
+
+    res = resolve_and_extract_pdf(
+        str(item["id"]),
+        str(item.get("title") or ""),
+        str(item.get("url") or ""),
+        config,
+        doi=str(item.get("doi") or ""),
+        published_year=pub_yr,
+        allow_title_oa_search=allow_title_oa,
+        outbound_links=item.get("outbound_links") or [],
+        openalex_client=oa,
+        router=router,
+    )
+    if not res.resolved or not res.chunks:
+        conn.execute(
+            "UPDATE items SET pdf_status = ? WHERE id = ?",
+            (res.failure_reason or "unresolved", str(item["id"])),
+        )
+        conn.commit()
+        item["pdf_status"] = res.failure_reason or "unresolved"
+        return False
+
+    merged_sections = "\n\n".join(c.text for c in res.chunks if c.text)
+    base_txt = str(item.get("clean_text") or "").strip()
+    new_clean = f"{base_txt}\n\n{merged_sections}"[:24000] if base_txt else merged_sections[:24000]
+    new_hash = hashlib.sha256(f"{item.get('title', '')}\n{new_clean[:5000]}\nTrue".encode("utf-8")).hexdigest()
+    words = max(1, len(new_clean.split()))
+    nums = len(re.findall(r"\b\d+(?:\.\d+)?%?", new_clean))
+    num_dens = round(nums / (words / 100.0), 3)
+
+    iid = str(item["id"])
+    conn.execute("DELETE FROM document_chunks WHERE item_id = ?", (iid,))
+    conn.execute("DELETE FROM document_chunks_fts WHERE item_id = ?", (iid,))
+    for ch in res.chunks:
+        conn.execute(
+            """
+            INSERT INTO document_chunks(item_id, chunk_index, section_kind, page_start, page_end, extraction_method, text)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (iid, ch.chunk_index, ch.section_kind, ch.page_start, ch.page_end, ch.extraction_method, ch.text),
+        )
+        conn.execute(
+            """
+            INSERT INTO document_chunks_fts(item_id, chunk_index, section_kind, page_start, text)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (iid, ch.chunk_index, ch.section_kind, ch.page_start or 1, ch.text),
+        )
+
+    conn.execute(
+        """
+        UPDATE items
+        SET clean_text = ?,
+            char_len = ?,
+            numeric_density = ?,
+            content_hash = ?,
+            pdf_url = ?,
+            pdf_local_path = ?,
+            pdf_status = ?,
+            pdf_page_count = ?,
+            access_state = 'OPEN_FULL_PDF',
+            evidence_depth = 'FULL_DOCUMENT',
+            has_paywall = 0,
+            paywall_prob = 0.0,
+            ui_icon = 'pdf-verified'
+        WHERE id = ?
+        """,
+        (
+            new_clean,
+            len(new_clean),
+            num_dens,
+            new_hash,
+            res.pdf_url,
+            res.local_pdf_path,
+            f"ok:{res.resolution_source}",
+            res.page_count,
+            iid,
+        ),
+    )
+    conn.execute("DELETE FROM items_fts WHERE id = ?", (iid,))
+    conn.execute(
+        "INSERT INTO items_fts(id, source_id, title, clean_text) VALUES (?, ?, ?, ?)",
+        (iid, str(item["source_id"]), str(item.get("title") or ""), new_clean),
+    )
+    conn.commit()
+
+    item["clean_text"] = new_clean
+    item["char_len"] = len(new_clean)
+    item["numeric_density"] = num_dens
+    item["content_hash"] = new_hash
+    item["pdf_url"] = res.pdf_url
+    item["pdf_page_count"] = res.page_count
+    item["pdf_status"] = f"ok:{res.resolution_source}"
+    item["access_state"] = "OPEN_FULL_PDF"
+    item["evidence_depth"] = "FULL_DOCUMENT"
+    item["has_paywall"] = False
+    item["paywall_prob"] = 0.0
+    item["ui_icon"] = "pdf-verified"
+    return True

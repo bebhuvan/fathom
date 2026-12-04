@@ -52,15 +52,16 @@ LINK_KIND_LABELS = {
     "SHARED_ACTOR": "Shared actor",
 }
 
-TIE_PROPOSER_SYSTEM = """You propose strictly earned structural links between two Fathom Running Threads based on concrete evidence.
-If the two threads merely share a broad topic or country ("Both mention AI" or "Both mention India") without a specific causal mechanism, physical bottleneck, shared actor, or direct policy spillover in the evidence, return `{"has_tie": false}`!
-If a genuine structural tie exists in the evidence, state it in ONE plain-English sentence (`<= 22 words`, zero hype).
+TIE_PROPOSER_SYSTEM = """You propose strictly earned structural links between two Fathom Ongoing Questions based on concrete evidence.
+If the two questions merely share a broad topic or country ("Both mention AI" or "Both mention India") without a specific causal mechanism, physical bottleneck, shared actor, or direct policy spillover in the evidence, return `{"has_tie": false}`!
+If a genuine structural tie exists in the evidence, state the real-world causal link directly in ONE plain-English sentence (`<= 22 words`, zero hype).
+CRITICAL STYLE RULE: NEVER use internal words like "Thread", "Thread A", "Thread B", "Question A", "drawer", "object", "accession", or "tripwire" — name the actual real-world subjects directly!
 
 Return ONLY valid JSON:
 {
   "has_tie": true,
   "link_kind": "SHARED_MECHANISM|SHARED_BOTTLENECK|POLICY_SPILLOVER|EMPIRICAL_CONTRADICTION|SHARED_ACTOR",
-  "reason_sentence": "One crisp plain-English sentence stating how the two stories concretely touch"
+  "reason_sentence": "One crisp plain-English sentence stating how the two real-world forces concretely touch"
 }"""
 
 TIE_SKEPTIC_SYSTEM = """You are Fathom's Hostile Cross-Family Connection Skeptic.
@@ -79,6 +80,21 @@ Return ONLY valid JSON:
 
 def canonical_thread_pair(slug_1: str, slug_2: str) -> tuple[str, str]:
     return (slug_1, slug_2) if slug_1 < slug_2 else (slug_2, slug_1)
+
+
+def _sanitize_plain_language_reason(reason: str) -> str:
+    """Ensure connection sentences never leak retired pipeline jargon (`thread`, `drawer`, `tripwire`, `object`, `accession`)."""
+    import re as _re
+
+    s = (reason or "").strip()
+    s = _re.sub(r"\bin\s+Thread\s+[AB]\b", "", s, flags=_re.I)
+    s = _re.sub(r"\bThread\s+[AB]\b", "the other question", s, flags=_re.I)
+    s = _re.sub(r"\bBoth\s+threads\b", "Both questions", s, flags=_re.I)
+    s = _re.sub(r"\bthreads\b", "questions", s, flags=_re.I)
+    s = _re.sub(r"\bthread\b", "question", s, flags=_re.I)
+    s = _re.sub(r"\btripwires?\b", "tests", s, flags=_re.I)
+    s = _re.sub(r"\s{2,}", " ", s).strip(" ,;.")
+    return f"{s}." if s and not s.endswith((".", "!", "?")) else s
 
 
 def adjudicate_thread_crossing(
@@ -143,7 +159,7 @@ def adjudicate_thread_crossing(
     link_kind = str(prop.get("link_kind") or "SHARED_MECHANISM").upper()
     if link_kind not in VALID_LINK_KINDS:
         link_kind = "SHARED_MECHANISM"
-    reason_sentence = str(prop["reason_sentence"]).strip()[:220]
+    reason_sentence = _sanitize_plain_language_reason(str(prop["reason_sentence"]).strip()[:220])
 
     # Hostile Skeptic from a DIFFERENT model family!
     skeptic_user = f"{context_blob}\n\nPROPOSED TIE ({link_kind}): {reason_sentence}"
@@ -592,7 +608,7 @@ def build_connections_atlas_payload(conn: sqlite3.Connection) -> dict:
                 "weight": 0,
                 "link_kind": lk,
                 "verb_label": LINK_KIND_LABELS.get(lk, "Structural link"),
-                "reason_sentence": str(rc["reason_sentence"]),
+                "reason_sentence": _sanitize_plain_language_reason(str(rc["reason_sentence"])),
                 "last_crossed_at": str(rc["crossing_date"]),
                 "_item_ids": [],
                 "crossings_history": [],
@@ -607,7 +623,7 @@ def build_connections_atlas_payload(conn: sqlite3.Connection) -> dict:
                 "id": str(rc["id"]),
                 "date": str(rc["crossing_date"]),
                 "link_kind": str(rc["link_kind"]),
-                "reason_sentence": str(rc["reason_sentence"]),
+                "reason_sentence": _sanitize_plain_language_reason(str(rc["reason_sentence"])),
             }
         )
 

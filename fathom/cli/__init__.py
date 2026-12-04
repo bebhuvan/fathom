@@ -304,7 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ing.add_argument("--no-openalex", action="store_true")
     p_ing.add_argument("--no-radar", action="store_true", help="Skip Bluesky/Mastodon link-radar feeds")
     p_ing.add_argument("--no-pdfs", action="store_true")
-    p_ing.add_argument("--max-pdfs", type=int, default=12)
+    p_ing.add_argument("--max-pdfs", type=int, default=120)
 
     p_enr = sub.add_parser("enrich", help="Seed Field Guides/Running Threads & refresh OWID/World Bank series")
     p_enr.add_argument("--force", action="store_true")
@@ -314,16 +314,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cmp = sub.add_parser("compose", help="Compile Glossed-Leaf edition, update Threads/Tripwires/Crossings, & render site")
     p_cmp.add_argument("--max-packets", type=int, default=7)
-    p_cmp.add_argument("--max-papers", type=int, default=8)
+    p_cmp.add_argument("--max-papers", type=int, default=12)
     p_cmp.add_argument("--max-indies", type=int, default=8)
     p_cmp.add_argument("--max-stream", type=int, default=26)
     p_cmp.add_argument("--skip-open-data", action="store_true")
 
     p_day = sub.add_parser("run-daily", help="Run full daily pipeline (ingest -> verify -> enrich -> compose -> render)")
     p_day.add_argument("--sources", default="")
-    p_day.add_argument("--max-pdfs", type=int, default=20)
+    p_day.add_argument("--max-pdfs", type=int, default=120)
     p_day.add_argument("--max-packets", type=int, default=7)
-    p_day.add_argument("--max-papers", type=int, default=8)
+    p_day.add_argument("--max-papers", type=int, default=12)
     p_day.add_argument("--max-indies", type=int, default=8)
     p_day.add_argument("--max-stream", type=int, default=26)
     p_day.add_argument("--min-healthy", type=int, default=20)

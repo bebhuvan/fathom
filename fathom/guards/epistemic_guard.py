@@ -186,7 +186,19 @@ def audit_draft_epistemics(
 
         if len(quote) > max_chars:
             violations.append(f"quote_exceeds_cap_on_[{idx}]:{len(quote)}>{max_chars}")
-            quote = quote[: max_chars - 1].rsplit(" ", 1)[0]
+            # Prefer trimming at a complete sentence boundary before falling back to word boundary without dangling conjunctions
+            prefix = quote[:max_chars]
+            sent_matches = list(re.finditer(r"[.!?](?:\s|$)", prefix))
+            if sent_matches and sent_matches[-1].end() >= 42:
+                quote = prefix[: sent_matches[-1].end()].strip()
+            else:
+                trimmed = quote[: max_chars - 1].rsplit(" ", 1)[0].rstrip(",;:")
+                quote = re.sub(
+                    r"\s+\b(?:and|or|but|of|to|in|for|with|by|from|as|at|on|the|a|an|that|which|who)\s*$",
+                    "",
+                    trimmed,
+                    flags=re.I,
+                ).strip()
 
         norm_q = normalize_for_grounding(quote)
         norm_src = normalize_for_grounding(full_haystack)

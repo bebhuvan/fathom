@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T02:47:55Z",
+  "updated_at": "2026-12-04T09:18:37Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -62,11 +62,11 @@
     {
       "guide_slug": "ai-and-power",
       "title": "AI, Compute & State Power",
-      "subtitle": "Export controls, hyperscaler capex, model unit economics, and whether intelligence shows up in GDP.",
+      "subtitle": "Export controls, hyperscaler capex, model unit economics, and how autonomous software reshapes work.",
       "domain_code": "AI",
       "catalogue_class": "AI",
       "palette_family": "lilac",
-      "thread_count": 3
+      "thread_count": 4
     },
     {
       "guide_slug": "critical-minerals",
@@ -79,12 +79,12 @@
     },
     {
       "guide_slug": "grid-and-green-transition",
-      "title": "The Grid & Industrial Transition",
-      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and carbon border taxes.",
+      "title": "The Grid, Climate & Industrial Transition",
+      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and warming anomalies.",
       "domain_code": "EN",
       "catalogue_class": "EN",
       "palette_family": "lime",
-      "thread_count": 2
+      "thread_count": 3
     },
     {
       "guide_slug": "chokepoints",
@@ -96,13 +96,31 @@
       "thread_count": 2
     },
     {
-      "guide_slug": "india-in-the-world",
-      "title": "India in the World Economy",
-      "subtitle": "Structural poverty reduction, manufacturing value-add, the RBI's trilemma balancing act, and state capacity.",
+      "guide_slug": "global-macro-and-debt",
+      "title": "Sovereign Debt, Credit & Growth",
+      "subtitle": "Post-war debt ratios, leveraged bond buyers, central-bank balance sheets, and how credit cycles shape innovation.",
       "domain_code": "EC",
       "catalogue_class": "EC",
       "palette_family": "mint",
-      "thread_count": 3
+      "thread_count": 2
+    },
+    {
+      "guide_slug": "india-in-the-world",
+      "title": "India in the World Economy",
+      "subtitle": "Structural poverty reduction, manufacturing value-add, household capital markets, and the RBI's trilemma.",
+      "domain_code": "EC",
+      "catalogue_class": "EC",
+      "palette_family": "mint",
+      "thread_count": 4
+    },
+    {
+      "guide_slug": "institutions-and-state-capacity",
+      "title": "Institutions, Law & State Capacity",
+      "subtitle": "Permitting vetoes, procurement reform, courts, bureaucratic incentives, and historical lessons in governance.",
+      "domain_code": "HI",
+      "catalogue_class": "HI",
+      "palette_family": "apricot",
+      "thread_count": 1
     },
     {
       "guide_slug": "science-and-biotech",
@@ -112,9 +130,54 @@
       "catalogue_class": "SC",
       "palette_family": "gold",
       "thread_count": 2
+    },
+    {
+      "guide_slug": "society-and-demography",
+      "title": "Demography, Longevity & Human Capital",
+      "subtitle": "Falling fertility, lengthening lifespans, retirement finance, migration, and educational mobility.",
+      "domain_code": "SO",
+      "catalogue_class": "SO",
+      "palette_family": "apricot",
+      "thread_count": 1
     }
   ],
   "domain_bridges": [
+    {
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "india-in-the-world",
+      "class_a": "EN",
+      "class_b": "EC",
+      "verified_crossings": 1,
+      "latest_reason": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "global-macro-and-debt",
+      "class_a": "AI",
+      "class_b": "EC",
+      "verified_crossings": 1,
+      "latest_reason": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "institutions-and-state-capacity",
+      "class_a": "EN",
+      "class_b": "HI",
+      "verified_crossings": 1,
+      "latest_reason": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "india-in-the-world",
+      "guide_b": "society-and-demography",
+      "class_a": "EC",
+      "class_b": "SO",
+      "verified_crossings": 1,
+      "latest_reason": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth.",
+      "link_kind": "SHARED_MECHANISM"
+    },
     {
       "guide_a": "ai-and-power",
       "guide_b": "science-and-biotech",
@@ -126,6 +189,26 @@
     }
   ],
   "nodes": [
+    {
+      "slug": "ai-agents-and-labor-sorting",
+      "guide_slug": "ai-and-power",
+      "guide_title": "AI, Compute & State Power",
+      "domain_code": "AI",
+      "domain_slug": "ai-computing",
+      "domain_name": "AI & Computing",
+      "palette_family": "lilac",
+      "region_lens": "global",
+      "catalogue_class": "AI",
+      "catalogue_class_name": "AI & Computing",
+      "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+      "story_so_far": "",
+      "status": "OPEN",
+      "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
+    },
     {
       "slug": "economics-of-foundation-models",
       "guide_slug": "ai-and-power",
@@ -142,7 +225,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -158,13 +241,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -202,14 +285,14 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
     {
       "slug": "cheap-panels-slow-grids",
       "guide_slug": "grid-and-green-transition",
-      "guide_title": "The Grid & Industrial Transition",
+      "guide_title": "The Grid, Climate & Industrial Transition",
       "domain_code": "EN",
       "domain_slug": "energy-minerals",
       "domain_name": "Energy, Grid & Minerals",
@@ -229,7 +312,7 @@
     {
       "slug": "datacenter-power-and-grid-allocation",
       "guide_slug": "grid-and-green-transition",
-      "guide_title": "The Grid & Industrial Transition",
+      "guide_title": "The Grid, Climate & Industrial Transition",
       "domain_code": "EN",
       "domain_slug": "energy-minerals",
       "domain_name": "Energy, Grid & Minerals",
@@ -241,6 +324,26 @@
       "story_so_far": "",
       "status": "OPEN",
       "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
+    },
+    {
+      "slug": "emissions-plateau-vs-warming-acceleration",
+      "guide_slug": "grid-and-green-transition",
+      "guide_title": "The Grid, Climate & Industrial Transition",
+      "domain_code": "EN",
+      "domain_slug": "energy-minerals",
+      "domain_name": "Energy, Grid & Minerals",
+      "palette_family": "lime",
+      "region_lens": "global",
+      "catalogue_class": "EN",
+      "catalogue_class_name": "Energy, Grid & Minerals",
+      "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
+      "story_so_far": "Global emissions are plateauing as clean tech spreads, yet regional heat extremes and ocean anomalies are accelerating. Climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels.",
+      "status": "OPEN",
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -282,9 +385,49 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 1
+    },
+    {
+      "slug": "credit-cycles-and-frontier-innovation",
+      "guide_slug": "global-macro-and-debt",
+      "guide_title": "Sovereign Debt, Credit & Growth",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "palette_family": "mint",
+      "region_lens": "global",
+      "catalogue_class": "EC",
+      "catalogue_class_name": "Macro & Markets",
+      "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
+      "story_so_far": "",
+      "status": "OPEN",
+      "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
+    },
+    {
+      "slug": "sovereign-debt-and-bond-vigilantes",
+      "guide_slug": "global-macro-and-debt",
+      "guide_title": "Sovereign Debt, Credit & Growth",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "palette_family": "mint",
+      "region_lens": "global",
+      "catalogue_class": "EC",
+      "catalogue_class_name": "Macro & Markets",
+      "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?",
+      "story_so_far": "",
+      "status": "OPEN",
+      "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 2,
+      "tripwire_alert": false,
+      "weight": 2
     },
     {
       "slug": "india-electronics-value-add",
@@ -301,6 +444,26 @@
       "story_so_far": "",
       "status": "OPEN",
       "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
+    },
+    {
+      "slug": "india-household-savings-and-market-depth",
+      "guide_slug": "india-in-the-world",
+      "guide_title": "India in the World Economy",
+      "domain_code": "EC",
+      "domain_slug": "macro-markets",
+      "domain_name": "Macro & Markets",
+      "palette_family": "mint",
+      "region_lens": "india",
+      "catalogue_class": "EC",
+      "catalogue_class_name": "Macro & Markets",
+      "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?",
+      "story_so_far": "India's household savings are moving into equities and derivatives while external flows swing. In government bonds, Primary Dealers' primary-market subscriptions fell from 65% to 54% before rising to 58% in H1 FY26-27, yet they still drive roughly 60% of secondary turnover in dated Central Government securities. The question is whether this dealer backbone can hold market depth if household and foreign flows keep shifting.",
+      "status": "OPEN",
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -347,6 +510,26 @@
       "weight": 1
     },
     {
+      "slug": "permitting-and-state-delivery",
+      "guide_slug": "institutions-and-state-capacity",
+      "guide_title": "Institutions, Law & State Capacity",
+      "domain_code": "HI",
+      "domain_slug": "history-institutions",
+      "domain_name": "History, Law & Institutions",
+      "palette_family": "apricot",
+      "region_lens": "global",
+      "catalogue_class": "HI",
+      "catalogue_class_name": "History, Law & Institutions",
+      "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+      "story_so_far": "",
+      "status": "OPEN",
+      "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
+    },
+    {
       "slug": "ai-formal-math-and-scientific-discovery",
       "guide_slug": "science-and-biotech",
       "guide_title": "Science, Math & Bio Inflections",
@@ -358,11 +541,11 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-      "story_so_far": "An AI-assisted Lean proof of the Riemann Hypothesis has been machine-verified, proving automated theorem proving can resolve landmark math problems. Yudkowsky warns these methods generalize beyond math into recursive AI improvement, raising extinction-level risk concerns.",
+      "story_so_far": "",
       "status": "OPEN",
-      "knot_count": 1,
+      "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
       "weight": 2
     },
@@ -385,9 +568,109 @@
       "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
+    },
+    {
+      "slug": "longevity-fertility-and-retirement",
+      "guide_slug": "society-and-demography",
+      "guide_title": "Demography, Longevity & Human Capital",
+      "domain_code": "SO",
+      "domain_slug": "society-demography",
+      "domain_name": "Society & Demography",
+      "palette_family": "apricot",
+      "region_lens": "global",
+      "catalogue_class": "SO",
+      "catalogue_class_name": "Society & Demography",
+      "question": "As fertility falls below replacement and lifespans lengthen, how must retirement finance, migration, and labor markets adapt?",
+      "story_so_far": "",
+      "status": "OPEN",
+      "knot_count": 0,
+      "corroborating_count": 0,
+      "stream_count": 0,
+      "tripwire_alert": false,
+      "weight": 1
     }
   ],
   "edges": [
+    {
+      "thread_a": "cheap-panels-slow-grids",
+      "thread_b": "permitting-and-state-delivery",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "institutions-and-state-capacity",
+      "domain_a": "EN",
+      "domain_b": "HI",
+      "class_a": "EN",
+      "class_b": "HI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks.",
+      "last_crossed_at": "2026-12-04",
+      "crossings_history": [
+        {
+          "id": "135c2d7b328d4f4e",
+          "date": "2026-12-04",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "1a3a5bc1a6dade60",
+          "title": "It\u2019s now or never for permitting reform in Congress",
+          "url": "https://www.noahpinion.blog/p/its-now-or-never-for-permitting-reform",
+          "source_name": "Noahpinion",
+          "published_at": "2026-11-28T17:17:22Z",
+          "catalogue_class": "HI",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "emissions-plateau-vs-warming-acceleration",
+      "thread_b": "india-structural-growth-and-jobs",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "india-in-the-world",
+      "domain_a": "EN",
+      "domain_b": "EC",
+      "class_a": "EN",
+      "class_b": "EC",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau.",
+      "last_crossed_at": "2026-12-04",
+      "crossings_history": [
+        {
+          "id": "8a15118898e1025d",
+          "date": "2026-12-04",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "35951b0ec245de89",
+          "title": "Permanent Emergency",
+          "url": "https://phenomenalworld.org/analysis/permanent-emergency/",
+          "source_name": "Phenomenal World (Jain Family Institute)",
+          "published_at": "2026-12-01T01:07:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
     {
       "thread_a": "export-controls-vs-open-weight-diffusion",
       "thread_b": "programmable-biotech-and-clinical-translation",
@@ -419,10 +702,90 @@
           "url": "https://www.statnews.com/2026/11/25/us-china-biotech-race-policy-data/?utm_campaign=rss",
           "source_name": "STAT (Biotech, Pharma & Medicine)",
           "published_at": "2026-11-25T09:30:00Z",
-          "catalogue_class": "SC",
+          "catalogue_class": "VA",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "india-structural-growth-and-jobs",
+      "thread_b": "longevity-fertility-and-retirement",
+      "guide_a": "india-in-the-world",
+      "guide_b": "society-and-demography",
+      "domain_a": "EC",
+      "domain_b": "SO",
+      "class_a": "EC",
+      "class_b": "SO",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth.",
+      "last_crossed_at": "2026-12-04",
+      "crossings_history": [
+        {
+          "id": "8cf81d7ab48b3efb",
+          "date": "2026-12-04",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "19718ba02fb37fc9",
+          "title": "A twenty-year storm",
+          "url": "https://www.dataforindia.com/the-big-shift/a-twenty-year-storm/",
+          "source_name": "Data For India",
+          "published_at": "2026-11-25T02:30:17Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "sovereign-debt-and-bond-vigilantes",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
+      "guide_a": "global-macro-and-debt",
+      "guide_b": "ai-and-power",
+      "domain_a": "EC",
+      "domain_b": "AI",
+      "class_a": "EC",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle.",
+      "last_crossed_at": "2026-12-04",
+      "crossings_history": [
+        {
+          "id": "8ec252b8bcaafe51",
+          "date": "2026-12-04",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "aed5bae55dc7582f",
+          "title": "EU economic outlook: Weathering the shock but eroding fiscal buffers",
+          "url": "https://cepr.org/voxeu/columns/eu-economic-outlook-weathering-shock-eroding-fiscal-buffers",
+          "source_name": "CEPR / VoxEU",
+          "published_at": "2026-11-25T00:00:00Z",
+          "catalogue_class": "EC",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -431,64 +794,367 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EN\u00b7003\u00b7S18",
+      "accession_id": "AI\u00b7003\u00b7S02",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "china-asia",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "critical-minerals",
-        "chokepoints"
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC",
+        "HI"
       ],
-      "headline": "Cross-border ownership lowers refiners' effective ore costs and softens competition in the lithium supply chain, mine and refinery data shows",
-      "url": "https://d.repec.org/n?u=RePEc:arx:papers:2611.08430&r=&r=int",
-      "source_name": "RePEc International Trade (NEP-INT)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "midstream-refining-concentration",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7003\u00b7S25",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
       "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC",
+        "HI"
       ],
-      "headline": "A 17% US tariff on Indian garments may still leave exporters disadvantaged against suppliers from over 52 economies, GTRI report warns",
-      "url": "https://www.thecore.in/business/the-17-us-tariff-deal-may-leave-indian-garments-costlier-875126",
-      "source_name": "The Core (Govindraj Ethiraj)",
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world",
+        "science-and-biotech"
+      ],
+      "headline": "ThePrint warns Indians to ask three questions before trusting AI models for education, healthcare, and legal guidance",
+      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
+      "source_name": "The Daily Brief by Zerodha",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7003\u00b7S08",
+      "accession_id": "AI\u00b7003\u00b7S27",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC",
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC",
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world",
+        "science-and-biotech"
+      ],
+      "headline": "All Living Things Environmental Film Festival runs December 3 to 13 across 41 locations in India",
+      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
+      "source_name": "The Daily Brief by Zerodha",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S37",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC",
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC",
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world",
+        "science-and-biotech"
+      ],
+      "headline": "Flipkart's IPO remains delayed as Walmart's stake and strategic plans hold the key to its public listing",
+      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
+      "source_name": "The Daily Brief by Zerodha",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7003\u00b7S43",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "Tata Steel proposes acquisition of APL Apollo amid unhappy relatives, while AI models confidently lie on education, healthcare, and legal guidance",
+      "url": "https://finshots.in/markets/unhappy-relatives-at-the-tata-steel-apl-apollo-wedding/",
+      "source_name": "Finshots",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7003\u00b7S42",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "Anthropic mathematician Levent Alp\u00f6ge and AI model Claude posted a four-page proof of the Riemann hypothesis on November 20, 2026",
+      "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
+      "source_name": "What's New (Terence Tao)",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7003\u00b7S35",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
+      "secondary_domains": [
+        "SC"
+      ],
       "region_lens": "global",
       "primary_class": "EN",
-      "secondary_classes": [],
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [],
+      "headline": "Study finds causal effect of ocean temperature variations on fishing revenue using 2.5 million observations from European vessels between 2013 and 2022",
+      "url": "https://www.nber.org/system/files/working_papers/w35994/w35994.pdf",
+      "source_name": "RePEc Environmental & Resource Economics (NEP-ENV)",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S10",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "US AI slowdown would not necessarily slow Chinese labs, which may keep advancing at roughly the same speed regardless of US regulation",
+      "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+      "source_name": "ChinaTalk (Jordan Schneider)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S36",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "ThePrint, Aeon, and Nautilus publish essays on AI reliability, the history of coding, and early nut exposure preventing food allergies",
+      "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
+      "source_name": "ThePrint Opinion",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7003\u00b7S09",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI",
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI",
+        "SC"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "The seventh edition of the All Living Things Environmental Film Festival runs December 3 to 13 across 41 locations in India",
+      "url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
+      "source_name": "ThePrint Opinion",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S07",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [],
+      "headline": "Light mixture-of-experts model predicts sepsis within the first 30 minutes in low-resource environments without lab panels",
+      "url": "https://arxiv.org/pdf/2612.02472.pdf",
+      "source_name": "arXiv AI, Computation & Machine Learning",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7003\u00b7S32",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "EC"
+      ],
       "themes": [
         "critical-minerals",
         "chokepoints",
         "grid-and-green-transition"
       ],
-      "headline": "Pattern recognition of 157,608 annual bilateral trade flows (2017-2025) across 17 HS codes reveals tightly coupled battery-material trade networks, arXiv study finds",
-      "url": "https://arxiv.org/abs/2612.02530",
+      "headline": "Pattern recognition of 157,608 annual bilateral trade flows (2017-2025) across 17 HS codes maps battery material dynamics in lithium, cobalt, nickel, graphite, manganese, and finished lithium-ion accumulators",
+      "url": "https://arxiv.org/pdf/2612.02530.pdf",
       "source_name": "arXiv Economics & Quantitative Finance",
       "provenance_glyph": "\u25b2",
-      "thread_slug": "tariff-rerouting-vs-real-relocation",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7003\u00b7S38",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "HI"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "GTA VI soundtrack debuted at No. 1 on Billboard 200 with 1.65 lakh equivalent album units",
+      "url": "https://filtercoffee.substack.com/p/is-the-map-of-india-changing",
+      "source_name": "Filter Coffee",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7003\u00b7S26",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Terence Tao releases four new interviews and talks spanning November 9 to November 15, 2026",
+      "url": "https://terrytao.wordpress.com/2026/12/02/even-more-of-my-interviews-and-talks/",
+      "source_name": "What's New (Terence Tao)",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "VA\u00b7003\u00b7S01",
+      "kind": "stream",
+      "domain_code": "VA",
+      "domain_name": "Varia",
+      "secondary_domains": [
+        "EC",
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "VA",
+      "secondary_classes": [
+        "EC",
+        "AI"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "The internet killed original fiction, according to Works in Progress Issue 27",
+      "url": "https://www.worksinprogress.news/p/why-is-pop-culture-dying",
+      "source_name": "Works in Progress",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7003\u00b7S06",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Dengue transmission in Brazil varies unevenly across municipalities between 2010-2016 and 2017-2022 due to socio-ecological factors",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.11.30.26369295v1.full.pdf",
+      "source_name": "medRxiv Epidemiology & Public Health",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],

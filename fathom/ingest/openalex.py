@@ -12,13 +12,20 @@ Solves three hard problems without scraping bot-gated websites:
 from __future__ import annotations
 
 import json
+import os
+import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable
 
+from fathom.ingest.net_guard import safe_urlopen
+
 OPENALEX_BASE = "https://api.openalex.org"
-POLITE_UA = "FathomResearch/0.1 (https://smallweb.blog; mailto:contact@smallweb.blog)"
+CROSSREF_BASE = "https://api.crossref.org"
+POLITE_UA = "FathomResearch/0.2 (+https://fathom.bebhuvan.com; mailto:contact@smallweb.blog)"
+POLITE_MAILTO = "contact@smallweb.blog"
 
 
 @dataclass
@@ -113,9 +120,83 @@ JsonGetFn = Callable[[str, int], dict]
 
 
 def _default_json_get(url: str, timeout: int = 15) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": POLITE_UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
+    sep = "&" if "?" in url else "?"
+    eff_url = f"{url}{sep}mailto={urllib.parse.quote(POLITE_MAILTO)}" if "mailto=" not in url else url
+    headers = {"User-Agent": POLITE_UA, "Accept": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    req = urllib.request.Request(eff_url, headers=headers)
+    with safe_urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def _fetch_crossref_issn_fallback(issn: str, per_page: int = 8) -> list[OpenAlexWork]:
+    """Sanctioned Crossref REST API fallback when OpenAlex's unauthenticated daily IP budget returns HTTP 429."""
+    url = (
+        f"{CROSSREF_BASE}/journals/{urllib.parse.quote(issn)}/works?"
+        f"{urllib.parse.urlencode({'sort': 'published', 'order': 'desc', 'rows': str(per_page), 'mailto': POLITE_MAILTO})}"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": POLITE_UA, "Accept": "application/json"})
+    with safe_urlopen(req, timeout=15) as resp:
+        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+
+    works: list[OpenAlexWork] = []
+    for item in (payload.get("message") or {}).get("items") or []:
+        titles = item.get("title") or []
+        title = str(titles[0] if titles else "").strip()
+        doi = str(item.get("DOI") or "").strip().lower()
+        if not title or not doi or title.lower() in ("front matter", "back matter", "issue information"):
+            continue
+        raw_abs = str(item.get("abstract") or "")
+        clean_abs = re.sub(r"<[^>]+>", " ", raw_abs)
+        clean_abs = re.sub(r"\s+", " ", clean_abs).strip()
+
+        date_parts = (
+            ((item.get("published-online") or {}).get("date-parts") or [[]])[0]
+            or ((item.get("published-print") or {}).get("date-parts") or [[]])[0]
+            or ((item.get("issued") or {}).get("date-parts") or [[]])[0]
+        )
+        if len(date_parts) >= 3:
+            pub_date = f"{int(date_parts[0]):04d}-{int(date_parts[1]):02d}-{int(date_parts[2]):02d}"
+        elif len(date_parts) == 2:
+            pub_date = f"{int(date_parts[0]):04d}-{int(date_parts[1]):02d}-01"
+        elif len(date_parts) == 1:
+            pub_date = f"{int(date_parts[0]):04d}-01-01"
+        else:
+            pub_date = ""
+
+        authors = []
+        for a in (item.get("author") or [])[:6]:
+            nm = f"{a.get('given', '')} {a.get('family', '')}".strip()
+            if nm:
+                authors.append(nm)
+
+        pdf_urls = []
+        for lnk in item.get("link") or []:
+            ct = str(lnk.get("content-type") or "").lower()
+            lu = str(lnk.get("URL") or "").strip()
+            if lu.startswith(("http://", "https://")) and ("pdf" in ct or lu.lower().endswith(".pdf")):
+                pdf_urls.append(lu)
+
+        containers = item.get("container-title") or []
+        venue = str(containers[0] if containers else "")
+        works.append(
+            OpenAlexWork(
+                work_id=f"cr:{doi}",
+                title=title,
+                doi=doi,
+                landing_url=f"https://doi.org/{doi}",
+                published_date=pub_date,
+                venue_name=venue,
+                authors=authors,
+                abstract_text=clean_abs,
+                is_oa=bool(pdf_urls),
+                candidate_pdf_urls=pdf_urls,
+                referenced_work_ids=[],
+            )
+        )
+    return works
 
 
 class OpenAlexClient:
@@ -130,7 +211,14 @@ class OpenAlexClient:
                 "per-page": str(per_page),
             }
         )
-        data = self.json_get(f"{OPENALEX_BASE}/works?{params}", 18)
+        try:
+            data = self.json_get(f"{OPENALEX_BASE}/works?{params}", 18)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and self.json_get is _default_json_get:
+                m_issn = re.search(r"issn:([0-9]{4}-[0-9]{3}[0-9Xx])", filter_expr)
+                if m_issn:
+                    return _fetch_crossref_issn_fallback(m_issn.group(1), per_page=per_page)
+            raise
         out = []
         for raw in data.get("results") or []:
             w = parse_openalex_work(raw)
@@ -156,6 +244,13 @@ class OpenAlexClient:
                 }
                 import re as _re
                 clean_head = _re.split(r"\s+--\s+by\s+", title, maxsplit=1, flags=_re.I)[0]
+                clean_head = _re.sub(
+                    r"^\s*(?:FEDS|IFDP|NBER|BIS|IMF|CEPR|ECB)\s+(?:Working\s+)?(?:Paper|Note|Discussion\s+Paper)s?\s*(?:No\.?\s*\d+\s*)?:\s*",
+                    "",
+                    clean_head,
+                    flags=_re.I,
+                )
+                clean_head = _re.sub(r"\s*\((?:Revised|Updated|Draft|Preliminary)\)\s*$", "", clean_head, flags=_re.I).strip()
                 t_words = {w for w in _re.findall(r"[a-z0-9]{4,}", clean_head.lower()) if w not in stop}
                 if len(t_words) < 3:
                     return None

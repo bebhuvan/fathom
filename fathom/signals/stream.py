@@ -34,27 +34,41 @@ from fathom.llm.decisions import DecisionJudge, ItemDecisionScore
 from fathom.llm.registry import EMBED_PRIMARY_MODEL
 from fathom.llm.router import NIMRouter, cosine_similarity, parse_json_object
 from fathom.memory.threads import score_threads_for_packet
-from fathom.signals.packets import load_factual_pool
+from fathom.signals.packets import (
+    CROSSPOST_TITLE_RE,
+    _load_prior_published_exclusions,
+    _source_family_key,
+    _title_token_jaccard,
+    load_factual_pool,
+)
 
 META_SLOP_RE = re.compile(
-    r"\b(?:this\s+(?:article|post|paper|essay|piece|report|speech)|"
+    r"\b(?:(?:this|the)\s+(?:article|post|paper|essay|piece|report|speech|study|work)\s+"
+    r"(?:discusses|explores|examines|addresses|integrates|investigates|analyzes|looks\s+at)|"
     r"the\s+author(?:s)?\s+(?:discuss|explore|examine|argue|look\s+at)|"
     r"discusses\s+how|explores\s+how|examines\s+how|delves\s+into|highlights\s+the\s+importance|"
-    r"sheds\s+light\s+on|provides\s+an\s+overview)\b",
+    r"sheds\s+light\s+on|provides\s+an\s+overview|discuss\s+market\s+pressures\s+on\s+the)\b",
+    re.I,
+)
+
+STREAM_PROCEDURAL_SKIP_RE = re.compile(
+    r"\b(?:underwriting\s+auctions?|variable\s+rate\s+(?:repo|reverse\s+repo)|liquidity\s+adjustment\s+facility|"
+    r"certificates?\s+of\s+authorisation|call,\s*notice\s+and\s+term\s+money\s+markets|"
+    r"auction\s+for\s+sale\s+of\s+government\s+securities|corrigendum|tender\s+notice)\b",
     re.I,
 )
 
 STREAM_DELTA_SYSTEM = """You write Techmeme-sharp, zero-fluff 1-line factual wire headlines for Fathom's Stream.
-For each cluster key `"1"`, `"2"`, ..., write ONE standalone active-voice sentence (`11 to 22 words`):
+For each cluster ID key (e.g. `"stm-a1b2c3d4e5f6"`), write ONE standalone active-voice sentence (`11 to 22 words`) summarizing THAT EXACT cluster:
 - State WHAT concretely happened, was found, or was measured — lead with the hard number, policy change, or empirical finding.
 - For speeches or remarks, report the concrete statistic, rule, or policy stance inside the excerpt (e.g., "MSMEs generate 31% of Indian GDP and nearly half of exports, RBI Governor Malhotra notes"), NEVER "Speaker X addressed/discussed Topic Y at Conference Z".
-- NEVER use meta-language ("This paper examines...", "Author discusses...", "explores", "highlights", "delves").
-- Respect provenance: never invent numbers not present in the snippet.
+- NEVER use meta-language ("This paper examines...", "The study integrates...", "Author discusses...", "explores", "highlights", "delves").
+- Copy the exact cluster ID key from the input; NEVER renumber or shift keys, and never invent numbers absent from that cluster's snippet.
 
-Return ONLY valid JSON mapping each key to its 1-line string:
+Return ONLY valid JSON mapping each exact `stm-...` cluster ID to its 1-line string:
 {
-  "1": "NBER survey finds annuity-regret nudges lift annuitization advice 16.9 pp solely among longevity underestimators",
-  "2": "Maharashtra mandates digital-rupee disbursements for tribal welfare aid starting April 2027 despite weak retail CBDC uptake"
+  "stm-1111aaaa2222": "NBER survey finds annuity-regret nudges lift annuitization advice 16.9 pp solely among longevity underestimators",
+  "stm-3333bbbb4444": "Maharashtra mandates digital-rupee disbursements for tribal welfare aid starting April 2027 despite weak retail CBDC uptake"
 }"""
 
 
@@ -159,7 +173,8 @@ def build_and_export_stream_wire(
     Excludes items already serving as lead anchors in `soundings` unless part of a multi-source converged cluster,
     and maps any link to its Edition Accession ID if featured in today's Edition.
     """
-    _, all_factual, radar_items = load_factual_pool(conn, config, now_ts=now_ts)
+    _, prior_item_ids, _ = _load_prior_published_exclusions(conn, config, current_edition_slug=edition_slug)
+    _, all_factual, radar_items = load_factual_pool(conn, config, now_ts=now_ts, router=router)
     ref_now = now_ts or int(time.time())
     stream_window_sec = max(10, config.soundings_max_age_days) * 86400
 
@@ -174,14 +189,40 @@ def build_and_export_stream_wire(
             if src.get("item_id") and acc:
                 edition_item_to_acc[str(src["item_id"])] = acc
 
-    candidates = [
-        dict(it)
-        for it in all_factual
-        if it["published_ts"] > 0
-        and (ref_now - int(it["published_ts"])) <= stream_window_sec
-        and it["access_state"] != "STUB_OR_NOISE"
-        and it["char_len"] >= 320
-    ][:180]
+    # Build a tier- and network-balanced candidate pool so high-volume preprint feeds never drown out indie voices!
+    by_src_stream: dict[str, list[dict]] = defaultdict(list)
+    for it in all_factual:
+        if (
+            it["published_ts"] > 0
+            and (ref_now - int(it["published_ts"])) <= stream_window_sec
+            and it["access_state"] != "STUB_OR_NOISE"
+            and (it["char_len"] >= 320 or (it["has_paywall"] and it["char_len"] >= 90))
+            and it["id"] not in prior_item_ids
+            and not CROSSPOST_TITLE_RE.search(it["title"])
+            and not STREAM_PROCEDURAL_SKIP_RE.search(it["title"])
+        ):
+            by_src_stream[it["source_id"]].append(dict(it))
+
+    trimmed_stream: list[dict] = []
+    for _, s_items in by_src_stream.items():
+        trimmed_stream.extend(s_items[:2])
+    trimmed_stream.sort(key=lambda x: (int(x["published_ts"]), int(x["char_len"])), reverse=True)
+
+    candidates: list[dict] = []
+    cand_fam_counts: dict[str, int] = defaultdict(int)
+    cand_tier_counts: dict[int, int] = defaultdict(int)
+    for it in trimmed_stream:
+        if len(candidates) >= 220:
+            break
+        fam = _source_family_key(it["source_id"])
+        fam_cap = 8 if fam in ("repec-nep", "arxiv", "rbi", "fed", "economist") else 2
+        if cand_fam_counts[fam] >= fam_cap:
+            continue
+        if cand_tier_counts[int(it["tier"])] >= 80:
+            continue
+        cand_fam_counts[fam] += 1
+        cand_tier_counts[int(it["tier"])] += 1
+        candidates.append(it)
 
     judge = DecisionJudge(conn, router=router)
     scores: dict[str, ItemDecisionScore] = judge.score_pool(candidates, max_live_calls=35)
@@ -190,7 +231,7 @@ def build_and_export_stream_wire(
     vetted: list[dict] = []
     for it in candidates:
         sc = scores[it["id"]]
-        if sc.is_promo_or_roundup_prob >= 0.55 or sc.information_gain < 1.20:
+        if sc.is_promo_or_roundup_prob >= 0.50 or sc.information_gain < 1.22:
             continue
         it["_info_gain"] = sc.information_gain
         it["_half_life"] = sc.half_life
@@ -225,20 +266,21 @@ def build_and_export_stream_wire(
     if router and router.config.nvidia_api_key:
         missing_pairs = [
             (it["content_hash"], f"{it['title']}\n\n{it['clean_text'][:1600]}")
-            for it in vetted[:80]
+            for it in vetted[:100]
             if it["content_hash"] not in vecs
         ]
         if missing_pairs:
             vecs.update(router.embed_passages(missing_pairs))
 
-    # Sort vetted items by information_gain + recency freshness + radar convergence
+    # Sort vetted items by information_gain + recency freshness + radar convergence (without unfair Tier-1 double-boost!)
     def _anchor_priority(it: dict) -> float:
         age_days = max(0.0, (ref_now - int(it["published_ts"])) / 86400.0)
         recency_boost = max(0.0, 1.0 - (age_days / 14.0)) * 0.55
         own_norm = _normalize_shared_url(it["url"])
         radar_boost = min(0.45, radar_url_hits.get(own_norm, 0) * 0.15)
-        tier_boost = 0.25 if int(it["tier"]) == 1 else 0.0
-        return float(it["_info_gain"]) + recency_boost + radar_boost + tier_boost
+        depth_boost = 0.12 if it["access_state"] in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT") else 0.0
+        india_boost = 0.08 if it.get("_region_lens") == "india" or it.get("region") == "india" else 0.0
+        return float(it["_info_gain"]) + recency_boost + radar_boost + depth_boost + india_boost
 
     vetted.sort(key=_anchor_priority, reverse=True)
     by_id = {it["id"]: it for it in vetted}
@@ -266,22 +308,28 @@ def build_and_export_stream_wire(
 
         for pid in shared_peer_ids:
             peer = by_id[pid]
-            if peer["source_id"] not in seen_sources and len(group) < 5:
+            if (
+                peer["source_id"] not in seen_sources
+                and _title_token_jaccard(anchor["title"], peer["title"]) < 0.72
+                and len(group) < 5
+            ):
                 group.append(peer)
                 seen_sources.add(peer["source_id"])
 
-        # 2. Tight semantic same-event companions (`cos >= 0.52`)
+        # 2. Tight semantic same-event companions (`0.54 <= cos < 0.88`, excluding crossposts)
         va = vecs.get(anchor["content_hash"])
         if va and len(group) < 4:
             sem_peers: list[tuple[float, dict]] = []
             for other in vetted:
                 if other["id"] in claimed_ids or other["id"] == anchor["id"] or other["source_id"] in seen_sources:
                     continue
+                if _title_token_jaccard(anchor["title"], other["title"]) >= 0.72:
+                    continue
                 vb = vecs.get(other["content_hash"])
                 if not vb:
                     continue
                 cos = cosine_similarity(va, vb)
-                if cos >= 0.52:
+                if 0.54 <= cos < 0.88:
                     sem_peers.append((cos, other))
             sem_peers.sort(key=lambda x: x[0], reverse=True)
             for _, peer in sem_peers[: 4 - len(group)]:
@@ -343,57 +391,108 @@ def build_and_export_stream_wire(
 
     raw_clusters.sort(key=lambda c: c["score"], reverse=True)
 
-    # Domain-balanced selection across the 8 canonical domains (no single domain monopolizes Stream)
+    # Domain- and provenance-balanced selection across the 8 canonical domains & source networks
     selected: list[dict] = []
     class_counts: dict[str, int] = defaultdict(int)
     source_counts: dict[str, int] = defaultdict(int)
+    family_counts: dict[str, int] = defaultdict(int)
+    solo_paper_count = 0
     class_cap = max(5, int(max_entries * 0.35))
+    solo_paper_cap = max(6, int(max_entries * 0.36))
 
     for cl in raw_clusters:
         if len(selected) >= max_entries:
             break
         lead_src = cl["lead"]["source_id"]
-        if source_counts[lead_src] >= 2 and cl["badge"] != "CONVERGED":
+        fam = _source_family_key(lead_src)
+        is_solo_paper = (
+            cl["badge"] != "CONVERGED"
+            and cl["lead"].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL")
+        )
+        if source_counts[lead_src] >= (2 if cl["badge"] == "CONVERGED" else 1):
+            continue
+        if family_counts[fam] >= 3 and cl["badge"] != "CONVERGED":
+            continue
+        if is_solo_paper and solo_paper_count >= solo_paper_cap:
             continue
         if class_counts[cl["primary_class"]] >= class_cap:
             continue
         selected.append(cl)
         class_counts[cl["primary_class"]] += 1
         source_counts[lead_src] += 1
+        family_counts[fam] += 1
+        if is_solo_paper:
+            solo_paper_count += 1
 
-    # Batch-generate crisp Techmeme-style 1-line deltas (1 single NIM call for the whole Stream!)
+    # Second pass if strict caps left a small synthetic pool under `max_entries`
+    if len(selected) < max_entries:
+        sel_ids = {c["cluster_id"] for c in selected}
+        for cl in raw_clusters:
+            if len(selected) >= max_entries:
+                break
+            if cl["cluster_id"] in sel_ids:
+                continue
+            lead_src = cl["lead"]["source_id"]
+            if source_counts[lead_src] >= 2 or class_counts[cl["primary_class"]] >= class_cap:
+                continue
+            selected.append(cl)
+            sel_ids.add(cl["cluster_id"])
+            class_counts[cl["primary_class"]] += 1
+            source_counts[lead_src] += 1
+
+    def _delta_matches_cluster(delta: str, cl: dict) -> bool:
+        """Verify at least 1 substantive token (`>=4` chars) or number in `delta` comes from `cl`'s own members!"""
+        stop = {"that", "this", "with", "from", "have", "been", "were", "their", "they", "will", "would", "could", "into", "over", "more", "than", "after", "under", "while", "among", "across"}
+        d_toks = {w for w in re.findall(r"[a-z0-9]{4,}", delta.lower()) if w not in stop}
+        d_nums = set(re.findall(r"\b\d+(?:\.\d+)?\b", delta))
+        hay = " ".join(f"{m['source_name']} {m['title']} {m['clean_text'][:900]}" for m in cl["members"]).lower()
+        h_toks = set(re.findall(r"[a-z0-9]{4,}", hay))
+        h_nums = set(re.findall(r"\b\d+(?:\.\d+)?\b", hay))
+        return len(d_toks & h_toks) >= 2 or (len(d_toks & h_toks) >= 1 and bool(d_nums & h_nums))
+
+    # Batch-generate crisp Techmeme-style 1-line deltas in small chunks keyed by `cluster_id` (immune to index shift!)
     llm_deltas: dict[str, str] = {}
     if router and router.config.nvidia_api_key and selected:
-        prompt_blocks = []
-        for idx, cl in enumerate(selected, 1):
-            m_lines = [
-                f"  - [{m['source_name']} | {m['pedigree']}] {m['title']} :: {re.sub(r'\\s+', ' ', m['clean_text'][:360])}"
-                for m in cl["members"][:3]
-            ]
-            prompt_blocks.append(f"Cluster \"{idx}\":\n" + "\n".join(m_lines))
-        try:
-            raw_json, _ = router.chat_role(
-                "extractor",
-                [
-                    {"role": "system", "content": STREAM_DELTA_SYSTEM},
-                    {"role": "user", "content": "\n\n".join(prompt_blocks)},
-                ],
-                temperature=0.1,
-                max_tokens=1500,
-                json_mode=True,
-            )
-            parsed = parse_json_object(raw_json) or {}
-            for k, val in parsed.items():
-                val_s = str(val or "").strip().rstrip(".")
-                if 35 <= len(val_s) <= 210 and not META_SLOP_RE.search(val_s):
-                    llm_deltas[str(k)] = val_s
-        except Exception:
-            llm_deltas = {}
+        for start_i in range(0, len(selected), 8):
+            chunk_cls = selected[start_i : start_i + 8]
+            prompt_blocks = []
+            for cl in chunk_cls:
+                cid = cl["cluster_id"]
+                m_lines = [
+                    f"  - [{m['source_name']} | {m['pedigree']}] {m['title']} :: {re.sub(r'\\s+', ' ', m['clean_text'][:360])}"
+                    for m in cl["members"][:3]
+                ]
+                prompt_blocks.append(f"Cluster \"{cid}\":\n" + "\n".join(m_lines))
+            try:
+                raw_json, _ = router.chat_role(
+                    "extractor",
+                    [
+                        {"role": "system", "content": STREAM_DELTA_SYSTEM},
+                        {"role": "user", "content": "\n\n".join(prompt_blocks)},
+                    ],
+                    temperature=0.1,
+                    max_tokens=1100,
+                    json_mode=True,
+                )
+                parsed = parse_json_object(raw_json) or {}
+                by_cid = {c["cluster_id"]: c for c in chunk_cls}
+                for k, val in parsed.items():
+                    cid_k = str(k).strip()
+                    val_s = str(val or "").strip().rstrip(".")
+                    if (
+                        cid_k in by_cid
+                        and 35 <= len(val_s) <= 210
+                        and not META_SLOP_RE.search(val_s)
+                        and _delta_matches_cluster(val_s, by_cid[cid_k])
+                    ):
+                        llm_deltas[cid_k] = val_s
+            except Exception:
+                continue
 
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     entries_out: list[dict] = []
 
-    for idx, cl in enumerate(selected, 1):
+    for cl in selected:
         lead = cl["lead"]
         acc_id = allocate_accession_id(
             conn,
@@ -402,7 +501,7 @@ def build_and_export_stream_wire(
             object_key=cl["cluster_id"],
             class_code=cl["primary_class"],
         )
-        delta_line = llm_deltas.get(str(idx)) or _clean_title_delta(lead["title"], lead["clean_text"])
+        delta_line = llm_deltas.get(cl["cluster_id"]) or _clean_title_delta(lead["title"], lead["clean_text"])
 
         # Match against Running Threads (`The Ocean`) using cluster vector centroid + titles
         member_vecs = [vecs[m["content_hash"]] for m in cl["members"] if m["content_hash"] in vecs]

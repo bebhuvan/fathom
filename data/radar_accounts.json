@@ -54,6 +54,15 @@
       "beat": "ai-tech",
       "feed_url": "https://mastodon.social/@arstechnica.rss",
       "site_url": "https://mastodon.social/@arstechnica"
+    },
+    {
+      "id": "radar-hn-best",
+      "name": "Hacker News Daily Best (Link Radar)",
+      "platform": "hackernews",
+      "region": "global",
+      "beat": "ai-tech",
+      "feed_url": "https://hnrss.org/best",
+      "site_url": "https://news.ycombinator.com/best"
     }
   ]
 }

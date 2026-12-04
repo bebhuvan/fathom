@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-04T02:47:55Z",
+  "updated_at": "2026-12-04T09:18:37Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
       "title": "AI, Compute & State Power",
-      "subtitle": "Export controls, hyperscaler capex, model unit economics, and whether intelligence shows up in GDP.",
-      "lens_summary": "Tracks physical compute bottlenecks (packaging, HBM, transformers), US-China diffusion, model commoditization, and enterprise productivity.",
+      "subtitle": "Export controls, hyperscaler capex, model unit economics, and how autonomous software reshapes work.",
+      "lens_summary": "Tracks physical compute bottlenecks (packaging, HBM, transformers), US-China diffusion, model commoditization, and labor-market sorting.",
       "overview_markdown": "",
       "visuals": [
         {
@@ -42,11 +42,88 @@
           "slug": "export-controls-vs-open-weight-diffusion",
           "guide_slug": "ai-and-power",
           "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "story_so_far": "",
+          "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence.",
           "status": "OPEN",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-11-28T16:04:58Z",
+          "updated_at": "2026-12-04T04:12:28Z",
+          "knot_count": 1,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "96d4c77f67f613",
+              "packet_id": "pkt-ede57c1fe2",
+              "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
+              "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
+              "watching": "BIS license-application docket and Megaspeed criminal docket",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-04T04:12:30Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "programmable-biotech-and-clinical-translation",
+              "guide_slug": "science-and-biotech",
+              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+              "crossings_count": 1,
+              "link_kind": "POLICY_SPILLOVER",
+              "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "281f2b337f311a",
+              "event_date": "2026-12-04",
+              "transition_type": "OPENED",
+              "headline": "Rental-compute rule meets enforcement doubt",
+              "body_note": "The new export-control rule targets overseas GPU access, but a chip-diversion scandal and alleged political stalling cast doubt on whether Commerce can actually enforce it.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "cc5222902145f29a",
+                "e4c3e0b8092ceb58"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ai-agents-and-labor-sorting",
+          "guide_slug": "ai-and-power",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+          "story_so_far": "",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T03:54:37Z",
           "knot_count": 0,
           "visual": {
             "indicator_id": "wb-gross-fixed-capex",
@@ -77,16 +154,7 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
           },
           "tripwires": [],
-          "connected_threads": [
-            {
-              "slug": "programmable-biotech-and-clinical-translation",
-              "guide_slug": "science-and-biotech",
-              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-              "crossings_count": 1,
-              "link_kind": "POLICY_SPILLOVER",
-              "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
-            }
-          ],
+          "connected_threads": [],
           "nodes": []
         },
         {
@@ -170,7 +238,16 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
           },
           "tripwires": [],
-          "connected_threads": [],
+          "connected_threads": [
+            {
+              "slug": "sovereign-debt-and-bond-vigilantes",
+              "guide_slug": "global-macro-and-debt",
+              "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
+            }
+          ],
           "nodes": []
         }
       ]
@@ -202,9 +279,9 @@
     },
     {
       "slug": "grid-and-green-transition",
-      "title": "The Grid & Industrial Transition",
-      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and carbon border taxes.",
-      "lens_summary": "Connects Chinese clean-tech manufacturing deflation with grid physics, nuclear/gas baseload, and EU CBAM trade friction.",
+      "title": "The Grid, Climate & Industrial Transition",
+      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and warming anomalies.",
+      "lens_summary": "Connects clean-tech manufacturing deflation with grid physics, baseload power, carbon border taxes, and physical climate feedbacks.",
       "overview_markdown": "",
       "visuals": [
         {
@@ -237,6 +314,83 @@
         }
       ],
       "threads": [
+        {
+          "slug": "emissions-plateau-vs-warming-acceleration",
+          "guide_slug": "grid-and-green-transition",
+          "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
+          "story_so_far": "Global emissions are plateauing as clean tech spreads, yet regional heat extremes and ocean anomalies are accelerating. Climate change made the record-breaking 2026-27 El Ni\u00f1o 6.5 times more likely and 0.61\u00b0C stronger, while November 2026 became the first month to exceed 2\u00b0C above preindustrial levels.",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T04:14:54Z",
+          "knot_count": 1,
+          "visual": {
+            "indicator_id": "owid-installed-solar",
+            "provider": "OWID",
+            "title": "Installed Solar PV Capacity (GW)",
+            "unit": "GW",
+            "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Installed Solar PV Capacity (GW)",
+                "baseline": "1.0218 (2010)",
+                "latest": "1202.18 GW (2025)",
+                "delta": 1201.16
+              },
+              {
+                "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
+                "baseline": "3.382 (2010)",
+                "latest": "210.859 GW (2025)",
+                "delta": 207.48
+              },
+              {
+                "label": "India \u00b7 Installed Solar PV Capacity (GW)",
+                "baseline": "0.0688 (2010)",
+                "latest": "135.501 GW (2025)",
+                "delta": 135.43
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "cf2bcb2112da8b",
+              "packet_id": "pkt-c875a2200b",
+              "claim_headline": "Climate Change Made This Super El Ni\u00f1o 6.5 Times More Likely",
+              "condition": "Observed peak RONI for 2026-27 El Ni\u00f1o falls below 2.5\u00b0C (2015-16 level)",
+              "watching": "WMO/NOAA ENSO diagnostic updates",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-04T04:14:56Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "india-structural-growth-and-jobs",
+              "guide_slug": "india-in-the-world",
+              "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "7d9d52f48014f3",
+              "event_date": "2026-12-04",
+              "transition_type": "OPENED",
+              "headline": "Super El Ni\u00f1o 6.5 Times More Likely",
+              "body_note": "The thread opens with a stark signal: climate change made the 2026-27 El Ni\u00f1o far more likely and stronger, while November 2026 became the first month to breach 2\u00b0C above preindustrial levels.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "0c299203062bf414",
+                "db7aeccba733548a"
+              ]
+            }
+          ]
+        },
         {
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
@@ -318,7 +472,16 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
           },
           "tripwires": [],
-          "connected_threads": [],
+          "connected_threads": [
+            {
+              "slug": "permitting-and-state-delivery",
+              "guide_slug": "institutions-and-state-capacity",
+              "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
+            }
+          ],
           "nodes": []
         }
       ]
@@ -447,10 +610,59 @@
       ]
     },
     {
+      "slug": "global-macro-and-debt",
+      "title": "Sovereign Debt, Credit & Growth",
+      "subtitle": "Post-war debt ratios, leveraged bond buyers, central-bank balance sheets, and how credit cycles shape innovation.",
+      "lens_summary": "Tracks sovereign bond market plumbing, fiscal dominance pressures, and how financial tightening alters long-run R&D and productivity.",
+      "overview_markdown": "",
+      "visuals": [],
+      "threads": [
+        {
+          "slug": "sovereign-debt-and-bond-vigilantes",
+          "guide_slug": "global-macro-and-debt",
+          "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?",
+          "story_so_far": "",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T03:54:37Z",
+          "knot_count": 0,
+          "visual": null,
+          "tripwires": [],
+          "connected_threads": [
+            {
+              "slug": "trillion-dollar-ai-productivity-gap",
+              "guide_slug": "ai-and-power",
+              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
+            }
+          ],
+          "nodes": []
+        },
+        {
+          "slug": "credit-cycles-and-frontier-innovation",
+          "guide_slug": "global-macro-and-debt",
+          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
+          "story_so_far": "",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T03:54:37Z",
+          "knot_count": 0,
+          "visual": null,
+          "tripwires": [],
+          "connected_threads": [],
+          "nodes": []
+        }
+      ]
+    },
+    {
       "slug": "india-in-the-world",
       "title": "India in the World Economy",
-      "subtitle": "Structural poverty reduction, manufacturing value-add, the RBI's trilemma balancing act, and state capacity.",
-      "lens_summary": "Situates India's growth, external balances, and industrial policy inside global trade and capital-flow shifts.",
+      "subtitle": "Structural poverty reduction, manufacturing value-add, household capital markets, and the RBI's trilemma.",
+      "lens_summary": "Situates India's growth, external balances, financialization, and industrial policy inside global trade and capital-flow shifts.",
       "overview_markdown": "",
       "visuals": [
         {
@@ -477,6 +689,68 @@
         }
       ],
       "threads": [
+        {
+          "slug": "india-household-savings-and-market-depth",
+          "guide_slug": "india-in-the-world",
+          "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?",
+          "story_so_far": "India's household savings are moving into equities and derivatives while external flows swing. In government bonds, Primary Dealers' primary-market subscriptions fell from 65% to 54% before rising to 58% in H1 FY26-27, yet they still drive roughly 60% of secondary turnover in dated Central Government securities. The question is whether this dealer backbone can hold market depth if household and foreign flows keep shifting.",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T04:09:17Z",
+          "knot_count": 1,
+          "visual": {
+            "indicator_id": "owid-extreme-poverty-ind-chn",
+            "provider": "OWID",
+            "title": "Share of Population in Extreme Poverty ($3/day)",
+            "unit": "%",
+            "source_url": "https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty",
+            "scoreboard": [
+              {
+                "label": "India \u00b7 Share of Population in Extreme Poverty ($3/day)",
+                "baseline": "47.4826 (1993)",
+                "latest": "2.5724 % (2023)",
+                "delta": -44.91
+              },
+              {
+                "label": "China \u00b7 Share of Population in Extreme Poverty ($3/day)",
+                "baseline": "77.2833 (1993)",
+                "latest": "0 % (2022)",
+                "delta": -77.28
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Share of Population in Extreme Poverty ($3/day)\" data-source=\"https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Share of Population in Extreme Poverty ($3/day)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">1993</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2023</text><path d=\"M10.0,57.5 L110.5,58.7 L156.1,72.8 L174.4,81.7 L274.9,107.7 L284.0,110.9\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"110.9\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,22.0 L37.4,39.4 L64.8,44.4 L92.2,57.1 L119.6,74.8 L147.0,83.0 L165.3,89.5 L174.4,95.8 L183.5,98.7 L192.7,106.8 L201.8,108.5 L210.9,110.6 L220.1,111.5 L229.2,112.1 L238.3,113.1 L247.5,114.0 L256.6,114.0 L265.7,114.0 L274.9,114.0\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"274.9\" cy=\"114.0\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"113.9\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 2.5724</text><text x=\"280.9\" y=\"117.0\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 0</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "e9e66a7f1dc9ab",
+              "packet_id": "pkt-4f8bed5adf",
+              "claim_headline": "India's Primary Dealers Buy Less, Still Own the Market",
+              "condition": "PD primary-market subscription falls below 50% of notified amount for two consecutive quarters",
+              "watching": "RBI quarterly primary dealer performance data",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-04T04:09:19Z"
+            }
+          ],
+          "connected_threads": [],
+          "nodes": [
+            {
+              "id": "6197785b1d9f06",
+              "event_date": "2026-12-04",
+              "transition_type": "OPENED",
+              "headline": "Primary Dealers Still Anchor G-Sec Market",
+              "body_note": "Primary Dealer auction subscriptions dipped as supply rose, yet they still command about 60% of secondary turnover in dated government securities. Their role as the market's backbone remains intact even as their share of new issues wobbled.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "3190e43792d10417",
+                "d13dcf14c2ff329a"
+              ]
+            }
+          ]
+        },
         {
           "slug": "india-structural-growth-and-jobs",
           "guide_slug": "india-in-the-world",
@@ -510,7 +784,24 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Share of Population in Extreme Poverty ($3/day)\" data-source=\"https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Share of Population in Extreme Poverty ($3/day)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">1993</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2023</text><path d=\"M10.0,57.5 L110.5,58.7 L156.1,72.8 L174.4,81.7 L274.9,107.7 L284.0,110.9\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"110.9\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,22.0 L37.4,39.4 L64.8,44.4 L92.2,57.1 L119.6,74.8 L147.0,83.0 L165.3,89.5 L174.4,95.8 L183.5,98.7 L192.7,106.8 L201.8,108.5 L210.9,110.6 L220.1,111.5 L229.2,112.1 L238.3,113.1 L247.5,114.0 L256.6,114.0 L265.7,114.0 L274.9,114.0\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"274.9\" cy=\"114.0\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"113.9\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 2.5724</text><text x=\"280.9\" y=\"117.0\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 0</text></svg>"
           },
           "tripwires": [],
-          "connected_threads": [],
+          "connected_threads": [
+            {
+              "slug": "emissions-plateau-vs-warming-acceleration",
+              "guide_slug": "grid-and-green-transition",
+              "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau."
+            },
+            {
+              "slug": "longevity-fertility-and-retirement",
+              "guide_slug": "society-and-demography",
+              "question": "As fertility falls below replacement and lifespans lengthen, how must retirement finance, migration, and labor markets adapt?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth."
+            }
+          ],
           "nodes": []
         },
         {
@@ -582,6 +873,40 @@
       ]
     },
     {
+      "slug": "institutions-and-state-capacity",
+      "title": "Institutions, Law & State Capacity",
+      "subtitle": "Permitting vetoes, procurement reform, courts, bureaucratic incentives, and historical lessons in governance.",
+      "lens_summary": "Examines why capable states stall on physical delivery and how legal, regulatory, and administrative architectures evolve.",
+      "overview_markdown": "",
+      "visuals": [],
+      "threads": [
+        {
+          "slug": "permitting-and-state-delivery",
+          "guide_slug": "institutions-and-state-capacity",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+          "story_so_far": "",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T03:54:37Z",
+          "knot_count": 0,
+          "visual": null,
+          "tripwires": [],
+          "connected_threads": [
+            {
+              "slug": "cheap-panels-slow-grids",
+              "guide_slug": "grid-and-green-transition",
+              "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
+            }
+          ],
+          "nodes": []
+        }
+      ]
+    },
+    {
       "slug": "science-and-biotech",
       "title": "Science, Math & Bio Inflections",
       "subtitle": "Formalized AI mathematics, programmable biology, clinical bottlenecks, and scientific replication.",
@@ -593,42 +918,16 @@
           "slug": "ai-formal-math-and-scientific-discovery",
           "guide_slug": "science-and-biotech",
           "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-          "story_so_far": "An AI-assisted Lean proof of the Riemann Hypothesis has been machine-verified, proving automated theorem proving can resolve landmark math problems. Yudkowsky warns these methods generalize beyond math into recursive AI improvement, raising extinction-level risk concerns.",
+          "story_so_far": "",
           "status": "OPEN",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
           "updated_at": "2026-11-28T16:39:23Z",
-          "knot_count": 1,
+          "knot_count": 0,
           "visual": null,
-          "tripwires": [
-            {
-              "id": "1e7a0b37c85062",
-              "packet_id": "pkt-49c2376059",
-              "claim_headline": "AI Proves Riemann Hypothesis; Yudkowsky Sees Uranium",
-              "condition": "A second landmark conjecture (e.g., P vs NP, Birch\u2013Swinnerton-Dyer) falls to an AI-assisted Lean proof",
-              "watching": "Lean community announcements, Mathlib PRs",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-11-28T16:39:23Z"
-            }
-          ],
+          "tripwires": [],
           "connected_threads": [],
-          "nodes": [
-            {
-              "id": "84a2a72a486dbd",
-              "event_date": "2026-11-28",
-              "transition_type": "OPENED",
-              "headline": "AI cracks Riemann Hypothesis in Lean",
-              "body_note": "A machine-verified proof of the Riemann Hypothesis shows formal theorem proving works at scale, and Yudkowsky warns the same methods could bootstrap recursive AI R&D toward existential risk.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "944155f39eb6e20e",
-                "c69c93db754b4049"
-              ]
-            }
-          ]
+          "nodes": []
         },
         {
           "slug": "programmable-biotech-and-clinical-translation",
@@ -650,6 +949,40 @@
               "crossings_count": 1,
               "link_kind": "POLICY_SPILLOVER",
               "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+            }
+          ],
+          "nodes": []
+        }
+      ]
+    },
+    {
+      "slug": "society-and-demography",
+      "title": "Demography, Longevity & Human Capital",
+      "subtitle": "Falling fertility, lengthening lifespans, retirement finance, migration, and educational mobility.",
+      "lens_summary": "Tracks how demographic transition and subjective beliefs reshape household saving, labor supply, cities, and social institutions.",
+      "overview_markdown": "",
+      "visuals": [],
+      "threads": [
+        {
+          "slug": "longevity-fertility-and-retirement",
+          "guide_slug": "society-and-demography",
+          "question": "As fertility falls below replacement and lifespans lengthen, how must retirement finance, migration, and labor markets adapt?",
+          "story_so_far": "",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-04T03:54:37Z",
+          "knot_count": 0,
+          "visual": null,
+          "tripwires": [],
+          "connected_threads": [
+            {
+              "slug": "india-structural-growth-and-jobs",
+              "guide_slug": "india-in-the-world",
+              "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth."
             }
           ],
           "nodes": []

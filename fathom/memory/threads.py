@@ -149,7 +149,7 @@ def match_packet_to_thread(
     conn: sqlite3.Connection,
     packet: dict,
     router: NIMRouter | None = None,
-    min_cosine: float = 0.34,
+    min_cosine: float = 0.28,
 ) -> dict | None:
     """Find the strongest matching Running Thread (`threads` row) for `packet`, if any."""
     scored = score_threads_for_packet(conn, packet, min_cosine=min_cosine)
@@ -160,12 +160,16 @@ def match_packet_to_thread(
         s.get("title", "") for s in (packet.get("sources") or [])[:3]
     )
 
-    if router is not None and router.config.nvidia_api_key and len(scored) > 1:
-        top_cands = [t for _, t in scored[:4]]
-        passages = [f"{t['question']} {t['story_so_far'] or ''}" for t in top_cands]
+    if router is not None and router.config.nvidia_api_key:
+        top_cands = [t for _, t in scored[:5]]
+        passages = [f"{t['guide_title']}: {t['question']} {t['story_so_far'] or ''}" for t in top_cands]
         reranked = router.rerank(pkt_text, passages)
-        if reranked and reranked[0][1] > -4.2:
-            return top_cands[reranked[0][0]]
+        if reranked:
+            best_idx, best_logit = reranked[0]
+            best_sim = scored[best_idx][0]
+            if best_logit > -3.4 or (best_sim >= 0.35 and best_logit > -4.2):
+                return top_cands[best_idx]
+            return None
     return scored[0][1]
 
 

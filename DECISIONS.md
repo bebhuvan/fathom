@@ -217,3 +217,22 @@ space between cards) and its 38px headline sentence on phones. The mock-up's big
 (such as "2.6%") appear only when a story carries a real figure; today's stories have none.
 Rejected: copying the mock-up's sample stories or made-up figures to fill the cards.
 
+## 23. Curation engine overhaul for the eclectic magazine scope (4 Dec 2026)
+
+Auditing the live 281-feed corpus and Editions 1–3 showed seven structural gaps after the shift from a
+regional wire to an eclectic curation magazine: repeated stories across editions, working-paper feeds
+crowding independent blogs out of Today's Log, 49.5% false *Varia* (`VA`) classifications, dropped
+thread centroids on re-match, `sents[0]` fallback quotes, summary-only RSS stubs, and TLS ALPN `403`s on
+WordPress-hosted blogs. Fixed across `fathom/` without changing `web/`'s data contract:
+- `net_guard.py` sets `http/1.1` ALPN on `SSLContext` and `rss.py` adds official WordPress REST fallback
+  plus `<article>`/`<main>` HTML rescue for summary-only open feeds (`281/281` feeds healthy).
+- `packets.py` excludes all `packet_id`s and `item_id`s published in prior editions, blocks crossposts,
+  boosts shared-outbound-link convergence, lazily resolves PDFs on shortlisted candidates, requires
+  cross-encoder + cosine agreement on packet companions, and gates *Opening Lines* to genuine long-form
+  essays.
+- `stream.py` caps per-feed, per-network, and solo-paper shares before selection and keys batch delta
+  prompts by `cluster_id` with lexical verification so deltas can never shift across rows.
+- `composer.py` ranks fallback quotes by lexical/numeric overlap with the claim and figure numbers, and
+  `connections.py` strips internal pipeline words ("thread", "tripwire") from connection labels.
+
+

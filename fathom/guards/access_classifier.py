@@ -29,19 +29,22 @@ ADMIN_NOISE_PATTERNS = [
     re.compile(r"certificate of authorisation", re.I),
     re.compile(r"auction of .*?(?:treasury bills|government stocks?|state (?:development loans|government securities))", re.I),
     re.compile(r"government stock\s*[-–:]\s*(?:full )?auction results", re.I),
+    re.compile(r"underwriting auctions?|variable rate (?:repo|reverse repo)|liquidity adjustment facility", re.I),
+    re.compile(r"call,\s*notice\s+and\s+term\s+money\s+markets", re.I),
+    re.compile(r"^\d+\s*\([a-z]\)\.\s+(?:stocks?|flow)\s+of\s+financial", re.I),
     re.compile(r"money market operations as on", re.I),
     re.compile(r"scheduled banks'? statement", re.I),
     re.compile(r"foreign exchange turnover", re.I),
     re.compile(r"weekly statistical supplement", re.I),
-    re.compile(r"underwriting auctions|liquidity adjustment facility.*auction", re.I),
     re.compile(r"reference rate for", re.I),
     re.compile(r"result of .* auction", re.I),
     re.compile(r"tenders? invited|corrigendum|cancellation of tender", re.I),
     re.compile(r"working paper series.*table of contents", re.I),
     re.compile(r"^session \d+[a-z]?\s*:", re.I),
     re.compile(r"^(?:top links\s+\d+|reading list\b|assorted links\b|roundup\s*#?\d+)", re.I),
-    re.compile(r"newsletter\s*[-–#]?\s*issue\s*\d+", re.I),
 ]
+
+SHORT_ISSUE_STUB_RE = re.compile(r"newsletter\s*[-–#]?\s*issue\s*\d+", re.I)
 
 HARD_CLIFF_MARKERS = (
     "subscribe to unlock",
@@ -77,11 +80,22 @@ Return ONLY valid JSON:
 {"access_state": "OPEN_FULL_TEXT|PAYWALLED_PREVIEW|ABSTRACT_ONLY|STUB_OR_NOISE", "paywall_prob": 0.0, "is_satire_or_fiction": false, "satire_prob": 0.0, "reason": "concise justification"}"""
 
 
-def check_deterministic_admin_noise(title: str, char_len: int, tier: int) -> tuple[bool, str]:
+def check_deterministic_admin_noise(
+    title: str,
+    char_len: int,
+    tier: int,
+    *,
+    known_paywall_mode: str = "auto",
+) -> tuple[bool, str]:
     for pat in ADMIN_NOISE_PATTERNS:
         if pat.search(title or ""):
             return True, f"admin_boilerplate:{pat.pattern[:28]}"
-    min_chars = 160 if tier == 1 else 260
+    if char_len < 700 and SHORT_ISSUE_STUB_RE.search(title or ""):
+        return True, "admin_boilerplate:short_newsletter_issue"
+    if known_paywall_mode == "hard_paywall":
+        min_chars = 45
+    else:
+        min_chars = 160 if tier == 1 else 260
     if char_len < min_chars:
         return True, f"too_short:{char_len}<{min_chars}"
     return False, ""
@@ -261,7 +275,12 @@ def classify_items_access(
             )
             continue
 
-        is_noise, n_reason = check_deterministic_admin_noise(item.get("title", ""), len(txt), tier)
+        is_noise, n_reason = check_deterministic_admin_noise(
+            item.get("title", ""),
+            len(txt),
+            tier,
+            known_paywall_mode=str(item.get("known_paywall_mode") or "auto"),
+        )
         if is_noise:
             verdicts[iid] = AccessVerdict(
                 item_id=iid,

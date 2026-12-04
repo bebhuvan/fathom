@@ -48,9 +48,9 @@ Inspect the numbered sources carefully:
    - `ANALYST_SYNTHESIS`: Substantive policy, market, or technical analysis grounded in real facts.
    - `SPECULATIVE_OR_RUMOR`: Fictional future scenario, uncorroborated personal gossip, or satire riff. (Must NOT be kept as factual news!)
 2. COHERENCE CHECK (`keep_indices`): Keep ONLY sources that genuinely illuminate the SAME mechanism, policy problem, or market tension, AND exclude any `SPECULATIVE_OR_RUMOR` source.
-3. CONTEXTUAL CONTRAST FRAME (`contrast_pair_labels`): Pick ONE pair from this exact menu ONLY if the sources genuinely support both sides:
+3. CONTEXTUAL CONTRAST FRAME (`contrast_pair_labels`): When kept sources (`>= 2`) present genuine empirical tension, mechanism vs. constraint, projection vs. baseline, or policy promise vs. implementation friction, pick ONE two-sided pair from this exact menu:
    `["Headline", "Context"]`, `["Today", "History"]`, `["Surface", "Depth"]`, `["Gain", "Cost"]`, `["Promise", "Practice"]`, `["Claim", "Catch"]`.
-   If only one side is supported without forcing a fake binary, return `["Headline", null]`. If no contrast box is needed, return `null`.
+   Only when a story is genuinely one-sided with no factual counter-angle in the sources, return `["Headline", null]`, or `null` if no contrast box adds value.
 4. CORE TENSION (`core_tension`): State in 1-2 plain sentences what concrete numbers, rules, or mechanisms collide across the kept sources.
 5. CONCEPTS TO UNPACK (`concepts_to_unpack`): List `0`, `1`, or at most `2` named technical concepts, economic theorems, treaties, or historical regimes ACTUALLY PRESENT in the kept sources that benefit from a 1-sentence factual origin gloss. Return `[]` if plain English already suffices.
 
@@ -94,13 +94,27 @@ AUTHOR_BYLINE_RE = re.compile(
 )
 
 BOILERPLATE_LINE_PREFIXES = re.compile(
-    r"^(?:table of contents|contents|listen now|share|subscribe|upgrade to paid|"
-    r"thanks for reading|read in app|hello and welcome to|"
+    r"^(?:table of contents|contents|listen (?:now|and watch)|watch on youtube|see the episode transcript|"
+    r"episode transcript|timestamps?:|sponsored by|brought to you by|share|subscribe|upgrade to paid|"
+    r"this article .*?will feature in|thanks for reading|read in app|hello and welcome to|\(?(?:partial[- ])?crosspost\)?:|"
+    r"arxiv:\d{4}\.\d+(?:v\d+)?\s*(?:announce type:\s*\w+)?|"
     r"photo by |image:|source:|editor'?s note:|audio transcript|working paper\s*(?:no\.?|series)?\s*\d*|"
-    r"(?:\d+\.\s*)?(?:distinguished dignitaries|ladies and gentlemen|honourable|namaskar|"
+    r"(?:\d+\.\s*)?(?:address by (?:mr|ms|mrs|dr|prof|shri|smt)\b|distinguished dignitaries|ladies and gentlemen|honourable|namaskar|"
     r"it (?:gives me|is my|is a) (?:great |immense )?(?:pleasure|privilege|honour|honor)|"
     r"i (?:congratulate|thank|extend my warm)|thank you for inviting|"
     r"a very good (?:morning|afternoon|evening)|good (?:morning|afternoon|evening)[,\s]|welcome address by ))",
+    re.I,
+)
+
+PERSONAL_DIARY_NOISE_RE = re.compile(
+    r"\b(?:my\s+sweet\s+(?:rabbit|dog|cat)|passed\s+away\s+at\s+the\s+age|thanksgiving\s+weekend|"
+    r"sorry\s+for\s+the\s+late\s+post|housekeeping\s+note|before\s+we\s+get\s+started)\b",
+    re.I,
+)
+
+UNHEARD_REFUSAL_RE = re.compile(
+    r"\b(?:document\s+does\s+not\s+state|not\s+stated?\s+in\s+the\s+provided|provided\s+text\s+does\s+not|"
+    r"cannot\s+be\s+determined\s+from\s+the\s+provided|no\s+information\s+is\s+provided)\b",
     re.I,
 )
 
@@ -322,37 +336,91 @@ def _snap_quote_word_boundary(quote: str, haystack: str, max_chars: int = 260) -
     return trimmed.rsplit(" ", 1)[0].strip() if " " in trimmed else trimmed
 
 
-def _best_fallback_quote(haystack: str, max_chars: int = 200, tier: int = 3) -> str:
+def _best_fallback_quote(
+    haystack: str,
+    max_chars: int = 200,
+    tier: int = 3,
+    *,
+    reference_text: str = "",
+    preferred_numbers: list[str] | None = None,
+) -> str:
     """
     Extract a guaranteed 100% verbatim substring from `haystack` (NEVER appending synthetic `"…"`),
-    respecting the `<= 15%` proportionality cap for independent writers (`tier in (2, 3)`).
+    respecting `<= 15%` proportionality caps for independent writers (`tier in (2, 3)`) AND ranking
+    candidate sentences by lexical + numeric alignment with `reference_text` so personal intro chatter
+    never becomes a margin quote!
     """
     eff_cap = max_chars
     if tier in (2, 3) and len(haystack) > 400:
         eff_cap = min(max_chars, max(90, int(len(haystack) * 0.15)))
 
-    norm_hay = re.sub(r"(?<=[.!?])\s+(?=\d+\.\s+[A-Z])", "\n", haystack or "")
-    sents = [
-        re.sub(r"^\d+\.\s+", "", s.strip())
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“'])|\n+", norm_hay)
-        if 35 <= len(re.sub(r"^\d+\.\s+", "", s.strip())) <= eff_cap
-        and len(s.strip().split()) >= 7
-        and "\n" not in s.strip()
-        and not s.strip().isupper()
-        and not BOILERPLATE_LINE_PREFIXES.search(s.strip())
-        and not AUTHOR_BYLINE_RE.match(s.strip())
-    ]
+    clean_hay = re.sub(
+        r"^\s*arXiv:\d{4}\.\d+(?:v\d+)?\s*(?:Announce Type:\s*[\w\-]+\s*)?(?:Abstract:\s*)?",
+        "",
+        haystack or "",
+        flags=re.I,
+    )
+    norm_hay = re.sub(r"(?<=[.!?])\s+(?=\d+\.\s+[A-Z])", "\n", clean_hay)
+    raw_sents = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“'])|\n+", norm_hay)
+
+    sents: list[str] = []
+    for raw_s in raw_sents:
+        s_clean = re.sub(r"^\d+\.\s+", "", raw_s.strip())
+        s_clean = re.sub(r"^Abstract:\s*", "", s_clean, flags=re.I).strip()
+        if (
+            35 <= len(s_clean) <= eff_cap
+            and len(s_clean.split()) >= 7
+            and "\n" not in s_clean
+            and not s_clean.isupper()
+            and not BOILERPLATE_LINE_PREFIXES.search(s_clean)
+            and not AUTHOR_BYLINE_RE.match(s_clean)
+            and not PERSONAL_DIARY_NOISE_RE.search(s_clean)
+            and normalize_for_grounding(s_clean) in normalize_for_grounding(haystack or "")
+        ):
+            sents.append(s_clean)
+
     if sents:
-        return sents[0]
-    clean_flat = re.sub(r"\s+", " ", haystack or "").strip()
+        if not reference_text and not preferred_numbers:
+            return sents[0]
+        stop = {"that", "this", "with", "from", "have", "been", "were", "their", "they", "will", "would", "could", "into", "over", "more", "than", "also", "when", "what", "where", "which"}
+        ref_tokens = {w for w in re.findall(r"[a-z0-9]{4,}", reference_text.lower()) if w not in stop}
+        ref_nums = set(re.findall(r"\b\d+(?:\.\d+)?\b", reference_text))
+        pref_nums = [n for n in (preferred_numbers or []) if n]
+
+        def _sent_score(idx_and_s: tuple[int, str]) -> float:
+            pos_i, cand_s = idx_and_s
+            c_tokens = set(re.findall(r"[a-z0-9]{4,}", cand_s.lower()))
+            c_nums = set(re.findall(r"\b\d+(?:\.\d+)?\b", cand_s))
+            tok_ov = len(ref_tokens & c_tokens) * 2.2
+            num_ov = len(ref_nums & c_nums) * 3.5
+            fig_bonus = 9.0 if (pref_nums and all(pn in cand_s for pn in pref_nums)) else 0.0
+            has_any_num = 0.8 if c_nums else 0.0
+            pos_tiebreak = max(0.0, 0.35 - pos_i * 0.01)
+            return tok_ov + num_ov + fig_bonus + has_any_num + pos_tiebreak
+
+        best_sent = max(enumerate(sents), key=_sent_score)[1]
+        return best_sent
+
+    clean_flat = re.sub(r"\s+", " ", clean_hay).strip()
     if len(clean_flat) <= eff_cap:
         return clean_flat
-    trimmed = clean_flat[:eff_cap]
-    return trimmed.rsplit(" ", 1)[0] if " " in trimmed else trimmed
+    trimmed = clean_flat[:eff_cap].rsplit(" ", 1)[0].rstrip(",;:")
+    return re.sub(
+        r"\s+\b(?:and|or|but|of|to|in|for|with|by|from|as|at|on|the|a|an|that|which|who)\s*$",
+        "",
+        trimmed,
+        flags=re.I,
+    ).strip()
 
 
 def extract_verbatim_primary_excerpt(item: dict, max_chars: int = 440) -> tuple[str, str]:
     raw = (item.get("clean_text") or "").strip()
+    raw = re.sub(
+        r"^\s*arXiv:\d{4}\.\d+(?:v\d+)?\s*(?:Announce Type:\s*[\w\-]+\s*)?(?:Abstract:\s*)?",
+        "",
+        raw,
+        flags=re.I,
+    )
     raw = re.sub(r"\[(?:ABSTRACT|INTRO|FINDINGS|CONCLUSION|TABLE_MD)\s+p\.\d+\]", "\n\n", raw)
     raw = re.sub(r"(?<=[.!?])\s+(?=\d+\.\s+[A-Z])", "\n\n", raw)
 
@@ -535,6 +603,12 @@ def compose_sounding(
 
     if not validate_packet_eligibility(kept_sources)[0]:
         return None
+    if (
+        packet.get("kind") == "multi_source"
+        and len(kept_sources) == 1
+        and kept_sources[0].get("access_state") != AccessState.OPEN_FULL_PDF.value
+    ):
+        return None
 
     origin_notes: list[OriginContextNote] = []
     if concepts_to_unpack:
@@ -708,6 +782,12 @@ def compose_sounding(
         cited_subset = [s for s in kept_sources if int(s["idx"]) in cited_indices]
         if not validate_packet_eligibility(cited_subset)[0]:
             return None
+        if (
+            packet.get("kind") == "multi_source"
+            and len(cited_subset) == 1
+            and cited_subset[0].get("access_state") != AccessState.OPEN_FULL_PDF.value
+        ):
+            return None
         if len(cited_subset) < len(kept_sources):
             idx_map = {int(s["idx"]): new_i for new_i, s in enumerate(cited_subset, 1)}
             norm_draft["headline"] = _remap_citations_in_str(norm_draft["headline"], idx_map)
@@ -748,15 +828,34 @@ def compose_sounding(
             full_haystacks = {int(s["idx"]): _full_haystack_for_source(s) for s in kept_sources}
             ep_report = _run_epistemic_audit(norm_draft)
 
+    ref_context = f"{norm_draft['headline']} {norm_draft['claim']} {norm_draft['mechanism']}"
+    fig_nums_by_src: dict[int, list[str]] = {}
+    for f_spec in norm_draft["raw_figures"][:3]:
+        if isinstance(f_spec, dict) and str(f_spec.get("source_idx", "")).isdigit():
+            f_idx = int(f_spec["source_idx"])
+            nums: list[str] = []
+            for pt in (f_spec.get("points") or [])[:5]:
+                if isinstance(pt, dict) and pt.get("value") is not None:
+                    nums.append(str(pt["value"]).rstrip("0").rstrip(".") if "." in str(pt["value"]) else str(pt["value"]))
+            if nums:
+                fig_nums_by_src.setdefault(f_idx, []).extend(nums)
+
     verified_by_idx = {r["idx"]: r for r in ep_report.repaired_receipts}
     final_receipts = []
     for s in kept_sources:
         idx = int(s["idx"])
-        if idx in verified_by_idx:
-            final_receipts.append(verified_by_idx[idx])
+        existing_r = verified_by_idx.get(idx)
+        if existing_r and not PERSONAL_DIARY_NOISE_RE.search(str(existing_r.get("quote") or "")):
+            final_receipts.append(existing_r)
         else:
             cap = 150 if s.get("has_paywall") else 220
-            fb_q = _best_fallback_quote(full_haystacks[idx], max_chars=cap, tier=int(s.get("tier", 3)))
+            fb_q = _best_fallback_quote(
+                full_haystacks[idx],
+                max_chars=cap,
+                tier=int(s.get("tier", 3)),
+                reference_text=ref_context,
+                preferred_numbers=fig_nums_by_src.get(idx),
+            )
             is_ver = bool(
                 fb_q
                 and len(normalize_for_grounding(fb_q)) >= 12
@@ -788,6 +887,28 @@ def compose_sounding(
     verified_figures: dict[str, dict | None] = {"left": None, "right": None}
     for f_spec in norm_draft["raw_figures"][:3]:
         rendered = verify_and_render_figure(f_spec, verified_quote_strings, sources_by_idx)
+        if rendered is None and isinstance(f_spec, dict) and str(f_spec.get("source_idx", "")).isdigit():
+            f_idx = int(f_spec["source_idx"])
+            s_obj = sources_by_idx.get(f_idx)
+            if s_obj and f_idx in fig_nums_by_src:
+                cap = 150 if s_obj.get("has_paywall") else 230
+                cand_q = _best_fallback_quote(
+                    full_haystacks[f_idx],
+                    max_chars=cap,
+                    tier=int(s_obj.get("tier", 3)),
+                    reference_text=ref_context,
+                    preferred_numbers=fig_nums_by_src[f_idx],
+                )
+                if cand_q and normalize_for_grounding(cand_q) in normalize_for_grounding(full_haystacks[f_idx]):
+                    trial_quotes = {**verified_quote_strings, f_idx: cand_q}
+                    trial_fig = verify_and_render_figure(f_spec, trial_quotes, sources_by_idx)
+                    if trial_fig is not None:
+                        for r_obj in final_receipts:
+                            if int(r_obj["idx"]) == f_idx:
+                                r_obj["quote"] = cand_q
+                                r_obj["verified"] = True
+                        verified_quote_strings[f_idx] = cand_q
+                        rendered = trial_fig
         if rendered and verified_figures.get(rendered["side"]) is None:
             verified_figures[rendered["side"]] = rendered
 
@@ -868,8 +989,25 @@ def compose_unheard(conn: sqlite3.Connection, config: FathomConfig, router: NIMR
         except Exception:
             obj = {}
 
-    finding = str(obj.get("finding") or _best_fallback_quote(haystack, 180, tier=1))
-    why_matters = str(obj.get("why_it_matters") or "")
+    def _clean_unheard_field(val: str, max_len: int = 240) -> str:
+        # Strip any accidental multi-key prompt bleed (`\n\nfinding: ...`)
+        cleaned = re.split(
+            r"\n+\s*(?:question|finding|why_it_matters|verbatim_quote)\s*:",
+            str(val or "").strip(),
+            maxsplit=1,
+            flags=re.I,
+        )[0].strip()
+        return re.sub(r"\s+", " ", cleaned)[:max_len].strip()
+
+    question = _clean_unheard_field(str(obj.get("question") or ""), max_len=160) or str(item["title"])
+    finding = _clean_unheard_field(str(obj.get("finding") or ""), max_len=260)
+    why_matters = _clean_unheard_field(str(obj.get("why_it_matters") or ""), max_len=200)
+
+    if not finding or UNHEARD_REFUSAL_RE.search(finding):
+        finding = _best_fallback_quote(haystack, 180, tier=1, reference_text=str(item.get("title") or ""))
+    if UNHEARD_REFUSAL_RE.search(why_matters):
+        why_matters = ""
+
     # Guard `ABSTRACT_ONLY` Unheard items against table/appendix hallucinations too
     ep = audit_draft_epistemics(
         f"{finding} [1]. {why_matters} [1].",
@@ -878,12 +1016,13 @@ def compose_unheard(conn: sqlite3.Connection, config: FathomConfig, router: NIMR
         source_full_texts={1: haystack},
     )
     if any("abstract_overreach" in v for v in ep.violations):
-        finding = _best_fallback_quote(haystack, 180, tier=1)
+        finding = _best_fallback_quote(haystack, 180, tier=1, reference_text=str(item.get("title") or ""))
         why_matters = ""
 
-    quote = _snap_quote_word_boundary(str(obj.get("verbatim_quote") or ""), haystack, max_chars=260)
+    raw_vq = _clean_unheard_field(str(obj.get("verbatim_quote") or ""), max_len=280)
+    quote = _snap_quote_word_boundary(raw_vq, haystack, max_chars=260)
     if not (len(quote) >= 20 and normalize_for_grounding(quote) in normalize_for_grounding(haystack)):
-        quote = _best_fallback_quote(haystack, max_chars=220, tier=1)
+        quote = _best_fallback_quote(haystack, max_chars=220, tier=1, reference_text=finding)
     lit = enrich_literature_trail(conn, doi=item.get("doi", ""), title=item.get("title", ""))
 
     return {
@@ -898,11 +1037,11 @@ def compose_unheard(conn: sqlite3.Connection, config: FathomConfig, router: NIMR
         "published_at": item.get("published_at", ""),
         "access_state": item["access_state"],
         "ui_icon": item["ui_icon"],
-        "has_paywall": item["has_paywall"],
+        "has_paywall": bool(item.get("has_paywall")),
         "silence_score": item.get("silence_score", 0.0),
         "max_blog_overlap": item.get("max_blog_overlap", 0.0),
         "verbatim_excerpt": verbatim_excerpt,
-        "question": str(obj.get("question") or item["title"]),
+        "question": question,
         "finding": finding,
         "why_it_matters": why_matters,
         "verbatim_quote": quote,
@@ -932,7 +1071,7 @@ def compose_opening_line(_router: NIMRouter | None, item: dict) -> dict:
         "read_minutes": read_mins,
         "access_state": item["access_state"],
         "ui_icon": item["ui_icon"],
-        "has_paywall": item["has_paywall"],
+        "has_paywall": bool(item.get("has_paywall")),
         "opening_line": opening[:280],
         "verbatim_quote": opening[:280],
         "hook": opening[:280],

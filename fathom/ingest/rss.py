@@ -6,6 +6,7 @@ XML-entity guard, SSRF-safe HTTP transport, and split-lane Cloudflare-proxied fe
 from __future__ import annotations
 
 import html
+import json
 import re
 import ssl
 import time
@@ -162,6 +163,8 @@ def _parse_via_et(root: ET.Element, source_url: str, max_items: int, feed_level_
 
         if not link:
             continue
+        if "vitalik.eth.limo" in (source_url or "").lower() and "://vitalik.ca/" in link:
+            link = link.replace("://vitalik.ca/", "://vitalik.eth.limo/")
         body_parts.sort(key=len, reverse=True)
         raw_body = body_parts[0] if body_parts else ""
         clean_text, raw_tail = html_to_text_and_tail(raw_body)
@@ -190,12 +193,55 @@ def _parse_via_et(root: ET.Element, source_url: str, max_items: int, feed_level_
     return entries
 
 
+def _parse_worldbank_wds_json(raw_txt: str, max_items: int = 15) -> list[RawFeedEntry]:
+    """Parse World Bank Documents & Reports (`search.worldbank.org/api/v2/wds?format=json`) working papers."""
+    try:
+        payload = json.loads(raw_txt)
+    except Exception:
+        return []
+    docs = payload.get("documents")
+    if not isinstance(docs, dict):
+        return []
+    entries: list[RawFeedEntry] = []
+    for _, doc in docs.items():
+        if not isinstance(doc, dict) or not doc.get("display_title"):
+            continue
+        title = re.sub(r"\s+", " ", str(doc.get("display_title") or "")).strip()
+        raw_url = str(doc.get("url") or doc.get("pdfurl") or "").strip().replace("http://", "https://")
+        pdf_url = str(doc.get("pdfurl") or "").strip().replace("http://", "https://")
+        if not title or not raw_url:
+            continue
+        abs_obj = doc.get("abstracts")
+        raw_abs = str(abs_obj.get("cdata!") or "") if isinstance(abs_obj, dict) else str(abs_obj or "")
+        clean_abs = re.sub(r"\s+", " ", raw_abs).strip()
+        pub_dt = str(doc.get("docdt") or doc.get("last_modified_date") or "").strip()
+        doi = extract_doi(f"{raw_url} {str(doc.get('doi') or '')}")
+        entries.append(
+            RawFeedEntry(
+                title=title,
+                url=raw_url,
+                canonical_url=canonicalize_url(raw_url, "https://documents.worldbank.org"),
+                raw_published=pub_dt,
+                clean_text=clean_abs[:18000],
+                raw_tail_text=clean_abs[-400:],
+                outbound_links=[pdf_url] if pdf_url else [],
+                pdf_enclosure_url=pdf_url,
+                audio_enclosure_url="",
+                doi=doi,
+                is_substack_html=False,
+            )
+        )
+        if len(entries) >= max_items:
+            break
+    return entries
+
+
 def parse_feed_bytes(xml_bytes: bytes, source_url: str = "", max_items: int = 15) -> list[RawFeedEntry]:
     """
     3-stage tolerant feed parser:
       1. DTD-safe XML decode (respecting XML encoding header when ISO-8859-1 / windows-1252) + `ET.fromstring`
       2. Sanitized XML (`sanitize_broken_xml`) + `ET.fromstring`
-      3. `feedparser.parse(xml_bytes)` raw-bytes tolerant recovery
+      3. `feedparser.parse(xml_bytes)` raw-bytes tolerant recovery (plus World Bank WDS JSON working-paper support)
     """
     if not xml_bytes:
         return []
@@ -210,6 +256,11 @@ def parse_feed_bytes(xml_bytes: bytes, source_url: str = "", max_items: int = 15
 
     if not raw_txt:
         return []
+
+    if raw_txt.startswith("{") and '"documents"' in raw_txt[:1200]:
+        wb_entries = _parse_worldbank_wds_json(raw_txt, max_items=max_items)
+        if wb_entries:
+            return wb_entries
 
     feed_level_substack = bool(
         re.search(r"<generator[^>]*>Substack</generator>", raw_txt[:2500], re.I)
@@ -291,6 +342,201 @@ def build_proxied_url(proxy_endpoint: str, feed_url: str) -> str:
 
 
 HttpGetFn = Callable[[str, int], tuple[int, bytes]]
+
+SKIP_ARTICLE_RESCUE_URL_RE = re.compile(
+    r"(?:/videos?/|/podcasts?/|/audio/|BS_ViewBulletin\.aspx|\.pdf(?:\?|$)|youtube\.com|spotify\.com)",
+    re.I,
+)
+
+
+def _extract_readable_article_html(raw_html: str) -> str:
+    """Isolate `<article>` or `<main>` prose from full webpage HTML, stripping chrome/navigation."""
+    m = re.search(r"<article\b[^>]*>([\s\S]*?)</article>", raw_html, re.I)
+    if not m or len(m.group(1)) < 400:
+        m_main = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.I)
+        if m_main and len(m_main.group(1)) > (len(m.group(1)) if m else 0):
+            m = m_main
+    fragment = m.group(1) if m else raw_html
+    fragment = re.sub(
+        r"<(?:nav|header|footer|aside|form|noscript|svg|button|iframe)\b[^>]*>[\s\S]*?</(?:nav|header|footer|aside|form|noscript|svg|button|iframe)>",
+        " ",
+        fragment,
+        flags=re.I,
+    )
+    return fragment
+
+
+def enrich_short_open_entries_html(
+    entries: list[RawFeedEntry],
+    src: dict,
+    *,
+    timeout: int = 10,
+    max_fetches: int = 6,
+) -> int:
+    """
+    Upgrade summary-only open RSS entries (`ecb-blog`, `owid`, `aeon`, `asteriskmag`, `fed-speeches`,
+    `icrier`, etc.) by fetching clean `<article>`/`<main>` prose via SSRF-safe `safe_urlopen`.
+    Never runs on `hard_paywall`, `expects_pdf`, or `MICROBLOG_RADAR` feeds.
+    """
+    if (
+        not entries
+        or src.get("known_paywall_mode") == "hard_paywall"
+        or bool(src.get("expects_pdf"))
+        or src.get("pedigree") == "MICROBLOG_RADAR"
+    ):
+        return 0
+
+    ctx = ssl.create_default_context()
+    site_url = src.get("site_url") or src.get("feed_url", "")
+    upgraded = 0
+    attempted = 0
+
+    for entry in entries:
+        if attempted >= max_fetches:
+            break
+        if len(entry.clean_text) >= 420:
+            continue
+        if not entry.url.startswith(("http://", "https://")) or SKIP_ARTICLE_RESCUE_URL_RE.search(entry.url):
+            continue
+        # Fix accidental double-slashes in institutional URLs (e.g. ECB `europa.eu//press/...`)
+        parts = urllib.parse.urlsplit(entry.url)
+        norm_path = re.sub(r"/{2,}", "/", parts.path)
+        fetch_url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, norm_path, parts.query, ""))
+        attempted += 1
+        try:
+            req = urllib.request.Request(
+                fetch_url,
+                headers={
+                    "User-Agent": BROWSER_UA,
+                    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+                    "Accept-Language": "en-US,en;q=0.9",
+                },
+            )
+            with safe_urlopen(req, timeout=timeout, context=ctx) as resp:
+                ctype = (resp.headers.get("Content-Type") or "").lower()
+                if "html" not in ctype and "xml" not in ctype:
+                    continue
+                raw_page = resp.read(1_600_000).decode("utf-8", errors="replace")
+            frag = _extract_readable_article_html(raw_page)
+            clean_txt, raw_tail = html_to_text_and_tail(frag)
+            clean_txt = clean_txt.lstrip("\ufeff \t\r\n")
+            if len(clean_txt) >= max(420, len(entry.clean_text) + 250):
+                entry.clean_text = clean_txt[:18000]
+                entry.raw_tail_text = raw_tail
+                new_links = extract_outbound_links(frag, site_url or fetch_url)
+                if new_links:
+                    merged = list(dict.fromkeys([*entry.outbound_links, *new_links]))
+                    entry.outbound_links = merged[:60]
+                if not entry.doi:
+                    entry.doi = extract_doi(f"{fetch_url} {frag[:2000]}")
+                upgraded += 1
+        except Exception:
+            continue
+
+    return upgraded
+
+
+def _try_wordpress_rest_entries(
+    site_url: str,
+    feed_url: str,
+    timeout: int,
+    max_items: int,
+) -> list[RawFeedEntry]:
+    """
+    Sanctioned Automattic WordPress.com (`public-api.wordpress.com`) and self-hosted WP REST
+    (`/wp-json/wp/v2/posts`) fallback when WordPress RSS endpoints return HTTP 403 to feed readers.
+    """
+    import json as _json
+
+    host = urllib.parse.urlsplit(site_url or feed_url).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if not host or "." not in host or "substack.com" in host:
+        return []
+
+    ctx = ssl.create_default_context()
+    headers = {"User-Agent": "FathomReader/0.2 (+https://fathom.bebhuvan.com)", "Accept": "application/json"}
+
+    # 1. WordPress.com / Automattic VIP public API
+    wpcom_url = f"https://public-api.wordpress.com/rest/v1.1/sites/{urllib.parse.quote(host)}/posts/?number={max_items}"
+    try:
+        req = urllib.request.Request(wpcom_url, headers=headers)
+        with safe_urlopen(req, timeout=min(timeout, 12), context=ctx) as resp:
+            payload = _json.loads(resp.read(2_500_000).decode("utf-8", errors="replace"))
+        posts = payload.get("posts") if isinstance(payload, dict) else None
+        if isinstance(posts, list) and posts:
+            out: list[RawFeedEntry] = []
+            for p in posts[:max_items]:
+                if not isinstance(p, dict):
+                    continue
+                link = str(p.get("URL") or "").strip()
+                raw_title = str(p.get("title") or "").strip()
+                title, _ = html_to_text_and_tail(raw_title)
+                raw_html = str(p.get("content") or p.get("excerpt") or "")
+                clean_text, raw_tail = html_to_text_and_tail(raw_html)
+                if not link or not title:
+                    continue
+                out.append(
+                    RawFeedEntry(
+                        title=title,
+                        url=link,
+                        canonical_url=canonicalize_url(link, site_url or link),
+                        raw_published=str(p.get("date") or ""),
+                        clean_text=clean_text[:18000],
+                        raw_tail_text=raw_tail,
+                        outbound_links=extract_outbound_links(raw_html, site_url or link),
+                        doi=extract_doi(f"{link} {raw_html[:1500]}"),
+                        is_substack_html=False,
+                    )
+                )
+            if out:
+                return out
+    except Exception:
+        pass
+
+    # 2. Standard WordPress REST v2 endpoint (`/wp-json/wp/v2/posts`)
+    wpv2_url = f"https://{host}/wp-json/wp/v2/posts?per_page={max_items}"
+    try:
+        req = urllib.request.Request(wpv2_url, headers=headers)
+        with safe_urlopen(req, timeout=min(timeout, 12), context=ctx) as resp:
+            posts = _json.loads(resp.read(2_500_000).decode("utf-8", errors="replace"))
+        if isinstance(posts, list) and posts:
+            out = []
+            for p in posts[:max_items]:
+                if not isinstance(p, dict):
+                    continue
+                link = str(p.get("link") or "").strip()
+                t_obj = p.get("title") or {}
+                raw_title = str(t_obj.get("rendered") if isinstance(t_obj, dict) else t_obj or "").strip()
+                title, _ = html_to_text_and_tail(raw_title)
+                c_obj = p.get("content") or {}
+                e_obj = p.get("excerpt") or {}
+                raw_html = str(
+                    (c_obj.get("rendered") if isinstance(c_obj, dict) else "")
+                    or (e_obj.get("rendered") if isinstance(e_obj, dict) else "")
+                )
+                clean_text, raw_tail = html_to_text_and_tail(raw_html)
+                if not link or not title:
+                    continue
+                out.append(
+                    RawFeedEntry(
+                        title=title,
+                        url=link,
+                        canonical_url=canonicalize_url(link, site_url or link),
+                        raw_published=str(p.get("date_gmt") or p.get("date") or ""),
+                        clean_text=clean_text[:18000],
+                        raw_tail_text=raw_tail,
+                        outbound_links=extract_outbound_links(raw_html, site_url or link),
+                        doi=extract_doi(f"{link} {raw_html[:1500]}"),
+                        is_substack_html=False,
+                    )
+                )
+            if out:
+                return out
+    except Exception:
+        pass
+
+    return []
 
 
 def _conditional_http_get(
@@ -405,6 +651,8 @@ def fetch_single_feed(
             )
 
         entries = parse_feed_bytes(raw_bytes, site_url, max_items=config.max_items_per_feed)
+        if http_get is None and entries:
+            enrich_short_open_entries_html(entries, src, timeout=min(10, config.feed_timeout_sec), max_fetches=6)
         return FeedFetchOutcome(
             source=src,
             ok=True,
@@ -417,6 +665,20 @@ def fetch_single_feed(
             last_modified=new_lm or prev_lm,
         )
     except urllib.error.HTTPError as exc:
+        if http_get is None and exc.code in (401, 403, 406, 429):
+            wp_entries = _try_wordpress_rest_entries(site_url, feed_url, config.feed_timeout_sec, config.max_items_per_feed)
+            if wp_entries:
+                enrich_short_open_entries_html(wp_entries, src, timeout=min(10, config.feed_timeout_sec), max_fetches=4)
+                lat_ms = int((time.perf_counter() - t0) * 1000)
+                return FeedFetchOutcome(
+                    source=src,
+                    ok=True,
+                    status_label=f"OK 200 ({len(wp_entries)} items) [wp-api]",
+                    http_code=200,
+                    used_proxy=False,
+                    latency_ms=lat_ms,
+                    entries=wp_entries,
+                )
         lat_ms = int((time.perf_counter() - t0) * 1000)
         return FeedFetchOutcome(
             source=src,

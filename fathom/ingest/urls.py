@@ -44,6 +44,8 @@ SKIP_OUTBOUND_HOSTS = (
     "gravatar.com",
     "stripe.com",
     "razorpay.com",
+    "google.com/preferences",
+    "news.google.com",
     "mailto:",
 )
 

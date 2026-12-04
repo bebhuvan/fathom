@@ -27,9 +27,12 @@ from fathom.llm.router import NIMRouter
 from fathom.models import AccessState
 
 PROMO_OR_ROUNDUP_RE = re.compile(
-    r"\b(?:open\s+thread|links\s+for\s+(?:today|the\s+week)|weekly\s+roundup|friday\s+links|"
-    r"assorted\s+links|podcast\s+episode|housekeeping|subscriber\s+chat|book\s+review\s+contest|"
-    r"classifieds|sponsored\s+by|join\s+our\s+webinar|register\s+now|office\s+hours)\b",
+    r"(?:\[ainews\]|\b(?:open\s+thread|links\s+for\s+(?:today|the\s+week|\w+day)|weekly\s+roundup|daily\s+digest|"
+    r"friday\s+links|assorted\s+links|reading\s+list|(?:partial[- )]+)?crosspost|year\s+in\s+illustration|"
+    r"podcast\s+episode|episode\s+transcript|listen\s+and\s+watch\s+now|watch\s+on\s+youtube|"
+    r"arrives\s+to\s+subscribers|gift\s+subscriptions?|gift-wrapped|"
+    r"housekeeping|subscriber\s+chat|book\s+review\s+contest|mailbag|"
+    r"classifieds|sponsored\s+by|join\s+our\s+webinar|register\s+now|office\s+hours)\b)",
     re.I,
 )
 MECHANISM_SIGNALS_RE = re.compile(
@@ -134,47 +137,58 @@ def _heuristic_score_item(item: dict) -> ItemDecisionScore:
 
     sample = f"{title}\n{text[:2000]}"
     promo_hits = len(PROMO_OR_ROUNDUP_RE.findall(sample))
+    title_promo = bool(PROMO_OR_ROUNDUP_RE.search(title))
     out_links_cnt = len(item.get("outbound_links") or [])
-    is_link_dump = out_links_cnt >= 12 and char_len < 3500
-    promo_prob = min(0.95, 0.06 + (0.42 * promo_hits) + (0.35 if is_link_dump else 0.0))
+    links_per_1k = out_links_cnt / max(1.0, char_len / 1000.0)
+    is_link_dump = (out_links_cnt >= 12 and char_len < 3500) or (out_links_cnt >= 22 and links_per_1k >= 3.4)
+    promo_prob = min(
+        0.96,
+        0.05 + (0.42 * promo_hits) + (0.30 if title_promo else 0.0) + (0.38 if is_link_dump else 0.0),
+    )
 
     mech_hits = len(MECHANISM_SIGNALS_RE.findall(sample))
     if tier == 1 or ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL", "CENTRAL_BANK"):
-        primary_prob = 0.92 if acc_state == AccessState.OPEN_FULL_PDF.value else 0.84
+        primary_prob = 0.92 if acc_state == AccessState.OPEN_FULL_PDF.value else 0.82
     elif ped in ("THINK_TANK", "ANALYST_DESK"):
-        primary_prob = min(0.82, 0.55 + 0.04 * mech_hits + min(0.15, num_dens * 0.02))
+        primary_prob = min(0.84, 0.56 + 0.045 * mech_hits + min(0.16, num_dens * 0.022))
     else:
-        primary_prob = min(0.76, 0.38 + 0.05 * mech_hits + min(0.18, num_dens * 0.025))
+        primary_prob = min(0.80, 0.42 + 0.05 * mech_hits + min(0.18, num_dens * 0.025))
 
     if promo_prob >= 0.55:
         primary_prob = max(0.08, primary_prob - 0.45)
 
     india_prob = 0.92 if d["region_lens"] == "india" else (0.55 if d["india_lens"] else 0.05)
 
-    if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL") or (char_len >= 5500 and mech_hits >= 4):
+    if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL") or (char_len >= 4800 and (mech_hits >= 3 or ped == "INDIE_ESSAY") and links_per_1k < 2.8):
         half_life = "lindy"
     elif promo_prob >= 0.50 or char_len < 1600:
         half_life = "pulse"
     else:
         half_life = "arc"
 
-    info_gain = 1.05
+    info_gain = 1.12
     if tier == 1:
-        info_gain += 0.55
+        info_gain += 0.22
+    elif tier == 2:
+        info_gain += 0.14
+    else:
+        info_gain += 0.10
     if acc_state == AccessState.OPEN_FULL_PDF.value:
-        info_gain += 0.40
+        info_gain += 0.38
+    elif acc_state == AccessState.ABSTRACT_ONLY.value:
+        info_gain -= 0.08
     elif acc_state == AccessState.PAYWALLED_PREVIEW.value:
-        info_gain -= 0.25
+        info_gain -= 0.22
     info_gain += min(0.55, num_dens * 0.065)
-    info_gain += min(0.45, mech_hits * 0.08)
-    info_gain += min(0.25, min(char_len, 7500) / 30000.0)
+    info_gain += min(0.52, mech_hits * 0.09)
+    info_gain += min(0.32, min(char_len, 9000) / 28000.0)
     if promo_prob >= 0.50:
-        info_gain -= 0.95
+        info_gain -= 1.05
     info_gain = round(max(0.10, min(2.95, info_gain)), 3)
 
     return ItemDecisionScore(
         item_id=str(item["id"]),
-        judge_backend="calibrated-fallback-v2",
+        judge_backend="calibrated-fallback-v3",
         is_primary_prob=round(primary_prob, 3),
         is_promo_or_roundup_prob=round(promo_prob, 3),
         india_transmission_prob=round(india_prob, 3),
@@ -218,6 +232,7 @@ class DecisionJudge:
         if (
             row
             and str(row["primary_class"]) in CATALOGUE_CLASSES
+            and str(row["judge_backend"]) in ("gemini-decision-1", "calibrated-fallback-v3")
             and (str(row["judge_backend"]) == "gemini-decision-1" or not (self.live_gemini_enabled and allow_live_api))
         ):
             return ItemDecisionScore(

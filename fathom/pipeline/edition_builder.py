@@ -17,8 +17,10 @@ from pathlib import Path
 
 from fathom.catalogue import enrich_edition_with_catalogue_metadata
 from fathom.config import FathomConfig
+from fathom.db import unpack_vector_f32
 from fathom.desk.composer import ALLOWED_TWO_SIDED_PAIRS, compose_opening_line, compose_sounding, compose_unheard
 from fathom.enrich.indicators import refresh_indicators
+from fathom.llm.registry import EMBED_PRIMARY_MODEL
 from fathom.llm.router import NIMRouter
 from fathom.memory.connections import (
     discover_and_adjudicate_crossings,
@@ -226,13 +228,39 @@ def index_published_leaves(conn: sqlite3.Connection, edition_slug: str, sounding
     conn.commit()
 
 
+def _recompute_centroid_for_sources(conn: sqlite3.Connection, sources: list[dict], fallback: list[float] | None = None) -> list[float] | None:
+    vecs: list[list[float]] = []
+    for src in sources or []:
+        iid = src.get("item_id")
+        if not iid:
+            continue
+        row = conn.execute(
+            """
+            SELECT e.vector_blob, e.vector_json
+            FROM items i
+            JOIN embeddings_cache e ON e.content_hash = i.content_hash AND e.model = ?
+            WHERE i.id = ?
+            """,
+            (EMBED_PRIMARY_MODEL, str(iid)),
+        ).fetchone()
+        if row:
+            if row["vector_blob"]:
+                vecs.append(list(unpack_vector_f32(bytes(row["vector_blob"]))))
+            elif row["vector_json"]:
+                vecs.append(json.loads(row["vector_json"]))
+    if not vecs:
+        return fallback
+    dim = len(vecs[0])
+    return [sum(v[d] for v in vecs) / len(vecs) for d in range(dim)]
+
+
 def build_and_export_edition(
     conn: sqlite3.Connection,
     config: FathomConfig,
     router: NIMRouter,
     *,
     max_packets: int = 7,
-    max_papers: int = 8,
+    max_papers: int = 12,
     max_indies: int = 8,
     max_stream: int = 26,
     refresh_open_data: bool = True,
@@ -242,7 +270,10 @@ def build_and_export_edition(
         refresh_indicators(conn, config)
     ensure_thread_centroids(conn, router)
 
-    candidates = assemble_edition_candidates(conn, config, router, max_packets=max_packets + 4)
+    edition_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
+    candidates = assemble_edition_candidates(
+        conn, config, router, max_packets=max_packets + 4, edition_slug=edition_slug
+    )
 
     ready_soundings: list[dict] = []
     needs_eye_soundings: list[dict] = []
@@ -265,11 +296,19 @@ def build_and_export_edition(
             needs_eye_soundings.append(composed)
             continue
 
-        # Re-match thread strictly against coherent surviving sources if Beat Analyst/Composer pruned stragglers
-        if len(composed.get("sources") or []) < len(pkt.get("sources") or []):
+        # Re-match thread strictly against coherent surviving sources WITH recomputed centroid!
+        surviving_centroid = _recompute_centroid_for_sources(
+            conn, composed.get("sources") or [], fallback=pkt.get("centroid")
+        )
+        pkt["centroid"] = surviving_centroid
+        if len(composed.get("sources") or []) < len(pkt.get("sources") or []) or t_match is None:
             t_match = match_packet_to_thread(
                 conn,
-                {"anchor_title": composed["headline"], "sources": composed["sources"]},
+                {
+                    "anchor_title": f"{composed['headline']}. {composed.get('claim', '')}",
+                    "centroid": surviving_centroid,
+                    "sources": composed["sources"],
+                },
                 router=router,
             )
 
@@ -333,9 +372,8 @@ def build_and_export_edition(
     opening_lines = [compose_opening_line(router, it) for it in candidates["indie_long_reads"][:max_indies]]
 
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    edition_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
 
-    # Assign permanent v16 Catalogue drawer, classes (`IN`/`MO`/`TE`/`PO`), accession IDs, and glyphs
+    # Assign permanent v16 Catalogue drawer, classes (`EC`/`GP`/`AI`/`EN`/`SC`/`HI`/`SO`/`VA`), accession IDs, and glyphs
     catalogue_meta = enrich_edition_with_catalogue_metadata(
         conn,
         edition_slug,

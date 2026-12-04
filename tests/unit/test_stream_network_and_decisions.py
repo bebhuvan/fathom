@@ -276,7 +276,7 @@ def test_stream_wire_clustering_anti_slop_and_cross_domain_network(tmp_path: Pat
                     ]
                 }
             )
-        if "structural links between two Fathom Running Threads" in sys_msg:
+        if "structural links between two Fathom" in sys_msg:
             return 200, json.dumps(
                 {
                     "choices": [

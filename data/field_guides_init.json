@@ -3,8 +3,8 @@
     {
       "slug": "ai-and-power",
       "title": "AI, Compute & State Power",
-      "subtitle": "Export controls, hyperscaler capex, model unit economics, and whether intelligence shows up in GDP.",
-      "lens_summary": "Tracks physical compute bottlenecks (packaging, HBM, transformers), US-China diffusion, model commoditization, and enterprise productivity.",
+      "subtitle": "Export controls, hyperscaler capex, model unit economics, and how autonomous software reshapes work.",
+      "lens_summary": "Tracks physical compute bottlenecks (packaging, HBM, transformers), US-China diffusion, model commoditization, and labor-market sorting.",
       "sort_order": 1,
       "threads": [
         {
@@ -18,6 +18,10 @@
         {
           "slug": "economics-of-foundation-models",
           "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?"
+        },
+        {
+          "slug": "ai-agents-and-labor-sorting",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?"
         }
       ]
     },
@@ -36,9 +40,9 @@
     },
     {
       "slug": "grid-and-green-transition",
-      "title": "The Grid & Industrial Transition",
-      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and carbon border taxes.",
-      "lens_summary": "Connects Chinese clean-tech manufacturing deflation with grid physics, nuclear/gas baseload, and EU CBAM trade friction.",
+      "title": "The Grid, Climate & Industrial Transition",
+      "subtitle": "Cheap solar modules meeting slow interconnection queues, data-center load spikes, and warming anomalies.",
+      "lens_summary": "Connects clean-tech manufacturing deflation with grid physics, baseload power, carbon border taxes, and physical climate feedbacks.",
       "sort_order": 3,
       "threads": [
         {
@@ -48,6 +52,10 @@
         {
           "slug": "datacenter-power-and-grid-allocation",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?"
+        },
+        {
+          "slug": "emissions-plateau-vs-warming-acceleration",
+          "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?"
         }
       ]
     },
@@ -69,11 +77,28 @@
       ]
     },
     {
+      "slug": "global-macro-and-debt",
+      "title": "Sovereign Debt, Credit & Growth",
+      "subtitle": "Post-war debt ratios, leveraged bond buyers, central-bank balance sheets, and how credit cycles shape innovation.",
+      "lens_summary": "Tracks sovereign bond market plumbing, fiscal dominance pressures, and how financial tightening alters long-run R&D and productivity.",
+      "sort_order": 5,
+      "threads": [
+        {
+          "slug": "sovereign-debt-and-bond-vigilantes",
+          "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?"
+        },
+        {
+          "slug": "credit-cycles-and-frontier-innovation",
+          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?"
+        }
+      ]
+    },
+    {
       "slug": "india-in-the-world",
       "title": "India in the World Economy",
-      "subtitle": "Structural poverty reduction, manufacturing value-add, the RBI's trilemma balancing act, and state capacity.",
-      "lens_summary": "Situates India's growth, external balances, and industrial policy inside global trade and capital-flow shifts.",
-      "sort_order": 5,
+      "subtitle": "Structural poverty reduction, manufacturing value-add, household capital markets, and the RBI's trilemma.",
+      "lens_summary": "Situates India's growth, external balances, financialization, and industrial policy inside global trade and capital-flow shifts.",
+      "sort_order": 6,
       "threads": [
         {
           "slug": "rbi-impossible-trinity",
@@ -86,6 +111,23 @@
         {
           "slug": "india-structural-growth-and-jobs",
           "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?"
+        },
+        {
+          "slug": "india-household-savings-and-market-depth",
+          "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?"
+        }
+      ]
+    },
+    {
+      "slug": "institutions-and-state-capacity",
+      "title": "Institutions, Law & State Capacity",
+      "subtitle": "Permitting vetoes, procurement reform, courts, bureaucratic incentives, and historical lessons in governance.",
+      "lens_summary": "Examines why capable states stall on physical delivery and how legal, regulatory, and administrative architectures evolve.",
+      "sort_order": 7,
+      "threads": [
+        {
+          "slug": "permitting-and-state-delivery",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?"
         }
       ]
     },
@@ -94,7 +136,7 @@
       "title": "Science, Math & Bio Inflections",
       "subtitle": "Formalized AI mathematics, programmable biology, clinical bottlenecks, and scientific replication.",
       "lens_summary": "Follows verified capability jumps in theorem proving, therapeutics, and research methodology where lab breakthroughs meet real-world validation.",
-      "sort_order": 6,
+      "sort_order": 8,
       "threads": [
         {
           "slug": "ai-formal-math-and-scientific-discovery",
@@ -103,6 +145,19 @@
         {
           "slug": "programmable-biotech-and-clinical-translation",
           "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?"
+        }
+      ]
+    },
+    {
+      "slug": "society-and-demography",
+      "title": "Demography, Longevity & Human Capital",
+      "subtitle": "Falling fertility, lengthening lifespans, retirement finance, migration, and educational mobility.",
+      "lens_summary": "Tracks how demographic transition and subjective beliefs reshape household saving, labor supply, cities, and social institutions.",
+      "sort_order": 9,
+      "threads": [
+        {
+          "slug": "longevity-fertility-and-retirement",
+          "question": "As fertility falls below replacement and lifespans lengthen, how must retirement finance, migration, and labor markets adapt?"
         }
       ]
     }

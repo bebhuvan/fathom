@@ -1,4 +1,184 @@
 {
-  "updated_at": "2026-12-04T02:46:14Z",
-  "held_soundings": []
+  "updated_at": "2026-12-04T04:16:47Z",
+  "held_soundings": [
+    {
+      "packet_id": "pkt-eee1e12dad",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "AI Acceleration Evidence Splits on Superintelligence Timeline",
+      "claim": "METR's data showing Anthropic's AI research acceleration is real but contested as proof of imminent superintelligence, with critics citing diminishing returns and experimental compute confounds while proponents cite benchmark doubling rates and forecasting track records [1][2].",
+      "mechanism": "METR measured Anthropic's internal AECI metric showing AI automating research tasks, but critics argue this only proves AI R&D automation\u2014not the leap to general superintelligence\u2014since external bottlenecks like data collection in non-AI domains remain unaddressed [1][3]. Diminishing returns in research spending mean accelerating AI progress may require exponentially more compute and money, while experimental compute growth could be roughly as important as AI uplift in explaining the acceleration and METR did not rule it out [1][3]. Proponents counter that task-length doubling every 3-4 months since 2024, Millennium Prize problem solutions, and superforecasters assigning only 2.3% probability to an IMO gold by 2025\u2014which occurred in July 2025\u2014suggest the superintelligence perspective is directionally correct [2].",
+      "body_markdown": "METR's data showing Anthropic's AI research acceleration is real but contested as proof of imminent superintelligence, with critics citing diminishing returns and experimental compute confounds while proponents cite benchmark doubling rates and forecasting track records [1][2].\n\nMETR measured Anthropic's internal AECI metric showing AI automating research tasks, but critics argue this only proves AI R&D automation\u2014not the leap to general superintelligence\u2014since external bottlenecks like data collection in non-AI domains remain unaddressed [1][3]. Diminishing returns in research spending mean accelerating AI progress may require exponentially more compute and money, while experimental compute growth could be roughly as important as AI uplift in explaining the acceleration and METR did not rule it out [1][3]. Proponents counter that task-length doubling every 3-4 months since 2024, Millennium Prize problem solutions, and superforecasters assigning only 2.3% probability to an IMO gold by 2025\u2014which occurred in July 2025\u2014suggest the superintelligence perspective is directionally correct [2].",
+      "contrast_pair": {
+        "labels": [
+          "Claim",
+          "Catch"
+        ],
+        "left_points": [
+          "Task-length doubling accelerated to every 3-4 months since 2024; AI solved Millennium Prize problems (Riemann hypothesis verified) [2]",
+          "Superforecasters gave only 2.3% chance to IMO gold by 2025\u2014achieved July 2025; Kokotajlo's 2021 scenario held up through 2026 [2]"
+        ],
+        "right_points": [
+          "METR only measures AI research automation, not SAR-to-TED-AI leap; external bottlenecks (data collection outside AI) unaddressed [3]",
+          "Experimental compute could be roughly as important as AI uplift in explaining acceleration; diminishing returns mean accelerating progress may require exponentially more spend [1][3]"
+        ],
+        "open_note": ""
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "condition": "Future evidence that AI R&D automation does not translate into broader capability gains because of external bottlenecks such as data collection outside AI research",
+        "watching": "METR and AI Futures Project updates on automation breadth",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "Future evidence that AI R&D automation does not translate into broader capability gains because of external bottlenecks such as data collection outside AI research",
+      "beat": "economics",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Diminishing returns also mean that accelerating AI progress will require exponentially more of other resources, such as compute and money.",
+          "source_name": "Noahpinion",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://www.noahpinion.blog/p/does-it-really-matter-if-theres-an",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "If the superintelligence perspective is true, it is perhaps the most important truth in the history of humanity.",
+          "source_name": "Conspicuous Cognition",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 3,
+          "quote": "Thus, I expect experimental compute to be roughly as important as AI uplift in explaining Anthropic\u2019s acceleration \u2013 which diminishes AI uplift as the majority explanation for the acceleration.",
+          "source_name": "Beyond Imitation (Karthik Tadepalli)",
+          "pedigree": "INDIE_ESSAY",
+          "url": "https://blog.karthiktadepalli.com/p/asi-2027",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        }
+      ],
+      "origin_context": [
+        {
+          "title": "Recursive self-improvement",
+          "extract": "Recursive self-improvement (RSI) is a hypothetical process in which an artificial intelligence (AI) system iteratively designs a more capable successor. Advocates of the concept claim that this may trigger an intelligence explosion, where such iterative improvements cause ever more capable AI systems, potentially resulting in the creation of an artificial superintelligence.",
+          "url": "https://en.wikipedia.org/wiki/Recursive_self-improvement",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        },
+        {
+          "title": "Diminishing returns",
+          "extract": "In economics, diminishing returns means the decrease in marginal (incremental) output of a production process as the amount of a single factor of production is incrementally increased, holding all other factors of production equal. The law of diminishing returns states that in a productive process, if a factor of production continues to increase\u2014while holding all other production factors constant\u2014at some point, a further incremental unit of input will return a lower amount of output. The law of diminishing returns does not imply a decrease in overall production capabilities; rather, it defines a point on a production curve at which producing an additional unit of output will result in a lower unit of profit. Under diminishing returns, the output remains positive, but productivity and efficiency decrease.",
+          "url": "https://en.wikipedia.org/wiki/Diminishing_returns",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        }
+      ],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "ff722b99d2c994ba",
+          "source_id": "sw-noahpinion",
+          "source_name": "Noahpinion",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "economics",
+          "title": "Does it really matter if there\u2019s an intelligence explosion?",
+          "url": "https://www.noahpinion.blog/p/does-it-really-matter-if-theres-an",
+          "doi": "",
+          "published_at": "2026-11-20T10:13:06Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Vernor Vinge is possibly my favorite science fiction author of all time. 1 The Singularity, which he famously predicted would happen somewhere between 2005 and 2030, features heavily in most of his stories . It usually happens the same way: an Intelligence Explosion, of the type envisioned by I.J. Good \u2014 the smarter AI gets, the faster it\u2019s able to make itself even smarter, meaning that AI becomes godlike nearly instantaneously once it reaches a certain threshold of capability. \n Almost every discussion about AI safety that I hear in San Francisco or read in the tech blogosphere centers around this sort of event. The discussions are all about whether recursive self-improvement (RSI) is near, and whether we should \u201cpace the frontier\u201d \u2014 i.e., deliberately slow down or pause AI progress \u2014 to stop RSI from creating an intelligence explosion.\n As I\u2019ve listened to these arguments, I\u2019ve grown increasingly skeptical that this is the right discussion we should be having. But before I explain why, let me quickly summarize the debate itself, to give an idea of what the arguments look like. \n The intelligence explosion debate, in brief\n In fact, I\u2019ve published some pieces of that discussion on this blog. Back in September, Ramez Naam wrote a guest post arguing that an intelligence explosion is not imminent:\n\n His basic arguments were:\n OpenAI data show that AI is still only able to automate short chunks of the AI research process.\n\n AI research is subject to diminishing returns, so that each increase in AI capability should buy less of a speedup in the pace of automated research.\n\n Diminishing returns also mean that accelerating AI progress will require exponentially more of other resources, such as compute and money. \n\n There\u2019s no sign yet of an acceleration in the rate of AI progress. \n\n In a follow-up post , Ramez did a deeper dive on the topic of agent swarms, arguing that they\u2019re not as effective as many people believe.\n Theo Jaffee echoed these arguments , noting that OpenAI\u2019s data shows that AI hasn\u2019t even been able to fully automate smaller research tasks yet:\n\n Source: OpenAI via Theo Jaffee \n Luis Garicano and Alex Imas also wrote a post downplaying the likelihood of an intelligence explosion:\n Silicon Continent \n Are we approaching an intelligence explosion?\n\n (Dear reader: this is an unusual post; it gets a bit technical. Alex and I are trying to do something hard here: look at the data and try to understand what they tell us about the intelligence explosion. There is math, Greek letters, and two models. So please bear with us, and if you are bored, apologies. We think it is worth making an exception here\u2026\n Read more \n 19 days ago \u00b7 65 likes \u00b7 13 comments \u00b7 Luis Garicano and Alex Imas\n\n Their arguments are more economic in nature. They show that although AI progress has accelerated, it also shows diminishing returns in terms of research spending, meaning that every unit of progress has come with a higher price tag:\n\n Source: Garicano and Imas \n They also estimate an economic model of RSI, 2 and conclude that ideas in AI research are probably getting harder to find, reducing the likelihood of an intelligence explosion.\n On the other side of the debate, we have the recent METR report about Anthropic\u2019s internal progress in automating AI research. The report uses Anthropic\u2019s own internal measure of AI capability, AECI, rather than the better-known public ECI. It also relies on data that aren\u2019t public, meaning that deciding how much of the report to believe requires a lot of guesswork and assumption-making. But the basic story METR tells is that Claude is already speeding up Anthropic\u2019s research process by a lot:\n As we describe below, we were able to confidently determine that the acceleration [of AI progress in late 2025] was not due to an acceleration in the rate of growth of training compute\u2026We guess that a majority (perhaps \u224880%) of the current\u2026acceleration is due to AI.\n\n Dwarkesh Patel, meanwhile, argues that AI research isn\u2019t that different from math, and that the same factors that made AI suddenly go from useless to godlike at math will happen soon with AI\u2019s own self-improvement:\n Dwarkesh Podcast \n The avalanche that hit math is coming for AI development\n\n Read more \n 18 days ago \u00b7 547 likes \u00b7 103 comments \u00b7 Dwarkesh Patel\n\n He writes:\n It\u2019s crazy how fast we went from, in 2023, \u201cThis model can\u2019t reliably add four-digit numbers,\u201d to\u2026about a month ago, \u201cOkay, it fucking solved a Millennium Prize problem in 88 hours.\u201d\u2026\n AI research is actually surprisingly similar to the type of mathematical progress that current AIs are disproportionately good at: unlocking a ton of low-hanging fruit by applying a combination of incredible persistence and a superhuman capacity to connect ideas from lots of adjacent domains\u2026In every domain where we can check answers and give AIs thousands of rounds of practice\u2014for example, competitive programming contests, or well-scoped open math problems\u2014they\u2019ve gone from worse than most humans to better than the best humans within a few years\u2026AI research has those same verifiable properties\u2026\n Once AI is as good as the best humans at AI research, algorithmic progress will get radically faster\u2026Today\u2019s AIs already do work at about 10 times human speed. And automated researchers would also be working around the clock, nights and weekends included. As a result, each individual automated researcher will be cramming in roughly 50x more work every calendar week than a human research",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 2,
+          "item_id": "f3e71d319f7e0e1a",
+          "source_id": "sw-conspicuouscognition",
+          "source_name": "Conspicuous Cognition",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "philosophy",
+          "title": "The Crazy AI People Are Directionally Correct",
+          "url": "https://www.conspicuouscognition.com/p/the-crazy-ai-people-are-directionally",
+          "doi": "",
+          "published_at": "2026-11-22T16:28:30Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "Many people working on AI and AI safety, or involved with the rationalist and effective altruist communities, have coalesced around the following views:\n Imminent recursive self-improvement (RSI) . Within a few years, AI systems will likely automate most of the work involved in building better AI systems . The resulting feedback loop will then dramatically speed up AI progress .\n\n Imminent superintelligence . This process will quickly produce systems far more capable than even the most capable humans at virtually every cognitive task.\n\n Imminent transformation . Where previous general-purpose technologies like electricity or the internet took decades to change how we live, superintelligence will radically transform the world very shortly after arriving: perhaps a century of technological progress compressed into a decade , or rates of economic growth without historical precedent .\n\n Call this the \u201c superintelligence perspective \u201d.\n Each claim combines a view about the direction in which AI is heading with a view about speed and scale. 1 \n If the superintelligence perspective is true, it is perhaps the most important truth in the history of humanity.\n It would be nice to dismiss it as the ramblings of Elizabeth Holmes-style charlatans, but that would be wrong.\n For one thing, the perspective is taken seriously by many very smart, very well-informed people, including AI pioneers and people with impressive forecasting records . It is not just people working in the companies who endorse the superintelligence perspective, although tech leaders and AI engineers who endorse it should not be completely dismissed either. (Unlike Holmes, they have built perhaps the fastest-growing industry in human history on the basis of a technology that verifiably works across countless domains.)\n More importantly, the perspective is supported by persuasive arguments and plausible extrapolations from existing trends. The length of certain software tasks that frontier AI systems can complete with 50% reliability, measured by how long the tasks take skilled humans, has been doubling roughly every seven months since 2019, and closer to every three to four months since 2024 . This year alone, AI systems have found thousands of previously unknown vulnerabilities in widely used software and produced a computer-checked proof that appears to have solved one of mathematics\u2019 Millennium Prize problems. According to an assessment by the research organisation METR published recently, Anthropic\u2019s models have been improving on benchmarks at nearly twice their previous rate since October 2025, with most of the current acceleration probably due to AI itself. \n Just this week, a mathematician at Anthropic announced that, working with Claude, he had found a proof of the Riemann hypothesis, another Millennium Prize problem and perhaps the most famous open problem in all of mathematics. (This has now been independently verified .) This might be the most important advance in mathematics in a century.\n On capabilities, the forecasting record also seems to favour the crazy AI people (I use the term affectionately) over many of their critics. In a 2022 forecasting tournament , for example, a group of superforecasters\u2014those with a proven track record of successful prediction\u2014assigned only a 2.3% chance to an AI system achieving a gold-medal score at the International Mathematical Olympiad by 2025. It happened in July 2025. By contrast, a scenario that Daniel Kokotajlo, the lead author of \u201cAI 2027\u201d, wrote in 2021 about how AI would develop up to 2026 has held up surprisingly well .\n So, could the superintelligence perspective actually be true?\n Conspicuous Cognition is a reader-supported publication. To receive new posts and support my work, consider becoming a free or paid subscriber.\n\n Responsible AI Scepticism \n In debates about AI, I gravitate towards what I will call \u201c responsible AI scepticism \u201d.\n In saying this is responsible , I mean it faces up to the reality of rapid AI capabilities progress. It doesn\u2019t dismiss today\u2019s systems as stochastic parrots or fancy auto-complete, claim that AI can\u2019t do things it can do or is clearly on track to be able to do, or confidently predict that deep learning is about to \u201c hit a wall \u201d.\n Most fundamentally, it doesn\u2019t assume that human capabilities have mysterious underlying mechanisms that couldn\u2019t, in principle, be replicated in machines.\n It is sceptical of the superintelligence perspective, however.\n There are many such responsible sceptics , including people I have recently interviewed on my podcast, such as Steven Pinker , S\u00e9b Krier , and Arvind Narayanan .\n One aim I have here is to review some of the reasons that go into this responsible scepticism, which I am broadly sympathetic to. But another aim, which is in some ways more important, is to highlight the limits of this sceptical perspective.\n For one thing, none of the reasons for scepticism that I am aware of constitute knockdown arguments. This means that responsible sceptics must allow that the crazy AI people might be right. And this should weigh heavily on collective decision making.\n For another, these arguments show, at most, that the superintelligence perspective is wrong about speed and scale: that recursive self-improvement will be slower, superintelligence more uneven and less powerful, and AI-driven transformations more gradual than its proponents expect. But the strongest such arguments don\u2019t dispute that its proponents are direct",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 3,
+          "item_id": "cd0ac1a72765ebb5",
+          "source_id": "beyondimitation",
+          "source_name": "Beyond Imitation (Karthik Tadepalli)",
+          "tier": 3,
+          "pedigree": "INDIE_ESSAY",
+          "region": "global",
+          "beat": "development",
+          "title": "I don\u2019t expect superintelligence in 2027",
+          "url": "https://blog.karthiktadepalli.com/p/asi-2027",
+          "doi": "",
+          "published_at": "2026-11-22T07:54:47Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "clean_text": "I wrote an explainer of METR\u2019s report on Anthropic\u2019s AI acceleration, largely confirming their findings. But with time to reflect and new evidence, I\u2019ve become less and less comfortable with the position I endorsed. This is especially salient in light of the AI Futures Project\u2019s Q3.5 update , which uses the METR findings to forecast that AI systems will be superhuman at AI research in 2027. They put a 35-65% chance on top-expert-dominating AI (TED-AI) \u2013 AI that matches or exceeds top human experts at virtually all cognitive tasks \u2013 by the end of 2027. In short, they predict superintelligence in 2027. 1 \n I don\u2019t think this is likely.\n 1. Anthropic\u2019s acceleration is only evidence about AI R&D automation, not superintelligence\n A key assumption of the AI Futures Model \u2013 and in turn, of the AI safety community \u2013 is that the jump from superhuman AI researcher (SAR) to TED-AI is just another milestone of AI research. Under this assumption, any evidence of accelerating AI R&D automation is also evidence for superintelligence soon. \n But people who have long timelines usually dispute this linkage! They argue that the transition from SAR to TED-AI is bottlenecked by external factors, like the ability to collect data in domains outside AI research. But the METR report only concerns progress towards AI automation of AI research \u2013 not whether that automation will lead to superintelligence. The link from SAR to TED-AI is the part that\u2019s most cruxy for disagreements about superintelligence, and METR doesn\u2019t have anything to say about that.\n I find a fuzzy-task bottleneck generally plausible, but I haven\u2019t thought about it nearly enough to wade into the debate. I might have a take later on that. But the important point is that the METR report is not evidence in favor of the SAR to TED-AI transition being as simple as it is in the AIFM. If you believed AI progress would hit a ceiling before generalizing to superintelligence, the METR report has no evidence that should change your mind about that.\n 2. Experimental compute is a likely driver of AI acceleration\n METR was clear that faster scaling of training compute wasn\u2019t a big part of the explanation for the acceleration. But they conspicuously did not rule out experimental compute as an important part of the explained AI progress. This is a major problem, because my calculations and others (e.g. Ajeya Cotra ) calculated acceleration from AI uplift, assuming experimental compute stayed on trend.\n But imagine experimental compute grew at twice its trend level. Ryan Greenblatt\u2019s model predicts a 1.24x overall capability progress, holding everything else fixed, including AI uplift. 2 Thus, experimental compute could make up substantially more of the explanation than METR acknowledges, and require much less AI labor uplift to rationalize their acceleration.\n In fact, it\u2019s extremely likely that experimental compute has grown above trend \u2013 because it\u2019s optimal to scale up experimental compute if you\u2019re seeing any AI uplift on research labor! When your researchers become more effective, you want to give them more experimental compute to make progress. It would be crazy if Anthropic saw researchers get drastically more productive due to AI, and decided not to scale its experimental compute above trend. Yet this is exactly what you need to assume if you\u2019re going to attribute the vast majority of the speedup to AI uplift rather than experimental compute.\n Thus, I expect experimental compute to be roughly as important as AI uplift in explaining Anthropic\u2019s acceleration \u2013 which diminishes AI uplift as the majority explanation for the acceleration.\n 3. Anthropic\u2019s AI labor uplift is implausibly high\n METR describes informal Slack polls where staff used emoji reactions to report how much the latest model sped up their own work. Reported uplift reached 12x in October 2026 \u2013 i.e. researchers were able to do their work 12x faster because of AI. METR treats these polls as very loose evidence in their report, but both my explainer and Ajeya Cotra\u2019s explainer used this figure to show how the estimated AI acceleration could be driven entirely by AI uplift.\n In my earlier explainer, I showed plugging a 7x serial labor acceleration into Greenblatt\u2019s model was sufficient to get the AI-attributable speedup to about 1.6x. But I\u2019ve since thought it through, and realized a 7x serial labor acceleration has insane implications. If AI really made each researcher 7x faster, then Anthropic would rather fire 98% of its researchers than give up frontier AI models; alternatively, it would rather lose 91% of its experimental compute than give up frontier AI models. 3 These are truly staggering numbers, and I suspect that if you asked Anthropic researchers whether they agreed with these statements, they would disagree.\n Luckily, OpenAI actually asked researchers this question, and they estimate that the median researcher would give up 30% of team compute or 40% of headcount to use frontier AI rather than GPT 5.2. Under the same assumptions, those answers imply a serial labor acceleration of about 1.3x, dramatically lower than 7x. 4 \n I see the intuitive appeal of a speedup like 7x. I wrote my review of the METR report in eight hours, and without AI I probably would have taken a full workweek \u2013 that\u2019s a 5x speedup! But I also know that that was a specific burst of work, not a generalizable claim about all of my work. Still, I might be tempted to report a 5x uplift if I was asked about the productivity",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "REVISE",
+        "critic_note": "In the mechanism and left_points, replace 'Millennium Prize problem solutions' / 'AI solved Millennium Prize problems (Riemann hypothesis verified)' with the source's narrower wording: source [2] reports a computer-checked proof that 'appears to have solved' one Millennium Prize problem and an Anthropic mathematician's claimed proof of the Riemann hypothesis that 'has now been independently verified'; do not state that AI itself solved the Riemann hypothesis. Also change 'task-length doubling every 3-4 months since 2024' to 'roughly every three to four months since 2024' (and label the figure's 'since 2024' value as 3\u20134 months rather than 3.5).",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 3,
+        "coherence_dropped_count": 1,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "AI\u00b7003\u00b7X1",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "region_lens": "global",
+      "catalogue_class": "AI",
+      "secondary_classes": []
+    }
+  ]
 }
