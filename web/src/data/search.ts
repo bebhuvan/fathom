@@ -31,7 +31,7 @@ export function itemAnchor(prefix: string, reference: string): string {
 
 export function searchDocuments(collection: Collection): SearchDoc[] {
   const docs: SearchDoc[] = [];
-  for (const story of collection.stories) {
+  for (const story of collection.stories.filter((s) => s.repeatOf === null)) {
     const s = story.sounding;
     docs.push({
       kind: "story",

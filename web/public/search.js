@@ -76,6 +76,17 @@ export function highlight(text, words) {
   return out;
 }
 
+/** "4 Dec", India time, from an ISO date or time. @param {string} iso */
+export function shortDay(iso) {
+  const t = Date.parse(iso.length === 10 ? `${iso}T00:00:00+05:30` : iso);
+  if (Number.isNaN(t)) return "";
+  return new Date(t).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
 const KINDS = /** @type {Record<string, string>} */ ({
   story: "Story",
   question: "Question",
@@ -89,7 +100,9 @@ if (typeof document !== "undefined") {
   const input = document.querySelector("[data-search-input]");
   const status = document.querySelector("[data-search-status]");
   const list = document.querySelector("[data-search-results]");
+  const kinds = document.querySelector("[data-search-kinds]");
   if (
+    kinds instanceof HTMLElement &&
     form instanceof HTMLFormElement &&
     input instanceof HTMLInputElement &&
     status instanceof HTMLElement &&
@@ -113,6 +126,8 @@ if (typeof document !== "undefined") {
       else url.searchParams.delete("q");
       history.replaceState(null, "", url);
       list.replaceChildren();
+      kinds.replaceChildren();
+      kinds.hidden = true;
       if (!query) {
         status.textContent = "";
         return;
@@ -144,7 +159,7 @@ if (typeof document !== "undefined") {
         kind.textContent = KINDS[doc.kind] ?? doc.kind;
         meta.append(
           kind,
-          [doc.meta, doc.date]
+          [doc.meta, shortDay(doc.date)]
             .filter(Boolean)
             .map((m) => ` · ${m}`)
             .join(""),
@@ -152,6 +167,7 @@ if (typeof document !== "undefined") {
         const link = document.createElement("a");
         link.href = doc.url;
         link.textContent = doc.title;
+        li.dataset["kind"] = doc.kind;
         li.append(meta, link);
         if (doc.text) {
           const p = document.createElement("p");
@@ -166,6 +182,35 @@ if (typeof document !== "undefined") {
         }
         list.append(li);
       }
+      showKinds(found.slice(0, 50));
+    };
+
+    /** One button per kind of result, with counts; pressing one shows only that kind. @param {SearchDoc[]} shown */
+    const showKinds = (shown) => {
+      const counts = new Map();
+      for (const doc of shown) counts.set(doc.kind, (counts.get(doc.kind) ?? 0) + 1);
+      if (counts.size < 2) return;
+      /** @param {string} label @param {string | null} kind */
+      const button = (label, kind) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.setAttribute("aria-pressed", String(kind === null));
+        const span = document.createElement("span");
+        span.textContent = label;
+        b.append(span);
+        b.addEventListener("click", () => {
+          for (const other of kinds.querySelectorAll("button")) other.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-pressed", "true");
+          for (const li of list.children) {
+            if (li instanceof HTMLElement) li.hidden = kind !== null && li.dataset["kind"] !== kind;
+          }
+        });
+        return b;
+      };
+      kinds.append(button(`All ${shown.length}`, null));
+      for (const [kind, n] of counts) kinds.append(button(`${KINDS[kind] ?? kind} ${n}`, kind));
+      kinds.hidden = false;
     };
 
     /** @type {ReturnType<typeof setTimeout> | undefined} */

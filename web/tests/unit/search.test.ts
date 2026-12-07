@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildCollection } from "../../src/data/collection.ts";
 import { itemAnchor, searchDocuments, type SearchDoc } from "../../src/data/search.ts";
-import { highlight, normalise, search, terms } from "../../public/search.js";
+import { highlight, normalise, search, shortDay, terms } from "../../public/search.js";
 import { input, thread, wireEntry } from "./fixtures.ts";
 
 const doc = (over: Partial<SearchDoc>): SearchDoc => ({
@@ -86,4 +86,10 @@ test("results keep the whole text and mark the words that matched", () => {
     ["Needle"],
   );
   assert.deepEqual(highlight("short", ["x"]), [{ text: "short", hit: false }]);
+});
+
+test("result dates are short and in India time", () => {
+  assert.equal(shortDay("2026-12-04"), "4 Dec");
+  assert.equal(shortDay("2026-12-03T20:00:00Z"), "4 Dec");
+  assert.equal(shortDay("not a date"), "");
 });

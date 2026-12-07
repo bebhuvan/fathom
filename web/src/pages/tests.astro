@@ -20,7 +20,8 @@ import {
 } from "../components/vocabulary.ts";
 
 const collection = await getCollection();
-const stories = collection.stories;
+// A story the pipeline published twice has one test, listed once.
+const stories = collection.stories.filter((s) => s.repeatOf === null);
 const states: TripwireStatus[] = ["HOLDING", "STRAINED", "TRIPPED"];
 const n = (k: TripwireStatus) => stories.filter((s) => s.sounding.tripwire.status === k).length;
 const tripped = n("TRIPPED");

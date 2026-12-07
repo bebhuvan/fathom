@@ -33,22 +33,26 @@ const days = byDay(log);
       {log.length > 0 ? (
         <>
           <Pulse entries={log} now={collection.logUpdated} />
-          <Wire entries={log} anchors />
+          <Wire entries={log} anchors dayLevel={2} />
         </>
       ) : (
         <p class="empty">Nothing has come in yet.</p>
       )}
     </div>
     <aside>
-      <h2 class="label">Days</h2>
-      <ul class="days-list">
-        {days.map((d) => (
-          <li>
-            <a href={`#d-${d.day}`}>{formatLongDay(d.day)}</a>
-            <span class="meta">{count(d.entries.length, "item", "items")}</span>
-          </li>
-        ))}
-      </ul>
+      {days.length > 1 && (
+        <>
+          <h2 class="label">Earlier days</h2>
+          <ul class="days-list">
+            {days.slice(1).map((d) => (
+              <li>
+                <a href={`#d-${d.day}`}>{formatLongDay(d.day)}</a>
+                <span class="meta">{count(d.entries.length, "item", "items")}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2 class="label">What the marks mean</h2>
       <ul class="key-list">
         <li class="p-inst">

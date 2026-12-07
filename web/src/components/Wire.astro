@@ -16,8 +16,11 @@ interface Props {
   anchors?: boolean;
   /** A line under the river linking to the full archive. */
   endLink?: boolean;
+  /** Heading level for the days: 3 under a section heading (home), 2 on a page of its own. */
+  dayLevel?: 2 | 3;
 }
-const { entries, phoneShown, anchors = false, endLink = false } = Astro.props;
+const { entries, phoneShown, anchors = false, endLink = false, dayLevel = 3 } = Astro.props;
+const DayHeading = dayLevel === 2 ? "h2" : "h3";
 const days = byDay(entries);
 const present = subjectOrder.filter((c) => entries.some((e) => e.catalogue_class === c));
 const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "Asia/Kolkata" });
@@ -58,9 +61,9 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
   <ol class="river">
     {rows.map((d) => (
       <li class={`day${d.extra ? " extra" : ""}`} id={anchors ? `d-${d.day}` : undefined}>
-        <h3 class="day-h">
+        <DayHeading class="day-h">
           {d.name} <span>{formatShortDay(d.day)}</span>
-        </h3>
+        </DayHeading>
         <ol>
           {d.items.map(({ entry: x, i }) => {
             const first = i === 0;

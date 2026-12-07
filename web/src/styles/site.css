@@ -257,7 +257,9 @@ h3 {
   color: var(--mute);
 }
 .bleed .label,
-.bleed .meta {
+.bleed .meta,
+.dark-box .label,
+.ring-box .label {
   color: var(--pale);
 }
 
@@ -646,7 +648,7 @@ input:focus-visible + .chip > span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ci);
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .card-ref {
   font-family: var(--display);
@@ -1471,7 +1473,7 @@ input:focus-visible + .chip > span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ci);
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .hero-ref {
   font-family: var(--display);
@@ -1760,7 +1762,7 @@ input:focus-visible + .chip > span {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ci);
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .next-h {
   display: block;
@@ -1788,7 +1790,8 @@ input:focus-visible + .chip > span {
   padding: 14px 18px;
 }
 .topic-band .meta {
-  color: var(--ci);
+  /* The subject ink, darkened a little: small text on the subject's own tint needs 4.5:1. */
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
   letter-spacing: 0.08em;
 }
 .topic-band h2 {
@@ -1939,7 +1942,9 @@ input:focus-visible + .chip > span {
   gap: 10px;
   margin-bottom: 8px;
 }
-.test-card-h {
+.test-card .test-card-h {
+  margin-top: 0;
+  color: var(--ink);
   font-family: var(--display);
   font-weight: 500;
   font-size: 20px;
@@ -1959,11 +1964,14 @@ input:focus-visible + .chip > span {
   margin-top: 20px;
   padding: 26px 18px 28px;
 }
+.topic-hero .meta {
+  color: var(--ink2);
+}
 .topic-hero .meta a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ci);
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
   text-decoration: none;
 }
 .topic-hero h1 {
@@ -2174,12 +2182,6 @@ input:focus-visible + .chip > span {
   margin-bottom: 8px;
   font-size: 10px;
 }
-.trow-h {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 1.3;
-}
 .trow p {
   margin-top: 10px;
   font-size: 14px;
@@ -2188,6 +2190,15 @@ input:focus-visible + .chip > span {
 }
 .trow p span {
   color: var(--mute);
+}
+/* After .trow p, which it overrides: the condition is the row's headline. */
+.trow .trow-h {
+  margin-top: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
 }
 .trow-state p {
   margin-top: 8px;
@@ -2428,7 +2439,7 @@ mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--wi);
+  color: color-mix(in srgb, var(--wi) 72%, #000000);
 }
 .prose {
   font-size: 16px;
@@ -2719,7 +2730,7 @@ mark {
   .entry h3 {
     font-size: 22px;
   }
-  .test-card-h {
+  .test-card .test-card-h {
     font-size: 21px;
   }
   .topic-hero {
@@ -2738,7 +2749,7 @@ mark {
   .trow {
     grid-template-columns: minmax(0, 1fr) 220px;
   }
-  .trow-h {
+  .trow .trow-h {
     font-size: 22px;
   }
   .tiles {
@@ -2933,4 +2944,58 @@ aside > .label {
   margin-top: 16px;
   font-size: 15px;
   color: var(--ink2);
+}
+
+/* Touch targets. Links that sit on their own line (topic names, headlines in lists, sources, search
+ * results) get a 44px-tall hit area through padding, taken back with an equal negative margin so the
+ * layout does not move. Citation numbers sit inside sentences, so theirs grows invisibly instead. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.topic-band h2 a,
+.heads a,
+.results a,
+.src a,
+.pcard-h a,
+.pline-h a,
+a.pline-h {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+.cite {
+  position: relative;
+}
+.cite::after {
+  content: "";
+  position: absolute;
+  inset: -14px -6px;
+}
+
+/* The hidden attribute wins over any display rule set for the element. */
+[hidden] {
+  display: none !important;
+}
+
+/* Search: the kinds of result, as buttons the script adds once there are results. */
+button.chip {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.chip[aria-pressed="true"] > span {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+button.chip:focus-visible {
+  outline: none;
+}
+button.chip:focus-visible > span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
