@@ -27,7 +27,7 @@ an explanation.
 
 | Now | What it means | Proposed | Why |
 |---|---|---|---|
-| Drawer, Drawer 001 | One day's edition | **Edition**, "Edition 1 · 28 Nov 2026" | Everyone knows what an edition is |
+| Drawer, Drawer 001 | One day's edition | **Issue**, "No. 001 · 28 Nov 2026"; menu "Past issues" (was Edition until DECISIONS.md #26) | The approved design's word; short and familiar |
 | Object, specimen | One story: our claim, its sources, and what would prove it wrong | **Story** | Plain |
 | Accessioned | Published | **Published** | |
 | Thread, case file | A question we follow for months | **Ongoing question**; page title "Following: [question]" | "Thread" is half-understood; "case file" not at all |
@@ -109,3 +109,12 @@ subjects, not a subject of its own.)
 2. "Ongoing question", not "thread".
 3. The reference code appears once, small, at the foot of a story, explained, for citing. It is also
    in the story's address. It does not appear on cards.
+
+## Changes with the Catalogue redesign (DECISIONS.md #26, 7 Dec 2026)
+
+- "Edition" became **issue** ("No. 003", "Past issues"); addresses keep `/editions/`.
+- Subjects use short names: Economy, Geopolitics, AI, Energy, Science, History, Society, Other.
+- "The day's log" became **What's new** (`/new/`); "Overlooked research" became **Research nobody
+  covered**; "Ongoing questions" became **Questions we follow**.
+- The three speeds name the home page's parts by the time they take: What's new (a minute), Worth
+  the time (ten minutes), All the way down (twenty minutes).

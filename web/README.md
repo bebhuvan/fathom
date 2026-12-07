@@ -2,13 +2,14 @@
 
 The public website, built from the pipeline's output. Static HTML, no server, no tracking.
 
-- **Built with** Astro (static output) and plain CSS. One small script (`public/site.js`) for the theme
-  switch and offline reading; every page reads fine without it.
+- **Built with** Astro (static output) and one plain stylesheet. One small script (`public/site.js`)
+  for offline reading; every page reads fine without it. The search page adds `public/search.js`.
 - **Data** comes from `../data/site_cache/` (written by the Python pipeline): `latest_edition.json`,
   `editions/*.json`, `threads.json`, `network.json`, `field_guides.json` and `needs_eye_queue.json`.
   Each file is checked against `src/data/schema.ts` when the build starts.
-- **Design** follows the Catalogue direction in `../design/v19/`. The rules are in [DESIGN.md](DESIGN.md)
-  and rendered at `/design/`.
+- **Data** also includes `stream.json` (What's new) and the topics' charts in `field_guides.json`.
+- **Design** is the approved Catalogue design (`../design/v23/`, renders in `../design/v23/preview/`).
+  The rules, pages and components are in [DESIGN.md](DESIGN.md).
 - **Decisions** and what was rejected: [../DECISIONS.md](../DECISIONS.md).
 
 ## Run it
@@ -26,53 +27,62 @@ pnpm verify     # everything below, in order; run before calling anything done
 ```
 
 `pnpm verify` runs: Prettier (formatting), `astro check` (TypeScript, strict), the unit tests, the
-build, checks on every built page (metadata, Content-Security-Policy, JavaScript budget, sitemap,
-feed, manifest), and `pnpm audit`.
+build, checks on every built page (unique titles, descriptions and canonicals, social cards per
+kind of page, structured data, Content-Security-Policy, JavaScript budget, sitemap, feed, manifest),
+and `pnpm audit`.
 
 Settings, all optional when building locally:
 
-| Variable          | What it does                                                          | Default                                                                       |
-| ----------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `SITE_URL`        | The public address, used in canonical links, the sitemap and the feed | `https://fathom.invalid` (a placeholder until the name and domain are chosen) |
-| `FATHOM_DATA_DIR` | Where the pipeline output lives                                       | `../data/site_cache`                                                          |
+| Variable          | What it does                                                          | Default                       |
+| ----------------- | --------------------------------------------------------------------- | ----------------------------- |
+| `SITE_URL`        | The public address, used in canonical links, the sitemap and the feed | `https://fathom.bebhuvan.com` |
+| `FATHOM_DATA_DIR` | Where the pipeline output lives                                       | `../data/site_cache`          |
 
 ## When the build stops
 
 The build refuses to publish anything that breaks a promise to readers, and says which file and
-record caused it: a story not marked `READY`, an unverified quote, a figure (there is no honest figure
-renderer yet), a story reference used twice or not matching its subject and edition, a link to a
+record caused it: a story not marked `READY`, an unverified quote, a figure citing a source without a
+verified quote, a story reference used twice or not matching its subject and edition, a link to a
 question that does not exist, or any field of the wrong shape. Fix the data in the pipeline and build
 again. Material from held-back or pulled stories that leaks into an ongoing question is left out instead, and
 the build prints a `[fathom] left out of the site:` line for each piece. Garbled characters in the
 pipeline's text (for example `â€™` for an apostrophe) are printed as `[fathom] fix in the pipeline:`
-lines; the text is published as received, not silently changed.
+lines; the text is published as received, not silently changed. A story the pipeline published again
+in a later issue is printed as `… repeats …`; its later page points search engines at the first copy
+(DECISIONS.md #31).
 
 ## Pages and addresses
 
 Addresses never change once published (story references are permanent). Words follow
 [`../docs/plain-language.md`](../docs/plain-language.md).
 
-| Address                                                | Page                                                                              |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `/`                                                    | Today: the latest edition                                                         |
-| `/stories/gp-001-01/`                                  | One story, from its reference GP-001-01 (subject, edition, story)                 |
-| `/questions/` and `/questions/<slug>/`                 | All ongoing questions; one question                                               |
-| `/editions/` and `/editions/001/`                      | Past editions; one edition                                                        |
-| `/editions/001/log/`                                   | The day's log for an edition (only for editions the pipeline still has a log for) |
-| `/connections/`                                        | Connections map: every ongoing question, and the connections between them         |
-| `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads                |
-| `/feed.xml`                                            | Atom feed of stories                                                              |
-| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                                 |
-| `/design/`                                             | The design reference (not indexed)                                                |
+| Address                                                | Page                                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `/`                                                    | Today: the three speeds                                                   |
+| `/stories/sc-003-07/`                                  | One of Fathom's own stories, from its reference SC·003·07                 |
+| `/new/`                                                | What's new: short items from the last 72 hours, each linked to its source |
+| `/questions/` and `/questions/<slug>/`                 | Questions we follow; one question                                         |
+| `/connections/`                                        | Every question on one ring, and the connections between them              |
+| `/topics/<slug>/`                                      | One topic: its questions, latest items and long view                      |
+| `/tests/`                                              | Every story's test, across all issues                                     |
+| `/research/`                                           | Research nobody covered                                                   |
+| `/editions/` and `/editions/003/`                      | Past issues; one issue                                                    |
+| `/about/`                                              | What Fathom is and how a story is made                                    |
+| `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads        |
+| `/feed.xml`                                            | Atom feed of stories                                                      |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                         |
+
+Retired addresses redirect (`public/_redirects`): `/editions/<n>/log/` → `/new/`, `/design/` →
+`/about/`.
 
 ## Deploy
 
-Not deployed yet. The plan is Cloudflare (static assets): `dist/` is uploaded as-is, and
-`public/_headers` sets the security headers and caching. Before the first deploy: choose the name and
-domain, set `SITE_URL`, and regenerate the icons and social card with `node scripts/make-images.mjs`
-if the name changed. Deploying needs Bhuvanesh's go-ahead.
+Served by Cloudflare (static assets) at https://fathom.bebhuvan.com: `dist/` is uploaded as-is,
+`public/_headers` sets the security headers and caching, and `public/_redirects` the retired
+addresses. When the service worker changes, bump `VERSION` in `public/sw.js`. Deploying needs
+Bhuvanesh's go-ahead.
 
 ## Changing the name
 
 The name, tagline and description live only in `src/site.config.ts`. After changing them, run
-`node scripts/make-images.mjs` to redraw the icons and the social card.
+`node scripts/make-images.mjs` to redraw the icons and the four social cards.

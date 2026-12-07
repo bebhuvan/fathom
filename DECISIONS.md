@@ -236,3 +236,80 @@ WordPress-hosted blogs. Fixed across `fathom/` without changing `web/`'s data co
   `connections.py` strips internal pipeline words ("thread", "tripwire") from connection labels.
 
 
+
+## 24. The site adopts the approved Catalogue design (v23) on every page (7 Dec 2026)
+
+Bhuvanesh approved the "Catalogue" canvas (generators and renders in `design/v22/` and `design/v23/`).
+Every page of `web/` was rebuilt to match it, phone first, with the three requirements he named:
+mobile, speed and search engines. The design's generator scripts are the spec for layout, type,
+colour and content, not code: the site has its own Astro components and one phone-first stylesheet
+(`web/src/styles/site.css`, about 39 KB before compression) in place of the four old ones. Pages
+that left the design were removed rather than kept alive alongside (the `/design/` reference page,
+the per-issue log pages, and 18 components). Measured with Lighthouse 13.6 (mobile) on 7 Dec: home,
+a story and questions score 100 on performance, accessibility, best practices and SEO; every other
+page type scores 100 on the last three (search excepted, see #30).
+Rejected: restyling the old pages in place (the layouts differ too much to share markup); copying
+the generator's HTML (inline styles break the security policy, and it is not maintainable).
+
+## 25. Light only: dark mode and the theme switch are dropped (7 Dec 2026)
+
+The approved design is drawn in light only, and its subject tints, washes and the dark bands (the
+questions band, footer) were tuned for a white page. A dark version would be a second design nobody
+has approved. `site.js` no longer carries the switch; `color-scheme: light` is declared.
+Rejected: an automatic dark version by inverting colours (the tints would turn muddy and the
+contrast work in #29 would be undone).
+
+## 26. "Issue" in place of "edition" for readers; short subject names (7 Dec 2026)
+
+The design calls a day's reading an issue: "No. 003", "Past issues". The reader word changes with
+it; addresses keep `/editions/` (decision 6: addresses are permanent) and the code keeps `Edition`.
+Subjects use the design's short names (Economy, Geopolitics, AI, Energy, Science, History, Society,
+Other), which fit chips and card headers on a phone. `docs/plain-language.md` is updated.
+
+## 27. New pages, and where the retired ones go (7 Dec 2026)
+
+New: `/new/` (What's new, the last 72 hours of short items), `/tests/` (every story's test across
+all issues), `/research/` (every paper nobody covered), `/topics/<slug>/` (one per field guide) and
+`/about/` (what Fathom is; it holds the pitch the home page no longer carries). `/editions/<n>/log/`
+and `/design/` are gone; `public/_redirects` sends them to `/new/` and `/about/` with a 301, so old
+links still land somewhere useful. Only Fathom's own stories have pages: wire items, long reads and
+papers link straight to their source (the design's rule, and it keeps us from republishing).
+
+## 28. Charts and "Where topics cross" are drawn only from data we can show (7 Dec 2026)
+
+A story's figure is drawn as a big number (one value) or labelled bars (several), only from the
+numbers the pipeline found in a source; negative values are left undrawn rather than drawn
+misleadingly. A topic's "long view" redraws the pipeline's World Bank chart in the site's style by
+reading only the numbers out of its SVG path data; the pipeline's SVG is never inserted as HTML, and
+the lines are drawn only when there is exactly one per table row, so a line can never be read as the
+wrong country. "Where topics cross" on the connections page is derived from the connections that
+held up (with publishable evidence), not from `domain_bridges` in the guides, which can carry
+material from held-back stories.
+Rejected: inserting the pipeline's SVG directly (untrusted markup; and it would not match the
+design).
+
+## 29. Touch targets and contrast are checked, not assumed (7 Dec 2026)
+
+Every link or control that stands on its own line has a hit area at least 44px tall (padding taken
+back with a negative margin, so the design's spacing does not move); inline citation numbers get an
+invisible larger hit area. Small subject-coloured text on its own subject tint is darkened by mixing
+28% black into the ink, because the design's inks reach only 3.8–4.1:1 on the Economy, History and
+Society tints (4.5:1 is the minimum). Checked at 375, 390, 768, 1024 and 1440px across every page:
+no sideways scroll, no clamped or ellipsised text.
+
+## 30. Search shows whole results and stays out of search engines (7 Dec 2026)
+
+Results show the whole text of each item with the matching words marked, not a snippet cut with an
+ellipsis (the brief: no clamped text). Once there are results, buttons filter them by kind. The
+search page keeps `noindex`: result pages are thin and endless, and search engines advise against
+indexing them, so Lighthouse's SEO score for that one page (66, "page is blocked from indexing") is
+expected. The site's search box is advertised to search engines through `WebSite`/`SearchAction`
+structured data on the home page instead.
+
+## 31. A story the pipeline published twice is a repeat, not a second page (7 Dec 2026)
+
+The pipeline published one story in issue 001 and again in issue 002 (SO·001·02 and SO·002·05,
+same headline and claim). The site cannot drop either: both references are permanent. The later
+copy keeps its page but says where it first ran, points search engines at the first copy with its
+canonical link, and is left out of the sitemap, the feed, the Tests page and search. The build lists
+each repeat. Fixing the duplicate belongs to the pipeline (decision 23 added a guard for new issues).
