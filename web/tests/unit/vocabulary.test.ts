@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   formatDay,
   afterWrongIf,
+  glueCitations,
   issueName,
   readableReference,
   testNote,
@@ -53,4 +54,14 @@ test("references are written with hyphens for readers", () => {
 
 test("feed text is XML-escaped", () => {
   assert.equal(escapeXml(`a<b>&"c'`), "a&lt;b&gt;&amp;&quot;c&apos;");
+});
+
+test("citation marks stay on the line with the word before them and the stop after", () => {
+  assert.deepEqual(glueCitations("Cold snaps [1][2]. Then more [3]"), [
+    { text: "Cold " },
+    { word: "snaps", refs: [1, 2], after: "." },
+    { text: " Then " },
+    { word: "more", refs: [3], after: "" },
+  ]);
+  assert.deepEqual(glueCitations("No marks here."), [{ text: "No marks here." }]);
 });

@@ -8,6 +8,7 @@ import Cited from "../../components/Cited.astro";
 import Mark from "../../components/Mark.astro";
 import StatusIcon from "../../components/StatusIcon.astro";
 import StatusTag from "../../components/StatusTag.astro";
+import StoryChart from "../../components/StoryChart.astro";
 import { getCollection } from "../../data/load.ts";
 import type { Question, Story } from "../../data/collection.ts";
 import { breadcrumbs, storyArticle } from "../../data/structured.ts";
@@ -63,6 +64,8 @@ const latestSource =
 const kept = s.audit.coherence_kept_count;
 const dropped = s.audit.coherence_dropped_count;
 const nQuotes = s.receipts.length;
+// The story's figures, drawn from numbers found in its sources (the same ones its card shows).
+const figures = [s.figures?.left ?? null, s.figures?.right ?? null].filter((f) => f !== null);
 ---
 
 <Page
@@ -115,6 +118,11 @@ const nQuotes = s.receipts.length;
           <p>
             <Cited text={p} sources={s.sources} />
           </p>
+        ))}
+        {figures.map((figure) => (
+          <div class={`story-chart ${subjectTone(s.catalogue_class)}`}>
+            <StoryChart figure={figure} />
+          </div>
         ))}
       </div>
 

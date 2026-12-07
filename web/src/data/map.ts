@@ -13,7 +13,7 @@ const RADIUS = RING_SIZE * 0.404;
 /** Empty slots between topics, so the groups read as groups. */
 const GAP = 1;
 /** The SVG viewBox: room around the ring for the topic labels. */
-export const RING_VIEWBOX = `-100 -10 ${RING_SIZE + 200} ${RING_SIZE + 20}`;
+export const RING_VIEWBOX = `-160 -10 ${RING_SIZE + 320} ${RING_SIZE + 20}`;
 
 export interface RingDot {
   question: Question;

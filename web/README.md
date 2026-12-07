@@ -82,6 +82,12 @@ Served by Cloudflare (static assets) at https://fathom.bebhuvan.com: `dist/` is 
 addresses. When the service worker changes, bump `VERSION` in `public/sw.js`. Deploying needs
 Bhuvanesh's go-ahead.
 
+## Owner and licence
+
+Who makes Fathom, the contact address and the licence (CC BY-SA 4.0 for Fathom's own words and
+data; quoted and linked material stays with its owners) live in `src/site.config.ts` and show on
+About, in every page's footer and in the feed. See [../LICENSE](../LICENSE).
+
 ## Changing the name
 
 The name, tagline and description live only in `src/site.config.ts`. After changing them, run

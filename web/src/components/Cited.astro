@@ -1,8 +1,9 @@
 ---
 // Our own text with its [n] citation marks turned into small chips in the colour of each source's
-// kind, linking to the source in the list at the foot of the story.
+// kind, linking to the source in the list at the foot of the story. Each run of marks is kept on
+// one line with the word before it and any punctuation after it.
 import type { Source } from "../data/schema.ts";
-import { sourceTone, splitCitations } from "./vocabulary.ts";
+import { glueCitations, sourceTone } from "./vocabulary.ts";
 
 interface Props {
   text: string;
@@ -12,16 +13,22 @@ const { text, sources } = Astro.props;
 const kindOf = new Map(sources.map((src) => [src.idx, src.provenance_kind]));
 ---
 
-{splitCitations(text).map((part) =>
-  "ref" in part ? (
-    <a
-      class={`cite ${sourceTone(kindOf.get(part.ref) ?? "writer")}`}
-      href={`#src-${part.ref}`}
-      aria-label={`source ${part.ref}`}
-    >
-      {part.ref}
-    </a>
+{glueCitations(text).map((piece) =>
+  "text" in piece ? (
+    piece.text
   ) : (
-    part.text
+    <span class="cited">
+      {piece.word}
+      {piece.refs.map((ref) => (
+        <a
+          class={`cite ${sourceTone(kindOf.get(ref) ?? "writer")}`}
+          href={`#src-${ref}`}
+          aria-label={`source ${ref}`}
+        >
+          {ref}
+        </a>
+      ))}
+      {piece.after}
+    </span>
   ),
 )}

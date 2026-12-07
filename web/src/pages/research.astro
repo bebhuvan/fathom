@@ -24,7 +24,8 @@ const older = collection.editions.slice(1).flatMap((e) => e.research.map((p) => 
 const present = subjectOrder
   .map((c) => [c, papers.filter((p) => p.catalogue_class === c).length] as const)
   .filter(([, k]) => k > 0)
-  .sort((a, b) => b[1] - a[1]);
+  // Most papers first, but "Other" always last: it is a leftover, not a subject.
+  .sort((a, b) => Number(a[0] === "VA") - Number(b[0] === "VA") || b[1] - a[1]);
 ---
 
 <Page

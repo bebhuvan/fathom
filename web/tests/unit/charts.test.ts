@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { FigureItem } from "../../src/data/schema.ts";
-import { formatValue, longView, storyChart } from "../../src/data/charts.ts";
+import { captionSource, formatValue, longView, storyChart } from "../../src/data/charts.ts";
 
 const figure = (points: Array<{ label: string; value: number }>, unit = "%"): FigureItem => ({
   side: "left",
@@ -78,4 +78,20 @@ test("the long view redraws one line per row, and none if they do not match", ()
   const one = `<svg><path d="M10,100 L370,20"/></svg>`;
   assert.equal(longView(visual(one)).lines.length, 0);
   assert.equal(longView(visual(`<script>alert(1)</script>`)).lines.length, 0);
+});
+
+test("a caption that repeats the chart's title keeps only its source", () => {
+  assert.equal(
+    captionSource(
+      "EU gas storage fill rate at end-September · Federal Reserve FEDS Notes [1]",
+      "EU gas storage fill rate at end-September, Sep 2026",
+      "",
+    ),
+    "Federal Reserve FEDS Notes [1]",
+  );
+  assert.equal(
+    captionSource("Fleet share · Funhouse Mirror [1]", "Singapore EV adoption", "New sales"),
+    "Fleet share · Funhouse Mirror [1]",
+  );
+  assert.equal(captionSource("Just a source [2]", "Title", ""), "Just a source [2]");
 });

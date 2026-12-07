@@ -143,6 +143,54 @@ export function splitCitations(text: string): Array<{ text: string } | { ref: nu
   return parts;
 }
 
+export type CitedPiece = { text: string } | { word: string; refs: number[]; after: string };
+
+/**
+ * Our prose with each run of [n] marks glued to the word before it and the punctuation after it,
+ * so a citation never wraps onto a line of its own ("snaps [1][2]." stays together).
+ */
+export function glueCitations(text: string): CitedPiece[] {
+  const parts = splitCitations(text);
+  const out: CitedPiece[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (part === undefined || !("ref" in part)) {
+      if (part !== undefined) out.push({ text: part.text });
+      continue;
+    }
+    const refs: number[] = [];
+    while (i < parts.length) {
+      const p = parts[i];
+      if (p === undefined || !("ref" in p)) break;
+      refs.push(p.ref);
+      i++;
+    }
+    const prev = out.at(-1);
+    let word = "";
+    if (prev !== undefined && "text" in prev) {
+      const m = /(\S+)(\s*)$/.exec(prev.text);
+      if (m?.[1] !== undefined) {
+        // The space before the marks is dropped: the first mark keeps a small margin instead.
+        word = m[1];
+        prev.text = prev.text.slice(0, m.index);
+        if (prev.text === "") out.pop();
+      }
+    }
+    let after = "";
+    const next = parts[i];
+    if (next !== undefined && "text" in next) {
+      const m = /^[.,;:!?)\u201d\u2019]+/.exec(next.text);
+      if (m) {
+        after = m[0];
+        next.text = next.text.slice(after.length);
+      }
+    }
+    out.push({ word, refs, after });
+    i--;
+  }
+  return out.filter((p) => !("text" in p) || p.text !== "");
+}
+
 /** Removes the [n] marks, for places like meta descriptions and feeds where pills cannot be drawn. */
 export function stripCitations(text: string): string {
   return text

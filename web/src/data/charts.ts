@@ -22,6 +22,20 @@ export function formatValue(n: number): string {
   return String(Number(n.toPrecision(12)));
 }
 
+/**
+ * The pipeline's caption is often "<what the chart shows> · <source> [n]". When its first part only
+ * repeats the chart's title or label, keep the rest, so the source is not buried under a repeat.
+ */
+export function captionSource(caption: string, title: string, label: string): string {
+  const parts = caption.split(" · ");
+  const norm = (x: string) => x.trim().toLowerCase();
+  const first = norm(parts[0] ?? "");
+  const repeats =
+    first !== "" &&
+    [title, label].some((t) => t !== "" && (norm(t).startsWith(first) || first.startsWith(norm(t))));
+  return repeats && parts.length > 1 ? parts.slice(1).join(" · ") : caption;
+}
+
 export function storyChart(figure: FigureItem | null): StoryChart | null {
   const points = figure?.points ?? [];
   if (figure === null || points.length === 0) return null;
@@ -35,7 +49,7 @@ export function storyChart(figure: FigureItem | null): StoryChart | null {
       unit,
       title,
       label: first.label,
-      caption: figure.caption,
+      caption: captionSource(figure.caption, title, first.label),
     };
   }
   // Negative values cannot be drawn as bars from zero honestly, so the chart is left out.
@@ -46,7 +60,7 @@ export function storyChart(figure: FigureItem | null): StoryChart | null {
     kind: "bars",
     title,
     unit,
-    caption: figure.caption,
+    caption: captionSource(figure.caption, title, ""),
     top,
     bars: points.map((p) => ({
       label: p.label,
@@ -65,7 +79,14 @@ export interface LongView {
   lastYear: string;
   /** One polyline per row of the table, in the pipeline's 380×136 drawing space. */
   lines: Array<{ points: string; endX: number; endY: number }>;
-  rows: Array<{ name: string; baseline: string; latest: string; latestYear: string; delta: number | null }>;
+  rows: Array<{
+    name: string;
+    baseline: string;
+    baselineYear: string;
+    latest: string;
+    latestYear: string;
+    delta: number | null;
+  }>;
 }
 
 /** The numbers out of `<path d="M10.0,24.0 L28.3,24.0 …">`: nothing else is read. */
@@ -84,9 +105,11 @@ export function longView(visual: GuideVisual): LongView {
   const years = [...visual.svg.matchAll(/>(\d{4})<\/text>/g)].map((m) => m[1] ?? "");
   const rows = visual.scoreboard.map((r) => {
     const latestYear = /\((\d{4})\)\s*$/.exec(r.latest)?.[1] ?? "";
+    const baselineYear = /\((\d{4})\)\s*$/.exec(r.baseline)?.[1] ?? "";
     return {
       name: r.label.split(" · ")[0] ?? r.label,
-      baseline: r.baseline,
+      baseline: r.baseline.split(" ")[0] ?? r.baseline,
+      baselineYear,
       latest: r.latest.split(" ")[0] ?? r.latest,
       latestYear,
       delta: r.delta ?? null,

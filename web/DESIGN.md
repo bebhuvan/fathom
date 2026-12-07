@@ -77,6 +77,11 @@ black, because the plain inks miss 4.5:1 on some tints (DECISIONS.md #29). Light
 | Writers' words | Funnel Sans, _italic_, on a wash | Every quotation, always word for word  |
 | Utility        | Spline Sans Mono                 | Dates, labels, references, counts      |
 
+Nothing is set below 11px. Sizes come from one ladder (11 · 12 · 13 · 14 · 15 · 16 · 17 · 18 · 20 ·
+22 · 24 · 28 · 30 · 32 · 36 and the display sizes above); add a size only with a reason. Headlines
+use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away from their
+word (`glueCitations`). DECISIONS.md #33.
+
 **Our words are plain. Writers' words are italic, on the wash of their kind of source.** All fonts
 are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`; the two
 Funnel faces are preloaded.
@@ -87,6 +92,9 @@ Funnel faces are preloaded.
   it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
 - Home on a phone: What's new first (six items, then "Show all"), then the stories, then Worth the
   time, then the questions band. On wide screens the stories and What's new sit side by side.
+- On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
+  44px, and the story's body lines up with its hero on both sides.
+- Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
 - Dark full-width bands (the questions band, the connections ring) bleed to the window edges from
   inside the page column without widening the page.
 - Filters (subjects on What's new and Research, states on Tests) are CSS-only: radio inputs and

@@ -101,9 +101,9 @@ const views = topic.visuals.map(longView);
             <p class="bars-title">{v.title}</p>
             {v.lines.length > 0 && (
               <svg
-                viewBox="0 0 300 136"
+                viewBox="0 0 300 120"
                 width="640"
-                height="290"
+                height="256"
                 role="img"
                 aria-label={`${v.title}, ${v.firstYear} to ${v.lastYear}`}
               >
@@ -111,12 +111,6 @@ const views = topic.visuals.map(longView);
                   <line class="lv-grid" x1="10" y1={y} x2="290" y2={y} />
                 ))}
                 <line class="lv-base" x1="10" y1="114" x2="290" y2="114" />
-                <text class="lv-year" x="10" y="130">
-                  {v.firstYear}
-                </text>
-                <text class="lv-year" x="290" y="130" text-anchor="end">
-                  {v.lastYear}
-                </text>
                 {v.lines.map((l, i) => (
                   <g class={`lv-${(i % 3) + 1}`}>
                     <polyline class="lv-line" points={l.points} />
@@ -125,12 +119,22 @@ const views = topic.visuals.map(longView);
                 ))}
               </svg>
             )}
+            {v.lines.length > 0 && (
+              <p class="lv-years meta" aria-hidden="true">
+                <span>{v.firstYear}</span>
+                <span>{v.lastYear}</span>
+              </p>
+            )}
             <table class="lv-table">
               <thead>
                 <tr>
                   <th scope="col">Country</th>
-                  <th scope="col">First year</th>
-                  <th scope="col">Latest</th>
+                  <th scope="col" class="val">
+                    First year
+                  </th>
+                  <th scope="col" class="val">
+                    Latest
+                  </th>
                   <th scope="col" class="num">
                     Change
                   </th>
@@ -143,8 +147,10 @@ const views = topic.visuals.map(longView);
                       {v.lines.length > 0 && <i class={`lv-key lv-${(i % 3) + 1}`} aria-hidden="true" />}
                       {r.name}
                     </td>
-                    <td class="mono">{r.baseline}</td>
-                    <td>
+                    <td class="val">
+                      <b>{r.baseline}</b> {r.baselineYear && <small>({r.baselineYear})</small>}
+                    </td>
+                    <td class="val">
                       <b>{r.latest}</b> {r.latestYear && <small>({r.latestYear})</small>}
                     </td>
                     <td class="num">
