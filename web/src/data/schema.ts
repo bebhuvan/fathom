@@ -53,6 +53,8 @@ const source = z.object({
   published_at: isoDateTime,
   access_state: z.string(),
   provenance_kind: provenanceKind,
+  /** FULL_DOCUMENT when the pipeline read the whole source. */
+  evidence_depth: z.string().optional(),
 });
 export type Source = z.infer<typeof source>;
 
@@ -89,6 +91,8 @@ const sounding = z.object({
   headline: z.string().min(1),
   claim: z.string().min(1),
   mechanism: z.string(),
+  /** The story's text, paragraphs separated by blank lines, with [n] citation marks. */
+  body_markdown: z.string().default(""),
   contrast_pair: z
     .object({
       labels: z.tuple([z.string().nullable(), z.string().nullable()]),
@@ -99,7 +103,13 @@ const sounding = z.object({
     .nullable(),
   figures: z.object({ left: figureItem.nullable(), right: figureItem.nullable() }).nullable(),
   tripwire: tripwire,
+  /** One line on what would prove the story wrong, for cards. */
+  what_changes_the_story: z.string().default(""),
   receipts: z.array(receipt),
+  /** Background from Wikipedia, for readers new to the subject. */
+  origin_context: z
+    .array(z.object({ title: z.string().min(1), extract: z.string().min(1), url: webUrl }))
+    .default([]),
   sources: z.array(source),
   accession_id: objectAccession,
   drawer_no: z.number().int().positive(),
@@ -112,6 +122,8 @@ const sounding = z.object({
     critic_model: z.string(),
     critic_verdict: z.string(),
     revised: z.boolean(),
+    coherence_kept_count: z.number().int().nonnegative().optional(),
+    coherence_dropped_count: z.number().int().nonnegative().optional(),
   }),
 });
 export type Sounding = z.infer<typeof sounding>;
@@ -178,6 +190,16 @@ export const editionFile = z.object({
     drawer_code: z.string().regex(/^\d{3}$/),
     deaccessioned: z.array(deaccessioned),
   }),
+  /** Ongoing questions that moved in this edition, and the timeline entry that moved them. */
+  thread_updates: z
+    .array(
+      z.object({
+        thread_slug: z.string(),
+        node_id: z.string().optional(),
+        node_headline: z.string().default(""),
+      }),
+    )
+    .default([]),
 });
 export type EditionFile = z.infer<typeof editionFile>;
 
@@ -209,6 +231,7 @@ const scoreboardRow = z.object({
   label: z.string(),
   baseline: z.string(),
   latest: z.string(),
+  delta: z.number().finite().optional(),
 });
 
 const thread = z.object({
@@ -264,8 +287,27 @@ export const networkFile = z.object({
 });
 export type NetworkFile = z.infer<typeof networkFile>;
 
+/** A public indicator drawn by the pipeline for a topic. `svg` is read only for its line coordinates. */
+const guideVisual = z.object({
+  title: z.string(),
+  unit: z.string(),
+  provider: z.string(),
+  source_url: webUrl,
+  scoreboard: z.array(scoreboardRow),
+  svg: z.string().default(""),
+});
+export type GuideVisual = z.infer<typeof guideVisual>;
+
 export const fieldGuidesFile = z.object({
-  field_guides: z.array(z.object({ slug: z.string(), title: z.string(), subtitle: z.string() })),
+  field_guides: z.array(
+    z.object({
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "topic slugs become URLs"),
+      title: z.string(),
+      subtitle: z.string(),
+      lens_summary: z.string().default(""),
+      visuals: z.array(guideVisual).default([]),
+    }),
+  ),
 });
 export type FieldGuidesFile = z.infer<typeof fieldGuidesFile>;
 
@@ -299,6 +341,8 @@ export const streamFile = z.object({
     z.object({
       accession_id: z.string().regex(/^[A-Z]{2}·\d{3}·S\d+$/, "expected a wire accession like EC·001·S05"),
       catalogue_class: classCode,
+      /** Topic slugs the item bears on. */
+      themes: z.array(z.string()).default([]),
       cluster_badge: z.enum(["CONVERGED", "SILENT_PRIMARY", "SIGNAL_DISPATCH"]),
       region_lens: z.string(),
       delta_line: z.string().min(1),

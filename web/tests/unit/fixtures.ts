@@ -9,6 +9,9 @@ export function sounding(over: Partial<Sounding> = {}): Sounding {
     headline: "A headline",
     claim: "A claim [1].",
     mechanism: "How it works [1].",
+    body_markdown: "",
+    what_changes_the_story: "",
+    origin_context: [],
     contrast_pair: null,
     figures: { left: null, right: null },
     tripwire: {
@@ -68,6 +71,7 @@ export function edition(over: Partial<EditionFile> = {}, soundings: Sounding[] =
     soundings,
     unheard: [],
     opening_lines: [],
+    thread_updates: [],
     catalogue: {
       drawer_no: 1,
       drawer_code: "001",
@@ -129,6 +133,7 @@ export function wireEntry(over: Partial<StreamEntry> = {}): StreamEntry {
   return {
     accession_id: "EC·001·S01",
     catalogue_class: "EC",
+    themes: [],
     cluster_badge: "SILENT_PRIMARY",
     region_lens: "global",
     delta_line: "Something moved.",

@@ -267,3 +267,28 @@ test("garbled text is reported, not hidden or changed", () => {
   assert.match(c.warnings[0] ?? "", /EC·001·S01 source title/);
   assert.equal(c.latest.log?.[0]?.lead_link.title, "Job Seekers\u00e2\u20ac\u2122 Beliefs");
 });
+
+test("a story published again in a later issue is marked as a repeat of the first", () => {
+  const first = edition({}, [sounding()]);
+  const again = edition(
+    {
+      edition_slug: "edition-2026-11-29",
+      generated_at: "2026-11-29T16:00:00Z",
+      catalogue: { drawer_no: 2, drawer_code: "002", deaccessioned: [] },
+    },
+    [sounding({ accession_id: "GP·002·01", drawer_no: 2 })],
+  );
+  const c = buildCollection(
+    input({
+      editions: [
+        { file: first, origin: "archive", path: "a" },
+        { file: again, origin: "latest", path: "b" },
+      ],
+      stream: { edition_slug: "edition-2026-11-29", updated_at: "2026-11-29T00:00:00Z", entries: [] },
+    }),
+  );
+  const byId = new Map(c.stories.map((s) => [s.id, s]));
+  assert.equal(byId.get("gp-001-01")?.repeatOf, null);
+  assert.equal(byId.get("gp-002-01")?.repeatOf?.id, "gp-001-01");
+  assert.ok(c.warnings.some((w) => w.includes("GP·002·01 repeats GP·001·01")));
+});

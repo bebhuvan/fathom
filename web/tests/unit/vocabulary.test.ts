@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   formatDay,
-  coverage,
+  afterWrongIf,
+  issueName,
   readableReference,
   testNote,
   splitCitations,
@@ -35,10 +36,15 @@ test("a test's note drops the pipeline's own state word", () => {
   assert.equal(testNote("re-checked 3 Dec"), "Re-checked 3 Dec");
 });
 
-test("coverage is said in words, by band", () => {
-  assert.equal(coverage(0.2), "Barely covered elsewhere");
-  assert.equal(coverage(0.4), "Some coverage elsewhere");
-  assert.equal(coverage(0.8), "Widely covered");
+test('a test reads on after "We are wrong if", keeping names capitalised', () => {
+  assert.equal(afterWrongIf("The rupee falls below 90."), "the rupee falls below 90");
+  assert.equal(afterWrongIf("Commerce Ministry data show a rise"), "Commerce Ministry data show a rise");
+  assert.equal(afterWrongIf("Singapore cuts rates"), "Singapore cuts rates");
+});
+
+test("issues are named by number", () => {
+  assert.equal(issueName(3), "No. 003");
+  assert.equal(issueName(12), "No. 012");
 });
 
 test("references are written with hyphens for readers", () => {

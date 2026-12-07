@@ -1,13 +1,16 @@
-// schema.org data for search engines. Pure functions that return plain objects.
-// Stories are NewsArticle; ongoing questions and editions are CollectionPage. We do not use
+// schema.org data for search engines. Pure functions that return plain objects; the page frame
+// writes each one as its own JSON-LD block.
+// Stories are NewsArticle; ongoing questions, topics and issues are CollectionPage. We do not use
 // ClaimReview: it is meant for rating someone else's claim, and our stories are our own claims.
 import { site } from "../site.config.ts";
-import type { Edition, Question, Story } from "./collection.ts";
-import { editionName, readableReference, stripCitations } from "../components/vocabulary.ts";
+import type { Edition, Question, Story, Topic } from "./collection.ts";
+import { issueName, readableReference, stripCitations } from "../components/vocabulary.ts";
+
+export type JsonLd = Record<string, unknown>;
 
 const abs = (path: string) => new URL(path, site.url).href;
 
-export function publisher() {
+export function publisher(): JsonLd {
   return {
     "@type": "Organization",
     "@id": abs("/#publisher"),
@@ -17,7 +20,8 @@ export function publisher() {
   };
 }
 
-export function websiteGraph(edition: Edition) {
+/** The site itself, with the search box search engines can show, and who publishes it. */
+export function website(): JsonLd {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -29,26 +33,46 @@ export function websiteGraph(edition: Edition) {
         description: site.description,
         inLanguage: site.locale,
         publisher: { "@id": abs("/#publisher") },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${abs("/search/")}?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
       },
       publisher(),
-      editionPage(edition, "/"),
     ],
   };
 }
 
-export function editionPage(edition: Edition, path: string) {
+/** Where a page sits, for the trail search engines show under its title. Home is implied first. */
+export function breadcrumbs(trail: Array<[name: string, path: string]>): JsonLd {
   return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"] as const, ...trail].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: abs(path),
+    })),
+  };
+}
+
+export function issuePage(edition: Edition, path: string): JsonLd {
+  return {
+    "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": abs(path),
     url: abs(path),
-    name: editionName(edition.number),
+    name: issueName(edition.number),
     dateCreated: edition.date,
+    inLanguage: site.locale,
     isPartOf: { "@id": abs("/#website") },
     hasPart: edition.stories.map((s) => ({ "@type": "NewsArticle", "@id": abs(`/stories/${s.id}/`) })),
   };
 }
 
-export function storyArticle(story: Story) {
+export function storyArticle(story: Story): JsonLd {
   const s = story.sounding;
   const path = `/stories/${story.id}/`;
   return {
@@ -64,7 +88,7 @@ export function storyArticle(story: Story) {
     datePublished: story.edition.date,
     dateModified: story.edition.date,
     inLanguage: site.locale,
-    image: [abs("/og.png")],
+    image: [abs("/og-story.png")],
     author: { "@id": abs("/#publisher") },
     publisher: publisher(),
     isPartOf: { "@type": "CollectionPage", "@id": abs(`/editions/${story.edition.code}/`) },
@@ -78,7 +102,7 @@ export function storyArticle(story: Story) {
   };
 }
 
-export function questionPage(question: Question) {
+export function questionPage(question: Question): JsonLd {
   const path = `/questions/${question.thread.slug}/`;
   return {
     "@context": "https://schema.org",
@@ -92,5 +116,23 @@ export function questionPage(question: Question) {
     inLanguage: site.locale,
     publisher: publisher(),
     hasPart: question.stories.map((s) => ({ "@type": "NewsArticle", "@id": abs(`/stories/${s.id}/`) })),
+  };
+}
+
+export function topicPage(topic: Topic, questions: Question[]): JsonLd {
+  const path = `/topics/${topic.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": abs(path),
+    url: abs(path),
+    name: topic.title,
+    description: topic.subtitle,
+    inLanguage: site.locale,
+    publisher: publisher(),
+    hasPart: questions.map((q) => ({
+      "@type": "CollectionPage",
+      "@id": abs(`/questions/${q.thread.slug}/`),
+    })),
   };
 }
