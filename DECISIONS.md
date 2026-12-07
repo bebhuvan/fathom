@@ -313,3 +313,36 @@ same headline and claim). The site cannot drop either: both references are perma
 copy keeps its page but says where it first ran, points search engines at the first copy with its
 canonical link, and is left out of the sitemap, the feed, the Tests page and search. The build lists
 each repeat. Fixing the duplicate belongs to the pipeline (decision 23 added a guard for new issues).
+
+## 32. Licence: Fathom's own words under CC BY-SA 4.0; sources keep their copyright (7 Dec 2026)
+
+Bhuvan chose Creative Commons Attribution-ShareAlike 4.0 for everything Fathom itself writes and
+publishes (stories, summaries, questions, tests and the data behind them): anyone may share and
+adapt it, with credit, under the same licence. Material Fathom quotes or links to stays with its
+original authors and publishers, who keep their copyright; the site says so on About, in the
+footer of every page and in the feed's `<rights>`. The code is under MIT (the default in the
+owner's standards; a CC licence is not designed for software). Both are in `LICENSE`. The owner's
+name, site and contact address (Bhuvan, bebhuvan.com, bhuvan@bebhuvan.com) live once in
+`web/src/site.config.ts`; the site's structured data names Bhuvan as founder and stories carry the
+licence URL. Rejected: CC BY 4.0 without ShareAlike (the owner wanted adaptations to stay open).
+
+## 33. Three review passes on proportion and type (7 Dec 2026)
+
+After the rebuild, the design was reviewed three times: once by the author at full size, and twice
+by an independent reviewer working only from screenshots and the stylesheet. What changed:
+- An 11px floor for every label (22 rules were at 9–10px), and near-duplicate sizes snapped to one
+  ladder (19→20, 21→22, 23 and 25→24, 34→36, 46→48).
+- Headlines balance their lines (`text-wrap: balance`); running text and the test sentences avoid
+  short last lines (`pretty`); citation numbers are glued to the word before them so they never
+  wrap alone.
+- One inset (44px) for every tinted band on wide screens; the story's text and quotes line up with
+  its hero on both sides.
+- SVG labels (the ring, the 72-hour strip) are sized for the width they are drawn at; the long
+  view's years moved out of the SVG into HTML.
+- Phones: the header's links are one scrolling row with a fade, saving about 45px on every page.
+- Prose in the footer and "How this was made" is set in the reading face, not mono.
+- Stories show their chart on their own page; a chart's caption keeps only the source when its
+  first part repeats the title.
+Rejected from the reviews: a lighter rule for page titles (the approved design uses the heavy
+rule), and turning straight quotes into curly ones in source text (quotes must stay word for word;
+listed for the pipeline instead).
