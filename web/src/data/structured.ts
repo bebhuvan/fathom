@@ -16,6 +16,8 @@ export function publisher(): JsonLd {
     "@id": abs("/#publisher"),
     name: site.name,
     url: abs("/"),
+    email: site.owner.email,
+    founder: { "@type": "Person", name: site.owner.name, url: site.owner.url },
     logo: { "@type": "ImageObject", url: abs("/icons/icon-512.png"), width: 512, height: 512 },
   };
 }
@@ -89,6 +91,7 @@ export function storyArticle(story: Story): JsonLd {
     dateModified: story.edition.date,
     inLanguage: site.locale,
     image: [abs("/og-story.png")],
+    license: site.licence.url,
     author: { "@id": abs("/#publisher") },
     publisher: publisher(),
     isPartOf: { "@type": "CollectionPage", "@id": abs(`/editions/${story.edition.code}/`) },

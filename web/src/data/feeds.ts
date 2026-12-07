@@ -42,7 +42,8 @@ export function atomFeed(collection: Collection): string {
   <link rel="self" type="application/atom+xml" href="${escapeXml(abs("/feed.xml"))}"/>
   <link rel="alternate" type="text/html" href="${escapeXml(abs("/"))}"/>
   <updated>${updated}</updated>
-  <author><name>${escapeXml(site.name)}</name></author>
+  <author><name>${escapeXml(site.owner.name)}</name><uri>${escapeXml(site.owner.url)}</uri></author>
+  <rights>Fathom's own words: ${escapeXml(site.licence.name)} (${escapeXml(site.licence.url)}). Quoted and linked work belongs to its authors.</rights>
 ${items.join("\n")}
 </feed>
 `;

@@ -2,6 +2,7 @@
 // The dark footer on every page: how today's issue was made, and the ways round the rest of the site.
 import { getCollection } from "../data/load.ts";
 import { issueName } from "./vocabulary.ts";
+import { site } from "../site.config.ts";
 
 const latest = (await getCollection()).latest;
 const n = latest.counts;
@@ -9,11 +10,22 @@ const n = latest.counts;
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>
-      How {issueName(latest.number)} was made: {n.feeds_checked} sources checked · {n.items_kept} items kept ·{" "}
-      {n.quotes_verified} quotes checked word for word · {n.stories_drafted} stories, each checked by a second
-      AI model.
-    </p>
+    <div class="foot-text">
+      <p>
+        How {issueName(latest.number)} was made: {n.feeds_checked.toLocaleString("en-IN")} sources checked ·{" "}
+        {n.items_kept.toLocaleString("en-IN")} items kept · {n.quotes_verified} quotes checked word for word ·{" "}
+        {n.stories_drafted} stories, each checked by a second AI model.
+      </p>
+      <p class="foot-licence">
+        Fathom’s words and data:{" "}
+        <a href={site.licence.url} rel="license">
+          {site.licence.name}
+        </a>
+        . Quoted and linked work belongs to its authors. Made by{" "}
+        <a href={site.owner.url}>{site.owner.name}</a> ·{" "}
+        <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a>
+      </p>
+    </div>
     <nav aria-label="More">
       <ul>
         <li>

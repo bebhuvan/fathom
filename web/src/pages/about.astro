@@ -1,6 +1,6 @@
 ---
 // About: what Fathom is, the three speeds, how a story is made, the marks for kinds of source, and
-// who makes it. The bracketed lines are for the owner to fill in.
+// who makes it, the licence and how to get in touch (all from site.config.ts).
 import Page from "../layouts/Page.astro";
 import SectionHead from "../components/SectionHead.astro";
 import SpeedKey from "../components/SpeedKey.astro";
@@ -93,8 +93,7 @@ const steps: Array<[string, string]> = [
       <SectionHead title="The test" size="xs" note="Tests" />
       <p class="prose">
         Every story names the evidence that would prove it wrong. We check it daily and mark the story if it
-        trips.
-        <a href="/tests/">See every test →</a>
+        trips. <a href="/tests/">See every test →</a>
       </p>
     </section>
     <section>
@@ -105,12 +104,28 @@ const steps: Array<[string, string]> = [
       </p>
     </section>
   </div>
-  <section class="owner two" aria-label="Who makes it">
-    <p>
-      <b>Who makes it.</b> [WHO MAKES FATHOM, IN A SENTENCE OR TWO]
-    </p>
-    <p>
-      <b>Licence and contact.</b> [LICENCE FOR TEXT AND CODE] · [CONTACT ADDRESS]
-    </p>
+  <section class="owner" aria-labelledby="owner-h">
+    <SectionHead title="Who makes it" size="s" id="owner-h" />
+    <div class="two">
+      <p>
+        Fathom is made by <a href={site.owner.url}>{site.owner.name}</a>, who likes tumbling down weird and
+        wonderful rabbit holes and built this to read the primary record more widely than one person could
+        alone. The reading, sorting and first drafts are done by AI models, checked by a second model and by
+        the rules on this page.
+      </p>
+      <div>
+        <p>
+          <b>Licence.</b> Fathom’s own words and data (the stories, summaries, questions and tests) are under{" "}
+          <a href={site.licence.url} rel="license">
+            {site.licence.name}
+          </a>
+          : share and adapt them, with credit, under the same licence. Everything we quote or link to stays
+          with its original authors and publishers, who keep their copyright.
+        </p>
+        <p>
+          <b>Contact.</b> <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a>
+        </p>
+      </div>
+    </div>
   </section>
 </Page>

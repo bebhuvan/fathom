@@ -155,7 +155,8 @@ for (const { file, html } of pages) {
     }
     for (const href of html.matchAll(/<a [^>]*href="([^"]*)"/g)) {
       const value = href[1] ?? "";
-      assert.ok(/^(https?:\/\/|\/|#)/.test(value), `odd link: ${value}`);
+      // mailto: only for our own contact address.
+      assert.ok(/^(https?:\/\/|\/|#|mailto:bhuvan@bebhuvan\.com$)/.test(value), `odd link: ${value}`);
     }
   });
 }
@@ -295,4 +296,20 @@ test("the connections map draws one dot per ongoing question", () => {
   assert.ok(map, "connections page missing");
   const questions = pages.filter((p) => /^questions\/[^/]+\/index\.html$/.test(p.file)).length;
   assert.equal((map.html.match(/<circle class="ring-dot[ "]/g) ?? []).length, questions);
+});
+
+test("every page states the licence, and About names who makes Fathom with no placeholders left", async () => {
+  for (const { file, html } of pages) {
+    assert.match(
+      html,
+      /<a [^>]*href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/"[^>]*rel="license"/,
+      file,
+    );
+  }
+  const about = pages.find((p) => p.file === "about/index.html")?.html ?? "";
+  assert.doesNotMatch(about, /\[[A-Z][A-Z ,]{6,}\]/, "a bracketed placeholder is still on About");
+  assert.match(about, /mailto:bhuvan@bebhuvan\.com/);
+  assert.match(about, /keep\s+their copyright/);
+  const feed = await readFile(join(DIST, "feed.xml"), "utf8");
+  assert.match(feed, /<rights>[^<]*CC BY-SA 4\.0/);
 });

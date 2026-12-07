@@ -68,3 +68,8 @@ renderer and is left as it is for now.
 ```bash
 cd web && pnpm install --frozen-lockfile && pnpm verify
 ```
+
+## Licence
+
+Code: MIT. Fathom's own words and data: CC BY-SA 4.0. Material Fathom quotes or links to stays
+with its original authors and publishers. Details in [LICENSE](LICENSE) and DECISIONS.md #32.
