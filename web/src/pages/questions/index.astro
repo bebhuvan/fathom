@@ -1,60 +1,64 @@
 ---
+// Every question we follow, grouped by topic, with the connections ring beside them.
 import Page from "../../layouts/Page.astro";
-import QuestionList from "../../components/QuestionList.astro";
+import TitleBlock from "../../components/TitleBlock.astro";
+import Ring from "../../components/Ring.astro";
 import { getCollection } from "../../data/load.ts";
+import { breadcrumbs } from "../../data/structured.ts";
+import { connectionsMap } from "../../data/map.ts";
+import { count, questionMeta, subjectTone } from "../../components/vocabulary.ts";
 
 const collection = await getCollection();
-const groups = collection.topics
-  .map((topic) => ({
-    topic,
-    questions: collection.questions.filter((q) => q.thread.guide_slug === topic.slug),
-  }))
-  .filter((g) => g.questions.length > 0);
-const noTopic = collection.questions.filter((q) => q.topic === null);
+const map = connectionsMap(collection);
+const moved = collection.latest.moved.map((m) => m.question.thread.slug);
 ---
 
 <Page
-  title="Ongoing questions"
-  description={`The ${collection.questions.length} questions we follow over months, grouped by topic, each with its timeline, tests and connections.`}
+  title="Questions we follow"
+  description={`${count(collection.questions.length, "question", "questions")} we keep open for months, grouped by topic. Each gathers the stories, sources and tests that bear on it, entry by entry.`}
   path="/questions/"
   current="questions"
+  jsonLd={[breadcrumbs([["Questions we follow", "/questions/"]])]}
 >
-  <div class="gut">
-    <div class="wrap file solo">
-      <main class="paper" id="main">
-        <header class="section-h">
-          <span class="no" aria-hidden="true">
-            {collection.questions.length}
-          </span>
-          <h1 class="h1-section">Ongoing questions</h1>
-          <p>
-            The big questions we keep open for months. Each story is linked to one, so nothing is forgotten
-            the next day.
-          </p>
-        </header>
-        {groups.map((g) => (
-          <section aria-labelledby={`g-${g.topic.slug}`}>
-            <div class="topic-h">
-              <span class="lab">Topic</span>
-              <h2 class="h3" id={`g-${g.topic.slug}`}>
-                {g.topic.title}
-              </h2>
-              <p>{g.topic.subtitle}</p>
-            </div>
-            <QuestionList questions={g.questions} />
-          </section>
-        ))}
-        {noTopic.length > 0 && (
-          <section aria-labelledby="g-none">
-            <div class="topic-h">
-              <h2 class="h3" id="g-none">
-                Not yet in a topic
-              </h2>
-            </div>
-            <QuestionList questions={noTopic} />
-          </section>
-        )}
-      </main>
+  <TitleBlock
+    title="Questions we follow"
+    note={`${collection.questions.length} open · ${moved.length} moved today · ${count(map.lines.length, "connection", "connections")}`}
+    intro="Questions we keep open for months. Each gathers the stories, sources and tests that bear on it, entry by entry. Grouped here by topic."
+  />
+  <div class="side">
+    <div class="qcols">
+      {map.groups.map((g) => (
+        <section class={`topic-group ${subjectTone(g.subject)}`}>
+          <div class="topic-band">
+            <p class="meta">{count(g.dots.length, "question", "questions")}</p>
+            <h2>{g.slug ? <a href={`/topics/${g.slug}/`}>{g.title}</a> : g.title}</h2>
+            {g.dots[0]?.question.topic?.subtitle && <p>{g.dots[0].question.topic.subtitle}</p>}
+          </div>
+          <ul>
+            {g.dots.map((d) => (
+              <li class="qrow">
+                <a class="qrow-h" href={`/questions/${d.question.thread.slug}/`}>
+                  {d.question.thread.question}
+                </a>
+                <p class="meta">
+                  {moved.includes(d.question.thread.slug) && <span class="tag tag-dark">Moved today</span>}{" "}
+                  {questionMeta(d.question.thread)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
+    <aside>
+      <div class="dark-box">
+        <h2 class="label">How they connect</h2>
+        <Ring numbered={moved} />
+        <p>A line joins two questions when a source shows one bears on the other. Numbered: moved today.</p>
+        <p>
+          <a href="/connections/">Open the connections map →</a>
+        </p>
+      </div>
+    </aside>
   </div>
 </Page>

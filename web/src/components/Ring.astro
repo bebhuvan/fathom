@@ -1,0 +1,69 @@
+---
+// The connections ring: every question we follow on one ring, grouped by topic, a curve where a
+// source showed one bears on another. Drawn at build time; the lists beside it say the same in words.
+import { getCollection } from "../data/load.ts";
+import { RING_VIEWBOX, connectionsMap } from "../data/map.ts";
+import { subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  /** Slugs to number, in order (the questions that moved today). */
+  numbered?: string[];
+  /** Slugs to mark with a ring. */
+  highlight?: string[];
+  labels?: boolean;
+  /** Light on white (a dark ring is the default, on a dark band). */
+  light?: boolean;
+}
+const { numbered = [], highlight = [], labels = true, light = false } = Astro.props;
+const map = connectionsMap(await getCollection());
+---
+
+<svg
+  class={`ring${light ? " ring-light" : ""}`}
+  viewBox={RING_VIEWBOX}
+  width="720"
+  height="540"
+  role="img"
+  aria-label={`${map.dots.length} questions on a ring, grouped by topic, with ${map.lines.length} ${map.lines.length === 1 ? "connection" : "connections"}`}
+>
+  {map.groups.map((g) => (
+    <path class={`ring-arc ${subjectTone(g.subject)}`} d={g.arc}>
+      <title>{g.title}</title>
+    </path>
+  ))}
+  {labels &&
+    map.groups.map((g) => (
+      <text class="ring-label" x={g.labelX} y={g.labelY} text-anchor={g.anchor}>
+        {g.label}
+      </text>
+    ))}
+  {map.lines.map((l) => (
+    <path class="ring-line" d={l.path} stroke-width={1 + l.weight}>
+      <title>{l.reason}</title>
+    </path>
+  ))}
+  {map.dots.map((d) => {
+    const slug = d.question.thread.slug;
+    const n = numbered.indexOf(slug);
+    if (n >= 0)
+      return (
+        <g class={subjectTone(d.subject)}>
+          <title>{d.question.thread.question}</title>
+          <circle class="ring-dot ring-dot-big" cx={d.x} cy={d.y} r="15" />
+          <text class="ring-num" x={d.x} y={d.y + 5} text-anchor="middle">
+            {n + 1}
+          </text>
+        </g>
+      );
+    return (
+      <circle
+        class={`ring-dot ${subjectTone(d.subject)}${highlight.includes(slug) ? " ring-dot-mark" : ""}`}
+        cx={d.x}
+        cy={d.y}
+        r={highlight.includes(slug) ? 13 : 7}
+      >
+        <title>{d.question.thread.question}</title>
+      </circle>
+    );
+  })}
+</svg>

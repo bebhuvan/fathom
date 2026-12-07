@@ -1,0 +1,15 @@
+---
+// The mark for a kind of source (■ ▲ ◆ ● ○), in its colour. The word follows in text wherever it
+// matters, so colour is never the only signal.
+import type { ProvenanceKind } from "../data/schema.ts";
+import { sourceKinds, sourceTone } from "./vocabulary.ts";
+
+interface Props {
+  kind: ProvenanceKind;
+}
+const { kind } = Astro.props;
+---
+
+<span class={`g ${sourceTone(kind)}`} aria-hidden="true">
+  {sourceKinds[kind].glyph}
+</span>

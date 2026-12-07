@@ -1,23 +1,31 @@
 ---
+// Not found. Cloudflare serves this file with a 404 status for any address that has no page.
 import Page from "../layouts/Page.astro";
+import SpeedKey from "../components/SpeedKey.astro";
 ---
 
-<Page title="Page not found" description="There is no page at this address on the site." path="/404/" noindex>
-  <div class="gut">
-    <div class="wrap file solo">
-      <main class="paper" id="main">
-        <header class="section-h">
-          <span class="no" aria-hidden="true">
-            404
-          </span>
-          <h1 class="h1-section">Page not found</h1>
-          <p>
-            There is no page at this address. Our addresses never change, so the link may have a typo. Try{" "}
-            <a href="/">today’s edition</a>, the <a href="/questions/">ongoing questions</a> or{" "}
-            <a href="/editions/">past editions</a>.
-          </p>
-        </header>
-      </main>
-    </div>
-  </div>
+<Page
+  title="Not on file"
+  description="There is no page at this address on Fathom. Try search, or start from one of the three speeds."
+  path="/404/"
+  noindex
+>
+  <section class="lost">
+    <p class="meta">404</p>
+    <h1>Not on file.</h1>
+    <p>
+      That page isn’t here. It may have moved, or the link may be wrong. Try search, or start from one of the
+      three speeds.
+    </p>
+    <form class="search-form" action="/search/" method="get" role="search">
+      <label for="q404" class="label">
+        Search
+      </label>
+      <div class="search-row">
+        <input id="q404" name="q" type="search" autocomplete="off" />
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </section>
+  <SpeedKey />
 </Page>

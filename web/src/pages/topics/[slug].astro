@@ -1,0 +1,183 @@
+---
+// A topic: the questions in it, the long view from public data, and the latest short items on its
+// subject. One page per topic the pipeline keeps.
+import Page from "../../layouts/Page.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import Mark from "../../components/Mark.astro";
+import { getCollection } from "../../data/load.ts";
+import type { Question, Topic } from "../../data/collection.ts";
+import type { ClassCode, StreamEntry } from "../../data/schema.ts";
+import { longView } from "../../data/charts.ts";
+import { connectionsMap } from "../../data/map.ts";
+import { newestFirst } from "../../data/whatsnew.ts";
+import { breadcrumbs, topicPage } from "../../data/structured.ts";
+import {
+  count,
+  formatShortDay,
+  questionMeta,
+  subjectName,
+  subjectTone,
+} from "../../components/vocabulary.ts";
+
+export async function getStaticPaths() {
+  const collection = await getCollection();
+  const map = connectionsMap(collection);
+  return collection.topics.map((topic) => {
+    const group = map.groups.find((g) => g.slug === topic.slug);
+    const subject = group?.subject ?? "VA";
+    return {
+      params: { slug: topic.slug },
+      props: {
+        topic,
+        subject,
+        questions: collection.questions.filter((q) => q.topic?.slug === topic.slug),
+        moved: collection.latest.moved.map((m) => m.question.thread.slug),
+        lately: newestFirst(
+          (collection.latest.log ?? []).filter(
+            (e) => e.themes.includes(topic.slug) || e.catalogue_class === subject,
+          ),
+        ).slice(0, 6),
+      },
+    };
+  });
+}
+
+interface Props {
+  topic: Topic;
+  subject: ClassCode;
+  questions: Question[];
+  moved: string[];
+  lately: StreamEntry[];
+}
+const { topic, subject, questions, moved, lately } = Astro.props;
+const views = topic.visuals.map(longView);
+---
+
+<Page
+  title={topic.title}
+  description={`${topic.subtitle} ${count(questions.length, "question", "questions")} Fathom follows in this topic.`}
+  path={`/topics/${topic.slug}/`}
+  current="questions"
+  jsonLd={[
+    topicPage(topic, questions),
+    breadcrumbs([
+      ["Questions we follow", "/questions/"],
+      [topic.title, `/topics/${topic.slug}/`],
+    ]),
+  ]}
+>
+  <header class={`topic-hero ${subjectTone(subject)}`}>
+    <p class="meta">
+      <a href="/questions/">← Topics</a> · {count(questions.length, "question", "questions")}
+    </p>
+    <h1>{topic.title}</h1>
+    <p class="tb-intro">{topic.subtitle}</p>
+    {topic.lens && (
+      <p class="lens">
+        <b>What we watch:</b> {topic.lens}
+      </p>
+    )}
+  </header>
+  <div class="side">
+    <div>
+      <SectionHead title="Questions in this topic" size="m" note={`${questions.length} open`} />
+      <ul class="topic-qs">
+        {questions.map((q) => (
+          <li class="qrow">
+            <a class="qrow-h" href={`/questions/${q.thread.slug}/`}>
+              {q.thread.question}
+            </a>
+            <p class="meta">
+              {moved.includes(q.thread.slug) && <span class="tag tag-dark">Moved today</span>}{" "}
+              {questionMeta(q.thread)}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {views.map((v) => (
+        <section class="story-sec long-view">
+          <SectionHead title="The long view" speed="slow" size="m" note="From public data" />
+          <figure>
+            <p class="bars-title">{v.title}</p>
+            {v.lines.length > 0 && (
+              <svg
+                viewBox="0 0 300 136"
+                width="640"
+                height="290"
+                role="img"
+                aria-label={`${v.title}, ${v.firstYear} to ${v.lastYear}`}
+              >
+                {[24, 54, 84].map((y) => (
+                  <line class="lv-grid" x1="10" y1={y} x2="290" y2={y} />
+                ))}
+                <line class="lv-base" x1="10" y1="114" x2="290" y2="114" />
+                <text class="lv-year" x="10" y="130">
+                  {v.firstYear}
+                </text>
+                <text class="lv-year" x="290" y="130" text-anchor="end">
+                  {v.lastYear}
+                </text>
+                {v.lines.map((l, i) => (
+                  <g class={`lv-${(i % 3) + 1}`}>
+                    <polyline class="lv-line" points={l.points} />
+                    <circle class="lv-end" cx={l.endX} cy={l.endY} r="3.5" />
+                  </g>
+                ))}
+              </svg>
+            )}
+            <table class="lv-table">
+              <thead>
+                <tr>
+                  <th scope="col">Country</th>
+                  <th scope="col">First year</th>
+                  <th scope="col">Latest</th>
+                  <th scope="col" class="num">
+                    Change
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {v.rows.map((r, i) => (
+                  <tr>
+                    <td>
+                      {v.lines.length > 0 && <i class={`lv-key lv-${(i % 3) + 1}`} aria-hidden="true" />}
+                      {r.name}
+                    </td>
+                    <td class="mono">{r.baseline}</td>
+                    <td>
+                      <b>{r.latest}</b> {r.latestYear && <small>({r.latestYear})</small>}
+                    </td>
+                    <td class="num">
+                      {r.delta === null ? "" : `${r.delta > 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(1)}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <figcaption class="chart-cap">
+              {v.unit} · Source: <a href={v.sourceUrl}>{v.provider === "WB" ? "World Bank" : v.provider} ↗</a>
+            </figcaption>
+          </figure>
+        </section>
+      ))}
+    </div>
+    <aside>
+      <SectionHead title="Lately" speed="fast" size="xs" note={`${subjectName(subject)} · What’s new`} />
+      {lately.length === 0 && <p class="empty">Nothing new on this subject in the last 72 hours.</p>}
+      <ul class="lately">
+        {lately.map((x) => (
+          <li>
+            <p class="meta">{formatShortDay(x.published_at)}</p>
+            <a href={x.lead_link.url}>{x.delta_line}</a>
+            <p>
+              <Mark kind={x.lead_link.provenance_kind} /> {x.lead_link.source_name}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="link-row">
+        <a href="/new/">All of What’s new →</a>
+      </p>
+    </aside>
+  </div>
+</Page>

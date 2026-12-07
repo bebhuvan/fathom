@@ -1,0 +1,116 @@
+---
+// About: what Fathom is, the three speeds, how a story is made, the marks for kinds of source, and
+// who makes it. The bracketed lines are for the owner to fill in.
+import Page from "../layouts/Page.astro";
+import SectionHead from "../components/SectionHead.astro";
+import SpeedKey from "../components/SpeedKey.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import { issueName } from "../components/vocabulary.ts";
+import { site } from "../site.config.ts";
+
+const latest = (await getCollection()).latest;
+const n = latest.counts;
+const marks: Array<[string, string, string, string]> = [
+  ["p-inst", "■", "Institution", "governments, central banks, statistics offices, official bodies"],
+  ["p-res", "▲", "Research", "journals, working-paper series, preprint servers"],
+  ["p-ind", "◆", "Analyst", "specialist desks and newsletters that know one subject deeply"],
+  ["p-ind", "●", "Writer", "independent writers and blogs"],
+  ["p-ind", "○", "Essayist", "longer independent essays"],
+];
+const steps: Array<[string, string]> = [
+  [
+    n.feeds_checked.toLocaleString("en-IN"),
+    "sources read every day: institutions, research, analysts and independent writers",
+  ],
+  [n.items_kept.toLocaleString("en-IN"), "items kept after filtering out noise and repeats"],
+  [String(n.quotes_verified), "quotes checked word for word against the source before they appear"],
+  [
+    String(n.stories_drafted),
+    "stories worked through, each drafted by one AI model and challenged by a second",
+  ],
+];
+---
+
+<Page
+  title="About"
+  description={`What ${site.name} is: what the primary record and the best independent writers said, sorted by how long you have, with their own words and the test that would prove our reading wrong.`}
+  path="/about/"
+  current="about"
+  jsonLd={[breadcrumbs([["About", "/about/"]])]}
+>
+  <section class="pitch">
+    <h1>What the primary record and the best independent writers said, sorted by how long you have.</h1>
+    <p>
+      Fathom reads central banks, statistics offices, journals, specialist analysts and independent writers,
+      and shows you what they actually said: in their words, with a link to each source, and with the test
+      that would prove our reading wrong.
+    </p>
+  </section>
+  <SectionHead title="Three speeds" size="l" note="One page, three ways in" />
+  <SpeedKey />
+  <div class="two story-sec">
+    <section>
+      <SectionHead title="How a story is made" size="s" note={`${issueName(latest.number)}, in numbers`} />
+      <ol class="steps">
+        {steps.map(([num, what]) => (
+          <li>
+            <b>{num}</b>
+            <span>{what}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <SectionHead title="Where it comes from" size="s" note="The marks" />
+      <p class="prose">
+        Every source carries a mark and a colour for the kind of source it is, so you can see at a glance who
+        is speaking.
+      </p>
+      <ul class="marks">
+        {marks.map(([tone, glyph, name, what]) => (
+          <li class={tone}>
+            <span class="mark-swatch" aria-hidden="true">
+              {glyph}
+            </span>
+            <span>
+              <b>{name}</b> · {what}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <div class="three story-sec">
+    <section>
+      <SectionHead title="Their words" size="xs" note="Quotes" />
+      <p class="prose">
+        A quote appears only if it is found word for word in the source it is credited to. If it can’t be
+        checked, it isn’t used.
+      </p>
+    </section>
+    <section>
+      <SectionHead title="The test" size="xs" note="Tests" />
+      <p class="prose">
+        Every story names the evidence that would prove it wrong. We check it daily and mark the story if it
+        trips.
+        <a href="/tests/">See every test →</a>
+      </p>
+    </section>
+    <section>
+      <SectionHead title="We link out" size="xs" note="Sources" />
+      <p class="prose">
+        Long reads, papers and news items go straight to the people who wrote them. Fathom does not republish
+        their work. Only our own stories have pages here.
+      </p>
+    </section>
+  </div>
+  <section class="owner two" aria-label="Who makes it">
+    <p>
+      <b>Who makes it.</b> [WHO MAKES FATHOM, IN A SENTENCE OR TWO]
+    </p>
+    <p>
+      <b>Licence and contact.</b> [LICENCE FOR TEXT AND CODE] · [CONTACT ADDRESS]
+    </p>
+  </section>
+</Page>

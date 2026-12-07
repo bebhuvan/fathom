@@ -1,60 +1,123 @@
 ---
+// One past issue, kept as it was published: its stories, long reads and research, and how it was
+// made. The latest issue is also the home page; this address keeps it once the day is over.
 import Page from "../../layouts/Page.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
-import EditionSections from "../../components/EditionSections.astro";
+import TitleBlock from "../../components/TitleBlock.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import StoryCard from "../../components/StoryCard.astro";
+import ReadCard from "../../components/ReadCard.astro";
+import PaperCard from "../../components/PaperCard.astro";
 import { getCollection } from "../../data/load.ts";
 import type { Edition } from "../../data/collection.ts";
-import { editionPage } from "../../data/structured.ts";
-import { count, editionName, formatLongDay } from "../../components/vocabulary.ts";
+import { breadcrumbs, issuePage } from "../../data/structured.ts";
+import { itemAnchor } from "../../data/search.ts";
+import { count, formatLongDay, issueName } from "../../components/vocabulary.ts";
 
 export async function getStaticPaths() {
   const collection = await getCollection();
-  return collection.editions.map((edition) => ({ params: { code: edition.code }, props: { edition } }));
+  return collection.editions.map((edition) => ({
+    params: { code: edition.code },
+    props: { edition, isLatest: edition.number === collection.latest.number },
+  }));
 }
 interface Props {
   edition: Edition;
+  isLatest: boolean;
 }
-const { edition } = Astro.props;
+const { edition, isLatest } = Astro.props;
 const path = `/editions/${edition.code}/`;
-const sections: Array<[string, string]> = [
-  ["#s-stories", "Stories"],
-  ["#s-tests", "Tests"],
-  ...(edition.research.length > 0 ? [["#s-research", "Research"] as [string, string]] : []),
-  ...(edition.longReads.length > 0 ? [["#s-reads", "Long reads"] as [string, string]] : []),
-  ["#s-made", "How it was made"],
-];
-const tabs = sections.map(([href, label], i) => ({ href, label, code: String(i + 1).padStart(2, "0") }));
+const name = issueName(edition.number);
+const held = edition.stories.filter((s) => s.sounding.tripwire.status === "HOLDING").length;
+const n = edition.counts;
 ---
 
 <Page
-  title={`${editionName(edition.number)}, ${formatLongDay(edition.date)}`}
-  description={`${editionName(edition.number)}: ${edition.stories.map((s) => s.sounding.headline).join("; ")}.`}
+  title={`${name}, ${formatLongDay(edition.date)}`}
+  description={`Fathom ${name}, ${formatLongDay(edition.date)}: ${count(edition.stories.length, "story", "stories")} with the test that would prove each wrong, ${count(edition.longReads.length, "long read", "long reads")} and ${count(edition.research.length, "paper", "papers")} nobody else covered.`}
   path={path}
-  jsonLd={{ "@context": "https://schema.org", ...editionPage(edition, path) }}
-  current="editions"
+  current="issues"
+  jsonLd={[
+    issuePage(edition, path),
+    breadcrumbs([
+      ["Past issues", "/editions/"],
+      [name, path],
+    ]),
+  ]}
 >
-  <div class="gut">
-    <div class="wrap file">
-      <main class="paper" id="main">
-        <div class="sections">
-          <div class="dateline">
-            <h1 class="mono">
-              <b>{editionName(edition.number)}</b> · {formatLongDay(edition.date)}
-            </h1>
-            <span class="mono">
-              {count(edition.stories.length, "story", "stories")} published · {edition.pulled.length} pulled
-              {edition.log && (
-                <>
-                  {" · "}
-                  <a href={`${path}log/`}>The day’s log ({edition.log.length} items)</a>
-                </>
-              )}
-            </span>
-          </div>
-          <EditionSections edition={edition} firstNo={1} />
-        </div>
-      </main>
-      <SectionTabs tabs={tabs} />
+  <TitleBlock
+    title={name}
+    note={formatLongDay(edition.date)}
+    intro={
+      isLatest
+        ? "Today’s issue, kept at this address once the day is over. The tests on its stories keep being checked."
+        : "Kept as it was published. The tests on its stories keep being checked after the day is over."
+    }
+  />
+  <section class="story-sec" aria-labelledby="deep-h">
+    <SectionHead
+      id="deep-h"
+      title="All the way down"
+      size="xl"
+      note={`${count(edition.stories.length, "story", "stories")} · ${held} of ${edition.stories.length} tests still hold`}
+    />
+    <div class="issue-cards">
+      {edition.stories.map((story) => (
+        <StoryCard story={story} />
+      ))}
     </div>
-  </div>
+  </section>
+  {edition.longReads.length > 0 && (
+    <section class="story-sec" aria-labelledby="slow-h">
+      <SectionHead
+        id="slow-h"
+        title="Worth the time"
+        speed="slow"
+        size="xl"
+        note={count(edition.longReads.length, "long read", "long reads")}
+      />
+      <div class="reads">
+        {edition.longReads.map((o) => (
+          <ReadCard read={o} id={itemAnchor("l", o.accession_id)} />
+        ))}
+      </div>
+    </section>
+  )}
+  {edition.research.length > 0 && (
+    <section class="story-sec" aria-labelledby="res-h">
+      <SectionHead
+        id="res-h"
+        title="Research nobody covered"
+        speed="slow"
+        size="m"
+        note={count(edition.research.length, "paper", "papers")}
+      />
+      <div class="pcards">
+        {edition.research.map((p) => (
+          <PaperCard paper={p} />
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="story-sec" aria-labelledby="made-h">
+    <SectionHead id="made-h" title="How it was made" size="s" />
+    <p class="prose measure">
+      {n.feeds_checked} sources checked · {n.items_kept} items kept · {n.noise_filtered} filtered out as noise
+      or repeats · {n.quotes_verified} quotes checked word for word ·{" "}
+      {count(n.stories_drafted, "story", "stories")} drafted, each challenged by a second AI model.
+    </p>
+    {edition.pulled.length > 0 && (
+      <>
+        <h3 class="label story-sec">Stopped before publishing</h3>
+        <ul class="heads">
+          {edition.pulled.map((p) => (
+            <li>
+              <span>
+                <b>{p.headline}</b> · {p.reason}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
 </Page>

@@ -1,0 +1,52 @@
+---
+// A paper nobody else covered: the question it asks, what it found, why that matters, and a link to
+// the paper itself. The stack drawn beside the page count grows with the paper's length.
+import type { Unheard } from "../data/schema.ts";
+import { subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  paper: Unheard;
+  id?: string | undefined;
+  headingLevel?: 3 | 2;
+}
+const { paper: p, id, headingLevel = 3 } = Astro.props;
+const pages = p.pdf_page_count;
+const stack = pages > 40 ? 3 : pages > 20 ? 2 : 1;
+const H = headingLevel === 2 ? "h2" : "h3";
+---
+
+<article class={`pcard ${subjectTone(p.catalogue_class)}`} id={id}>
+  <p class="pcard-band">
+    <span>
+      <span class="res-g" aria-hidden="true">
+        ▲
+      </span>{" "}
+      {p.source_name}
+    </span>
+    {pages > 0 && (
+      <span>
+        <i class={`stack stack-${stack}`} aria-hidden="true" />
+        {pages} pages
+      </span>
+    )}
+  </p>
+  <div class="pcard-body">
+    <H class="pcard-h">
+      <a href={p.url}>{p.question || p.title}</a>
+    </H>
+    {p.finding && (
+      <div class="found">
+        <p class="label">What they found</p>
+        <p>{p.finding}</p>
+      </div>
+    )}
+    {p.why_it_matters && (
+      <p class="why">
+        <b>Why it matters.</b> {p.why_it_matters}
+      </p>
+    )}
+    <p class="pcard-link">
+      <a href={p.pdf_url || p.url}>Read the paper{p.pdf_url ? " (PDF)" : ""} ↗</a>
+    </p>
+  </div>
+</article>

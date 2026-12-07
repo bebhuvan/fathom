@@ -25,12 +25,99 @@ const pages = await Promise.all(
   htmlFiles.map(async (f) => ({ file: relative(DIST, f), html: await readFile(f, "utf8") })),
 );
 
-test("the build produced the home, story, question and log pages", () => {
+test("the build produced every page in the design, and none of the retired ones", () => {
   const names = pages.map((p) => p.file);
-  assert.ok(names.includes("index.html"));
+  for (const page of [
+    "index.html",
+    "new/index.html",
+    "questions/index.html",
+    "connections/index.html",
+    "tests/index.html",
+    "research/index.html",
+    "editions/index.html",
+    "search/index.html",
+    "about/index.html",
+    "404.html",
+    "offline/index.html",
+  ]) {
+    assert.ok(names.includes(page), `missing ${page}`);
+  }
   assert.ok(names.some((n) => n.startsWith("stories/")));
+  assert.ok(names.some((n) => n.startsWith("topics/")));
   assert.ok(names.some((n) => n.startsWith("questions/") && n !== "questions/index.html"));
-  assert.ok(names.some((n) => /^editions\/\d{3}\/log\/index\.html$/.test(n)));
+  assert.ok(!names.some((n) => /\/log\/index\.html$/.test(n) || n.startsWith("design/")));
+});
+
+const ldBlocks = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (m) => JSON.parse(m[1] ?? "{}") as Record<string, unknown>,
+  );
+const ownPath = (file: string) => "/" + file.replace(/index\.html$/, "");
+/** A story the pipeline published twice points search engines at the first copy. */
+const isRepeat = (file: string, html: string) =>
+  file !== "404.html" && !canonicalOf(html).endsWith(ownPath(file));
+const titleOf = (html: string) => /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
+const canonicalOf = (html: string) => /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1] ?? "";
+
+test("every page has its own title, description and canonical address", () => {
+  const description = (h: string) => /<meta name="description" content="([^"]*)"/.exec(h)?.[1] ?? "";
+  for (const [what, pick] of [
+    ["title", titleOf],
+    ["description", description],
+    ["canonical", canonicalOf],
+  ] as const) {
+    const seen = new Map<string, string>();
+    for (const { file, html } of pages) {
+      if (isRepeat(file, html)) continue;
+      const value = pick(html);
+      assert.ok(!seen.has(value), `${file} has the same ${what} as ${seen.get(value)}: ${value}`);
+      seen.set(value, file);
+    }
+  }
+});
+
+test("canonical addresses match where the page is, except a repeated story's", () => {
+  for (const { file, html } of pages) {
+    if (!isRepeat(file, html)) continue;
+    assert.match(file, /^stories\//, `${file}: canonical ${canonicalOf(html)}`);
+    const target = pages.find((p) => canonicalOf(html).endsWith(ownPath(p.file)));
+    assert.ok(target && !isRepeat(target.file, target.html), `${file}: canonical goes nowhere`);
+    assert.match(html, /This story first ran in/);
+  }
+});
+
+test("each kind of page has its own social card", async () => {
+  const card = (file: string) =>
+    /<meta property="og:image" content="[^"]*\/(og[a-z-]*\.png)"/.exec(
+      pages.find((p) => p.file === file)?.html ?? "",
+    )?.[1];
+  const story = pages.find((p) => p.file.startsWith("stories/"))?.file ?? "";
+  const question = pages.find((p) => /^questions\/[^/]+\/index\.html$/.test(p.file))?.file ?? "";
+  assert.equal(card("index.html"), "og.png");
+  assert.equal(card(story), "og-story.png");
+  assert.equal(card(question), "og-question.png");
+  assert.equal(card("about/index.html"), "og-page.png");
+  for (const f of ["og.png", "og-story.png", "og-question.png", "og-page.png"]) await stat(join(DIST, f));
+});
+
+test("the home page tells search engines about the site, its search box and its publisher", () => {
+  const home = pages.find((p) => p.file === "index.html");
+  const graph = (ldBlocks(home?.html ?? "")[0]?.["@graph"] ?? []) as Array<Record<string, unknown>>;
+  const site = graph.find((g) => g["@type"] === "WebSite");
+  assert.ok(site, "no WebSite");
+  assert.equal((site["potentialAction"] as Record<string, unknown>)["@type"], "SearchAction");
+  assert.ok(graph.some((g) => g["@type"] === "Organization"));
+});
+
+test("inner pages carry a breadcrumb trail that starts at home", () => {
+  for (const { file, html } of pages) {
+    if (["index.html", "404.html", "offline/index.html"].includes(file)) continue;
+    const trail = ldBlocks(html).find((b) => b["@type"] === "BreadcrumbList");
+    assert.ok(trail, `${file}: no breadcrumbs`);
+    const items = trail["itemListElement"] as Array<{ name: string; position: number }>;
+    assert.equal(items[0]?.name, "Home");
+    assert.ok(items.length >= 2);
+  }
 });
 
 for (const { file, html } of pages) {
@@ -76,8 +163,7 @@ for (const { file, html } of pages) {
 test("stories are NewsArticle with their sources cited", () => {
   const object = pages.find((p) => p.file.startsWith("stories/"));
   if (object === undefined) throw new Error("no story page");
-  const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(object.html)?.[1] ?? "{}";
-  const data = JSON.parse(block) as { "@type": string; citation: unknown[]; identifier: string };
+  const data = ldBlocks(object.html)[0] as { "@type": string; citation: unknown[]; identifier: string };
   assert.equal(data["@type"], "NewsArticle");
   assert.ok(data.citation.length > 0);
   assert.match(data.identifier, /^[A-Z]{2}-\d{3}-\d{2}$/);
@@ -111,7 +197,10 @@ test(`JavaScript shipped to readers stays under ${JS_BUDGET_BYTES / 1024} KB`, a
 test("the sitemap lists every indexable page", async () => {
   const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
   for (const { file, html } of pages) {
-    if (html.includes('name="robots" content="noindex"')) continue;
+    if (html.includes('name="robots" content="noindex"') || isRepeat(file, html)) {
+      assert.ok(!sitemap.includes(`${ownPath(file)}</loc>`), `sitemap lists ${file}, which it should not`);
+      continue;
+    }
     const path = "/" + file.replace(/index\.html$/, "");
     assert.ok(sitemap.includes(`${path}</loc>`), `sitemap is missing ${path}`);
   }
@@ -119,7 +208,7 @@ test("the sitemap lists every indexable page", async () => {
 
 test("the feed has one entry per story page, and robots.txt points to the sitemap", async () => {
   const feed = await readFile(join(DIST, "feed.xml"), "utf8");
-  const objects = pages.filter((p) => p.file.startsWith("stories/")).length;
+  const objects = pages.filter((p) => p.file.startsWith("stories/") && !isRepeat(p.file, p.html)).length;
   assert.equal((feed.match(/<entry>/g) ?? []).length, Math.min(objects, 50));
   const robots = await readFile(join(DIST, "robots.txt"), "utf8");
   assert.match(robots, /Sitemap: https?:\/\/.+\/sitemap\.xml/);
@@ -205,5 +294,5 @@ test("the connections map draws one dot per ongoing question", () => {
   const map = pages.find((p) => p.file === "connections/index.html");
   assert.ok(map, "connections page missing");
   const questions = pages.filter((p) => /^questions\/[^/]+\/index\.html$/.test(p.file)).length;
-  assert.equal((map.html.match(/<circle /g) ?? []).length, questions);
+  assert.equal((map.html.match(/<circle class="ring-dot[ "]/g) ?? []).length, questions);
 });

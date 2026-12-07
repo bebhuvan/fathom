@@ -1,0 +1,19 @@
+---
+// A page's own title: the speed rule, a big h1, a small note and one paragraph of introduction.
+interface Props {
+  title: string;
+  note?: string;
+  intro?: string;
+  speed?: "fast" | "slow" | "deep";
+}
+const { title, note, intro, speed = "deep" } = Astro.props;
+---
+
+<div class={`tb sh-${speed}`}>
+  <div class="tb-top">
+    <h1>{title}</h1>
+    {note && <p class="meta">{note}</p>}
+  </div>
+  {intro && <p class="tb-intro">{intro}</p>}
+  <slot />
+</div>

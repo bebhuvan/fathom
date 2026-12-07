@@ -1,296 +1,159 @@
 ---
-// One ongoing question: the story so far, its timeline, its tests, the stories filed under it,
-// key data, and the other questions it has been shown to connect to.
+// One question we follow: the story so far, entry by entry, the tests set by its stories, and where
+// it sits among the other questions. An honest empty state when nothing has happened yet.
 import Page from "../../layouts/Page.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
-import SubjectChip from "../../components/SubjectChip.astro";
-import SectionHeader from "../../components/SectionHeader.astro";
-import StoryCard from "../../components/StoryCard.astro";
-import TestPanel from "../../components/TestPanel.astro";
+import Ring from "../../components/Ring.astro";
+import StatusTag from "../../components/StatusTag.astro";
 import { getCollection } from "../../data/load.ts";
 import type { Question } from "../../data/collection.ts";
-import { questionPage } from "../../data/structured.ts";
+import { breadcrumbs, questionPage } from "../../data/structured.ts";
 import {
+  afterWrongIf,
   count,
-  formatDay,
+  formatShortDay,
+  questionMeta,
   questionStatus,
-  sourceKinds,
   subjectTone,
   timelineKind,
 } from "../../components/vocabulary.ts";
 
 export async function getStaticPaths() {
   const collection = await getCollection();
-  const bySlug = new Map(collection.questions.map((q) => [q.thread.slug, q]));
   return collection.questions.map((question) => ({
     params: { slug: question.thread.slug },
-    props: {
-      question,
-      neighbours: question.connections.map((c) => bySlug.get(c.otherSlug) ?? null),
-      sameTopic: collection.questions.filter(
-        (q) => q.thread.guide_slug === question.thread.guide_slug && q.thread.slug !== question.thread.slug,
-      ),
-    },
+    props: { question, all: collection.questions },
   }));
 }
 
 interface Props {
   question: Question;
-  neighbours: Array<Question | null>;
-  sameTopic: Question[];
+  all: Question[];
 }
-const { question, neighbours, sameTopic } = Astro.props;
+const { question, all } = Astro.props;
 const t = question.thread;
-const description = t.story_so_far !== "" ? t.story_so_far : `An ongoing question we follow: ${t.question}`;
-const sections: Array<[string, string]> = [
-  ["#s-question", "Question"],
-  ["#s-timeline", "Timeline"],
-  ["#s-tests", "Tests"],
-  ["#s-stories", "Stories"],
-  ...(t.visual ? [["#s-data", "Key data"] as [string, string]] : []),
-  ["#s-links", "Connections"],
-];
-const tabs = sections.map(([href, label], i) => ({ href, label, code: String(i + 1).padStart(2, "0") }));
-let n = 1;
-const no = () => String(++n).padStart(2, "0");
-const timelineNo = no();
-const testsNo = no();
-const storiesNo = no();
-const dataNo = t.visual ? no() : "";
-const linksNo = no();
+const tone = subjectTone(question.subject ?? "VA");
+const storyFor = (ids: string[]) =>
+  question.stories.find((s) => s.sounding.sources.some((src) => ids.includes(src.item_id))) ?? null;
+const otherQuestion = (slug: string) => all.find((q) => q.thread.slug === slug) ?? null;
+const description =
+  t.story_so_far ||
+  `A question Fathom follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question} No entries yet.`;
 ---
 
 <Page
   title={t.question}
   description={description}
   path={`/questions/${t.slug}/`}
-  jsonLd={questionPage(question)}
+  card="question"
   current="questions"
+  jsonLd={[
+    questionPage(question),
+    breadcrumbs([
+      ["Questions we follow", "/questions/"],
+      [t.question, `/questions/${t.slug}/`],
+    ]),
+  ]}
 >
-  <div class="gut">
-    <div class="wrap">
-      <nav class="crumbs crumbs-bar" aria-label="Where you are">
-        <a href="/questions/">Ongoing questions</a>
-        {question.topic && (
-          <>
-            <span class="sep">/</span>
-            <span>{question.topic.title}</span>
-          </>
-        )}
-      </nav>
+  <header class={`qhero bleed ${tone}`}>
+    <p class="qhero-crumb meta">
+      <a href="/questions/">← Questions</a>
+      {question.topic && (
+        <>
+          {" "}
+          · <a href={`/topics/${question.topic.slug}/`}>{question.topic.title}</a>
+        </>
+      )}
+    </p>
+    <div class="qhero-main">
+      <span class="qmark" aria-hidden="true">
+        ?
+      </span>
+      <div>
+        <h1>{t.question}</h1>
+        <p class="meta">
+          {questionMeta(t)} · {count(t.tripwires.length, "test", "tests")} · {questionStatus(t.status)}
+        </p>
+      </div>
     </div>
-  </div>
-  <div class="gut">
-    <div class="wrap file">
-      <main class={`paper ${subjectTone(question.subject)}`} id="main">
-        <div class="sections">
-          <article class="section" id="s-question" aria-labelledby="h-question">
-            <div class="story-head">
-              <div>
-                <div class="meta-line">
-                  <SubjectChip code={question.subject} />
-                  <span class="mono">
-                    Ongoing question · following since <b>{formatDay(t.started_at)}</b> · last update{" "}
-                    <b>{formatDay(t.updated_at)}</b>
-                  </span>
-                </div>
-                <h1 id="h-question" class="question">
-                  {t.question}
-                </h1>
-              </div>
-              <div class="status-box">
-                <span class="lab">Status</span>
-                <b>{questionStatus(t.status)}</b>
-                <span>{count(t.corroborating_count, "supporting report", "supporting reports")}</span>
-              </div>
-            </div>
-            <div class="row reading-row">
-              <div class="mlab hide-narrow">
-                <span class="lab">The story so far</span>
-              </div>
-              {t.story_so_far !== "" ? (
-                <p class="so-far">{t.story_so_far}</p>
-              ) : (
-                <p class="empty">
-                  Nothing has happened on this question yet. When it does, the story so far is written here.
+  </header>
+
+  <div class="side">
+    <div>
+      <h2 class="label">The story so far</h2>
+      {t.story_so_far ? (
+        <p class="so-far">{t.story_so_far}</p>
+      ) : (
+        <p class="so-far empty">
+          Nothing has moved this question yet. We opened it because the sources we read keep circling it; the
+          first entry appears here when one of them moves it.
+        </p>
+      )}
+      <h2 class="label">Entry by entry</h2>
+      <ol class={`timeline ${tone}`}>
+        {t.nodes.map((n) => {
+          const story = storyFor(n.source_item_ids);
+          return (
+            <li class="entry">
+              <p class="meta">
+                {formatShortDay(n.event_date)} · {timelineKind(n.transition_type)}
+              </p>
+              <h3>{n.headline}</h3>
+              {n.body_note && <p>{n.body_note}</p>}
+              {story && (
+                <p>
+                  <a href={`/stories/${story.id}/`}>From the story: {story.sounding.headline} →</a>
                 </p>
               )}
-            </div>
-          </article>
-
-          <section class="section" id="s-timeline" aria-labelledby="h-timeline">
-            <SectionHeader no={timelineNo} title="Timeline" id="h-timeline" count={t.nodes.length}>
-              <p>
-                Every turn on this question: when we started following it, twists, and any time we changed our
-                mind, with the view before and after. Routine supporting reports are counted, not listed.
-              </p>
-            </SectionHeader>
-            {t.nodes.length > 0 ? (
-              <ol class="timeline">
-                {t.nodes.map((node) => (
-                  <li>
-                    <span class="mono">
-                      {formatDay(node.event_date)} · {timelineKind(node.transition_type)}
-                    </span>
-                    <b>{node.headline}</b>
-                    {node.body_note !== "" && <p>{node.body_note}</p>}
-                    {node.prior_view !== "" && (
-                      <p>
-                        <span class="lab">Before</span> {node.prior_view}
-                      </p>
-                    )}
-                    {node.revised_view !== "" && (
-                      <p>
-                        <span class="lab">After</span> {node.revised_view}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p class="empty">Nothing on the timeline yet.</p>
-            )}
-          </section>
-
-          <section class="section" id="s-tests" aria-labelledby="h-tests">
-            <TestPanel
-              label={`${testsNo} · Tests`}
-              title="What would prove us wrong"
-              id="h-tests"
-              tests={t.tripwires.map((w) => ({
-                status: w.status,
-                note: w.status_reason,
-                condition: w.condition,
-                checking: w.watching,
-                lastChecked: w.last_checked_at,
-                story: { label: w.claim_headline, href: null },
-              }))}
-            >
-              Tests set by the stories on this question, checked again as new evidence comes in.
-            </TestPanel>
-          </section>
-
-          <section class="section" id="s-stories" aria-labelledby="h-stories">
-            <SectionHeader
-              no={storiesNo}
-              title="Stories on this question"
-              id="h-stories"
-              count={question.stories.length}
-            />
-            {question.stories.length > 0 ? (
-              <div class="cards">
-                {question.stories.map((s) => (
-                  <StoryCard story={s} />
-                ))}
-              </div>
-            ) : (
-              <p class="empty">No published story has been linked to this question yet.</p>
-            )}
-          </section>
-
-          {t.visual && (
-            <section class="section" id="s-data" aria-labelledby="h-data">
-              <SectionHeader no={dataNo} title="Key data" id="h-data">
-                <p>
-                  {t.visual.title}, as published by {t.visual.provider}. Figures exactly as the source gives
-                  them.
-                </p>
-              </SectionHeader>
-              <ol class="keydata">
-                {t.visual.scoreboard.map((row) => (
-                  <li>
-                    <span>{row.label}</span>
-                    <span>
-                      <span class="lab">From</span>
-                      <span class="mono">{row.baseline}</span>
-                    </span>
-                    <span>
-                      <span class="lab">Latest</span>
-                      <span class="mono">{row.latest}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p class="more mono">
-                Source:{" "}
-                <a href={t.visual.source_url} rel="noopener">
-                  {t.visual.provider}, {t.visual.title}
-                </a>
-              </p>
-            </section>
-          )}
-
-          <section class="section" id="s-links" aria-labelledby="h-links">
-            <SectionHeader no={linksNo} title="Connections" id="h-links" count={question.connections.length}>
-              <p>
-                Other questions this one has been shown to connect to. We keep a connection only if a second
-                AI model, asked to argue against it, could not knock it down. Each one shows its evidence.
-              </p>
-            </SectionHeader>
-            {question.connections.length > 0 ? (
-              <ul class="links">
-                {question.connections.map((c, i) => {
-                  const other = neighbours[i];
-                  return (
-                    <li class={subjectTone(other?.subject ?? null)}>
-                      <span class="lab">
-                        {c.verb} · {count(c.weight, "time", "times")} · last {formatDay(c.lastCrossed)}
-                      </span>
-                      <b>
-                        <a href={`/questions/${c.otherSlug}/`}>{other?.thread.question ?? c.otherSlug}</a>
-                      </b>
-                      <p>{c.reason}</p>
-                      <ul>
-                        {c.receipts.map((r) => {
-                          const k = sourceKinds[r.provenance_kind];
-                          return (
-                            <li class={k.wash}>
-                              <span class="g" aria-hidden="true">
-                                {k.glyph}
-                              </span>{" "}
-                              <a href={r.url} rel="noopener">
-                                {r.title}
-                              </a>{" "}
-                              <span class="mono">
-                                {r.source_name} · {formatDay(r.published_at)}
-                              </span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p class="empty">No connection has held up yet.</p>
-            )}
-            {sameTopic.length > 0 && question.topic && (
-              <div class="more">
-                <div class="topic-h">
-                  <span class="lab">Same topic</span>
-                  <h3>{question.topic.title}</h3>
-                </div>
-                <ul class="qlist">
-                  {sameTopic.map((q) => (
-                    <li>
-                      <a href={`/questions/${q.thread.slug}/`} class={subjectTone(q.subject)}>
-                        <span>
-                          <b>{q.thread.question}</b>
-                        </span>
-                        <span class="right">
-                          <span class="lab">{questionStatus(q.thread.status)}</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
-        </div>
-      </main>
-      <SectionTabs tabs={tabs} />
+            </li>
+          );
+        })}
+        <li class="entry entry-next">
+          <p>
+            The next entry goes here when a source moves this question. We don’t add entries to fill the page.
+          </p>
+        </li>
+      </ol>
     </div>
+    <aside>
+      {t.tripwires.map((tw) => (
+        <article class="test-card">
+          <div class="test-card-top">
+            <h2 class="label">The test</h2>
+            <StatusTag status={tw.status} />
+          </div>
+          <p class="test-card-h">We are wrong if {afterWrongIf(tw.condition)}.</p>
+          {tw.watching && (
+            <p>
+              <span class="meta">Watching</span>&nbsp; {tw.watching}
+            </p>
+          )}
+        </article>
+      ))}
+      <div class="where">
+        <h2 class="label">Where it sits</h2>
+        <div class="ring-box">
+          <Ring highlight={[t.slug]} labels={false} />
+        </div>
+        {question.connections.length === 0 ? (
+          <p class="empty">
+            No source has linked this question to another one yet. When one does, the line appears here and on
+            the <a href="/connections/">connections map</a>.
+          </p>
+        ) : (
+          <ul class="links-out">
+            {question.connections.map((c) => {
+              const other = otherQuestion(c.otherSlug);
+              return (
+                <li>
+                  <span class="meta">{c.verb}</span>
+                  {other && <a href={`/questions/${other.thread.slug}/`}>{other.thread.question}</a>}
+                  <p>{c.reason}</p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </aside>
   </div>
 </Page>

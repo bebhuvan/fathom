@@ -1,0 +1,29 @@
+---
+// A paper in the numbered list under the research cards: the question, why it matters, the source.
+import type { Unheard } from "../data/schema.ts";
+
+interface Props {
+  paper: Unheard;
+  n: number;
+}
+const { paper: p, n } = Astro.props;
+---
+
+<li class="pline">
+  <span class="pline-n" aria-hidden="true">
+    {String(n).padStart(2, "0")}
+  </span>
+  <div>
+    <a class="pline-h" href={p.pdf_url || p.url}>
+      {p.question || p.title}
+    </a>
+    {p.why_it_matters && <p>{p.why_it_matters}</p>}
+    <p class="meta">
+      <span class="res-g" aria-hidden="true">
+        ▲
+      </span>
+      {p.source_name}
+      {p.pdf_page_count > 0 ? ` · ${p.pdf_page_count} pages` : ""}
+    </p>
+  </div>
+</li>

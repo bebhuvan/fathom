@@ -1,0 +1,27 @@
+---
+// Our own text with its [n] citation marks turned into small chips in the colour of each source's
+// kind, linking to the source in the list at the foot of the story.
+import type { Source } from "../data/schema.ts";
+import { sourceTone, splitCitations } from "./vocabulary.ts";
+
+interface Props {
+  text: string;
+  sources: Source[];
+}
+const { text, sources } = Astro.props;
+const kindOf = new Map(sources.map((src) => [src.idx, src.provenance_kind]));
+---
+
+{splitCitations(text).map((part) =>
+  "ref" in part ? (
+    <a
+      class={`cite ${sourceTone(kindOf.get(part.ref) ?? "writer")}`}
+      href={`#src-${part.ref}`}
+      aria-label={`source ${part.ref}`}
+    >
+      {part.ref}
+    </a>
+  ) : (
+    part.text
+  ),
+)}

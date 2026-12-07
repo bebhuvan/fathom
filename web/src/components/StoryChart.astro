@@ -1,0 +1,49 @@
+---
+// A story's chart, drawn only from numbers the pipeline found word for word in a cited source:
+// one value is a big stat, two or more are labelled bars on a scale from zero.
+import type { FigureItem } from "../data/schema.ts";
+import { storyChart } from "../data/charts.ts";
+
+interface Props {
+  figure: FigureItem | null;
+}
+const chart = storyChart(Astro.props.figure);
+---
+
+{chart?.kind === "stat" && (
+  <figure class="stat">
+    <p class="stat-value">
+      {chart.value}
+      <span>{chart.unit}</span>
+    </p>
+    <p class="stat-what">{[chart.title, chart.label].filter(Boolean).join(", ")}</p>
+    <figcaption class="chart-cap">{chart.caption}</figcaption>
+  </figure>
+)}
+{chart?.kind === "bars" && (
+  <figure>
+    <p class="bars-title">{chart.title}</p>
+    {chart.bars.map((b) => (
+      <div class="bar">
+        <p class="bar-top">
+          <span>{b.label}</span>
+          <b>
+            {b.value}
+            {chart.unit}
+          </b>
+        </p>
+        <svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="bar-track" width="100" height="14" />
+          <rect class="bar-fill" width={b.share} height="14" />
+        </svg>
+      </div>
+    ))}
+    {chart.unit === "%" && (
+      <p class="bar-scale" aria-hidden="true">
+        <span>0</span>
+        <span>100%</span>
+      </p>
+    )}
+    <figcaption class="chart-cap">{chart.caption}</figcaption>
+  </figure>
+)}

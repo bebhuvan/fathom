@@ -1,9 +1,12 @@
 ---
-// Search over everything the site publishes. The form works as a plain link (/search/?q=…) so a
-// search can be shared; the results need JavaScript, and the page says so when it is off.
+// Search over everything the site publishes (DECISIONS.md #20). The form works as a plain link
+// (/search/?q=…) so a search can be shared; the results need JavaScript, and the page says so when
+// it is off.
 import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
 import { getCollection } from "../data/load.ts";
 import { searchDocuments } from "../data/search.ts";
+import { breadcrumbs } from "../data/structured.ts";
 import { count } from "../components/vocabulary.ts";
 
 const docs = searchDocuments(await getCollection());
@@ -12,56 +15,41 @@ const n = (kind: string) => docs.filter((d) => d.kind === kind).length;
 
 <Page
   title="Search"
-  description="Search every story, ongoing question, piece of overlooked research, long read and log line on the site."
+  description="Search every story, question we follow, paper nobody covered, long read and short item Fathom has published."
   path="/search/"
   current="search"
   noindex
   scripts={["/search.js"]}
+  jsonLd={[breadcrumbs([["Search", "/search/"]])]}
 >
-  <div class="gut">
-    <div class="wrap file solo">
-      <main class="paper" id="main">
-        <header class="section-h">
-          <span class="no" aria-hidden="true">
-            ?
-          </span>
-          <h1 class="h1-section">Search</h1>
-          <p>
-            Everything we have published: {count(n("story"), "story", "stories")},{" "}
-            {count(n("question"), "ongoing question", "ongoing questions")},{" "}
-            {count(n("research"), "piece", "pieces")} of overlooked research,{" "}
-            {count(n("longread"), "long read", "long reads")} and {count(n("log"), "line", "lines")} from the
-            day’s log.
-          </p>
-        </header>
-        <form class="search" action="/search/" method="get" role="search" data-search>
-          <label for="q" class="lab">
-            Search for
-          </label>
-          <div class="search-row">
-            <input
-              id="q"
-              name="q"
-              type="search"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="A word, a name, a place"
-              data-search-input
-            />
-            <button class="btn" type="submit">
-              Search
-            </button>
-          </div>
-        </form>
-        <noscript>
-          <p class="empty">
-            Search needs JavaScript, which is off in your browser. Everything is also reachable from
-            <a href="/questions/">Ongoing questions</a> and <a href="/editions/">Past editions</a>.
-          </p>
-        </noscript>
-        <p class="search-status mono" role="status" aria-live="polite" data-search-status></p>
-        <ol class="search-results" data-search-results></ol>
-      </main>
+  <TitleBlock title="Search" note="Stories · What’s new · Questions · Papers · Long reads" />
+  <form class="search-form" action="/search/" method="get" role="search" data-search>
+    <label for="q" class="label">
+      Search every issue
+    </label>
+    <div class="search-row">
+      <input
+        id="q"
+        name="q"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="A word, a name, a place"
+        data-search-input
+      />
+      <button type="submit">Search</button>
     </div>
-  </div>
+  </form>
+  <p class="search-status" role="status" aria-live="polite" data-search-status>
+    Everything we have published: {count(n("story"), "story", "stories")},{" "}
+    {count(n("question"), "question", "questions")}, {count(n("research"), "paper", "papers")},{" "}
+    {count(n("longread"), "long read", "long reads")} and {count(n("log"), "short item", "short items")}.
+  </p>
+  <noscript>
+    <p class="empty">
+      Search needs JavaScript, which is off in your browser. Everything is also reachable from
+      <a href="/questions/">Questions</a> and <a href="/editions/">Past issues</a>.
+    </p>
+  </noscript>
+  <ol class="results" data-search-results></ol>
 </Page>

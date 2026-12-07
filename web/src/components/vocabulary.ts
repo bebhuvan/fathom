@@ -5,12 +5,12 @@ import type { ClassCode, ProvenanceKind, TripwireStatus } from "../data/schema.t
 
 /** Reader names for the pipeline's subject codes. The codes stay in the code and in addresses. */
 export const subjects: Record<ClassCode, string> = {
-  EC: "Economy & markets",
+  EC: "Economy",
   GP: "Geopolitics",
-  AI: "AI & computing",
-  EN: "Energy & minerals",
+  AI: "AI",
+  EN: "Energy",
   SC: "Science",
-  HI: "History & institutions",
+  HI: "History",
   SO: "Society",
   VA: "Other",
 };
@@ -35,15 +35,12 @@ interface SourceKind {
 
 export const sourceKinds: Record<ProvenanceKind, SourceKind> = {
   institution: { glyph: "■", wash: "inst", singular: "institution", plural: "institutions" },
-  research: { glyph: "▲", wash: "res", singular: "research paper", plural: "research" },
+  research: { glyph: "▲", wash: "res", singular: "research", plural: "research" },
   analyst: { glyph: "◆", wash: "ind", singular: "analyst", plural: "analysts" },
-  writer: { glyph: "●", wash: "ind", singular: "independent writer", plural: "independent writers" },
+  writer: { glyph: "●", wash: "ind", singular: "writer", plural: "independent writers" },
   essayist: { glyph: "○", wash: "ind", singular: "essayist", plural: "essayists" },
 };
 export const sourceKindOrder: ProvenanceKind[] = ["institution", "research", "analyst", "writer", "essayist"];
-
-/** How to read the page, said once wherever quotes appear. */
-export const typeKey = "Our words are in plain type. Writers’ own words are in italics, highlighted.";
 
 interface TestState {
   label: string;
@@ -81,27 +78,15 @@ export function timelineKind(kind: string): string {
   return known[kind] ?? kind.replaceAll("_", " ").toLowerCase();
 }
 
-/**
- * How much other writing we found on a piece of research: the similarity (0 to 1) between it and
- * the closest blog post in the same day's reading. The bands are a reading aid; the score is shown too.
- */
-export function coverage(similarity: number): string {
-  if (similarity < 0.35) return "Barely covered elsewhere";
-  if (similarity < 0.6) return "Some coverage elsewhere";
-  return "Widely covered";
-}
-
-/** Today's log: why an item is there. */
-export const logKinds: Record<"CONVERGED" | "SILENT_PRIMARY" | "SIGNAL_DISPATCH", string> = {
-  CONVERGED: "Several sources",
-  SILENT_PRIMARY: "Primary source, little coverage",
-  SIGNAL_DISPATCH: "Early signal",
-};
-
 const dayFormat = new Intl.DateTimeFormat(site.locale, {
   day: "numeric",
   month: "short",
   year: "numeric",
+  timeZone: site.timeZone,
+});
+const shortDayFormat = new Intl.DateTimeFormat(site.locale, {
+  day: "numeric",
+  month: "short",
   timeZone: site.timeZone,
 });
 const longDayFormat = new Intl.DateTimeFormat(site.locale, {
@@ -117,6 +102,11 @@ export function formatDay(iso: string): string {
   return dayFormat.format(toDate(iso));
 }
 
+/** 28 Nov, in India time. */
+export function formatShortDay(iso: string): string {
+  return shortDayFormat.format(toDate(iso));
+}
+
 /** Saturday 28 November 2026, in India time. */
 export function formatLongDay(iso: string): string {
   return longDayFormat.format(toDate(iso));
@@ -127,9 +117,9 @@ function toDate(iso: string): Date {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T12:00:00+05:30`) : new Date(iso);
 }
 
-/** "Edition 1" */
-export function editionName(number: number): string {
-  return `Edition ${number}`;
+/** "No. 001": the daily issue's number, as on the masthead. */
+export function issueName(number: number): string {
+  return `No. ${String(number).padStart(3, "0")}`;
 }
 
 /** The permanent reference, written for readers: GP·001·01 → GP-001-01. */
@@ -164,4 +154,53 @@ export function stripCitations(text: string): string {
 /** "1 source", "3 sources" */
 export function count(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
+}
+
+/** The three speeds of the home page, said the same way everywhere. */
+export const speeds = {
+  fast: { title: "What’s new", pace: "A minute", anchor: "new" },
+  slow: { title: "Worth the time", pace: "Ten minutes", anchor: "slow" },
+  deep: { title: "All the way down", pace: "Twenty minutes", anchor: "deep" },
+} as const;
+export type Speed = keyof typeof speeds;
+
+/** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
+ * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */
+const LOWER_STARTS = new Set(
+  "a an the any no more less fewer either neither if when by within over under after before one two three at in on its their this these those another".split(
+    " ",
+  ),
+);
+
+/** A condition as it reads after "We are wrong if", without a closing full stop. */
+export function afterWrongIf(condition: string): string {
+  const text = condition.trim().replace(/\.$/, "");
+  const first = text.split(/\s/)[0] ?? "";
+  return LOWER_STARTS.has(first.toLowerCase()) ? first.toLowerCase() + text.slice(first.length) : text;
+}
+
+/** CSS class for a kind of source: p-inst, p-res or p-ind (sets the wash and the mark's ink). */
+export function sourceTone(kind: ProvenanceKind): string {
+  return `p-${sourceKinds[kind].wash}`;
+}
+
+/** CSS class for a test state: s-ok, s-warn or s-bad. */
+export function stateTone(status: TripwireStatus): string {
+  return `s-${testStates[status].tone}`;
+}
+
+/** "Open since 28 Nov · 1 entry · Last moved 4 Dec", or "… · No entries yet". */
+export function questionMeta(thread: { started_at: string; nodes: Array<{ event_date: string }> }): string {
+  const n = thread.nodes.length;
+  const last = thread.nodes
+    .map((x) => x.event_date)
+    .sort()
+    .at(-1);
+  return [
+    thread.started_at ? `Open since ${formatShortDay(thread.started_at)}` : "Open",
+    n === 0 ? "No entries yet" : count(n, "entry", "entries"),
+    last ? `Last moved ${formatShortDay(last)}` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
