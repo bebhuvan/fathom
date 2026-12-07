@@ -1,6 +1,7 @@
 // @ts-check
 // Search, in the browser, over /search-index.json (built from what the site publishes; see
-// src/data/search.ts). Only the search page loads this file.
+// src/data/search.ts). Only the search page loads this file. Results show the whole text with the
+// matching words marked, never cut short.
 //
 // Matching is deliberately simple: every word typed must appear somewhere in an item (ignoring case
 // and accents); words in the title count more. Results are written with textContent only, never as
@@ -48,22 +49,39 @@ export function search(docs, query) {
   return hits.map((h) => h.doc);
 }
 
-/** A short piece of `text` around the first word found, so the reader sees why it matched. @param {string} text @param {string[]} words */
-export function snippet(text, words, size = 220) {
-  if (text.length <= size) return text;
+/**
+ * `text` cut into pieces, with the pieces that match a query word flagged, so the page can mark them.
+ * The whole text is kept: nothing is cut off with an ellipsis.
+ * @param {string} text @param {string[]} words @returns {Array<{text: string, hit: boolean}>}
+ */
+export function highlight(text, words) {
   const lower = normalise(text);
-  const at = Math.min(...words.map((w) => lower.indexOf(w)).filter((i) => i >= 0), Infinity);
-  const start = at === Infinity ? 0 : Math.max(0, at - 60);
-  const piece = text.slice(start, start + size).trim();
-  return `${start > 0 ? "…" : ""}${piece}${start + size < text.length ? "…" : ""}`;
+  // normalise() can change a string's length (accents split off), so only mark when it did not.
+  if (lower.length !== text.length || words.length === 0) return [{ text, hit: false }];
+  /** @type {boolean[]} */
+  const marked = Array.from({ length: text.length }, () => false);
+  for (const w of words) {
+    for (let at = lower.indexOf(w); at >= 0; at = lower.indexOf(w, at + w.length)) {
+      for (let i = at; i < at + w.length; i++) marked[i] = true;
+    }
+  }
+  /** @type {Array<{text: string, hit: boolean}>} */
+  const out = [];
+  for (let i = 0; i < text.length; i++) {
+    const last = out.at(-1);
+    const hit = marked[i] === true;
+    if (last && last.hit === hit) last.text += text[i];
+    else out.push({ text: text[i] ?? "", hit });
+  }
+  return out;
 }
 
 const KINDS = /** @type {Record<string, string>} */ ({
   story: "Story",
-  question: "Ongoing question",
-  research: "Overlooked research",
+  question: "Question",
+  research: "Paper",
   longread: "Long read",
-  log: "From the day’s log",
+  log: "What’s new",
 });
 
 if (typeof document !== "undefined") {
@@ -120,25 +138,31 @@ if (typeof document !== "undefined") {
       for (const doc of found.slice(0, 50)) {
         const li = document.createElement("li");
         if (doc.subject) li.className = `c-${doc.subject.toLowerCase()}`;
-        const kind = document.createElement("span");
-        kind.className = "lab";
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        const kind = document.createElement("b");
         kind.textContent = KINDS[doc.kind] ?? doc.kind;
+        meta.append(
+          kind,
+          [doc.meta, doc.date]
+            .filter(Boolean)
+            .map((m) => ` · ${m}`)
+            .join(""),
+        );
         const link = document.createElement("a");
         link.href = doc.url;
         link.textContent = doc.title;
-        const title = document.createElement("b");
-        title.append(link);
-        li.append(kind, title);
+        li.append(meta, link);
         if (doc.text) {
           const p = document.createElement("p");
-          p.textContent = snippet(doc.text, words);
+          for (const piece of highlight(doc.text, words)) {
+            if (piece.hit) {
+              const m = document.createElement("mark");
+              m.textContent = piece.text;
+              p.append(m);
+            } else p.append(piece.text);
+          }
           li.append(p);
-        }
-        if (doc.meta) {
-          const meta = document.createElement("span");
-          meta.className = "mono";
-          meta.textContent = doc.meta;
-          li.append(meta);
         }
         list.append(li);
       }
