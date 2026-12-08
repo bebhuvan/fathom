@@ -1,31 +1,35 @@
 ---
-// The home page: today's issue, one section under another so the eye never has two things to
-// follow. The front is the newest of What's new, set large, beside an index of our stories; then
-// the three speeds in the order of the time they take: the rest of What's new (a minute), Worth the
-// time (ten minutes) with research nobody covered, and All the way down (twenty minutes) with every
-// story; then the questions we follow, on white like the rest.
+// The home page: today's issue, sorted by how long you have. The masthead carries the contents. The
+// cover says the day in one sentence, a headline from each speed after its time. Then the three
+// speeds in the order of the time they take, each opened by its time in the margin: What's new (a
+// minute) with what many outlets carried and what only one had; Worth the time (ten minutes), long
+// reads and research nobody covered; All the way down (twenty minutes), every story with its test;
+// then the questions we follow, linked into chains.
 import Page from "../layouts/Page.astro";
-import SectionHead from "../components/SectionHead.astro";
-import SpeedKey from "../components/SpeedKey.astro";
-import Front from "../components/Front.astro";
+import Opener from "../components/Opener.astro";
+import Carried from "../components/Carried.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Wire from "../components/Wire.astro";
 import ReadCard from "../components/ReadCard.astro";
 import PaperCard from "../components/PaperCard.astro";
 import PaperLine from "../components/PaperLine.astro";
-import Ring from "../components/Ring.astro";
-import MovedQuestion from "../components/MovedQuestion.astro";
+import QuestionChains from "../components/QuestionChains.astro";
 import { getCollection } from "../data/load.ts";
 import { issuePage, website } from "../data/structured.ts";
-import { indiaTime, newestFirst } from "../data/whatsnew.ts";
-import { connectionsMap } from "../data/map.ts";
+import { indiaDay, indiaTime, mostCarried, newestFirst, singleSource } from "../data/whatsnew.ts";
+import { connectionsMap, questionChains } from "../data/map.ts";
 import {
   count,
+  coverWords,
   formatLongDay,
   issueName,
   questionsIntro,
+  questionsMark,
+  questionWords,
   speedIntros,
   speeds,
+  subjectName,
+  subjectTone,
 } from "../components/vocabulary.ts";
 import { site } from "../site.config.ts";
 
@@ -34,125 +38,182 @@ const today = collection.latest;
 const log = today.log ?? [];
 const held = today.stories.filter((s) => s.sounding.tripwire.status === "HOLDING").length;
 const map = connectionsMap(collection);
-const PAPERS_FULL = 4;
+const todayDay = indiaDay(today.date);
+const { chains, alone } = questionChains(map, todayDay);
+const PAPERS_FULL = 3;
+const PAPER_LINES = 3;
 const SHOWN = 8;
-const FRONT = 4;
-const newest = newestFirst(log);
-const front = newest.slice(0, FRONT);
-const rest = newest.slice(FRONT);
+const newest = newestFirst(log)[0];
+const firstRead = today.longReads[0];
+const firstStory = today.stories[0];
 const knownStoryIds = new Set(collection.stories.map((s) => s.id));
+/** A headline as it reads inside the cover's sentence: with a full stop, once. */
+const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
 ---
 
 <Page
   description={`${issueName(today.number)}, ${formatLongDay(today.date)}: ${count(today.stories.length, "story", "stories")} worked through with the test that would prove each wrong, ${count(log.length, "short item", "short items")} from the sources, ${count(today.longReads.length, "long read", "long reads")} and ${count(today.research.length, "paper", "papers")} nobody else covered.`}
   path="/"
   card="home"
+  home
   jsonLd={[website(), issuePage(today, "/")]}
 >
   <h1 class="sr-only">
     {site.name}, {issueName(today.number)}: {formatLongDay(today.date)}
   </h1>
-  <Front entries={front} updated={collection.logUpdated} stories={today.stories} held={held} />
-  <SpeedKey onHome />
 
-  <section id="new" aria-labelledby="new-h" class="fast">
-    <SectionHead
-      id="new-h"
-      title={speeds.fast.title}
-      pace={speeds.fast.pace}
-      intro={speedIntros.fast}
-      speed="fast"
-      size="xl"
-      note={`${count(log.length, "item", "items")}, the newest at the top · updated ${indiaTime(collection.logUpdated)} IST`}
-    />
-    {rest.length > 0 ? (
-      <Wire entries={rest} phoneShown={SHOWN} endLink continued knownStoryIds={knownStoryIds} />
-    ) : (
-      <p class="empty">
-        {log.length > 0
-          ? "Everything that has come in is at the top of the page."
-          : "Nothing has come in for this issue yet."}
+  {(newest || firstRead || firstStory) && (
+    <section class="cover mg" aria-label="Today in one sentence">
+      <p class="cover-margin">{coverWords.margin}</p>
+      <p class="cover-line">
+        {newest && (
+          <>
+            <i>{coverWords.fast}</i> <a href={newest.lead_link.url}>{sentence(newest.delta_line)}</a>{" "}
+          </>
+        )}
+        {firstRead && (
+          <>
+            <i>{coverWords.slow}</i> <a href={firstRead.url}>{sentence(firstRead.title)}</a>{" "}
+          </>
+        )}
+        {firstStory && (
+          <>
+            <i>{coverWords.deep}</i>{" "}
+            <a href={`/stories/${firstStory.id}/`}>{sentence(firstStory.sounding.headline)}</a>
+          </>
+        )}
       </p>
-    )}
+    </section>
+  )}
+
+  <section id={speeds.fast.anchor} aria-labelledby="new-h" class="speed sp-fast">
+    <Opener
+      id="new-h"
+      mark={speeds.fast.mark}
+      title={speeds.fast.title}
+      intro={speedIntros.fast}
+      note={`${count(log.length, "item", "items")}, the newest first · updated ${indiaTime(collection.logUpdated)} IST`}
+      tone="fast"
+    />
+    <div class="mg">
+      <span />
+      <div class="speed-main">
+        <Carried most={mostCarried(log, 3)} one={singleSource(log, 3)} />
+        {log.length > 0 ? (
+          <Wire entries={log} phoneShown={SHOWN} endLink knownStoryIds={knownStoryIds} />
+        ) : (
+          <p class="empty">Nothing has come in for this issue yet.</p>
+        )}
+      </div>
+    </div>
   </section>
 
-  <section id="slow" aria-labelledby="slow-h" class="slow">
-    <SectionHead
+  <section id={speeds.slow.anchor} aria-labelledby="slow-h" class="speed sp-slow">
+    <Opener
       id="slow-h"
+      mark={speeds.slow.mark}
       title={speeds.slow.title}
-      pace={speeds.slow.pace}
       intro={speedIntros.slow}
-      speed="slow"
-      size="xl"
       note={`${count(today.longReads.length, "long read", "long reads")} · ${count(today.research.length, "paper", "papers")}`}
+      tone="slow"
     />
-    <div class="reads">
-      {today.longReads.map((o) => (
-        <ReadCard read={o} />
-      ))}
+    <div class="mg">
+      <span />
+      <div class="speed-main">
+        {firstRead && <ReadCard read={firstRead} featured />}
+        {today.longReads.length > 1 && (
+          <div class="reads">
+            {today.longReads.slice(1).map((o) => (
+              <ReadCard read={o} />
+            ))}
+          </div>
+        )}
+        {today.longReads.length === 0 && <p class="empty">No long reads in this issue.</p>}
+        <div class="sub-h">
+          <h3>Research nobody covered</h3>
+          <p>
+            Papers that no blog or newsletter we read has written about ·{" "}
+            <a href="/research/">all {count(today.research.length, "paper", "papers")}</a>
+          </p>
+        </div>
+        <div class="pcards">
+          {today.research.slice(0, PAPERS_FULL).map((p) => (
+            <PaperCard paper={p} />
+          ))}
+        </div>
+        {today.research.length > PAPERS_FULL && (
+          <ol class="plist">
+            {today.research.slice(PAPERS_FULL, PAPERS_FULL + PAPER_LINES).map((p, i) => (
+              <PaperLine paper={p} n={i + PAPERS_FULL + 1} />
+            ))}
+          </ol>
+        )}
+        {today.research.length === 0 && <p class="empty">No papers in this issue.</p>}
+      </div>
     </div>
-    <p class="swipe">Swipe for all {today.longReads.length}.</p>
-
-    <div class="sub-h">
-      <h3>Research nobody covered</h3>
-      <p>Papers that no blog or newsletter we read has written about.</p>
-      <a href="/research/">All {count(today.research.length, "paper", "papers")} →</a>
-    </div>
-    <div class="pcards">
-      {today.research.slice(0, PAPERS_FULL).map((p) => (
-        <PaperCard paper={p} />
-      ))}
-    </div>
-    {today.research.length > PAPERS_FULL && (
-      <ol class="plist">
-        {today.research.slice(PAPERS_FULL).map((p, i) => (
-          <PaperLine paper={p} n={i + PAPERS_FULL + 1} />
-        ))}
-      </ol>
-    )}
   </section>
 
-  <section id="deep" aria-labelledby="deep-h" class="deep">
-    <SectionHead
+  <section id={speeds.deep.anchor} aria-labelledby="deep-h" class="speed sp-deep">
+    <Opener
       id="deep-h"
+      mark={speeds.deep.mark}
       title={speeds.deep.title}
-      pace={speeds.deep.pace}
       intro={speedIntros.deep}
-      speed="deep"
-      size="xl"
       note={`${count(today.stories.length, "story", "stories")} · ${held} of ${today.stories.length} tests still hold`}
+      tone="deep"
     />
-    <div class="cards">
-      {today.stories.map((story) => (
-        <StoryCard story={story} />
-      ))}
+    <div class="mg">
+      <span />
+      <div class="speed-main">
+        {firstStory && <StoryCard story={firstStory} open />}
+        {today.stories.length > 1 && (
+          <div class="story-list">
+            {today.stories.slice(1).map((story) => (
+              <StoryCard story={story} />
+            ))}
+          </div>
+        )}
+        {today.stories.length === 0 && <p class="empty">No stories in this issue.</p>}
+      </div>
     </div>
   </section>
 
-  <section id="questions" aria-labelledby="q-h" class="qband">
-    <SectionHead
+  <section id="questions" aria-labelledby="q-h" class="speed sp-months">
+    <Opener
       id="q-h"
+      mark={questionsMark}
       title="Questions we follow"
       intro={questionsIntro}
-      speed="deep"
-      size="xl"
-      note={`${today.moved.length} moved today · ${collection.questions.length} open · ${count(map.lines.length, "connection", "connections")}`}
+      note={`${collection.questions.length} open · ${count(map.lines.length, "connection", "connections")} · ${today.moved.length} moved today`}
+      tone="months"
     />
-    <div class="qgrid">
-      <figure class="ring-fig">
-        <Ring numbered={today.moved.map((m) => m.question.thread.slug)} light />
-        <figcaption>
-          Every question we follow, grouped by topic. A line joins two when a source shows one bears on the
-          other. Numbered: the ones that moved today. <a href="/connections/">Open the connections map →</a>
-        </figcaption>
-      </figure>
-      <div>
-        {today.moved.map((m, i) => (
-          <MovedQuestion moved={m} n={i + 1} />
-        ))}
-        {today.moved.length === 0 && <p class="qcard-note">None of the questions moved in this issue.</p>}
+    <div class="mg">
+      {today.moved.length > 0 ? (
+        <aside class="q-margin" aria-labelledby="moved-h">
+          <h3 class="q-margin-h" id="moved-h">
+            {questionWords.moved}
+          </h3>
+          <ol>
+            {today.moved.map((m) => (
+              <li class={subjectTone(m.question.subject ?? "VA")}>
+                <a href={`/questions/${m.question.thread.slug}/`}>{m.question.thread.question}</a>
+                <p>{m.headline}</p>
+                <p class="tag">
+                  <i class="ring" aria-hidden="true" />
+                  {subjectName(m.question.subject)}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      ) : (
+        <span />
+      )}
+      <div class="speed-main">
+        <QuestionChains chains={chains} alone={alone} today={todayDay} />
         <p class="link-row">
-          <a href="/questions/">All {collection.questions.length} questions →</a>
+          <a href="/questions/">All {collection.questions.length} questions</a> ·{" "}
+          <a href="/connections/">every connection, with its evidence</a>
         </p>
       </div>
     </div>

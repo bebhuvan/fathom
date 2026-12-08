@@ -191,6 +191,11 @@ export function glueCitations(text: string): CitedPiece[] {
   return out.filter((p) => !("text" in p) || p.text !== "");
 }
 
+/** The source numbers a piece of our text cites, in order, each once: "a [2] b [1][2]" → [2, 1]. */
+export function citedIn(text: string): number[] {
+  return [...new Set(splitCitations(text).flatMap((p) => ("ref" in p ? [p.ref] : [])))];
+}
+
 /** Removes the [n] marks, for places like meta descriptions and feeds where pills cannot be drawn. */
 export function stripCitations(text: string): string {
   return text
@@ -206,10 +211,74 @@ export function count(n: number, one: string, many: string): string {
 
 /** The three speeds of the home page, said the same way everywhere. */
 export const speeds = {
-  fast: { title: "What’s new", pace: "A minute", minutes: 1, anchor: "new" },
-  slow: { title: "Worth the time", pace: "Ten minutes", minutes: 10, anchor: "slow" },
-  deep: { title: "All the way down", pace: "Twenty minutes", minutes: 20, anchor: "deep" },
+  fast: { title: "What’s new", pace: "A minute", minutes: 1, mark: "1′", anchor: "new" },
+  slow: { title: "Worth the time", pace: "Ten minutes", minutes: 10, mark: "10′", anchor: "slow" },
+  deep: { title: "All the way down", pace: "Twenty minutes", minutes: 20, mark: "20′", anchor: "deep" },
 } as const;
+
+/** Questions are followed for months, so their mark is a word where the speeds have minutes. */
+export const questionsMark = "months";
+
+/** The line in the masthead beside the date. */
+export const motto = "Sorted by how long you have.";
+
+/** The cover: the day as one sentence, a headline from each speed after its time. */
+export const coverWords = {
+  margin: "Today, in three sittings",
+  fast: "In a minute,",
+  slow: "In ten,",
+  deep: "In twenty,",
+} as const;
+
+/** Above What's new on the home page: what many outlets carried, and what only one had. */
+export const carriedWords = {
+  most: "Most carried",
+  mostNote: "What many of the outlets we read picked up",
+  one: "Only one source had it",
+  oneNote: "Single reports worth knowing about",
+  others: (n: number) => (n === 1 ? "and 1 more" : `and ${n} more`),
+} as const;
+
+/** Questions we follow on the home page. */
+export const questionWords = {
+  alone: "Standing alone, for now",
+  moved: "Moved today",
+  newLink: "new",
+  others: "Also connected",
+} as const;
+
+/** The last line of every page. */
+export function closingLine(issue: string, day: string): string {
+  return `That is ${issue}, for ${day}.`;
+}
+
+/** Story numbers in an issue, as in a book's front matter: 1 → i, 4 → iv. */
+export function roman(n: number): string {
+  const steps: Array<[number, string]> = [
+    [1000, "m"],
+    [900, "cm"],
+    [500, "d"],
+    [400, "cd"],
+    [100, "c"],
+    [90, "xc"],
+    [50, "l"],
+    [40, "xl"],
+    [10, "x"],
+    [9, "ix"],
+    [5, "v"],
+    [4, "iv"],
+    [1, "i"],
+  ];
+  let out = "";
+  let rest = Math.max(0, Math.floor(n));
+  for (const [value, letters] of steps) {
+    while (rest >= value) {
+      out += letters;
+      rest -= value;
+    }
+  }
+  return out;
+}
 export type Speed = keyof typeof speeds;
 
 /** What each section of the home page holds, in one sentence under its title. */
@@ -222,24 +291,6 @@ export const speedIntros = {
 /** Under "Questions we follow" on the home page. */
 export const questionsIntro =
   "Questions we follow for months, entry by entry. A line joins two when a source shows one bears on the other.";
-
-/** The cover: the issue's lead story, at the top of the home page. */
-/** The front of the home page: the newest short items, then a line down to our stories. */
-export const frontWords = {
-  latest: "The latest",
-  updated: "Updated",
-  also: (n: number) => `and ${n} more`,
-  index: "Our stories today",
-  indexNote: (stories: number, held: number) =>
-    `Each with the test that would prove it wrong. ${
-      held === stories
-        ? stories === 1
-          ? "It still holds."
-          : `All ${stories} still hold.`
-        : `${held} of ${stories} still hold.`
-    }`,
-  indexAll: (stories: number) => (stories === 1 ? "Read it" : `Read all ${stories}`),
-} as const;
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
  * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */

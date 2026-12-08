@@ -1,0 +1,28 @@
+---
+// A home section's opener: its time set large in the margin (1′, 10′, 20′, months), the title in
+// italic beside it, a sentence on what it holds and its count. The weight of the mark and title
+// grows with the time the section takes. Anything passed in the slot (filters) follows the sentence.
+interface Props {
+  id: string;
+  mark: string;
+  title: string;
+  intro: string;
+  note?: string;
+  tone: "fast" | "slow" | "deep" | "months";
+}
+const { id, mark, title, intro, note, tone } = Astro.props;
+---
+
+<div class={`opener mg o-${tone}`}>
+  <p class="opener-mark" aria-hidden="true">
+    {mark}
+  </p>
+  <div class="opener-main">
+    <h2 id={id} class="opener-h">
+      {title}
+    </h2>
+    <p class="opener-intro">{intro}</p>
+    {note && <p class="opener-note">{note}</p>}
+    <slot />
+  </div>
+</div>

@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {
   formatDay,
   afterWrongIf,
+  citedIn,
+  closingLine,
+  roman,
   glueCitations,
   issueName,
   readableReference,
@@ -64,4 +67,20 @@ test("citation marks stay on the line with the word before them and the stop aft
     { word: "more", refs: [3], after: "" },
   ]);
   assert.deepEqual(glueCitations("No marks here."), [{ text: "No marks here." }]);
+});
+
+test("roman numerals for story numbers", () => {
+  assert.deepEqual([1, 4, 7, 9, 12, 40].map(roman), ["i", "iv", "vii", "ix", "xii", "xl"]);
+});
+
+test("the closing line names the issue and its day", () => {
+  assert.equal(
+    closingLine("No. 004", "Tuesday 8 December 2026"),
+    "That is No. 004, for Tuesday 8 December 2026.",
+  );
+});
+
+test("which sources a paragraph cites, in order, once each", () => {
+  assert.deepEqual(citedIn("Prices rose [2] and then fell [1][2]."), [2, 1]);
+  assert.deepEqual(citedIn("No marks here."), []);
 });

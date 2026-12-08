@@ -1,0 +1,69 @@
+---
+// Two columns above What's new on the home page: what many of the outlets we read carried, with how
+// many sources had it set large, and what only one source had. Both come straight from the items'
+// source counts; a quiet day shows fewer rather than padding either list.
+import type { StreamEntry } from "../data/schema.ts";
+import { carriedWords, subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  most: StreamEntry[];
+  one: StreamEntry[];
+}
+const { most, one } = Astro.props;
+---
+
+{(most.length > 0 || one.length > 0) && (
+  <div class="carried">
+    {most.length > 0 && (
+      <section class="carried-col" aria-labelledby="most-h">
+        <h3 id="most-h" class="carried-h">
+          {carriedWords.most}
+        </h3>
+        <p class="carried-note">{carriedWords.mostNote}</p>
+        <ol>
+          {most.map((x) => (
+            <li class={`carried-item carried-n ${subjectTone(x.catalogue_class)}`}>
+              <span class="carried-count">
+                {x.source_count}
+                <span class="sr-only"> sources</span>
+              </span>
+              <div>
+                <a class="carried-hl" href={x.lead_link.url}>
+                  {x.delta_line}
+                </a>
+                <p class="tag">
+                  <i class="ring" aria-hidden="true" />
+                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}{" "}
+                  {carriedWords.others(x.source_count - 1)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    {one.length > 0 && (
+      <section class="carried-col" aria-labelledby="one-h">
+        <h3 id="one-h" class="carried-h">
+          {carriedWords.one}
+        </h3>
+        <p class="carried-note">{carriedWords.oneNote}</p>
+        <ol>
+          {one.map((x) => (
+            <li class={`carried-item ${subjectTone(x.catalogue_class)}`}>
+              <div>
+                <a class="carried-hl" href={x.lead_link.url}>
+                  {x.delta_line}
+                </a>
+                <p class="tag">
+                  <i class="ring" aria-hidden="true" />
+                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </div>
+)}

@@ -65,7 +65,6 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
           <input class="chip-input" type="radio" name="wf" id={`wf-${c}`} value={c} />
           <label class={`chip ${subjectTone(c)}`} for={`wf-${c}`}>
             <span>
-              <i class="dot dot-s" aria-hidden="true" />
               {subjectName(c)} {entries.filter((e) => e.catalogue_class === c).length}
             </span>
           </label>
@@ -99,13 +98,16 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                   {first && <strong>Latest</strong>}
                   {indiaTime(x.published_at)}
                 </p>
-                <p class="item-subject">{subjectName(x.catalogue_class)}</p>
-                <p class="item-src">
-                  <Mark kind={link.provenance_kind} /> {link.source_name}
-                </p>
                 <a class="item-h" href={link.url}>
                   {x.delta_line}
                 </a>
+                <p class="tag item-tag">
+                  <i class="ring" aria-hidden="true" />
+                  <span class="item-subject">{subjectName(x.catalogue_class)}</span> ·{" "}
+                  <span class="item-src">
+                    <Mark kind={link.provenance_kind} /> {link.source_name}
+                  </span>
+                </p>
                 {showRelDirect && (
                   <ul class="item-also">
                     {rel.map((r) => (
@@ -162,7 +164,7 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
   )}
   {endLink && (
     <p class="wire-end meta">
-      The last 72 hours · <a href="/new/">All of What’s new →</a>
+      <a href="/new/">All {entries.length} of What’s new, by day, with the last 72 hours</a>
     </p>
   )}
 </div>

@@ -28,6 +28,8 @@ interface Props {
   modified?: string;
   /** Extra scripts from /public that only this page needs, loaded as modules. */
   scripts?: string[];
+  /** The home page: the masthead carries the issue's contents. */
+  home?: boolean;
 }
 
 const {
@@ -43,6 +45,7 @@ const {
   published,
   modified,
   scripts = [],
+  home = false,
 } = Astro.props;
 const fullTitle = title === undefined ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
 const canonical = new URL(canonicalPath, site.url).href;
@@ -68,14 +71,21 @@ const builtAt = new Date().toISOString();
     {noindex && <meta name="robots" content="noindex" />}
     <link
       rel="preload"
-      href="/fonts/funnel-sans-latin-wght-normal.woff2"
+      href="/fonts/newsreader-latin-opsz-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
     />
     <link
       rel="preload"
-      href="/fonts/funnel-display-latin-wght-normal.woff2"
+      href="/fonts/newsreader-latin-opsz-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-sans-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
@@ -97,8 +107,9 @@ const builtAt = new Date().toISOString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={cardAlt} />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
@@ -122,7 +133,7 @@ const builtAt = new Date().toISOString();
       date.
     </p>
     <div class="wrap">
-      <SiteHeader current={current} />
+      <SiteHeader current={current} home={home} />
     </div>
     <main id="main">
       <div class="wrap">

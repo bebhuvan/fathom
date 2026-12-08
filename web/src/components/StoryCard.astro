@@ -1,17 +1,16 @@
 ---
-// One story on the home page and in an issue, drawn as a folder: a tab with its subject and
-// reference, then the headline, claim, their words, a chart when the story carries numbers, the
-// sources it rests on and the test that would prove it wrong.
-// The card links to the story's own page; nothing else on the site gets one.
+// One of our stories in a list: its number in the issue (i, ii, iii), the headline, the claim, and
+// the subject and test state. The first story of a section can be opened out: a larger headline,
+// the claim, the case on each side when the story has one, and the test that would prove it wrong.
+// Being first is the issue's order, not a ranking. The headline links to the story's own page;
+// nothing else on the site gets one.
 import type { Story } from "../data/collection.ts";
-import Mark from "./Mark.astro";
 import StatusIcon from "./StatusIcon.astro";
-import StoryChart from "./StoryChart.astro";
 import {
   afterWrongIf,
-  sourceKinds,
-  sourceTone,
+  roman,
   stateTone,
+  storyNumber,
   stripCitations,
   subjectName,
   subjectTone,
@@ -20,58 +19,65 @@ import {
 
 interface Props {
   story: Story;
+  open?: boolean;
 }
-const { story } = Astro.props;
+const { story, open = false } = Astro.props;
 const s = story.sounding;
 const href = `/stories/${story.id}/`;
-const quote = s.receipts[0];
 const status = s.tripwire.status;
 const wrongIf = s.what_changes_the_story || s.tripwire.condition;
-const figure = s.figures?.left ?? s.figures?.right ?? null;
+const pair = s.contrast_pair;
+const shows = pair?.left_points[0];
+const other = pair?.right_points[0];
+const n = roman(storyNumber(s.accession_id));
 ---
 
-<article class={`card ${subjectTone(s.catalogue_class)}`}>
-  <p class="card-tab">
-    <span class="card-subject">{subjectName(s.catalogue_class)}</span>
-    <span class="card-ref">{s.accession_id}</span>
-  </p>
-  <div class="card-sheet">
-    <div class="card-head">
-      <h3 class="card-h">
+{open ? (
+  <article class={`story-open ${subjectTone(s.catalogue_class)}`}>
+    <p class="tag">
+      <i class="ring" aria-hidden="true" />
+      {subjectName(s.catalogue_class)} · {s.accession_id}
+    </p>
+    <h3 class="story-open-h">
+      <a href={href}>{s.headline}</a>
+    </h3>
+    <p class="story-open-claim">{stripCitations(s.claim)}</p>
+    {shows && other && (
+      <div class="case-pair">
+        <div>
+          <p class="case-h">What the evidence shows</p>
+          <p>{stripCitations(shows)}</p>
+        </div>
+        <div>
+          <p class="case-h">The other side</p>
+          <p>{stripCitations(other)}</p>
+        </div>
+      </div>
+    )}
+    <p class={`wrong-if ${stateTone(status)}`}>
+      <StatusIcon status={status} />
+      <span>
+        <b>{testStates[status].label}.</b> We are wrong if {afterWrongIf(wrongIf)}.
+      </span>
+    </p>
+  </article>
+) : (
+  <article class={`story-entry ${subjectTone(s.catalogue_class)}`}>
+    <span class="story-n" aria-hidden="true">
+      {n}
+    </span>
+    <div>
+      <h3 class="story-entry-h">
         <a href={href}>{s.headline}</a>
       </h3>
-    </div>
-    <div class="card-body">
-      <p class="card-claim">{stripCitations(s.claim)}</p>
-      {quote && (
-        <blockquote class={`quote ${sourceTone(quote.provenance_kind)}`}>
-          <p>
-            <span class="wash">“{quote.quote}”</span>
-          </p>
-          <cite>
-            <Mark kind={quote.provenance_kind} /> {quote.source_name}
-          </cite>
-        </blockquote>
-      )}
-      <StoryChart figure={figure} />
-    </div>
-    <div class="card-foot">
-      <p class="card-sources">
-        <span class="card-sources-h">{s.sources.length === 1 ? "Source" : "Sources"}</span>
-        {s.sources.map((src) => (
-          <span class={`card-src ${sourceTone(src.provenance_kind)}`}>
-            <Mark kind={src.provenance_kind} /> {src.source_name}
-            <span class="sr-only">, {sourceKinds[src.provenance_kind].singular}</span>
-          </span>
-        ))}
-      </p>
-      <p class={`wrong-if ${stateTone(status)}`}>
-        <StatusIcon status={status} />
-        <span>
-          <b>We are wrong if</b> {afterWrongIf(wrongIf)}.{" "}
-          <span class="state-word">&nbsp;{testStates[status].label}</span>
+      <p class="story-entry-claim">{stripCitations(s.claim)}</p>
+      <p class={`tag ${stateTone(status)}`}>
+        <i class="ring" aria-hidden="true" />
+        {subjectName(s.catalogue_class)} ·{" "}
+        <span class="state">
+          <StatusIcon status={status} /> {testStates[status].label}
         </span>
       </p>
     </div>
-  </div>
-</article>
+  </article>
+)}

@@ -1,6 +1,6 @@
 ---
-// The three speeds as the issue's contents: the minutes each takes, set large, its name and what it
-// holds. The weight of the type grows with the time, as it does in each section's own title.
+// The three speeds as the issue's contents, as in the home page's masthead: the time each takes
+// (1′, 10′, 20′) set large, its name and what it holds. The weight grows with the time.
 import { getCollection } from "../data/load.ts";
 import { count, speeds } from "./vocabulary.ts";
 
@@ -18,20 +18,21 @@ const what = {
 };
 ---
 
-<nav aria-label="Three speeds" class="speeds">
-  {(["fast", "slow", "deep"] as const).map((k) => (
-    <a href={`${base}#${speeds[k].anchor}`} class={`stop stop-${k}`}>
-      <span class="stop-n" aria-hidden="true">
-        {speeds[k].minutes}
-        <small>min</small>
-      </span>
-      <span class="stop-text">
-        <span class="stop-title">
-          <span class="sr-only">{speeds[k].pace}: </span>
-          {speeds[k].title}
-        </span>
-        <span class="stop-what">{what[k]}</span>
-      </span>
-    </a>
-  ))}
+<nav aria-label="Three speeds" class="speedkey">
+  <ul>
+    {(["fast", "slow", "deep"] as const).map((k) => (
+      <li>
+        <a href={`${base}#${speeds[k].anchor}`} class={`m-${k}`}>
+          <span class="mast-mark" aria-hidden="true">
+            {speeds[k].mark}
+          </span>
+          <span class="mast-title">
+            <span class="sr-only">{speeds[k].pace}: </span>
+            {speeds[k].title}
+          </span>
+          <span class="mast-note">{what[k]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </nav>
