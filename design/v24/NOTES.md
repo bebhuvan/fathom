@@ -100,6 +100,12 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
     - The feed (`/feed.xml`) carries Pry's own stories only; What's new and the long reads are not
       in it. Worth deciding before this goes live.
 
+12. **The new copy** (DECISIONS 48, `docs/copy.md`). The mock-up is built from the live site, so it
+    now uses the rewritten words ("Widely reported", "Easy to miss", "Our stories", "The case
+    for / against"). Its own strings follow the copy deck's proposals: "Recently moved", "Still
+    waiting", "Latest", "shifting", "Save to Readwise Reader · Share", "The question:", "Read Pry
+    in your feed reader". (Earlier items in these notes use the old names.)
+
 ## Measured
 
 - Desktop home: 11,444px before, 11,587px now. The quick list fell by about two-thirds, but the

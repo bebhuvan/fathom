@@ -76,7 +76,7 @@ def others(html: str) -> str:
 def phone_bar(home: bool) -> str:
     if home:
         links = [("#new", "1′", "What’s new"), ("#slow", "10′", "Worth the time"),
-                 ("#deep", "20′", "All the way down"), ("#questions", "months", "Questions")]
+                 ("#deep", "20′", "Our stories"), ("#questions", "months", "Questions")]
         items = "".join(f'<li><a href="{h}" data-sec="{h[1:]}"><span class="sb-mark">{m.replace("′", '<span class="prime">′</span>')}</span>'
                         f'<span class="sb-word">{w}</span></a></li>' for h, m, w in links)
     else:
@@ -229,12 +229,12 @@ def questions(html: str) -> str:
         t = threads[slug]
         last = t["nodes"][-1]
         n = len(t["nodes"])
-        turning = ' · <span class="q-turn">turning</span>' if t["status"] == "INFLECTING" else ""
+        turning = ' · <span class="q-turn">shifting</span>' if t["status"] == "INFLECTING" else ""
         rows.append(
             f'<li class="qm {cls_of[slug]}"><p class="qm-when">{short_date(last["event_date"])}</p><div>'
             f'{meta(slug, turning)}'
             f'<h4 class="qm-q"><a href="/questions/{slug}/">{escape(t["question"])}</a></h4>'
-            f'<div class="qm-entry"><p class="qm-lbl">Latest entry<span class="qm-date">, {short_date(last["event_date"])}</span></p>'
+            f'<div class="qm-entry"><p class="qm-lbl">Latest<span class="qm-date">, {short_date(last["event_date"])}</span></p>'
             f'<p class="qm-head">{escape(last["headline"])}</p><p class="qm-note">{escape(last["body_note"])}</p></div>'
             f'<p class="tag qm-count">{n} entr{"ies" if n != 1 else "y"} · followed since {short_date(t["started_at"])}{linked(slug)}</p>'
             f'</div></li>')
@@ -244,27 +244,25 @@ def questions(html: str) -> str:
         waits.append(
             f'<li class="{cls_of[slug]}"><a href="/questions/{slug}/">{escape(t["question"])}</a>'
             f'{meta(slug, " · since " + short_date(t["started_at"]) + linked(slug))}</li>')
-    new = (f'<div class="qx"><h3 class="qx-h">Moved lately <span>{len(moved)}</span></h3>'
+    new = (f'<div class="qx"><h3 class="qx-h">Recently moved <span>{len(moved)}</span></h3>'
            f'<ol class="qx-moved">{"".join(rows)}</ol>'
-           f'<h3 class="qx-h">Waiting for evidence <span>{len(waiting)}</span></h3>'
-           f'<p class="qx-note">Followed, but no source has moved them yet. Each gets its first entry when one does.</p>'
+           f'<h3 class="qx-h">Still waiting <span>{len(waiting)}</span></h3>'
+           f'<p class="qx-note">We follow these, but nothing has happened yet.</p>'
            f'<ul class="qx-wait">{"".join(waits)}</ul></div>')
     html = html[:q0] + new + html[q1:]
-    # Without the chains drawn, the intro no longer speaks of lines; the counts say what is here.
-    n_links = sum(len(v) for v in links.values()) // 2
-    return re.sub(r'(<p class="opener-intro">Questions we follow for months, entry by entry\.)[^<]*</p><p class="opener-note">[^<]*</p>',
-                  rf'\1 Each gets an entry when a source moves it.</p><p class="opener-note">{len(order)} open · '
-                  rf'{len(moved)} moved lately · {n_links} links between them</p>', html)
+    # Without the chains drawn, the intro no longer speaks of lines; the note counts what is here.
+    return re.sub(r'(<p class="opener-intro">Questions we keep open for months[^<.]*\.)[^<]*</p><p class="opener-note">[^<]*</p>',
+                  rf'\1</p><p class="opener-note">{len(order)} questions · {len(moved)} recently moved</p>', html)
 
 
 def read_later(url: str, title: str) -> str:
     """Plain text links under a long piece: save it to Readwise Reader, or, where the device has a
     share menu (phones), hand it to whatever reading app the reader uses. The share link starts
     hidden; v24.js shows it only where the browser can share."""
-    return (f'<p class="later"><span class="later-lbl">Read later</span>'
-            f'<a href="{READER_SAVE}{quote(url, safe="")}" rel="noopener">in Readwise Reader</a>'
+    return (f'<p class="later">'
+            f'<a href="{READER_SAVE}{quote(url, safe="")}" rel="noopener">Save to Readwise Reader</a>'
             f'<button type="button" class="later-share" data-url="{escape(url)}" data-title="{escape(title)}" hidden>'
-            f'or another app</button></p>')
+            f'<span aria-hidden="true">· </span>Share</button></p>')
 
 
 def add_read_later(html: str) -> str:
@@ -277,10 +275,9 @@ def add_read_later(html: str) -> str:
 def follow_block() -> str:
     """The end of the home page: Pry comes to you, no account, no email."""
     return (f'<section class="follow mg" aria-labelledby="follow-h"><span></span><div>'
-            f'<h2 id="follow-h" class="follow-h">Tomorrow’s issue, without coming back for it</h2>'
-            f'<p class="follow-p">Every story Pry writes arrives in your feed reader: Readwise Reader, Feedly, '
-            f'NetNewsWire, Inoreader, any of them. No account, no email address, nothing to unsubscribe from. '
-            f'Add this address to your reader:</p>'
+            f'<h2 id="follow-h" class="follow-h">Read Pry in your feed reader</h2>'
+            f'<p class="follow-p">Add this address to any feed reader, such as Feedly, Inoreader, NetNewsWire '
+            f'or Readwise Reader, and every new story will come to you. You need no account and no email address.</p>'
             f'<p class="follow-addr"><code>{FEED}</code><button type="button" class="copy-feed" data-copy="{FEED}" hidden>Copy</button></p>'
             f'<p class="follow-more"><a href="/rss/">New to feeds? A love letter to RSS</a></p></div></section>')
 

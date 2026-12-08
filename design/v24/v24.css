@@ -791,7 +791,7 @@ section[id] {
   text-decoration-color: var(--accent);
 }
 .pc-q::before {
-  content: "Asked: ";
+  content: "The question: ";
   font-weight: 600;
   color: var(--ink);
 }
