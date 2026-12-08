@@ -59,6 +59,8 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
      in the subject's colour stays.
    - Papers lead with **what they found**, set as the headline. The journal and the question go
      above it, small (the question marked "Asked:"), and "Why it matters" sits under a thin rule.
+   - In the long reads, the title and source step back (smaller, regular weight, softer ink) so
+     the writer's own first lines lead and the two read as the quote's caption.
 8. **Phone, less chrome.**
    - The issue's contents are one row of marks, `1′ 10′ 20′ months`, each a jump to its section,
      instead of four boxes with titles and notes.

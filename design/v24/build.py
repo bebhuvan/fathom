@@ -68,7 +68,7 @@ def phone_bar(home: bool) -> str:
     if home:
         links = [("#new", "1′", "What’s new"), ("#slow", "10′", "Worth the time"),
                  ("#deep", "20′", "All the way down"), ("#questions", "months", "Questions")]
-        items = "".join(f'<li><a href="{h}" data-sec="{h[1:]}"><span class="sb-mark">{m}</span>'
+        items = "".join(f'<li><a href="{h}" data-sec="{h[1:]}"><span class="sb-mark">{m.replace("′", '<span class="prime">′</span>')}</span>'
                         f'<span class="sb-word">{w}</span></a></li>' for h, m, w in links)
     else:
         links = [("/new/", "What’s new"), ("/questions/", "Questions"), ("/tests/", "Tests"),

@@ -328,8 +328,23 @@
   line-height: 1.38;
   max-width: 820px;
 }
+/* The writer's first lines are the voice here; the title and the source step back so the
+   quote leads and they read as its caption. */
 .read-title {
-  font-size: 19px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--ink2);
+}
+.read-featured .read-title {
+  font-size: 18px;
+}
+.read .src {
+  margin-top: 4px;
+  color: var(--ink2);
+}
+.read .src b {
+  font-weight: 500;
 }
 .sp-slow .sub-h {
   margin-top: 72px;
