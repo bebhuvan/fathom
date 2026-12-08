@@ -49,7 +49,7 @@ export interface PulseMark {
 
 export interface PulseDay {
   x: number;
-  /** Three-letter weekday in capitals: WED. */
+  /** Three-letter weekday: Wed. */
   label: string;
 }
 
@@ -60,7 +60,7 @@ export interface Pulse {
   left: number;
 }
 
-const WEEKDAY = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /**
  * The strip covers the 84 hours up to `now`, in 3-hour slots. Each item is a square in its slot,

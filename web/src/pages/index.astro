@@ -61,12 +61,11 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
       speed="fast"
       size="xl"
       note={`${count(log.length, "item", "items")} · updated ${indiaTime(collection.logUpdated)} IST`}
-    />
+    >
+      {log.length > 0 && <Pulse entries={log} now={collection.logUpdated} />}
+    </SectionHead>
     {log.length > 0 ? (
-      <div class="fast-body">
-        <Pulse entries={log} now={collection.logUpdated} />
-        <Wire entries={log} phoneShown={SHOWN} endLink knownStoryIds={knownStoryIds} />
-      </div>
+      <Wire entries={log} phoneShown={SHOWN} endLink knownStoryIds={knownStoryIds} />
     ) : (
       <p class="empty">Nothing has come in for this issue yet.</p>
     )}

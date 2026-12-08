@@ -27,6 +27,7 @@ const Tag = level === 1 ? "h1" : "h2";
     <div class="sh-side">
       {intro && <p class="sh-intro">{intro}</p>}
       {note && <p class="meta">{note}</p>}
+      <slot />
     </div>
   )}
 </div>

@@ -104,12 +104,13 @@ Funnel faces are preloaded.
   it the **contents**: the three speeds with their minutes set large (1, 10, 20). Then the sections in
   the order of the time they take, each with an **opener** (the time, the title, a sentence on what
   it holds): What's new (the latest across two columns, eight items, the rest behind "Show all"; the
-  72-hour strip held beside it), Worth the time with research nobody covered, All the way down with
+  72-hour strip sits in the section's opener, under its count), Worth the time with research nobody covered, All the way down with
   the other stories, then the questions band. DECISIONS.md #38, #39.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
-  headlines, words and footers line up. Long reads sit on a card in their subject's tint, with the
-  writer's first lines in italic under a hanging quotation mark; their titles line up across a row.
+  headlines, words and footers line up. Long reads hang from a line in their subject's tint on white (a page of solid tints
+  was too loud), with the writer's first lines in italic over a large tinted quotation mark; their
+  titles line up across a row.
 - On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
   44px, and the story's body lines up with its hero on both sides.
 - Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
