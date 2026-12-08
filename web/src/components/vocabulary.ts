@@ -224,7 +224,20 @@ export const questionsIntro =
   "Questions we follow for months, entry by entry. A line joins two when a source shows one bears on the other.";
 
 /** The cover: the issue's lead story, at the top of the home page. */
-export const coverWords = { lead: "Today’s lead", read: "Read the story" } as const;
+/** The front of the home page: the newest short items, then a line down to our stories. */
+export const frontWords = {
+  latest: "The latest",
+  updated: "Updated",
+  also: (n: number) => `and ${n} more`,
+  deep: (stories: number, held: number) =>
+    `${stories === 1 ? "story" : "stories"} of our own today, each with the test that would prove it wrong. ${
+      held === stories
+        ? stories === 1
+          ? "The test still holds."
+          : `All ${stories} tests still hold.`
+        : `${held} of ${stories} tests still hold.`
+    }`,
+} as const;
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
  * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */

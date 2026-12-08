@@ -413,3 +413,16 @@ their opening mark; on a tint the wash is white so it does not fight the subject
 citation still names the kind of source. Rejected: a depth gauge or sounding visual (the owner ruled
 out the "Sounding" direction), and keeping stories first under the cover, which would split the
 lead from the order the contents promise.
+
+## 40. The home page opens with What's new, not a lead story (8 Dec 2026)
+
+Bhuvanesh found a single lead story odd. It broke the page's order (it started twenty minutes deep,
+jumped back to one minute, then showed its own section again), and it declared one story the most
+important of the day, a bigger editorial claim than a site that shows its working should make.
+The page now opens with a front: the newest four items of What's new, the first set as a headline
+and the next three in a row, then one line pointing down to our stories with how many of their
+tests still hold, so our own work is named on the first screen. The ledger under What's new
+carries on from the fifth item, and All the way down shows every story. The front is white;
+colour stays in the subject dots. Rejected: two or three lead stories, which are All the way down
+moved up and bring back cards competing at the top; keeping the lead below the newest items,
+which still ranks one story; repeating the newest four in the ledger, which shows them twice.

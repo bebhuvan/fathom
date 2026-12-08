@@ -78,7 +78,7 @@ black, because the plain inks miss 4.5:1 on some tints (DECISIONS.md #29). Light
 | Data           | Spline Sans Mono                 | References, times and counts in tables only |
 
 One scale, as custom properties in `site.css`: 13 (labels, meta) · 14 · 16 (reading) · 19 (intros)
-· 21 · 26 (card headlines) · section titles 44–84 · the cover 52–136. Nothing is set below 13px.
+· 21 · 26 (card headlines) · section titles 44–84 · the front's newest item 34–76. Nothing is set below 13px.
 Headlines use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away
 from their word (`glueCitations`). DECISIONS.md #33, #39.
 
@@ -99,14 +99,15 @@ Funnel faces are preloaded.
 - Phone first. Breakpoints: 640px, 800px (the phone layout ends here, so tablets in portrait get
   it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
 - Home, at every width, is one section under another, so the eye never has two things to follow.
-  The **cover** is the lead story across the full width in its subject's tint: issue and date, the
-  headline as large as the page allows, the claim and test, and their words on a white wash. Under
-  it the **contents**: the three speeds with their minutes set large (1, 10, 20). Then the sections in
-  the order of the time they take, each with an **opener** (the time, the title, a sentence on what
-  it holds): What's new as a ledger (one item to a row: time, subject, headline, source in
-  fixed columns, hairlines between; eight items, the rest behind "Show all"; the 72-hour strip only
-  on the full What's new page), Worth the time with research nobody covered, All the way down with
-  the other stories, then the questions band. DECISIONS.md #38, #39.
+  The **front** is the newest of What's new on white: issue and date, the newest item set as a
+  headline (up to 76px), the next three in a row beneath it, then one line between black rules
+  pointing down to our stories and how many of their tests hold. No single story is ranked above
+  the rest. Under it the **contents**: the three speeds with their minutes set large (1, 10, 20).
+  Then the sections in the order of the time they take, each with an **opener** (the time, the
+  title, a sentence on what it holds): the rest of What's new as a ledger (one item to a row: time,
+  subject, headline, source in fixed columns, hairlines between; eight items, the rest behind "Show
+  all"; the 72-hour strip only on the full What's new page), Worth the time with research nobody
+  covered, All the way down with every story, then the questions band. DECISIONS.md #38, #39, #40.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
   headlines, words and footers line up. Long reads sit on a pale grey card under a line in their subject's tint (a page of solid tints

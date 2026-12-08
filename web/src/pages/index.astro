@@ -1,12 +1,13 @@
 ---
 // The home page: today's issue, one section under another so the eye never has two things to
-// follow. The cover is the lead story; then the three speeds in the order of the time they take:
-// What's new (a minute), Worth the time (ten minutes) with research nobody covered, and All the way
-// down (twenty minutes) with the other stories; then the questions we follow on the dark band.
+// follow. The front is the newest of What's new, set large, with a line down to our stories; then
+// the three speeds in the order of the time they take: the rest of What's new (a minute), Worth the
+// time (ten minutes) with research nobody covered, and All the way down (twenty minutes) with every
+// story; then the questions we follow on the dark band.
 import Page from "../layouts/Page.astro";
 import SectionHead from "../components/SectionHead.astro";
 import SpeedKey from "../components/SpeedKey.astro";
-import Cover from "../components/Cover.astro";
+import Front from "../components/Front.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Wire from "../components/Wire.astro";
 import ReadCard from "../components/ReadCard.astro";
@@ -16,7 +17,7 @@ import Ring from "../components/Ring.astro";
 import MovedQuestion from "../components/MovedQuestion.astro";
 import { getCollection } from "../data/load.ts";
 import { issuePage, website } from "../data/structured.ts";
-import { indiaTime } from "../data/whatsnew.ts";
+import { indiaTime, newestFirst } from "../data/whatsnew.ts";
 import { connectionsMap } from "../data/map.ts";
 import {
   count,
@@ -35,7 +36,10 @@ const held = today.stories.filter((s) => s.sounding.tripwire.status === "HOLDING
 const map = connectionsMap(collection);
 const PAPERS_FULL = 4;
 const SHOWN = 8;
-const lead = today.stories[0];
+const FRONT = 4;
+const newest = newestFirst(log);
+const front = newest.slice(0, FRONT);
+const rest = newest.slice(FRONT);
 const knownStoryIds = new Set(collection.stories.map((s) => s.id));
 ---
 
@@ -48,7 +52,7 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
   <h1 class="sr-only">
     {site.name}, {issueName(today.number)}: {formatLongDay(today.date)}
   </h1>
-  {lead && <Cover story={lead} number={today.number} date={today.date} />}
+  <Front entries={front} updated={collection.logUpdated} stories={today.stories.length} held={held} />
   <SpeedKey onHome />
 
   <section id="new" aria-labelledby="new-h" class="fast">
@@ -59,12 +63,16 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
       intro={speedIntros.fast}
       speed="fast"
       size="xl"
-      note={`${count(log.length, "item", "items")} · updated ${indiaTime(collection.logUpdated)} IST`}
+      note={`${count(log.length, "item", "items")}, the newest at the top · updated ${indiaTime(collection.logUpdated)} IST`}
     />
-    {log.length > 0 ? (
-      <Wire entries={log} phoneShown={SHOWN} endLink knownStoryIds={knownStoryIds} />
+    {rest.length > 0 ? (
+      <Wire entries={rest} phoneShown={SHOWN} endLink continued knownStoryIds={knownStoryIds} />
     ) : (
-      <p class="empty">Nothing has come in for this issue yet.</p>
+      <p class="empty">
+        {log.length > 0
+          ? "Everything that has come in is at the top of the page."
+          : "Nothing has come in for this issue yet."}
+      </p>
     )}
   </section>
 
@@ -112,10 +120,10 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
       intro={speedIntros.deep}
       speed="deep"
       size="xl"
-      note={`${count(today.stories.length, "story", "stories")}, the lead at the top · ${held} of ${today.stories.length} tests still hold`}
+      note={`${count(today.stories.length, "story", "stories")} · ${held} of ${today.stories.length} tests still hold`}
     />
     <div class="cards">
-      {today.stories.slice(1).map((story) => (
+      {today.stories.map((story) => (
         <StoryCard story={story} />
       ))}
     </div>

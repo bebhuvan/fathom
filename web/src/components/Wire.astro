@@ -22,6 +22,8 @@ interface Props {
   /** Known `/stories/<id>/` IDs and `/questions/<slug>/` slugs for safe cross-section links. */
   knownStoryIds?: Set<string>;
   knownQuestionSlugs?: Set<string>;
+  /** The newest items are shown above (the home page's front), so none of these is the latest. */
+  continued?: boolean;
 }
 const {
   entries,
@@ -31,6 +33,7 @@ const {
   dayLevel = 3,
   knownStoryIds,
   knownQuestionSlugs,
+  continued = false,
 } = Astro.props;
 const DayHeading = dayLevel === 2 ? "h2" : "h3";
 const days = byDay(entries);
@@ -78,7 +81,7 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
         </DayHeading>
         <ol>
           {d.items.map(({ entry: x, i }) => {
-            const first = i === 0;
+            const first = !continued && i === 0;
             const link = x.lead_link;
             const rel = x.related_links;
             const storyId = x.edition_accession_id ? storyIdFromReference(x.edition_accession_id) : "";
