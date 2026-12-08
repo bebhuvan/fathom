@@ -77,10 +77,19 @@ Retired addresses redirect (`public/_redirects`): `/editions/<n>/log/` → `/new
 
 ## Deploy
 
-Served by Cloudflare (static assets) at https://fathom.bebhuvan.com: `dist/` is uploaded as-is,
-`public/_headers` sets the security headers and caching, and `public/_redirects` the retired
-addresses. When the service worker changes, bump `VERSION` in `public/sw.js`. Deploying needs
-Bhuvanesh's go-ahead.
+Served by Cloudflare (static assets on the `fathom` Worker) at https://fathom.bebhuvan.com:
+`dist/` is uploaded as-is, `public/_headers` sets the security headers and caching, and
+`public/_redirects` the retired addresses. The Worker's settings are in `wrangler.jsonc`. When the
+service worker changes, bump `VERSION` in `public/sw.js`. Deploying needs Bhuvanesh's go-ahead.
+
+```bash
+cd web
+pnpm verify                       # builds dist/ and checks it
+npx wrangler@4.171.0 deploy       # uploads dist/; needs a Cloudflare login (wrangler login)
+```
+
+Nothing deploys automatically: the daily pipeline commits new data, and the site shows it only
+after the next build and deploy.
 
 ## Owner and licence
 

@@ -346,3 +346,13 @@ by an independent reviewer working only from screenshots and the stylesheet. Wha
 Rejected from the reviews: a lighter rule for page titles (the approved design uses the heavy
 rule), and turning straight quotes into curly ones in source text (quotes must stay word for word;
 listed for the pipeline instead).
+
+## 34. First public deploy of the Catalogue design; deploy settings in wrangler.jsonc (8 Dec 2026)
+
+Bhuvanesh approved taking the redesign live. It was merged to `main` and deployed to the `fathom`
+Worker. The old `web/cloudflare.config.ts` was not read by Wrangler (the deploy failed without a
+config), so it is replaced by `web/wrangler.jsonc` with the same settings plus the account, because
+the Cloudflare login can see two accounts and a non-interactive deploy cannot choose. The account ID
+is not a secret. Wrangler is run at a pinned version with `npx` rather than added as a dependency,
+since only the person deploying needs it. Rejected: deploying from CI (it would need a Cloudflare
+token in GitHub secrets; worth doing later with the owner's agreement).
