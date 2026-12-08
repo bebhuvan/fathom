@@ -97,6 +97,75 @@ def story_tests() -> dict:
     return out
 
 
+# Words that make a bracketed part of a source's name an institution or a desk, not a person.
+NOT_A_PERSON = re.compile(
+    r"\b(Foundation|Institute|Institution|Desk|Data|Medicine|Research|Review|Reviews|Society|University|"
+    r"Press|Magazine|News|World|English|Asia|Europe|Science|Policy|Economics|Energy|Climate|Tech|"
+    r"Geopolitics|Biotech|Pharma|Law|Global|Grid|Curated|Governance|Statecraft|Institutions|Evaluation|"
+    r"Threat|OA|Gold|Annual|Centre|Center|Council|Bank|Fund|Office|Ministry)\b"
+)
+PERSON = re.compile(r"[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}(?: (?:&amp;|&|and) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3})?")
+
+
+def source_parts(raw: str) -> tuple[str, str]:
+    """'Schneier on Security (Bruce Schneier)' -> ('Schneier on Security', 'Bruce Schneier');
+    'Carbon Brief (Global Energy, Grid & Climate Data)' -> ('Carbon Brief', ''). The pipeline
+    should hand the site a clean name and a byline; this guesses only for the mock-up."""
+    raw = re.sub(r"<[^>]+>", "", raw).replace("◆", "").replace("▲", "").replace("■", "").replace("●", "").replace("○", "").strip()
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", raw)
+    if not m:
+        return raw, ""
+    base, inner = m.group(1).strip(), m.group(2).strip()
+    if PERSON.fullmatch(inner) and not NOT_A_PERSON.search(inner):
+        return base, inner
+    return base, ""
+
+
+def dateline(raw: str) -> str:
+    name, by = source_parts(raw)
+    by_html = f'<span class="dl-by">{by}</span>' if by else ""
+    return f'<span class="dl"><i class="ring" aria-hidden="true"></i><b>{name}</b>{by_html}</span>'
+
+
+def sources_first(html: str) -> str:
+    """Every item on the home page leads with who said it, like a newspaper's dateline; the topic
+    keeps its ring and is still read out; the kind-of-source marks come off the lists."""
+    # What's new
+    html = re.sub(
+        r'(<a class="item-h" href="[^"]+">)(.*?)</a><p class="tag item-tag"><i class="ring" aria-hidden="true"></i>'
+        r'<span class="item-subject">(.*?)</span> · <span class="item-src">(.*?)</span></p>',
+        lambda m: f'{m.group(1)}{dateline(m.group(4))} {m.group(2)}<span class="sr-only"> ({m.group(3)})</span></a>',
+        html, flags=re.S)
+    # Most carried and Only one source: the count already says how many others.
+    html = re.sub(
+        r'(<a class="carried-hl" href="[^"]+">)(.*?)</a><p class="tag"><i class="ring" aria-hidden="true"></i>([^<·]*?) · (.*?)</p>',
+        lambda m: f'{m.group(1)}{dateline(re.sub(r" and others$", "", m.group(4)))} {m.group(2)}'
+                  f'<span class="sr-only"> ({m.group(3).strip()})</span></a>',
+        html, flags=re.S)
+    # Long reads: the publication leads the title; the kind of writer goes.
+    html = re.sub(
+        r'(<a class="read-title" href="[^"]+">)(.*?)</a><p class="tag"><i class="ring" aria-hidden="true"></i>([^<·]*?) · (.*?)</p>',
+        lambda m: f'{m.group(1)}{dateline(re.sub(r" · [a-z]+$", "", m.group(4)))} {m.group(2)}'
+                  f'<span class="sr-only"> ({m.group(3).strip()})</span></a>',
+        html, flags=re.S)
+    # Papers as cards: what they found is the headline; the question it asked sits above it.
+    def card(m):
+        subj, src, href, q, found, why, link = m.groups()
+        return (f'<p class="pc-src">{dateline(src)}<span class="sr-only"> ({subj.strip()})</span></p>'
+                f'<p class="pc-q"><a href="{href}">{q}</a></p>'
+                f'<h3 class="pc-found">{found}</h3>'
+                f'<p class="pc-why"><b>Why it matters</b> {why}</p>{link}')
+    html = re.sub(
+        r'<p class="tag"><i class="ring" aria-hidden="true"></i>([^<·]*?) · (.*?)</p><h3 class="pcard-h"><a href="([^"]+)">(.*?)</a></h3>'
+        r'<p class="pcard-p"><i>What they found\.</i>\s*(.*?)</p><p class="pcard-p"><i>Why it matters\.</i>\s*(.*?)</p>(<p class="pcard-link">.*?</p>)',
+        card, html, flags=re.S)
+    # Papers as lines: the cleaned name, no mark.
+    html = re.sub(r'(<li class="pline">.*?<p class="tag">)(.*?)( · \d+ pages</p>)',
+                  lambda m: m.group(1) + f"<b>{source_parts(m.group(2))[0]}</b>" + m.group(3), html, flags=re.S)
+    # Any mark left in a list on the home page.
+    return re.sub(r'<span class="g p-\w+" aria-hidden="true">.</span>\s*', "", html)
+
+
 def home(html: str) -> str:
     # What's new: an item already under Most carried or Only one source is not repeated in the list.
     carried_start = html.index('<div class="carried"')
@@ -185,7 +254,7 @@ def home(html: str) -> str:
     # Questions: the "Moved today" list repeated the chains beside it; the margin holds the pin.
     q0 = html.index('<aside class="q-margin"')
     html = html[:q0] + "<span></span>" + html[block(html, q0, "aside"):]
-    return html
+    return sources_first(html)
 
 
 def page(path: Path) -> None:
@@ -196,7 +265,9 @@ def page(path: Path) -> None:
     html = others(html)
     html = text_only(html, curly)
     # The minute mark in its own span, so a typeface that sets it loose can be pulled in.
-    html = text_only(html, lambda t: t.replace("′", '<span class="prime">′</span>'))
+    # The live site now does this itself (TimeMark.astro); wrap again only on a build without it.
+    if 'class="prime"' not in html:
+        html = text_only(html, lambda t: t.replace("′", '<span class="prime">′</span>'))
     html = html.replace('<link rel="stylesheet" href="/_astro/',
                         '<link rel="stylesheet" href="/v24/v24.css" data-v24><link rel="stylesheet" href="/_astro/', 1)
     # v24.css must come after the site's own stylesheet so it wins without !important.

@@ -269,10 +269,7 @@
 .sp-fast .item-tag {
   margin-top: 4px;
 }
-/* "and 5 others" joins the source line instead of taking a line of its own. */
-.sp-fast .item-tag {
-  display: inline;
-}
+/* With the source moved to the front, "and 5 others" sits alone under the headline. */
 .sp-fast .item-more {
   display: inline;
 }
@@ -280,10 +277,6 @@
   display: inline;
   min-height: 0;
   padding: 10px 0;
-}
-.sp-fast .item-more summary::before {
-  content: " · ";
-  color: var(--mute);
 }
 .sp-fast .item-h {
   display: block;
@@ -678,4 +671,156 @@ section[id] {
 }
 .v24-shot .v24-flag {
   display: none;
+}
+
+/* ---------- 7. sources first: a dateline at the head of every item ---------- */
+
+/* Who said it leads the line, in ink, the way a newspaper sets its dateline. It is set in the
+   label face, a step smaller than the headline, so the eye reads it as a different voice. */
+.dl {
+  font-family: var(--sans);
+  font-size: 0.8em;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.004em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.dl b {
+  font-weight: 600;
+}
+.dl .ring {
+  margin-right: 6px;
+  vertical-align: 0.06em;
+}
+.dl-by {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--ink3);
+}
+.dl::after {
+  content: " —";
+  font-weight: 400;
+  color: var(--mute);
+}
+/* A long name may wrap rather than push the line wider than the screen. */
+@media (max-width: 639px) {
+  .dl {
+    white-space: normal;
+  }
+}
+.carried-hl .dl,
+.item-h .dl {
+  font-size: 0.78em;
+}
+.read-title .dl {
+  font-size: 0.74em;
+}
+.carried-item > div > .tag {
+  display: none;
+}
+
+/* ---------- papers: the finding is the headline ---------- */
+
+.pc-src {
+  font-size: 18px;
+}
+.pc-src .dl::after {
+  content: none;
+}
+.pc-q {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink3);
+}
+.pc-q a {
+  color: inherit;
+  text-decoration: none;
+}
+.pc-q a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.pc-q::before {
+  content: "Asked: ";
+  font-weight: 600;
+  color: var(--ink);
+}
+.pc-found {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 1.28;
+  font-weight: 450;
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+}
+.pc-why {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.pc-why b {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink);
+}
+.pline .tag b {
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+/* ---------- phone: less chrome above the reading ---------- */
+
+@media (max-width: 639px) {
+  /* The issue's contents become one row of marks, each a jump into its section. */
+  .mast-contents ul {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 0;
+  }
+  .mast-contents a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+  .mast-contents .mast-title,
+  .mast-contents .mast-note {
+    display: none;
+  }
+  .mast-contents .mast-mark {
+    font-size: 30px;
+    white-space: nowrap;
+  }
+  .mast-main {
+    padding-bottom: 10px;
+  }
+  /* The day is enough on a phone; the clock goes, "Latest" stays. */
+  .sp-fast .item-time {
+    display: none;
+  }
+  .sp-fast .item-latest .item-time {
+    display: block;
+    font-size: 0;
+  }
+  .sp-fast .item-latest .item-time strong {
+    font-size: var(--fs-meta);
+  }
+  .cover {
+    padding: 28px 0 40px;
+  }
+}
+@media (max-width: 639px) {
+  .pc-found {
+    font-size: 20px;
+  }
 }

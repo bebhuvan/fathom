@@ -46,11 +46,28 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
    - A visible keyboard focus outline.
    - A smaller masthead on inner pages.
 
+7. **Sources first** (after the phone review). Pictures: `shots/10-` and `shots/11-`.
+   - Every item opens with who said it, the way a newspaper sets its dateline:
+     "**The Conversation** — Gadi Eisenkot announced …". The line under each item that held the
+     source and the subject is gone; the subject is still read out to screen readers.
+   - Where the source's name already carries the writer's ("Schneier on Security (Bruce
+     Schneier)"), the writer shows beside it in grey. The data holds no other writers' names yet;
+     a separate piece of work is adding them to the pipeline.
+   - The little shapes before each source (diamond, triangle and so on) are dropped; one small ring
+     in the subject's colour stays.
+   - "and 5 others" sits on its own short line under the headline.
+   - Papers lead with **what they found**, set as the headline. The question goes above it, small,
+     marked "Asked:", and "Why it matters" sits under a thin rule.
+8. **Phone, less chrome.**
+   - The issue's contents are one row of marks, `1′ 10′ 20′ months`, each a jump to its section,
+     instead of four boxes with titles and notes.
+   - The clock times go; the day heading says enough. "Latest" stays.
+
 ## Measured
 
 - Desktop home: 11,444px before, 11,587px now. The quick list fell by about two-thirds, but the
   slower 10′ and 20′ sections took that space back, which is the point of the pace.
-- Phone home: 20,260px before, 17,406px now.
+- Phone home: 20,260px before, 17,406px with the first moves, 16,972px with sources first.
 - To make the desktop page shorter as well, put 20′ in two columns from the fourth story on.
 
 ## The typeface trial: Newsreader or Piazzolla
