@@ -316,3 +316,13 @@ test("every page states the licence, and About names who makes Fathom with no pl
   const feed = await readFile(join(DIST, "feed.xml"), "utf8");
   assert.match(feed, /<rights>[^<]*CC BY-SA 4\.0/);
 });
+
+test("items behind “Show all” keep their layout when shown (no display value forced on them)", async () => {
+  const dir = join(DIST, "_astro");
+  const sheets = (await readdir(dir)).filter((f) => f.endsWith(".css"));
+  assert.ok(sheets.length > 0);
+  for (const f of sheets) {
+    const css = await readFile(join(dir, f), "utf8");
+    assert.doesNotMatch(css, /\.extra\s*\{\s*display:\s*(block|flex|grid)/, f);
+  }
+});

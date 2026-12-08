@@ -1196,20 +1196,18 @@ input:focus-visible + .chip > span {
   align-items: center;
   color: var(--ink);
 }
-/* On phones the river shows its first items and a button for the rest. */
-.wire .extra {
-  display: none;
-}
-.wire:has(.more-input:checked) .extra,
-.wire:has(.chip-input:not([value="all"]):checked) .extra {
-  display: block;
+/* The home page's river shows its first items and a button for the rest. The rest are hidden only
+   while the list is closed, never switched back on with a display value of our own: that would undo
+   the grid each item lays itself out with (the bug where "Show all" stacked every column). */
+@media screen {
+  .wire:not(.wire-all):not(:has(.more-input:checked)):not(:has(.chip-input:not([value="all"]):checked))
+    .extra {
+    display: none;
+  }
 }
 .wire:has(.more-input:checked) .more-toggle,
 .wire:has(.chip-input:not([value="all"]):checked) .more-toggle {
   display: none;
-}
-.wire-all .extra {
-  display: block;
 }
 .wire-all .more-toggle {
   display: none;
@@ -3047,9 +3045,6 @@ mark {
   .chips,
   .more-toggle {
     display: none;
-  }
-  .wire .extra {
-    display: block;
   }
 }
 
