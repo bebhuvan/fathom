@@ -7,6 +7,7 @@
 import Page from "../../layouts/Page.astro";
 import Cited from "../../components/Cited.astro";
 import Mark from "../../components/Mark.astro";
+import PullQuote from "../../components/PullQuote.astro";
 import StatusIcon from "../../components/StatusIcon.astro";
 import StoryChart from "../../components/StoryChart.astro";
 import { getCollection } from "../../data/load.ts";
@@ -156,26 +157,10 @@ const pullAfter = pull ? Math.max(0, Math.min(paras.length - 1, firstCiting(pull
               <Cited text={p} sources={s.sources} />
             </p>
           </div>
-          {pull && i === pullAfter && (
-            <figure class="mg pull">
-              <div class="pull-mark" aria-hidden="true">
-                “
-              </div>
-              <div>
-                <blockquote>{pull.quote}</blockquote>
-                <figcaption class="tag">
-                  <b>{pull.source_name}</b> · <Mark kind={pull.provenance_kind} />{" "}
-                  {sourceKinds[pull.provenance_kind].singular} · checked word for word ·{" "}
-                  <a href={pull.url}>read it there</a>{" "}
-                  <a class="plain" href={`#src-${pull.idx}`} aria-label={`source ${pull.idx}`}>
-                    [{pull.idx}]
-                  </a>
-                </figcaption>
-              </div>
-            </figure>
-          )}
+          {pull && i === pullAfter && <PullQuote quote={pull} />}
         </>
       ))}
+      {pull && paras.length === 0 && <PullQuote quote={pull} />}
       {loose.length > 0 && (
         <div class="mg story-loose">
           <p class="label">In their words</p>

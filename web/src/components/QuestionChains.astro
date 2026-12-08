@@ -11,10 +11,8 @@ import { questionWords, subjectName, subjectTone } from "./vocabulary.ts";
 interface Props {
   chains: Chain[];
   alone: Question[];
-  today: string;
 }
-const { chains, alone, today } = Astro.props;
-const isNew = (lastCrossed: string) => lastCrossed.slice(0, 10) === today;
+const { chains, alone } = Astro.props;
 const verb = (v: string) => v.charAt(0).toLowerCase() + v.slice(1);
 ---
 
@@ -25,19 +23,18 @@ const verb = (v: string) => v.charAt(0).toLowerCase() + v.slice(1);
         {chain.stations.map((dot, i) => {
           const q = dot.question;
           const link = chain.links[i];
+          const fresh = link !== undefined && chain.fresh.has(link);
           return (
             <li class={`stop ${subjectTone(q.subject ?? "VA")}${link ? " stop-on" : ""}`}>
               <span class="stop-dot" aria-hidden="true" />
-              {link && (
-                <span class={`stop-line${isNew(link.lastCrossed) ? " stop-new" : ""}`} aria-hidden="true" />
-              )}
+              {link && <span class={`stop-line${fresh ? " stop-new" : ""}`} aria-hidden="true" />}
               <a class="stop-q" href={`/questions/${q.thread.slug}/`}>
                 {q.thread.question}
               </a>
               <span class="stop-subject">{subjectName(q.subject)}</span>
               {link && (
-                <span class={`stop-verb${isNew(link.lastCrossed) ? " stop-new" : ""}`}>
-                  {isNew(link.lastCrossed) && <>{questionWords.newLink} · </>}
+                <span class={`stop-verb${fresh ? " stop-new" : ""}`}>
+                  {fresh && <>{questionWords.newLink} · </>}
                   {verb(link.verb)}
                   <span class="sr-only">, with the next question</span>
                 </span>

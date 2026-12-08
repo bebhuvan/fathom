@@ -8,6 +8,9 @@ import { join, relative } from "node:path";
 
 const DIST = new URL("../../dist/", import.meta.url).pathname;
 const JS_BUDGET_BYTES = 50 * 1024;
+// Two Newsreader files (roman and italic, with optical sizing) and Instrument Sans: about 310 KB,
+// fetched once and then cached for a year and kept by the service worker (DECISIONS.md #45).
+const FONT_BUDGET_BYTES = 320 * 1024;
 
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = [];
@@ -325,4 +328,15 @@ test("items behind “Show all” keep their layout when shown (no display value
     const css = await readFile(join(dir, f), "utf8");
     assert.doesNotMatch(css, /\.extra\s*\{\s*display:\s*(block|flex|grid)/, f);
   }
+});
+
+test("the fonts stay within their budget", async () => {
+  const fonts = files.filter((f) => f.endsWith(".woff2"));
+  assert.ok(fonts.length > 0);
+  let total = 0;
+  for (const f of fonts) total += (await stat(f)).size;
+  assert.ok(
+    total <= FONT_BUDGET_BYTES,
+    `fonts are ${total} bytes, over the ${FONT_BUDGET_BYTES}-byte budget`,
+  );
 });

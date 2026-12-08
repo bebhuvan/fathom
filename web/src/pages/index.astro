@@ -16,7 +16,7 @@ import PaperLine from "../components/PaperLine.astro";
 import QuestionChains from "../components/QuestionChains.astro";
 import { getCollection } from "../data/load.ts";
 import { issuePage, website } from "../data/structured.ts";
-import { indiaDay, indiaTime, mostCarried, newestFirst, singleSource } from "../data/whatsnew.ts";
+import { indiaTime, mostCarried, newestFirst, singleSource } from "../data/whatsnew.ts";
 import { connectionsMap, questionChains } from "../data/map.ts";
 import {
   count,
@@ -38,8 +38,7 @@ const today = collection.latest;
 const log = today.log ?? [];
 const held = today.stories.filter((s) => s.sounding.tripwire.status === "HOLDING").length;
 const map = connectionsMap(collection);
-const todayDay = indiaDay(today.date);
-const { chains, alone } = questionChains(map, todayDay);
+const { chains, alone } = questionChains(map, today.date);
 const PAPERS_FULL = 3;
 const PAPER_LINES = 3;
 const SHOWN = 8;
@@ -210,7 +209,7 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
         <span />
       )}
       <div class="speed-main">
-        <QuestionChains chains={chains} alone={alone} today={todayDay} />
+        <QuestionChains chains={chains} alone={alone} />
         <p class="link-row">
           <a href="/questions/">All {collection.questions.length} questions</a> ·{" "}
           <a href="/connections/">every connection, with its evidence</a>

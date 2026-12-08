@@ -7,7 +7,7 @@
 //   from the cache when present.
 // - Everything else: network first, saved copy only when offline.
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-const VERSION = "v6";
+const VERSION = "v7";
 const PAGES = `fathom-pages-${VERSION}`;
 const ASSETS = `fathom-assets-${VERSION}`;
 const MAX_PAGES = 40;
@@ -36,7 +36,9 @@ sw.addEventListener("install", (event) => {
             if (m[1]) cssUrls.add(m[1]);
           }
         }
-        await cache.put(url, stamp(response));
+        // Fonts are served cache-first from ASSETS (see the fetch handler), so they are saved there.
+        if (url.startsWith("/fonts/")) await assetCache.put(url, response);
+        else await cache.put(url, stamp(response));
       }
       for (const cssUrl of cssUrls) {
         const cssResp = await fetch(cssUrl, { cache: "no-cache" });

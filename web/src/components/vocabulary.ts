@@ -233,10 +233,12 @@ export const coverWords = {
 /** Above What's new on the home page: what many outlets carried, and what only one had. */
 export const carriedWords = {
   most: "Most carried",
-  mostNote: "What many of the outlets we read picked up",
+  mostNote: "How many of the sources we read carried each one",
   one: "Only one source had it",
-  oneNote: "Single reports worth knowing about",
-  others: (n: number) => (n === 1 ? "and 1 more" : `and ${n} more`),
+  oneNote: "Reported by just one of the sources we read, newest first",
+  others: "and others",
+  /** The pipeline stops adding sources to an item at 12, so 12 means "12 or more". */
+  carriedCount: (n: number) => (n >= 12 ? "12+" : String(n)),
 } as const;
 
 /** Questions we follow on the home page. */

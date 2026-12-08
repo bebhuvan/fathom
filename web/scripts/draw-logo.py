@@ -27,7 +27,7 @@ FONTS = WEB / "public" / "fonts"
 ART = WEB / "scripts" / "art"
 
 # The site's tokens (src/styles/site.css): light paper and ink, the dark ink, coral in both modes.
-PAPER, INK, MUTE, LINE = "#ffffff", "#17181c", "#6b6d75", "#ebebee"
+PAPER, INK, MUTE, LINE = "#ffffff", "#17181c", "#6e7079", "#ebebee"
 INK_D, PAPER_D = "#ececef", "#0f1013"
 CORAL, CORAL_D = "#eb4f3b", "#ff6b57"
 

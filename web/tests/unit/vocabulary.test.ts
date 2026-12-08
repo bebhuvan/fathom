@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   formatDay,
   afterWrongIf,
+  carriedWords,
   citedIn,
   closingLine,
   roman,
@@ -83,4 +84,10 @@ test("the closing line names the issue and its day", () => {
 test("which sources a paragraph cites, in order, once each", () => {
   assert.deepEqual(citedIn("Prices rose [2] and then fell [1][2]."), [2, 1]);
   assert.deepEqual(citedIn("No marks here."), []);
+});
+
+test("a carried count of 12 says 12 or more, because the pipeline stops counting there", () => {
+  assert.equal(carriedWords.carriedCount(2), "2");
+  assert.equal(carriedWords.carriedCount(11), "11");
+  assert.equal(carriedWords.carriedCount(12), "12+");
 });

@@ -24,7 +24,7 @@ const { most, one } = Astro.props;
           {most.map((x) => (
             <li class={`carried-item carried-n ${subjectTone(x.catalogue_class)}`}>
               <span class="carried-count">
-                {x.source_count}
+                {carriedWords.carriedCount(x.source_count)}
                 <span class="sr-only"> sources</span>
               </span>
               <div>
@@ -33,8 +33,7 @@ const { most, one } = Astro.props;
                 </a>
                 <p class="tag">
                   <i class="ring" aria-hidden="true" />
-                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}{" "}
-                  {carriedWords.others(x.source_count - 1)}
+                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name} {carriedWords.others}
                 </p>
               </div>
             </li>

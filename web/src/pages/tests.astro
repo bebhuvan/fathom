@@ -75,6 +75,7 @@ const tripped = n("TRIPPED");
         <article class={`trow ${subjectTone(s.catalogue_class)} ${stateTone(tw.status)}`}>
           <div>
             <p class="meta">
+              <i class="ring" aria-hidden="true" />
               {subjectName(s.catalogue_class)} · {s.accession_id} · {issueName(story.edition.number)}
             </p>
             <p class="trow-h">We are wrong if {afterWrongIf(tw.condition)}.</p>

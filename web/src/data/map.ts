@@ -167,17 +167,30 @@ export interface Chain {
   links: RingLine[];
   /** Connections between questions of this chain that are not next to each other in it. */
   others: RingLine[];
-  /** True when one of its connections was made on `today`. */
+  /** The connections (in links or others) made on the edition's day. */
+  fresh: Set<RingLine>;
+  /** True when one of its connections was made on the edition's day. */
   isNew: boolean;
 }
 
+/** The day (UTC) an edition was made: the pipeline dates connections in UTC, so "new" compares UTC days. */
+export function editionDay(generatedAt: string): string {
+  return new Date(generatedAt).toISOString().slice(0, 10);
+}
+
 /**
- * The questions as chains, for reading in rows: each group of connected questions becomes one or
- * more runs, walked from an end where there is one and along the newest connection first. Chains
- * with a connection made today come first, then by their newest connection. Questions with no
- * connection are returned apart, in the collection's order. `today` is a day, YYYY-MM-DD.
+ * The questions we follow as chains: each connected group walked from an end, along the newest
+ * connection first, so each run reads question, link, question. A group that branches gives more
+ * than one run; its runs stay together, and the connections no run can draw are listed with the
+ * first. Groups with a connection made on the edition's day come first, then by newest connection.
+ * `generatedAt` is the edition's timestamp (or a YYYY-MM-DD day).
  */
-export function questionChains(map: ConnectionsMap, today: string): { chains: Chain[]; alone: Question[] } {
+export function questionChains(
+  map: ConnectionsMap,
+  generatedAt: string,
+): { chains: Chain[]; alone: Question[] } {
+  const today = editionDay(generatedAt);
+  const isFresh = (l: RingLine) => l.lastCrossed.slice(0, 10) === today;
   const slug = (d: RingDot) => d.question.thread.slug;
   const edges = new Map<string, RingLine[]>();
   for (const line of map.lines) {
@@ -186,7 +199,7 @@ export function questionChains(map: ConnectionsMap, today: string): { chains: Ch
   const other = (line: RingLine, from: string) => (slug(line.a) === from ? line.b : line.a);
   const newest = (xs: RingLine[]) => xs.slice().sort((x, y) => y.lastCrossed.localeCompare(x.lastCrossed));
   const seen = new Set<string>();
-  const chains: Chain[] = [];
+  const groups: { runs: Chain[]; isNew: boolean; last: string }[] = [];
 
   for (const dot of map.dots) {
     if (seen.has(slug(dot)) || !edges.has(slug(dot))) continue;
@@ -205,7 +218,7 @@ export function questionChains(map: ConnectionsMap, today: string): { chains: Ch
         }
       }
     }
-    const groupLines = new Set(group.flatMap((d) => edges.get(slug(d)) ?? []));
+    const groupLines = [...new Set(group.flatMap((d) => edges.get(slug(d)) ?? []))];
     const used = new Set<RingLine>();
     const runs: Chain[] = [];
     while (group.some((d) => !seen.has(slug(d)))) {
@@ -226,23 +239,24 @@ export function questionChains(map: ConnectionsMap, today: string): { chains: Ch
         links.push(step);
         used.add(step);
       }
-      runs.push({
-        stations,
-        links,
-        others: [],
-        isNew: links.some((l) => l.lastCrossed.slice(0, 10) === today),
-      });
+      runs.push({ stations, links, others: [], fresh: new Set(links.filter(isFresh)), isNew: false });
     }
-    const others = [...groupLines].filter((l) => !used.has(l));
+    const others = groupLines.filter((l) => !used.has(l));
     if (runs[0] !== undefined) {
       runs[0].others = others;
-      runs[0].isNew ||= others.some((l) => l.lastCrossed.slice(0, 10) === today);
+      for (const l of others.filter(isFresh)) runs[0].fresh.add(l);
     }
-    chains.push(...runs.filter((r) => r.links.length > 0 || r.others.length > 0));
+    const kept = runs.filter((r) => r.links.length > 0 || r.others.length > 0);
+    for (const r of kept) r.isNew = r.fresh.size > 0;
+    groups.push({
+      runs: kept,
+      isNew: groupLines.some(isFresh),
+      last: newest(groupLines)[0]?.lastCrossed ?? "",
+    });
   }
 
-  const last = (c: Chain) => newest([...c.links, ...c.others])[0]?.lastCrossed ?? "";
-  chains.sort((x, y) => Number(y.isNew) - Number(x.isNew) || last(y).localeCompare(last(x)));
+  groups.sort((x, y) => Number(y.isNew) - Number(x.isNew) || y.last.localeCompare(x.last));
+  const chains = groups.flatMap((g) => g.runs);
   const linked = new Set(map.lines.flatMap((l) => [slug(l.a), slug(l.b)]));
   const alone = map.dots.filter((d) => !linked.has(slug(d))).map((d) => d.question);
   return { chains, alone };
