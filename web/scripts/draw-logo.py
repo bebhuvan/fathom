@@ -195,8 +195,8 @@ def main() -> None:
         "icons/icon-maskable-512.svg": icon(512, False, 0.72),
         "icons/apple-touch-icon.svg": icon(180, False, 0.9),
         "og.svg": card(n, "Today’s issue", tagline[1], motto[1], url[1]),
-        "og-story.svg": card(n, "A story", "In their words, with the test that would prove it wrong", motto[1], url[1]),
-        "og-question.svg": card(n, "A question we follow", "Every entry, what changed, and why", motto[1], url[1]),
+        "og-story.svg": card(n, "A story", "One claim, and what would prove it wrong", motto[1], url[1]),
+        "og-question.svg": card(n, "A question we follow", "Followed for months, as the evidence comes in", motto[1], url[1]),
         "og-page.svg": card(n, n, tagline[1], motto[1], url[1]),
     }
     for path, text in art.items():

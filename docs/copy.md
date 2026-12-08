@@ -52,6 +52,8 @@ change the word in `vocabulary.ts` (or the page named) and run `pnpm verify` in 
 | Footer, how it was made | How it was made: 1,234 sources checked · 456 items kept · 12 quotes checked word for word · 5 stories, each drafted by one AI model and checked by another. Writers are always named and linked, and quotes stay short so they never replace the original. | Made from 1,234 sources. Each of our 5 stories was drafted by one AI model and checked by another, and its quotes were matched word for word. Writers are always named and linked, and quotes are kept short. | A sentence, not a ledger |
 | Footer nav (aria)       | More                                                    | Site                                    |                                       |
 | Feed subtitle, app      | (the tagline)                                           | India and the world, read at the source |                                       |
+| Story social card       | In their words, with the test that would prove it wrong | One claim, and what would prove it wrong | Also the card's alt text             |
+| Question social card    | Every entry, what changed, and why                      | Followed for months, as the evidence comes in | No list of three                 |
 
 ## Home page
 
