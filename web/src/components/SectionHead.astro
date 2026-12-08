@@ -1,19 +1,32 @@
 ---
-// A section's head: the rule for its speed (heavy for all the way down, light for what's new), the
-// title and a small note. Use `level={1}` when it is the page's own title.
+// A section's opener: the rule for its speed (heavy for all the way down, light for what's new), the
+// time it takes, the title in the weight of that speed, a sentence on what it holds and its count.
+// Use `level={1}` when it is the page's own title.
 interface Props {
   title: string;
   speed?: "fast" | "slow" | "deep";
   size?: "xl" | "l" | "m" | "s" | "xs";
   note?: string;
+  /** The time the section takes, said above the title ("Twenty minutes"). */
+  pace?: string;
+  /** One sentence on what the section holds. */
+  intro?: string;
   level?: 1 | 2;
   id?: string;
 }
-const { title, speed = "deep", size = "l", note, level = 2, id } = Astro.props;
+const { title, speed = "deep", size = "l", note, pace, intro, level = 2, id } = Astro.props;
 const Tag = level === 1 ? "h1" : "h2";
 ---
 
-<div class={`sh sh-${speed} sh-${size}`}>
-  <Tag id={id}>{title}</Tag>
-  {note && <p class="meta">{note}</p>}
+<div class={`sh sh-${speed} sh-${size}${pace || intro ? " sh-open" : ""}`}>
+  <div class="sh-title">
+    {pace && <p class="sh-pace">{pace}</p>}
+    <Tag id={id}>{title}</Tag>
+  </div>
+  {(intro || note) && (
+    <div class="sh-side">
+      {intro && <p class="sh-intro">{intro}</p>}
+      {note && <p class="meta">{note}</p>}
+    </div>
+  )}
 </div>

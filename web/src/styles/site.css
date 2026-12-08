@@ -68,6 +68,16 @@
   --sans: "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* One type scale. Everything set in type takes one of these sizes. */
+  --fs-meta: 13px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-lead: 19px;
+  --fs-h4: 21px;
+  --fs-h3: 26px;
+  --fs-h2: clamp(44px, 5.6vw, 84px);
+  --fs-cover: clamp(52px, 8.2vw, 136px);
+
   --pad: clamp(16px, 3.4vw, 56px);
   --max: 1440px;
 }
@@ -239,22 +249,21 @@ h3 {
   color: #d7caff;
 }
 
-/* Small capitals labels, in mono. */
+/* Labels are words, not signage: the reading face, sentence case, a little weight. Mono is kept for
+   data only (references, times, counts in tables). */
 .label {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--mute);
+  color: var(--ink2);
 }
 .meta {
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  line-height: 1.55;
   color: var(--mute);
+  font-variant-numeric: tabular-nums;
 }
 .bleed .label,
 .bleed .meta,
@@ -442,9 +451,7 @@ main:has(> .wrap > .qband:last-child) + .site-foot {
 .bleed .sh-deep {
   border-top-color: #ffffff;
 }
-.sh-xl :is(h1, h2) {
-  font-size: 36px;
-}
+.sh-xl :is(h1, h2),
 .sh-l :is(h1, h2) {
   font-size: 36px;
 }
@@ -456,6 +463,40 @@ main:has(> .wrap > .qband:last-child) + .site-foot {
 }
 .sh-xs :is(h1, h2) {
   font-size: 24px;
+}
+/* A home section's opener: the time it takes, the title as large as the page allows, and beside it a
+   sentence on what the section holds. The rule above and the title's weight say how deep it goes. */
+.sh-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 56px;
+  align-items: end;
+  padding-top: 18px;
+  margin-bottom: 48px;
+}
+.sh-pace {
+  margin-bottom: 12px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mute);
+}
+.sh.sh-open :is(h1, h2) {
+  font-size: var(--fs-h2);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.sh-intro {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--ink2);
+  max-width: 42ch;
+}
+.sh-side .meta {
+  margin-top: 10px;
+}
+.bleed .sh-pace,
+.bleed .sh-intro {
+  color: #c9ccd6;
 }
 
 /* A page's own title: the ramp, a big h1 and an introduction. */
@@ -543,97 +584,196 @@ input:focus-visible + .chip > span {
   height: 1px;
 }
 
-/* ---------- the three speeds ---------- */
+/* ---------- the three speeds: the issue's contents ---------- */
 
 .speeds {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-  margin: 18px 0 30px;
-  position: relative;
-}
-.speeds::before {
-  content: "";
-  position: absolute;
-  left: 11px;
-  top: 14px;
-  bottom: 14px;
-  width: 1px;
-  background: var(--rule);
+  margin: 0 0 8px;
 }
 .stop {
-  position: relative;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 0 12px;
-  align-items: start;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
   min-height: 44px;
   text-decoration: none;
 }
-.stop-dot {
-  display: block;
-  border-radius: 50%;
-  justify-self: center;
-  box-shadow: 0 0 0 5px #ffffff;
+.stop-n {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
 }
-.stop-fast .stop-dot {
-  width: 10px;
-  height: 10px;
-  margin-top: 7px;
-  background: var(--pale);
-}
-.stop-slow .stop-dot {
-  width: 16px;
-  height: 16px;
-  margin-top: 4px;
-  background: var(--slow);
-}
-.stop-deep .stop-dot {
-  width: 24px;
-  height: 24px;
-  background: var(--ink);
-}
-.stop-pace {
-  display: block;
+.stop-n small {
+  margin-left: 3px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--mute);
 }
 .stop-title {
   display: block;
-  margin-top: 2px;
   font-family: var(--display);
-  font-size: 20px;
+  font-size: var(--fs-h4);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-.stop-title span {
-  font-weight: 300;
-  color: var(--faint);
-}
-.stop-fast .stop-title {
-  font-weight: 300;
-}
-.stop-slow .stop-title {
-  font-weight: 400;
-}
-.stop-deep .stop-title {
-  font-weight: 600;
-}
 .stop-what {
-  display: none;
+  display: block;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--ink2);
 }
+.stop-fast :is(.stop-n, .stop-title) {
+  font-weight: 300;
+}
+.stop-slow :is(.stop-n, .stop-title) {
+  font-weight: 400;
+}
+.stop-deep :is(.stop-n, .stop-title) {
+  font-weight: 600;
+}
 .stop:hover .stop-title {
   color: var(--accent);
+}
+
+/* ---------- the cover: the lead story across the full width in its tint ---------- */
+
+.cover {
+  background: var(--c);
+  box-shadow: 0 0 0 100vmax var(--c);
+  clip-path: inset(0 -100vmax);
+  padding: 22px 0 48px;
+  margin-bottom: 0;
+  --hair: color-mix(in srgb, var(--ci) 32%, transparent);
+}
+.cover-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+  font-size: var(--fs-small);
+}
+.cover-issue b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  margin-right: 10px;
+}
+.cover-issue span {
+  color: var(--ink2);
+}
+.cover-kicker {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ci) 72%, #000000);
+}
+.ref {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  margin-left: 6px;
+}
+.cover-h {
+  margin-top: 36px;
+  font-size: var(--fs-cover);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  max-width: 13ch;
+}
+.cover-h a {
+  text-decoration: none;
+}
+.cover-h a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px 72px;
+  margin-top: 40px;
+}
+.cover-claim {
+  font-size: var(--fs-h4);
+  line-height: 1.45;
+  max-width: 36ch;
+}
+.cover .wrong-if {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  max-width: 52ch;
+}
+.cover-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.quote.cover-quote p {
+  font-size: clamp(23px, 2.3vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* On a tint, the wash is drawn in white, so the quote reads as marked without a second colour fighting
+   the subject's; the mark and the kind in the citation still say what kind of source it is. */
+.cover .wash {
+  --w: rgba(255, 255, 255, 0.78);
+}
+.quote.cover-quote cite {
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+.cite-kind {
+  color: var(--ink2);
+}
+.cite-kind::before {
+  content: " · ";
 }
 
 /* ---------- home ---------- */
 
 /* One section under another, each given room. */
 .fast,
-.slow {
+.slow,
+.deep {
+  margin-top: 112px;
+}
+.fast {
   margin-top: 88px;
+}
+
+/* Their words, wherever they are quoted: italic, the opening mark hung outside the line so the
+   words, not the punctuation, align with the text above. */
+.quote p {
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.42;
+  text-indent: -0.42em;
+}
+.quote cite {
+  display: block;
+  margin-top: 12px;
+  font-style: normal;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--ink2);
 }
 
 /* Story card: a folder. The tab carries the subject and reference in the subject's tint; the sheet
@@ -642,11 +782,7 @@ input:focus-visible + .chip > span {
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 56px 40px;
-  margin-top: 64px;
-}
-.cards-all {
-  margin-top: 0;
+  gap: 64px 44px;
 }
 .card {
   min-width: 0;
@@ -658,20 +794,18 @@ input:focus-visible + .chip > span {
   justify-self: start;
   display: flex;
   align-items: baseline;
-  gap: 16px;
+  gap: 12px;
   background: var(--c);
   border-radius: 7px 7px 0 0;
-  padding: 8px 14px 6px;
-  font-family: var(--mono);
-  font-size: 11px;
+  padding: 7px 14px 5px;
+  font-size: var(--fs-meta);
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .card-ref {
+  font-family: var(--mono);
   font-weight: 500;
-  letter-spacing: 0.02em;
 }
 .card-head {
   padding-top: 20px;
@@ -689,7 +823,8 @@ input:focus-visible + .chip > span {
   display: contents;
 }
 .card-h {
-  font-size: 26px;
+  font-size: var(--fs-h3);
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
@@ -702,7 +837,6 @@ input:focus-visible + .chip > span {
   text-decoration-thickness: 2px;
 }
 .card-body {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -713,19 +847,6 @@ input:focus-visible + .chip > span {
   line-height: 1.6;
   color: var(--ink2);
   max-width: 60ch;
-}
-.quote p {
-  font-style: italic;
-  font-size: 18px;
-  line-height: 1.42;
-}
-.quote cite {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-style: normal;
-  font-size: 11px;
-  color: var(--mute);
 }
 .card-foot {
   display: flex;
@@ -740,22 +861,19 @@ input:focus-visible + .chip > span {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 16px;
-  font-size: 13px;
+  font-size: var(--fs-meta);
   line-height: 1.45;
   color: var(--ink2);
 }
 .card-sources-h {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-weight: 600;
+  color: var(--ink);
 }
 .wrong-if {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--ink2);
 }
@@ -764,45 +882,15 @@ input:focus-visible + .chip > span {
   font-weight: 600;
 }
 .state-word {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
+  font-weight: 600;
   color: var(--s);
   white-space: nowrap;
-  text-transform: uppercase;
 }
 .icon {
   flex: none;
   margin-top: 2px;
   color: var(--s);
-}
-
-/* The lead: the same folder, its headline set large on the subject's tint. */
-.card-lead .card-head {
-  border-top: 0;
-  background: var(--c);
-  padding: 28px 22px 32px;
-}
-.card-lead .card-h {
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  max-width: 16ch;
-}
-.card-lead .card-claim {
-  margin-top: 20px;
-  font-size: 17px;
-  color: var(--ink);
-}
-.card-lead .card-body {
-  padding: 30px 22px 0;
-  gap: 32px;
-}
-.card-lead .quote p {
-  font-size: 24px;
-  line-height: 1.32;
-}
-.card-lead .card-foot {
-  margin: 30px 22px 0;
 }
 
 /* Charts from a story's own numbers. */
@@ -830,7 +918,7 @@ input:focus-visible + .chip > span {
 .chart-cap {
   margin-top: 10px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--mute);
 }
@@ -873,7 +961,7 @@ input:focus-visible + .chip > span {
   justify-content: space-between;
   margin-top: 6px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--faint);
 }
 
@@ -907,89 +995,62 @@ input:focus-visible + .chip > span {
   fill: var(--ink);
 }
 .pulse figcaption {
-  margin-top: 2px;
-  font-family: var(--mono);
-  font-size: 11px;
+  margin-top: 6px;
+  font-size: var(--fs-meta);
   color: var(--mute);
 }
 .river {
-  margin-left: 6px;
-  border-left: 1px solid var(--rule);
+  margin: 0;
+}
+.day + .day {
+  margin-top: 44px;
 }
 .day-h {
-  position: relative;
-  padding: 14px 0 12px 22px;
-  font-family: var(--display);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--sans);
   font-weight: 600;
-  font-size: 17px;
+  font-size: var(--fs-small);
   letter-spacing: 0;
   line-height: 1.3;
 }
-.day:first-child .day-h {
-  padding-top: 0;
-}
-.day-h::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 19px;
-  width: 9px;
-  height: 9px;
-  background: var(--ink);
-}
-.day:first-child .day-h::before {
-  top: 5px;
-}
 .day-h span {
-  margin-left: 0.45em;
-  font-family: var(--mono);
   font-weight: 400;
-  font-size: 11px;
   color: var(--mute);
-  text-transform: uppercase;
 }
 .item {
-  position: relative;
-  padding: 0 0 26px 24px;
-}
-.item::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ci);
-  box-shadow: 0 0 0 3px #ffffff;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
 }
 .item-meta {
   margin-bottom: 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
 }
 .item-meta b {
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ci);
 }
 .item-meta strong {
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ink);
 }
 .item-h {
   display: block;
   font-family: var(--display);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
   text-decoration: none;
 }
 .item-h:hover {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 .item-src {
   margin-top: 7px;
@@ -1051,24 +1112,21 @@ input:focus-visible + .chip > span {
 .item-bridge a:hover {
   text-decoration-color: var(--ink);
 }
+/* The latest item leads the river, across its columns and larger. */
 .item-latest {
-  padding: 16px 16px 18px 24px;
-  margin-bottom: 26px;
-  background: color-mix(in srgb, var(--c) 18%, #ffffff);
-}
-.item-latest::before {
-  top: 21px;
+  padding: 22px 0 26px;
 }
 .item-latest .item-h {
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1.2;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 26ch;
 }
 .more-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 8px 0 0 28px;
+  margin: 12px 0 0;
   min-height: 44px;
   font-size: 15px;
   font-weight: 600;
@@ -1085,7 +1143,7 @@ input:focus-visible + .chip > span {
 }
 .wire-end {
   display: none;
-  margin: 6px 0 0 28px;
+  margin: 0;
 }
 .wire-end a {
   display: inline-flex;
@@ -1153,19 +1211,20 @@ input:focus-visible + .chip > span {
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
-  background: color-mix(in srgb, var(--c) 30%, #ffffff);
-  border-top: 3px solid var(--c);
-  padding: 18px 22px 20px;
+  background: color-mix(in srgb, var(--c) 34%, #ffffff);
+  padding: 20px 24px 22px;
 }
 .read-top {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--fs-meta);
+  font-weight: 600;
   color: color-mix(in srgb, var(--ci) 72%, #000000);
+}
+.read-top span + span {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 .read-line {
   flex: 1;
@@ -1175,7 +1234,7 @@ input:focus-visible + .chip > span {
 .read-line p {
   font-style: italic;
   font-size: 20px;
-  line-height: 1.38;
+  line-height: 1.4;
   letter-spacing: -0.005em;
 }
 .read-line::before {
@@ -1197,8 +1256,8 @@ input:focus-visible + .chip > span {
 .read-title {
   display: block;
   font-family: var(--display);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1225,16 +1284,27 @@ input:focus-visible + .chip > span {
 
 /* Research nobody covered. */
 .sub-h {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 12px;
-  margin: 60px 0 18px;
+  gap: 8px 24px;
+  margin: 96px 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
 }
 .sub-h h3 {
-  font-size: 26px;
-  letter-spacing: -0.015em;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.sub-h p {
+  grid-column: 1;
+  font-size: var(--fs-body);
+  color: var(--ink2);
+}
+.sub-h a {
+  grid-column: 2;
+  grid-row: 1;
 }
 .sub-h a {
   display: inline-flex;
@@ -1259,11 +1329,9 @@ input:focus-visible + .chip > span {
   justify-content: space-between;
   gap: 4px 12px;
   padding: 12px 0 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--mute);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink2);
 }
 .pcard-body {
   padding: 14px 0 0;
@@ -1272,9 +1340,10 @@ input:focus-visible + .chip > span {
   flex: 1;
 }
 .pcard-h {
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .pcard-h a {
   text-decoration: none;
@@ -1291,8 +1360,6 @@ input:focus-visible + .chip > span {
 }
 .found .label {
   color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 0.08em;
 }
 .why {
   margin-top: 14px;
@@ -1377,7 +1444,7 @@ input:focus-visible + .chip > span {
 }
 .pline .meta {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 
 /* Questions we follow: the dark band with the ring. */
@@ -1443,11 +1510,9 @@ input:focus-visible + .chip > span {
   line-height: 1.5;
 }
 .tag {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   padding: 2px 6px;
   vertical-align: 1px;
-  text-transform: uppercase;
 }
 .qcard .tag {
   color: var(--ink);
@@ -1564,10 +1629,7 @@ input:focus-visible + .chip > span {
   justify-content: space-between;
   align-items: baseline;
   gap: 6px 20px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--fs-meta);
   color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .hero-ref {
@@ -1667,10 +1729,8 @@ input:focus-visible + .chip > span {
   color: var(--ink);
 }
 .checked {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--ok);
-  text-transform: uppercase;
 }
 .story-sec {
   margin-top: 52px;
@@ -1724,10 +1784,8 @@ input:focus-visible + .chip > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--s);
-  text-transform: uppercase;
 }
 .testbox-h {
   font-family: var(--display);
@@ -1745,11 +1803,9 @@ input:focus-visible + .chip > span {
   line-height: 1.45;
 }
 .testbox dt {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--mute);
   padding-top: 3px;
-  text-transform: uppercase;
 }
 .bg-card {
   border-top: 1px solid var(--rule);
@@ -1852,10 +1908,7 @@ input:focus-visible + .chip > span {
 }
 .next-meta {
   display: block;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--fs-meta);
   color: color-mix(in srgb, var(--ci) 72%, #000000);
 }
 .next-h {
@@ -1890,7 +1943,7 @@ input:focus-visible + .chip > span {
 }
 .topic-band p.meta {
   margin-top: 0;
-  font-size: 11px;
+  font-size: var(--fs-meta);
   line-height: 1.6;
 }
 .topic-band h2 {
@@ -1928,7 +1981,7 @@ input:focus-visible + .chip > span {
 }
 .qrow .meta {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 .dark-box {
   background: var(--dark);
@@ -2020,7 +2073,7 @@ input:focus-visible + .chip > span {
 }
 .entry > .meta {
   margin-top: 0;
-  font-size: 11px;
+  font-size: var(--fs-meta);
   line-height: 1.6;
   color: var(--mute);
 }
@@ -2154,11 +2207,10 @@ input:focus-visible + .chip > span {
 .lv-table th {
   text-align: left;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   font-weight: 400;
   color: var(--mute);
   padding-bottom: 6px;
-  text-transform: uppercase;
 }
 .lv-table td {
   font-variant-numeric: tabular-nums;
@@ -2172,7 +2224,7 @@ input:focus-visible + .chip > span {
 }
 .lv-table small {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   font-weight: 400;
   color: var(--mute);
 }
@@ -2191,7 +2243,7 @@ input:focus-visible + .chip > span {
 }
 .lately .meta {
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 .lately p {
   margin-top: 4px;
@@ -2235,10 +2287,8 @@ input:focus-visible + .chip > span {
   text-decoration: underline;
 }
 .edge-verb {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   color: var(--mute);
-  text-transform: uppercase;
 }
 .edge p {
   margin-top: 12px;
@@ -2289,7 +2339,7 @@ input:focus-visible + .chip > span {
 .trow .meta {
   color: var(--ci);
   margin-bottom: 8px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 .trow p {
   margin-top: 10px;
@@ -2391,7 +2441,7 @@ input:focus-visible + .chip > span {
 }
 .issue .meta {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
   line-height: 1.7;
 }
 .heads li {
@@ -2461,7 +2511,7 @@ input:focus-visible + .chip > span {
 }
 .results .meta {
   margin-bottom: 6px;
-  font-size: 11px;
+  font-size: var(--fs-meta);
 }
 .results .meta b {
   font-weight: 400;
@@ -2651,30 +2701,30 @@ mark {
   }
   .speeds {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 40px;
-    margin: 24px 0 44px;
+    gap: 0 44px;
+    margin-bottom: 0;
   }
-  .speeds::before {
-    left: 0;
-    right: 0;
-    top: 11px;
-    bottom: auto;
-    width: auto;
-    height: 1px;
+  .stop {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 0 28px;
   }
-  .stop-title {
-    font-size: 22px;
+  .stop-n {
+    font-size: 72px;
+    margin-bottom: 14px;
   }
-  .stop-what {
-    display: block;
+  .sh-open {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    margin-bottom: 56px;
   }
-  /* The rule runs through the labels' line: the label sits on it, with the rule broken around it. */
-  .stop-pace {
-    display: inline-block;
-    margin-top: 3px;
-    padding-right: 10px;
-    background: #ffffff;
-    position: relative;
+  .cover {
+    padding: 26px 0 64px;
+  }
+  .cover-h {
+    margin-top: 56px;
+  }
+  .cover-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    margin-top: 56px;
   }
   .sh-xl :is(h1, h2) {
     font-size: 50px;
@@ -2699,24 +2749,6 @@ mark {
   }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .card-lead .card-head {
-    padding: 40px 44px 44px;
-  }
-  .card-lead .card-h {
-    font-size: 56px;
-  }
-  .card-lead .card-claim {
-    font-size: 18px;
-  }
-  .card-lead .card-body {
-    padding: 36px 44px 0;
-  }
-  .card-lead .quote p {
-    font-size: 28px;
-  }
-  .card-lead .card-foot {
-    margin-inline: 44px;
   }
   .stat-value {
     font-size: 64px;
@@ -2900,48 +2932,14 @@ mark {
 }
 
 @media (min-width: 1000px) {
-  /* The lead: headline left, claim right on the tint; their words beside the chart below. */
-  .card-lead .card-head {
+  /* What's new: the strip beside two columns of items, the latest across both. */
+  .fast-body {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 0 56px;
-    align-items: end;
-  }
-  .card-lead .card-h {
-    font-size: 64px;
-  }
-  .card-lead .card-claim {
-    margin-top: 0;
-  }
-  .card-lead .card-sheet {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: 56px;
-  }
-  .card-lead .card-head {
-    grid-column: 1 / -1;
-  }
-  .card-lead .card-body {
-    padding-right: 0;
-  }
-  .card-lead .card-foot {
-    margin: 36px 44px 0 0;
-    padding-top: 0;
-    border-top: 0;
-    gap: 22px;
-  }
-  .card-lead .card-sources {
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-  /* What's new: its heading and the 72-hour strip stay in view beside two columns of items. */
-  .fast {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 0 64px;
     align-items: start;
   }
-  .fast-side {
+  .fast-body .pulse {
     position: sticky;
     top: 24px;
   }
@@ -2951,6 +2949,9 @@ mark {
   }
   .fast .item {
     break-inside: avoid;
+  }
+  .fast .item-latest {
+    column-span: all;
   }
   .side {
     grid-template-columns: minmax(0, 1fr) 380px;
@@ -3195,7 +3196,7 @@ body {
     font-size: 14px;
   }
   .pulse text {
-    font-size: 11px;
+    font-size: var(--fs-meta);
   }
 }
 

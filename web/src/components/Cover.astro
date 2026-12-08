@@ -1,0 +1,74 @@
+---
+// The cover: the issue's lead story across the full width in its subject's tint, with the issue's
+// number and date, the headline set as large as the page allows, the claim, their words and the
+// test. It opens the home page; the other stories follow under All the way down.
+import type { Story } from "../data/collection.ts";
+import Mark from "./Mark.astro";
+import StatusIcon from "./StatusIcon.astro";
+import {
+  afterWrongIf,
+  coverWords,
+  formatLongDay,
+  issueName,
+  sourceKinds,
+  sourceTone,
+  stateTone,
+  stripCitations,
+  subjectName,
+  subjectTone,
+  testStates,
+} from "./vocabulary.ts";
+
+interface Props {
+  story: Story;
+  number: number;
+  date: string;
+}
+const { story, number, date } = Astro.props;
+const s = story.sounding;
+const href = `/stories/${story.id}/`;
+const quote = s.receipts[0];
+const status = s.tripwire.status;
+const wrongIf = s.what_changes_the_story || s.tripwire.condition;
+---
+
+<article class={`cover ${subjectTone(s.catalogue_class)}`} aria-labelledby="cover-h">
+  <div class="cover-top">
+    <p class="cover-issue">
+      <b>{issueName(number)}</b>
+      <span>{formatLongDay(date)}</span>
+    </p>
+    <p class="cover-kicker">
+      {coverWords.lead} · {subjectName(s.catalogue_class)} <span class="ref">{s.accession_id}</span>
+    </p>
+  </div>
+  <h2 class="cover-h" id="cover-h">
+    <a href={href}>{s.headline}</a>
+  </h2>
+  <div class="cover-grid">
+    <div class="cover-main">
+      <p class="cover-claim">{stripCitations(s.claim)}</p>
+      <p class={`wrong-if ${stateTone(status)}`}>
+        <StatusIcon status={status} />
+        <span>
+          <b>We are wrong if</b> {afterWrongIf(wrongIf)}.{" "}
+          <span class="state-word">&nbsp;{testStates[status].label}</span>
+        </span>
+      </p>
+      <a class="cover-more" href={href}>
+        {coverWords.read} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    {quote && (
+      <blockquote class={`quote cover-quote ${sourceTone(quote.provenance_kind)}`}>
+        <p>
+          <span class="wash">“{quote.quote}”</span>
+        </p>
+        <cite>
+          <Mark kind={quote.provenance_kind} /> {quote.source_name}
+          <span class="cite-kind">{sourceKinds[quote.provenance_kind].singular}</span>
+        </cite>
+      </blockquote>
+    )}
+  </div>
+</article>

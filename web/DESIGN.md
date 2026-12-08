@@ -70,17 +70,24 @@ black, because the plain inks miss 4.5:1 on some tints (DECISIONS.md #29). Light
 
 ## Type
 
-| Role           | Family                           | Use                                    |
-| -------------- | -------------------------------- | -------------------------------------- |
-| Display        | Funnel Display                   | Headlines, section titles, big numbers |
-| Reading        | Funnel Sans, plain               | Our words                              |
-| Writers' words | Funnel Sans, _italic_, on a wash | Every quotation, always word for word  |
-| Utility        | Spline Sans Mono                 | Dates, labels, references, counts      |
+| Role           | Family                           | Use                                         |
+| -------------- | -------------------------------- | ------------------------------------------- |
+| Display        | Funnel Display                   | Headlines, section titles, big numbers      |
+| Reading        | Funnel Sans, plain               | Our words                                   |
+| Writers' words | Funnel Sans, _italic_, on a wash | Every quotation, always word for word       |
+| Data           | Spline Sans Mono                 | References, times and counts in tables only |
 
-Nothing is set below 11px. Sizes come from one ladder (11 · 12 · 13 · 14 · 15 · 16 · 17 · 18 · 20 ·
-22 · 24 · 28 · 30 · 32 · 36 and the display sizes above); add a size only with a reason. Headlines
-use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away from their
-word (`glueCitations`). DECISIONS.md #33.
+One scale, as custom properties in `site.css`: 13 (labels, meta) · 14 · 16 (reading) · 19 (intros)
+· 21 · 26 (card headlines) · section titles 44–84 · the cover 52–136. Nothing is set below 13px.
+Headlines use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away
+from their word (`glueCitations`). DECISIONS.md #33, #39.
+
+**Labels are words, not signage.** Sentence case in the reading face with a little weight; never
+small capitals, never letter-spaced mono. Mono is for data.
+
+**Depth is weight.** The speed of a section sets the weight of its type: What's new is light (300,
+its headlines 400), Worth the time regular (400, titles 500), All the way down semibold (600). The
+rule over each section ramps the same way: 2px grey, 5px slate, 9px black.
 
 **Our words are plain. Writers' words are italic; quotes sit on the wash of their kind of source,
 low across the letters like a highlighter, and a long read's first lines hang from a quotation mark.** All fonts
@@ -91,11 +98,14 @@ Funnel faces are preloaded.
 
 - Phone first. Breakpoints: 640px, 800px (the phone layout ends here, so tablets in portrait get
   it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
-- Home, at every width, is one section under another, so the eye never has two things to follow:
-  All the way down (the lead at full width, the other stories as folders, three to a row on wide
-  screens), then What's new (the latest eight, the rest behind "Show all"; on wide screens its
-  heading and 72-hour strip stay in view beside two columns of items), then Worth the time, then
-  the questions band. DECISIONS.md #38.
+- Home, at every width, is one section under another, so the eye never has two things to follow.
+  The **cover** is the lead story across the full width in its subject's tint: issue and date, the
+  headline as large as the page allows, the claim and test, and their words on a white wash. Under
+  it the **contents**: the three speeds with their minutes set large (1, 10, 20). Then the sections in
+  the order of the time they take, each with an **opener** (the time, the title, a sentence on what
+  it holds): What's new (the latest across two columns, eight items, the rest behind "Show all"; the
+  72-hour strip held beside it), Worth the time with research nobody covered, All the way down with
+  the other stories, then the questions band. DECISIONS.md #38, #39.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
   headlines, words and footers line up. Long reads sit on a card in their subject's tint, with the

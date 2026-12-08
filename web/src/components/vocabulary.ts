@@ -206,11 +206,25 @@ export function count(n: number, one: string, many: string): string {
 
 /** The three speeds of the home page, said the same way everywhere. */
 export const speeds = {
-  fast: { title: "What’s new", pace: "A minute", anchor: "new" },
-  slow: { title: "Worth the time", pace: "Ten minutes", anchor: "slow" },
-  deep: { title: "All the way down", pace: "Twenty minutes", anchor: "deep" },
+  fast: { title: "What’s new", pace: "A minute", minutes: 1, anchor: "new" },
+  slow: { title: "Worth the time", pace: "Ten minutes", minutes: 10, anchor: "slow" },
+  deep: { title: "All the way down", pace: "Twenty minutes", minutes: 20, anchor: "deep" },
 } as const;
 export type Speed = keyof typeof speeds;
+
+/** What each section of the home page holds, in one sentence under its title. */
+export const speedIntros = {
+  fast: "Short items from the last 72 hours, each in a line, each linked to where it came from.",
+  slow: "Long pieces worth an evening, opened with the writer’s own first lines, and papers nobody covered.",
+  deep: "Our own stories: one claim each, the words it rests on, and the test that would prove it wrong.",
+} as const;
+
+/** Under "Questions we follow" on the home page. */
+export const questionsIntro =
+  "Questions we follow for months, entry by entry. A line joins two when a source shows one bears on the other.";
+
+/** The cover: the issue's lead story, at the top of the home page. */
+export const coverWords = { lead: "Today’s lead", read: "Read the story" } as const;
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
  * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */

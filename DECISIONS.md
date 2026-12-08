@@ -397,3 +397,19 @@ pink) and now sit on their subject's tint with the reading time and the writer's
 italic, since they are the writer's words. Research cards lost their boxes. Rejected: ascending
 order (a minute, ten, twenty), which matches the speed names but puts the stories three screens
 down; keeping What's new beside the stories with a shorter list, which still splits the eye.
+
+## 39. A design grammar for the home page: cover, contents, openers, plain labels (8 Dec 2026)
+
+Bhuvanesh asked for one refined, harmonious design rather than more tweaks, with presence on landing
+and a style of its own for each section. The stylesheet had 32 font sizes and 32 labels in 11px
+letter-spaced mono capitals, which read as clutter and as a generic "AI-made" look. Now: one type
+scale with a 13px floor; labels in sentence case in the reading face, mono kept for data; "depth is
+weight", so each speed's weight runs through its title, headlines and rule. The home opens with a
+cover (the lead story full width in its tint, headline up to 136px) and the three speeds as
+contents with their minutes set large. Sections now run in the order of the time they take (a
+minute, ten, twenty), which matches the speed names and the contents; the cover keeps the stories'
+presence at the top, so the reason for #38's stories-first order no longer holds. Quotes hang
+their opening mark; on a tint the wash is white so it does not fight the subject colour, and the
+citation still names the kind of source. Rejected: a depth gauge or sounding visual (the owner ruled
+out the "Sounding" direction), and keeping stories first under the cover, which would split the
+lead from the order the contents promise.
