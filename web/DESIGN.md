@@ -45,15 +45,17 @@ colophon, thread …) fail a test (`tests/output/output.test.ts`) if they reappe
 
 Mostly ink on paper. Colour has three jobs, told apart by form, and one accent.
 
-| Job            | Form                                                         | Classes                                           |
-| -------------- | ------------------------------------------------------------ | ------------------------------------------------- |
-| Subject        | A small hollow ring (8px) beside the subject's name          | `c-ec` … `c-va` set `--ci` (ink) and `--c` (tint) |
-| Kind of source | A mark (■ ▲ ◆ ● ○) and a highlighter wash under quoted words | `p-inst`, `p-res`, `p-ind` set `--w`, `--wi`      |
-| Test state     | The status icon and its word                                 | `s-ok`, `s-warn`, `s-bad` set `--s`               |
+| Job            | Form                                                | Classes                                           |
+| -------------- | --------------------------------------------------- | ------------------------------------------------- |
+| Subject        | A small hollow ring (8px) beside the subject's name | `c-ec` … `c-va` set `--ci` (ink) and `--c` (tint) |
+| Kind of source | A mark (■ ▲ ◆ ● ○) in a quiet ink                   | `p-inst`, `p-res`, `p-ind` set `--wi`             |
+| Test state     | The status icon and its word                        | `s-ok`, `s-warn`, `s-bad` set `--s`               |
 
 **Coral (`--accent`, #eb4f3b; #ff6b57 in dark) means new or act on**: the "Latest" item, a
-connection made today, a test under pressure or proved wrong, link underlines, the hanging
-quotation mark. "Still holds" is set in ink, because nothing needs doing.
+connection made today, a test proved wrong, link underlines, the hanging quotation mark, the
+logo's full stop. A test under pressure is amber (`--warn`, #9a6500). "Still holds" is set in ink,
+because nothing needs doing. Every colour used for text meets 4.5:1 on its paper; subject inks are
+used only for the rings, never for text.
 
 The subject inks are one even set, the same lightness and strength in OKLCH so no subject shouts:
 
@@ -96,7 +98,8 @@ wrap away from their word (`glueCitations`). #33, #39.
 light, Worth the time regular, All the way down semibold.
 
 All fonts are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`;
-all three files are preloaded and saved by the service worker for offline reading.
+all three files are preloaded and saved by the service worker for offline reading. Their budget
+is 320 KB in all (about 310 KB now), checked by the output tests (#45).
 
 ## Logo
 
@@ -113,7 +116,7 @@ the script and run it.
 - **The margin grid** (`.mg`): at 1000px and wider, a 200px margin column, a 56px gap, and the
   reading column. The margin holds what you glance at (speed marks, dates, facts, quotes beside the
   paragraph that cites them); the reading column holds what you read. Below 1000px it is one column
-  and the margin comes first. Breakpoints: 640px, 800px, 1000px. The page is at most 1440px wide.
+  and the margin comes first. Breakpoints: 640px, 800px, 1000px. The page is at most 1280px wide (`--max`).
 - **Masthead**: a thin top line (motto, the day and issue, Past issues, About, search), then the name
   set large in italic in the margin. On the home page the name sits beside the issue's contents:
   1′ 10′ 20′ months, each with its section and today's count. On every other page, beside the
@@ -121,21 +124,24 @@ the script and run it.
 - **Home**, one section under another: the **cover** ("Today, in three sittings": one sentence that
   names the newest item, the first long read and the first story); then each section with its
   **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
-  - What's new: **Most carried** (items many of our sources picked up, the count set large) beside
-    **Only one source had it**; then the subject filters and the first eight items by day, the rest
+  - What's new: **Most carried** (items many of our sources picked up, the count of sources set
+    large; the pipeline stops counting at 12, shown as "12+") beside **Only one source had it**
+    (the newest items only one of our sources reported); then the subject filters and the first eight items by day, the rest
     behind "Show all".
   - Worth the time: the first long read larger, the rest in a grid, each opening with the writer's
     first lines in italic under a coral quotation mark; then Research nobody covered (three papers
     as cards, three as lines).
   - All the way down: the first story open (its case both ways and its test), the rest as a numbered list.
   - Questions: **chains**, each run of linked questions in a row, a station ringed in its subject's
-    colour, the reason for each link written over the line between them; a link made today in coral.
+    colour, the reason for each link written over the line between them; a link made today (the edition's UTC day, as the pipeline dates connections) in coral. Four
+    questions to a row; a longer chain turns onto the next row.
     Questions moved today sit in the margin. On a phone each chain runs down the page.
 - **A story page**: facts in the margin (subject, reference, date, sources, how it was drafted),
   the title large; each paragraph with the quote it cites beside it in the margin; one pull quote;
   the case both ways; the test boxed under a heavy rule; sources; how it was made; next story.
 - **Footer**: light, in the margin grid: the name, the issue closed in a sentence, how it was made,
-  the ways round the site, the licence.
+  the sections and the ways round the site (the home masthead hides the sections on phones, so the
+  footer is where a phone reader finds Tests and Research), the licence.
 - Filters (subjects on What's new and Research, states on Tests) are text tabs, the chosen one
   underlined in coral, and CSS-only: radio inputs and `:has()`. Each says so honestly when a filter
   leaves nothing.

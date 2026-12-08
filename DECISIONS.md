@@ -496,3 +496,33 @@ system font. Outlining OFL letters into artwork is allowed by the licence.
 Rejected: a prime mark (P′) echoing 1′ 10′ 20′, which collided with the P's bowl; a coral margin
 rule beside the P, which reads as a symbol rather than a name; the whole word as the favicon,
 which is unreadable at 16px.
+
+## 45. Fixes from the first review of the Margin design; a font budget (8 Dec 2026)
+
+A fresh-eyes review (`reviews/0001-web-margin-design.md`) found one serious problem and several
+smaller ones, all fixed:
+
+- Text colours that failed contrast: the subject line on Tests (it used the light ring colour; now
+  grey with a ring), "Under pressure" (back to #9a6500), and the grey cover words. Subject inks are
+  for rings only, never text.
+- **Most carried** counted sources differently from the "+N more" links under the same item, and
+  the pipeline stops counting at 12. The count now stands alone, 12 shows as "12+", and the line
+  under each item says only "and others".
+- "New today" for a connection compared a UTC date with an India date; it now uses the edition's
+  UTC day, because the pipeline dates connections in UTC. One connected group's rows stay together.
+- Chains longer than four questions now turn onto the next row; link reasons wrap instead of
+  shrinking below 13px. Small links got 44px targets. The pull quote shows even when a story has
+  no body paragraphs. The phone home page reaches Tests and Research through the footer.
+- The service worker saved the fonts where it never looked for them; it now saves them with the
+  other fixed assets, so offline pages keep their type.
+- Dead CSS and tokens left from Catalogue removed; DESIGN.md corrected.
+
+**Font budget: 320 KB.** The three variable fonts are about 310 KB, against about 35 KB before.
+Limiting Newsreader to the weights in use saves only 7%, because the optical-size axis is what
+costs, and that axis is what makes one family right from 13px to 120px. They are fetched once,
+cached for a year and kept by the service worker. Rejected: a static serif without optical sizes
+(the display and the text would need separate files anyway); serving the italic only on demand
+(it is on the first screen, in the name). The output tests fail if the fonts pass 320 KB.
+
+`draw-logo.py` (#44) also needs `brotli`, to read the woff2 fonts; both are pinned in the
+script's own header and used only when the logo is redrawn.
