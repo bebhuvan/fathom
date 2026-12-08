@@ -8,7 +8,7 @@ The public website, built from the pipeline's output. Static HTML, no server, no
   `editions/*.json`, `threads.json`, `network.json`, `field_guides.json` and `needs_eye_queue.json`.
   Each file is checked against `src/data/schema.ts` when the build starts.
 - **Data** also includes `stream.json` (What's new) and the topics' charts in `field_guides.json`.
-- **Design** is the approved Catalogue design (`../design/v23/`, renders in `../design/v23/preview/`).
+- **Design** is the Margin design (DECISIONS.md #43), described in [`DESIGN.md`](DESIGN.md).
   The rules, pages and components are in [DESIGN.md](DESIGN.md).
 - **Decisions** and what was rejected: [../DECISIONS.md](../DECISIONS.md).
 

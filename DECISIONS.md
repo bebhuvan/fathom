@@ -446,3 +446,36 @@ link down to them. It fills the space with what only Pry has, and adds colour th
 without a tinted block. It replaces the one-line pointer. Rejected: the 72-hour strip of when items
 came in, which is decoration rather than something to read and was taken off the home page before;
 moving the story cards up, which brings back cards competing at the top.
+
+## 43. The Margin design replaces Catalogue; dark mode added (8 Dec 2026)
+
+Bhuvanesh dropped the Catalogue look (#24): too many tinted blocks and dark bands, too busy for a
+paper you read. He chose "Margin II" on the design canvas: a newspaper's margin column beside the
+reading, with some of the "Lines" direction (the questions drawn as chains) and asked for it to be
+built. What changed, and why:
+
+- **Type.** Newsreader (a serif with optical sizing) for reading and display, Instrument Sans for
+  small labels only. One serif family reads well from 13px to the 120px name, and italic carries
+  the display voice. Both are OFL fonts self-hosted from `public/fonts/` (copied from
+  `@fontsource-variable/newsreader` and `@fontsource-variable/instrument-sans` 5.3.0; they are files,
+  not code dependencies). Funnel and Spline Sans Mono are removed.
+- **The margin grid.** At 1000px and wider a 200px margin holds what you glance at (the time a
+  section takes, dates, facts, quotes beside the paragraph that cites them). One column on phones.
+- **Colour.** Paper and ink; subjects as small hollow rings in an even OKLCH set, always with their
+  name; coral only for what is new or needs acting on. "Still holds" is in ink. Tinted blocks and
+  dark bands are gone (this also ends the dark bands kept in #41).
+- **Dark mode**, following the reader's system setting. This reverses "light only" (#25): with the
+  page now plain paper and ink, dark costs only a second set of tokens.
+- **The home page.** A two-tier masthead with the issue's contents (1′ 10′ 20′ months); a cover
+  sentence naming one thing from each speed; What's new opens with **Most carried** and **Only one
+  source had it**, both straight from the source counts the pipeline already records; the questions
+  are drawn as **chains** of linked questions, each link's reason written on it, instead of the ring
+  (the ring stays on Connections and question pages, where there is room to read it). These replace
+  the front with its story index (#42) and the moved-question list beside the ring (#41).
+- **All the way down opens its first story larger**, with its case and test. This partly revisits
+  #40: the page still opens with What's new and no story is ranked at the top of the page; this is
+  only the issue's own order inside its own section.
+
+Rejected: keeping Funnel Sans with a serif for quotes only (two voices fighting for the reading);
+filled subject chips (loud, and the reason Catalogue felt busy); a single accent colour per subject
+(eight competing accents); keeping the ring on the home page (unreadable at that size on a phone).

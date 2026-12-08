@@ -1,22 +1,23 @@
 # Design reference
 
-The visual grammar of the public site, in words. The look is the approved **Catalogue** design
-(canvas generators and renders in `../design/v22/` and `../design/v23/preview/`; DECISIONS.md #24).
-Those files are the spec for layout, type, colour and content; the site rebuilds them as its own
-components and one stylesheet, `src/styles/site.css`. The words come from
-[`../docs/plain-language.md`](../docs/plain-language.md). If this file and the code disagree, one of
-them is a bug: fix it in the same change.
+The visual grammar of the public site, in words. The look is the **Margin** design ("Margin II" on
+the design canvas; DECISIONS.md #43): a newspaper's margin column beside the reading, a serif for
+reading, the time each section takes set large in the margin. It replaced the Catalogue design
+(#24). The site builds it as its own components and one stylesheet, `src/styles/site.css`. The
+words come from [`../docs/plain-language.md`](../docs/plain-language.md). If this file and the
+code disagree, one of them is a bug: fix it in the same change.
 
 ## The idea
 
 Pry shows what the primary record and the best independent writers said, **sorted by how long
 you have**. The home page has three speeds, each with its own heading rule:
 
-| Speed            | Time           | What it holds                                                   | Rule                    |
-| ---------------- | -------------- | --------------------------------------------------------------- | ----------------------- |
-| What's new       | A minute       | Short items from the last 72 hours, each linked to its source   | thin grey (`sh-fast`)   |
-| Worth the time   | Ten minutes    | Long reads and research nobody covered, linked to the original  | medium (`sh-slow`)      |
-| All the way down | Twenty minutes | Pry's own stories, each with the test that would prove it wrong | heavy black (`sh-deep`) |
+| Speed            | Mark in the margin | What it holds                                                   | Weight   |
+| ---------------- | ------------------ | --------------------------------------------------------------- | -------- |
+| What's new       | 1′                 | Short items from the last 72 hours, each linked to its source   | light    |
+| Worth the time   | 10′                | Long reads and research nobody covered, linked to the original  | regular  |
+| All the way down | 20′                | Pry's own stories, each with the test that would prove it wrong | semibold |
+| Questions        | months             | The questions we follow, as chains of linked questions          | regular  |
 
 Only Pry's own stories have pages here. Everything else links out.
 
@@ -42,94 +43,101 @@ colophon, thread …) fail a test (`tests/output/output.test.ts`) if they reappe
 
 ## Colour
 
-Colour has three jobs, told apart by form. Never beige.
+Mostly ink on paper. Colour has three jobs, told apart by form, and one accent.
 
-| Job            | Form                                                      | Classes                                        |
-| -------------- | --------------------------------------------------------- | ---------------------------------------------- |
-| Subject        | Flat colour: folder tabs, heroes, read cards, chips, dots | `c-ec` … `c-va` set `--c` (tint), `--ci` (ink) |
-| Kind of source | A highlighter wash under quoted words, and a mark         | `p-inst`, `p-res`, `p-ind` set `--w`, `--wi`   |
-| Test state     | The status icon and its word                              | `s-ok`, `s-warn`, `s-bad` set `--s`            |
+| Job            | Form                                                         | Classes                                           |
+| -------------- | ------------------------------------------------------------ | ------------------------------------------------- |
+| Subject        | A small hollow ring (8px) beside the subject's name          | `c-ec` … `c-va` set `--ci` (ink) and `--c` (tint) |
+| Kind of source | A mark (■ ▲ ◆ ● ○) and a highlighter wash under quoted words | `p-inst`, `p-res`, `p-ind` set `--w`, `--wi`      |
+| Test state     | The status icon and its word                                 | `s-ok`, `s-warn`, `s-bad` set `--s`               |
 
-| Code | Reader name | Tint     |
-| ---- | ----------- | -------- |
-| EC   | Economy     | mint     |
-| GP   | Geopolitics | lime     |
-| AI   | AI          | lilac    |
-| EN   | Energy      | sky blue |
-| SC   | Science     | teal     |
-| HI   | History     | apricot  |
-| SO   | Society     | coral    |
-| VA   | Other       | slate    |
+**Coral (`--accent`, #eb4f3b; #ff6b57 in dark) means new or act on**: the "Latest" item, a
+connection made today, a test under pressure or proved wrong, link underlines, the hanging
+quotation mark. "Still holds" is set in ink, because nothing needs doing.
 
-Marks for kinds of source: ■ institution (blue wash) · ▲ research (gold) · ◆ analyst · ● writer
-· ○ essayist (the last three share the pink wash).
+The subject inks are one even set, the same lightness and strength in OKLCH so no subject shouts:
+
+| Code | Reader name | Light   | Dark    |
+| ---- | ----------- | ------- | ------- |
+| EC   | Economy     | #41a86d | #77cd97 |
+| GP   | Geopolitics | #5094dd | #80bcff |
+| AI   | AI          | #9081da | #b6abfc |
+| EN   | Energy      | #be831c | #e2ac5e |
+| SC   | Science     | #15a2b6 | #48cbe0 |
+| HI   | History     | #ce6c93 | #f298ba |
+| SO   | Society     | #b574c0 | #da9ee3 |
+| VA   | Other       | #8a8c94 | #878993 |
+
+The tint `--c` is the ink mixed 14% into the paper. No tinted blocks or dark bands: every section
+sits on the paper, closed by a hairline.
 
 Colour is never the only signal: a subject always shows its name, a source its mark and kind, a test
-its icon and word. Small subject-coloured text sitting on its own tint uses the ink darkened with 28%
-black, because the plain inks miss 4.5:1 on some tints (DECISIONS.md #29). Light only (#25).
+its icon and word.
+
+**Light and dark.** The site follows the reader's system setting (`prefers-color-scheme`); only the
+tokens change. Dark paper #0f1013, ink #ececef. This reverses "light only" (#25).
 
 ## Type
 
-| Role           | Family                           | Use                                         |
-| -------------- | -------------------------------- | ------------------------------------------- |
-| Display        | Funnel Display                   | Headlines, section titles, big numbers      |
-| Reading        | Funnel Sans, plain               | Our words                                   |
-| Writers' words | Funnel Sans, _italic_, on a wash | Every quotation, always word for word       |
-| Data           | Spline Sans Mono                 | References, times and counts in tables only |
+| Role           | Family                                          | Use                                                               |
+| -------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| Display        | Newsreader, _italic_, light, large optical size | The name, page titles, section titles, speed marks                |
+| Reading        | Newsreader, roman                               | Our words, headlines                                              |
+| Writers' words | Newsreader, _italic_                            | Every quotation, always word for word                             |
+| Labels         | Instrument Sans, 13px                           | Subject lines, sources, dates, counts (`.tag`, `.label`, `.meta`) |
 
-One scale, as custom properties in `site.css`: 13 (labels, meta) · 14 · 16 (reading) · 19 (intros)
-· 21 · 26 (card headlines) · section titles 44–84 · the front's newest item 34–76. Nothing is set below 13px.
-Headlines use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away
-from their word (`glueCitations`). DECISIONS.md #33, #39.
+Newsreader has optical sizing, so the same family is right at 13px and at 120px. Nothing is set
+below 13px. Headlines use `text-wrap: balance`, running text `pretty`, and citation numbers never
+wrap away from their word (`glueCitations`). #33, #39.
 
-**Labels are words, not signage.** Sentence case in the reading face with a little weight; never
-small capitals, never letter-spaced mono. Mono is for data.
+**Labels are words, not signage.** Sentence case; never small capitals or letter-spaced capitals.
 
-**Depth is weight.** The speed of a section sets the weight of its type: What's new is light (300,
-its headlines 400), Worth the time regular (400, titles 500), All the way down semibold (600). The
-rule over each section ramps the same way: 2px grey, 5px slate, 9px black.
+**Depth is weight.** The time a section takes sets the weight of its mark and title: What's new
+light, Worth the time regular, All the way down semibold.
 
-**Our words are plain. Writers' words are italic; quotes sit on the wash of their kind of source,
-low across the letters like a highlighter, and a long read's first lines hang from a quotation mark.** All fonts
-are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`; the two
-Funnel faces are preloaded.
+All fonts are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`;
+all three files are preloaded and saved by the service worker for offline reading.
 
 ## Layout
 
-- Phone first. Breakpoints: 640px, 800px (the phone layout ends here, so tablets in portrait get
-  it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
-- Home, at every width, is one section under another, so the eye never has two things to follow.
-  The **front** is the newest of What's new on white: the newest item set as a headline (up to 54px)
-  with, beside it, **Our stories today**, a quiet index of every story with its subject dot and its
-  test's state, and the next three items in a row beneath. On phones the index follows the headline.
-  No single story is ranked above the rest. Under it the **contents**: the three speeds with their minutes set large (1, 10, 20).
-  Then the sections in the order of the time they take, each with an **opener** (the time, the
-  title, a sentence on what it holds): the rest of What's new as a ledger (one item to a row: time,
-  subject, headline, source in fixed columns, hairlines between; eight items, the rest behind "Show
-  all"; the 72-hour strip only on the full What's new page), Worth the time with research nobody
-  covered, All the way down with every story, then Questions we follow on white, the ring in thin
-  lines beside the questions that moved today. DECISIONS.md #38, #39, #40, #41.
-- Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
-  hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
-  headlines, words and footers line up. Long reads sit on a pale grey card under a line in their subject's tint (a page of solid tints
-  was too loud), with the writer's first lines in italic under one drawn, square-cut quotation mark in the subject's colour; their
-  titles line up across a row.
-- On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
-  44px, and the story's body lines up with its hero on both sides.
-- Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
-- Dark full-width bands (the connections ring, a question's own header) bleed to the window edges from
-  inside the page column without widening the page.
+- **The margin grid** (`.mg`): at 1000px and wider, a 200px margin column, a 56px gap, and the
+  reading column. The margin holds what you glance at (speed marks, dates, facts, quotes beside the
+  paragraph that cites them); the reading column holds what you read. Below 1000px it is one column
+  and the margin comes first. Breakpoints: 640px, 800px, 1000px. The page is at most 1440px wide.
+- **Masthead**: a thin top line (motto, the day and issue, Past issues, About, search), then the name
+  set large in italic in the margin. On the home page the name sits beside the issue's contents:
+  1′ 10′ 20′ months, each with its section and today's count. On every other page, beside the
+  sections. Closed by a heavy rule.
+- **Home**, one section under another: the **cover** ("Today, in three sittings": one sentence that
+  names the newest item, the first long read and the first story); then each section with its
+  **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
+  - What's new: **Most carried** (items many of our sources picked up, the count set large) beside
+    **Only one source had it**; then the subject filters and the first eight items by day, the rest
+    behind "Show all".
+  - Worth the time: the first long read larger, the rest in a grid, each opening with the writer's
+    first lines in italic under a coral quotation mark; then Research nobody covered (three papers
+    as cards, three as lines).
+  - All the way down: the first story open (its case both ways and its test), the rest as a numbered list.
+  - Questions: **chains**, each run of linked questions in a row, a station ringed in its subject's
+    colour, the reason for each link written over the line between them; a link made today in coral.
+    Questions moved today sit in the margin. On a phone each chain runs down the page.
+- **A story page**: facts in the margin (subject, reference, date, sources, how it was drafted),
+  the title large; each paragraph with the quote it cites beside it in the margin; one pull quote;
+  the case both ways; the test boxed under a heavy rule; sources; how it was made; next story.
+- **Footer**: light, in the margin grid: the name, the issue closed in a sentence, how it was made,
+  the ways round the site, the licence.
 - Filters (subjects on What's new and Research, states on Tests) are text tabs, the chosen one
-  underlined, and CSS-only: radio inputs and
-  `:has()`. Each says so honestly when a filter leaves nothing.
+  underlined in coral, and CSS-only: radio inputs and `:has()`. Each says so honestly when a filter
+  leaves nothing.
+- Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
 - Every control or link on its own line has a hit area at least 44px tall. Nothing is clamped or cut
-  with an ellipsis. Checked at 375, 390, 768, 1024 and 1440px.
+  with an ellipsis. Checked at 390, 1000 and 1440px, light and dark.
 
 ## Pages (`src/pages/`)
 
 | Page                                | What it shows                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                 | The three speeds; today's stories; the 72-hour strip and What's new; reads and papers; questions                                                                           |
+| `/`                                 | The cover sentence; What's new with Most carried; reads and papers; our stories; questions as chains                                                                       |
 | `/stories/<ref>/`                   | Hero with claim and test state; text with citations; "In their words"; the case and what is missing; the test; background; sources; the question it feeds; how it was made |
 | `/new/`                             | Everything in What's new, by day, with subject filters and the marks key                                                                                                   |
 | `/questions/`, `/questions/<slug>/` | Questions grouped by topic, with the ring; one question's story so far, entries and tests                                                                                  |
@@ -145,17 +153,20 @@ Funnel faces are preloaded.
 
 ## Components (`src/components/`)
 
-| Component                            | What it is                                                                   |
-| ------------------------------------ | ---------------------------------------------------------------------------- |
-| `SiteHeader`, `SiteFooter`           | Name, issue line and sections; the dark footer with how the issue was made   |
-| `SectionHead`, `TitleBlock`          | A section's rule (by speed) and title; a page's h1 with its note             |
-| `SpeedKey`                           | The three speeds, linking into the home page                                 |
-| `StoryCard`, `StoryChart`            | One story as a card (lead or regular); its figure as a big number or bars    |
-| `Cited`                              | Our text with [n] turned into citation chips coloured by kind of source      |
-| `Mark`, `StatusIcon`, `StatusTag`    | A source's mark; a test's icon; icon plus word                               |
-| `Pulse`, `Wire`                      | The 72-hour strip; the river of short items by day, with filters             |
-| `ReadCard`, `PaperCard`, `PaperLine` | A long read; a paper as a card; a paper as one line                          |
-| `Ring`, `MovedQuestion`              | The connections ring (SVG, drawn at build time); a question that moved today |
+| Component                            | What it is                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
+| `SiteHeader`, `SiteFooter`           | The two-tier masthead (contents on home, sections elsewhere); the light footer |
+| `Opener`                             | A home section's opener: the mark in the margin, title, sentence, count        |
+| `Carried`                            | Most carried and Only one source had it, above What's new                      |
+| `SectionHead`, `TitleBlock`          | A section's title on inner pages; a page's h1 with its note                    |
+| `SpeedKey`                           | The three speeds, linking into the home page                                   |
+| `StoryCard`, `StoryChart`            | One story, open (with its case and test) or as a list entry; its figure        |
+| `Cited`                              | Our text with [n] turned into citation numbers coloured by kind of source      |
+| `Mark`, `StatusIcon`, `StatusTag`    | A source's mark; a test's icon; icon plus word                                 |
+| `Pulse`, `Wire`                      | The 72-hour strip; the river of short items by day, with filters               |
+| `ReadCard`, `PaperCard`, `PaperLine` | A long read; a paper as a card; a paper as one line                            |
+| `QuestionChains`                     | The questions as chains of linked questions (data from `questionChains()`)     |
+| `Ring`                               | The connections ring (SVG, drawn at build time; class `ringmap`)               |
 
 ## Honesty rules
 
