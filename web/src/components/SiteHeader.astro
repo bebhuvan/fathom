@@ -31,7 +31,7 @@ const contents = [
     href: `#${speeds.fast.anchor}`,
     mark: speeds.fast.mark,
     title: speeds.fast.title,
-    note: count(latest.log?.length ?? 0, "short item", "short items"),
+    note: count(latest.log?.length ?? 0, "item", "items"),
     tone: "m-fast",
   },
   {
@@ -76,7 +76,7 @@ const utility: Array<[Current, string, string]> = [
       <span aria-hidden="true">·</span>
       <span>{issueName(latest.number)}</span>
     </p>
-    <nav class="mast-util" aria-label="More of the site">
+    <nav class="mast-util" aria-label="Site">
       <ul>
         {home &&
           sections.map(([key, href, label]) => (

@@ -77,7 +77,7 @@ test("roman numerals for story numbers", () => {
 test("the closing line names the issue and its day", () => {
   assert.equal(
     closingLine("No. 004", "Tuesday 8 December 2026"),
-    "That is No. 004, for Tuesday 8 December 2026.",
+    "That’s all for No. 004, Tuesday 8 December 2026.",
   );
 });
 

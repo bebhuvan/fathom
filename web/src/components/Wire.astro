@@ -55,7 +55,7 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
 <div class={`wire${phoneShown === undefined ? " wire-all" : ""}`}>
   {present.length > 1 && (
     <fieldset class="chips">
-      <legend>Show only one subject</legend>
+      <legend>Filter by subject</legend>
       <input class="chip-input" type="radio" name="wf" id="wf-all" value="all" checked />
       <label class="chip" for="wf-all">
         <span>All {entries.length}</span>
@@ -140,10 +140,10 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                 )}
                 {(hasStory || hasQuestion) && (
                   <p class="item-bridge">
-                    {hasStory && <a href={`/stories/${encodeURIComponent(storyId)}/`}>Full story →</a>}
+                    {hasStory && <a href={`/stories/${encodeURIComponent(storyId)}/`}>Our story →</a>}
                     {hasStory && hasQuestion && " · "}
                     {hasQuestion && (
-                      <a href={`/questions/${encodeURIComponent(qSlug)}/`}>Ongoing question →</a>
+                      <a href={`/questions/${encodeURIComponent(qSlug)}/`}>The bigger question →</a>
                     )}
                   </p>
                 )}
@@ -164,7 +164,7 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
   )}
   {endLink && (
     <p class="wire-end meta">
-      <a href="/new/">All {entries.length} of What’s new, by day, with the last 72 hours</a>
+      <a href="/new/">All {entries.length} items, by day →</a>
     </p>
   )}
 </div>

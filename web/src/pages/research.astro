@@ -1,5 +1,5 @@
 ---
-// Research nobody covered: today's papers in full, then papers from earlier issues. Every one links
+// Research few have noticed: today's papers in full, then papers from earlier issues. Every one links
 // to the paper itself.
 import Page from "../layouts/Page.astro";
 import TitleBlock from "../components/TitleBlock.astro";
@@ -29,22 +29,22 @@ const present = subjectOrder
 ---
 
 <Page
-  title="Research nobody covered"
-  description={`New papers from journals, working-paper series and preprint servers that no blog or newsletter we read has written about yet: ${count(papers.length, "paper", "papers")} in ${issueName(today.number)}, each with what it found and why it matters.`}
+  title="Research few have noticed"
+  description={`New papers from journals and research institutes that the blogs and newsletters have not picked up yet: ${count(papers.length, "paper", "papers")} in ${issueName(today.number)}, each with what it found and why it matters.`}
   path="/research/"
   current="research"
-  jsonLd={[breadcrumbs([["Research nobody covered", "/research/"]])]}
+  jsonLd={[breadcrumbs([["Research few have noticed", "/research/"]])]}
 >
   <TitleBlock
-    title="Research nobody covered"
+    title="Research few have noticed"
     speed="slow"
     note={`${papers.length} in ${issueName(today.number)} · ${older.length} from earlier issues`}
-    intro="New papers from journals, working-paper series and preprint servers that no blog or newsletter we read has written about yet. For each: the question it asks, what it found, and why that matters. Every one links to the paper itself."
+    intro="New papers from journals and research institutes that the blogs and newsletters have not picked up yet, each with what it found and why it matters."
   />
   <div class="research">
     {present.length > 1 && (
       <fieldset class="chips">
-        <legend>Show only one subject</legend>
+        <legend>Filter by subject</legend>
         <input class="chip-input" type="radio" name="rf" id="rf-all" value="all" checked />
         <label class="chip" for="rf-all">
           <span>All {papers.length}</span>

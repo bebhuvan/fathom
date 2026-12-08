@@ -30,7 +30,7 @@ const tripped = n("TRIPPED");
 
 <Page
   title="Tests"
-  description={`Every story ${site.name} works through names the evidence that would prove it wrong. ${count(stories.length, "test", "tests")}, checked daily: ${n("HOLDING")} still hold, ${n("STRAINED")} under pressure, ${tripped} proved wrong.`}
+  description={`Every story ${site.name} writes names what would prove it wrong. ${count(stories.length, "test", "tests")}, checked daily: ${n("HOLDING")} still hold, ${n("STRAINED")} under pressure, ${tripped} proved wrong.`}
   path="/tests/"
   current="tests"
   jsonLd={[breadcrumbs([["Tests", "/tests/"]])]}
@@ -38,7 +38,7 @@ const tripped = n("TRIPPED");
   <TitleBlock
     title="Tests"
     note={`${count(stories.length, "test", "tests")} · checked daily`}
-    intro="Every story we work through comes with a test: the thing that would prove it wrong. We check each one every day, and when one trips, we say so here and on the story."
+    intro="Every story we write names what would prove it wrong. We check each one daily, and if one fails, we say so here and on the story."
   />
   <div class="tiles">
     {states.map((k) => (
@@ -52,7 +52,7 @@ const tripped = n("TRIPPED");
   </div>
   <div class="tests">
     <fieldset class="chips">
-      <legend>Show tests by state</legend>
+      <legend>Filter by result</legend>
       <input class="chip-input" type="radio" name="tf" id="tf-all" value="all" checked />
       <label class="chip" for="tf-all">
         <span>All {stories.length}</span>
@@ -80,7 +80,7 @@ const tripped = n("TRIPPED");
             </p>
             <p class="trow-h">We are wrong if {afterWrongIf(tw.condition)}.</p>
             <p>
-              For the story <a href={`/stories/${story.id}/`}>{s.headline}</a>
+              From the story <a href={`/stories/${story.id}/`}>{s.headline}</a>
               {tw.watching && <span> · watching {tw.watching}</span>}
             </p>
           </div>
@@ -91,11 +91,11 @@ const tripped = n("TRIPPED");
         </article>
       );
     })}
-    <p class="filter-empty empty">No test is in this state.</p>
+    <p class="filter-empty empty">None right now.</p>
   </div>
   <p class="empty story-sec">
     {tripped === 0
-      ? "None has tripped yet. Tests that trip stay on this page, marked, with the source that tripped them."
-      : "Tests that trip stay on this page, marked, with the source that tripped them."}
+      ? "None has been proved wrong yet. If one is, it stays on this page, marked, with the evidence."
+      : "A test that is proved wrong stays on this page, marked, with the evidence."}
   </p>
 </Page>

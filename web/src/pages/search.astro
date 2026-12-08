@@ -16,7 +16,7 @@ const n = (kind: string) => docs.filter((d) => d.kind === kind).length;
 
 <Page
   title="Search"
-  description={`Search every story, question we follow, paper nobody covered, long read and short item ${site.name} has published.`}
+  description={`Search every story, question, paper, long read and news item ${site.name} has published.`}
   path="/search/"
   current="search"
   noindex
@@ -42,9 +42,9 @@ const n = (kind: string) => docs.filter((d) => d.kind === kind).length;
     </div>
   </form>
   <p class="search-status" role="status" aria-live="polite" data-search-status>
-    Everything we have published: {count(n("story"), "story", "stories")},{" "}
-    {count(n("question"), "question", "questions")}, {count(n("research"), "paper", "papers")},{" "}
-    {count(n("longread"), "long read", "long reads")} and {count(n("log"), "short item", "short items")}.
+    Across {count(n("story"), "story", "stories")}, {count(n("question"), "question", "questions")},{" "}
+    {count(n("research"), "paper", "papers")}, {count(n("longread"), "long read", "long reads")} and{" "}
+    {count(n("log"), "news item", "news items")}.
   </p>
   <noscript>
     <p class="empty">

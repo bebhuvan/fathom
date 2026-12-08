@@ -19,7 +19,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
 
 <Page
   title="What’s new"
-  description={`${count(log.length, "short item", "short items")} from the last 72 hours, from central banks, journals, analysts and independent writers. Each is a one-line summary that links to its source.`}
+  description={`The last three days of news on India and the world, a line at a time: ${count(log.length, "item", "items")} from central banks, journals, analysts and independent writers.`}
   path="/new/"
   current="new"
   jsonLd={[breadcrumbs([["What’s new", "/new/"]])]}
@@ -27,8 +27,8 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
   <TitleBlock
     title="What’s new"
     speed="fast"
-    note={`${count(log.length, "item", "items")} · last 72 hours · India time`}
-    intro="Short items as they come in from the sources we read. Each line is our one-sentence summary; the source is underneath. Nothing here is rewritten into a story."
+    note={`${count(log.length, "item", "items")} · the last three days · India time`}
+    intro="The news as it comes in, newest first. Each line is our summary; follow it to the original."
   />
   <div class="side">
     <div class="measure">
@@ -44,7 +44,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
           />
         </>
       ) : (
-        <p class="empty">Nothing has come in yet.</p>
+        <p class="empty">No news yet.</p>
       )}
     </div>
     <aside>
@@ -61,7 +61,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
           </ul>
         </>
       )}
-      <h2 class="label">What the marks mean</h2>
+      <h2 class="label">Who is speaking</h2>
       <ul class="key-list">
         <li class="p-inst">
           <span class="g">■</span> Institution: a government, central bank or official body
@@ -75,7 +75,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
         <li class="p-ind">
           <span class="g">●</span> Writer · <span class="g">○</span> Essayist: an independent writer
         </li>
-        <li>“+2 more” expands to show every source that covered the same news.</li>
+        <li>“+2 more” lists the other sources that ran it.</li>
       </ul>
     </aside>
   </div>

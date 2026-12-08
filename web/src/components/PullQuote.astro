@@ -20,7 +20,7 @@ const { quote } = Astro.props;
     <figcaption class="tag">
       <b>{quote.source_name}</b> · <Mark kind={quote.provenance_kind} />{" "}
       {sourceKinds[quote.provenance_kind].singular} · checked word for word ·{" "}
-      <a href={quote.url}>read it there</a>{" "}
+      <a href={quote.url}>read the original</a>{" "}
       <a class="plain" href={`#src-${quote.idx}`} aria-label={`source ${quote.idx}`}>
         [{quote.idx}]
       </a>

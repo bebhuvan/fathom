@@ -38,7 +38,7 @@ const storyFor = (ids: string[]) =>
 const otherQuestion = (slug: string) => all.find((q) => q.thread.slug === slug) ?? null;
 const description =
   t.story_so_far ||
-  `A question ${site.name} follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question} No entries yet.`;
+  `A question ${site.name} follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question}`;
 ---
 
 <Page
@@ -85,11 +85,10 @@ const description =
         <p class="so-far">{t.story_so_far}</p>
       ) : (
         <p class="so-far empty">
-          Nothing has moved this question yet. We opened it because the sources we read keep circling it; the
-          first entry appears here when one of them moves it.
+          Nothing new yet. We follow this because our sources keep coming back to it.
         </p>
       )}
-      <h2 class="label">Entry by entry</h2>
+      <h2 class="label">What has happened</h2>
       <ol class={`timeline ${tone}`}>
         {t.nodes.map((n) => {
           const story = storyFor(n.source_item_ids);
@@ -109,9 +108,7 @@ const description =
           );
         })}
         <li class="entry entry-next">
-          <p>
-            The next entry goes here when a source moves this question. We don’t add entries to fill the page.
-          </p>
+          <p>The next entry will appear when something happens.</p>
         </li>
       </ol>
     </div>
@@ -131,14 +128,13 @@ const description =
         </article>
       ))}
       <div class="where">
-        <h2 class="label">Where it sits</h2>
+        <h2 class="label">Related questions</h2>
         <div class="ring-box">
           <Ring highlight={[t.slug]} labels={false} />
         </div>
         {question.connections.length === 0 ? (
           <p class="empty">
-            No source has linked this question to another one yet. When one does, the line appears here and on
-            the <a href="/connections/">connections map</a>.
+            Not linked to another question yet. See <a href="/connections/">how the others connect</a>.
           </p>
         ) : (
           <ul class="links-out">

@@ -34,7 +34,7 @@ const n = edition.counts;
 
 <Page
   title={`${name}, ${formatLongDay(edition.date)}`}
-  description={`${site.name} ${name}, ${formatLongDay(edition.date)}: ${count(edition.stories.length, "story", "stories")} with the test that would prove each wrong, ${count(edition.longReads.length, "long read", "long reads")} and ${count(edition.research.length, "paper", "papers")} nobody else covered.`}
+  description={`${site.name} ${name}, ${formatLongDay(edition.date)}: ${count(edition.stories.length, "story", "stories")} with the test that would prove each wrong, ${count(edition.longReads.length, "long read", "long reads")} and ${count(edition.research.length, "new paper", "new papers")}.`}
   path={path}
   current="issues"
   jsonLd={[
@@ -50,16 +50,16 @@ const n = edition.counts;
     note={formatLongDay(edition.date)}
     intro={
       isLatest
-        ? "Today’s issue, kept at this address once the day is over. The tests on its stories keep being checked."
-        : "Kept as it was published. The tests on its stories keep being checked after the day is over."
+        ? "Today’s issue, which stays at this address once the day is done. We keep checking its stories’ tests."
+        : "As it was published. We keep checking its stories’ tests after the day is done."
     }
   />
   <section class="story-sec" aria-labelledby="deep-h">
     <SectionHead
       id="deep-h"
-      title="All the way down"
+      title="Our stories"
       size="xl"
-      note={`${count(edition.stories.length, "story", "stories")} · ${held} of ${edition.stories.length} tests still hold`}
+      note={`${count(edition.stories.length, "story", "stories")} · ${held} still hold`}
     />
     <div class="cards cards-all">
       {edition.stories.map((story) => (
@@ -87,7 +87,7 @@ const n = edition.counts;
     <section class="story-sec" aria-labelledby="res-h">
       <SectionHead
         id="res-h"
-        title="Research nobody covered"
+        title="Research few have noticed"
         speed="slow"
         size="m"
         note={count(edition.research.length, "paper", "papers")}
@@ -102,13 +102,15 @@ const n = edition.counts;
   <section class="story-sec" aria-labelledby="made-h">
     <SectionHead id="made-h" title="How it was made" size="s" />
     <p class="prose measure">
-      {n.feeds_checked} sources checked · {n.items_kept} items kept · {n.noise_filtered} filtered out as noise
-      or repeats · {n.quotes_verified} quotes checked word for word ·{" "}
-      {count(n.stories_drafted, "story", "stories")} drafted, each challenged by a second AI model.
+      We read {n.feeds_checked.toLocaleString("en-IN")} sources and kept{" "}
+      {n.items_kept.toLocaleString("en-IN")} items, setting aside {n.noise_filtered.toLocaleString("en-IN")}{" "}
+      as noise or repeats. {n.stories_drafted === 1 ? "1 story was" : `${n.stories_drafted} stories were`}{" "}
+      drafted by one AI model and challenged by another, and{" "}
+      {count(n.quotes_verified, "quote was", "quotes were")} checked word for word.
     </p>
     {edition.pulled.length > 0 && (
       <>
-        <h3 class="label story-sec">Stopped before publishing</h3>
+        <h3 class="label story-sec">Dropped before publishing</h3>
         <ul class="heads">
           {edition.pulled.map((p) => (
             <li>

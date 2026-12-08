@@ -69,6 +69,23 @@ const nQuotes = s.receipts.length;
 // The story's figures, drawn from numbers found in its sources (the same ones its card shows).
 const figures = [s.figures?.left ?? null, s.figures?.right ?? null].filter((f) => f !== null);
 const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
+/** The link to the bigger question, said as a person would: "Read the entry", "Read both entries". */
+const entriesLink = (n: number) =>
+  n === 1 ? "Read the entry" : n === 2 ? "Read both entries" : `Read all ${n} entries`;
+// How the story was made, in sentences: who drafted and checked it, its quotes, what was cut.
+const madeLine = [
+  `How this was made: one AI model drafted it from the sources above and a second checked it${s.audit.revised ? " (and it was revised)" : ""}.`,
+  nQuotes === 1
+    ? "Its quote was found word for word in its source."
+    : nQuotes > 1
+      ? `${nQuotes === 2 ? "Both" : `All ${nQuotes}`} quotes were found word for word in their sources.`
+      : "",
+  kept !== undefined && dropped !== undefined && dropped > 0
+    ? `${dropped} of ${kept + dropped} claims were cut for lack of evidence.`
+    : "",
+]
+  .filter(Boolean)
+  .join(" ");
 ---
 
 <Page
@@ -143,7 +160,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
                   </figcaption>
                   <blockquote>“{r.quote}”</blockquote>
                   <p class="tag">
-                    <a href={r.url}>Read it there</a>
+                    <a href={r.url}>Read the original</a>
                   </p>
                 </figure>
               ))}
@@ -165,7 +182,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
                 <blockquote>“{r.quote}”</blockquote>
                 <figcaption class="tag">
                   <Mark kind={r.provenance_kind} /> <b>{r.source_name}</b> · checked word for word ·{" "}
-                  <a href={r.url}>read it there</a>
+                  <a href={r.url}>read the original</a>
                 </figcaption>
               </figure>
             ))}
@@ -184,11 +201,11 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
 
     <section class="mg story-sec" aria-labelledby="case-h">
       <h2 class="story-sec-h" id="case-h">
-        The case, and what is missing
+        For and against
       </h2>
       <div class="story-case">
         <div>
-          <h3>What the evidence shows</h3>
+          <h3>The case for</h3>
           {pair && pair.left_points.length > 0 ? (
             <ul>
               {pair.left_points.map((point) => (
@@ -202,7 +219,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
           )}
         </div>
         <div>
-          <h3>The other side</h3>
+          <h3>The case against</h3>
           {pair && pair.right_points.length > 0 ? (
             <ul>
               {pair.right_points.map((point) => (
@@ -212,7 +229,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
               ))}
             </ul>
           ) : (
-            <p>{pair?.open_note || "Nobody has made the other case with evidence yet."}</p>
+            <p>{pair?.open_note || "No one has made the case against with evidence yet."}</p>
           )}
         </div>
       </div>
@@ -221,11 +238,9 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
     <section class={`mg story-test ${stateTone(status)}`} id="test" aria-labelledby="test-h">
       <div>
         <h2 class="story-test-h" id="test-h">
-          The test
+          What would prove us wrong
         </h2>
-        <p class="tag">
-          Every story names the event that would prove it wrong, and we check for it every day.
-        </p>
+        <p class="tag">We check for it every day.</p>
       </div>
       <div class="story-test-box">
         <p class="story-test-line">
@@ -292,7 +307,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
     {question && (
       <section class="mg story-sec" aria-labelledby="feeds-h">
         <h2 class="story-sec-h" id="feeds-h">
-          This story feeds a question we follow
+          The bigger question
         </h2>
         <div class="story-feeds">
           <a class="story-feeds-q" href={`/questions/${question.thread.slug}/`}>
@@ -300,9 +315,7 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
           </a>
           {question.thread.story_so_far && <p>{question.thread.story_so_far}</p>}
           <p class="tag">
-            <a href={`/questions/${question.thread.slug}/`}>
-              Follow the question: {count(question.thread.nodes.length, "entry", "entries")} so far
-            </a>
+            <a href={`/questions/${question.thread.slug}/`}>{entriesLink(question.thread.nodes.length)}</a>
           </p>
         </div>
       </section>
@@ -311,20 +324,14 @@ const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
     <div class="mg story-made">
       <span />
       <p class="tag">
-        How this was made: drafted by one AI model from the sources above, then checked by a second
-        {s.audit.revised ? " and revised" : ""}; it passed. {nQuotes} of {nQuotes} quotes found word for word
-        in their sources.
-        {kept !== undefined && dropped !== undefined
-          ? ` ${kept} of ${kept + dropped} claims kept; ${dropped} cut for want of evidence.`
-          : ""}{" "}
-        Filed {s.accession_id} in {issueName(story.edition.number)}.
+        {madeLine} Reference {s.accession_id}, {issueName(story.edition.number)}.
       </p>
     </div>
   </article>
 
   {next && (
     <nav class={`mg story-next ${subjectTone(next.sounding.catalogue_class)}`} aria-label="Next story">
-      <p class="tag">Next in {issueName(story.edition.number)}</p>
+      <p class="tag">Next story in {issueName(story.edition.number)}</p>
       <a href={`/stories/${next.id}/`}>
         <span class="tag">
           <i class="ring" aria-hidden="true" />

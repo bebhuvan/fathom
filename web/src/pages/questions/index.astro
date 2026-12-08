@@ -22,8 +22,8 @@ const moved = collection.latest.moved.map((m) => m.question.thread.slug);
 >
   <TitleBlock
     title="Questions we follow"
-    note={`${collection.questions.length} open · ${moved.length} moved today · ${count(map.lines.length, "connection", "connections")}`}
-    intro="Questions we keep open for months. Each gathers the stories, sources and tests that bear on it, entry by entry. Grouped here by topic."
+    note={`${count(collection.questions.length, "question", "questions")} · ${moved.length} moved today`}
+    intro="Questions we keep open for months, grouped by topic. Each grows as the evidence comes in."
   />
   <div class="side">
     <div class="qcols">
@@ -54,9 +54,9 @@ const moved = collection.latest.moved.map((m) => m.question.thread.slug);
       <div class="q-box">
         <h2 class="label">How they connect</h2>
         <Ring numbered={moved} />
-        <p>A line joins two questions when a source shows one bears on the other. Numbered: moved today.</p>
+        <p>A line joins two questions where one bears on the other. Numbers mark those that moved today.</p>
         <p>
-          <a href="/connections/">Open the connections map →</a>
+          <a href="/connections/">See every connection →</a>
         </p>
       </div>
     </aside>

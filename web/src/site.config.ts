@@ -3,9 +3,9 @@
 export const site = {
   name: "Pry",
   /** Shown under the name in search results, feeds and the installed app. */
-  tagline: "India and the world, from the primary record and the best independent writers",
+  tagline: "India and the world, read at the source",
   description:
-    "A daily, slow edition on India and the world: economics, geopolitics and structural shifts, read from central banks, research papers and independent writers. Every story is kept as a thread with a memory, credits its writers, and says in advance what would prove it wrong.",
+    "A daily paper on India and the world: the economy, geopolitics and the slow shifts beneath them, read from central banks, research and independent writers. Every story names its writers and says in advance what would prove it wrong.",
   /**
    * The public address, used for canonical links, the sitemap and the feed. It must be set before
    * the first deploy (the domain depends on the final name). Override with SITE_URL when building.

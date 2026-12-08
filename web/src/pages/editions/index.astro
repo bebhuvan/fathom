@@ -20,7 +20,7 @@ const collection = await getCollection();
   <TitleBlock
     title="Past issues"
     note={`${count(collection.editions.length, "issue", "issues")} so far`}
-    intro="Each issue is a day’s reading, kept as it was published. The tests on its stories keep being checked after the day is over."
+    intro="Every issue as it was published. We keep checking its stories’ tests after the day is done."
   />
   <div class="story-sec">
     {collection.editions.map((e) => {
@@ -43,7 +43,7 @@ const collection = await getCollection();
             </p>
           </div>
           <div>
-            <h2 class="label">All the way down</h2>
+            <h2 class="label">Our stories</h2>
             <ul class="heads">
               {e.stories.map((s) => (
                 <li>
@@ -54,7 +54,7 @@ const collection = await getCollection();
             </ul>
             <p class="link-row">
               <a href={isToday ? "/" : `/editions/${e.code}/`}>
-                {isToday ? "Today’s issue" : "Open this issue"} →
+                {isToday ? "Today’s issue" : "Read this issue"} →
               </a>
             </p>
           </div>
