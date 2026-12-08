@@ -309,6 +309,9 @@
 /* Filters run in one line and scroll sideways on a phone, rather than wrapping to two. */
 @media (max-width: 799px) {
   .chips {
+    /* A fieldset will not shrink below its content unless told to; without this the row of
+       filters widened the whole page and it scrolled sideways. */
+    min-inline-size: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -566,12 +569,14 @@
 .speedbar ul {
   display: flex;
   flex: 1;
-  gap: 0 18px;
+  min-width: 0;
+  gap: 0 16px;
   overflow-x: auto;
   scrollbar-width: none;
   white-space: nowrap;
 }
 .speedbar ul a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
@@ -583,7 +588,7 @@
 .speedbar-home a[aria-current] {
   text-decoration: none;
 }
-.speedbar-home a[aria-current] .sb-word,
+.speedbar-home a[aria-current] .sb-mark,
 .speedbar a[aria-current]:not(:has(.sb-word)) {
   color: var(--ink);
   text-decoration: underline;
@@ -601,9 +606,7 @@
 .speedbar-home .sb-word {
   display: none;
 }
-.speedbar-home a[aria-current] .sb-word {
-  display: inline;
-}
+
 .sb-search {
   flex: none;
   display: grid;
@@ -651,6 +654,7 @@ section[id] {
   font-size: 12px;
 }
 .v24-flag {
+  max-width: calc(100vw - 24px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
