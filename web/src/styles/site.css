@@ -1233,11 +1233,19 @@ input:focus-visible + .chip > span {
   margin-top: 22px;
   position: relative;
 }
+/* The mark is drawn, square-cut like the display face, in the subject's ink softened toward its
+   tint, so it reads as the card's one ornament without a block of colour. */
+.read-mark {
+  display: block;
+  width: 30px;
+  height: 24px;
+  margin-bottom: 14px;
+  fill: color-mix(in srgb, var(--ci) 55%, var(--c));
+}
 .read-line p {
   font-style: italic;
   font-size: 20px;
   line-height: 1.4;
-  text-indent: -0.42em;
   letter-spacing: -0.005em;
 }
 .read-sign {

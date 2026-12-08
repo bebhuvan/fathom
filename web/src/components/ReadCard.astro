@@ -1,6 +1,6 @@
 ---
-// A long read on a card in its subject's tint, opened with the writer's own first lines (their
-// words, so italic) and signed with the title and the writer. It links to the writer; Pry does not
+// A long read on a card in its subject's tint, opened with the writer's own first lines under a
+// drawn quotation mark (their words, so italic) and signed with the title and the writer. It links to the writer; Pry does not
 // republish the piece.
 import type { OpeningLine } from "../data/schema.ts";
 import Mark from "./Mark.astro";
@@ -11,7 +11,7 @@ interface Props {
   id?: string | undefined;
 }
 const { read: o, id } = Astro.props;
-// Some first lines arrive already inside quotation marks; set them in our own marks once.
+// Some first lines arrive inside quotation marks; the drawn mark above them says they are quoted.
 const firstLines = o.opening_line.trim().replace(/^[“"']+|[”"']+$/g, "");
 ---
 
@@ -21,7 +21,11 @@ const firstLines = o.opening_line.trim().replace(/^[“"']+|[”"']+$/g, "");
     {o.read_minutes > 0 && <span>{o.read_minutes} min</span>}
   </p>
   <blockquote class="read-line">
-    <p>“{firstLines}”</p>
+    <svg class="read-mark" viewBox="0 0 37 30" aria-hidden="true">
+      <path d="M0 30V17.5C0 8.2 4.6 2.4 13.8 0l1.9 3.9C10.6 5.8 8 9.4 7.6 14.5H15V30Z" />
+      <path d="M21 30V17.5C21 8.2 25.6 2.4 34.8 0l1.9 3.9C31.6 5.8 29 9.4 28.6 14.5H36V30Z" />
+    </svg>
+    <p>{firstLines}</p>
   </blockquote>
   <div class="read-sign">
     <a class="read-title" href={o.url}>
