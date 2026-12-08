@@ -7,7 +7,7 @@
 //   from the cache when present.
 // - Everything else: network first, saved copy only when offline.
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-const VERSION = "v5";
+const VERSION = "v6";
 const PAGES = `fathom-pages-${VERSION}`;
 const ASSETS = `fathom-assets-${VERSION}`;
 const MAX_PAGES = 40;
@@ -16,7 +16,9 @@ const PRECACHE = [
   "/offline/",
   "/site.js",
   "/manifest.webmanifest",
-  "/fonts/funnel-sans-latin-wght-normal.woff2",
+  "/fonts/newsreader-latin-opsz-normal.woff2",
+  "/fonts/newsreader-latin-opsz-italic.woff2",
+  "/fonts/instrument-sans-latin-wght-normal.woff2",
 ];
 
 sw.addEventListener("install", (event) => {
