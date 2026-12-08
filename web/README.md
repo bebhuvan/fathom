@@ -33,10 +33,10 @@ and `pnpm audit`.
 
 Settings, all optional when building locally:
 
-| Variable          | What it does                                                          | Default                       |
-| ----------------- | --------------------------------------------------------------------- | ----------------------------- |
-| `SITE_URL`        | The public address, used in canonical links, the sitemap and the feed | `https://fathom.bebhuvan.com` |
-| `FATHOM_DATA_DIR` | Where the pipeline output lives                                       | `../data/site_cache`          |
+| Variable          | What it does                                                          | Default                    |
+| ----------------- | --------------------------------------------------------------------- | -------------------------- |
+| `SITE_URL`        | The public address, used in canonical links, the sitemap and the feed | `https://pry.bebhuvan.com` |
+| `FATHOM_DATA_DIR` | Where the pipeline output lives                                       | `../data/site_cache`       |
 
 ## When the build stops
 
@@ -77,7 +77,7 @@ Retired addresses redirect (`public/_redirects`): `/editions/<n>/log/` → `/new
 
 ## Deploy
 
-Served by Cloudflare (static assets on the `fathom` Worker) at https://fathom.bebhuvan.com:
+Served by Cloudflare (static assets on the `fathom` Worker) at https://pry.bebhuvan.com:
 `dist/` is uploaded as-is, `public/_headers` sets the security headers and caching, and
 `public/_redirects` the retired addresses. The Worker's settings are in `wrangler.jsonc`. When the
 service worker changes, bump `VERSION` in `public/sw.js`. Deploying needs Bhuvanesh's go-ahead.

@@ -10,7 +10,7 @@ export const site = {
    * The public address, used for canonical links, the sitemap and the feed. It must be set before
    * the first deploy (the domain depends on the final name). Override with SITE_URL when building.
    */
-  url: process.env["SITE_URL"] ?? "https://fathom.bebhuvan.com",
+  url: process.env["SITE_URL"] ?? "https://pry.bebhuvan.com",
   /** Who makes Fathom, and how to reach them. Shown on About and in the footer. */
   owner: { name: "Bhuvan", url: "https://bebhuvan.com", email: "bhuvan@bebhuvan.com" },
   /**
