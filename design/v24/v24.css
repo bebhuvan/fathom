@@ -1118,3 +1118,115 @@ section[id] {
     display: none;
   }
 }
+
+/* ---------- 11. read later, and following by feed ---------- */
+
+/* Text links, not buttons: one quiet line under each long piece. */
+.later {
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--ink3);
+}
+.later-lbl {
+  margin-right: 6px;
+  color: var(--mute);
+}
+.later a,
+.later-share,
+.copy-feed {
+  color: var(--ink3);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+.later a:hover,
+.later-share:hover,
+.copy-feed:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+.later-share,
+.copy-feed {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.later-share {
+  margin-left: 0.35em;
+}
+/* Tap targets on phones without making the line look like a toolbar. */
+@media (pointer: coarse) {
+  .later a,
+  .later-share {
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .later {
+    margin-top: 0;
+  }
+}
+.pcard .later {
+  margin-top: 4px;
+}
+
+.follow {
+  margin-top: 96px;
+  padding-top: 40px;
+  border-top: 1px solid var(--ink);
+}
+.follow-h {
+  max-width: 640px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.follow-p {
+  margin-top: 14px;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+.follow-addr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: 16px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+}
+.follow-addr code {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.copy-feed {
+  min-height: 44px;
+}
+.follow-more {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+}
+#follow-h {
+  scroll-margin-top: 80px;
+}
+@media (max-width: 639px) {
+  .follow-h {
+    font-size: 24px;
+  }
+}
+/* Shown only where the browser can share or copy (v24.js); the display rules above would
+   otherwise override the hidden attribute. */
+.later-share[hidden],
+.copy-feed[hidden] {
+  display: none;
+}

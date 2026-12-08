@@ -87,6 +87,19 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
     - Read from `data/site_cache/threads.json`, which the home page did not use before. This
       lengthens the phone page (the entries' notes); measured below.
 
+11. **Read later, and following by feed.** Picture: `shots/14-`.
+    - Under each long read and paper card, one quiet line: "Read later in Readwise Reader". It is a
+      plain link to the save address Readwise documents (`wise.readwise.io/save?url=`), so no
+      outside script loads and Pry learns nothing about the reader.
+    - Instapaper documents no such link (only a signed-in API), so it is not guessed at. Where the
+      browser has a share menu (phones), the line adds "or another app", which opens that menu:
+      Instapaper, Notes, Messages, whatever the reader has.
+    - The end of the home page says how to follow Pry in a feed reader, with the feed's address
+      and a Copy link (which selects the address if copying is refused). The footer's "RSS feed",
+      which opened raw XML, now reads "Follow in a feed reader" and leads there.
+    - The feed (`/feed.xml`) carries Pry's own stories only; What's new and the long reads are not
+      in it. Worth deciding before this goes live.
+
 ## Measured
 
 - Desktop home: 11,444px before, 11,587px now. The quick list fell by about two-thirds, but the

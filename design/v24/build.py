@@ -15,12 +15,17 @@ import shutil
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "web" / "dist"
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
 THREADS = ROOT / "data" / "site_cache" / "threads.json"
+FEED = "https://pry.bebhuvan.com/feed.xml"
+# Readwise documents this address for saving a public article to Reader. Instapaper documents no
+# such link (only its signed-in API), so it is reached through the phone's share menu instead.
+READER_SAVE = "https://wise.readwise.io/save?url="
 SHOWN = 8  # What's new shows this many on the home page, the rest behind "Show all"
 
 
@@ -252,6 +257,34 @@ def questions(html: str) -> str:
                   rf'{len(moved)} moved lately · {n_links} links between them</p>', html)
 
 
+def read_later(url: str, title: str) -> str:
+    """Plain text links under a long piece: save it to Readwise Reader, or, where the device has a
+    share menu (phones), hand it to whatever reading app the reader uses. The share link starts
+    hidden; v24.js shows it only where the browser can share."""
+    return (f'<p class="later"><span class="later-lbl">Read later</span>'
+            f'<a href="{READER_SAVE}{quote(url, safe="")}" rel="noopener">in Readwise Reader</a>'
+            f'<button type="button" class="later-share" data-url="{escape(url)}" data-title="{escape(title)}" hidden>'
+            f'or another app</button></p>')
+
+
+def add_read_later(html: str) -> str:
+    html = re.sub(r'(<a class="read-title" href="([^"]+)">(.*?)<span class="sr-only">.*?</a><p class="src">.*?</p>)',
+                  lambda m: m.group(1) + read_later(m.group(2), re.sub(r"<[^>]+>", "", m.group(3))), html, flags=re.S)
+    return re.sub(r'(<p class="pc-q"><a href="([^"]+)">(.*?)</a></p>.*?<p class="pcard-link">.*?</p>)',
+                  lambda m: m.group(1) + read_later(m.group(2), re.sub(r"<[^>]+>", "", m.group(3))), html, flags=re.S)
+
+
+def follow_block() -> str:
+    """The end of the home page: Pry comes to you, no account, no email."""
+    return (f'<section class="follow mg" aria-labelledby="follow-h"><span></span><div>'
+            f'<h2 id="follow-h" class="follow-h">Tomorrow’s issue, without coming back for it</h2>'
+            f'<p class="follow-p">Every story Pry writes arrives in your feed reader: Readwise Reader, Feedly, '
+            f'NetNewsWire, Inoreader, any of them. No account, no email address, nothing to unsubscribe from. '
+            f'Add this address to your reader:</p>'
+            f'<p class="follow-addr"><code>{FEED}</code><button type="button" class="copy-feed" data-copy="{FEED}" hidden>Copy</button></p>'
+            f'<p class="follow-more"><a href="/rss/">New to feeds? A love letter to RSS</a></p></div></section>')
+
+
 def home(html: str) -> str:
     # What's new: an item already under Most carried or Only one source is not repeated in the list.
     carried_start = html.index('<div class="carried"')
@@ -341,10 +374,11 @@ def home(html: str) -> str:
     q0 = html.index('<aside class="q-margin"')
     html = html[:q0] + "<span></span>" + html[block(html, q0, "aside"):]
     html = questions(html)
+    html = html.replace("</div></main>", follow_block() + "</div></main>", 1)
     # The lead story's eyebrow carried an internal ID; the subject is enough.
     html = re.sub(r'(<article class="story-open[^"]*"><p class="tag"><i class="ring" aria-hidden="true"></i>)([^<·]+?) · [A-Z]{2}·\d{3}·\d{2}</p>',
                   r'\1\2</p>', html)
-    return sources_first(html)
+    return add_read_later(sources_first(html))
 
 
 def page(path: Path) -> None:
@@ -374,6 +408,8 @@ def page(path: Path) -> None:
             + '<span class="v24-face">Type: <button type="button" data-face="newsreader">Newsreader</button>'
             + '<button type="button" data-face="piazzolla">Piazzolla</button></span></div>'
             + html[body.end():])
+    # The footer's bare "RSS feed" opened raw XML; it now leads to the line that explains it.
+    html = html.replace('<li><a href="/feed.xml">RSS feed</a></li>', '<li><a href="/#follow-h">Follow in a feed reader</a></li>')
     path.write_text(html)
 
 

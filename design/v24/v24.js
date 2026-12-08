@@ -49,3 +49,31 @@
     }
   }
 })();
+
+// Read later and the feed address: plain links work without this; the script only adds the
+// phone's share menu (where the browser has one) and a copy button (where it can copy).
+(() => {
+  if (navigator.share) {
+    for (const b of document.querySelectorAll(".later-share")) {
+      b.hidden = false;
+      b.addEventListener("click", () => navigator.share({ url: b.dataset.url, title: b.dataset.title }).catch(() => {}));
+    }
+  }
+  if (navigator.clipboard) {
+    for (const b of document.querySelectorAll(".copy-feed")) {
+      b.hidden = false;
+      b.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy);
+          b.textContent = "Copied";
+        } catch {
+          // Copying can be refused; select the address so the reader can copy it themselves.
+          const code = b.parentElement.querySelector("code");
+          getSelection().selectAllChildren(code);
+          b.textContent = "Selected";
+        }
+        setTimeout(() => (b.textContent = "Copy"), 2000);
+      });
+    }
+  }
+})();
