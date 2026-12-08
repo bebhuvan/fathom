@@ -81,14 +81,18 @@ tokens change. Dark paper #0f1013, ink #ececef. This reverses "light only" (#25)
 
 ## Type
 
-| Role           | Family                                          | Use                                                               |
-| -------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
-| Display        | Newsreader, _italic_, light, large optical size | The name, page titles, section titles, speed marks                |
-| Reading        | Newsreader, roman                               | Our words, headlines                                              |
-| Writers' words | Newsreader, _italic_                            | Every quotation, always word for word                             |
-| Labels         | Instrument Sans, 13px                           | Subject lines, sources, dates, counts (`.tag`, `.label`, `.meta`) |
+| Role           | Family                                         | Use                                                               |
+| -------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| Display        | Piazzolla, _italic_, light, large optical size | The name, page titles, section titles, speed marks                |
+| Reading        | Piazzolla, roman                               | Our words, headlines                                              |
+| Writers' words | Piazzolla, _italic_                            | Every quotation, always word for word                             |
+| Labels         | Instrument Sans, 13px                          | Subject lines, sources, dates, counts (`.tag`, `.label`, `.meta`) |
 
-Newsreader has optical sizing, so the same family is right at 13px and at 120px. Nothing is set
+Piazzolla (#46) has optical sizing, so the same family is right at 13px and at 120px. Its letters
+are taller than most serifs', so its `@font-face` scales it to 94%: the sizes in the stylesheet
+mean what they say. It is wider than Newsreader was, so headings are tracked in only lightly; the
+name, the speed marks and big numbers keep their tight setting. It sets the minute mark loose, so
+`TimeMark` puts the ′ in its own span and `.prime` pulls it back to its digit. Nothing is set
 below 13px. Headlines use `text-wrap: balance`, running text `pretty`, and citation numbers never
 wrap away from their word (`glueCitations`). #33, #39.
 
@@ -99,11 +103,11 @@ light, Worth the time regular, All the way down semibold.
 
 All fonts are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`;
 all three files are preloaded and saved by the service worker for offline reading. Their budget
-is 320 KB in all (about 310 KB now), checked by the output tests (#45).
+is 200 KB in all (about 183 KB now), checked by the output tests (#45, #46).
 
 ## Logo
 
-**Pry.** — the name in Newsreader italic, as in the masthead, with a coral full stop. The mark
+**Pry.** — the name in Piazzolla italic, as in the masthead, with a coral full stop. The mark
 for small places (browser tab, app icon) is the italic **P.** in paper on an ink tile, the stop in
 coral; it reads at 16px. The letters are outlines drawn from the site's own font by
 `scripts/draw-logo.py`, so the files need no font. `public/logo.svg` is for light backgrounds,

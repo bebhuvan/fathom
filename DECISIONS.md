@@ -526,3 +526,31 @@ cached for a year and kept by the service worker. Rejected: a static serif witho
 
 `draw-logo.py` (#44) also needs `brotli`, to read the woff2 fonts; both are pinned in the
 script's own header and used only when the logo is redrawn.
+
+## 46. Piazzolla replaces Newsreader (8 Dec 2026)
+
+The design review (in conversation, 8 Dec) found that Newsreader with Instrument Sans has become
+one of the most common pairings on sites made this year, so it made Pry look like many others.
+Bhuvanesh's own notes had already ruled out "Newsreader-style default serifs". A side-by-side trial
+on the real pages (`design/v24/`, NOTES.md and `shots/5-` to `9-`) compared Newsreader with
+Piazzolla, a typeface made for newspapers by Huerta Tipográfica under the SIL Open Font License.
+Bhuvanesh chose Piazzolla.
+
+- **Why:** it is far less common; its sturdier, newspaper texture holds up on phones; its italic
+  is firmer, so quoted words read as quotes; and it is lighter. The two files, cut to Latin, are
+  157 KB against Newsreader's 279 KB, so the font budget drops from 320 KB to 200 KB.
+- **Like Newsreader,** it changes its shapes with size (optical sizes 8–30) and has variable weight,
+  upright and italic, so one family still carries everything from 13px to the 120px marks.
+- **Tuning:**
+  - It is scaled to 94% in `@font-face`, because its letters are taller.
+  - Headings are tracked in to about 40% of their old tightening, because it is wider. The name,
+    the speed marks and big numbers keep their setting.
+  - It sets the minute mark loose, so the new `TimeMark` component puts the ′ in its own span and
+    `.prime` pulls it back to its digit.
+- **The logo,** icons and social cards are redrawn from Piazzolla by `draw-logo.py`, with optical
+  size 30 (its largest) for the name. The stop is pulled in to sit just past the y, as before.
+- **The service worker's** cache version is bumped, so returning readers drop the old fonts.
+
+Rejected: keeping Newsreader (elegant at headline sizes, but the default look the review set out to
+leave); Source Serif 4 (just as common); a static serif without optical sizes (the display and the
+text would need separate files).

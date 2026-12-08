@@ -100,14 +100,18 @@ class Face:
         return lines + ([line] if line else [])
 
 
-MARK = Face("newsreader-latin-opsz-italic.woff2", wght=600, opsz=16)  # sturdy enough for 16px
-NAME = Face("newsreader-latin-opsz-italic.woff2", wght=450, opsz=72)  # as the masthead
-ITALIC = Face("newsreader-latin-opsz-italic.woff2", wght=400, opsz=24)
-ROMAN = Face("newsreader-latin-opsz-normal.woff2", wght=380, opsz=36)
+# Piazzolla's optical sizes run from 8 to 30; 30 is its display cut.
+MARK = Face("piazzolla-latin-opsz-italic.woff2", wght=600, opsz=16)  # sturdy enough for 16px
+NAME = Face("piazzolla-latin-opsz-italic.woff2", wght=450, opsz=30)  # as the masthead
+ITALIC = Face("piazzolla-latin-opsz-italic.woff2", wght=400, opsz=24)
+ROMAN = Face("piazzolla-latin-opsz-normal.woff2", wght=380, opsz=30)
 LABEL = Face("instrument-sans-latin-wght-normal.woff2", wght=500)
 
 DOT_GAP = -110  # font units between the P's advance and the dot: the dot sits just past the bowl
 DOT_SCALE = 1.25  # a fuller dot, so it still shows at 16px
+# Piazzolla's y and full stop both carry wide side space; the stop is pulled in to sit just past the y,
+# as the masthead does with .name-stop in site.css.
+NAME_STOP_GAP = -0.07
 
 
 def mark(fg: str, coral: str, box: float = 64, size: float = 56) -> str:
@@ -135,7 +139,7 @@ def wordmark(name: str, fg: str, coral: str, size: float, x: float = 0, base: fl
     for ch in name:
         out += NAME.glyph(ch, pen, base, size, fg)
         pen += NAME.advance(ch) * s + track
-    pen += 0.05 * size
+    pen += NAME_STOP_GAP * size
     out += NAME.glyph(".", pen, base, size, coral, 1.15)
     return out, pen + NAME.bounds(".")[2] * s * 1.15 - x
 

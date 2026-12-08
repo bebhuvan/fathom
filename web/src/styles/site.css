@@ -1,23 +1,27 @@
 /* Pry's one stylesheet: the "Margin" language (DECISIONS.md #43; the canvas is the spec).
-   White paper with a dark mode of its own, Newsreader for reading and display with Instrument Sans
+   White paper with a dark mode of its own, Piazzolla for reading and display with Instrument Sans
    for labels, labels in a margin column, the times of the three speeds set large, subject rings in
    one even family of colours, and coral for what is new. Rules and reasons: ../../DESIGN.md.
    One file, cached once for every page. No inline styles anywhere (the security policy forbids them):
    per-item colour comes from classes that set custom properties. Phone first; wider screens add. */
 
+/* Piazzolla's letters are taller than most serifs at the same size; it is scaled to 94% so the
+   sizes in this file read as intended (DECISIONS.md #46). */
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Piazzolla";
+  src: url("/fonts/piazzolla-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  size-adjust: 94%;
 }
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Piazzolla";
+  src: url("/fonts/piazzolla-latin-opsz-italic.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: italic;
   font-display: swap;
+  size-adjust: 94%;
 }
 @font-face {
   font-family: "Instrument Sans";
@@ -56,7 +60,7 @@
   --warn: #9a6500; /* 5.0:1 on paper: it is used as text */
   --bad: #c23b28;
 
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --serif: "Piazzolla", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --display: var(--serif);
   --mono: var(--sans);
@@ -250,7 +254,7 @@ h3,
 h4 {
   font-family: var(--serif);
   font-weight: 450;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.006em;
   line-height: 1.12;
 }
 .plain {
@@ -448,9 +452,14 @@ html[data-offline-saved] .offline {
   margin-left: -3px;
 }
 /* The logo's coral full stop, set tight against the name as in public/logo.svg. */
+/* The serif sets the minute mark well clear of its digit; pulled back so 10′ reads as one mark. */
+.prime {
+  margin-left: -0.2em;
+}
+/* With the name's own tracking (-0.045em) this matches NAME_STOP_GAP in scripts/draw-logo.py. */
 .name-stop {
   color: var(--accent);
-  margin-left: 0.04em;
+  margin-left: -0.025em;
 }
 .mast-name:hover {
   color: var(--ink);
@@ -589,7 +598,7 @@ html[data-offline-saved] .offline {
   line-height: 1;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.011em;
 }
 .tb.sh-fast h1 {
   font-weight: 300;
@@ -619,7 +628,7 @@ html[data-offline-saved] .offline {
 .sh :is(h1, h2) {
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
   line-height: 1.05;
 }
 .sh-fast :is(h1, h2) {
@@ -690,7 +699,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(28px, 4.1vw, 47px);
   line-height: 1.2;
   font-weight: 350;
-  letter-spacing: -0.017em;
+  letter-spacing: -0.007em;
   max-width: 960px;
   text-wrap: pretty;
 }
@@ -728,7 +737,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(36px, 4.4vw, 52px);
   line-height: 1;
   font-style: italic;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 /* Depth is weight: the time and the title grow heavier with the time a section takes. */
 .o-fast .opener-mark {
@@ -1073,7 +1082,7 @@ html[data-offline-saved] .offline {
   font-size: 21px;
   line-height: 1.25;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.004em;
   text-decoration: none;
 }
 .read-title:hover {
@@ -1091,7 +1100,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(28px, 3.4vw, 40px);
   line-height: 1.22;
   font-weight: 300;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.005em;
   max-width: 900px;
 }
 .read-featured .read-title {
@@ -1118,7 +1127,7 @@ html[data-offline-saved] .offline {
   font-size: 23px;
   line-height: 1.24;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.004em;
   text-wrap: pretty;
 }
 .pcard-h a {
@@ -1192,7 +1201,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(36px, 5vw, 62px);
   line-height: 1.02;
   font-weight: 400;
-  letter-spacing: -0.026em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .story-open-h a,
@@ -1269,7 +1278,7 @@ html[data-offline-saved] .offline {
   font-size: 26px;
   line-height: 1.12;
   font-weight: 450;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.006em;
   text-wrap: balance;
 }
 .story-entry-claim {
@@ -1728,7 +1737,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(40px, 6.6vw, 92px);
   line-height: 0.98;
   font-weight: 450;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.013em;
   text-wrap: balance;
 }
 .story-claim {
@@ -1821,7 +1830,7 @@ html[data-offline-saved] .offline {
   line-height: 1.16;
   font-weight: 300;
   font-style: italic;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.006em;
   text-wrap: balance;
 }
 .pull figcaption {
@@ -1892,7 +1901,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(24px, 2.8vw, 36px);
   line-height: 1.25;
   font-weight: 350;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.005em;
   text-wrap: pretty;
 }
 .story-test-box dl {
@@ -2005,7 +2014,7 @@ html[data-offline-saved] .offline {
   font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1.05;
   font-weight: 450;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .story-next a:hover .story-next-h {
@@ -2151,7 +2160,7 @@ html[data-offline-saved] .offline {
   margin-top: 4px;
   font-size: 22px;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.006em;
 }
 .topic-band h2 a {
   text-decoration: none;
@@ -2174,7 +2183,7 @@ html[data-offline-saved] .offline {
   font-weight: 500;
   font-size: 20px;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.004em;
   text-decoration: none;
 }
 .qrow-h:hover {
@@ -2240,7 +2249,7 @@ html[data-offline-saved] .offline {
   font-style: italic;
   font-size: 32px;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 .qhero .meta {
   margin-top: 18px;
@@ -2347,7 +2356,7 @@ html[data-offline-saved] .offline {
   margin-top: 8px;
   font-size: 38px;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
   max-width: 18ch;
 }
 .topic-hero .tb-intro {
@@ -2740,7 +2749,7 @@ mark {
 .pitch h1 {
   font-size: 38px;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.014em;
 }
 .pitch p {
   margin-top: 22px;
@@ -2764,7 +2773,7 @@ mark {
   font-weight: 600;
   font-size: 36px;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
 }
 .steps span {
   display: block;
@@ -2820,7 +2829,7 @@ mark {
   margin-top: 10px;
   font-size: 44px;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.014em;
 }
 .lost p {
   margin-top: 20px;
@@ -3126,7 +3135,7 @@ a[rel="license"] {
   border-top: 1px solid var(--rule);
   font-size: 24px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
 }
 .essay-body p {
   font-size: 18px;

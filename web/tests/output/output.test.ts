@@ -8,9 +8,9 @@ import { join, relative } from "node:path";
 
 const DIST = new URL("../../dist/", import.meta.url).pathname;
 const JS_BUDGET_BYTES = 50 * 1024;
-// Two Newsreader files (roman and italic, with optical sizing) and Instrument Sans: about 310 KB,
-// fetched once and then cached for a year and kept by the service worker (DECISIONS.md #45).
-const FONT_BUDGET_BYTES = 320 * 1024;
+// Two Piazzolla files (roman and italic, with optical sizing) and Instrument Sans: about 183 KB,
+// fetched once and then cached for a year and kept by the service worker (DECISIONS.md #45, #46).
+const FONT_BUDGET_BYTES = 200 * 1024;
 
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = [];
@@ -339,6 +339,21 @@ test("the fonts stay within their budget", async () => {
     total <= FONT_BUDGET_BYTES,
     `fonts are ${total} bytes, over the ${FONT_BUDGET_BYTES}-byte budget`,
   );
+});
+
+test("the speed marks keep the minute mark in its own span, pulled to its digit", async () => {
+  // Piazzolla sets ′ well clear of the digit; TimeMark and .prime close the gap (DECISIONS.md #46).
+  const home = await readFile(join(DIST, "index.html"), "utf8");
+  for (const n of ["1", "10", "20"]) {
+    assert.ok(home.includes(`${n}<span class="prime">′</span>`), `the ${n}′ mark lost its span`);
+  }
+  const dir = join(DIST, "_astro");
+  const css = (
+    await Promise.all(
+      (await readdir(dir)).filter((f) => f.endsWith(".css")).map((f) => readFile(join(dir, f), "utf8")),
+    )
+  ).join("");
+  assert.match(css, /\.prime\s*\{\s*margin-left:\s*-/);
 });
 
 test("the service worker saves fonts in the cache it serves them from", async () => {

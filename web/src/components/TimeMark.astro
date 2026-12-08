@@ -1,0 +1,18 @@
+---
+// A speed's time as set large (1′, 10′, 20′, months). The minute mark sits in its own span: the
+// serif sets it well clear of the digit, and the stylesheet pulls it back so 10′ reads as one mark.
+interface Props {
+  mark: string;
+}
+const { mark } = Astro.props;
+const primed = mark.endsWith("′");
+---
+
+{primed ? (
+  <>
+    {mark.slice(0, -1)}
+    <span class="prime">′</span>
+  </>
+) : (
+  mark
+)}

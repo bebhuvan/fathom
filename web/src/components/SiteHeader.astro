@@ -5,6 +5,7 @@
 // every other page, beside the site's sections.
 import { site } from "../site.config.ts";
 import { getCollection } from "../data/load.ts";
+import TimeMark from "./TimeMark.astro";
 import { count, formatLongDay, issueName, motto, questionsMark, speeds } from "./vocabulary.ts";
 
 export type Current = "new" | "questions" | "tests" | "research" | "issues" | "about" | "search";
@@ -118,7 +119,7 @@ const utility: Array<[Current, string, string]> = [
             <li>
               <a href={c.href} class={c.tone}>
                 <span class="mast-mark" aria-hidden="true">
-                  {c.mark}
+                  <TimeMark mark={c.mark} />
                 </span>
                 <span class="mast-title">{c.title}</span>
                 <span class="mast-note">{c.note}</span>
