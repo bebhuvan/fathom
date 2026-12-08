@@ -582,5 +582,4 @@ plainly.
 
 Rejected: dropping section intros altogether (a first-time reader still needs one plain line);
 keeping "All the way down" as a brand phrase (cryptic, against #26's plain-language rule);
-"Overlooked research" (retired in #26); cute alternatives ("Everyone's talking about", "On the
-turn").
+"Overlooked research" (retired in #26); cuter names ("Everyone's talking about").
