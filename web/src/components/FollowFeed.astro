@@ -1,0 +1,30 @@
+---
+// The end of the home page: how to have Pry come to you, through any feed reader. No account, no
+// email address. The address is selectable on its own; site.js adds a Copy link where the browser
+// allows copying.
+import { site } from "../site.config.ts";
+
+const feed = new URL("/feed.xml", site.url).href;
+---
+
+<section class="follow mg" aria-labelledby="follow-h">
+  <span></span>
+  <div>
+    <h2 id="follow-h" class="follow-h">
+      Read Pry in your feed reader
+    </h2>
+    <p class="follow-p">
+      Add this address to any feed reader, such as Feedly, Inoreader, NetNewsWire or Readwise Reader, and
+      every new story will come to you. You need no account and no email address.
+    </p>
+    <p class="follow-addr">
+      <code>{feed}</code>
+      <button type="button" class="copy-feed" data-copy={feed} hidden>
+        Copy
+      </button>
+    </p>
+    <p class="follow-more">
+      <a href="/rss/">New to feeds? A love letter to RSS</a>
+    </p>
+  </div>
+</section>

@@ -91,8 +91,3 @@ test("a carried count of 12 says 12 or more, because the pipeline stops counting
   assert.equal(carriedWords.carriedCount(11), "11");
   assert.equal(carriedWords.carriedCount(12), "12+");
 });
-
-test("after the lead source, two sources read 'and one other', more read 'and others'", () => {
-  assert.equal(carriedWords.others(2), "and one other");
-  assert.equal(carriedWords.others(3), "and others");
-});

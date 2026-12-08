@@ -1,0 +1,22 @@
+---
+// One quiet line under a long piece: save it to Readwise Reader, or, where the browser has a share
+// menu (phones), hand it to whatever reading app the reader uses (Instapaper, Notes…). Plain links:
+// nothing loads from Readwise, and Pry learns nothing. The share link starts hidden and site.js
+// shows it only where the browser can share. Readwise documents the save address; Instapaper
+// documents none, so it is reached through the share menu rather than a guessed link.
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const readerSave = `https://wise.readwise.io/save?url=${encodeURIComponent(url)}`;
+---
+
+<p class="later">
+  <a href={readerSave} rel="noopener">
+    Save to Readwise Reader
+  </a>
+  <button type="button" class="later-share" data-url={url} data-title={title} hidden>
+    <span aria-hidden="true">· </span>Share
+  </button>
+</p>

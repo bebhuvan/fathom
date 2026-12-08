@@ -1,11 +1,12 @@
 ---
 // A long read, opened with the writer's own first lines (their words, so italic, inside quotation
-// marks) and signed with the title, the publication, the kind of writer and the reading time. It
-// links to the writer; Pry does not republish the piece. The first read of an issue can be featured:
-// its lines set large, hanging from a quotation mark in the margin.
+// marks), then its title and the publication as the quote's caption, and the reading time (in the
+// margin on wide screens). It links to the writer; Pry does not republish the piece. The first read
+// of an issue can be featured: its lines set large.
 import type { OpeningLine } from "../data/schema.ts";
-import Mark from "./Mark.astro";
-import { sourceKinds, subjectName, subjectTone } from "./vocabulary.ts";
+import ReadLater from "./ReadLater.astro";
+import SourceLine from "./SourceLine.astro";
+import { subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
   read: OpeningLine;
@@ -14,11 +15,15 @@ interface Props {
 }
 const { read: o, id, featured = false } = Astro.props;
 // Some first lines arrive inside quotation marks; ours go round them once.
-const firstLines = o.opening_line.trim().replace(/^[“"']+|[”"']+$/g, "");
-const kind = sourceKinds[o.provenance_kind].singular;
+const firstLines = o.opening_line.trim().replace(/^[“"'‘]+|[”"'’]+$/g, "");
 ---
 
 <article class={`read ${subjectTone(o.catalogue_class)}${featured ? " read-featured" : ""}`} id={id}>
+  {o.read_minutes > 0 && (
+    <p class="mtime">
+      <b>{o.read_minutes}</b> min
+    </p>
+  )}
   <blockquote class="read-line">
     <p>
       <span class="read-open" aria-hidden="true">
@@ -31,11 +36,9 @@ const kind = sourceKinds[o.provenance_kind].singular;
   <div class="read-sign">
     <a class="read-title" href={o.url}>
       {o.title}
+      <span class="sr-only"> ({subjectName(o.catalogue_class)})</span>
     </a>
-    <p class="tag">
-      <i class="ring" aria-hidden="true" />
-      {subjectName(o.catalogue_class)} · <Mark kind={o.provenance_kind} /> {o.source_name} · {kind}
-      {o.read_minutes > 0 && <> · {o.read_minutes} minutes</>}
-    </p>
+    <SourceLine name={o.source_name} />
+    <ReadLater url={o.url} title={o.title} />
   </div>
 </article>

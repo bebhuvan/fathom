@@ -1,6 +1,7 @@
 ---
 // A paper in the list under the research cards: the question, why it matters, the source.
 import type { Unheard } from "../data/schema.ts";
+import { sourceParts } from "../data/sources.ts";
 
 interface Props {
   paper: Unheard;
@@ -19,10 +20,7 @@ const { paper: p, n } = Astro.props;
     </a>
     {p.why_it_matters && <p class="pline-p">{p.why_it_matters}</p>}
     <p class="tag">
-      <span class="g p-res" aria-hidden="true">
-        ▲
-      </span>
-      {p.source_name}
+      <b>{sourceParts(p.source_name).name}</b>
       {p.pdf_page_count > 0 ? ` · ${p.pdf_page_count} pages` : ""}
     </p>
   </div>

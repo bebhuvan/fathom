@@ -2,7 +2,10 @@
 // The masthead on every page. A thin line on top carries the motto, the day and the ways round the
 // site. Under it the name, set large in the margin column. On the home page the name sits beside the
 // issue's contents (the three speeds and the questions, each with its time and today's count); on
-// every other page, beside the site's sections.
+// every other page, beside the site's sections. On phones, a slim bar slides in once the masthead
+// has scrolled away (site.js): on the home page the four time marks, each a jump to its section, the
+// one you are reading underlined; elsewhere the site's sections. Wide screens on the home page have
+// the pinned marks instead, so there the bar is for phones only.
 import { site } from "../site.config.ts";
 import { getCollection } from "../data/load.ts";
 import TimeMark from "./TimeMark.astro";
@@ -143,3 +146,38 @@ const utility: Array<[Current, string, string]> = [
     )}
   </div>
 </header>
+
+<nav class={`speedbar${home ? " speedbar-home" : ""}`} aria-label="Jump to">
+  <a class="sb-name" href="/">
+    {site.name}
+    <span class="name-stop" aria-hidden="true">
+      .
+    </span>
+  </a>
+  <ul>
+    {home
+      ? contents.map((c) => (
+          <li>
+            <a href={c.href} data-sec={c.href.slice(1)}>
+              <span class="sb-mark" aria-hidden="true">
+                <TimeMark mark={c.mark} />
+              </span>
+              <span class="sb-word">{c.title}</span>
+            </a>
+          </li>
+        ))
+      : [...sections, ...utility].map(([key, href, label]) => (
+          <li>
+            <a href={href} aria-current={key === current ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+  </ul>
+  <a class="sb-search" href="/search/" aria-label="Search">
+    <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+      <circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+      <path d="M11.2 11.2L16 16" stroke="currentColor" stroke-width="1.4"></path>
+    </svg>
+  </a>
+</nav>

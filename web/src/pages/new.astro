@@ -38,6 +38,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
           <Wire
             entries={log}
             anchors
+            marks
             dayLevel={2}
             knownStoryIds={knownStoryIds}
             knownQuestionSlugs={knownQuestionSlugs}
@@ -75,7 +76,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
         <li class="p-ind">
           <span class="g">●</span> Writer · <span class="g">○</span> Essayist: an independent writer
         </li>
-        <li>“+2 more” lists the other sources that ran it.</li>
+        <li>“and 2 others” lists the other sources that ran it.</li>
       </ul>
     </aside>
   </div>

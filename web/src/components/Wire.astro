@@ -7,6 +7,7 @@ import { storyIdFromReference } from "../data/collection.ts";
 import { byDay, indiaTime } from "../data/whatsnew.ts";
 import { itemAnchor } from "../data/search.ts";
 import Mark from "./Mark.astro";
+import SourceLine from "./SourceLine.astro";
 import { formatShortDay, subjectName, subjectOrder, subjectTone } from "./vocabulary.ts";
 
 interface Props {
@@ -15,8 +16,8 @@ interface Props {
   phoneShown?: number;
   /** Give each item an id, so search results can point at it (only one list per site may). */
   anchors?: boolean;
-  /** A line under the river linking to the full archive. */
-  endLink?: boolean;
+  /** A line under the river linking to the full list, with how many items it holds. */
+  endLink?: number;
   /** Heading level for the days: 3 under a section heading (home), 2 on a page of its own. */
   dayLevel?: 2 | 3;
   /** Known `/stories/<id>/` IDs and `/questions/<slug>/` slugs for safe cross-section links. */
@@ -24,16 +25,19 @@ interface Props {
   knownQuestionSlugs?: Set<string>;
   /** The newest items are shown above (the home page's front), so none of these is the latest. */
   continued?: boolean;
+  /** Lead each source with its kind-of-source mark; for pages that key the marks. */
+  marks?: boolean;
 }
 const {
   entries,
   phoneShown,
   anchors = false,
-  endLink = false,
+  endLink,
   dayLevel = 3,
   knownStoryIds,
   knownQuestionSlugs,
   continued = false,
+  marks = false,
 } = Astro.props;
 const DayHeading = dayLevel === 2 ? "h2" : "h3";
 const days = byDay(entries);
@@ -100,19 +104,14 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                 </p>
                 <a class="item-h" href={link.url}>
                   {x.delta_line}
+                  <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
                 </a>
-                <p class="tag item-tag">
-                  <i class="ring" aria-hidden="true" />
-                  <span class="item-subject">{subjectName(x.catalogue_class)}</span> ·{" "}
-                  <span class="item-src">
-                    <Mark kind={link.provenance_kind} /> {link.source_name}
-                  </span>
-                </p>
+                <SourceLine name={link.source_name} kind={marks ? link.provenance_kind : undefined} />
                 {showRelDirect && (
                   <ul class="item-also">
                     {rel.map((r) => (
                       <li>
-                        <Mark kind={r.provenance_kind} /> <b>{r.source_name}</b> ·{" "}
+                        {marks && <Mark kind={r.provenance_kind} />} <b>{r.source_name}</b> ·{" "}
                         <a href={r.url}>{r.title}</a>
                       </li>
                     ))}
@@ -121,17 +120,12 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                 {showRelToggle && (
                   <details class="item-more">
                     <summary class="more">
-                      +{rel.length} more ·{" "}
-                      {rel
-                        .slice(0, 2)
-                        .map((r) => r.source_name)
-                        .join(", ")}
-                      {rel.length > 2 ? "…" : ""}
+                      {rel.length === 1 ? "and 1 other" : `and ${rel.length} others`}
                     </summary>
                     <ul class="item-also">
                       {rel.map((r) => (
                         <li>
-                          <Mark kind={r.provenance_kind} /> <b>{r.source_name}</b> ·{" "}
+                          {marks && <Mark kind={r.provenance_kind} />} <b>{r.source_name}</b> ·{" "}
                           <a href={r.url}>{r.title}</a>
                         </li>
                       ))}
@@ -158,13 +152,13 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
     <>
       <input type="checkbox" id="wire-more" class="chip-input more-input" />
       <label for="wire-more" class="more-toggle">
-        Show all {entries.length}
+        Show the other {entries.length - phoneShown}
       </label>
     </>
   )}
-  {endLink && (
+  {endLink !== undefined && (
     <p class="wire-end meta">
-      <a href="/new/">All {entries.length} items, by day →</a>
+      <a href="/new/">All {endLink} items, by day →</a>
     </p>
   )}
 </div>

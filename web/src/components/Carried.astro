@@ -1,8 +1,10 @@
 ---
 // Two columns above What's new on the home page: what many of the outlets we read carried, with how
 // many sources had it set large, and what only one source had. Both come straight from the items'
-// source counts; a quiet day shows fewer rather than padding either list.
+// source counts; a quiet day shows fewer rather than padding either list. Under each headline, the
+// source that ran it first; the count already says how many others did.
 import type { StreamEntry } from "../data/schema.ts";
+import SourceLine from "./SourceLine.astro";
 import { carriedWords, subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
@@ -30,12 +32,9 @@ const { most, one } = Astro.props;
               <div>
                 <a class="carried-hl" href={x.lead_link.url}>
                   {x.delta_line}
+                  <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
                 </a>
-                <p class="tag">
-                  <i class="ring" aria-hidden="true" />
-                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}{" "}
-                  {carriedWords.others(x.source_count)}
-                </p>
+                <SourceLine name={x.lead_link.source_name} />
               </div>
             </li>
           ))}
@@ -54,11 +53,9 @@ const { most, one } = Astro.props;
               <div>
                 <a class="carried-hl" href={x.lead_link.url}>
                   {x.delta_line}
+                  <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
                 </a>
-                <p class="tag">
-                  <i class="ring" aria-hidden="true" />
-                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}
-                </p>
+                <SourceLine name={x.lead_link.source_name} />
               </div>
             </li>
           ))}

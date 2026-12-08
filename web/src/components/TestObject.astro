@@ -1,0 +1,26 @@
+---
+// A story's test, drawn the same way wherever it appears: a heavy rule in the colour of its state,
+// the state, then "We are wrong if" and the event that would prove the story wrong. Compact in a
+// list of stories, full size for the lead story.
+import type { TripwireStatus } from "../data/schema.ts";
+import StatusIcon from "./StatusIcon.astro";
+import { afterWrongIf, stateTone, testStates } from "./vocabulary.ts";
+
+interface Props {
+  status: TripwireStatus;
+  condition: string;
+  compact?: boolean;
+}
+const { status, condition, compact = false } = Astro.props;
+---
+
+<div class={`test-obj ${stateTone(status)}${compact ? " test-compact" : ""}`}>
+  <p class="test-head">
+    <StatusIcon status={status} />
+    <b>{testStates[status].label}</b>
+    <span>the test</span>
+  </p>
+  <p class="test-text">
+    <span class="test-if">We are wrong if</span> {afterWrongIf(condition)}.
+  </p>
+</div>

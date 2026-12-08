@@ -236,18 +236,8 @@ export const carriedWords = {
   mostNote: "The number is how many sources ran it.",
   one: "Easy to miss",
   oneNote: "Only one source has run these so far.",
-  /** After the lead source: the rest of the sources that carried an item (n is the total). */
-  others: (n: number) => (n === 2 ? "and one other" : "and others"),
   /** The pipeline stops adding sources to an item at 12, so 12 means "12 or more". */
   carriedCount: (n: number) => (n >= 12 ? "12+" : String(n)),
-} as const;
-
-/** Questions we follow on the home page. */
-export const questionWords = {
-  alone: "Not yet linked to others",
-  moved: "Moved today",
-  newLink: "new",
-  others: "Also linked",
 } as const;
 
 /** The last line of every page. */
@@ -292,8 +282,7 @@ export const speedIntros = {
 } as const;
 
 /** Under "Questions we follow" on the home page. */
-export const questionsIntro =
-  "Questions we keep open for months and add to as the evidence comes in. Linked questions are joined by a line.";
+export const questionsIntro = "Questions we keep open for months and add to as the evidence comes in.";
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
  * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */

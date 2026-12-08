@@ -1,0 +1,83 @@
+---
+// Questions we follow on the home page, by what has happened to them. Recently moved: each question
+// a source has moved, newest first, with its latest entry hung off it on a short rule and the day it
+// came in (in the margin on wide screens). Still waiting: the rest, quieter. Each says how many other
+// questions it is linked to; the connections page draws the links.
+import type { Question } from "../data/collection.ts";
+import { byActivity } from "../data/questions.ts";
+import { count, formatShortDay, subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  questions: Question[];
+}
+const { moved, waiting } = byActivity(Astro.props.questions);
+const linked = (q: Question) =>
+  q.connections.length > 0 ? ` · linked to ${count(q.connections.length, "other", "others")}` : "";
+---
+
+<div class="qx">
+  {moved.length > 0 && (
+    <>
+      <h3 class="qx-h">
+        Recently moved <span>{moved.length}</span>
+      </h3>
+      <ol class="qx-moved">
+        {moved.map((q) => {
+          const last = q.thread.nodes.at(-1)!;
+          const n = q.thread.nodes.length;
+          return (
+            <li class={`qm ${subjectTone(q.subject ?? "VA")}`}>
+              <p class="qm-when">{formatShortDay(last.event_date)}</p>
+              <div>
+                <p class="tag q-meta">
+                  <i class="ring" aria-hidden="true" />
+                  {subjectName(q.subject)}
+                  {q.thread.status === "INFLECTING" && (
+                    <>
+                      {" · "}
+                      <span class="q-turn">shifting</span>
+                    </>
+                  )}
+                </p>
+                <h4 class="qm-q">
+                  <a href={`/questions/${q.thread.slug}/`}>{q.thread.question}</a>
+                </h4>
+                <div class="qm-entry">
+                  <p class="qm-lbl">
+                    Latest<span class="qm-date">, {formatShortDay(last.event_date)}</span>
+                  </p>
+                  <p class="qm-head">{last.headline}</p>
+                  {last.body_note && <p class="qm-note">{last.body_note}</p>}
+                </div>
+                <p class="tag qm-count">
+                  {count(n, "entry", "entries")} · followed since {formatShortDay(q.thread.started_at)}
+                  {linked(q)}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  )}
+  {waiting.length > 0 && (
+    <>
+      <h3 class="qx-h">
+        Still waiting <span>{waiting.length}</span>
+      </h3>
+      <p class="qx-note">We follow these, but nothing has happened yet.</p>
+      <ul class="qx-wait">
+        {waiting.map((q) => (
+          <li class={subjectTone(q.subject ?? "VA")}>
+            <a href={`/questions/${q.thread.slug}/`}>{q.thread.question}</a>
+            <p class="tag q-meta">
+              <i class="ring" aria-hidden="true" />
+              {subjectName(q.subject)} · since {formatShortDay(q.thread.started_at)}
+              {linked(q)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</div>

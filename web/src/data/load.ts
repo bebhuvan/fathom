@@ -13,6 +13,7 @@ import {
   streamFile,
   threadsFile,
 } from "./schema.ts";
+import { typesetStrings } from "./typeset.ts";
 
 async function readJson<T extends z.ZodType>(path: string, schema: T): Promise<z.infer<T>> {
   const text = await readFile(path, "utf8");
@@ -24,7 +25,8 @@ async function readJson<T extends z.ZodType>(path: string, schema: T): Promise<z
       .join("\n");
     throw new Error(`Pipeline file ${path} does not match the site's schema:\n${problems}`);
   }
-  return result.data;
+  // Curly quotes are set here, once, so every page and feed shows the same text.
+  return typesetStrings(result.data);
 }
 
 export async function loadCollection(dataDir: string): Promise<Collection> {

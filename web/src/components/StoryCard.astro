@@ -1,21 +1,12 @@
 ---
-// One of our stories in a list: its number in the issue (i, ii, iii), the headline, the claim, and
-// the subject and test state. The first story of a section can be opened out: a larger headline,
-// the claim, the case on each side when the story has one, and the test that would prove it wrong.
+// One of our stories in a list: its number in the issue (i, ii, iii), the headline, the claim, the
+// subject, and its test. The first story of a section can be opened out: a larger headline, the
+// claim, the case on each side when the story has one, and its test at full size.
 // Being first is the issue's order, not a ranking. The headline links to the story's own page;
 // nothing else on the site gets one.
 import type { Story } from "../data/collection.ts";
-import StatusIcon from "./StatusIcon.astro";
-import {
-  afterWrongIf,
-  roman,
-  stateTone,
-  storyNumber,
-  stripCitations,
-  subjectName,
-  subjectTone,
-  testStates,
-} from "./vocabulary.ts";
+import TestObject from "./TestObject.astro";
+import { roman, storyNumber, stripCitations, subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
   story: Story;
@@ -36,7 +27,7 @@ const n = roman(storyNumber(s.accession_id));
   <article class={`story-open ${subjectTone(s.catalogue_class)}`}>
     <p class="tag">
       <i class="ring" aria-hidden="true" />
-      {subjectName(s.catalogue_class)} · {s.accession_id}
+      {subjectName(s.catalogue_class)}
     </p>
     <h3 class="story-open-h">
       <a href={href}>{s.headline}</a>
@@ -54,12 +45,7 @@ const n = roman(storyNumber(s.accession_id));
         </div>
       </div>
     )}
-    <p class={`wrong-if ${stateTone(status)}`}>
-      <StatusIcon status={status} />
-      <span>
-        <b>{testStates[status].label}.</b> We are wrong if {afterWrongIf(wrongIf)}.
-      </span>
-    </p>
+    <TestObject status={status} condition={wrongIf} />
   </article>
 ) : (
   <article class={`story-entry ${subjectTone(s.catalogue_class)}`}>
@@ -71,13 +57,11 @@ const n = roman(storyNumber(s.accession_id));
         <a href={href}>{s.headline}</a>
       </h3>
       <p class="story-entry-claim">{stripCitations(s.claim)}</p>
-      <p class={`tag ${stateTone(status)}`}>
+      <p class="tag">
         <i class="ring" aria-hidden="true" />
-        {subjectName(s.catalogue_class)} ·{" "}
-        <span class="state">
-          <StatusIcon status={status} /> {testStates[status].label}
-        </span>
+        {subjectName(s.catalogue_class)}
       </p>
+      <TestObject status={status} condition={wrongIf} compact />
     </div>
   </article>
 )}

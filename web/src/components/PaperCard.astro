@@ -1,7 +1,11 @@
 ---
-// A paper nobody else covered: who published it, the question it asks, what it found, why that
-// matters, and a link to the paper itself with its length.
+// A paper few have noticed. What it found is the headline; above it, the journal and the question
+// it asked (which links to the paper's page); below, why that matters, a link to the paper itself
+// with its length, and a line to save it for later. A paper without a stated finding leads with its
+// question instead.
 import type { Unheard } from "../data/schema.ts";
+import ReadLater from "./ReadLater.astro";
+import { sourceParts } from "../data/sources.ts";
 import { subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
@@ -12,28 +16,31 @@ interface Props {
 const { paper: p, id, headingLevel = 3 } = Astro.props;
 const pages = p.pdf_page_count;
 const H = headingLevel === 2 ? "h2" : "h3";
+const asked = p.question || p.title;
 ---
 
 <article class={`pcard ${subjectTone(p.catalogue_class)}`} id={id}>
-  <p class="tag">
+  <p class="pc-src">
     <i class="ring" aria-hidden="true" />
-    {subjectName(p.catalogue_class)} ·{" "}
-    <span class="g p-res" aria-hidden="true">
-      ▲
-    </span>
-    {p.source_name}
+    <b>{sourceParts(p.source_name).name}</b>
+    <span class="sr-only"> ({subjectName(p.catalogue_class)})</span>
   </p>
-  <H class="pcard-h">
-    <a href={p.url}>{p.question || p.title}</a>
-  </H>
-  {p.finding && (
-    <p class="pcard-p">
-      <i>What they found.</i> {p.finding}
-    </p>
+  {p.finding ? (
+    <>
+      <p class="pc-q">
+        <span class="pc-q-lbl">The question:</span> <a href={p.url}>{asked}</a>
+      </p>
+      <H class="pc-found">{p.finding}</H>
+    </>
+  ) : (
+    <H class="pc-found">
+      <a href={p.url}>{asked}</a>
+    </H>
   )}
   {p.why_it_matters && (
-    <p class="pcard-p">
-      <i>Why it matters.</i> {p.why_it_matters}
+    <p class="pc-why">
+      <b>Why it matters</b>
+      {p.why_it_matters}
     </p>
   )}
   <p class="pcard-link">
@@ -47,4 +54,5 @@ const H = headingLevel === 2 ? "h2" : "h3";
       </span>
     )}
   </p>
+  <ReadLater url={p.url} title={asked} />
 </article>

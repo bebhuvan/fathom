@@ -7,7 +7,7 @@
 //   from the cache when present.
 // - Everything else: network first, saved copy only when offline.
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-const VERSION = "v8";
+const VERSION = "v9";
 const PAGES = `fathom-pages-${VERSION}`;
 const ASSETS = `fathom-assets-${VERSION}`;
 const MAX_PAGES = 40;

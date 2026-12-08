@@ -427,3 +427,47 @@ test("every colour used for text reads at 4.5:1 on its paper, light and dark", a
     }
   }
 });
+
+test("“Show the other N” hides the rest of What's new until pressed (the checkbox follows the list)", async () => {
+  const home = pages.find((p) => p.file === "index.html")!.html;
+  const river = home.indexOf('class="river"');
+  const toggle = home.indexOf('class="chip-input more-input"');
+  assert.ok(river > 0 && toggle > river, "the checkbox comes after the list");
+  // So a rule starting ".more-input ~" can never reach the list; it must ask the whole wire.
+  const dir = join(DIST, "_astro");
+  const css = (
+    await Promise.all(
+      (await readdir(dir)).filter((f) => f.endsWith(".css")).map((f) => readFile(join(dir, f), "utf8")),
+    )
+  ).join("");
+  assert.match(css, /\.wire:has\(\.more-input:not\(:checked\)\)\s*\.river\s*\.extra\s*\{\s*display:\s*none/);
+});
+
+test("the home page does not repeat an item from Widely reported or Easy to miss in the list below", () => {
+  const home = pages.find((p) => p.file === "index.html")!.html;
+  const carried = home.slice(home.indexOf('class="carried"'), home.indexOf('class="river"'));
+  const above = [...carried.matchAll(/class="carried-hl" href="([^"]+)"/g)].map((m) => m[1]);
+  const river = home.slice(home.indexOf('class="river"'));
+  const below = [...river.matchAll(/class="item-h" href="([^"]+)"/g)].map((m) => m[1]);
+  for (const url of above) assert.ok(!below.includes(url), `${url} is listed twice`);
+});
+
+test("read-later links go to Readwise's documented save address, with the piece's address encoded", () => {
+  const home = pages.find((p) => p.file === "index.html")!.html;
+  const links = [...home.matchAll(/<p class="later"><a href="([^"]+)"/g)].map((m) => m[1]!);
+  assert.ok(links.length > 0);
+  for (const href of links) {
+    assert.match(href, /^https:\/\/wise\.readwise\.io\/save\?url=https%3A%2F%2F/);
+  }
+});
+
+test("the phone bar's links on the home page each have a name for screen readers", () => {
+  const home = pages.find((p) => p.file === "index.html")!.html;
+  const bar = home.slice(
+    home.indexOf('class="speedbar'),
+    home.indexOf("</nav>", home.indexOf('class="speedbar')),
+  );
+  const links = [...bar.matchAll(/<a href="#[^"]+"[^>]*>(.*?)<\/a>/gs)].map((m) => m[1]!);
+  assert.equal(links.length, 4);
+  for (const inner of links) assert.match(inner, /class="sb-word">[^<]+</);
+});

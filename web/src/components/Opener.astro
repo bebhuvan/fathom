@@ -2,6 +2,9 @@
 // A home section's opener: its time set large in the margin (1′, 10′, 20′, months), the title in
 // italic beside it, a sentence on what it holds and its count. The weight of the mark and title
 // grows with the time the section takes. Anything passed in the slot (filters) follows the sentence.
+// On wide screens the mark is pinned instead: a copy rides in the margin for the length of the
+// section (sticky, zero height), and gains the section's name once it is pinned (CSS scroll-state).
+// The opener sits directly in its section, so the pin's sticky range is that section.
 import TimeMark from "./TimeMark.astro";
 
 interface Props {
@@ -15,6 +18,12 @@ interface Props {
 const { id, mark, title, intro, note, tone } = Astro.props;
 ---
 
+<div class="pin" aria-hidden="true">
+  <span class="pin-mark">
+    <TimeMark mark={mark} />
+  </span>
+  <span class="pin-title">{title}</span>
+</div>
 <div class={`opener mg o-${tone}`}>
   <p class="opener-mark" aria-hidden="true">
     <TimeMark mark={mark} />

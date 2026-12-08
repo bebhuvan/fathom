@@ -1,0 +1,29 @@
+---
+// Who published an item, on a line of its own under its headline: the publication in ink, the
+// writer in grey beside it when we know one, and the subject's ring in front. The subject itself is
+// read out with the headline (as hidden text), so the line stays short. Anything in the slot ("and 5
+// others") follows on the same line. Where a page keys the kinds of source, its mark can lead.
+import type { ProvenanceKind } from "../data/schema.ts";
+import Mark from "./Mark.astro";
+import { sourceParts } from "../data/sources.ts";
+
+interface Props {
+  name: string;
+  /** Show the kind-of-source mark (on pages that explain the marks). */
+  kind?: ProvenanceKind | undefined;
+}
+const { kind } = Astro.props;
+const { name, byline } = sourceParts(Astro.props.name);
+---
+
+<p class="src">
+  <i class="ring" aria-hidden="true" />
+  {kind && (
+    <>
+      <Mark kind={kind} />{" "}
+    </>
+  )}
+  <b>{name}</b>
+  {byline && <span class="src-by">{byline}</span>}
+  <slot />
+</p>
