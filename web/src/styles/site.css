@@ -530,10 +530,10 @@ main:has(> .wrap > .qband:last-child) + .site-foot {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
-  gap: 0 6px;
+  gap: 0 22px;
   overflow-x: auto;
   scrollbar-width: none;
-  margin: 0 calc(-1 * var(--pad)) 14px;
+  margin: 0 calc(-1 * var(--pad)) 20px;
   padding: 0 var(--pad);
   border: 0;
   min-width: 0;
@@ -555,23 +555,21 @@ main:has(> .wrap > .qband:last-child) + .site-foot {
 .chip > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 7px;
+  padding: 10px 0 9px;
+  font-size: var(--fs-small);
   line-height: 1;
-  padding: 8px 11px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink);
+  color: var(--mute);
   white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
 }
 .chip:hover > span {
-  border-color: var(--ink);
+  color: var(--ink);
 }
 input:checked + .chip > span {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--ink);
 }
 input:focus-visible + .chip > span {
   outline: 2px solid var(--accent);
@@ -1022,46 +1020,67 @@ input:focus-visible + .chip > span {
   font-weight: 400;
   color: var(--mute);
 }
+.wire {
+  container-type: inline-size;
+}
+/* One item to a row: on a phone the time and subject share a line above the headline; on wider
+   screens each has its own column, so a day reads down a straight edge. */
 .item {
-  padding: 18px 0 22px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "time subject"
+    "head head"
+    "src src"
+    "more more";
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 16px 0 18px;
   border-bottom: 1px solid var(--line);
 }
-.item-meta {
-  margin-bottom: 6px;
+.item-time {
+  grid-area: time;
+  font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--mute);
   font-variant-numeric: tabular-nums;
 }
-.item-meta b {
-  font-weight: 600;
-  color: var(--ci);
-}
-.item-meta strong {
+.item-time strong {
+  margin-right: 8px;
+  font-family: var(--sans);
   font-weight: 600;
   color: var(--ink);
 }
+.item-subject {
+  grid-area: subject;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ci);
+}
 .item-h {
+  grid-area: head;
   display: block;
+  margin-top: 2px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 20px;
-  line-height: 1.22;
-  letter-spacing: -0.012em;
+  font-size: 19px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   text-decoration: none;
+  max-width: 62ch;
+}
+.item > :is(.item-also, .item-more, .item-bridge) {
+  grid-area: more;
 }
 .item-h:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 .item-src {
-  margin-top: 7px;
-  font-size: 13px;
+  grid-area: src;
+  font-size: var(--fs-meta);
   line-height: 1.45;
-  color: var(--mute);
-}
-.item-src b {
-  font-weight: 600;
-  color: var(--ink);
+  color: var(--ink2);
 }
 .item-src .more {
   color: var(--faint);
@@ -1113,15 +1132,15 @@ input:focus-visible + .chip > span {
 .item-bridge a:hover {
   text-decoration-color: var(--ink);
 }
-/* The latest item leads the river, across its columns and larger. */
+/* The latest item leads, its headline larger. */
 .item-latest {
-  padding: 22px 0 26px;
+  padding: 20px 0 24px;
 }
 .item-latest .item-h {
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  max-width: 26ch;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
 }
 .more-toggle {
   display: inline-flex;
@@ -2932,34 +2951,6 @@ mark {
 }
 
 @media (min-width: 1000px) {
-  .fast .river > li > ol {
-    columns: 2;
-    column-gap: 44px;
-  }
-  .fast .item {
-    break-inside: avoid;
-  }
-  /* The latest: its headline on the left, where it came from on the right. */
-  .fast .item-latest {
-    column-span: all;
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: 56px;
-    align-items: start;
-  }
-  .fast .item-latest > * {
-    grid-column: 2;
-  }
-  .fast .item-latest > .item-meta {
-    grid-column: 1 / -1;
-  }
-  .fast .item-latest > .item-h {
-    grid-column: 1;
-    grid-row: 2 / span 4;
-  }
-  .fast .item-latest > .item-src {
-    margin-top: 8px;
-  }
   .side {
     grid-template-columns: minmax(0, 1fr) 380px;
   }
@@ -2984,9 +2975,6 @@ mark {
 }
 
 @media (min-width: 1240px) {
-  .fast .river > li > ol {
-    columns: 3;
-  }
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2998,6 +2986,24 @@ mark {
   }
   .story-body {
     gap: 0 88px;
+  }
+}
+
+/* The ledger's columns open when the list itself has room, on the home page or beside an aside. */
+@container (min-width: 820px) {
+  .item {
+    grid-template-columns: 64px 128px minmax(0, 1fr) minmax(0, 260px);
+    grid-template-areas:
+      "time subject head src"
+      ". . more more";
+    column-gap: 24px;
+  }
+  .item-h {
+    margin-top: 0;
+  }
+  .item-time strong {
+    display: block;
+    margin-right: 0;
   }
 }
 

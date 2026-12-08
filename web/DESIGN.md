@@ -103,8 +103,9 @@ Funnel faces are preloaded.
   headline as large as the page allows, the claim and test, and their words on a white wash. Under
   it the **contents**: the three speeds with their minutes set large (1, 10, 20). Then the sections in
   the order of the time they take, each with an **opener** (the time, the title, a sentence on what
-  it holds): What's new (the latest across two columns, eight items, the rest behind "Show all"; the
-  72-hour strip sits in the section's opener, under its count), Worth the time with research nobody covered, All the way down with
+  it holds): What's new as a ledger (one item to a row: time, subject, headline, source in
+  fixed columns, hairlines between; eight items, the rest behind "Show all"; the 72-hour strip only
+  on the full What's new page), Worth the time with research nobody covered, All the way down with
   the other stories, then the questions band. DECISIONS.md #38, #39.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
@@ -116,7 +117,8 @@ Funnel faces are preloaded.
 - Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
 - Dark full-width bands (the questions band, the connections ring) bleed to the window edges from
   inside the page column without widening the page.
-- Filters (subjects on What's new and Research, states on Tests) are CSS-only: radio inputs and
+- Filters (subjects on What's new and Research, states on Tests) are text tabs, the chosen one
+  underlined, and CSS-only: radio inputs and
   `:has()`. Each says so honestly when a filter leaves nothing.
 - Every control or link on its own line has a hit area at least 44px tall. Nothing is clamped or cut
   with an ellipsis. Checked at 375, 390, 768, 1024 and 1440px.

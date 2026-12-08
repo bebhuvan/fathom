@@ -1,5 +1,5 @@
 ---
-// What's new as a river: every item, newest first, grouped by day, with subject filters (radio
+// What's new as a ledger: one item to a row (time, subject, headline, source), newest first, grouped by day, with subject filters (radio
 // buttons and CSS, no script). Each item is our one-line summary; it links out to the source.
 // On a phone the home page shows the first few and a button for the rest.
 import type { StreamEntry } from "../data/schema.ts";
@@ -92,16 +92,17 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                 class={`item ${subjectTone(x.catalogue_class)}${first ? " item-latest" : ""}${isExtra(i) ? " extra" : ""}`}
                 id={anchors ? itemAnchor("e", x.accession_id) : undefined}
               >
-                <p class="item-meta">
-                  {first && <strong>Latest · </strong>}
-                  {indiaTime(x.published_at)} · <b>{subjectName(x.catalogue_class)}</b>
+                <p class="item-time">
+                  {first && <strong>Latest</strong>}
+                  {indiaTime(x.published_at)}
+                </p>
+                <p class="item-subject">{subjectName(x.catalogue_class)}</p>
+                <p class="item-src">
+                  <Mark kind={link.provenance_kind} /> {link.source_name}
                 </p>
                 <a class="item-h" href={link.url}>
                   {x.delta_line}
                 </a>
-                <p class="item-src">
-                  <Mark kind={link.provenance_kind} /> <b>{link.source_name}</b>
-                </p>
                 {showRelDirect && (
                   <ul class="item-also">
                     {rel.map((r) => (
