@@ -195,6 +195,8 @@ def page(path: Path) -> None:
         html = home(html)
     html = others(html)
     html = text_only(html, curly)
+    # The minute mark in its own span, so a typeface that sets it loose can be pulled in.
+    html = text_only(html, lambda t: t.replace("′", '<span class="prime">′</span>'))
     html = html.replace('<link rel="stylesheet" href="/_astro/',
                         '<link rel="stylesheet" href="/v24/v24.css" data-v24><link rel="stylesheet" href="/_astro/', 1)
     # v24.css must come after the site's own stylesheet so it wins without !important.
@@ -207,7 +209,9 @@ def page(path: Path) -> None:
     if section:
         bar = bar.replace(f'<a href="{section}">', f'<a href="{section}" aria-current="page">', 1)
     html = (html[:body.end()] + bar
-            + '<p class="v24-flag">v24 mock-up · <a href="http://127.0.0.1:4321/">the live design</a></p>'
+            + '<div class="v24-flag"><span>v24 mock-up · <a href="http://127.0.0.1:4321/">the live design</a></span>'
+            + '<span class="v24-face">Type: <button type="button" data-face="newsreader">Newsreader</button>'
+            + '<button type="button" data-face="piazzolla">Piazzolla</button></span></div>'
             + html[body.end():])
     path.write_text(html)
 
@@ -222,6 +226,7 @@ def main() -> None:
     (OUT / "v24").mkdir()
     for name in ("v24.css", "v24.js"):
         shutil.copy(HERE / name, OUT / "v24" / name)
+    shutil.copytree(HERE / "fonts", OUT / "v24" / "fonts")
     for path in OUT.rglob("*.html"):
         page(path)
     print(f"wrote {OUT}")

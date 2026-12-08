@@ -1,6 +1,22 @@
 // v24 mock-up: the slim bar appears once the masthead has scrolled away, and on the home page it
 // shows which speed you are in. Without this script the bar simply never appears; nothing breaks.
 (() => {
+  // The typeface trial: Newsreader (the site's) or Piazzolla, remembered across pages;
+  // ?face=piazzolla in the address overrides, for side-by-side pictures.
+  const root = document.documentElement;
+  const asked = new URLSearchParams(location.search).get("face");
+  const setFace = (face) => {
+    root.classList.toggle("face-piazzolla", face === "piazzolla");
+    for (const b of document.querySelectorAll("[data-face]")) b.setAttribute("aria-pressed", String(b.dataset.face === face));
+  };
+  const face = asked || localStorage.getItem("v24-face") || "newsreader";
+  setFace(face);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-face]");
+    if (!b) return;
+    localStorage.setItem("v24-face", b.dataset.face);
+    setFace(b.dataset.face);
+  });
   if (location.search.includes("shot")) document.documentElement.classList.add("v24-shot");
   const bar = document.querySelector(".speedbar");
   const mast = document.querySelector(".mast");

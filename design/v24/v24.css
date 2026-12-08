@@ -7,6 +7,39 @@
    5. Phones get a slim bar of sections once the masthead has gone; a story starts with its title.
    6. Fixes: Show all, the story page's gutter, one meta grammar, curly quotes (in build.py). */
 
+/* ---------- the typeface trial ---------- */
+
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/v24/fonts/piazzolla-latin.woff2") format("woff2");
+  /* Piazzolla's letters are taller than Newsreader's at the same size; scaled to match. */
+  size-adjust: 94%;
+}
+@font-face {
+  font-family: "Piazzolla";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/v24/fonts/piazzolla-italic-latin.woff2") format("woff2");
+  size-adjust: 94%;
+}
+.face-piazzolla {
+  --serif: "Piazzolla", "Iowan Old Style", Georgia, serif;
+  --display: var(--serif);
+}
+/* Piazzolla sets the prime well clear of its digit; pull it back so 10′ reads as one mark. */
+.face-piazzolla :is(.mast-mark, .pin-mark, .sb-mark, .opener-mark) .prime {
+  margin-left: -0.2em;
+}
+/* The tight tracking was tuned for Newsreader; Piazzolla is wider and needs less. */
+.face-piazzolla :is(.story-title, .story-open-h, .story-entry-h, .opener-h, .cover-line, .pull blockquote,
+  .read-line p, .story-test-line, .test-text) {
+  letter-spacing: -0.008em;
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -617,8 +650,27 @@ section[id] {
   font-family: var(--sans);
   font-size: 12px;
 }
+.v24-flag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
 .v24-flag a {
   color: var(--paper);
+}
+.v24-face button {
+  margin-left: 6px;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in oklab, var(--paper) 45%, transparent);
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.v24-face button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
 }
 .v24-shot .v24-flag {
   display: none;

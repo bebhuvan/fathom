@@ -53,10 +53,39 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
 - Phone home: 20,260px before, 17,406px now.
 - To make the desktop page shorter as well, put 20′ in two columns from the fourth story on.
 
-## Not tried yet
+## The typeface trial: Newsreader or Piazzolla
 
-- The typeface trial (Newsreader against less common serifs such as Piazzolla). It needs font files
-  downloaded, so it waits for a go-ahead.
+The corner label has a switch, remembered across pages; `?face=piazzolla` in the address does the
+same. Pictures: `shots/5-` to `shots/9-`.
+
+**Piazzolla** is by Huerta Tipográfica, designed for newspapers, under the SIL Open Font License.
+The files came from Google Fonts' repository (`ofl/piazzolla`, downloaded 8 Dec 2026). They were cut
+to the same Latin characters as the site's Newsreader files, with fontTools 4.69.1 and brotli 1.2.1,
+the versions `draw-logo.py` pins. They live in `fonts/`, with the licence. Like Newsreader, it
+changes its shapes with size (optical sizes 8–30) and has weights 100–900, upright and italic.
+
+For it:
+- It is less common, so it does not look like every other site made this year.
+- It has a sturdier, newspaper texture that holds up on phones.
+- Its italic is firmer, so quotes read as quotes rather than as decoration.
+- It is lighter: 157 KB for upright and italic, against 279 KB for Newsreader, which frees about
+  120 KB of the 320 KB font budget.
+
+Against it:
+- Its letters are taller, so it needs scaling to 94% to match Newsreader's size.
+- It sets the minute mark loose ("10 ′"); fixed here by pulling the mark in.
+- Its apostrophes sit a little loose in running text (Anthropic’s).
+- Its thin italic at display sizes is less delicate than Newsreader's, so the large 1′ 10′ 20′
+  marks lose some of their elegance.
+- The logo is drawn from Newsreader's outlines: the live-type name changes with the switch, but
+  adopting Piazzolla means redrawing the logo, icons and social cards with `draw-logo.py`.
+
+Tuning done for the trial (Piazzolla only):
+- A size adjustment of 94%.
+- Less tight tracking on large type.
+- The minute mark pulled in.
+
+## Not tried yet
 - Inner pages beyond what the shared stylesheet changes: one page-title style for all of them, and
   question pages that show what is being watched instead of "No entries yet".
 - Sentence case for Pry's own headlines.
