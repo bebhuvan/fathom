@@ -26,9 +26,9 @@ const crossings = topicCrossings(map);
   <TitleBlock
     title="Connections"
     note={`${count(map.dots.length, "question", "questions")} · ${count(map.lines.length, "connection", "connections")} · ${count(crossings.length, "topic crossing", "topic crossings")}`}
-    intro="Every question we follow, on one ring, grouped by topic. A line joins two questions only when a source shows that one bears on the other. A sparse map is shown sparse."
+    intro="Every question we follow, grouped by topic on one ring. A line joins two where one bears on the other; the list below gives each reason."
   />
-  <section class="map-band bleed" aria-label="The ring">
+  <section class="map-band bleed" aria-label="The map of questions">
     <div class="side">
       <div class="measure">
         <Ring />
@@ -53,7 +53,7 @@ const crossings = topicCrossings(map);
   </section>
   <section class="story-sec" aria-labelledby="every-h">
     <SectionHead id="every-h" title="Every connection" size="l" note="Newest first" />
-    {map.lines.length === 0 && <p class="empty">No source has connected two questions yet.</p>}
+    {map.lines.length === 0 && <p class="empty">No two questions are linked yet.</p>}
     <ul>
       {map.lines.map((l) => (
         <li class="edge">

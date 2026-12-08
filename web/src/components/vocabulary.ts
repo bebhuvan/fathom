@@ -69,11 +69,11 @@ export function questionStatus(status: string): string {
 /** Timeline entry kinds from the pipeline, said plainly. */
 export function timelineKind(kind: string): string {
   const known: Record<string, string> = {
-    OPENED: "We started following this",
+    OPENED: "We began following this",
     TWIST: "A twist",
     MIND_CHANGED: "We changed our mind",
-    SURPRISE_TRIGGERED: "A test was triggered",
-    CORROBORATED: "Supported by new evidence",
+    SURPRISE_TRIGGERED: "Something unexpected",
+    CORROBORATED: "New evidence for it",
   };
   return known[kind] ?? kind.replaceAll("_", " ").toLowerCase();
 }
@@ -213,7 +213,7 @@ export function count(n: number, one: string, many: string): string {
 export const speeds = {
   fast: { title: "What’s new", pace: "A minute", minutes: 1, mark: "1′", anchor: "new" },
   slow: { title: "Worth the time", pace: "Ten minutes", minutes: 10, mark: "10′", anchor: "slow" },
-  deep: { title: "All the way down", pace: "Twenty minutes", minutes: 20, mark: "20′", anchor: "deep" },
+  deep: { title: "Our stories", pace: "Twenty minutes", minutes: 20, mark: "20′", anchor: "deep" },
 } as const;
 
 /** Questions are followed for months, so their mark is a word where the speeds have minutes. */
@@ -224,7 +224,7 @@ export const motto = "Sorted by how long you have.";
 
 /** The cover: the day as one sentence, a headline from each speed after its time. */
 export const coverWords = {
-  margin: "Today, in three sittings",
+  margin: "Today in brief",
   fast: "In a minute,",
   slow: "In ten,",
   deep: "In twenty,",
@@ -232,10 +232,10 @@ export const coverWords = {
 
 /** Above What's new on the home page: what many outlets carried, and what only one had. */
 export const carriedWords = {
-  most: "Most carried",
-  mostNote: "How many of the sources we read carried each one",
-  one: "Only one of our sources had it",
-  oneNote: "Reported by just one of the sources we read, newest first",
+  most: "Widely reported",
+  mostNote: "The number is how many sources ran it.",
+  one: "Easy to miss",
+  oneNote: "Only one source has run these so far.",
   /** After the lead source: the rest of the sources that carried an item (n is the total). */
   others: (n: number) => (n === 2 ? "and one other" : "and others"),
   /** The pipeline stops adding sources to an item at 12, so 12 means "12 or more". */
@@ -244,15 +244,15 @@ export const carriedWords = {
 
 /** Questions we follow on the home page. */
 export const questionWords = {
-  alone: "Standing alone, for now",
+  alone: "Not yet linked to others",
   moved: "Moved today",
   newLink: "new",
-  others: "Also connected",
+  others: "Also linked",
 } as const;
 
 /** The last line of every page. */
 export function closingLine(issue: string, day: string): string {
-  return `That is ${issue}, for ${day}.`;
+  return `That’s all for ${issue}, ${day}.`;
 }
 
 /** Story numbers in an issue, as in a book's front matter: 1 → i, 4 → iv. */
@@ -286,14 +286,14 @@ export type Speed = keyof typeof speeds;
 
 /** What each section of the home page holds, in one sentence under its title. */
 export const speedIntros = {
-  fast: "Short items from the last 72 hours, each in a line, each linked to where it came from.",
-  slow: "Long pieces worth an evening, opened with the writer’s own first lines, and papers nobody covered.",
-  deep: "Our own stories: one claim each, the words it rests on, and the test that would prove it wrong.",
+  fast: "The last three days, a line at a time.",
+  slow: "Long reads worth an evening, and new research few have noticed.",
+  deep: "Each makes one claim and says what would prove it wrong.",
 } as const;
 
 /** Under "Questions we follow" on the home page. */
 export const questionsIntro =
-  "Questions we follow for months, entry by entry. A line joins two when a source shows one bears on the other.";
+  "Questions we keep open for months and add to as the evidence comes in. Linked questions are joined by a line.";
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,
  * "Commerce", "Singapore") keeps its capital, since we cannot tell a proper noun from text alone. */
@@ -320,7 +320,7 @@ export function stateTone(status: TripwireStatus): string {
   return `s-${testStates[status].tone}`;
 }
 
-/** "Open since 28 Nov · 1 entry · Last moved 4 Dec", or "… · No entries yet". */
+/** "Followed since 28 Nov · 1 entry · latest 4 Dec", or "… · no news yet". */
 export function questionMeta(thread: { started_at: string; nodes: Array<{ event_date: string }> }): string {
   const n = thread.nodes.length;
   const last = thread.nodes
@@ -328,9 +328,9 @@ export function questionMeta(thread: { started_at: string; nodes: Array<{ event_
     .sort()
     .at(-1);
   return [
-    thread.started_at ? `Open since ${formatShortDay(thread.started_at)}` : "Open",
-    n === 0 ? "No entries yet" : count(n, "entry", "entries"),
-    last ? `Last moved ${formatShortDay(last)}` : "",
+    thread.started_at ? `Followed since ${formatShortDay(thread.started_at)}` : "Followed",
+    n === 0 ? "no news yet" : count(n, "entry", "entries"),
+    last ? `latest ${formatShortDay(last)}` : "",
   ]
     .filter(Boolean)
     .join(" · ");

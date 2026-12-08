@@ -69,7 +69,7 @@ const views = topic.visuals.map(longView);
 >
   <header class={`topic-hero ${subjectTone(subject)}`}>
     <p class="meta">
-      <a href="/questions/">← Topics</a> · {count(questions.length, "question", "questions")}
+      <a href="/questions/">← All questions</a> · {count(questions.length, "question", "questions")}
     </p>
     <h1>{topic.title}</h1>
     <p class="tb-intro">{topic.subtitle}</p>
@@ -170,7 +170,7 @@ const views = topic.visuals.map(longView);
     </div>
     <aside>
       <SectionHead title="Lately" speed="fast" size="xs" note={`${subjectName(subject)} · What’s new`} />
-      {lately.length === 0 && <p class="empty">Nothing new on this subject in the last 72 hours.</p>}
+      {lately.length === 0 && <p class="empty">Nothing new on this in the last three days.</p>}
       <ul class="lately">
         {lately.map((x) => (
           <li>

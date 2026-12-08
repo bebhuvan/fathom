@@ -13,13 +13,13 @@ const { onHome = false } = Astro.props;
 const latest = (await getCollection()).latest;
 const base = onHome ? "" : "/";
 const what = {
-  fast: `${count(latest.log?.length ?? 0, "short item", "short items")}, each linked to its source`,
-  slow: `${count(latest.longReads.length, "long read", "long reads")} and ${count(latest.research.length, "paper", "papers")} nobody else covered`,
-  deep: `${count(latest.stories.length, "story", "stories")}, each with the test that would prove it wrong`,
+  fast: `${count(latest.log?.length ?? 0, "item", "items")}, a line each`,
+  slow: `${count(latest.longReads.length, "long read", "long reads")} and ${count(latest.research.length, "new paper", "new papers")}`,
+  deep: `${count(latest.stories.length, "story", "stories")}, each with what would prove it wrong`,
 };
 ---
 
-<nav aria-label="Three speeds" class="speedkey">
+<nav aria-label="Three ways in" class="speedkey">
   <ul>
     {(["fast", "slow", "deep"] as const).map((k) => (
       <li>

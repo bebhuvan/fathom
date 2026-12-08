@@ -20,12 +20,12 @@ const n = latest.counts;
     <div class="foot-body">
       <p class="foot-close">{closingLine(issueName(latest.number), formatLongDay(latest.date))}</p>
       <p class="foot-made">
-        How it was made: {n.feeds_checked.toLocaleString("en-IN")} sources checked ·{" "}
-        {n.items_kept.toLocaleString("en-IN")} items kept · {n.quotes_verified} quotes checked word for word ·{" "}
-        {n.stories_drafted} stories, each drafted by one AI model and checked by another. Writers are always
-        named and linked, and quotes stay short so they never replace the original.
+        Made from {n.feeds_checked.toLocaleString("en-IN")} sources.{" "}
+        {n.stories_drafted === 1 ? "Our story was" : `Each of our ${n.stories_drafted} stories was`} drafted
+        by one AI model and checked by another, and its quotes were matched word for word. Writers are always
+        named and linked, and quotes are kept short.
       </p>
-      <nav aria-label="More">
+      <nav aria-label="Site">
         <ul>
           <li>
             <a href="/new/">What’s new</a>

@@ -4,7 +4,8 @@ The visual grammar of the public site, in words. The look is the **Margin** desi
 the design canvas; DECISIONS.md #43): a newspaper's margin column beside the reading, a serif for
 reading, the time each section takes set large in the margin. It replaced the Catalogue design
 (#24). The site builds it as its own components and one stylesheet, `src/styles/site.css`. The
-words come from [`../docs/plain-language.md`](../docs/plain-language.md). If this file and the
+words come from [`../docs/plain-language.md`](../docs/plain-language.md) and
+[`../docs/copy.md`](../docs/copy.md) (#48). If this file and the
 code disagree, one of them is a bug: fix it in the same change.
 
 ## The idea
@@ -12,12 +13,12 @@ code disagree, one of them is a bug: fix it in the same change.
 Pry shows what the primary record and the best independent writers said, **sorted by how long
 you have**. The home page has three speeds, each with its own heading rule:
 
-| Speed            | Mark in the margin | What it holds                                                   | Weight   |
-| ---------------- | ------------------ | --------------------------------------------------------------- | -------- |
-| What's new       | 1′                 | Short items from the last 72 hours, each linked to its source   | light    |
-| Worth the time   | 10′                | Long reads and research nobody covered, linked to the original  | regular  |
-| All the way down | 20′                | Pry's own stories, each with the test that would prove it wrong | semibold |
-| Questions        | months             | The questions we follow, as chains of linked questions          | regular  |
+| Speed          | Mark in the margin | What it holds                                                    | Weight   |
+| -------------- | ------------------ | ---------------------------------------------------------------- | -------- |
+| What's new     | 1′                 | Short items from the last 72 hours, each linked to its source    | light    |
+| Worth the time | 10′                | Long reads and research few have noticed, linked to the original | regular  |
+| Our stories    | 20′                | Pry's own stories, each with the test that would prove it wrong  | semibold |
+| Questions      | months             | The questions we follow, as chains of linked questions           | regular  |
 
 Only Pry's own stories have pages here. Everything else links out.
 
@@ -36,7 +37,7 @@ colophon, thread …) fail a test (`tests/output/output.test.ts`) if they reappe
 | Questions we follow                         | `Question` (pipeline: thread)                             | A question followed for months, entry by entry         |
 | Topic                                       | `Topic` (pipeline: field guide)                           | A group of related questions, with its long view       |
 | What's new                                  | `edition.log` (pipeline: stream)                          | Short items as they come in, one line each             |
-| Research nobody covered                     | `edition.research` (pipeline: unheard)                    | Papers no blog or newsletter we read has written about |
+| Research few have noticed                   | `edition.research` (pipeline: unheard)                    | Papers no blog or newsletter we read has written about |
 | Long reads                                  | `edition.longReads` (pipeline: opening_lines)             | Long pieces, introduced by the writer's own words      |
 | Connections                                 | `connectionsMap` (`src/data/map.ts`)                      | Every question on one ring, lines for proven links     |
 | Reference SC·003·07                         | `accession_id` (`readableReference()` in structured data) | Subject · issue · story; permanent, for citing         |
@@ -99,7 +100,7 @@ wrap away from their word (`glueCitations`). #33, #39.
 **Labels are words, not signage.** Sentence case; never small capitals or letter-spaced capitals.
 
 **Depth is weight.** The time a section takes sets the weight of its mark and title: What's new
-light, Worth the time regular, All the way down semibold.
+light, Worth the time regular, Our stories semibold.
 
 All fonts are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`;
 all three files are preloaded and saved by the service worker for offline reading. Their budget
@@ -125,17 +126,17 @@ the script and run it.
   set large in italic in the margin. On the home page the name sits beside the issue's contents:
   1′ 10′ 20′ months, each with its section and today's count. On every other page, beside the
   sections. Closed by a heavy rule.
-- **Home**, one section under another: the **cover** ("Today, in three sittings": one sentence that
+- **Home**, one section under another: the **cover** ("Today in brief": one sentence that
   names the newest item, the first long read and the first story); then each section with its
   **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
-  - What's new: **Most carried** (items many of our sources picked up, the count of sources set
-    large; the pipeline stops counting at 12, shown as "12+") beside **Only one of our sources had it**
+  - What's new: **Widely reported** (items many of our sources picked up, the count of sources set
+    large; the pipeline stops counting at 12, shown as "12+") beside **Easy to miss**
     (the newest items only one of our sources reported); then the subject filters and the first eight items by day, the rest
     behind "Show all".
   - Worth the time: the first long read larger, the rest in a grid, each opening with the writer's
-    first lines in italic under a coral quotation mark; then Research nobody covered (three papers
+    first lines in italic under a coral quotation mark; then Research few have noticed (three papers
     as cards, three as lines).
-  - All the way down: the first story open (its case both ways and its test), the rest as a numbered list.
+  - Our stories: the first story open (its case both ways and its test), the rest as a numbered list.
   - Questions: **chains**, each run of linked questions in a row, a station ringed in its subject's
     colour, the reason for each link written over the line between them; a link made today (the edition's UTC day, as the pipeline dates connections) in coral. Four
     questions to a row; a longer chain turns onto the next row.
@@ -157,7 +158,7 @@ the script and run it.
 
 | Page                                | What it shows                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                 | The cover sentence; What's new with Most carried; reads and papers; our stories; questions as chains                                                                       |
+| `/`                                 | The cover sentence; What's new with Widely reported; reads and papers; our stories; questions as chains                                                                    |
 | `/stories/<ref>/`                   | Hero with claim and test state; text with citations; "In their words"; the case and what is missing; the test; background; sources; the question it feeds; how it was made |
 | `/new/`                             | Everything in What's new, by day, with subject filters and the marks key                                                                                                   |
 | `/questions/`, `/questions/<slug>/` | Questions grouped by topic, with the ring; one question's story so far, entries and tests                                                                                  |
@@ -177,7 +178,7 @@ the script and run it.
 | ------------------------------------ | ------------------------------------------------------------------------------ |
 | `SiteHeader`, `SiteFooter`           | The two-tier masthead (contents on home, sections elsewhere); the light footer |
 | `Opener`                             | A home section's opener: the mark in the margin, title, sentence, count        |
-| `Carried`                            | Most carried and Only one of our sources had it, above What’s new              |
+| `Carried`                            | Widely reported and Easy to miss, above What’s new                             |
 | `SectionHead`, `TitleBlock`          | A section's title on inner pages; a page's h1 with its note                    |
 | `SpeedKey`                           | The three speeds, linking into the home page                                   |
 | `StoryCard`, `StoryChart`            | One story, open (with its case and test) or as a list entry; its figure        |
@@ -199,7 +200,7 @@ The build enforces what a machine can check (`src/data/collection.ts` and the te
 4. Material from held-back or pulled stories is left out of questions, connections and search, and
    the build says so.
 5. Garbled text and repeated stories in the pipeline's data are reported by the build, not hidden.
-6. Nothing on the public site is illustrative; empty states say what is true ("No entries yet").
+6. Nothing on the public site is illustrative; empty states say what is true, briefly ("no news yet").
 7. Search finds only what the site publishes.
 8. Writers are always named and linked; quotes stay short so they never replace the original.
 9. Every story says it was drafted by one AI model and checked by another.

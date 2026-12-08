@@ -53,7 +53,7 @@ const cardFile = card === "home" ? "/og.png" : `/og-${card}.png`;
 const ogImage = new URL(cardFile, site.url).href;
 const cardAlt = {
   home: `${site.name}: ${site.tagline}`,
-  story: `A story from ${site.name}, with the test that would prove it wrong`,
+  story: `A story from ${site.name}: one claim, and what would prove it wrong`,
   question: `A question ${site.name} follows`,
   page: `${site.name}: ${site.tagline}`,
 }[card];
@@ -126,7 +126,7 @@ const builtAt = new Date().toISOString();
   </head>
   <body>
     <a class="skip" href="#main">
-      Skip to the page
+      Skip to the content
     </a>
     <p class="offline" role="status">
       You are offline. This is a copy saved on <span data-saved-at>an earlier visit</span>; it may be out of

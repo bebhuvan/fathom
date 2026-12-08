@@ -118,3 +118,15 @@ subjects, not a subject of its own.)
   covered**; "Ongoing questions" became **Questions we follow**.
 - The three speeds name the home page's parts by the time they take: What's new (a minute), Worth
   the time (ten minutes), All the way down (twenty minutes).
+
+## Changes with the copy rewrite (DECISIONS.md #48, 8 Dec 2026)
+
+Every interface string was rewritten for a first-time reader; the whole deck, with the old and new
+words, is [copy.md](copy.md). The names that changed:
+
+- All the way down became **Our stories**.
+- Most carried and Only one of our sources had it became **Widely reported** and **Easy to miss**.
+- Research nobody covered became **Research few have noticed**.
+- The cover's "Today, in three sittings" became **Today in brief**.
+- On a story, "What the evidence shows / The other side" became **The case for / The case
+  against**, and the test's heading **What would prove us wrong**.

@@ -554,3 +554,32 @@ Bhuvanesh chose Piazzolla.
 Rejected: keeping Newsreader (elegant at headline sizes, but the default look the review set out to
 leave); Source Serif 4 (just as common); a static serif without optical sizes (the display and the
 text would need separate files).
+
+## 48. Interface copy rewritten (8 Dec 2026)
+
+(Numbered 48 because `feat/bylines` holds #47; renumber at merge if that branch does not land
+first.)
+
+The words Pry writes itself read like a product explaining its machinery: "Short items from the last
+72 hours, each in a line, each linked to where it came from", "Only one of our sources had it",
+"Most carried", "A sparse map is shown sparse". The owner's verdict was that nobody cares how it was
+made; they want to know what is there, in a newspaper's voice. Every interface string was rewritten
+to the rules at the top of [docs/copy.md](docs/copy.md): say what the reader gets, cut mechanism
+talk, short and plain, no marketing voice, no triplets for rhythm, sentence case, en-IN spelling.
+The deck lists every string, old and new.
+
+Names that changed: All the way down → **Our stories** (a first-time reader cannot guess what it
+holds); Most carried / Only one of our sources had it → **Widely reported** / **Easy to miss**;
+Research nobody covered → **Research few have noticed** (truer: we only know the blogs we read);
+Today, in three sittings → **Today in brief**; the tagline → **India and the world, read at the
+source**. The social cards were redrawn with the new tagline.
+
+Kept on purpose: the motto ("Sorted by how long you have."), the time marks, What's new, Worth the
+time, Questions we follow, the test states (Still holds, Under pressure, Proved wrong) and "We are
+wrong if". The one piece of mechanism kept is the AI disclosure ("drafted by one AI model and
+checked by another") and "checked word for word": readers are owed both, so each is said once,
+plainly.
+
+Rejected: dropping section intros altogether (a first-time reader still needs one plain line);
+keeping "All the way down" as a brand phrase (cryptic, against #26's plain-language rule);
+"Overlooked research" (retired in #26); cuter names ("Everyone's talking about").

@@ -6,17 +6,17 @@ import { site } from "../site.config.ts";
 ---
 
 <Page
-  title="Not on file"
-  description={`There is no page at this address on ${site.name}. Try search, or start from one of the three speeds.`}
+  title="Page not found"
+  description={`There is no page at this address on ${site.name}. Try searching, or start from today’s issue.`}
   path="/404/"
   noindex
 >
   <section class="lost">
     <p class="meta">404</p>
-    <h1>Not on file.</h1>
+    <h1>Nothing here.</h1>
     <p>
-      That page isn’t here. It may have moved, or the link may be wrong. Try search, or start from one of the
-      three speeds.
+      This page doesn’t exist. It may have moved, or the link may be mistyped. Try searching, or start from
+      <a href="/">today’s issue</a>.
     </p>
     <form class="search-form" action="/search/" method="get" role="search">
       <label for="q404" class="label">
