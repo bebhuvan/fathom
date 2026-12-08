@@ -479,3 +479,20 @@ built. What changed, and why:
 Rejected: keeping Funnel Sans with a serif for quotes only (two voices fighting for the reading);
 filled subject chips (loud, and the reason Catalogue felt busy); a single accent colour per subject
 (eight competing accents); keeping the ring on the home page (unreadable at that size on a phone).
+
+## 44. A logo: "Pry." with a coral full stop (8 Dec 2026)
+
+Bhuvanesh asked for a logo and a favicon to finish the Margin design. The logo is the name as the
+masthead sets it, Newsreader italic, with a coral full stop: a paper's full stop, in the colour the
+site keeps for what is new. The small mark is the italic P with its stop, paper on an ink tile,
+which stands out on both light and dark browser tabs and still reads at 16px. The masthead and
+footer now carry the same stop. The social cards are redrawn in the same style.
+
+The letters are outlines drawn from the site's own fonts by `web/scripts/draw-logo.py`
+(fontTools, run with `uv`, only when the logo or name changes; not part of the build), because
+sharp, which turns the art into PNGs, cannot read the site's woff2 fonts and would fall back to a
+system font. Outlining OFL letters into artwork is allowed by the licence.
+
+Rejected: a prime mark (P′) echoing 1′ 10′ 20′, which collided with the P's bowl; a coral margin
+rule beside the P, which reads as a symbol rather than a name; the whole word as the favicon,
+which is unreadable at 16px.

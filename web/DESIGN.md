@@ -98,6 +98,16 @@ light, Worth the time regular, All the way down semibold.
 All fonts are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`;
 all three files are preloaded and saved by the service worker for offline reading.
 
+## Logo
+
+**Pry.** — the name in Newsreader italic, as in the masthead, with a coral full stop. The mark
+for small places (browser tab, app icon) is the italic **P.** in paper on an ink tile, the stop in
+coral; it reads at 16px. The letters are outlines drawn from the site's own font by
+`scripts/draw-logo.py`, so the files need no font. `public/logo.svg` is for light backgrounds,
+`public/logo-dark.svg` for dark; `public/favicon.svg` is the tab icon. The masthead and footer set
+the name in live type with the same coral stop (`.name-stop`). Don't redraw the logo by hand: change
+the script and run it.
+
 ## Layout
 
 - **The margin grid** (`.mg`): at 1000px and wider, a 200px margin column, a 56px gap, and the
@@ -193,7 +203,7 @@ The build enforces what a machine can check (`src/data/collection.ts` and the te
 - No inline styles or scripts (the security policy in `public/_headers` forbids them).
 - Every page: its own title and description, a canonical address, Open Graph and Twitter cards with
   an image per kind of page (`og.png`, `og-story.png`, `og-question.png`, `og-page.png`, drawn by
-  `scripts/make-images.mjs`), one `h1`, `lang="en-IN"`. Structured data: `WebSite` with
+  `scripts/draw-logo.py` and `scripts/make-images.mjs`), one `h1`, `lang="en-IN"`. Structured data: `WebSite` with
   `SearchAction` and `Organization` on the home page, `NewsArticle` on stories, `CollectionPage` on
   issues, questions and topics, `BreadcrumbList` on every inner page. The output tests check all of
   it.

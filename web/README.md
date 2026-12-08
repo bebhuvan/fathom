@@ -99,5 +99,10 @@ About, in every page's footer and in the feed. See [../LICENSE](../LICENSE).
 
 ## Changing the name
 
-The name, tagline and description live only in `src/site.config.ts`. After changing them, run
-`node scripts/make-images.mjs` to redraw the icons and the four social cards.
+The name, tagline and description live only in `src/site.config.ts`. After changing them, redraw
+the logo, icons and the four social cards (the first step needs [uv](https://docs.astral.sh/uv/)):
+
+```sh
+uv run scripts/draw-logo.py      # public/favicon.svg, public/logo*.svg, and art in scripts/art/
+node scripts/make-images.mjs     # turns that art into public/icons/*.png and public/og*.png
+```
