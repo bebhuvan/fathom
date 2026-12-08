@@ -56,21 +56,21 @@ in a later issue is printed as `… repeats …`; its later page points search e
 Addresses never change once published (story references are permanent). Words follow
 [`../docs/plain-language.md`](../docs/plain-language.md).
 
-| Address                                                | Page                                                                      |
-| ------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `/`                                                    | Today: the three speeds                                                   |
-| `/stories/sc-003-07/`                                  | One of Pry's own stories, from its reference SC·003·07                    |
-| `/new/`                                                | What's new: short items from the last 72 hours, each linked to its source |
-| `/questions/` and `/questions/<slug>/`                 | Questions we follow; one question                                         |
-| `/connections/`                                        | Every question on one ring, and the connections between them              |
-| `/topics/<slug>/`                                      | One topic: its questions, latest items and long view                      |
-| `/tests/`                                              | Every story's test, across all issues                                     |
-| `/research/`                                           | Research nobody covered                                                   |
-| `/editions/` and `/editions/003/`                      | Past issues; one issue                                                    |
-| `/about/`                                              | What Pry is and how a story is made                                       |
-| `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads        |
-| `/feed.xml`                                            | Atom feed of stories                                                      |
-| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                         |
+| Address                                                | Page                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------ |
+| `/`                                                    | Today: the three speeds                                            |
+| `/stories/sc-003-07/`                                  | One of Pry's own stories, from its reference SC·003·07             |
+| `/new/`                                                | What's new: the last three days, a line at a time                  |
+| `/questions/` and `/questions/<slug>/`                 | Questions we follow; one question                                  |
+| `/connections/`                                        | Every question on one ring, and the connections between them       |
+| `/topics/<slug>/`                                      | One topic: its questions, latest items and long view               |
+| `/tests/`                                              | Every story's test, across all issues                              |
+| `/research/`                                           | Research few have noticed                                          |
+| `/editions/` and `/editions/003/`                      | Past issues; one issue                                             |
+| `/about/`                                              | What Pry is and how a story is made                                |
+| `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads |
+| `/feed.xml`                                            | Atom feed of stories                                               |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                  |
 
 Retired addresses redirect (`public/_redirects`): `/editions/<n>/log/` → `/new/`, `/design/` →
 `/about/`.

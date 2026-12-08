@@ -4,7 +4,7 @@
 
 1. **What's new (*A minute* — `stream.json`):** 72-hour clustered pulse of fast developments across news wires, institutions, and converged analyst dispatches.
 2. **Worth the time (*Ten minutes* — `opening_lines` & `unheard`):** Unspoiled long reads introduced by the writer's own opening line, paired with overlooked peer-reviewed papers, working papers, and policy reports (`%PDF-`-verified).
-3. **All the way down (*Twenty minutes* — `soundings` & *Questions we follow*):** Multi-source synthesized stories with verbatim receipts, verified charts, and daily-checked falsifiable tests across multi-month ongoing questions.
+3. **Our stories (*Twenty minutes* — `soundings` & *Questions we follow*):** Multi-source synthesized stories with verbatim receipts, verified charts, and daily-checked falsifiable tests across multi-month ongoing questions.
 
 > **Architecture & governance context:** Read [FOUNDATION.md](FOUNDATION.md), [docs/source-rubric.md](docs/source-rubric.md), and [docs/editorial-constitution.md](docs/editorial-constitution.md).
 
