@@ -62,8 +62,9 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
    - In the long reads, the title and source step back (smaller, regular weight, softer ink) so
      the writer's own first lines lead and the two read as the quote's caption.
 8. **Phone, less chrome.**
-   - The issue's contents are one row of marks, `1′ 10′ 20′ months`, each a jump to its section,
-     instead of four boxes with titles and notes.
+   - The issue's contents are four short rows, each a jump to its section: the mark, the
+     section's name, and how much is in it ("1′ What's new, 26 short items"). A single row of
+     marks alone was tried and dropped: without words, `1′ 10′ 20′ months` reads as a puzzle.
    - The clock times go; the day heading says enough. "Latest" stays.
 
 ## Measured

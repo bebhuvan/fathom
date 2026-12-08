@@ -827,25 +827,35 @@ section[id] {
 /* ---------- phone: less chrome above the reading ---------- */
 
 @media (max-width: 639px) {
-  /* The issue's contents become one row of marks, each a jump into its section. */
+  /* The issue's contents as four short rows: the mark, what the section is, and how much is in
+     it. Marks alone were tried and dropped: on their own they read as a puzzle. */
   .mast-contents ul {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .mast-contents a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0;
+  .mast-contents li + li {
+    border-top: 1px solid var(--line);
   }
-  .mast-contents .mast-title,
-  .mast-contents .mast-note {
-    display: none;
+  .mast-contents a {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 8px;
+    min-height: 48px;
+    padding: 12px 0 10px;
   }
   .mast-contents .mast-mark {
-    font-size: 30px;
+    font-size: 26px;
+    line-height: 1;
     white-space: nowrap;
+  }
+  .mast-contents .mast-title {
+    margin-top: 0;
+    font-size: 15px;
+  }
+  .mast-contents .mast-note {
+    margin-top: 0;
+    text-align: right;
   }
   .mast-main {
     padding-bottom: 10px;
