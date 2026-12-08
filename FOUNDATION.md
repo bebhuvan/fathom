@@ -1,6 +1,6 @@
-# Fathom — Architecture, Three-Speed Taxonomy & Curation Constitution
+# Pry — Architecture, Three-Speed Taxonomy & Curation Constitution
 
-> **Read this first in any new session.** Fathom is an AI-first exploration and curation engine that ingests primary research, official institutions, think-tank and government briefs, independent writers, and high-signal news across **three temporal speeds** — without human bottlenecking, clickbait, or unread-document hallucinations.
+> **Read this first in any new session.** Pry is an AI-first exploration and curation engine that ingests primary research, official institutions, think-tank and government briefs, independent writers, and high-signal news across **three temporal speeds** — without human bottlenecking, clickbait, or unread-document hallucinations.
 
 ---
 
@@ -8,7 +8,7 @@
 
 News aggregators swim in the raging current of *now* with total amnesia: breaking items drown out deep analysis, primary working papers and peer-reviewed studies go unread, and multi-month policy or technological questions reset to zero every morning.
 
-Fathom organizes curated intelligence into **three explicit temporal speeds** (mirrored 1:1 in the Astro public site and `data/site_cache/*.json`), backed by **Living Memory** (*Questions we follow* and *Connections*):
+Pry organizes curated intelligence into **three explicit temporal speeds** (mirrored 1:1 in the Astro public site and `data/site_cache/*.json`), backed by **Living Memory** (*Questions we follow* and *Connections*):
 
 1. **Speed 1 — `fast` ("What's new · A minute" → `stream.json`):**
    - **What belongs here:** In-the-moment developments from curated general and beat news websites (`NEWS_WIRE`), fast central-bank and institutional releases, and sharp analyst/indie dispatches within a **72-hour rolling window** (gracefully widening to 7 days only when fewer than 12 vetted items exist).

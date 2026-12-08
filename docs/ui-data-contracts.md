@@ -1,4 +1,4 @@
-# Fathom UI Data Contracts (`data/site_cache/*.json`)
+# Pry UI Data Contracts (`data/site_cache/*.json`)
 
 This document defines the JSON contracts emitted by the Python pipeline into `data/site_cache/` and validated at build time by the Astro public site (`web/src/data/schema.ts`).
 

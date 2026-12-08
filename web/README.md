@@ -1,4 +1,4 @@
-# Fathom, public site
+# Pry, public site
 
 The public website, built from the pipeline's output. Static HTML, no server, no tracking.
 
@@ -59,7 +59,7 @@ Addresses never change once published (story references are permanent). Words fo
 | Address                                                | Page                                                                      |
 | ------------------------------------------------------ | ------------------------------------------------------------------------- |
 | `/`                                                    | Today: the three speeds                                                   |
-| `/stories/sc-003-07/`                                  | One of Fathom's own stories, from its reference SC·003·07                 |
+| `/stories/sc-003-07/`                                  | One of Pry's own stories, from its reference SC·003·07                    |
 | `/new/`                                                | What's new: short items from the last 72 hours, each linked to its source |
 | `/questions/` and `/questions/<slug>/`                 | Questions we follow; one question                                         |
 | `/connections/`                                        | Every question on one ring, and the connections between them              |
@@ -67,7 +67,7 @@ Addresses never change once published (story references are permanent). Words fo
 | `/tests/`                                              | Every story's test, across all issues                                     |
 | `/research/`                                           | Research nobody covered                                                   |
 | `/editions/` and `/editions/003/`                      | Past issues; one issue                                                    |
-| `/about/`                                              | What Fathom is and how a story is made                                    |
+| `/about/`                                              | What Pry is and how a story is made                                       |
 | `/search/?q=…` and `/search-index.json`                | Search over everything published (not indexed); the index it reads        |
 | `/feed.xml`                                            | Atom feed of stories                                                      |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | For search engines and installing                                         |
@@ -93,7 +93,7 @@ after the next build and deploy.
 
 ## Owner and licence
 
-Who makes Fathom, the contact address and the licence (CC BY-SA 4.0 for Fathom's own words and
+Who makes Pry, the contact address and the licence (CC BY-SA 4.0 for Pry's own words and
 data; quoted and linked material stays with its owners) live in `src/site.config.ts` and show on
 About, in every page's footer and in the feed. See [../LICENSE](../LICENSE).
 

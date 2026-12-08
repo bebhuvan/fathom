@@ -1,4 +1,4 @@
-# Fathom R&D Blueprint: Curation Algorithms, Signals, Prompting & Model Races
+# Pry R&D Blueprint: Curation Algorithms, Signals, Prompting & Model Races
 
 ## 1. Do We Need Custom Curation & Clustering Algorithms?
 
@@ -26,7 +26,7 @@ Every time you fetch your ~215 curated blogs + think tanks, extract **all outbou
 - **Signal:** Count distinct curated sources linking to the same external URL or same primary document ID (e.g., `w36037` or an RBI circular URL) within a **7-day decay window**, weighted by source diversity (e.g., 1 tech blog + 1 macro Substack + 1 India policy writer > 3 tech blogs in the same clique).
 - **Why it works:** When 3+ independent thinkers in your hand-picked graph point at an obscure paper or court ruling, that's a high-IQ consensus sensor with zero X/Twitter API spend.
 
-### Signal 3: Cross-Tier Resonance Score *(Fathom's Signature Signal)*
+### Signal 3: Cross-Tier Resonance Score *(Pry's Signature Signal)*
 The magic of pairing **NBER/Kiel/ECB/RBI** with **Substacks/`smallweb.blog`**:
 - Embed every Tier-1 working paper / central-bank bulletin (`input_type="passage"`) and every Tier-2/3 blog essay.
 - Compute:
@@ -35,7 +35,7 @@ The magic of pairing **NBER/Kiel/ECB/RBI** with **Substacks/`smallweb.blog`**:
 - **Result:** Automatically discovers *"this morning's Kiel/NBER trade paper directly tests the exact thesis Marginal Revolution and High Capacity debated three weeks ago"* — forming an instant **Evidence Packet** no single feed reader would ever assemble.
 
 ### Signal 4: Information-Gain & Novelty Score (Anti-Rehash Filter)
-Mainstream aggregators reward volume; Fathom rewards **delta**.
+Mainstream aggregators reward volume; Pry rewards **delta**.
 - Maintain a rolling 90-day vector index of previously published items/receipts.
 - For a candidate document $d$, compute `novelty = 1 - max_cosine_sim(d, last_90_days)`.
 - Combine with **Numeric & Artifact Density** (`numbers_with_units_per_1k_chars`, `primary_citations_count`, `named_entities`).
@@ -55,7 +55,7 @@ When assembling a Packet for editorializing, **never** feed the model 4 articles
 - Slot A: `PRIMARY_EVIDENCE` (NBER / Kiel / RBI / ECB / BIS / Filing)
 - Slot B: `EMPIRICAL_REPORTING_OR_DATA` (*Apricitas*, *Data For India*, *The Core*)
 - Slot C: `MECHANISM_OR_COUNTERPOINT` (Indie Substack / *smallweb.blog* voice with a differing angle or cross-domain parallel)
-- Slot D: `ARCHIVE_MEMORY` (prior Fathom receipt from 30–365 days ago, if `rerank_logit` clears threshold)
+- Slot D: `ARCHIVE_MEMORY` (prior Pry receipt from 30–365 days ago, if `rerank_logit` clears threshold)
 
 A Packet is marked **`ready_for_desk`** only if it spans **at least 2 distinct source tiers or distinct domains/geographies**.
 

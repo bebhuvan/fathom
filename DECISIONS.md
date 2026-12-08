@@ -369,3 +369,15 @@ Fathom's curation engine (`fathom/`) was restructured around the three-speed exp
 - **Unified Editor-in-Chief persona & pre-composition slate selection:** Replaced scattered inline MiniMax prompts with `fathom/desk/editor_persona.py` (`FATHOM_EDITORIAL_CHARTER` + per-speed `SPEED_SELECTION_BRIEFS`), unifying Stage-1 scoring (`decisions.py`) and pre-composition slate curation across Speed 1 (`stream.py`), Speed 2A (`opening_lines`), Speed 2B (`unheard`), Speed 3 (`soundings_packets`), and final `READY` Soundings lead ranking (`edition_builder.py`).
 - **Strictly merit-first ranking & regional tags as passive metadata:** Removed all legacy `india` and cross-region numeric score bonuses (`+0.08`..`+0.65`) from `packets.py` and `stream.py`, keeping `region_lens` (`india`, `china-asia`, `us-eu`, `global`) solely as a passive filter tag, and tightened `FATHOM_EDITORIAL_CHARTER` to ban padding regions or domains for artificial representativeness.
 - **Think-tank, eclectic slow-essay & global Speed-1 expansion (reaching 444 total / 424 active sources):** Added Brookings (`brookings-articles`), PIIE OA (`oa-piie`), Carnegie OA (`oa-carnegie`), CSIS OA (`oa-csis`), Pew Research (`pew-research`), Vidhi (`vidhi-india`), eclectic slow Substacks/blogs (`sub-andymasley`, `sub-blundercheck`, `sub-angusbylsma`, `lesswrong-curated`, `dynomight`, `statmodeling`, `psyche`, `publicbooks`, `thepointmag`, `transformer-ai`, `sub-maximumprogress`, `mattlakeman`, `freaktakes`, `robinsloan`, `interconnected`, `overcomingbias`, `slowboring`, `sub-vpostrel`, `sub-samdumitriu`, `sub-secondbest`, `sub-brankomilanovic`, `caseyhandmer`, `austinvernon`, `jacobtrefethen`, `emilyoster`), plus 16 live-verified Speed-1 outlets (`nyt-world`, `nyt-tech`, `nyt-science`, `wsj-world`, `wsj-markets`, `propublica`, `semafor`, `wired`, `irishtimes`, `scmp-asia`, `scmp-business`, `dailymaverick`, `npr-world`, `npr-business`, `japantimes`, `aljazeera`) alongside `READER_UA` timeout fallback & circuit breaking in `rss.py`.
+
+## 37. The project is called Pry; folder renamed, code names kept for now (8 Dec 2026)
+
+The publication was already renamed Pry on the site. Bhuvanesh asked for the project to follow: the
+folder is now `Documents/pry` (the design side copy is `Documents/pry-refined`), and the README,
+FOUNDATION, LICENSE and docs call it Pry. Earlier entries in this file keep the old name, since they
+record what was true then. The Python package `fathom/`, the `fathom` command, the `FATHOM_*`
+settings, `data/fathom.db`, the GitHub repo `bebhuvan/fathom` and the `fathom` Cloudflare Worker keep
+their names: renaming them touches about 1,300 places, the owner's `.env` and the live deploy, for no
+change a reader would see. Tests that had the old folder path written in now find their files
+relative to the project. Rejected: renaming everything at once (large, risky, and the repo and
+Worker renames need their own go-ahead).

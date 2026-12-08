@@ -1,18 +1,18 @@
-Fathom is licensed in two parts.
+Pry is licensed in two parts.
 
 1. Code (everything in this repository that is software: fathom/, web/src/, web/scripts/,
    web/public/*.js, scripts/, tests/, workers/ and configuration) is under the MIT License below.
 
-2. Fathom's own words and data (the stories, summaries, questions, tests and other text and data
+2. Pry's own words and data (the stories, summaries, questions, tests and other text and data
    the pipeline writes and the site publishes) are under the Creative Commons
    Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0):
    https://creativecommons.org/licenses/by-sa/4.0/legalcode
-   You may share and adapt them for any purpose, with credit to Fathom and a link to the licence,
+   You may share and adapt them for any purpose, with credit to Pry and a link to the licence,
    provided you share your adaptations under the same licence.
 
-Material Fathom quotes, summarises or links to (articles, papers, reports, data and quotations
+Material Pry quotes, summarises or links to (articles, papers, reports, data and quotations
 from their original authors and publishers) is not covered by either licence. It stays with its
-original owners, who keep their copyright. Fathom quotes short passages and links to the original.
+original owners, who keep their copyright. Pry quotes short passages and links to the original.
 
 The fonts in web/public/fonts/ are under the SIL Open Font License (see the OFL files there).
 

@@ -187,7 +187,7 @@ def test_modality_quarantine_and_glossed_leaf_with_verified_figure(tmp_path: Pat
 
 @pytest.mark.contract
 def test_reingest_preserves_pdf_chunks_and_triage_clears_all_needs_eye_soundings(tmp_path: Path) -> None:
-    sample_pdf = Path("/home/bebhuvan/Documents/fathom/data/raw/sample_paper.pdf")
+    sample_pdf = Path(__file__).resolve().parents[2] / "data/raw/sample_paper.pdf"
     if not sample_pdf.exists():
         pytest.skip("sample_paper.pdf fixture missing")
 
@@ -389,7 +389,7 @@ def test_stateful_tripwire_transitions_to_tripped_and_adjudicates_cross_thread_t
 
 @pytest.mark.contract
 def test_unpaywall_fallback_microblog_radar_quarantine_hybrid_search_and_site_render(tmp_path: Path) -> None:
-    sample_pdf = Path("/home/bebhuvan/Documents/fathom/data/raw/sample_paper.pdf")
+    sample_pdf = Path(__file__).resolve().parents[2] / "data/raw/sample_paper.pdf"
     if not sample_pdf.exists():
         pytest.skip("sample_paper.pdf fixture missing")
     pdf_bytes = sample_pdf.read_bytes()

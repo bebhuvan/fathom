@@ -1,11 +1,11 @@
-# Google AI Studio Decisions API (`gemini-decision-1`) for Fathom
+# Google AI Studio Decisions API (`gemini-decision-1`) for Pry
 
 The **Decisions API** (`POST https://generativelanguage.googleapis.com/v1beta/decisions`) is built specifically for **calibrated binary (`noul`), categorical (`choice`), and rubric (`score`) evaluations** — returning calibrated probabilities (`0.01`–`0.99`) and confidence scores with **0 output tokens** (`total_output_tokens = 0`).
 
 ---
 
-## 1. Why It Fits Fathom's Curation Funnel
-Traditional "ask an LLM to rate 1–10" is uncalibrated noise. `gemini-decision-1` solves three specific bottlenecks in Fathom:
+## 1. Why It Fits Pry's Curation Funnel
+Traditional "ask an LLM to rate 1–10" is uncalibrated noise. `gemini-decision-1` solves three specific bottlenecks in Pry:
 1. **Stage-1 Sieve (`noul` + `choice` + `score` in 1 call):** Evaluate every incoming RSS post or working paper once on `is_primary_or_original`, `has_india_transmission`, `half_life` (`pulse` / `arc` / `lindy`), and `information_gain` (`0–3`). You pay shared input tokens once regardless of question count (up to **1,000 questions per request**, **262,144 input token window**, **0 output tokens**).
 2. **Confidence-Gated Triage:** Use `confidence` to automate obvious approvals/rejections (`>= 0.85`) and route only borderline items (`0.55–0.84`) to your 10-minute human review queue.
 3. **Multimodal & Cross-Family Critic:** Supports **Text, PDF, Image, Audio, and Video** directly on input, making it an ideal **independent Critic** (Google family) grading drafts written by NVIDIA Nemotron / MiniMax / Mistral models!
@@ -67,7 +67,7 @@ print(result.answers["information_gain"].score)
 See [scripts/test_decisions_api.py](../scripts/test_decisions_api.py), which hits `https://generativelanguage.googleapis.com/v1beta/decisions` directly via Python stdlib once `GEMINI_API_KEY` is added to `.env`:
 
 ```bash
-cd /home/bebhuvan/Documents/fathom
+cd /home/bebhuvan/Documents/pry
 python3 scripts/test_decisions_api.py --mode both
 ```
 

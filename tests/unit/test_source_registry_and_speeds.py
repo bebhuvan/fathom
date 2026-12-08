@@ -476,7 +476,7 @@ def test_packets_three_speed_routing_and_arxiv_gate(tmp_path: Path) -> None:
 
 @pytest.mark.unit
 def test_pdf_waterfall_and_rss_parser_fixes(tmp_path: Path) -> None:
-    sample_pdf = Path("/home/bebhuvan/Documents/fathom/data/raw/sample_paper.pdf")
+    sample_pdf = Path(__file__).resolve().parents[2] / "data/raw/sample_paper.pdf"
     if not sample_pdf.exists():
         pytest.skip("sample_paper.pdf fixture missing")
     pdf_bytes = sample_pdf.read_bytes()
@@ -577,8 +577,8 @@ def test_pdf_waterfall_and_rss_parser_fixes(tmp_path: Path) -> None:
 
 @pytest.mark.unit
 def test_existing_site_cache_matches_v23_schema_enums() -> None:
-    ed_path = Path("/home/bebhuvan/Documents/fathom/data/site_cache/latest_edition.json")
-    stm_path = Path("/home/bebhuvan/Documents/fathom/data/site_cache/stream.json")
+    ed_path = Path(__file__).resolve().parents[2] / "data/site_cache/latest_edition.json"
+    stm_path = Path(__file__).resolve().parents[2] / "data/site_cache/stream.json"
     if ed_path.exists():
         ed = json.loads(ed_path.read_text(encoding="utf-8"))
         for s in ed.get("soundings") or []:

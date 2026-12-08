@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "fathom-web",
+      "name": "pry-web",
       "runtimeExecutable": "mise",
       "runtimeArgs": [
         "x",
@@ -20,7 +20,7 @@
       "port": 4321
     },
     {
-      "name": "fathom-design",
+      "name": "pry-design",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-c",

@@ -1,7 +1,7 @@
-# Fathom Editorial Constitution & Signature Format (*The Glossed Page*)
+# Pry Editorial Constitution & Signature Format (*The Glossed Page*)
 
 ## 1. The Standard
-Fathom is not a breaking-news wire and not an AI link-summarizer. It is an **editorial intelligence ledger** built around two simultaneous speeds — **The Stream** (today's verified developments) and **The Ocean** (compounding multi-month memory, historical situating, and primary data) — blending institutional working papers and central banks with independent essayists.
+Pry is not a breaking-news wire and not an AI link-summarizer. It is an **editorial intelligence ledger** built around two simultaneous speeds — **The Stream** (today's verified developments) and **The Ocean** (compounding multi-month memory, historical situating, and primary data) — blending institutional working papers and central banks with independent essayists.
 
 ---
 
@@ -12,7 +12,7 @@ Fathom is not a breaking-news wire and not an AI link-summarizer. It is an **edi
 2. **Silence Over Forced Symmetry ("Null-Default"):**
    We never ask LLMs to invent cute analogies or fake "both-sides" boxes. Contrast frames, historical `[CTX]` origin notes, plotted SVG figures, and cross-thread connections all default to `null` unless backed by verified evidence.
 3. **Disproportionate Silence (*Unheard*):**
-   Mainstream feeds amplify whatever is already trending. Fathom actively surfaces Tier-1 research (`NBER`, `BIS`, `Fed`, `ECB`, `RBI`, `CEPR/VoxEU`, `ICRIER`, `Bruegel`, `RePEc`, `OpenAlex` OA journals) with high empirical density and minimal blogosphere overlap, set down verbatim in numbered lines.
+   Mainstream feeds amplify whatever is already trending. Pry actively surfaces Tier-1 research (`NBER`, `BIS`, `Fed`, `ECB`, `RBI`, `CEPR/VoxEU`, `ICRIER`, `Bruegel`, `RePEc`, `OpenAlex` OA journals) with high empirical density and minimal blogosphere overlap, set down verbatim in numbered lines.
 4. **Creator-Respect & Non-Substitution:**
    Independent writers' words hang in the margins (`<= 240 chars` and `<= 15%` of post length; `<= 160 chars` with explicit lock badges on paywalled previews) and never solo a Sounding (`allow_solo_sounding` is restricted to Tier-1 public institutions). Long-form essays in *Opening Lines* are introduced strictly by the writer's own verbatim opening sentence (`<= 280 chars`) with zero AI summary replacement.
 5. **Falsifiable Memory (*Tripwires* & *Running Threads*):**

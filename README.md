@@ -1,4 +1,4 @@
-# Fathom
+# Pry
 
 **AI-first exploration and curation across three temporal speeds** — ingesting high-signal general and beat news, primary research (peer-reviewed open-access journals, working papers, think-tank and government briefs), central banks, and independent writers into:
 
@@ -10,7 +10,7 @@
 
 ## 1. Setup
 
-Configure `/home/bebhuvan/Documents/fathom/.env` (`chmod 600`):
+Configure `/home/bebhuvan/Documents/pry/.env` (`chmod 600`):
 
 ```dotenv
 NVIDIA_API_KEY=nvapi-your-key-here
@@ -26,7 +26,7 @@ FATHOM_INGEST_TOKEN=
 ## 2. Core CLI Workflow (`fathom`)
 
 ```bash
-cd /home/bebhuvan/Documents/fathom
+cd /home/bebhuvan/Documents/pry
 
 # 1. Manage & verify the declarative source registry (data/sources.json)
 .venv/bin/fathom sources validate
@@ -80,5 +80,5 @@ cd web && pnpm install --frozen-lockfile && pnpm verify
 
 ## Licence
 
-Code: MIT. Fathom's own words and data: CC BY-SA 4.0. Material Fathom quotes or links to stays
+Code: MIT. Pry's own words and data: CC BY-SA 4.0. Material Pry quotes or links to stays
 with its original authors and publishers. Details in [LICENSE](LICENSE) and DECISIONS.md #32.

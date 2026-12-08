@@ -1,6 +1,6 @@
 # Source Onboarding, Categorization & Governance Rubric (`data/sources.json`)
 
-> **Mandatory guide for agents adding, auditing, or repairing sources in Fathom.** Every active source lives declaratively in [`data/sources.json`](../data/sources.json) (`schema_version = 2`), is validated by `fathom sources validate`, live-probed by `fathom sources probe`, and synced non-destructively into `data/fathom.db` via `fathom sources sync-db`.
+> **Mandatory guide for agents adding, auditing, or repairing sources in Pry.** Every active source lives declaratively in [`data/sources.json`](../data/sources.json) (`schema_version = 2`), is validated by `fathom sources validate`, live-probed by `fathom sources probe`, and synced non-destructively into `data/fathom.db` via `fathom sources sync-db`.
 
 ---
 

@@ -9,16 +9,16 @@ them is a bug: fix it in the same change.
 
 ## The idea
 
-Fathom shows what the primary record and the best independent writers said, **sorted by how long
+Pry shows what the primary record and the best independent writers said, **sorted by how long
 you have**. The home page has three speeds, each with its own heading rule:
 
-| Speed            | Time           | What it holds                                                      | Rule                    |
-| ---------------- | -------------- | ------------------------------------------------------------------ | ----------------------- |
-| What's new       | A minute       | Short items from the last 72 hours, each linked to its source      | thin grey (`sh-fast`)   |
-| Worth the time   | Ten minutes    | Long reads and research nobody covered, linked to the original     | medium (`sh-slow`)      |
-| All the way down | Twenty minutes | Fathom's own stories, each with the test that would prove it wrong | heavy black (`sh-deep`) |
+| Speed            | Time           | What it holds                                                   | Rule                    |
+| ---------------- | -------------- | --------------------------------------------------------------- | ----------------------- |
+| What's new       | A minute       | Short items from the last 72 hours, each linked to its source   | thin grey (`sh-fast`)   |
+| Worth the time   | Ten minutes    | Long reads and research nobody covered, linked to the original  | medium (`sh-slow`)      |
+| All the way down | Twenty minutes | Pry's own stories, each with the test that would prove it wrong | heavy black (`sh-deep`) |
 
-Only Fathom's own stories have pages here. Everything else links out.
+Only Pry's own stories have pages here. Everything else links out.
 
 ## Words
 
@@ -116,7 +116,7 @@ Funnel faces are preloaded.
 | `/research/`                        | Every paper nobody covered, with the question it asks, what it found and why it matters                                                                                    |
 | `/editions/`, `/editions/<n>/`      | Past issues; one issue in full                                                                                                                                             |
 | `/search/`                          | Search over everything published, with filters by kind                                                                                                                     |
-| `/about/`                           | What Fathom is, the three speeds, how a story is made, the marks, and who makes it                                                                                         |
+| `/about/`                           | What Pry is, the three speeds, how a story is made, the marks, and who makes it                                                                                            |
 | `/rss/`                             | A love letter to RSS: why open feeds endure and how to subscribe                                                                                                           |
 | `/404`, `/offline/`                 | Not found; offline and not saved                                                                                                                                           |
 

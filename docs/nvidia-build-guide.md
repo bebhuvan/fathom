@@ -1,4 +1,4 @@
-# Maximizing NVIDIA Build (`build.nvidia.com`) for Fathom
+# Maximizing NVIDIA Build (`build.nvidia.com`) for Pry
 
 NVIDIA Build hosts **NVIDIA Inference Microservices (NIM)** across **LLMs/VLMs, Embeddings, Rerankers, Document Parsing, and Speech-to-Text (ASR)**. Because the API is OpenAI-compatible for text/embeddings and gRPC/REST for retrieval/ASR, it drops cleanly behind a model-agnostic router.
 
@@ -67,7 +67,7 @@ NVIDIA hosts **Riva / Parakeet / Canary** speech models via **NVIDIA Cloud Funct
 - **Client options:**
   1. Official Python SDK: `pip install nvidia-riva-client` (`riva.client.ASRService` / `riva-asr` CLI scripts).
   2. Unified wrapper: `pip install 'litellm[stt-nvidia-riva]'` (`model="nvidia_riva/nvidia/parakeet-ctc-1_1b-asr"`, `api_base="grpc.nvcf.nvidia.com:443"`, `nvcf_function_id=...`).
-- **Practical tip for Phase 2 (Audio/Podcasts):** Pre-slice long podcasts with `ffmpeg` into 16 kHz mono WAV chunks (e.g., 5–10 min windows) before streaming/recognizing, and **store word/segment timestamps** so every Fathom audio receipt links cleanly to `[mm:ss]`.
+- **Practical tip for Phase 2 (Audio/Podcasts):** Pre-slice long podcasts with `ffmpeg` into 16 kHz mono WAV chunks (e.g., 5–10 min windows) before streaming/recognizing, and **store word/segment timestamps** so every Pry audio receipt links cleanly to `[mm:ss]`.
 - *(See `scripts/test_nvidia_asr.py` for a ready-to-run starter script.)*
 
 ---
@@ -76,14 +76,14 @@ NVIDIA hosts **Riva / Parakeet / Canary** speech models via **NVIDIA Cloud Funct
 
 ### A. NVIDIA Build Skills (`build.nvidia.com/skills`)
 NVIDIA publishes official, portable agent skill packs (synchronized on GitHub and usable in coding agents) with exact NIM API conventions:
-- **`rag-blueprint` & `rag-eval`:** Reference recipes for hybrid dense + sparse retrieval, cross-encoder reranking, and quantitative grounding/relevance evaluation — directly adaptable to Fathom's 50-item golden taste & grounding harness.
+- **`rag-blueprint` & `rag-eval`:** Reference recipes for hybrid dense + sparse retrieval, cross-encoder reranking, and quantitative grounding/relevance evaluation — directly adaptable to Pry's 50-item golden taste & grounding harness.
 - **`data-designer`:** Useful later if you synthesize negative/counter-example test cases for your `extract_receipt` or `Premise Breakage` evaluators.
 - **Speech / Nemotron Voice skills:** Canonical Riva/Parakeet gRPC & NVCF wiring for Phase 2 podcast ingestion.
 
 ### B. NVIDIA AI Blueprints (`build.nvidia.com/blueprints` & `github.com/NVIDIA-AI-Blueprints`)
 Do **not** deploy heavy enterprise Docker stacks (Milvus/Elasticsearch/LangGraph pods) on Day 1 for a solo-edited site — instead, **cherry-pick three architectural ideas**:
 1. **RAG Pipeline Blueprint:** Multimodal PDF parsing (isolating dense tables/charts via `nemotron-3.5-parse` while keeping normal text local via PyMuPDF) + two-stage **Embed → Rerank** gating before any LLM sees the document.
-2. **Deep Researcher Agent Blueprint:** Separates the *Planner/Researcher* pass (gathering receipts and counter-evidence across sources) from the *Writer* pass — mirroring Fathom's `Receipt Extraction → Packet Editorializer → Cross-Family Critic` split.
+2. **Deep Researcher Agent Blueprint:** Separates the *Planner/Researcher* pass (gathering receipts and counter-evidence across sources) from the *Writer* pass — mirroring Pry's `Receipt Extraction → Packet Editorializer → Cross-Family Critic` split.
 3. **PDF-to-Podcast Blueprint:** Uses Docling + Nemotron + TTS to turn dense research PDFs into audio briefings — a natural Phase 2/3 feature if you ever add a 5-minute weekly audio digest of top NBER/RBI/Kiel papers.
 
 ---
@@ -131,7 +131,7 @@ Live probing against `https://integrate.api.nvidia.com/v1/models` with your key 
 
 ## 6. Live Cross-Family Model Race Leaderboard (`runs/race_results.md`, Packet `pkt-2026-11-trade-india-01`)
 
-| Model | Extract JSON & Verbatim | Editorial (Words / Cites / Slop) | Cross-Family Critic Verdict | Recommended Fathom Role |
+| Model | Extract JSON & Verbatim | Editorial (Words / Cites / Slop) | Cross-Family Critic Verdict | Recommended Pry Role |
 |---|---|---|---|---|
 | **`nvidia/nemotron-3-ultra-550b-a55b`** | `True` / **`4/4`** (`8.42s`) | `194w` / `[1,2,3,4]` / `0 slop` (`8.10s`) | **`PASS`** by `minimax-m3.1-flash` (`4.22s`) | **Lead Editorial Writer** |
 | **`minimaxai/minimax-m3.1-flash`** | `True` / **`4/4`** (`8.35s`) | `255w` / `[1,2,3,4]` / `0 slop` (`10.36s`) | **`PASS`** by `nemotron-3.5-super` (`6.58s`) | **Cross-Family Critic & Co-Writer** *(caught a real ungrounded 24-month India leap in `nemotron-3.5-super`'s draft!)* |
@@ -151,7 +151,7 @@ Tested on **NBER Working Paper `w30000` Page 40** (*Appendix Table 1*, numeric m
 - **`nvidia/nemotron-parse`:** Returned `HTTP 410` (`reached end of life on 2026-11-16`); `ai.api.nvidia.com/.../nemotron-3.5-parse/parse` rejected the legacy `</s><s><predict_bbox>` control tokens (`HTTP 422`).
 - **`nvidia/nemotron-3.5-super-vl-120b-a12b` (VLM):** **`4.87s`** (`3,510` chars) — produced a clean Markdown table preserving every cell, decimal, and negative percentage.
 
-**Practical PDF Pipeline Rule for Fathom:**
+**Practical PDF Pipeline Rule for Pry:**
 - **90% of NBER, BIS, ECB, RBI, NIPFP PDFs are born-digital:** Extract them locally with `pdftotext -layout` or `PyMuPDF` (`~24 ms/page`, zero 40-RPM consumption).
 - **Route selectively to `nvidia/nemotron-3.5-super-vl-120b-a12b` (`~4.9s/page`)** ONLY when:
   1. A page yields `< 200` extracted chars (scanned Indian gazettes / court orders / old reports), OR

@@ -1,6 +1,6 @@
-# Fathom — Pipeline, Three-Speed Routing & Model Architecture
+# Pry — Pipeline, Three-Speed Routing & Model Architecture
 
-This document is the engineering reference for Fathom's Python curation engine (`fathom/`), designed for daily unattended execution across three temporal speeds without crawler blocks, rate-limit crashes, or unread-paper hallucinations.
+This document is the engineering reference for Pry's Python curation engine (`fathom/`), designed for daily unattended execution across three temporal speeds without crawler blocks, rate-limit crashes, or unread-paper hallucinations.
 
 ---
 

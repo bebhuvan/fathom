@@ -119,7 +119,7 @@ def test_direct_rss_403_retries_automatically_via_smallweb_proxy(tmp_path: Path)
 
 @pytest.mark.contract
 def test_pdf_waterfall_rejects_waf_html_uses_openalex_mirror_and_locks_when_unavailable(tmp_path: Path) -> None:
-    sample_pdf = Path("/home/bebhuvan/Documents/fathom/data/raw/sample_paper.pdf")
+    sample_pdf = Path(__file__).resolve().parents[2] / "data/raw/sample_paper.pdf"
     if not sample_pdf.exists():
         pytest.skip("sample_paper.pdf fixture missing")
     real_pdf_bytes = sample_pdf.read_bytes()
