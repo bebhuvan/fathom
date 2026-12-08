@@ -53,7 +53,7 @@ standard asks for one with every bug fix.
   (b) check that `dist/index.html`'s footer links to `/tests/` and `/research/`; (c) parse the text
   colour tokens from the built CSS and check each against `--paper` at 4.5:1 in both modes. Add
   a collection fixture with a story whose body is only the claim, and assert the pull quote renders.
-- Resolution:
+- Resolution: Fixed: output tests for the service worker's font cache, footer section links, and text contrast in both modes (proved to fail on the old grey); unit tests for quote placement, including a story with no paragraphs. The 44px targets have no automated check.
 
 ### 2. [low] A chain longer than four questions still reads as two chains on wide screens
 - Where: `web/src/styles/site.css:1484-1497` (`.stop:nth-child(4n) .stop-line`, `::after`)
@@ -65,7 +65,7 @@ standard asks for one with every bug fix.
 - Fix: give `.stop:nth-child(4n+1)` (when not the first) a short incoming stub from its left edge,
   in the same colour as the link that turned, so the eye can follow the line down. Or repeat the 4th
   question's ring, unlabelled, at the start of the next row. Colour the chevron with the line.
-- Resolution:
+- Resolution: Fixed: the next row starts with a short incoming line, and the turn mark and that line are coral when the link is new.
 
 ### 3. [low] `--soft` is now unused, and its comment still allows "large italic"
 - Where: `web/src/styles/site.css:40-41` and `:87`
@@ -74,7 +74,7 @@ standard asks for one with every bug fix.
   use a 2.71:1 grey for text again.
 - Rule: global standard: no dead code. DECISIONS #45 says "Dead CSS and tokens … removed".
 - Fix: delete `--soft` in both modes.
-- Resolution:
+- Resolution: Fixed: --soft removed; the --pale comment now says decoration only.
 
 ### 4. [low] "Only one source had it" still claims more than the data knows; "and others" can mean one
 - Where: `web/src/components/vocabulary.ts:237` (`one`), `:239` (`others`); `web/src/data/whatsnew.ts:110`
@@ -82,7 +82,7 @@ standard asks for one with every bug fix.
   the story, when it means no other source *we read*. Separately, `mostCarried` takes items with
   `source_count >= 2`, so an item with 2 sources reads "Ars Technica and others", with one other.
 - Fix: heading "Only one of our sources had it"; for a count of 2, say "and one other".
-- Resolution:
+- Resolution: Fixed: "Only one of our sources had it"; two sources read "and one other". Unit test added.
 
 ### 5. [low] The order of older chain groups is still untested
 - Where: `web/src/data/map.ts:257` (`groups.sort`), `web/tests/unit/map.test.ts`
@@ -90,7 +90,7 @@ standard asks for one with every bug fix.
   map tests still passed. If that order broke, the home page could show a stale group above a
   recent one, and nothing would notice. 0001 #11 asked for "two old chains in date order".
 - Fix: add a test with two groups, neither new, and assert the more recent one comes first.
-- Resolution:
+- Resolution: Fixed: a test with two older groups, most recent first.
 
 ### 6. [low] Review 0001's Resolution lines were left blank
 - Where: `reviews/0001-web-margin-design.md`
@@ -98,7 +98,7 @@ standard asks for one with every bug fix.
   `Resolution`. DECISIONS #45 summarises the fixes, but #8 (fonts) was rejected rather than fixed,
   and there is no per-finding record of that. The next reviewer has to rebuild this table.
 - Fix: fill in each Resolution line, pointing to 08c9fc2 or to DECISIONS #45 for #8.
-- Resolution:
+- Resolution: Fixed: each finding in review 0001 now has its resolution.
 
 ### 7. [low] DESIGN.md names `readableReference()` for a reference the page prints without it
 - Where: `web/DESIGN.md:42`; `web/src/components/vocabulary.ts:126`; `web/src/pages/stories/[id].astro:108`
@@ -107,7 +107,7 @@ standard asks for one with every bug fix.
   for the JSON-LD identifier. The page prints `accession_id` directly ("Story AI·003·03").
 - Fix: in the table, say the page shows `accession_id` as is and `readableReference()` is only for
   structured data. Or drop it from the row.
-- Resolution:
+- Resolution: Fixed: DESIGN.md says the page prints accession_id; readableReference() is for structured data.
 
 ## Checked and found sound
 - `questionChains`: the new `fresh` set holds exactly the group's lines dated on the edition's UTC

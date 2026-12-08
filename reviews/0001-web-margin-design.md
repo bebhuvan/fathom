@@ -27,7 +27,7 @@ they were, and the offline copy of the fonts does not actually get used.
   comment "Labels and small text never go lighter than this [--mute]".
 - Fix: set `.trow .meta` to `var(--mute)` and put a `<i class="ring">` before the subject name, as
   every other subject line now does.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: grey (--mute, 4.93:1) with a subject ring. Contrast now checked by an output test (review 0002 #1).
 
 ### 2. [medium] "Under pressure" text fails contrast in light mode
 - Where: `web/src/styles/site.css:61` (`--warn: #a86a00`), applied as text by `.status-tag` (:1609),
@@ -35,7 +35,7 @@ they were, and the offline copy of the fonts does not actually get used.
 - Failure: #a86a00 on white is 4.44:1, under the 4.5:1 AA minimum for 13–17px text. The previous
   value #9a6500 was 4.96:1, so this is a regression.
 - Fix: go back to #9a6500 (or any amber at 4.5:1 or above).
-- Resolution:
+- Resolution: Fixed in 08c9fc2: --warn back to #9a6500 (4.96:1); covered by the contrast test.
 
 ### 3. [medium] The cover's "In a minute, / In ten, / In twenty," are 2.7:1
 - Where: `web/src/styles/site.css:712` (`.cover-line i { color: var(--soft) }`)
@@ -44,7 +44,7 @@ they were, and the offline copy of the fonts does not actually get used.
   belongs to), not decoration. Dark mode (3.75:1) passes.
 - Fix: use `--mute` (#6e7079, 4.9:1) for these words, or a value of at least 3:1, and reword the
   `--soft` comment so it no longer allows "large italic".
-- Resolution:
+- Resolution: Fixed in 08c9fc2: --mute. --soft later removed (review 0002 #3).
 
 ### 4. [medium] On a phone the home page has no link to Tests (and the header has no sections)
 - Where: `web/src/components/SiteHeader.astro:78-86` and `web/src/styles/site.css:439`
@@ -55,7 +55,7 @@ they were, and the offline copy of the fonts does not actually get used.
   reached from the home page on a phone. The footer does not list Tests either.
 - Fix: show the section links on phones (for example a wrapped row under the contents), or add
   Tests and Research to the footer's list.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: the footer links to all four sections on every page; an output test checks it.
 
 ### 5. [medium] The same item gives two different source counts on the home page
 - Where: `web/src/components/Carried.astro:41` (`carriedWords.others(x.source_count - 1)`) against
@@ -67,7 +67,7 @@ they were, and the offline copy of the fonts does not actually get used.
 - Rule: DESIGN.md honesty rules (numbers a reader sees must trace to what we can show).
 - Fix: say "carried by 10 sources" (the number we have) without "and N more", or make "and N more"
   count only the links shown; pick one wording and use it in both places.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: the count stands alone, 12 shows as "12+", and the line says "and others" ("and one other" for two sources, review 0002 #4).
 
 ### 6. [medium] The service worker precaches the fonts into a cache it never reads them from
 - Where: `web/public/sw.js:14-40` (install puts every PRECACHE url into `PAGES`) and
@@ -79,7 +79,7 @@ they were, and the offline copy of the fonts does not actually get used.
   are "saved by the service worker for offline reading" is not true in practice.
 - Fix: put `/fonts/` (and `/site.js`) PRECACHE entries into `ASSETS` at install, or have
   `cacheFirst` fall back to `caches.match(request)`. Add an output test that reads the list.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: fonts are precached into ASSETS; an output test checks the built sw.js.
 
 ### 7. [medium] A chain of more than four questions draws a line to nowhere on wide screens
 - Where: `web/src/styles/site.css` `@media (min-width: 800px)` `.chain` (4 columns) and `.stop-line`
@@ -91,7 +91,7 @@ they were, and the offline copy of the fonts does not actually get used.
 - Fix: split a run into rows of four in `QuestionChains.astro` and carry the link over the break
   (for example a short "continues" line, or repeat the 4th question at the start of the next row),
   or let the row scroll horizontally.
-- Resolution:
+- Resolution: Fixed in 08c9fc2, completed after review 0002 #2: a turn mark ends the row and the next row starts with a short line in the link's colour.
 
 ### 8. [medium] Every page now preloads about 302 KB of fonts (was about 34 KB)
 - Where: `web/src/layouts/Page.astro:72-92`; `web/public/fonts/` (Newsreader normal 132,000 B,
@@ -101,14 +101,14 @@ they were, and the offline copy of the fonts does not actually get used.
   17,440 + 17,740 B.
 - Fix: instance Newsreader to the weight and optical-size ranges the CSS actually uses (fontTools
   is already used by `draw-logo.py`), and preload only the roman. Record a font budget in DESIGN.md.
-- Resolution:
+- Resolution: Rejected, with a budget instead: DECISIONS.md #45. Limiting the weight axis saved 7%; the optical-size axis is the cost and the point. A 320 KB budget is enforced by an output test.
 
 ### 9. [low] Chain link reasons are 11.5px on wide screens
 - Where: `web/src/styles/site.css:1514-1523` (`.stop-verb { font-size: 11.5px }` inside the 800px query)
 - Failure: breaks "Nothing is set below 13px" (DESIGN.md, Type) and the stylesheet's own single type
   scale. These words ("shared mechanism", "policy spillover") are the reason for each link.
 - Fix: use `var(--fs-meta)` and let the label wrap, or give the columns more room.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: 13px, wrapping upward.
 
 ### 10. [low] "New today" on chains compares a UTC date with an India date
 - Where: `web/src/pages/index.astro:41` (`indiaDay(today.date)`), `web/src/data/map.ts` `isNew`
@@ -119,7 +119,7 @@ they were, and the offline copy of the fonts does not actually get used.
   as new. The 00:30 UTC cron avoids this. A manual evening run does not.
 - Fix: write `crossing_date` in India time in the pipeline, or compare like with like. Keep one
   `isNew` helper (it is written twice, in map.ts and in the component).
-- Resolution:
+- Resolution: Fixed in 08c9fc2: editionDay() compares UTC days, as the pipeline dates connections; one helper, the chain carries its fresh set.
 
 ### 11. [low] questionChains: tests miss cycles, ordering and "new" coming only from an extra link
 - Where: `web/tests/unit/map.test.ts:90-155`; `web/src/data/map.ts:179-249`
@@ -131,7 +131,7 @@ they were, and the offline copy of the fonts does not actually get used.
   h–c link is listed under the second row.
 - Fix: add tests for a cycle, for two old chains in date order, and for a today link that ends up
   in `others`. Keep the runs of one group next to each other when sorting.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: tests for a cycle, group order, the UTC day and an extra-only new link; the older-group order test followed review 0002 #5.
 
 ### 12. [low] A story's pull quote vanishes when the body has no paragraphs besides the claim
 - Where: `web/src/pages/stories/[id].astro:75` and `:159`
@@ -139,7 +139,7 @@ they were, and the offline copy of the fonts does not actually get used.
   pull quote, the first checked quote, is never shown. It is not in `loose` either, which only
   holds `sideQuotes`.
 - Fix: when `paras.length === 0`, render the pull quote (or add it to `loose`).
-- Resolution:
+- Resolution: Fixed in 08c9fc2; placement moved into src/data/quotes.ts with unit tests after review 0002 #1.
 
 ### 13. [low] Some links on their own line are under the 44px hit area
 - Where: `.alone-list a` (`site.css`, "Standing alone, for now") and `.wire-end a`
@@ -147,7 +147,7 @@ they were, and the offline copy of the fonts does not actually get used.
   the "All 26 of What's new…" link is 18px at both 390 and 1440px.
 - Rule: DESIGN.md Layout: "Every control or link on its own line has a hit area at least 44px tall".
 - Fix: `display: inline-flex; min-height: 44px; align-items: center` on both, as `.mast-util a` does.
-- Resolution:
+- Resolution: Fixed in 08c9fc2: 44px min-height on the alone-list and wire-end links (measured 44–73px in review 0002). No automated test: the output tests cannot measure layout.
 
 ### 14. [low] DESIGN.md disagrees with the code in several places
 - Where: `web/DESIGN.md`
@@ -164,7 +164,7 @@ they were, and the offline copy of the fonts does not actually get used.
 - Fix: correct whichever side is wrong in one change. Most likely: update the doc for 1280, drop
   the wash, say amber for under pressure, use `readableReference()` in the facts column, and use
   #6e7079 in the script.
-- Resolution:
+- Resolution: Fixed in 08c9fc2/8ccde2d. The reference point was withdrawn by review 0002 (the middle dots are there); the readableReference() note was corrected after review 0002 #7.
 
 ### 15. [low] Dead CSS and tokens left from the old design
 - Where: `web/src/styles/site.css`
@@ -173,7 +173,7 @@ they were, and the offline copy of the fonts does not actually get used.
   is a copy of `--mute`). `.dark-box` on the questions page is no longer dark.
 - Rule: global standard: no dead code.
 - Fix: delete them; rename `.dark-box` to say what it is.
-- Resolution:
+- Resolution: Fixed in 08c9fc2; --soft removed after review 0002 #3.
 
 ### 16. [low] "Only one source had it" says more than the data knows; one new Python dependency is not recorded
 - Where: `web/src/components/vocabulary.ts:237-238`; `web/scripts/draw-logo.py:3`
@@ -183,7 +183,7 @@ they were, and the offline copy of the fonts does not actually get used.
   woff2) is added in the script header, and DECISIONS #44 names only fontTools.
 - Fix: "Only one of our sources had it" / "The newest reports only one source we read carried";
   add brotli's one-line reason to #44.
-- Resolution:
+- Resolution: Fixed: note reworded in 08c9fc2, heading "Only one of our sources had it" after review 0002 #4; brotli recorded in DECISIONS #45.
 
 ## Checked and found sound
 - No `set:html` other than JSON-LD, which escapes `<`. Every external `href` comes from a schema
