@@ -462,6 +462,11 @@ html[data-offline-saved] .offline {
   justify-self: start;
   margin-left: -3px;
 }
+/* The logo's coral full stop, set tight against the name as in public/logo.svg. */
+.name-stop {
+  color: var(--accent);
+  margin-left: 0.04em;
+}
 .mast-name:hover {
   color: var(--ink);
 }

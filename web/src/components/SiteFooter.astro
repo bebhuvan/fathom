@@ -11,7 +11,12 @@ const n = latest.counts;
 
 <footer class="site-foot">
   <div class="wrap mg">
-    <p class="foot-name">{site.name}</p>
+    <p class="foot-name">
+      {site.name}
+      <span class="name-stop" aria-hidden="true">
+        .
+      </span>
+    </p>
     <div class="foot-body">
       <p class="foot-close">{closingLine(issueName(latest.number), formatLongDay(latest.date))}</p>
       <p class="foot-made">

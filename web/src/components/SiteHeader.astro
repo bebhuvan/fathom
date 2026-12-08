@@ -107,6 +107,9 @@ const utility: Array<[Current, string, string]> = [
   <div class="mast-main mg">
     <a class="mast-name" href="/" aria-current={home ? "page" : undefined}>
       {site.name}
+      <span class="name-stop" aria-hidden="true">
+        .
+      </span>
     </a>
     {home ? (
       <nav class="mast-contents" aria-label="Today’s issue">
