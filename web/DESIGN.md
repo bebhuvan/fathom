@@ -108,8 +108,8 @@ Funnel faces are preloaded.
   the other stories, then the questions band. DECISIONS.md #38, #39.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
-  headlines, words and footers line up. Long reads hang from a line in their subject's tint on white (a page of solid tints
-  was too loud), with the writer's first lines in italic over a large tinted quotation mark; their
+  headlines, words and footers line up. Long reads sit on a pale grey card under a line in their subject's tint (a page of solid tints
+  was too loud), with the writer's first lines in italic, in quotation marks hung outside the line; their
   titles line up across a row.
 - On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
   44px, and the story's body lines up with its hero on both sides.

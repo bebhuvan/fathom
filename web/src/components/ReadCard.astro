@@ -11,6 +11,8 @@ interface Props {
   id?: string | undefined;
 }
 const { read: o, id } = Astro.props;
+// Some first lines arrive already inside quotation marks; set them in our own marks once.
+const firstLines = o.opening_line.trim().replace(/^[“"']+|[”"']+$/g, "");
 ---
 
 <article class={`read ${subjectTone(o.catalogue_class)} ${sourceTone(o.provenance_kind)}`} id={id}>
@@ -19,7 +21,7 @@ const { read: o, id } = Astro.props;
     {o.read_minutes > 0 && <span>{o.read_minutes} min</span>}
   </p>
   <blockquote class="read-line">
-    <p>{o.opening_line.trim()}</p>
+    <p>“{firstLines}”</p>
   </blockquote>
   <div class="read-sign">
     <a class="read-title" href={o.url}>
