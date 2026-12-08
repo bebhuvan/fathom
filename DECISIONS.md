@@ -583,3 +583,46 @@ plainly.
 Rejected: dropping section intros altogether (a first-time reader still needs one plain line);
 keeping "All the way down" as a brand phrase (cryptic, against #26's plain-language rule);
 "Overlooked research" (retired in #26); cuter names ("Everyone's talking about").
+
+## 49. Margin, second pass: the v24 design on the site (8 Dec 2026)
+
+The design review found the Margin design (#43) sound in its bones but unfinished: every section set
+at the same pace, the margin mostly empty, italic used for everything, the test drawn four different
+ways, sources and subjects in one grey line nobody read, papers that buried what they found, and a
+question chain that showed links but not what had happened. The moves were tried on the real site's
+output in `design/v24/` (see its NOTES.md and pictures) and judged on phone and desktop by the
+owner, then brought to the site:
+
+- **Pace.** Each speed has its own tempo: What's new a one-column ticker, Worth the time one column
+  with room, Our stories one story to a row, large.
+- **The margin keeps time.** Section marks pin in the margin while you read the section (sticky;
+  the name joins once pinned, via scroll-state queries, which older browsers skip). Clock times,
+  reading minutes, story numbers and the day of a question's latest entry sit in the margin.
+- **Italic has two jobs:** other people's words, and the time marks and the name.
+- **The test is one object** (`TestObject`), on every story, not only the first.
+- **Sources** get a line of their own under the headline, the writer beside the publication when
+  the source's name gives one (`sourceParts()`, until the pipeline's bylines land: a bracket counts
+  as a writer only if it is on a written-out list. A guess from capital letters was tried and
+  called "American Economic Association" a writer and missed "swyx").
+  Kind-of-source marks stay only on `/new/`, which keys them.
+- **Papers** lead with what they found; **the case** for and against is a facing pair.
+- **Questions** are grouped by what has happened to them (Recently moved, with the latest entry;
+  Still waiting). The home page's chain diagram and its code (`QuestionChains`,
+  `questionChains()`) are retired: they drew links and said nothing about what had moved, and on a
+  phone became a long ladder. The connections page keeps the map.
+- **Read later** links to Readwise Reader's documented save address; where the browser has a share
+  menu, a "Share" link opens it (Instapaper and others live there; Instapaper documents no save
+  link, so none is guessed). **Follow by feed**: the home page ends with the feed's address and a
+  Copy link; the footer's "RSS feed", which opened raw XML, leads there.
+- **The phone bar**: a slim plain-paper bar once the masthead has gone (site.js).
+- **Fixes**: "Show all" never hid anything (its rule used `.more-input ~ .river`, but the checkbox
+  comes after the list; now `.wire:has(...)`, with a test); items under Widely reported or Easy to
+  miss are no longer repeated below; curly quotes are set once where data enters (`typeset.ts`),
+  only on fields named as prose: a first version curled every field but addresses, and that blanked
+  the topic charts, whose drawings arrive as SVG text (a test now checks every drawn chart keeps its
+  lines); the story page's gutter; "and N others".
+
+Rejected: a frosted-glass bar (a stock trope, and text showed through); datelines before the
+headline (pushed the news back; tried in v24 and dropped at the owner's call); the contents as
+marks alone on phones (a puzzle); app logos for read-later (a share-bar look, and each needs its
+maker's permission).

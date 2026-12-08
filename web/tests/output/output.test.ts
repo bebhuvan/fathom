@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, relative } from "node:path";
+import { site } from "../../src/site.config.ts";
 
 const DIST = new URL("../../dist/", import.meta.url).pathname;
 const JS_BUDGET_BYTES = 50 * 1024;
@@ -470,4 +471,17 @@ test("the phone bar's links on the home page each have a name for screen readers
   const links = [...bar.matchAll(/<a href="#[^"]+"[^>]*>(.*?)<\/a>/gs)].map((m) => m[1]!);
   assert.equal(links.length, 4);
   for (const inner of links) assert.match(inner, /class="sb-word">[^<]+</);
+});
+
+test("every topic chart the pipeline drew keeps its lines", async () => {
+  const guides = JSON.parse(await readFile(join(site.dataDir, "field_guides.json"), "utf8")) as {
+    field_guides: Array<{ slug: string; visuals: Array<{ svg: string }> }>;
+  };
+  const drawn = guides.field_guides.filter((g) => g.visuals.some((v) => v.svg.includes('<path d="M')));
+  assert.ok(drawn.length > 0, "no drawn charts in the data to check");
+  for (const g of drawn) {
+    const page = pages.find((p) => p.file === `topics/${g.slug}/index.html`);
+    assert.ok(page, `missing topics/${g.slug}`);
+    assert.match(page.html, /<polyline class="lv-line" points="\d/, `topics/${g.slug} lost its chart lines`);
+  }
 });

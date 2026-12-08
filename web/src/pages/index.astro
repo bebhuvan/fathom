@@ -98,8 +98,12 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
       <span />
       <div class="speed-main">
         <Carried most={most} one={one} />
-        {log.length > 0 ? (
+        {river.length > 0 ? (
           <Wire entries={river} phoneShown={SHOWN} endLink={log.length} knownStoryIds={knownStoryIds} />
+        ) : log.length > 0 ? (
+          <p class="wire-end meta">
+            <a href="/new/">All {log.length} items, by day →</a>
+          </p>
         ) : (
           <p class="empty">No news yet today.</p>
         )}

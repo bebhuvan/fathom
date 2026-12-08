@@ -15,10 +15,10 @@ you have**. The home page has three speeds, each with its own heading rule:
 
 | Speed          | Mark in the margin | What it holds                                                    | Weight   |
 | -------------- | ------------------ | ---------------------------------------------------------------- | -------- |
-| What's new     | 1′                 | Short items from the last 72 hours, each linked to its source    | light    |
+| What's new     | 1′                 | The last three days, a line at a time, each linked to its source | light    |
 | Worth the time | 10′                | Long reads and research few have noticed, linked to the original | regular  |
 | Our stories    | 20′                | Pry's own stories, each with the test that would prove it wrong  | semibold |
-| Questions      | months             | The questions we follow, as chains of linked questions           | regular  |
+| Questions      | months             | The questions we follow, by what has happened to them            | regular  |
 
 Only Pry's own stories have pages here. Everything else links out.
 
@@ -124,26 +124,46 @@ the script and run it.
   and the margin comes first. Breakpoints: 640px, 800px, 1000px. The page is at most 1280px wide (`--max`).
 - **Masthead**: a thin top line (motto, the day and issue, Past issues, About, search), then the name
   set large in italic in the margin. On the home page the name sits beside the issue's contents:
-  1′ 10′ 20′ months, each with its section and today's count. On every other page, beside the
-  sections. Closed by a heavy rule.
+  1′ 10′ 20′ months, each with its section and today's count (on a phone, four short rows: the
+  marks alone read as a puzzle). On every other page, beside the sections. Closed by a heavy rule.
+- **The phone bar**: once the masthead has scrolled away, a slim plain-paper bar slides in: the name,
+  then on the home page the four marks (the section you are in underlined), elsewhere the sections;
+  and search. Wide screens on the home page have the pinned marks instead. While it is away it is
+  hidden outright, so the keyboard and screen readers do not land on links that cannot be seen.
+- **The margin keeps time** (wide screens, home): each section's mark is pinned in the margin while
+  you read that section and gains its name once pinned (CSS sticky and scroll-state queries;
+  browsers without them show the mark alone). Clock times sit in the margin in What's new, reading
+  minutes in Worth the time, story numbers in Our stories, the day of the latest entry in Questions.
+- **Italic has two jobs**: other people's words (quotes, writers' first lines) and the time marks and
+  the name. Section titles, day names, questions and labels are upright.
+- **A source** sits on its own line under the headline: the publication in ink, the writer in grey
+  beside it when the source's name gives one (`sourceParts()`), the subject's ring in front; the
+  subject is read out with the headline. Kind-of-source marks appear only where `/new/` keys them.
 - **Home**, one section under another: the **cover** ("Today in brief": one sentence that
   names the newest item, the first long read and the first story); then each section with its
   **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
+  - Each speed is set at its own pace: What's new a tight single column (a ticker), Worth the time
+    a single column with room, Our stories one story to a row, large.
   - What's new: **Widely reported** (items many of our sources picked up, the count of sources set
     large; the pipeline stops counting at 12, shown as "12+") beside **Easy to miss**
-    (the newest items only one of our sources reported); then the subject filters and the first eight items by day, the rest
-    behind "Show all".
-  - Worth the time: the first long read larger, the rest in a grid, each opening with the writer's
-    first lines in italic under a coral quotation mark; then Research few have noticed (three papers
-    as cards, three as lines).
-  - Our stories: the first story open (its case both ways and its test), the rest as a numbered list.
-  - Questions: **chains**, each run of linked questions in a row, a station ringed in its subject's
-    colour, the reason for each link written over the line between them; a link made today (the edition's UTC day, as the pipeline dates connections) in coral. Four
-    questions to a row; a longer chain turns onto the next row.
-    Questions moved today sit in the margin. On a phone each chain runs down the page.
-- **A story page**: facts in the margin (subject, reference, date, sources, how it was drafted),
-  the title large; each paragraph with the quote it cites beside it in the margin; one pull quote;
-  the case both ways; the test boxed under a heavy rule; sources; how it was made; next story.
+    (the newest items only one of our sources reported); then the subject filters and the first
+    eight items by day, the rest behind "Show the other N". An item shown in either list above is
+    not repeated below. On a phone the clock times go (the day says enough); "Latest" stays.
+  - Worth the time: each long read opens with the writer's first lines in italic under a coral
+    quotation mark, the first one larger; the title and source follow as its caption, then "Save to
+    Readwise Reader · Share". Then Research few have noticed: three papers as cards led by **what
+    they found** (the journal and the question above, why it matters below a thin rule), three as
+    lines.
+  - Our stories: the first story open (the case for and against as a facing pair, filled and
+    hollow marks, then its test), the rest one to a row; **every story shows its test** as one
+    object: a heavy rule in the state's colour, the state, "We are wrong if …".
+  - Questions: **Recently moved** (each question with an entry, newest first, its latest entry hung
+    off it on a short rule) and **Still waiting** (the rest, quieter, two columns on desktop). Each
+    says how many others it is linked to; the connections page draws the links.
+  - Last, **Read Pry in your feed reader**: the feed's address, a Copy link, and the RSS letter.
+- **A story page**: facts in the margin (subject, reference, date, sources, how it was drafted;
+  on a phone the title comes first and the facts follow on one line), the title large; each paragraph with the quote it cites beside it in the margin; one pull quote;
+  the case for and against as a facing pair; the test boxed under a heavy rule; sources; how it was made; next story.
 - **Footer**: light, in the margin grid: the name, the issue closed in a sentence, how it was made,
   the sections and the ways round the site (the home masthead hides the sections on phones, so the
   footer is where a phone reader finds Tests and Research), the licence.
@@ -158,7 +178,7 @@ the script and run it.
 
 | Page                                | What it shows                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                 | The cover sentence; What's new with Widely reported; reads and papers; our stories; questions as chains                                                                    |
+| `/`                                 | The cover sentence; What's new with Widely reported; reads and papers; our stories; questions by what has happened; follow by feed                                         |
 | `/stories/<ref>/`                   | Hero with claim and test state; text with citations; "In their words"; the case and what is missing; the test; background; sources; the question it feeds; how it was made |
 | `/new/`                             | Everything in What's new, by day, with subject filters and the marks key                                                                                                   |
 | `/questions/`, `/questions/<slug>/` | Questions grouped by topic, with the ring; one question's story so far, entries and tests                                                                                  |
@@ -186,7 +206,10 @@ the script and run it.
 | `Mark`, `StatusIcon`, `StatusTag`    | A source's mark; a test's icon; icon plus word                                 |
 | `Pulse`, `Wire`                      | The 72-hour strip; the river of short items by day, with filters               |
 | `ReadCard`, `PaperCard`, `PaperLine` | A long read; a paper as a card; a paper as one line                            |
-| `QuestionChains`                     | The questions as chains of linked questions (data from `questionChains()`)     |
+| `QuestionsNow`                       | Questions recently moved and still waiting (data from `byActivity()`)          |
+| `SourceLine`, `ReadLater`            | A source under its headline; save-for-later and share links                    |
+| `TestObject`                         | A story's test, drawn the same everywhere                                      |
+| `FollowFeed`                         | The end of the home page: the feed's address and how to use it                 |
 | `Ring`                               | The connections ring (SVG, drawn at build time; class `ringmap`)               |
 
 ## Honesty rules

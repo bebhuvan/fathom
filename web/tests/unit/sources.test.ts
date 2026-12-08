@@ -13,12 +13,26 @@ test("a bracketed person's name becomes the byline", () => {
   });
 });
 
+test("writers whose names do not look like names are still credited", () => {
+  assert.equal(sourceParts("Latent Space (swyx)").byline, "swyx");
+  assert.equal(sourceParts("AI Snake Oil (Narayanan & Kapoor)").byline, "Narayanan & Kapoor");
+  assert.equal(sourceParts("Phillips's Newsletter (Phillips O'Brien)").byline, "Phillips O’Brien");
+});
+
 test("a bracketed desk or beat is dropped, not shown as a writer", () => {
   assert.deepEqual(sourceParts("Carbon Brief (Global Energy, Grid & Climate Data)"), {
     name: "Carbon Brief",
     byline: "",
   });
   assert.deepEqual(sourceParts("Noema Magazine (Science Desk)"), { name: "Noema Magazine", byline: "" });
+  assert.deepEqual(sourceParts("AER: Insights (American Economic Association)"), {
+    name: "AER: Insights",
+    byline: "",
+  });
+  assert.deepEqual(sourceParts("Verfassungsblog (Constitutional Matters)"), {
+    name: "Verfassungsblog",
+    byline: "",
+  });
 });
 
 test("a name with no bracket is kept whole", () => {
