@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { byDay, indiaDay, indiaTime, pulse, PULSE } from "../../src/data/whatsnew.ts";
+import { wireEntry } from "./fixtures.ts";
+
+test("days and times are India time", () => {
+  assert.equal(indiaDay("2026-11-28T20:00:00Z"), "2026-11-29");
+  assert.equal(indiaTime("2026-11-28T20:00:00Z"), "01:30");
+});
+
+test("items are grouped by their day in India, newest first", () => {
+  const days = byDay([
+    wireEntry({ accession_id: "EC·001·S01", published_at: "2026-11-28T05:00:00Z" }),
+    wireEntry({ accession_id: "EC·001·S02", published_at: "2026-11-28T20:00:00Z" }),
+    wireEntry({ accession_id: "EC·001·S03", published_at: "2026-11-28T10:00:00Z" }),
+  ]);
+  assert.deepEqual(
+    days.map((d) => [d.day, d.entries.map((e) => e.accession_id)]),
+    [
+      ["2026-11-29", ["EC·001·S02"]],
+      ["2026-11-28", ["EC·001·S03", "EC·001·S01"]],
+    ],
+  );
+});
+
+test("the strip draws only the last 84 hours, stacks items in one slot, and counts the rest", () => {
+  const now = "2026-11-30T12:00:00Z";
+  const p = pulse(
+    [
+      wireEntry({ published_at: "2026-11-30T10:00:00Z" }),
+      wireEntry({ published_at: "2026-11-30T10:30:00Z" }),
+      wireEntry({ published_at: "2026-11-20T10:00:00Z" }),
+    ],
+    now,
+  );
+  assert.equal(p.marks.length, 2);
+  assert.equal(p.left, 1);
+  assert.equal(p.marks[0]?.x, p.marks[1]?.x);
+  assert.ok((p.marks[1]?.y ?? 0) < (p.marks[0]?.y ?? 0));
+  for (const m of p.marks) assert.ok(m.x >= 0 && m.x <= PULSE.width && m.y >= 0);
+  assert.equal(p.days.length, 3);
+});

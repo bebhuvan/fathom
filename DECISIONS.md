@@ -235,21 +235,137 @@ WordPress-hosted blogs. Fixed across `fathom/` without changing `web/`'s data co
 - `composer.py` ranks fallback quotes by lexical/numeric overlap with the claim and figure numbers, and
   `connections.py` strips internal pipeline words ("thread", "tripwire") from connection labels.
 
-## 24. Three-speed pipeline restructuring, declarative source registry, and open-PDF journal expansion (7 Dec 2026)
+## 24. The site adopts the approved Catalogue design (v23) on every page (7 Dec 2026)
+
+Bhuvanesh approved the "Catalogue" canvas (generators and renders in `design/v22/` and `design/v23/`).
+Every page of `web/` was rebuilt to match it, phone first, with the three requirements he named:
+mobile, speed and search engines. The design's generator scripts are the spec for layout, type,
+colour and content, not code: the site has its own Astro components and one phone-first stylesheet
+(`web/src/styles/site.css`, about 39 KB before compression) in place of the four old ones. Pages
+that left the design were removed rather than kept alive alongside (the `/design/` reference page,
+the per-issue log pages, and 18 components). Measured with Lighthouse 13.6 (mobile) on 7 Dec: home,
+a story and questions score 100 on performance, accessibility, best practices and SEO; every other
+page type scores 100 on the last three (search excepted, see #30).
+Rejected: restyling the old pages in place (the layouts differ too much to share markup); copying
+the generator's HTML (inline styles break the security policy, and it is not maintainable).
+
+## 25. Light only: dark mode and the theme switch are dropped (7 Dec 2026)
+
+The approved design is drawn in light only, and its subject tints, washes and the dark bands (the
+questions band, footer) were tuned for a white page. A dark version would be a second design nobody
+has approved. `site.js` no longer carries the switch; `color-scheme: light` is declared.
+Rejected: an automatic dark version by inverting colours (the tints would turn muddy and the
+contrast work in #29 would be undone).
+
+## 26. "Issue" in place of "edition" for readers; short subject names (7 Dec 2026)
+
+The design calls a day's reading an issue: "No. 003", "Past issues". The reader word changes with
+it; addresses keep `/editions/` (decision 6: addresses are permanent) and the code keeps `Edition`.
+Subjects use the design's short names (Economy, Geopolitics, AI, Energy, Science, History, Society,
+Other), which fit chips and card headers on a phone. `docs/plain-language.md` is updated.
+
+## 27. New pages, and where the retired ones go (7 Dec 2026)
+
+New: `/new/` (What's new, the last 72 hours of short items), `/tests/` (every story's test across
+all issues), `/research/` (every paper nobody covered), `/topics/<slug>/` (one per field guide) and
+`/about/` (what Fathom is; it holds the pitch the home page no longer carries). `/editions/<n>/log/`
+and `/design/` are gone; `public/_redirects` sends them to `/new/` and `/about/` with a 301, so old
+links still land somewhere useful. Only Fathom's own stories have pages: wire items, long reads and
+papers link straight to their source (the design's rule, and it keeps us from republishing).
+
+## 28. Charts and "Where topics cross" are drawn only from data we can show (7 Dec 2026)
+
+A story's figure is drawn as a big number (one value) or labelled bars (several), only from the
+numbers the pipeline found in a source; negative values are left undrawn rather than drawn
+misleadingly. A topic's "long view" redraws the pipeline's World Bank chart in the site's style by
+reading only the numbers out of its SVG path data; the pipeline's SVG is never inserted as HTML, and
+the lines are drawn only when there is exactly one per table row, so a line can never be read as the
+wrong country. "Where topics cross" on the connections page is derived from the connections that
+held up (with publishable evidence), not from `domain_bridges` in the guides, which can carry
+material from held-back stories.
+Rejected: inserting the pipeline's SVG directly (untrusted markup; and it would not match the
+design).
+
+## 29. Touch targets and contrast are checked, not assumed (7 Dec 2026)
+
+Every link or control that stands on its own line has a hit area at least 44px tall (padding taken
+back with a negative margin, so the design's spacing does not move); inline citation numbers get an
+invisible larger hit area. Small subject-coloured text on its own subject tint is darkened by mixing
+28% black into the ink, because the design's inks reach only 3.8–4.1:1 on the Economy, History and
+Society tints (4.5:1 is the minimum). Checked at 375, 390, 768, 1024 and 1440px across every page:
+no sideways scroll, no clamped or ellipsised text.
+
+## 30. Search shows whole results and stays out of search engines (7 Dec 2026)
+
+Results show the whole text of each item with the matching words marked, not a snippet cut with an
+ellipsis (the brief: no clamped text). Once there are results, buttons filter them by kind. The
+search page keeps `noindex`: result pages are thin and endless, and search engines advise against
+indexing them, so Lighthouse's SEO score for that one page (66, "page is blocked from indexing") is
+expected. The site's search box is advertised to search engines through `WebSite`/`SearchAction`
+structured data on the home page instead.
+
+## 31. A story the pipeline published twice is a repeat, not a second page (7 Dec 2026)
+
+The pipeline published one story in issue 001 and again in issue 002 (SO·001·02 and SO·002·05,
+same headline and claim). The site cannot drop either: both references are permanent. The later
+copy keeps its page but says where it first ran, points search engines at the first copy with its
+canonical link, and is left out of the sitemap, the feed, the Tests page and search. The build lists
+each repeat. Fixing the duplicate belongs to the pipeline (decision 23 added a guard for new issues).
+
+## 32. Licence: Fathom's own words under CC BY-SA 4.0; sources keep their copyright (7 Dec 2026)
+
+Bhuvan chose Creative Commons Attribution-ShareAlike 4.0 for everything Fathom itself writes and
+publishes (stories, summaries, questions, tests and the data behind them): anyone may share and
+adapt it, with credit, under the same licence. Material Fathom quotes or links to stays with its
+original authors and publishers, who keep their copyright; the site says so on About, in the
+footer of every page and in the feed's `<rights>`. The code is under MIT (the default in the
+owner's standards; a CC licence is not designed for software). Both are in `LICENSE`. The owner's
+name, site and contact address (Bhuvan, bebhuvan.com, bhuvan@bebhuvan.com) live once in
+`web/src/site.config.ts`; the site's structured data names Bhuvan as founder and stories carry the
+licence URL. Rejected: CC BY 4.0 without ShareAlike (the owner wanted adaptations to stay open).
+
+## 33. Three review passes on proportion and type (7 Dec 2026)
+
+After the rebuild, the design was reviewed three times: once by the author at full size, and twice
+by an independent reviewer working only from screenshots and the stylesheet. What changed:
+- An 11px floor for every label (22 rules were at 9–10px), and near-duplicate sizes snapped to one
+  ladder (19→20, 21→22, 23 and 25→24, 34→36, 46→48).
+- Headlines balance their lines (`text-wrap: balance`); running text and the test sentences avoid
+  short last lines (`pretty`); citation numbers are glued to the word before them so they never
+  wrap alone.
+- One inset (44px) for every tinted band on wide screens; the story's text and quotes line up with
+  its hero on both sides.
+- SVG labels (the ring, the 72-hour strip) are sized for the width they are drawn at; the long
+  view's years moved out of the SVG into HTML.
+- Phones: the header's links are one scrolling row with a fade, saving about 45px on every page.
+- Prose in the footer and "How this was made" is set in the reading face, not mono.
+- Stories show their chart on their own page; a chart's caption keeps only the source when its
+  first part repeats the title.
+Rejected from the reviews: a lighter rule for page titles (the approved design uses the heavy
+rule), and turning straight quotes into curly ones in source text (quotes must stay word for word;
+listed for the pipeline instead).
+
+## 34. First public deploy of the Catalogue design; deploy settings in wrangler.jsonc (8 Dec 2026)
+
+Bhuvanesh approved taking the redesign live. It was merged to `main` and deployed to the `fathom`
+Worker. The old `web/cloudflare.config.ts` was not read by Wrangler (the deploy failed without a
+config), so it is replaced by `web/wrangler.jsonc` with the same settings plus the account, because
+the Cloudflare login can see two accounts and a non-interactive deploy cannot choose. The account ID
+is not a secret. Wrangler is run at a pinned version with `npx` rather than added as a dependency,
+since only the person deploying needs it. Rejected: deploying from CI (it would need a Cloudflare
+token in GitHub secrets; worth doing later with the owner's agreement).
+
+## 35. Three-speed pipeline restructuring, declarative source registry, and open-PDF journal expansion (7 Dec 2026)
 
 Fathom's curation engine (`fathom/`) was restructured around the three-speed exploration taxonomy (`fast` / `slow_read` + `slow_research` / `deep`) while preserving 100% additive JSON compatibility with the Astro `web/` contract (`provenanceKind` strictly within `institution | research | analyst | writer | essayist`, `classCode` within `EC | GP | AI | EN | SC | HI | SO | VA`):
 - **Declarative registry (`data/sources.json`, `schema_version=2`):** Replaced hardcoded Python lists and external `smallweb/data/blogs.json` runtime coupling in `fathom/ingest/cohort.py` with a single validated registry carrying `status` (`active|degraded|dormant|retired`), `ingest_kind`, `primary_speed`, `eligible_speeds`, `format_kind`, and `default_domain`, synced non-destructively into SQLite `sources`.
 - **Source overhaul across existing 342 feeds:** Fixed moved URLs (`sw-highcapacity`, `csep-india`, `ember-energy`, `sub-fedguy`, `sub-thediff`, `sub-capitalmind`, `sub-semianalysis`, `bruegel`, `rhodiumgroup`, `aeon`, `icrier`, `wb-prwp` via World Bank OKR DSpace 7 JSON), switched `sci-advances`/`qje`/`restud` to OpenAlex OA, fixed `_extract_readable_article_html` to select the longest `<article>`/`<main>` block (`max_fetches=15`), deduplicated `sw-danluu`, marked 7 dormant blogs and 11 dead/empty stubs inactive without deleting DB rows, and recategorized mislabeled pedigrees/formats.
-- **Speed 1 curated news + Speed 2B open-PDF journals & briefs:** Added 25 live-verified high-signal general & beat news feeds (`NEWS_WIRE`) gated exclusively to `fast`/`deep` on a 72-hour rolling window, and 29 live-verified, `%PDF-`-confirmed peer-reviewed OA journals, central-bank papers, think-tank reports, and CRS parliamentary briefs across all 7 domains + India.
+- **Speed 1 curated news + Speed 2B open-PDF journals & briefs:** Added curated general & beat news feeds (`NEWS_WIRE`) gated exclusively to `fast`/`deep` on a 72-hour rolling window, and live-verified, `%PDF-`-confirmed peer-reviewed OA journals, central-bank papers, think-tank reports, and CRS parliamentary briefs across all domains.
 - **arXiv & preprint gating:** Retained `arXiv`/`bioRxiv`/`medRxiv` (`format_kind="preprint"`) but excluded unconverged preprints from Speed 1 and solo Soundings, and required `OPEN_FULL_PDF` + `information_gain >= 1.85` (capped at `<= 2` per edition) in Speed 2B (`unheard`).
 - **Tooling & docs consolidation:** Added `fathom sources validate|audit|sync-db|probe`, wrote `docs/source-rubric.md`, updated `FOUNDATION.md`, `docs/pipeline-and-models.md`, `docs/ui-data-contracts.md`, and `README.md`, and removed 7 obsolete scratch/historical docs to avoid documentation sprawl.
 
-## 25. Canonical Editor-in-Chief persona (`fathom/desk/editor_persona.py`) & curated think-tank / slow-essay expansion (7 Dec 2026)
+## 36. Canonical merit-first Editor-in-Chief (`fathom/desk/editor_persona.py`) & 444-source expansion (8 Dec 2026)
 
-- **Unified Editor-in-Chief persona & pre-composition slate selection:** Replaced scattered inline MiniMax prompts with [fathom/desk/editor_persona.py](file:///home/bebhuvan/Documents/fathom/fathom/desk/editor_persona.py) (`FATHOM_EDITORIAL_CHARTER` + per-speed `SPEED_SELECTION_BRIEFS`), unifying Stage-1 scoring (`decisions.py`) and pre-composition slate curation across Speed 1 (`stream.py`), Speed 2A (`opening_lines`), Speed 2B (`unheard`), Speed 3 (`soundings_packets`), and final `READY` Soundings lead ranking (`edition_builder.py`). Candidate pools for `unheard` (`24`), `opening_lines` (`16`), `soundings_packets` (`max_packets + 6`), and `stream` (`<= 44`) were widened so MiniMax selects from ~2x candidates before drafting begins, with strict ID allowlisting, safety floors, and offline deterministic fallback.
-- **22 live-verified think tanks & eclectic slow resources:** Added Brookings (`brookings-articles` via `wp_json`), PIIE OA (`oa-piie`), Carnegie Endowment OA (`oa-carnegie`), CSIS OA (`oa-csis`), Pew Research Center (`pew-research`), Vidhi Centre for Legal Policy (`vidhi-india`), plus eclectic independent thinkers across energy/infra, safety/protocols, statistics, philosophy, history, and culture (`sub-andymasley`, `sub-blundercheck`, `lesswrong-curated` via curated-only `?view=curated-rss`, `dynomight`, `statmodeling`, `psyche`, `publicbooks`, `thepointmag`, `transformer-ai`, `sub-maximumprogress`, `mattlakeman`, `freaktakes`, `robinsloan`, `interconnected`, `overcomingbias`, `slowboring`).
-- **Strictly merit-first ranking & regional tags as passive metadata:** Removed all legacy `india` and cross-region numeric score bonuses (`+0.08`..`+0.65`) from `packets.py` and `stream.py`, keeping `region_lens` (`india`, `china-asia`, `us-eu`, `global`) solely as a passive category filter tag, and tightened `FATHOM_EDITORIAL_CHARTER` in `editor_persona.py` to ban padding regions or domains for artificial representativeness. Also added `nyt-world`, `nyt-tech`, `nyt-science`, `wsj-world`, and `wsj-markets` (`hard_paywall`, `eligible_speeds: ["fast"]`) as Speed-1 headline pointers alongside `ft-international` and `economist-*` (skipping `nyt-business` advice noise and `bloomberg-markets` paywall-chrome stubs).
-
-
-
-
+- **Unified Editor-in-Chief persona & pre-composition slate selection:** Replaced scattered inline MiniMax prompts with `fathom/desk/editor_persona.py` (`FATHOM_EDITORIAL_CHARTER` + per-speed `SPEED_SELECTION_BRIEFS`), unifying Stage-1 scoring (`decisions.py`) and pre-composition slate curation across Speed 1 (`stream.py`), Speed 2A (`opening_lines`), Speed 2B (`unheard`), Speed 3 (`soundings_packets`), and final `READY` Soundings lead ranking (`edition_builder.py`).
+- **Strictly merit-first ranking & regional tags as passive metadata:** Removed all legacy `india` and cross-region numeric score bonuses (`+0.08`..`+0.65`) from `packets.py` and `stream.py`, keeping `region_lens` (`india`, `china-asia`, `us-eu`, `global`) solely as a passive filter tag, and tightened `FATHOM_EDITORIAL_CHARTER` to ban padding regions or domains for artificial representativeness.
+- **Think-tank, eclectic slow-essay & global Speed-1 expansion (reaching 444 total / 424 active sources):** Added Brookings (`brookings-articles`), PIIE OA (`oa-piie`), Carnegie OA (`oa-carnegie`), CSIS OA (`oa-csis`), Pew Research (`pew-research`), Vidhi (`vidhi-india`), eclectic slow Substacks/blogs (`sub-andymasley`, `sub-blundercheck`, `sub-angusbylsma`, `lesswrong-curated`, `dynomight`, `statmodeling`, `psyche`, `publicbooks`, `thepointmag`, `transformer-ai`, `sub-maximumprogress`, `mattlakeman`, `freaktakes`, `robinsloan`, `interconnected`, `overcomingbias`, `slowboring`, `sub-vpostrel`, `sub-samdumitriu`, `sub-secondbest`, `sub-brankomilanovic`, `caseyhandmer`, `austinvernon`, `jacobtrefethen`, `emilyoster`), plus 16 live-verified Speed-1 outlets (`nyt-world`, `nyt-tech`, `nyt-science`, `wsj-world`, `wsj-markets`, `propublica`, `semafor`, `wired`, `irishtimes`, `scmp-asia`, `scmp-business`, `dailymaverick`, `npr-world`, `npr-business`, `japantimes`, `aljazeera`) alongside `READER_UA` timeout fallback & circuit breaking in `rss.py`.

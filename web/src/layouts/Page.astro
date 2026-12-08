@@ -1,23 +1,26 @@
 ---
-// Every page's frame: head metadata (SEO, social cards, structured data, app links), the
-// masthead, the offline notice and the footer. Pages pass their own title, description and path.
-import "../styles/tokens.css";
-import "../styles/base.css";
-import "../styles/components.css";
-import Masthead, { type Current } from "../components/Masthead.astro";
-import { getCollection } from "../data/load.ts";
-import Footer from "../components/Footer.astro";
+// Every page's frame: head metadata (title, description, canonical, social cards, structured data,
+// app links), the header, the offline notice and the footer. Pages pass their own title,
+// description, path and the kind of social card that fits them.
+import "../styles/site.css";
+import SiteHeader, { type Current } from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { site } from "../site.config.ts";
+import type { JsonLd } from "../data/structured.ts";
 
 interface Props {
   /** The page's own title; the site name is appended. Omit on the home page. */
   title?: string;
   description: string;
-  /** Path from the site root, with a trailing slash, e.g. /objects/gp-001-01/ */
+  /** Path from the site root, with a trailing slash, e.g. /stories/gp-001-01/ */
   path: string;
+  /** Where search engines should look instead, when this page repeats another. Defaults to path. */
+  canonicalPath?: string;
   ogType?: "website" | "article";
-  /** schema.org data for this page. */
-  jsonLd?: Record<string, unknown>;
+  /** Which social card: one per kind of page. */
+  card?: "home" | "story" | "question" | "page";
+  /** schema.org data for this page, one JSON-LD block each. */
+  jsonLd?: JsonLd[];
   noindex?: boolean;
   current?: Current;
   /** ISO times, for articles. */
@@ -31,8 +34,10 @@ const {
   title,
   description,
   path,
+  canonicalPath = path,
   ogType = "website",
-  jsonLd,
+  card = "page",
+  jsonLd = [],
   noindex = false,
   current,
   published,
@@ -40,11 +45,16 @@ const {
   scripts = [],
 } = Astro.props;
 const fullTitle = title === undefined ? `${site.name}: ${site.tagline}` : `${title} · ${site.name}`;
-const canonical = new URL(path, site.url).href;
-const ogImage = new URL("/og.png", site.url).href;
+const canonical = new URL(canonicalPath, site.url).href;
+const cardFile = card === "home" ? "/og.png" : `/og-${card}.png`;
+const ogImage = new URL(cardFile, site.url).href;
+const cardAlt = {
+  home: `${site.name}: ${site.tagline}`,
+  story: `A story from ${site.name}, with the test that would prove it wrong`,
+  question: `A question ${site.name} follows`,
+  page: `${site.name}: ${site.tagline}`,
+}[card];
 const builtAt = new Date().toISOString();
-const latest = (await getCollection()).latest;
-const logHref = latest.log ? `/editions/${latest.code}/log/` : null;
 ---
 
 <!doctype html>
@@ -56,31 +66,6 @@ const logHref = latest.log ? `/editions/${latest.code}/log/` : null;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title ?? site.name} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
-    {published && <meta property="article:published_time" content={published} />}
-    {modified && <meta property="article:modified_time" content={modified} />}
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? site.name} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content={site.name} />
-    <link rel="alternate" type="application/atom+xml" title={`${site.name}: every story`} href="/feed.xml" />
     <link
       rel="preload"
       href="/fonts/funnel-sans-latin-wght-normal.woff2"
@@ -95,9 +80,34 @@ const logHref = latest.log ? `/editions/${latest.code}/log/` : null;
       type="font/woff2"
       crossorigin="anonymous"
     />
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
-    )}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={cardAlt} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <link rel="alternate" type="application/atom+xml" title={`${site.name}: every story`} href="/feed.xml" />
+    {jsonLd.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block).replaceAll("<", "\\u003c")} />
+    ))}
     <script src="/site.js" defer></script>
     {scripts.map((src) => (
       <script is:inline type="module" src={src} />
@@ -108,15 +118,17 @@ const logHref = latest.log ? `/editions/${latest.code}/log/` : null;
       Skip to the page
     </a>
     <p class="offline" role="status">
-      <span class="gut">
-        <span class="wrap">
-          You are offline. This is a copy saved on <span data-saved-at>an earlier visit</span>; it may be out
-          of date.
-        </span>
-      </span>
+      You are offline. This is a copy saved on <span data-saved-at>an earlier visit</span>; it may be out of
+      date.
     </p>
-    <Masthead current={current} logHref={logHref} />
-    <slot />
-    <Footer />
+    <div class="wrap">
+      <SiteHeader current={current} />
+    </div>
+    <main id="main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <SiteFooter />
   </body>
 </html>

@@ -1,0 +1,99 @@
+---
+// Every test: for each story, the thing that would prove it wrong, and where it stands. Newest
+// issue first. Filters are radio buttons and CSS, no script.
+import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import StatusIcon from "../components/StatusIcon.astro";
+import StatusTag from "../components/StatusTag.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import type { TripwireStatus } from "../data/schema.ts";
+import {
+  afterWrongIf,
+  count,
+  issueName,
+  stateTone,
+  subjectName,
+  subjectTone,
+  testNote,
+  testStates,
+} from "../components/vocabulary.ts";
+
+const collection = await getCollection();
+// A story the pipeline published twice has one test, listed once.
+const stories = collection.stories.filter((s) => s.repeatOf === null);
+const states: TripwireStatus[] = ["HOLDING", "STRAINED", "TRIPPED"];
+const n = (k: TripwireStatus) => stories.filter((s) => s.sounding.tripwire.status === k).length;
+const tripped = n("TRIPPED");
+---
+
+<Page
+  title="Tests"
+  description={`Every story Fathom works through names the evidence that would prove it wrong. ${count(stories.length, "test", "tests")}, checked daily: ${n("HOLDING")} still hold, ${n("STRAINED")} under pressure, ${tripped} proved wrong.`}
+  path="/tests/"
+  current="tests"
+  jsonLd={[breadcrumbs([["Tests", "/tests/"]])]}
+>
+  <TitleBlock
+    title="Tests"
+    note={`${count(stories.length, "test", "tests")} · checked daily`}
+    intro="Every story we work through comes with a test: the thing that would prove it wrong. We check each one every day, and when one trips, we say so here and on the story."
+  />
+  <div class="tiles">
+    {states.map((k) => (
+      <div class={`tile ${stateTone(k)}`}>
+        <p class="tile-n">{n(k)}</p>
+        <p class="tile-word">
+          <StatusIcon status={k} /> {testStates[k].label}
+        </p>
+      </div>
+    ))}
+  </div>
+  <div class="tests">
+    <fieldset class="chips">
+      <legend>Show tests by state</legend>
+      <input class="chip-input" type="radio" name="tf" id="tf-all" value="all" checked />
+      <label class="chip" for="tf-all">
+        <span>All {stories.length}</span>
+      </label>
+      {states.map((k) => (
+        <>
+          <input class="chip-input" type="radio" name="tf" id={`tf-${k}`} value={k} />
+          <label class="chip" for={`tf-${k}`}>
+            <span>
+              {testStates[k].label} {n(k)}
+            </span>
+          </label>
+        </>
+      ))}
+    </fieldset>
+    {stories.map((story) => {
+      const s = story.sounding;
+      const tw = s.tripwire;
+      return (
+        <article class={`trow ${subjectTone(s.catalogue_class)} ${stateTone(tw.status)}`}>
+          <div>
+            <p class="meta">
+              {subjectName(s.catalogue_class)} · {s.accession_id} · {issueName(story.edition.number)}
+            </p>
+            <p class="trow-h">We are wrong if {afterWrongIf(tw.condition)}.</p>
+            <p>
+              For the story <a href={`/stories/${story.id}/`}>{s.headline}</a>
+              {tw.watching && <span> · watching {tw.watching}</span>}
+            </p>
+          </div>
+          <div class="trow-state">
+            <StatusTag status={tw.status} />
+            <p>{testNote(tw.status_reason)}. Checked daily.</p>
+          </div>
+        </article>
+      );
+    })}
+    <p class="filter-empty empty">No test is in this state.</p>
+  </div>
+  <p class="empty story-sec">
+    {tripped === 0
+      ? "None has tripped yet. Tests that trip stay on this page, marked, with the source that tripped them."
+      : "Tests that trip stay on this page, marked, with the source that tripped them."}
+  </p>
+</Page>

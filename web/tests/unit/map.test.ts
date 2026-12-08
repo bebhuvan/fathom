@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildCollection } from "../../src/data/collection.ts";
-import { connectionsMap, MAP_SIZE } from "../../src/data/map.ts";
+import { connectionsMap, RING_SIZE, topicCrossings } from "../../src/data/map.ts";
 import { emptyNetwork, input, thread } from "./fixtures.ts";
 
 const threads = [
@@ -12,8 +12,8 @@ const threads = [
 ];
 const guides = {
   field_guides: [
-    { slug: "g1", title: "One", subtitle: "" },
-    { slug: "g2", title: "Two", subtitle: "" },
+    { slug: "g1", title: "One", subtitle: "", lens_summary: "", visuals: [] },
+    { slug: "g2", title: "Two", subtitle: "", lens_summary: "", visuals: [] },
   ],
 };
 const edge = {
@@ -26,7 +26,7 @@ const edge = {
   receipts: [],
 };
 
-test("every question is one numbered dot, grouped by topic, inside the picture", () => {
+test("every question is one dot, grouped by topic, inside the picture", () => {
   const map = connectionsMap(buildCollection(input({ threads, guides })));
   assert.deepEqual(
     map.groups.map((g) => [g.title, g.dots.map((d) => d.question.thread.slug)]),
@@ -36,12 +36,9 @@ test("every question is one numbered dot, grouped by topic, inside the picture",
       ["Not yet in a topic", ["d"]],
     ],
   );
-  assert.deepEqual(
-    map.dots.map((d) => d.number),
-    [1, 2, 3, 4],
-  );
+  assert.equal(map.dots.length, 4);
   for (const d of map.dots) {
-    assert.ok(d.x > 0 && d.x < MAP_SIZE && d.y > 0 && d.y < MAP_SIZE);
+    assert.ok(d.x > 0 && d.x < RING_SIZE && d.y > 0 && d.y < RING_SIZE);
   }
 });
 
@@ -53,6 +50,10 @@ test("a connection is drawn once, between the right dots", () => {
   assert.equal(line?.a.question.thread.slug, "a");
   assert.equal(line?.b.question.thread.slug, "c");
   assert.equal(line?.weight, 2);
+  assert.deepEqual(
+    topicCrossings(map).map((c) => [c.a, c.b]),
+    [["One", "Two"]],
+  );
 });
 
 test("no connections means no lines, not invented ones", () => {

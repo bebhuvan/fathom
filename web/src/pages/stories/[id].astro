@@ -1,384 +1,296 @@
 ---
-// One story: our claim and how it works, with numbered pointers to the writers' own words; the
-// test that would prove it wrong; how it was made; its sources; and related questions and stories.
+// One of Fathom's own stories, laid open: the text with its citations, the writers' own words beside
+// it (each checked word for word), the case and what is missing, the test that would prove it wrong,
+// background, sources, the question it feeds and how it was made. Only our own stories get a page;
+// everything else on the site links out to its source.
 import Page from "../../layouts/Page.astro";
-import SectionTabs from "../../components/SectionTabs.astro";
-import SubjectChip from "../../components/SubjectChip.astro";
-import Quote from "../../components/Quote.astro";
-import FigureCard from "../../components/FigureCard.astro";
-import SectionHeader from "../../components/SectionHeader.astro";
-import StoryCard from "../../components/StoryCard.astro";
-import TestPanel from "../../components/TestPanel.astro";
+import Cited from "../../components/Cited.astro";
+import Mark from "../../components/Mark.astro";
+import StatusIcon from "../../components/StatusIcon.astro";
+import StatusTag from "../../components/StatusTag.astro";
+import StoryChart from "../../components/StoryChart.astro";
 import { getCollection } from "../../data/load.ts";
-import type { Question, Story, Topic } from "../../data/collection.ts";
-import { storyArticle } from "../../data/structured.ts";
+import type { Question, Story } from "../../data/collection.ts";
+import { breadcrumbs, storyArticle } from "../../data/structured.ts";
 import {
+  afterWrongIf,
   count,
-  editionName,
-  formatDay,
-  readableReference,
+  formatShortDay,
+  issueName,
   sourceKinds,
-  splitCitations,
-  storyNumber,
+  sourceTone,
+  stateTone,
   stripCitations,
   subjectName,
+  subjectTone,
   testNote,
   testStates,
-  typeKey,
 } from "../../components/vocabulary.ts";
 
 export async function getStaticPaths() {
   const collection = await getCollection();
-  return collection.stories.map((story) => ({
-    params: { id: story.id },
-    props: {
-      story,
-      siblings: collection.stories.filter(
-        (s) => s.edition.number === story.edition.number && s.id !== story.id,
-      ),
-      question: collection.questions.find((q) => q.thread.slug === story.questionSlug) ?? null,
-      topicQuestions: collection.questions.filter((q) => story.sounding.themes.includes(q.thread.guide_slug)),
-      topics: collection.topics.filter((t) => story.sounding.themes.includes(t.slug)),
-    },
-  }));
+  return collection.stories.map((story) => {
+    const siblings = collection.stories.filter((s) => s.edition.number === story.edition.number);
+    const next = siblings[(siblings.indexOf(story) + 1) % siblings.length] ?? null;
+    return {
+      params: { id: story.id },
+      props: {
+        story,
+        next: next === story ? null : next,
+        question: collection.questions.find((q) => q.thread.slug === story.questionSlug) ?? null,
+      },
+    };
+  });
 }
 
 interface Props {
   story: Story;
-  siblings: Story[];
+  next: Story | null;
   question: Question | null;
-  topicQuestions: Question[];
-  topics: Topic[];
 }
-const { story, siblings, question, topicQuestions, topics } = Astro.props;
+const { story, next, question } = Astro.props;
 const s = story.sounding;
-const state = testStates[s.tripwire.status];
-const kindOf = new Map(s.sources.map((src) => [src.idx, src.provenance_kind]));
-const washOf = (n: number) => {
-  const kind = kindOf.get(n);
-  return kind ? sourceKinds[kind].wash : "ind";
-};
+const status = s.tripwire.status;
+const paras = (s.body_markdown || s.mechanism)
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter((p) => p !== "" && p !== s.claim.trim());
 const pair = s.contrast_pair;
-const [leftLabel, rightLabel] = pair?.labels ?? [null, null];
-const reference = readableReference(s.accession_id);
-const tabs = [
-  { href: "#s-story", code: "01", label: "Story" },
-  { href: "#s-test", code: "02", label: "Test" },
-  { href: "#s-made", code: "03", label: "How it was made" },
-  { href: "#s-sources", code: "04", label: "Sources" },
-  { href: "#s-related", code: "05", label: "Related" },
-];
+const latestSource =
+  s.sources
+    .map((x) => x.published_at)
+    .sort()
+    .at(-1) ?? story.edition.date;
+const kept = s.audit.coherence_kept_count;
+const dropped = s.audit.coherence_dropped_count;
+const nQuotes = s.receipts.length;
+// The story's figures, drawn from numbers found in its sources (the same ones its card shows).
+const figures = [s.figures?.left ?? null, s.figures?.right ?? null].filter((f) => f !== null);
 ---
 
 <Page
   title={s.headline}
   description={stripCitations(s.claim)}
   path={`/stories/${story.id}/`}
+  canonicalPath={`/stories/${(story.repeatOf ?? story).id}/`}
   ogType="article"
-  jsonLd={storyArticle(story)}
+  card="story"
+  jsonLd={[
+    storyArticle(story),
+    breadcrumbs([
+      [issueName(story.edition.number), `/editions/${story.edition.code}/`],
+      [s.headline, `/stories/${story.id}/`],
+    ]),
+  ]}
   published={story.edition.date}
   modified={story.edition.date}
 >
-  <div class="gut">
-    <div class="wrap">
-      <nav class="crumbs crumbs-bar" aria-label="Where you are">
-        <a href={`/editions/${story.edition.code}/`}>{editionName(story.edition.number)}</a>
-        <span class="sep">/</span>
-        <span>{subjectName(s.catalogue_class)}</span>
-      </nav>
-    </div>
-  </div>
-  <div class="gut">
-    <div class="wrap file">
-      <main class="paper" id="main">
-        <div class="sections">
-          <article class="section" id="s-story" aria-labelledby="h-story">
-            <div class="story-head">
-              <div>
-                <div class="meta-line">
-                  <SubjectChip code={s.catalogue_class} />
-                  <span class="mono">
-                    <b>{editionName(story.edition.number)}</b> · story {storyNumber(s.accession_id)} ·
-                    published <b>{formatDay(story.edition.date)}</b>
-                  </span>
-                </div>
-                <h1 id="h-story">{s.headline}</h1>
-              </div>
-              <a class={`status-box ${state.tone}`} href="#s-test">
-                <span class="lab">Status</span>
-                <b>{state.label}</b>
-                <span>{testNote(s.tripwire.status_reason)}</span>
-              </a>
-            </div>
-            <ol class="tally">
-              <li>
-                <span class="num">{s.sources.length}</span>
-                <span>{s.sources.length === 1 ? "source" : "sources"}</span>
-              </li>
-              <li>
-                <span class="num">{s.receipts.length}</span>
-                <span>
-                  {s.receipts.length === 1 ? "quote, checked word for word" : "quotes, checked word for word"}
-                </span>
-              </li>
-              <li>
-                <span class="num">1</span>
-                <span>test that would prove it wrong</span>
-              </li>
-            </ol>
+  <article>
+    <header class={`hero ${subjectTone(s.catalogue_class)}`}>
+      <p class="hero-meta">
+        <span>
+          {subjectName(s.catalogue_class)} · {formatShortDay(latestSource)} ·{" "}
+          {count(s.sources.length, "source", "sources")} · {count(nQuotes, "quote", "quotes")} checked
+        </span>
+        <span class="hero-ref">{s.accession_id}</span>
+      </p>
+      <h1 class="story-h">{s.headline}</h1>
+      <p class="stand">
+        <Cited text={s.claim} sources={s.sources} />
+      </p>
+      {story.repeatOf && (
+        <p class="repeat-note">
+          This story first ran in {issueName(story.repeatOf.edition.number)}:{" "}
+          <a href={`/stories/${story.repeatOf.id}/`}>read it there</a>.
+        </p>
+      )}
+      <p class={`status-pill ${stateTone(status)}`}>
+        <StatusIcon status={status} />
+        <span>
+          <b>{testStates[status].label}:</b> <a href="#test">the test that would prove this wrong</a>
+        </span>
+      </p>
+    </header>
 
-            <div class="row reading-row">
-              <div class="mlab hide-narrow">
-                <span class="lab">Our reading</span>
-                <span class="mono">{typeKey} The numbered marks point to the source.</span>
-              </div>
-              <div class="reading">
-                <div class="text">
-                  <p class="claim">
-                    {splitCitations(s.claim).map((part) =>
-                      "ref" in part ? (
-                        <a
-                          class={`ref ${washOf(part.ref)}`}
-                          href={`#n${part.ref}`}
-                          aria-label={`Source ${part.ref}`}
-                        >
-                          {part.ref}
-                        </a>
-                      ) : (
-                        part.text
-                      ),
-                    )}
-                  </p>
-                  {s.mechanism !== "" && (
-                    <p class="mech">
-                      {splitCitations(s.mechanism).map((part) =>
-                        "ref" in part ? (
-                          <a
-                            class={`ref ${washOf(part.ref)}`}
-                            href={`#n${part.ref}`}
-                            aria-label={`Source ${part.ref}`}
-                          >
-                            {part.ref}
-                          </a>
-                        ) : (
-                          part.text
-                        ),
-                      )}
-                    </p>
-                  )}
-                  {pair && leftLabel !== null && (
-                    <div class="contrast">
-                      <div>
-                        <h3>The headline view</h3>
-                        <ul>
-                          {pair.left_points.map((pt) => (
-                            <li>{stripCitations(pt)}</li>
-                          ))}
-                        </ul>
-                        {s.figures?.left && <FigureCard figure={s.figures.left} />}
-                      </div>
-                      <div>
-                        <h3>The other side</h3>
-                        {rightLabel !== null && pair.right_points.length > 0 ? (
-                          <ul>
-                            {pair.right_points.map((pt) => (
-                              <li>{stripCitations(pt)}</li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p class="open">
-                            No counter-view found yet. We leave this open rather than invent one.
-                          </p>
-                        )}
-                        {s.figures?.right && <FigureCard figure={s.figures.right} />}
-                      </div>
-                    </div>
-                  )}
-                  {(!pair || leftLabel === null) && (s.figures?.left || s.figures?.right) && (
-                    <div class="story-figs">
-                      {s.figures?.left && <FigureCard figure={s.figures.left} />}
-                      {s.figures?.right && <FigureCard figure={s.figures.right} />}
-                    </div>
-                  )}
-                </div>
-                <aside class="notes" aria-label="Sources, in their own words">
-                  <span class="lab">In their own words</span>
-                  {s.sources.map((src) => {
-                    const quotes = s.receipts.filter((r) => r.idx === src.idx);
-                    const k = sourceKinds[src.provenance_kind];
-                    return (
-                      <div class={`note ${k.wash}`} id={`n${src.idx}`}>
-                        <span class="n">{src.idx}</span>
-                        <div class="who">
-                          <b>
-                            <span class="g" aria-hidden="true">
-                              {k.glyph}
-                            </span>{" "}
-                            {src.source_name}
-                          </b>
-                          <a href={src.url} rel="noopener">
-                            {src.title}
-                          </a>
-                          <span class="meta">
-                            <span>{formatDay(src.published_at)}</span>
-                            <span>{k.singular}</span>
-                            {quotes.some((q) => q.has_paywall) && <span>paywalled</span>}
-                          </span>
-                        </div>
-                        {quotes.map((q) => (
-                          <blockquote cite={q.url}>
-                            <Quote kind={q.provenance_kind} text={q.quote} glyph={false} />
-                          </blockquote>
-                        ))}
-                      </div>
-                    );
-                  })}
-                </aside>
-              </div>
-            </div>
-          </article>
+    <div class="story-body">
+      <div class="a-text">
+        {paras.map((p) => (
+          <p>
+            <Cited text={p} sources={s.sources} />
+          </p>
+        ))}
+        {figures.map((figure) => (
+          <div class={`story-chart ${subjectTone(s.catalogue_class)}`}>
+            <StoryChart figure={figure} />
+          </div>
+        ))}
+      </div>
 
-          <section class="section" id="s-test" aria-labelledby="h-test">
-            <TestPanel
-              label="02 · Test"
-              title="What would prove this wrong"
-              id="h-test"
-              tests={[
-                {
-                  status: s.tripwire.status,
-                  note: s.tripwire.status_reason,
-                  condition: s.tripwire.condition,
-                  checking: s.tripwire.watching,
-                },
-              ]}
-            >
-              We set this test when we published the story. If it is triggered, we say so here and on the
-              story’s ongoing question.
-            </TestPanel>
-          </section>
-
-          <section class="section" id="s-made" aria-labelledby="h-made">
-            <SectionHeader no="03" title="How it was made" id="h-made">
-              <p>
-                Our words were drafted by an AI model from the sources, then checked by a second AI model from
-                a different company. The story is published only if that check passes and every quote matches
-                its source word for word.
-              </p>
-            </SectionHeader>
-            <ol class="made">
-              <li>
-                <span class="lab">Drafted by</span>
-                <b>{s.audit.writer_model}</b>
-                <p>Wrote the claim, how it works, and the test, from the sources listed below.</p>
-              </li>
-              <li>
-                <span class="lab">Checked by</span>
-                <b>{s.audit.critic_model}</b>
-                <p>
-                  Result:{" "}
-                  {s.audit.critic_verdict === "PASS" ? "passed" : s.audit.critic_verdict.toLowerCase()}.
-                  {s.audit.revised ? " The draft was revised before it passed." : ""}
-                </p>
-              </li>
-              <li>
-                <span class="lab">Quotes</span>
-                <b>{count(s.receipts.length, "quote", "quotes")} checked word for word</b>
-                <p>
-                  Each quote is copied exactly from its source and kept short, so it never replaces the
-                  original.
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="section" id="s-sources" aria-labelledby="h-sources">
-            <SectionHeader no="04" title="Sources" id="h-sources" count={s.sources.length}>
-              <p>Who supplied the evidence, and when. Read them; they did the work.</p>
-            </SectionHeader>
-            <ol class="sources">
-              {s.sources.map((src) => {
-                const k = sourceKinds[src.provenance_kind];
-                return (
-                  <li class={k.wash}>
-                    <span class="g" aria-hidden="true">
-                      {k.glyph}
-                    </span>
-                    <a href={src.url} rel="noopener">
-                      {src.title}
-                    </a>
-                    <span class="ref-code">[{src.idx}]</span>
-                    <span class="mono">
-                      {src.source_name} · {k.singular} · {formatDay(src.published_at)}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-
-          <section class="section" id="s-related" aria-labelledby="h-related">
-            <SectionHeader no="05" title="Related" id="h-related">
-              <p>The ongoing question this story belongs to, and others on the same topic.</p>
-            </SectionHeader>
-            <ul class="related">
-              <li>
-                <span class="lab">Ongoing question</span>
-                {question ? (
-                  <b>
-                    <a href={`/questions/${question.thread.slug}/`}>{question.thread.question}</a>
-                  </b>
-                ) : (
-                  <p>Not yet linked to an ongoing question.</p>
-                )}
-              </li>
-              <li>
-                <span class="lab">Edition</span>
-                <b>
-                  <a href={`/editions/${story.edition.code}/`}>{editionName(story.edition.number)}</a>
-                </b>
-                <p>Published {formatDay(story.edition.date)}.</p>
-              </li>
-              {topics.map((t) => (
-                <li>
-                  <span class="lab">Topic</span>
-                  <b>{t.title}</b>
-                  <p>{t.subtitle}</p>
-                  {topicQuestions.length > 0 && (
-                    <>
-                      <span class="mono">Other questions on this topic:</span>
-                      <ul>
-                        {topicQuestions.map((q) => (
-                          <li>
-                            <a href={`/questions/${q.thread.slug}/`}>{q.thread.question}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {siblings.length > 0 && (
-              <div class="row more">
-                <div class="mlab">
-                  <span class="lab">Also in {editionName(story.edition.number)}</span>
-                </div>
-                <div class="cards">
-                  {siblings.map((o) => (
-                    <StoryCard story={o} />
-                  ))}
-                </div>
-              </div>
-            )}
-            <p class="mono refline">
-              Reference <b>{reference}</b> ({subjectName(s.catalogue_class).toLowerCase()}, edition{" "}
-              {story.edition.number}, story {storyNumber(s.accession_id)}). It never changes; use it to cite
-              this story.
-            </p>
-          </section>
+      <aside class="a-aside" aria-labelledby="words-h">
+        <div class="sticky">
+          <h2 class="label" id="words-h">
+            In their words
+          </h2>
+          {s.receipts.map((r) => (
+            <figure class={`receipt ${sourceTone(r.provenance_kind)}`}>
+              <blockquote>
+                <span class="wash">“{r.quote}”</span>
+              </blockquote>
+              <figcaption>
+                <Mark kind={r.provenance_kind} /> <b>{r.source_name}</b> ·{" "}
+                {sourceKinds[r.provenance_kind].singular}
+                <br />
+                <span class="checked">✓ Checked word for word</span> · <a href={r.url}>read it there ↗</a>{" "}
+                <a class="mono plain" href={`#src-${r.idx}`} aria-label={`source ${r.idx}`}>
+                  [{r.idx}]
+                </a>
+              </figcaption>
+            </figure>
+          ))}
         </div>
-      </main>
-      <SectionTabs tabs={tabs} />
+      </aside>
+
+      <div class="a-rest">
+        <section class="story-sec" aria-labelledby="case-h">
+          <h2 class="label" id="case-h">
+            The case, and what is missing
+          </h2>
+          <div class="pair">
+            <div class="case">
+              <h3>What the evidence shows</h3>
+              {pair && pair.left_points.length > 0 ? (
+                <ul>
+                  {pair.left_points.map((point) => (
+                    <li>
+                      <Cited text={point} sources={s.sources} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{stripCitations(s.claim)}</p>
+              )}
+            </div>
+            <div class="case case-other">
+              <h3>The other side</h3>
+              {pair && pair.right_points.length > 0 ? (
+                <ul>
+                  {pair.right_points.map((point) => (
+                    <li>
+                      <Cited text={point} sources={s.sources} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{pair?.open_note || "Nobody has made the other case with evidence yet."}</p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section class="testbox" id="test" aria-labelledby="test-h">
+          <div class="testbox-top">
+            <h2 class="label" id="test-h">
+              The test
+            </h2>
+            <StatusTag status={status} />
+          </div>
+          <p class="testbox-h">We are wrong if {afterWrongIf(s.tripwire.condition)}.</p>
+          <dl>
+            {s.tripwire.watching && (
+              <>
+                <dt>Watching</dt>
+                <dd>{s.tripwire.watching}</dd>
+              </>
+            )}
+            <dt>Status</dt>
+            <dd>
+              {testStates[status].label}: {testNote(s.tripwire.status_reason)}. We check it every day and say
+              so here if it trips.
+            </dd>
+          </dl>
+        </section>
+
+        {s.origin_context.length > 0 && (
+          <section class="story-sec" aria-labelledby="bg-h">
+            <h2 class="label" id="bg-h">
+              If you are new to this
+            </h2>
+            <div class="pair">
+              {s.origin_context.map((o) => (
+                <article class="bg-card">
+                  <h3>{o.title}</h3>
+                  <p>{o.extract}</p>
+                  <p class="meta">
+                    <a href={o.url}>Wikipedia: {o.title} ↗</a>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section class="story-sec" aria-labelledby="src-h">
+          <h2 class="label" id="src-h">
+            Sources · {s.sources.length}
+          </h2>
+          <ol>
+            {s.sources.map((x) => (
+              <li class={`src ${sourceTone(x.provenance_kind)}`} id={`src-${x.idx}`}>
+                <span class="src-n">{x.idx}</span>
+                <div>
+                  <a href={x.url}>{x.title} ↗</a>
+                  <p>
+                    <Mark kind={x.provenance_kind} /> {x.source_name}{" "}
+                    <span>
+                      · {sourceKinds[x.provenance_kind].singular} · {formatShortDay(x.published_at)} ·{" "}
+                      {x.evidence_depth === "FULL_DOCUMENT" ? "read in full" : "read in part"}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {question && (
+          <section class="feeds" aria-labelledby="feeds-h">
+            <span class="qmark" aria-hidden="true">
+              ?
+            </span>
+            <div>
+              <h2 class="label" id="feeds-h">
+                This story feeds a question we follow
+              </h2>
+              <a class="feeds-h" href={`/questions/${question.thread.slug}/`}>
+                {question.thread.question}
+              </a>
+              {question.thread.story_so_far && <p>{question.thread.story_so_far}</p>}
+              <p>
+                <a href={`/questions/${question.thread.slug}/`}>
+                  Follow the question: {count(question.thread.nodes.length, "entry", "entries")} so far →
+                </a>
+              </p>
+            </div>
+          </section>
+        )}
+
+        <p class="made">
+          How this was made · Drafted by one AI model from the sources above, then checked by a second
+          {s.audit.revised ? " and revised" : ""}: it passed. {nQuotes} of {nQuotes} quotes found word for
+          word in their sources.
+          {kept !== undefined && dropped !== undefined
+            ? ` ${kept} of ${kept + dropped} claims kept; ${dropped} cut for want of evidence.`
+            : ""}{" "}
+          Filed {s.accession_id} in {issueName(story.edition.number)}.
+        </p>
+      </div>
     </div>
-  </div>
+  </article>
+
+  {next && (
+    <a class={`next ${subjectTone(next.sounding.catalogue_class)}`} href={`/stories/${next.id}/`}>
+      <span class="next-meta">Next, all the way down · {next.sounding.accession_id}</span>
+      <span class="next-h">{next.sounding.headline} →</span>
+    </a>
+  )}
 </Page>

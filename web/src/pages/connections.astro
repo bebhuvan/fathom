@@ -1,161 +1,80 @@
 ---
-// The connections map: every ongoing question on one ring, grouped by topic, with a line for each
-// connection between two questions that held up, and the evidence for it underneath.
+// The connections map: every question we follow on one ring, grouped by topic, and a line for each
+// connection a source showed. The list under it is the same in words, newest first.
 import Page from "../layouts/Page.astro";
-import SectionHeader from "../components/SectionHeader.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import SectionHead from "../components/SectionHead.astro";
+import Ring from "../components/Ring.astro";
 import { getCollection } from "../data/load.ts";
-import { connectionsMap, MAP_SIZE } from "../data/map.ts";
-import { count, formatDay, sourceKinds, subjectName, subjectTone } from "../components/vocabulary.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import { connectionsMap, topicCrossings } from "../data/map.ts";
+import { count, formatShortDay, subjectTone } from "../components/vocabulary.ts";
 
 const collection = await getCollection();
 const map = connectionsMap(collection);
-const linked = new Set(map.lines.flatMap((l) => [l.a.number, l.b.number]));
-const summary = `${count(map.dots.length, "ongoing question", "ongoing questions")} in ${count(
-  map.groups.length,
-  "topic",
-  "topics",
-)}, with ${count(map.lines.length, "connection", "connections")} between them so far.`;
+const crossings = topicCrossings(map);
 ---
 
 <Page
-  title="Connections map"
-  description={`How the questions we follow connect. ${summary}`}
+  title="Connections"
+  description={`Every question Fathom follows on one ring, grouped by topic: ${count(map.dots.length, "question", "questions")} and ${count(map.lines.length, "connection", "connections")}, each shown only when a source showed one question bears on another.`}
   path="/connections/"
-  current="connections"
+  current="questions"
+  jsonLd={[breadcrumbs([["Connections", "/connections/"]])]}
 >
-  <div class="gut">
-    <div class="wrap file solo">
-      <main class="paper" id="main">
-        <header class="section-h">
-          <span class="no" aria-hidden="true">
-            ··
-          </span>
-          <h1 class="h1-section">Connections map</h1>
-          <p>
-            Every question we follow, grouped by topic. A line joins two questions when a source shows that
-            what happens in one affects the other, and a second AI model, asked to argue against the link,
-            could not knock it down. {summary}
-          </p>
-        </header>
-
-        <figure class="map">
-          <svg
-            viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
-            role="img"
-            aria-labelledby="map-title"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <title id="map-title">{summary}</title>
-            {map.groups.map((g) => (
-              <path class="arc" d={g.arc} />
+  <TitleBlock
+    title="Connections"
+    note={`${count(map.dots.length, "question", "questions")} · ${count(map.lines.length, "connection", "connections")} · ${count(crossings.length, "topic crossing", "topic crossings")}`}
+    intro="Every question we follow, on one ring, grouped by topic. A line joins two questions only when a source shows that one bears on the other. A sparse map is shown sparse."
+  />
+  <section class="map-band bleed" aria-label="The ring">
+    <div class="side">
+      <div class="measure">
+        <Ring />
+      </div>
+      <div>
+        <h2 class="label">Where topics cross</h2>
+        {crossings.length === 0 ? (
+          <p class="empty">No two topics are connected yet.</p>
+        ) : (
+          <ul class="crossings">
+            {crossings.map((x) => (
+              <li>
+                <b>{x.a}</b> × <b>{x.b}</b>
+                <br />
+                {x.reason}
+              </li>
             ))}
-            {map.lines.map((l) => (
-              <path class={`line w${Math.min(l.weight, 4)}`} d={l.path}>
-                <title>{`${l.verb}: ${l.reason}`}</title>
-              </path>
-            ))}
-            {map.dots.map((d) => (
-              <a
-                href={`/questions/${d.question.thread.slug}/`}
-                tabindex="-1"
-                class={`dot ${subjectTone(d.question.subject)} ${linked.has(d.number) ? "on" : ""}`}
-              >
-                <title>{d.question.thread.question}</title>
-                <circle cx={d.x} cy={d.y} r="24" />
-                <text x={d.x} y={d.y} dy="0.35em">
-                  {d.number}
-                </text>
-              </a>
-            ))}
-          </svg>
-          <figcaption class="mono">
-            Each dot is an ongoing question, coloured by subject and numbered as in the list below. The map
-            grows as connections are found; none is drawn without evidence.
-          </figcaption>
-        </figure>
-
-        <div class="sections">
-          <section class="section" id="s-links" aria-labelledby="h-links">
-            <SectionHeader no="01" title="Connections that held up" id="h-links" count={map.lines.length}>
-              <p>Each with the reason, and the reports that show it.</p>
-            </SectionHeader>
-            {map.lines.length > 0 ? (
-              <ul class="links">
-                {map.lines.map((l) => {
-                  const edge = l.a.question.connections.find((c) => c.otherSlug === l.b.question.thread.slug);
-                  return (
-                    <li>
-                      <span class="lab">
-                        {l.verb} · {count(l.weight, "time", "times")}
-                        {edge && ` · last ${formatDay(edge.lastCrossed)}`}
-                      </span>
-                      <b>
-                        <a href={`/questions/${l.a.question.thread.slug}/`}>
-                          {l.a.number}. {l.a.question.thread.question}
-                        </a>
-                      </b>
-                      <b>
-                        <a href={`/questions/${l.b.question.thread.slug}/`}>
-                          {l.b.number}. {l.b.question.thread.question}
-                        </a>
-                      </b>
-                      <p>{l.reason}</p>
-                      {edge && (
-                        <ul>
-                          {edge.receipts.map((r) => {
-                            const k = sourceKinds[r.provenance_kind];
-                            return (
-                              <li class={k.wash}>
-                                <span class="g" aria-hidden="true">
-                                  {k.glyph}
-                                </span>{" "}
-                                <a href={r.url} rel="noopener">
-                                  {r.title}
-                                </a>{" "}
-                                <span class="mono">
-                                  {r.source_name} · {formatDay(r.published_at)}
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p class="empty">No connection has held up yet.</p>
-            )}
-          </section>
-
-          <section class="section" id="s-key" aria-labelledby="h-key">
-            <SectionHeader no="02" title="The questions on the map" id="h-key" count={map.dots.length} />
-            <div class="map-key">
-              {map.groups.map((g) => (
-                <div>
-                  <h3 class="lab">{g.title}</h3>
-                  <ol>
-                    {g.dots.map((d) => (
-                      <li class={subjectTone(d.question.subject)} value={d.number}>
-                        <span class="n" aria-hidden="true">
-                          {d.number}
-                        </span>
-                        <a href={`/questions/${d.question.thread.slug}/`}>{d.question.thread.question}</a>
-                        <span class="mono">
-                          {subjectName(d.question.subject)}
-                          {d.question.connections.length > 0 &&
-                            ` · ${count(d.question.connections.length, "connection", "connections")}`}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-      </main>
+          </ul>
+        )}
+      </div>
     </div>
-  </div>
+  </section>
+  <section class="story-sec" aria-labelledby="every-h">
+    <SectionHead id="every-h" title="Every connection" size="l" note="Newest first" />
+    {map.lines.length === 0 && <p class="empty">No source has connected two questions yet.</p>}
+    <ul>
+      {map.lines.map((l) => (
+        <li class="edge">
+          <div class="edge-ends">
+            <a href={`/questions/${l.a.question.thread.slug}/`}>
+              <i class={`dot ${subjectTone(l.a.subject)}`} aria-hidden="true" />{" "}
+              {l.a.question.thread.question}
+            </a>
+            <span class="edge-verb">—— {l.verb} ——</span>
+            <a href={`/questions/${l.b.question.thread.slug}/`}>
+              <i class={`dot ${subjectTone(l.b.subject)}`} aria-hidden="true" />{" "}
+              {l.b.question.thread.question}
+            </a>
+          </div>
+          <p>
+            {l.reason}{" "}
+            <span class="meta">
+              · {formatShortDay(l.lastCrossed)} · {count(l.sources, "source", "sources")}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Page>

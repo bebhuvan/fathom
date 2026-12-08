@@ -1,50 +1,86 @@
 ---
-// One story as a card: subject tab, whether its test still holds, our headline, one quote from a
-// writer, and its sources by kind.
+// One story on the home page and in an issue: its subject, headline, claim, their words, a chart
+// when the story carries numbers, the sources it rests on and the test that would prove it wrong.
+// The card links to the story's own page; nothing else on the site gets one.
 import type { Story } from "../data/collection.ts";
-import Quote from "./Quote.astro";
-import { count, formatDay, sourceKinds, subjectName, subjectTone, testStates } from "./vocabulary.ts";
+import Mark from "./Mark.astro";
+import StatusIcon from "./StatusIcon.astro";
+import StoryChart from "./StoryChart.astro";
+import {
+  afterWrongIf,
+  sourceKinds,
+  sourceTone,
+  stateTone,
+  stripCitations,
+  subjectName,
+  subjectTone,
+  testStates,
+} from "./vocabulary.ts";
 
 interface Props {
   story: Story;
+  lead?: boolean;
 }
-const { story } = Astro.props;
+const { story, lead = false } = Astro.props;
 const s = story.sounding;
-const state = testStates[s.tripwire.status];
+const href = `/stories/${story.id}/`;
 const quote = s.receipts[0];
-const kinds = s.sources.map((src) => sourceKinds[src.provenance_kind]);
+const status = s.tripwire.status;
+const wrongIf = s.what_changes_the_story || s.tripwire.condition;
+const figure = s.figures?.left ?? s.figures?.right ?? null;
 ---
 
-<a class={`card ${subjectTone(s.catalogue_class)}`} href={`/stories/${story.id}/`}>
-  <span class="card-tab">{subjectName(s.catalogue_class)}</span>
-  <div class="hd">
-    <span class="mono">{formatDay(story.edition.date)}</span>
-    <span
-      class={`state ${state.tone}`}
-      title="Whether the test that would prove this story wrong has been triggered"
-    >
-      <i></i>
-      {state.label}
-    </span>
-  </div>
-  <div class="bd">
-    <h3>{s.headline}</h3>
-    {quote && (
-      <blockquote>
-        <Quote kind={quote.provenance_kind} text={quote.quote} />
-        <cite>{quote.source_name}</cite>
-      </blockquote>
+<article class={`card ${subjectTone(s.catalogue_class)}${lead ? " card-lead" : ""}`}>
+  <div class="card-head">
+    <div class="card-top">
+      <span class="card-subject">{subjectName(s.catalogue_class)}</span>
+      <span class="card-ref">{s.accession_id}</span>
+    </div>
+    {lead && (
+      <h3 class="card-h">
+        <a href={href}>{s.headline}</a>
+      </h3>
     )}
   </div>
-  <div class="ft">
-    <span class="srcn">
-      <span>{count(s.sources.length, "source", "sources")}</span>
-      <span aria-hidden="true">
-        {kinds.map((k) => (
-          <span class={`g ${k.wash}`}>{k.glyph}</span>
-        ))}
-      </span>
-    </span>
-    <span class="go">Read the story</span>
+  <div class="card-body">
+    <div class="card-main">
+      {!lead && (
+        <h3 class="card-h">
+          <a href={href}>{s.headline}</a>
+        </h3>
+      )}
+      <p class="card-claim">{stripCitations(s.claim)}</p>
+      <StoryChart figure={figure} />
+    </div>
+    {quote && (
+      <div class="card-words">
+        <blockquote class={`quote ${sourceTone(quote.provenance_kind)}`}>
+          <span class="wash">“{quote.quote}”</span>
+          <cite>
+            <Mark kind={quote.provenance_kind} /> {quote.source_name}
+          </cite>
+        </blockquote>
+      </div>
+    )}
   </div>
-</a>
+  <div class="card-foot">
+    <ul class="evidence" aria-label="Sources">
+      {s.sources.map((src) => (
+        <li class={`ev ${sourceTone(src.provenance_kind)}`}>
+          <div class="ev-bar" aria-hidden="true" />
+          <p class="ev-name">
+            <Mark kind={src.provenance_kind} /> {src.source_name}
+          </p>
+          <p class="ev-kind">{sourceKinds[src.provenance_kind].singular}</p>
+        </li>
+      ))}
+    </ul>
+    <p class={`wrong-if ${stateTone(status)}`}>
+      <StatusIcon status={status} />
+      <span>
+        <b>We are wrong if</b> {afterWrongIf(wrongIf)}.{" "}
+        <span class="state-word">&nbsp;{testStates[status].label}</span>
+      </span>
+    </p>
+  </div>
+</article>

@@ -15,6 +15,7 @@ import type {
   ClassCode,
   EditionFile,
   FieldGuidesFile,
+  GuideVisual,
   NeedsEyeFile,
   NetworkFile,
   OpeningLine,
@@ -22,6 +23,7 @@ import type {
   StreamEntry,
   StreamFile,
   Thread,
+  ThreadNode,
   Unheard,
 } from "./schema.ts";
 
@@ -58,6 +60,12 @@ export interface Story {
   sounding: Sounding;
   edition: EditionRef;
   questionSlug: string | null;
+  /**
+   * When the pipeline published the same story again in a later issue (same headline and claim),
+   * the earliest copy. The repeat keeps its page, so links to it work, but points search engines at
+   * the first one and stays out of the sitemap and feed.
+   */
+  repeatOf: Story | null;
 }
 
 export interface Pulled {
@@ -66,8 +74,18 @@ export interface Pulled {
   reason: string;
 }
 
+/** An ongoing question that moved in an edition, with the timeline entry that moved it. */
+export interface Moved {
+  question: Question;
+  /** The entry, when it is still on the question's timeline. */
+  entry: ThreadNode | null;
+  headline: string;
+}
+
 export interface Edition extends EditionRef {
   stories: Story[];
+  /** Questions that moved in this edition; empty for editions the pipeline wrote before it tracked this. */
+  moved: Moved[];
   research: Unheard[];
   longReads: OpeningLine[];
   pulled: Pulled[];
@@ -89,6 +107,9 @@ export interface Topic {
   slug: string;
   title: string;
   subtitle: string;
+  /** What we watch in this topic, in one paragraph. */
+  lens: string;
+  visuals: GuideVisual[];
 }
 
 export interface Question {
@@ -111,6 +132,8 @@ export interface Collection {
   /** Newest first. */
   editions: Edition[];
   latest: Edition;
+  /** When the pipeline last wrote the latest edition's log (ISO). */
+  logUpdated: string;
   stories: Story[];
   questions: Question[];
   topics: Topic[];
@@ -270,6 +293,7 @@ export function buildCollection(input: CollectionInput): Collection {
   if (questionSlugs.size !== input.threads.length) throw new CollectionError("Two questions share a slug");
 
   const numbers = new Map<number, string>();
+  const updatesByEdition = new Map(files.map(({ file }) => [file.catalogue.drawer_no, file.thread_updates]));
   const references = new Set<string>();
   const editions: Edition[] = files.map(({ file, path }) => {
     const number = file.catalogue.drawer_no;
@@ -296,7 +320,13 @@ export function buildCollection(input: CollectionInput): Collection {
       if (questionSlug !== null && !questionSlugs.has(questionSlug)) {
         throw new CollectionError(`${sounding.accession_id} points to unknown question ${questionSlug}`);
       }
-      return { id: storyIdFromReference(sounding.accession_id), sounding, edition: ref, questionSlug };
+      return {
+        id: storyIdFromReference(sounding.accession_id),
+        sounding,
+        edition: ref,
+        questionSlug,
+        repeatOf: null,
+      };
     });
     return {
       ...ref,
@@ -310,6 +340,7 @@ export function buildCollection(input: CollectionInput): Collection {
       })),
       counts: file.telemetry,
       log: null as StreamEntry[] | null,
+      moved: [] as Moved[],
     };
   });
   editions.sort((a, b) => b.number - a.number);
@@ -339,11 +370,24 @@ export function buildCollection(input: CollectionInput): Collection {
   if (latest === undefined) throw new CollectionError("No editions");
 
   const stories = editions.flatMap((e) => e.stories);
+  const firstCopy = new Map<string, Story>();
+  const repeats: string[] = [];
+  for (const story of stories.slice().sort((a, b) => a.edition.number - b.edition.number)) {
+    const key = `${story.sounding.headline.trim()}\n${story.sounding.claim.trim()}`;
+    const first = firstCopy.get(key);
+    if (first === undefined) firstCopy.set(key, story);
+    else {
+      story.repeatOf = first;
+      repeats.push(`${story.sounding.accession_id} repeats ${first.sounding.accession_id}`);
+    }
+  }
   const subjectBySlug = new Map(input.network.nodes.map((n) => [n.slug, n.catalogue_class]));
   const topics: Topic[] = input.guides.field_guides.map((g) => ({
     slug: g.slug,
     title: g.title,
     subtitle: g.subtitle,
+    lens: g.lens_summary,
+    visuals: g.visuals,
   }));
   const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
 
@@ -390,9 +434,41 @@ export function buildCollection(input: CollectionInput): Collection {
     };
   });
 
-  const warnings = findGarbledText(
-    input.stream,
-    files.map((f) => f.file),
-  );
-  return { editions, latest, stories, questions, topics, quarantine, warnings };
+  // A question that moved is shown only if its timeline entry survived the checks above.
+  const questionBySlug = new Map(questions.map((q) => [q.thread.slug, q]));
+  for (const edition of editions) {
+    edition.moved = (updatesByEdition.get(edition.number) ?? []).flatMap((u): Moved[] => {
+      const question = questionBySlug.get(u.thread_slug);
+      if (question === undefined) return [];
+      const entry =
+        u.node_id === undefined ? null : (question.thread.nodes.find((n) => n.id === u.node_id) ?? null);
+      if (u.node_id !== undefined && entry === null) {
+        quarantine.push({
+          where: `edition ${edition.code}`,
+          what: `"moved today" for ${u.thread_slug}`,
+          why: "its timeline entry was left out",
+        });
+        return [];
+      }
+      return [{ question, entry, headline: entry?.headline ?? u.node_headline }];
+    });
+  }
+
+  const warnings = [
+    ...findGarbledText(
+      input.stream,
+      files.map((f) => f.file),
+    ),
+    ...repeats,
+  ];
+  return {
+    editions,
+    latest,
+    logUpdated: input.stream.updated_at,
+    stories,
+    questions,
+    topics,
+    quarantine,
+    warnings,
+  };
 }

@@ -16,7 +16,7 @@ export function escapeXml(text: string): string {
 
 export function atomFeed(collection: Collection): string {
   const entries = collection.stories
-    .slice()
+    .filter((s) => s.repeatOf === null)
     .sort((a, b) => b.edition.date.localeCompare(a.edition.date) || a.id.localeCompare(b.id))
     .slice(0, 50);
   const updated = entries[0]?.edition.date ?? collection.latest.date;
@@ -42,7 +42,8 @@ export function atomFeed(collection: Collection): string {
   <link rel="self" type="application/atom+xml" href="${escapeXml(abs("/feed.xml"))}"/>
   <link rel="alternate" type="text/html" href="${escapeXml(abs("/"))}"/>
   <updated>${updated}</updated>
-  <author><name>${escapeXml(site.name)}</name></author>
+  <author><name>${escapeXml(site.owner.name)}</name><uri>${escapeXml(site.owner.url)}</uri></author>
+  <rights>Fathom's own words: ${escapeXml(site.licence.name)} (${escapeXml(site.licence.url)}). Quoted and linked work belongs to its authors.</rights>
 ${items.join("\n")}
 </feed>
 `;
@@ -51,14 +52,18 @@ ${items.join("\n")}
 export function sitePaths(collection: Collection): Array<{ path: string; lastmod: string }> {
   return [
     { path: "/", lastmod: collection.latest.date },
+    { path: "/new/", lastmod: collection.logUpdated.slice(0, 10) || collection.latest.date },
     { path: "/questions/", lastmod: collection.latest.date },
     { path: "/connections/", lastmod: collection.latest.date },
+    { path: "/tests/", lastmod: collection.latest.date },
+    { path: "/research/", lastmod: collection.latest.date },
     { path: "/editions/", lastmod: collection.latest.date },
+    { path: "/about/", lastmod: collection.latest.date },
     ...collection.editions.map((e) => ({ path: `/editions/${e.code}/`, lastmod: e.date })),
-    ...collection.editions
-      .filter((e) => e.log !== null)
-      .map((e) => ({ path: `/editions/${e.code}/log/`, lastmod: e.date })),
-    ...collection.stories.map((s) => ({ path: `/stories/${s.id}/`, lastmod: s.edition.date })),
+    ...collection.topics.map((t) => ({ path: `/topics/${t.slug}/`, lastmod: collection.latest.date })),
+    ...collection.stories
+      .filter((s) => s.repeatOf === null)
+      .map((s) => ({ path: `/stories/${s.id}/`, lastmod: s.edition.date })),
     ...collection.questions.map((q) => ({
       path: `/questions/${q.thread.slug}/`,
       lastmod: q.thread.updated_at,

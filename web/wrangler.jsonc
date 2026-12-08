@@ -1,0 +1,14 @@
+// How Cloudflare serves the site: the built dist/ folder as static files on the "fathom" Worker at
+// fathom.bebhuvan.com. Security headers and redirects live in public/_headers and public/_redirects.
+// Deploy with `npx wrangler@4.171.0 deploy` from web/ after `pnpm verify` (see README.md).
+{
+  "name": "fathom",
+  "account_id": "169758eb3d46dcbb6dba025317257426",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "fathom.bebhuvan.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

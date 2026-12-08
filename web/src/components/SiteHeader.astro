@@ -1,0 +1,43 @@
+---
+// The header on every page: the name, today's issue and the site's sections.
+import { getCollection } from "../data/load.ts";
+import { formatLongDay, issueName } from "./vocabulary.ts";
+
+export type Current = "new" | "questions" | "tests" | "research" | "issues" | "about" | "search";
+
+interface Props {
+  current?: Current | undefined;
+}
+
+const { current } = Astro.props;
+const latest = (await getCollection()).latest;
+const links: Array<[Current, string, string]> = [
+  ["new", "/new/", "What’s new"],
+  ["questions", "/questions/", "Questions"],
+  ["tests", "/tests/", "Tests"],
+  ["research", "/research/", "Research"],
+  ["issues", "/editions/", "Past issues"],
+  ["about", "/about/", "About"],
+  ["search", "/search/", "Search"],
+];
+---
+
+<header class="site-head">
+  <a class="logo" href="/">
+    Fathom
+  </a>
+  <p class="issue-line">
+    {issueName(latest.number)} · {formatLongDay(latest.date)}
+  </p>
+  <nav class="site-nav" aria-label="Site">
+    <ul>
+      {links.map(([key, href, label]) => (
+        <li>
+          <a href={href} aria-current={key === current ? "page" : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

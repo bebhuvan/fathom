@@ -1,0 +1,32 @@
+---
+// A question that moved today, on the dark band: its number on the ring, the question, and the
+// timeline entry that moved it.
+import type { Moved } from "../data/collection.ts";
+import { formatShortDay, subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  moved: Moved;
+  n: number;
+}
+const { moved, n } = Astro.props;
+const t = moved.question.thread;
+const subject = moved.question.subject;
+---
+
+<article class={`qcard ${subjectTone(subject ?? "VA")}`}>
+  <span class="qnum" aria-hidden="true">
+    {n}
+  </span>
+  <div>
+    <p class="meta">
+      {subjectName(subject)} · Open since {formatShortDay(t.started_at)}
+    </p>
+    <a class="qcard-h" href={`/questions/${t.slug}/`}>
+      {t.question}
+    </a>
+    <p class="qcard-today">
+      <span class="tag">Today</span>&nbsp; {moved.headline}
+    </p>
+    {moved.entry?.body_note && <p class="qcard-note">{moved.entry.body_note}</p>}
+  </div>
+</article>

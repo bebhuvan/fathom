@@ -1,0 +1,19 @@
+---
+// A section's head: the rule for its speed (heavy for all the way down, light for what's new), the
+// title and a small note. Use `level={1}` when it is the page's own title.
+interface Props {
+  title: string;
+  speed?: "fast" | "slow" | "deep";
+  size?: "xl" | "l" | "m" | "s" | "xs";
+  note?: string;
+  level?: 1 | 2;
+  id?: string;
+}
+const { title, speed = "deep", size = "l", note, level = 2, id } = Astro.props;
+const Tag = level === 1 ? "h1" : "h2";
+---
+
+<div class={`sh sh-${speed} sh-${size}`}>
+  <Tag id={id}>{title}</Tag>
+  {note && <p class="meta">{note}</p>}
+</div>

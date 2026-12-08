@@ -1,0 +1,15 @@
+---
+// A test's state as mark and word, e.g. ✓ STILL HOLDS.
+import type { TripwireStatus } from "../data/schema.ts";
+import StatusIcon from "./StatusIcon.astro";
+import { stateTone, testStates } from "./vocabulary.ts";
+
+interface Props {
+  status: TripwireStatus;
+}
+const { status } = Astro.props;
+---
+
+<span class={`status-tag ${stateTone(status)}`}>
+  <StatusIcon status={status} /> {testStates[status].label}
+</span>

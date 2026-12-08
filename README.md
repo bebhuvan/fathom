@@ -69,4 +69,16 @@ cd /home/bebhuvan/Documents/fathom
 
 ## 4. Public site (`web/`)
 
-The public website is built separately from `data/site_cache/*.json` as an Astro static site in [`web/`](web/README.md), governed by [`web/DESIGN.md`](web/DESIGN.md) and [`DECISIONS.md`](DECISIONS.md).
+The public website is built separately from the pipeline's output in `data/site_cache/`: an Astro
+static site in [`web/`](web/README.md), with its design rules in [`web/DESIGN.md`](web/DESIGN.md) and
+the reasons behind it in [`DECISIONS.md`](DECISIONS.md). `site/` is the pipeline's older built-in
+renderer and is left as it is for now.
+
+```bash
+cd web && pnpm install --frozen-lockfile && pnpm verify
+```
+
+## Licence
+
+Code: MIT. Fathom's own words and data: CC BY-SA 4.0. Material Fathom quotes or links to stays
+with its original authors and publishers. Details in [LICENSE](LICENSE) and DECISIONS.md #32.

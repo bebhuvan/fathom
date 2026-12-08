@@ -1,0 +1,48 @@
+---
+// The 72-hour strip at the top of What's new: one square per item, placed by the three hours it came
+// in (India time), stacked when several arrived together, coloured by subject.
+import type { StreamEntry } from "../data/schema.ts";
+import { PULSE, indiaTime, pulse } from "../data/whatsnew.ts";
+import { subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  entries: StreamEntry[];
+  now: string;
+}
+const { entries, now } = Astro.props;
+const p = pulse(entries, now);
+const { width, height, base, cell } = PULSE;
+---
+
+<figure class="pulse">
+  <svg
+    viewBox={`0 0 ${width} ${height}`}
+    width={width}
+    height={height}
+    role="img"
+    aria-label={`${p.marks.length} items over the last three days, by subject`}
+  >
+    <line class="base" x1="0" y1={base + 1} x2={width} y2={base + 1}></line>
+    {p.days.map((d) => (
+      <>
+        <line class="day-line" x1={d.x} y1="8" x2={d.x} y2={base + 4} />
+        <text x={d.x + 4} y={base + 18}>
+          {d.label}
+        </text>
+      </>
+    ))}
+    {p.marks.map((m) => (
+      <rect class={subjectTone(m.subject)} x={m.x} y={m.y} width={cell} height={cell}>
+        <title>
+            {indiaTime(m.entry.published_at)} · {subjectName(m.subject)}: {m.entry.delta_line}
+          </title>
+      </rect>
+    ))}
+    <text class="now" x={width} y={base + 18} text-anchor="end">
+      NOW
+    </text>
+  </svg>
+  <figcaption>
+    ONE SQUARE PER ITEM · BY THE HOUR IT CAME IN{p.left > 0 ? ` · ${p.left} OLDER NOT SHOWN` : ""}
+  </figcaption>
+</figure>

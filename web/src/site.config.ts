@@ -11,6 +11,16 @@ export const site = {
    * the first deploy (the domain depends on the final name). Override with SITE_URL when building.
    */
   url: process.env["SITE_URL"] ?? "https://fathom.bebhuvan.com",
+  /** Who makes Fathom, and how to reach them. Shown on About and in the footer. */
+  owner: { name: "Bhuvan", url: "https://bebhuvan.com", email: "bhuvan@bebhuvan.com" },
+  /**
+   * Fathom's own words and data (stories, summaries, questions, tests). Quoted and linked material
+   * stays with its owners. DECISIONS.md #32.
+   */
+  licence: {
+    name: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
   locale: "en-IN",
   timeZone: "Asia/Kolkata",
   /** Where the pipeline writes its output, relative to this folder. Override with FATHOM_DATA_DIR. */

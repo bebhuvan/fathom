@@ -1,0 +1,74 @@
+---
+// What's new: every short item from the sources we read in the last 72 hours, newest first, with
+// the 72-hour strip and subject filters. Each line is our one-sentence summary; it links out.
+import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import Pulse from "../components/Pulse.astro";
+import Wire from "../components/Wire.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import { byDay } from "../data/whatsnew.ts";
+import { count, formatLongDay } from "../components/vocabulary.ts";
+
+const collection = await getCollection();
+const log = collection.latest.log ?? [];
+const days = byDay(log);
+---
+
+<Page
+  title="What’s new"
+  description={`${count(log.length, "short item", "short items")} from the last 72 hours, from central banks, journals, analysts and independent writers. Each is a one-line summary that links to its source.`}
+  path="/new/"
+  current="new"
+  jsonLd={[breadcrumbs([["What’s new", "/new/"]])]}
+>
+  <TitleBlock
+    title="What’s new"
+    speed="fast"
+    note={`${count(log.length, "item", "items")} · last 72 hours · India time`}
+    intro="Short items as they come in from the sources we read. Each line is our one-sentence summary; the source is underneath. Nothing here is rewritten into a story."
+  />
+  <div class="side">
+    <div class="measure">
+      {log.length > 0 ? (
+        <>
+          <Pulse entries={log} now={collection.logUpdated} />
+          <Wire entries={log} anchors dayLevel={2} />
+        </>
+      ) : (
+        <p class="empty">Nothing has come in yet.</p>
+      )}
+    </div>
+    <aside>
+      {days.length > 1 && (
+        <>
+          <h2 class="label">Earlier days</h2>
+          <ul class="days-list">
+            {days.slice(1).map((d) => (
+              <li>
+                <a href={`#d-${d.day}`}>{formatLongDay(d.day)}</a>
+                <span class="meta">{count(d.entries.length, "item", "items")}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 class="label">What the marks mean</h2>
+      <ul class="key-list">
+        <li class="p-inst">
+          <span class="g">■</span> Institution: a government, central bank or official body
+        </li>
+        <li class="p-res">
+          <span class="g">▲</span> Research: a journal, working paper or preprint
+        </li>
+        <li class="p-ind">
+          <span class="g">◆</span> Analyst: a specialist desk or newsletter
+        </li>
+        <li class="p-ind">
+          <span class="g">●</span> Writer · <span class="g">○</span> Essayist: an independent writer
+        </li>
+        <li>“+2 more” means other sources carried the same news.</li>
+      </ul>
+    </aside>
+  </div>
+</Page>

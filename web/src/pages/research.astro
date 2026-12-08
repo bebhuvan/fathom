@@ -1,0 +1,102 @@
+---
+// Research nobody covered: today's papers in full, then papers from earlier issues. Every one links
+// to the paper itself.
+import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import SectionHead from "../components/SectionHead.astro";
+import PaperCard from "../components/PaperCard.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import { itemAnchor } from "../data/search.ts";
+import {
+  count,
+  formatShortDay,
+  issueName,
+  subjectName,
+  subjectOrder,
+  subjectTone,
+} from "../components/vocabulary.ts";
+
+const collection = await getCollection();
+const today = collection.latest;
+const papers = today.research;
+const older = collection.editions.slice(1).flatMap((e) => e.research.map((p) => ({ p, e })));
+const present = subjectOrder
+  .map((c) => [c, papers.filter((p) => p.catalogue_class === c).length] as const)
+  .filter(([, k]) => k > 0)
+  // Most papers first, but "Other" always last: it is a leftover, not a subject.
+  .sort((a, b) => Number(a[0] === "VA") - Number(b[0] === "VA") || b[1] - a[1]);
+---
+
+<Page
+  title="Research nobody covered"
+  description={`New papers from journals, working-paper series and preprint servers that no blog or newsletter we read has written about yet: ${count(papers.length, "paper", "papers")} in ${issueName(today.number)}, each with what it found and why it matters.`}
+  path="/research/"
+  current="research"
+  jsonLd={[breadcrumbs([["Research nobody covered", "/research/"]])]}
+>
+  <TitleBlock
+    title="Research nobody covered"
+    speed="slow"
+    note={`${papers.length} in ${issueName(today.number)} · ${older.length} from earlier issues`}
+    intro="New papers from journals, working-paper series and preprint servers that no blog or newsletter we read has written about yet. For each: the question it asks, what it found, and why that matters. Every one links to the paper itself."
+  />
+  <div class="research">
+    {present.length > 1 && (
+      <fieldset class="chips">
+        <legend>Show only one subject</legend>
+        <input class="chip-input" type="radio" name="rf" id="rf-all" value="all" checked />
+        <label class="chip" for="rf-all">
+          <span>All {papers.length}</span>
+        </label>
+        {present.map(([c, k]) => (
+          <>
+            <input class="chip-input" type="radio" name="rf" id={`rf-${c}`} value={c} />
+            <label class={`chip ${subjectTone(c)}`} for={`rf-${c}`}>
+              <span>
+                <i class="dot dot-s" aria-hidden="true" />
+                {subjectName(c)} {k}
+              </span>
+            </label>
+          </>
+        ))}
+      </fieldset>
+    )}
+    <div class="two">
+      {papers.map((p) => (
+        <PaperCard paper={p} id={itemAnchor("r", p.accession_id)} headingLevel={2} />
+      ))}
+    </div>
+  </div>
+  {older.length > 0 && (
+    <section class="story-sec">
+      <SectionHead
+        title="From earlier issues"
+        speed="slow"
+        size="m"
+        note={count(older.length, "paper", "papers")}
+      />
+      <ul class="measure">
+        {older.map(({ p, e }) => (
+          <li class="older" id={itemAnchor("r", p.accession_id)}>
+            <span class="meta">
+              {issueName(e.number)}
+              <br />
+              {formatShortDay(e.date)}
+            </span>
+            <div>
+              <a href={p.pdf_url || p.url}>{p.question || p.title}</a>
+              {p.why_it_matters && <p>{p.why_it_matters}</p>}
+              <p class="meta">
+                <span class="res-g" aria-hidden="true">
+                  ▲
+                </span>{" "}
+                {p.source_name}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Page>

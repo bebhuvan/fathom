@@ -6,14 +6,14 @@
 // beyond what we quote (DECISIONS.md #20).
 import { storyIdFromReference, type Collection } from "./collection.ts";
 import type { ClassCode } from "./schema.ts";
-import { editionName, logKinds, stripCitations } from "../components/vocabulary.ts";
+import { issueName, stripCitations } from "../components/vocabulary.ts";
 
 export type SearchKind = "story" | "question" | "log" | "research" | "longread";
 
 export interface SearchDoc {
   kind: SearchKind;
   title: string;
-  /** Text matched by search, shown as the snippet. Plain text, never HTML. */
+  /** Text matched by search, shown in full under the title. Plain text, never HTML. */
   text: string;
   /** Who said it or where it came from, shown small. */
   meta: string;
@@ -31,13 +31,13 @@ export function itemAnchor(prefix: string, reference: string): string {
 
 export function searchDocuments(collection: Collection): SearchDoc[] {
   const docs: SearchDoc[] = [];
-  for (const story of collection.stories) {
+  for (const story of collection.stories.filter((s) => s.repeatOf === null)) {
     const s = story.sounding;
     docs.push({
       kind: "story",
       title: s.headline,
       text: [stripCitations(s.claim), stripCitations(s.mechanism)].filter(Boolean).join(" "),
-      meta: [editionName(story.edition.number), ...new Set(s.sources.map((src) => src.source_name))].join(
+      meta: [issueName(story.edition.number), ...new Set(s.sources.map((src) => src.source_name))].join(
         " · ",
       ),
       url: `/stories/${story.id}/`,
@@ -62,8 +62,8 @@ export function searchDocuments(collection: Collection): SearchDoc[] {
         kind: "research",
         title: r.title,
         text: r.finding,
-        meta: `${r.source_name} · ${editionName(edition.number)}`,
-        url: `/editions/${edition.code}/#${itemAnchor("r", r.accession_id)}`,
+        meta: `${r.source_name} · ${issueName(edition.number)}`,
+        url: `/research/#${itemAnchor("r", r.accession_id)}`,
         date: r.published_at,
         subject: r.catalogue_class,
       });
@@ -73,7 +73,7 @@ export function searchDocuments(collection: Collection): SearchDoc[] {
         kind: "longread",
         title: l.title,
         text: l.opening_line,
-        meta: `${l.source_name} · ${editionName(edition.number)}`,
+        meta: `${l.source_name} · ${issueName(edition.number)}`,
         url: `/editions/${edition.code}/#${itemAnchor("l", l.accession_id)}`,
         date: l.published_at,
         subject: l.catalogue_class,
@@ -84,8 +84,8 @@ export function searchDocuments(collection: Collection): SearchDoc[] {
         kind: "log",
         title: e.delta_line,
         text: e.lead_link.title,
-        meta: `${e.lead_link.source_name} · ${logKinds[e.cluster_badge]}`,
-        url: `/editions/${edition.code}/log/#${itemAnchor("e", e.accession_id)}`,
+        meta: e.lead_link.source_name,
+        url: `/new/#${itemAnchor("e", e.accession_id)}`,
         date: e.published_at,
         subject: e.catalogue_class,
       });
