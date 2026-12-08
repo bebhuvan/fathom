@@ -269,7 +269,6 @@
 .sp-fast .item-tag {
   margin-top: 4px;
 }
-/* With the source moved to the front, "and 5 others" sits alone under the headline. */
 .sp-fast .item-more {
   display: inline;
 }
@@ -718,6 +717,38 @@ section[id] {
 }
 .carried-item > div > .tag {
   display: none;
+}
+
+/* The source sits under the headline, on a line of its own: name in ink, writer in grey. */
+.src {
+  margin-top: 5px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.src b {
+  font-weight: 600;
+}
+.src .ring {
+  margin-right: 6px;
+  vertical-align: 0.06em;
+}
+.src-by {
+  margin-left: 2px;
+  color: var(--ink3);
+}
+.src-by::before {
+  content: "· ";
+  color: var(--mute);
+}
+/* In What's new, "and 5 others" joins the source line. */
+.sp-fast .item > .src {
+  display: inline;
+}
+.sp-fast .item-more summary::before {
+  content: " · ";
+  color: var(--mute);
 }
 
 /* ---------- papers: the finding is the headline ---------- */

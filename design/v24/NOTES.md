@@ -46,18 +46,19 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
    - A visible keyboard focus outline.
    - A smaller masthead on inner pages.
 
-7. **Sources first** (after the phone review). Pictures: `shots/10-` and `shots/11-`.
-   - Every item opens with who said it, the way a newspaper sets its dateline:
-     "**The Conversation** — Gadi Eisenkot announced …". The line under each item that held the
-     source and the subject is gone; the subject is still read out to screen readers.
+7. **Sources clearly named** (after the phone review). Pictures: `shots/10-` and `shots/11-`.
+   - Under every headline, a line of its own says who published it, in ink: "**The
+     Conversation**". In What's new, "and 5 others" joins that line. The old grey line that mixed
+     the subject and the source is gone; the subject is still read out to screen readers.
+   - Tried first, then dropped at the owner's call: the source *before* the headline, like a
+     newspaper dateline ("**The Conversation** — Gadi Eisenkot …"). It pushed the news back.
    - Where the source's name already carries the writer's ("Schneier on Security (Bruce
      Schneier)"), the writer shows beside it in grey. The data holds no other writers' names yet;
      a separate piece of work is adding them to the pipeline.
    - The little shapes before each source (diamond, triangle and so on) are dropped; one small ring
      in the subject's colour stays.
-   - "and 5 others" sits on its own short line under the headline.
-   - Papers lead with **what they found**, set as the headline. The question goes above it, small,
-     marked "Asked:", and "Why it matters" sits under a thin rule.
+   - Papers lead with **what they found**, set as the headline. The journal and the question go
+     above it, small (the question marked "Asked:"), and "Why it matters" sits under a thin rule.
 8. **Phone, less chrome.**
    - The issue's contents are one row of marks, `1′ 10′ 20′ months`, each a jump to its section,
      instead of four boxes with titles and notes.
@@ -67,7 +68,7 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
 
 - Desktop home: 11,444px before, 11,587px now. The quick list fell by about two-thirds, but the
   slower 10′ and 20′ sections took that space back, which is the point of the pace.
-- Phone home: 20,260px before, 17,406px with the first moves, 16,972px with sources first.
+- Phone home: 20,260px before, 17,406px with the first moves, 16,972px with the source before each headline, 16,992px with it under.
 - To make the desktop page shorter as well, put 20′ in two columns from the fourth story on.
 
 ## The typeface trial: Newsreader or Piazzolla

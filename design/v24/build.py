@@ -127,26 +127,33 @@ def dateline(raw: str) -> str:
     return f'<span class="dl"><i class="ring" aria-hidden="true"></i><b>{name}</b>{by_html}</span>'
 
 
+def source_line(raw: str) -> str:
+    """The source, and the writer when known, on a line of its own under the headline."""
+    name, by = source_parts(raw)
+    by_html = f' <span class="src-by">{by}</span>' if by else ""
+    return f'<p class="src"><i class="ring" aria-hidden="true"></i><b>{name}</b>{by_html}</p>'
+
+
 def sources_first(html: str) -> str:
-    """Every item on the home page leads with who said it, like a newspaper's dateline; the topic
-    keeps its ring and is still read out; the kind-of-source marks come off the lists."""
+    """Who said it gets a clear line of its own under each headline (and leads the paper cards);
+    the topic keeps its ring and is still read out; the kind-of-source marks come off the lists."""
     # What's new
     html = re.sub(
         r'(<a class="item-h" href="[^"]+">)(.*?)</a><p class="tag item-tag"><i class="ring" aria-hidden="true"></i>'
         r'<span class="item-subject">(.*?)</span> · <span class="item-src">(.*?)</span></p>',
-        lambda m: f'{m.group(1)}{dateline(m.group(4))} {m.group(2)}<span class="sr-only"> ({m.group(3)})</span></a>',
+        lambda m: f'{m.group(1)}{m.group(2)}<span class="sr-only"> ({m.group(3)})</span></a>{source_line(m.group(4))}',
         html, flags=re.S)
     # Most carried and Only one source: the count already says how many others.
     html = re.sub(
         r'(<a class="carried-hl" href="[^"]+">)(.*?)</a><p class="tag"><i class="ring" aria-hidden="true"></i>([^<·]*?) · (.*?)</p>',
-        lambda m: f'{m.group(1)}{dateline(re.sub(r" and others$", "", m.group(4)))} {m.group(2)}'
-                  f'<span class="sr-only"> ({m.group(3).strip()})</span></a>',
+        lambda m: f'{m.group(1)}{m.group(2)}<span class="sr-only"> ({m.group(3).strip()})</span></a>'
+                  f'{source_line(re.sub(r" and others$", "", m.group(4)))}',
         html, flags=re.S)
     # Long reads: the publication leads the title; the kind of writer goes.
     html = re.sub(
         r'(<a class="read-title" href="[^"]+">)(.*?)</a><p class="tag"><i class="ring" aria-hidden="true"></i>([^<·]*?) · (.*?)</p>',
-        lambda m: f'{m.group(1)}{dateline(re.sub(r" · [a-z]+$", "", m.group(4)))} {m.group(2)}'
-                  f'<span class="sr-only"> ({m.group(3).strip()})</span></a>',
+        lambda m: f'{m.group(1)}{m.group(2)}<span class="sr-only"> ({m.group(3).strip()})</span></a>'
+                  f'{source_line(re.sub(r" · [a-z]+$", "", m.group(4)))}',
         html, flags=re.S)
     # Papers as cards: what they found is the headline; the question it asked sits above it.
     def card(m):
