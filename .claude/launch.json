@@ -45,6 +45,20 @@
         "127.0.0.1"
       ],
       "port": 4323
+    },
+    {
+      "name": "pry-v24",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4331",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design/v24/site"
+      ],
+      "port": 4331
     }
   ]
 }
