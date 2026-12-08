@@ -9,14 +9,18 @@ Run from the repository root after `pnpm build` in web/:  python3 design/v24/bui
 Serve design/v24/site/ (launch config "pry-v24", port 4331).
 """
 
+import json
 import re
 import shutil
+from datetime import date
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "web" / "dist"
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "site"
+THREADS = ROOT / "data" / "site_cache" / "threads.json"
 SHOWN = 8  # What's new shows this many on the home page, the rest behind "Show all"
 
 
@@ -173,6 +177,81 @@ def sources_first(html: str) -> str:
     return re.sub(r'<span class="g p-\w+" aria-hidden="true">.</span>\s*', "", html)
 
 
+def short_date(iso: str) -> str:
+    d = date.fromisoformat(iso[:10])
+    return f"{d.day} {d.strftime('%b')}"
+
+
+def questions(html: str) -> str:
+    """Questions we follow, by what has happened to them: the ones a source moved lately, each with
+    its latest entry, then the ones still waiting for evidence. Links between questions become a
+    count on each, with the full map one click away."""
+    q0 = html.index('<div class="chains">')
+    q1 = block(html, q0, "div")
+    part = html[q0:q1]
+    threads = {t["slug"]: t for t in json.loads(THREADS.read_text())["threads"]}
+
+    subject_of, cls_of, order = {}, {}, []
+    for m in re.finditer(r'<li class="stop (c-\w+)[^"]*">.*?href="/questions/([^/]+)/">.*?<span class="stop-subject">(.*?)</span>', part, re.S):
+        cls_of[m.group(2)] = m.group(1)
+        subject_of[m.group(1)] = m.group(3)
+        order.append(m.group(2))
+    for m in re.finditer(r'<li class="(c-\w+)"><i class="ring" aria-hidden="true"></i><a href="/questions/([^/]+)/">', part):
+        cls_of[m.group(2)] = m.group(1)
+        order.append(m.group(2))
+    links = {}
+    for chain in re.findall(r'<ol class="chain".*?</ol>', part, re.S):
+        slugs = re.findall(r'href="/questions/([^/]+)/"', chain)
+        for a, b in zip(slugs, slugs[1:]):
+            links.setdefault(a, set()).add(b)
+            links.setdefault(b, set()).add(a)
+
+    def linked(slug):
+        n = len(links.get(slug, ()))
+        return f" · linked to {n} other{'s' if n != 1 else ''}" if n else ""
+
+    def meta(slug, extra=""):
+        cls = cls_of[slug]
+        subj = subject_of.get(cls, "")
+        return (f'<p class="tag q-meta"><i class="ring" aria-hidden="true"></i>{subj}{extra}</p>')
+
+    moved = [s for s in order if threads.get(s, {}).get("nodes")]
+    moved.sort(key=lambda s: threads[s]["nodes"][-1]["event_date"], reverse=True)
+    waiting = [s for s in order if s not in moved]
+
+    rows = []
+    for slug in moved:
+        t = threads[slug]
+        last = t["nodes"][-1]
+        n = len(t["nodes"])
+        turning = ' · <span class="q-turn">turning</span>' if t["status"] == "INFLECTING" else ""
+        rows.append(
+            f'<li class="qm {cls_of[slug]}"><p class="qm-when">{short_date(last["event_date"])}</p><div>'
+            f'{meta(slug, turning)}'
+            f'<h4 class="qm-q"><a href="/questions/{slug}/">{escape(t["question"])}</a></h4>'
+            f'<div class="qm-entry"><p class="qm-lbl">Latest entry<span class="qm-date">, {short_date(last["event_date"])}</span></p>'
+            f'<p class="qm-head">{escape(last["headline"])}</p><p class="qm-note">{escape(last["body_note"])}</p></div>'
+            f'<p class="tag qm-count">{n} entr{"ies" if n != 1 else "y"} · followed since {short_date(t["started_at"])}{linked(slug)}</p>'
+            f'</div></li>')
+    waits = []
+    for slug in waiting:
+        t = threads[slug]
+        waits.append(
+            f'<li class="{cls_of[slug]}"><a href="/questions/{slug}/">{escape(t["question"])}</a>'
+            f'{meta(slug, " · since " + short_date(t["started_at"]) + linked(slug))}</li>')
+    new = (f'<div class="qx"><h3 class="qx-h">Moved lately <span>{len(moved)}</span></h3>'
+           f'<ol class="qx-moved">{"".join(rows)}</ol>'
+           f'<h3 class="qx-h">Waiting for evidence <span>{len(waiting)}</span></h3>'
+           f'<p class="qx-note">Followed, but no source has moved them yet. Each gets its first entry when one does.</p>'
+           f'<ul class="qx-wait">{"".join(waits)}</ul></div>')
+    html = html[:q0] + new + html[q1:]
+    # Without the chains drawn, the intro no longer speaks of lines; the counts say what is here.
+    n_links = sum(len(v) for v in links.values()) // 2
+    return re.sub(r'(<p class="opener-intro">Questions we follow for months, entry by entry\.)[^<]*</p><p class="opener-note">[^<]*</p>',
+                  rf'\1 Each gets an entry when a source moves it.</p><p class="opener-note">{len(order)} open · '
+                  rf'{len(moved)} moved lately · {n_links} links between them</p>', html)
+
+
 def home(html: str) -> str:
     # What's new: an item already under Most carried or Only one source is not repeated in the list.
     carried_start = html.index('<div class="carried"')
@@ -261,6 +340,10 @@ def home(html: str) -> str:
     # Questions: the "Moved today" list repeated the chains beside it; the margin holds the pin.
     q0 = html.index('<aside class="q-margin"')
     html = html[:q0] + "<span></span>" + html[block(html, q0, "aside"):]
+    html = questions(html)
+    # The lead story's eyebrow carried an internal ID; the subject is enough.
+    html = re.sub(r'(<article class="story-open[^"]*"><p class="tag"><i class="ring" aria-hidden="true"></i>)([^<·]+?) · [A-Z]{2}·\d{3}·\d{2}</p>',
+                  r'\1\2</p>', html)
     return sources_first(html)
 
 

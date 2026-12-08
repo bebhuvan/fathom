@@ -67,11 +67,31 @@ design runs beside it as `pry-web` (port 4321). `shots/` has before-and-after pi
      marks alone was tried and dropped: without words, `1′ 10′ 20′ months` reads as a puzzle.
    - The clock times go; the day heading says enough. "Latest" stays.
 
+9. **The case for and against, as a pair** (home page and story pages). Picture: `shots/12-`.
+   - One rule spans both halves and a hairline divides them; on phones they stack.
+   - Each label is in the bold sans used for "We are wrong if", with a mark: a filled dot for
+     what the evidence shows, a hollow one for the other side. Claim, case and test now read as
+     one argument in three parts instead of one column of similar text.
+   - The lead story's eyebrow loses its internal ID ("AI·004·01"); its summary is a step smaller,
+     an intro rather than a second headline.
+10. **Questions we follow, by what has happened to them.** Pictures: `shots/13-`.
+    - **Moved lately**: each question that has an entry, newest first, with that entry's headline
+      and note hung off it on a short rule, its date in the margin (as the times are in 1′), and
+      "2 entries · followed since 28 Nov · linked to 2 others". A question whose view is shifting
+      says "turning".
+    - **Waiting for evidence**: the rest, quieter, two columns on desktop, each with its subject
+      and the date it was opened.
+    - The chain diagram is gone from the home page; each question shows how many others it is
+      linked to, and the connections page keeps the full map. The diagram drew attention to the
+      links while saying nothing about what had happened, and on phones it became a long ladder.
+    - Read from `data/site_cache/threads.json`, which the home page did not use before. This
+      lengthens the phone page (the entries' notes); measured below.
+
 ## Measured
 
 - Desktop home: 11,444px before, 11,587px now. The quick list fell by about two-thirds, but the
   slower 10′ and 20′ sections took that space back, which is the point of the pace.
-- Phone home: 20,260px before, 17,406px with the first moves, 16,972px with the source before each headline, 16,992px with it under.
+- Phone home: 20,260px before, 17,406px with the first moves, 16,972px with the source before each headline, 16,992px with it under, 18,952px with the questions' latest entries.
 - To make the desktop page shorter as well, put 20′ in two columns from the fourth story on.
 
 ## The typeface trial: Newsreader or Piazzolla
