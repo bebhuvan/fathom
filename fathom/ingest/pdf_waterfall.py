@@ -171,6 +171,16 @@ def derive_direct_pdf_candidates(item_url: str, pdf_enclosure_url: str = "", out
         if m_plos:
             _push(f"{m_plos.group(1)}/article/file?id={m_plos.group(2)}&type=printable")
 
+    # RSF Journal (`.../cgi/content/short/12/4/1` -> `.../content/rsfjss/12/4/1.full.pdf`)
+    m_rsf = re.match(r"^https?://(?:www\.)?rsfjournal\.org/cgi/content/short/([^?#]+)", item_url, re.I)
+    if m_rsf:
+        _push(f"https://www.rsfjournal.org/content/rsfjss/{m_rsf.group(1).strip('/')}.full.pdf")
+
+    # APS Physical Review X (`http://link.aps.org/doi/10.1103/...` -> `https://journals.aps.org/prx/pdf/10.1103/...`)
+    m_aps = re.match(r"^https?://link\.aps\.org/doi/(10\.1103/[^?#]+)$", item_url, re.I)
+    if m_aps:
+        _push(f"https://journals.aps.org/prx/pdf/{m_aps.group(1)}")
+
     item_host = normalize_host(item_url)
     allowed_doc_hosts = {item_host}
     if item_host.endswith("rbi.org.in"):
@@ -182,6 +192,64 @@ def derive_direct_pdf_candidates(item_url: str, pdf_enclosure_url: str = "", out
                 _push(out_u)
 
     return candidates
+
+
+FOOTER_OR_NAV_PDF_RE = re.compile(
+    r"(?:Policy-on-Sexual-Harassment|Whistle-Blower-Policy|Utkarsh\d*|Accessibility\d*|"
+    r"Code[-_ ]of[-_ ]Professional[-_ ]Conduct|privacy[-_]?policy|cookie[-_]?policy|terms[-_]?of[-_]?use)",
+    re.I,
+)
+
+
+def _lookup_dspace7_okr_pdf_urls(item_url: str, timeout: int = 10) -> list[str]:
+    """Resolve direct PDF bitstream URLs for World Bank OKR DSpace 7 publication pages."""
+    m = re.match(
+        r"^https?://openknowledge\.worldbank\.org/entities/publication/([0-9a-f\-]{32,40})/?$",
+        (item_url or "").split("?")[0],
+        re.I,
+    )
+    if not m:
+        return []
+    uuid_val = m.group(1)
+    headers = {"User-Agent": UNPAYWALL_UA, "Accept": "application/json"}
+    out: list[str] = []
+    item_api_url = f"https://openknowledge.worldbank.org/server/api/core/items/{uuid_val}"
+    try:
+        with safe_urlopen(urllib.request.Request(item_api_url, headers=headers), timeout=timeout) as item_resp:
+            idata = json.loads(item_resp.read().decode("utf-8", errors="replace"))
+        for entry in (idata.get("metadata") or {}).get("okr.pdfurl") or []:
+            u = str(entry.get("value") if isinstance(entry, dict) else "").strip()
+            if u and is_safe_public_http_url(u) and u not in out:
+                out.append(u)
+        if out:
+            return out[:2]
+    except Exception:
+        pass
+
+    bundles_url = f"https://openknowledge.worldbank.org/server/api/core/items/{uuid_val}/bundles"
+    try:
+        with safe_urlopen(urllib.request.Request(bundles_url, headers=headers), timeout=timeout) as resp:
+            bdata = json.loads(resp.read().decode("utf-8", errors="replace"))
+        for b in (bdata.get("_embedded") or {}).get("bundles") or []:
+            if not isinstance(b, dict) or b.get("name") != "ORIGINAL":
+                continue
+            bs_href = str(((b.get("_links") or {}).get("bitstreams") or {}).get("href") or "").strip()
+            if not bs_href or not is_safe_public_http_url(bs_href):
+                continue
+            with safe_urlopen(urllib.request.Request(bs_href, headers=headers), timeout=timeout) as r2:
+                bs_data = json.loads(r2.read().decode("utf-8", errors="replace"))
+            for bs in (bs_data.get("_embedded") or {}).get("bitstreams") or []:
+                if not isinstance(bs, dict):
+                    continue
+                name = str(bs.get("name") or "").lower()
+                c_href = str(((bs.get("_links") or {}).get("content") or {}).get("href") or "").strip()
+                if name.endswith(".pdf") and c_href and is_safe_public_http_url(c_href) and c_href not in out:
+                    out.append(c_href)
+            if out:
+                return out[:2]
+    except Exception:
+        return out[:2]
+    return out[:2]
 
 
 def extract_landing_page_pdf_urls(landing_url: str, html_bytes: bytes) -> list[str]:
@@ -203,8 +271,13 @@ def extract_landing_page_pdf_urls(landing_url: str, html_bytes: bytes) -> list[s
         allowed_hosts.add("rbidocs.rbi.org.in")
 
     def _add(raw_u: str, allow_cross_repo: bool = False) -> None:
-        resolved = urllib.parse.urljoin(landing_url, (raw_u or "").strip())
+        cleaned_raw = (raw_u or "").strip()
+        if cleaned_raw.startswith("www.") and "://" not in cleaned_raw:
+            cleaned_raw = f"https://{cleaned_raw}"
+        resolved = urllib.parse.urljoin(landing_url, cleaned_raw)
         if not is_safe_public_http_url(resolved) or resolved in seen or resolved == landing_url:
+            return
+        if FOOTER_OR_NAV_PDF_RE.search(resolved):
             return
         cand_host = normalize_host(resolved)
         if not allow_cross_repo:
@@ -223,10 +296,10 @@ def extract_landing_page_pdf_urls(landing_url: str, html_bytes: bytes) -> list[s
 
     for m in re.finditer(r'href=["\']([^"\'#]+\.pdf(?:\?[^"\'#]*)?)["\']', head_txt, re.I):
         _add(m.group(1), allow_cross_repo=(base_host == "d.repec.org"))
-        if len(found) >= 4:
+        if len(found) >= 8:
             break
 
-    return found[:4]
+    return found[:8]
 
 
 def has_garbled_encoding(text: str) -> bool:
@@ -527,6 +600,11 @@ def resolve_and_extract_pdf(
     direct_urls = derive_direct_pdf_candidates(item_url, pdf_enclosure_url, outbound_links)
     tried: list[tuple[str, str]] = [(u, "direct_institutional") for u in direct_urls]
 
+    if pdf_fetcher is _default_pdf_fetcher and "openknowledge.worldbank.org/entities/publication/" in (item_url or "").lower():
+        for okr_u in _lookup_dspace7_okr_pdf_urls(item_url):
+            if all(okr_u != existing_u for existing_u, _ in tried):
+                tried.append((okr_u, "direct_institutional"))
+
     for oa_u in openalex_pdf_urls or []:
         if all(oa_u != existing_u for existing_u, _ in tried):
             tried.append((oa_u, "openalex_oa"))
@@ -551,6 +629,9 @@ def resolve_and_extract_pdf(
         for uw_u in uw_fn(resolved_doi):
             if is_safe_public_http_url(uw_u) and all(uw_u != existing_u for existing_u, _ in tried):
                 tried.append((uw_u, "unpaywall"))
+
+    if not tried and is_safe_public_http_url(item_url):
+        tried.append((item_url, "landing_page"))
 
     if not tried:
         return PDFResolutionResult(resolved=False, failure_reason="no_pdf_candidate_url")

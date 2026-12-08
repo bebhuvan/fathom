@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from fathom.cli.sources import handle_sources_cmd, register_sources_subparser
 from fathom.cli.triage import run_triage
 from fathom.config import FathomConfig
 from fathom.db import open_db
@@ -358,6 +359,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver = sub.add_parser("verify", help="Run deterministic database & epistemic provenance checks")
     p_ver.add_argument("--min-healthy", type=int, default=1)
 
+    register_sources_subparser(sub)
     sub.add_parser("eval-access", help="Benchmark model-calibrated paywall & satire classifier")
     sub.add_parser("status", help="Show pipeline & epistemic provenance summary")
     return p
@@ -379,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
         "triage": cmd_triage,
         "stream": cmd_stream,
         "verify": cmd_verify,
+        "sources": handle_sources_cmd,
         "eval-access": cmd_eval_access,
         "status": cmd_status,
     }

@@ -1,8 +1,12 @@
 # Fathom
 
-**Curation with memory, context, and taste** — pairing underappreciated primary research (`NBER`, `BIS`, `Fed`, `ECB`, `RBI`, `CEPR/VoxEU`, `Bruegel`, `ICRIER`, `RePEc`, `OpenAlex` OA journals) with 40 curated Substacks and `smallweb.blog`, compiled into **The Glossed Page** (`site/index.html`) and **The Ocean & Connections Atlas** (`site/atlas.html`).
+**AI-first exploration and curation across three temporal speeds** — ingesting high-signal general and beat news, primary research (peer-reviewed open-access journals, working papers, think-tank and government briefs), central banks, and independent writers into:
 
-> **Architecture & full handoff context:** Read [FOUNDATION.md](FOUNDATION.md) and [docs/editorial-constitution.md](docs/editorial-constitution.md).
+1. **What's new (*A minute* — `stream.json`):** 72-hour clustered pulse of fast developments across news wires, institutions, and converged analyst dispatches.
+2. **Worth the time (*Ten minutes* — `opening_lines` & `unheard`):** Unspoiled long reads introduced by the writer's own opening line, paired with overlooked peer-reviewed papers, working papers, and policy reports (`%PDF-`-verified).
+3. **All the way down (*Twenty minutes* — `soundings` & *Questions we follow*):** Multi-source synthesized stories with verbatim receipts, verified charts, and daily-checked falsifiable tests across multi-month ongoing questions.
+
+> **Architecture & governance context:** Read [FOUNDATION.md](FOUNDATION.md), [docs/source-rubric.md](docs/source-rubric.md), and [docs/editorial-constitution.md](docs/editorial-constitution.md).
 
 ## 1. Setup
 
@@ -24,47 +28,45 @@ FATHOM_INGEST_TOKEN=
 ```bash
 cd /home/bebhuvan/Documents/fathom
 
-# 1. Run full daily pipeline (incremental 304/proxy/OpenAlex/PDF/Unpaywall ingest -> verify -> enrich -> compose -> render site/)
+# 1. Manage & verify the declarative source registry (data/sources.json)
+.venv/bin/fathom sources validate
+.venv/bin/fathom sources audit
+.venv/bin/fathom sources probe --id bbc-world,nyu-law-review --pdf
+.venv/bin/fathom sources sync-db
+
+# 2. Run full daily pipeline (incremental ingest -> verify -> enrich -> compose -> render)
 .venv/bin/python -m fathom.cli.main run-daily
 
-# 2. Or run stages individually:
+# 3. Or run stages individually:
 .venv/bin/python -m fathom.cli.main ingest --max-pdfs 12
 .venv/bin/python -m fathom.cli.main enrich
-.venv/bin/python -m fathom.cli.main compose --max-packets 5 --max-papers 4 --max-indies 4
+.venv/bin/python -m fathom.cli.main compose --max-packets 5 --max-papers 12 --max-indies 8 --max-stream 26
+.venv/bin/python -m fathom.cli.main stream --max-entries 26
 .venv/bin/python -m fathom.cli.main verify --min-healthy 20
 
-# 3. Search across Ocean Threads, Glossed Leaves, and deep PDF pages (<15ms lexical or live semantic+reranked):
+# 4. Search across Ocean Threads, Glossed Leaves, and deep PDF pages:
 .venv/bin/python -m fathom.cli.main search "Mundell-Fleming rupee" --lexical-only
-.venv/bin/python -m fathom.cli.main search "semiconductor export controls" --tier 1
 
-# 4. Editor-in-Chief 10-minute triage (review READY + held NEEDS_EYE drafts & borderline thread crossings):
+# 5. Editor-in-Chief triage & local preview:
 .venv/bin/python -m fathom.cli.main triage --include-held
-
-# 5. Serve compiled Glossed Page + Ocean Atlas + live /api/search locally at http://127.0.0.1:8780
 .venv/bin/python -m fathom.cli.main serve --port 8780
 
 # 6. Run deterministic offline unit + contract test suite
-.venv/bin/pytest -v
+.venv/bin/pytest -v -m "unit or contract"
 ```
 
 ## 3. Repository Map
 
-- `fathom/ingest/` — Tolerant RSS/Atom/RDF fetcher with `ETag`/`304` caching (`rss.py`), V1 cohort + Bluesky/Mastodon link radar (`cohort.py`), 3-tier PDF + OpenAlex + Unpaywall + `super-vl` table waterfall (`pdf_waterfall.py`), email-drop ingestor (`email_drop.py`), and SSRF/redirect guard (`net_guard.py`).
-- `fathom/guards/` — `v2` paywall/cliff/satire classifier (`access_classifier.py`) and epistemic/creator-respect verifier (`epistemic_guard.py`).
-- `fathom/enrich/` — Pull-based Wikipedia + Wikisource origin context (`origins.py`), OpenAlex intellectual lineage (`literature.py`), OWID + World Bank Tufte SVGs (`indicators.py`), and quote-verified figure renderer (`figures.py`).
-- `fathom/desk/composer.py` — 4-pass Glossed-Leaf composer (`nemotron-3-ultra` Writer + `minimax-m3.1-flash` Hostile Cross-Family Critic), verbatim `Unheard` facsimiles, and zero-LLM `Opening Lines`.
-- `fathom/memory/` — Stateful Running Threads & Tripwire evaluator (`threads.py`) + Adversarial Cross-Family Connection Court (`connections.py`).
-- `fathom/search/engine.py` — 3-way hybrid Ocean + Stream search (`FTS5` + `document_chunks_fts` PDF page hits + packed `float32` vectors + `nemotron-3.5-rerank-8b`).
-- `fathom/site/` — Self-contained `v11` static compiler (`renderer.py`) and hardened local server (`server.py`).
+- `data/sources.json` — Declarative `schema_version=2` source registry across all three speeds, formats, and 8 domains.
+- `fathom/ingest/` — Registry loader/validator (`cohort.py`), tolerant RSS/Atom/WP-JSON/WB-OKR fetcher (`rss.py`), OpenAlex OA client (`openalex.py`), 3-tier PDF waterfall (`pdf_waterfall.py`), email-drop ingestor (`email_drop.py`), and SSRF guard (`net_guard.py`).
+- `fathom/guards/` — Paywall/cliff/satire classifier (`access_classifier.py`) and epistemic/creator-respect verifier (`epistemic_guard.py`).
+- `fathom/signals/` — Speed 1 wire compiler (`stream.py`) and Speed 2/3 packet/research/essay assembler (`packets.py`).
+- `fathom/enrich/` — Wikipedia + Wikisource origin context (`origins.py`), OpenAlex lineage (`literature.py`), OWID + World Bank SVGs (`indicators.py`), and quote-verified figures (`figures.py`).
+- `fathom/desk/composer.py` — 4-pass Glossed-Leaf composer, `Unheard` research briefs, and zero-LLM `Opening Lines`.
+- `fathom/memory/` — Stateful Running Threads & Tripwires (`threads.py`) + Adversarial Connection Court (`connections.py`).
+- `fathom/search/engine.py` — 3-way hybrid search (`FTS5` + PDF chunks + `float32` vectors + cross-encoder reranking).
 - `workers/email_ingest/` — DMARC/DKIM-verified Cloudflare Email Routing → R2 JSON Worker for WAF-gated think tanks.
 
 ## 4. Public site (`web/`)
 
-The public website is built separately from the pipeline's output in `data/site_cache/`: an Astro
-static site in [`web/`](web/README.md), with its design rules in [`web/DESIGN.md`](web/DESIGN.md) and
-the reasons behind it in [`DECISIONS.md`](DECISIONS.md). `site/` is the pipeline's older built-in
-renderer and is left as it is for now.
-
-```bash
-cd web && pnpm install --frozen-lockfile && pnpm verify
-```
+The public website is built separately from `data/site_cache/*.json` as an Astro static site in [`web/`](web/README.md), governed by [`web/DESIGN.md`](web/DESIGN.md) and [`DECISIONS.md`](DECISIONS.md).

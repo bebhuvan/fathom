@@ -1,48 +1,66 @@
-# Fathom — Architecture, Prose Pipeline & V1 Readiness (`v1.0-rc1`)
+# Fathom — Architecture, Three-Speed Taxonomy & Curation Constitution
 
-> **Read this first in any new session.** This document records Fathom's Stream + Ocean product architecture, live-verified V1 prose pipeline, anti-hallucination & creator-respect guarantees, source ingestion lanes, and adversarial audit hardening.
-
----
-
-## 1. The Thesis: "The Stream & The Ocean"
-
-News aggregators swim in the raging current of *now* with total amnesia: yesterday's headline vanishes, multi-month policy battles reset to zero every morning, primary working papers go unread, and deep essays are drowned out by hot takes.
-
-Fathom pairs **two speeds on one calm typographic canvas (`v11` — The Glossed Page)**:
-- **The Stream (`site/index.html`):** Today's high-friction developments synthesized into **Glossed Leaves** (center synthesis framed by the writers' own verbatim words in the margins, honest contextual contrasts, quote-verified SVG figures, and falsifiable **Tripwires**), alongside **Unheard** (verbatim primary research with minimal blog coverage) and **Opening Lines** (long essays introduced strictly in the authors' own opening sentences).
-- **The Ocean (`site/atlas.html`):** Compounding **Field Guides**, **Running Threads** (`OPENED` / silent `CORROBORATED` fold / `TWIST` / `MIND_CHANGED` recording `prior_view → revised_view`), stateful **Tripwire Re-Evaluation**, an **Adversarial Cross-Thread Connections Atlas**, and unified **Hybrid Ocean + Stream Search**.
+> **Read this first in any new session.** Fathom is an AI-first exploration and curation engine that ingests primary research, official institutions, think-tank and government briefs, independent writers, and high-signal news across **three temporal speeds** — without human bottlenecking, clickbait, or unread-document hallucinations.
 
 ---
 
-## 2. V1 Prose & Memory Pipeline Architecture
+## 1. Identity & The Three-Speed Taxonomy
 
-1. **Multi-Lane Sanctioned Ingestion (`fathom/ingest/`):**
-   - **Institutional & Open Science:** 19 Tier-1 feeds (`NBER`, `RBI`, `Fed FEDS Notes`, `NY Fed Liberty Street`, `ECB`, `CEPR/VoxEU`, `BIS`, `Bruegel`, `ICRIER`, `RePEc NEP-DEV/INT/CBA/MON/ENE`) + `Cloudflare Engineering & Radar` + 6 `OpenAlex` journal streams (*MIT International Security*, *IMF WP*, *JEP*, *Brookings Papers on Economic Activity*, *Energy Policy*, *eLife*).
-   - **Independent Craft:** Curated `smallweb.blog` analytical writers + all **40 zero-overlap Substacks** (`Chartbook`, `Apricitas`, `The Overshoot`, `Net Interest`, `The Diff`, `ChinaTalk`, `Pekingnology`, `SemiAnalysis`, `Works in Progress`, `Statecraft`, `Asimov Press`, `Asterisk`, `The Core`, `Capitalmind`, etc.) fetched politely via `ETag`/`If-Modified-Since` (`304 Not Modified`) and split-lane `SUBSTACK_PROXY_URL` batching.
-   - **Bluesky & Mastodon Link Radar (`data/radar_accounts.json`):** Native `.rss` / `/rss` feeds from primary researchers ingested strictly as `MICROBLOG_RADAR` — excluded from `items_fts` and prose synthesis, used purely to surface converged outbound PDFs/charts early.
-   - **WAF-Gated Think Tanks (`workers/email_ingest/worker.js` + `fathom/ingest/email_drop.py`):** DMARC/DKIM-authenticated Cloudflare Email Routing Worker turning newsletter alerts from `PIIE`, `AEI`, `Brookings`, `Carnegie India`, `CSIS`, and `MERICS` into clean `email-*` JSON drops without touching WAFs or CAPTCHAs.
-   - **3-Tier PDF Waterfall (`pdf_waterfall.py`):** `%PDF-` magic-header validation across Direct Institutional → OpenAlex OA → Unpaywall REST API (`v2`), extracted via local `pdftotext -layout` (`25ms`) → `baidu/paddleocr` for scanned pages → selective finalist `nemotron-3.5-super-vl-120b-a12b` Markdown table transcription.
-2. **Epistemic Provenance & Creator-Respect Guards (`fathom/guards/`):**
-   - Every item carries an enforced `EpistemicContract` (`OPEN_FULL_PDF`, `OPEN_FULL_TEXT`, `ABSTRACT_ONLY`, `PAYWALLED_PREVIEW`, `STUB_OR_NOISE`).
-   - Deterministic Substack paywall-cliff rules + `nemotron-3.5-bolt-e4b` + `ising-calibration-1.5-31b` (and optional `gemini-decision-1`) stamp accurate `paywall-lock` / `pdf-verified` / `abstract-only` icons.
-   - **Hard Creator-Respect Rules:** Tier-2/3 independent writers **cannot** solo a Sounding (`allow_solo_sounding=False`), quotes are capped at `<= 240 chars` and `<= 15%` of article length (`<= 160 chars` on paywalled previews), and `Opening Lines` uses zero AI summarization.
-3. **4-Pass Glossed-Leaf Desk (`fathom/desk/composer.py`):**
-   - **Pass 1 (Beat Analyst & Modality Quarantine):** `nemotron-3.5-super-vl` prunes unrelated Frankenstein sources, quarantines `SPECULATIVE_OR_RUMOR` items, selects an honest contrast lens from the 6-pair menu (`Headline/Context`, `Today/History`, `Surface/Depth`, `Gain/Cost`, `Promise/Practice`, `Claim/Catch`, single-sided `[label, null]`, or `null`), and extracts `0..2` concepts to unpack.
-   - **Pass 2 (Pull-Based Situating):** Queries Wikipedia REST + English Wikisource primary treaties/acts (`origins.py`, gated by `nemotron-3.5-rerank-8b` `logit >= -3.2`) and OpenAlex `referenced_works` (`literature.py`).
-   - **Pass 3 (Lead Writer):** `nemotron-3-ultra-550b-a55b` (guided by positive exemplars in `data/golden_exemplars.json`) drafts `claim`, `mechanism`, `contrast_pair`, `figures`, `tripwire` (`condition` + `watching`), and verbatim `receipts`.
-   - **Pass 4 (Epistemic/Figure Verifier + Hostile Cross-Family Critic):** `audit_draft_epistemics` checks `[1, 3]` multi-citations, blocks unread `ABSTRACT_ONLY` table/regression hallucinations, and verifies 100% substring fidelity; `verify_and_render_figure` drops any figure whose numbers are not literally in the margin quote; `minimaxai/minimax-m3.1-flash` audits factual precision, downgrades forced contrast pairs, and evaluates `tripwire` as a forward-looking falsifier. Only `READY` (`PASS` + 0 violations) Leaves ship to `latest_edition.json`; `NEEDS_EYE` drafts hold in `needs_eye_queue.json`.
-4. **Living Memory, Tripwires, Earned Connections & Hybrid Search:**
-   - **Tripwires (`threads.py`):** Re-checked against new thread evidence (`HOLDING` → `STRAINED` → `TRIPPED` + `SURPRISE_TRIGGERED` node).
-   - **Connection Court (`connections.py`):** Cross-family Proposer (`Nemotron`) vs. Hostile Skeptic (`MiniMax`) adjudicates candidate thread crossings; Atlas edge weight = count of independent verified crossings.
-   - **Hybrid Search (`search/engine.py`):** Injection-safe `FTS5` (with exact positional `bm25()` column weights across `items_fts`, `document_chunks_fts` PDF pages, `thread_nodes_fts`, and `published_leaves_fts`) + packed IEEE-754 `float32` vector cosine (`nemotron-3.5-embed-8b`) + RRF + `nemotron-3.5-rerank-8b`.
+News aggregators swim in the raging current of *now* with total amnesia: breaking items drown out deep analysis, primary working papers and peer-reviewed studies go unread, and multi-month policy or technological questions reset to zero every morning.
+
+Fathom organizes curated intelligence into **three explicit temporal speeds** (mirrored 1:1 in the Astro public site and `data/site_cache/*.json`), backed by **Living Memory** (*Questions we follow* and *Connections*):
+
+1. **Speed 1 — `fast` ("What's new · A minute" → `stream.json`):**
+   - **What belongs here:** In-the-moment developments from curated general and beat news websites (`NEWS_WIRE`), fast central-bank and institutional releases, and sharp analyst/indie dispatches within a **72-hour rolling window** (gracefully widening to 7 days only when fewer than 12 vetted items exist).
+   - **Mechanics:** Same-event / shared-URL clustering, primary-first link ordering (`■` Institution → `▲` Research → `◆` Analyst/News → `●`/`○` Indie), and 1-line zero-slop factual deltas (`cluster_id`-keyed).
+   - **Guardrail:** Unreviewed preprints (`arXiv`, `bioRxiv`, `medRxiv`) do **not** enter Speed 1 solo — they surface there only when converged by `>= 2` non-preprint or radar sources.
+2. **Speed 2 — `slow` ("Worth the time · Ten minutes"):**
+   - **2A — Long reads (`slow_read` → `opening_lines`):** Medium and long-form essays, magazine features, and practitioner deep dives (`char_len >= 3,200`, `arc` or `lindy` half-life), introduced strictly by the writer's own verbatim opening sentence (`<= 280 chars`) and accurate `read_minutes` computed from full document length (`char_len / 1200`), with zero AI summary replacement.
+   - **2B — Research nobody covered (`slow_research` → `unheard`):** Overlooked primary research across **peer-reviewed diamond/gold OA journals, institutional working papers, preprints, think-tank briefs, government/parliamentary briefs, central-bank research, and empirical reports**, ranked by empirical density and low blogosphere overlap (`max_blog_overlap`), with verified `%PDF-` extraction wherever available.
+3. **Speed 3 — `deep` ("All the way down · Twenty minutes" → `soundings` + `threads` + `network`):**
+   - **Glossed Leaves (`soundings`):** Multi-source synthesized stories where primary evidence, empirical reports, and independent thinkers collide — drafted by `Nemotron-3-Ultra` and audited by `MiniMax-M3.1-Flash` (cross-family hostile critic) with 100% substring-verified verbatim receipts, quote-verified SVG figures, null-default contextual contrasts, and a daily-checked falsifiable **Test** (*Tripwire*). Pure commodity news-wire items can join as `Headline / Context` evidence, never solo or anchor a Sounding.
+   - **Living Memory (`threads.json` & `network.json`):** Multi-month **Ongoing Questions** (`OPENED` / silent `CORROBORATED` fold / `TWIST` / `MIND_CHANGED` / `SURPRISE_TRIGGERED`) connected only across edges proven by the 2-family Adversarial Connection Court.
 
 ---
 
-## 3. Adversarial Audit Hardening Log (2026-11-28)
+## 2. Governed 8-Domain Taxonomy + Orthogonal Geography Lens
 
-All 18 findings from the independent hostile security, epistemic, and data-pipeline audit were resolved and locked down with regression tests:
-- **C1 (1996 OpenAlex Title Collision):** Disabled `expects_pdf` on `bis-speeches`, restricted title-fallback OA lookups to `WORKING_PAPER`/`ACADEMIC_JOURNAL`, stripped stopwords, required `>= 0.80` recall / `>= 0.65` Jaccard, and enforced `abs(pub_year_diff) <= 2`. Purged the contaminated 1996 Brookings chunks from `bis-speeches` in `data/fathom.db`.
-- **C2 (PDF Text Truncation on Re-Ingest):** `_upsert_item_and_chunks` now reconstructs `document_chunks` on subsequent re-ingests without synthetic `[ABSTRACT p.1]` tags, and repaired existing `OPEN_FULL_PDF` rows in `data/fathom.db`.
-- **C3 (`READY`-Only Promotion & Unconditional Triage):** `edition_builder.py` gates thread/tripwire/crossing mutations and `latest_edition.json` strictly to `READY` leaves (quarantining `NEEDS_EYE` in `needs_eye_queue.json`), and `triage.py` writes `edition["soundings"] = approved` unconditionally even when `[]`.
-- **C4 (Email DMARC Auth, UTF-8 MIME & SSRF Guard):** Added `fathom/ingest/net_guard.py` blocking private/loopback/link-local/metadata IPs across direct requests and HTTP redirects; enforced `dmarc=pass`/aligned `dkim=pass` + UTF-8 byte-array QP/base64 decoding in `workers/email_ingest/worker.js`; enforced `email-*` `source_id` namespacing in `email_drop.py`.
-- **H1–H6 & M1–M5:** Re-classified all custom-domain Substack `"Read more"` cliffs in `fathom.db` as `PAYWALLED_PREVIEW` (`paywall-lock`); blocked solo indie Soundings (`H2`); hardened `[1, 3]` citation parsing, non-`…` fallback quotes, and polish-failover `writer_spec` tracking (`H3`); hardened `figures.py` sign/Euro-comma/`NaN`/year checks (`H4`); fixed positional `bm25()` `UNINDEXED` weights and per-PDF chunk RRF deduplication (`H5`); added legacy `body_markdown` fallback + `DOMParser` SVG sanitization in `renderer.py` (`H6`, `M5`); made `packet_id`, `thread_nodes`, and `thread_crossings` content-deterministic (`M1`); fixed `indicators.py` TTL comparison (`M2`), thread centroid invalidation (`M3`), and read-only SQLite + shared rate-limiter hardening in `server.py` (`M4`).
+Subject domain and geography are strictly orthogonal: an RBI working paper is `EC` (`Economy`) + `region_lens="india"`, never forced to choose between "India" and "Economics".
+
+| Code | Slug | Name | Scope |
+|---|---|---|---|
+| `EC` | `macro-markets` | **Economy** | Central banks, inflation, sovereign debt, labor, trade balances, financial plumbing |
+| `GP` | `geopolitics-statecraft` | **Geopolitics** | Alliances, conflict, sanctions, export controls, maritime chokepoints, defense |
+| `AI` | `ai-computing` | **AI & Computing** | Frontier models, semiconductors, cybersecurity, software systems, formal math proofs |
+| `EN` | `energy-minerals` | **Energy & Minerals** | Power grids, critical minerals, solar/nuclear hardware, climate science, decarbonization |
+| `SC` | `science-biology` | **Science** | Life sciences, neuroscience, medicine, physics, chemistry, peer-reviewed clinical studies |
+| `HI` | `history-institutions` | **History & Institutions** | Economic/military history, law, courts, bureaucracy, procurement, state capacity |
+| `SO` | `society-demography` | **Society** | Demography, household surveys, longevity/retirement, fertility, migration, education, cities |
+| `VA` | `varia` | **Other** | Cross-disciplinary essays & open inquiry (automatic fallback when confidence `< 0.45`) |
+
+- **Orthogonal Geography (`region_lens`):** `"india"` | `"china-asia"` | `"us-eu"` | `"global"`, plus boolean `india_lens`.
+- **Zero-Bloat Emergence (`discover_emergent_varia_clusters`):** Models cannot invent ad-hoc tags during daily runs; `VA` items only propose a new canonical domain at `>= 8` items across `>= 3` sources (`cos >= 0.56`, `< 0.55` overlap, capped at 12 domains).
+
+---
+
+## 3. Declarative Source Architecture & arXiv/Preprint Policy
+
+- **Single Source of Truth (`data/sources.json`):** All curated RSS/Atom feeds, OpenAlex OA journals, WordPress REST JSON feeds, World Bank OKR DSpace 7 working papers, and Bluesky/Mastodon/HN/Techmeme link-radar feeds live in `data/sources.json` (`schema_version = 2`), synchronized non-destructively into `data/fathom.db` (`fathom sources sync-db`) and governed by [docs/source-rubric.md](docs/source-rubric.md).
+- **arXiv & Preprints Policy (`format_kind = "preprint"`):** Unreviewed preprints (`arXiv`, `bioRxiv`, `medRxiv`) are retained for early frontier discovery but **strictly gated**:
+  - Excluded from Speed 1 (`stream.json`) unless converged by `>= 2` non-preprint/radar sources.
+  - Excluded from solo `solo_primary_silence` Soundings in Speed 3.
+  - In Speed 2B (`unheard`), preprints require verified `OPEN_FULL_PDF`, `information_gain >= 1.85`, are capped at `<= 2` per edition, and are explicitly labeled `Preprint (unreviewed)` — ensuring peer-reviewed OA journals, institutional working papers, think-tank briefs, and government reports lead Speed 2B.
+
+---
+
+## 4. Epistemic Provenance, PDF Waterfall & Creator-Respect Invariants
+
+1. **Sanctioned Multi-Lane Ingest (`fathom/ingest/`):**
+   - Direct/proxied RSS/Atom (`ETag`/`304`), WordPress REST JSON (`wp_json`), World Bank OKR DSpace 7 JSON (`worldbank_okr_json`), OpenAlex OA (`openalex` with 365-day rolling window and Crossref fallback), and DMARC/DKIM-authenticated Cloudflare Email Routing (`email_drop`) for WAF-gated think tanks (`PIIE`, `AEI`, `Brookings`, `CSIS`). Never bypasses WAFs, CAPTCHAs, or paywalls.
+   - **3-Tier PDF Waterfall (`pdf_waterfall.py`):** `%PDF-` magic-header validation across Direct Institutional / DSpace 7 bitstreams → OpenAlex OA → Unpaywall REST API (`v2`), parsed via `pdftotext -layout` → `baidu/paddleocr` → finalist `nemotron-3.5-super-vl-120b-a12b` Markdown tables.
+2. **Enforced `EpistemicContract` (`fathom/models.py`, `fathom/guards/`):**
+   - Every item carries `OPEN_FULL_PDF`, `OPEN_FULL_TEXT`, `ABSTRACT_ONLY`, `PAYWALLED_PREVIEW`, or `STUB_OR_NOISE`.
+   - `audit_draft_epistemics` blocks unread-abstract `Table X`/`Appendix` hallucinations (`abstract_overreach`), enforces 100% substring fidelity on quotes, and `web/src/data/collection.ts` quarantines any held-back (`NEEDS_EYE`) material at build time.
+   - **Creator Respect:** Tier-2/3 writers never solo a Sounding; quotes are capped at `<= 240 chars` and `<= 15%` of body (`<= 160 chars` on paywalled previews); *Long reads* use zero AI summarization.
+3. **Canonical Editor-in-Chief Gate (`fathom/desk/editor_persona.py`):**
+   - `MiniMax-M3.1-Flash` (`cross_family_critic`) embodies one shared editorial charter (`FATHOM_EDITORIAL_CHARTER`) across Stage-1 scoring, pre-composition slate selection for all three speeds (`stream`, `opening_lines`, `unheard`, `soundings_packets`), and post-composition homepage lead ordering, cutting PR churn, redundant wire rewrites, and incremental noise before `Nemotron-3-Ultra` drafts.

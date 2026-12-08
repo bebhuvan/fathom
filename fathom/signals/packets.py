@@ -380,10 +380,16 @@ def load_factual_pool(
                i.published_at, i.published_ts, i.clean_text, i.char_len, i.numeric_density,
                i.outbound_links_json, i.content_hash, i.access_state, i.evidence_depth,
                i.has_paywall, i.paywall_prob, i.ui_icon, i.pdf_url, i.pdf_page_count, i.pdf_status,
-               s.name AS source_name, s.tier, s.pedigree, s.region, s.beat
+               s.name AS source_name, s.tier, s.pedigree, s.region, s.beat,
+               COALESCE(s.primary_speed, 'slow_read') AS primary_speed,
+               COALESCE(s.eligible_speeds_json, '["fast","slow_read","deep"]') AS eligible_speeds_json,
+               COALESCE(s.format_kind, 'analyst_dispatch') AS format_kind,
+               COALESCE(s.status, 'active') AS source_status
         FROM items i
         JOIN sources s ON i.source_id = s.id
-        WHERE i.noise_filtered = 0 AND i.is_satire = 0 AND s.pedigree != 'MICROBLOG_RADAR'
+        WHERE i.noise_filtered = 0 AND i.is_satire = 0
+          AND s.pedigree != 'MICROBLOG_RADAR'
+          AND COALESCE(s.status, 'active') NOT IN ('dormant', 'retired')
         ORDER BY i.published_ts DESC, i.char_len DESC
         """
     ).fetchall()
@@ -392,6 +398,12 @@ def load_factual_pool(
     for r in rows:
         pub_ts = int(r["published_ts"] or 0)
         is_recent = (pub_ts > 0) and ((now - pub_ts) <= max_age_sec)
+        try:
+            elig_speeds = json.loads(r["eligible_speeds_json"] or '["fast","slow_read","deep"]')
+            if not isinstance(elig_speeds, list):
+                elig_speeds = ["fast", "slow_read", "deep"]
+        except Exception:
+            elig_speeds = ["fast", "slow_read", "deep"]
         all_factual.append(
             {
                 "id": str(r["id"]),
@@ -401,6 +413,10 @@ def load_factual_pool(
                 "pedigree": str(r["pedigree"]),
                 "region": str(r["region"]),
                 "beat": str(r["beat"]),
+                "primary_speed": str(r["primary_speed"]),
+                "eligible_speeds": [str(sp) for sp in elig_speeds],
+                "format_kind": str(r["format_kind"]),
+                "source_status": str(r["source_status"]),
                 "title": str(r["title"]),
                 "url": str(r["url"]),
                 "canonical_url": str(r["canonical_url"]),
@@ -498,7 +514,6 @@ def load_factual_pool(
             key=lambda x: (
                 float(x.get("information_gain", 1.4)) * 1.2
                 + (0.55 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0)
-                + (0.18 if x["region"] == "india" else 0.0)
             ),
             reverse=True,
         )
@@ -560,6 +575,10 @@ def _format_packet_member(conn: sqlite3.Connection, idx: int, m: dict) -> dict:
         "ui_icon": m["ui_icon"],
         "pdf_url": m.get("pdf_url", ""),
         "pdf_page_count": m.get("pdf_page_count", 0),
+        "char_len": int(m.get("char_len") or len(m.get("clean_text") or "")),
+        "format_kind": str(m.get("format_kind") or ""),
+        "primary_speed": str(m.get("primary_speed") or ""),
+        "eligible_speeds": list(m.get("eligible_speeds") or []),
         "clean_text": m["clean_text"][:5500],
         "chunks": [
             {
@@ -592,7 +611,7 @@ def _upgrade_shortlisted_pdfs(
     abstract_cands = [
         it
         for it in recent_pool
-        if it["tier"] == 1
+        if (it["tier"] == 1 or "slow_research" in (it.get("eligible_speeds") or []))
         and it["access_state"] == AccessState.ABSTRACT_ONLY.value
         and not str(it.get("pdf_status") or "").startswith(("waf_or_auth_", "pdf_too_sparse"))
     ]
@@ -600,7 +619,6 @@ def _upgrade_shortlisted_pdfs(
         key=lambda x: (
             float(x.get("information_gain", 1.4))
             + min(x["numeric_density"], 10.0) * 0.12
-            + (0.35 if x["region"] == "india" else 0.0)
         ),
         reverse=True,
     )
@@ -681,10 +699,14 @@ def assemble_edition_candidates(
                         shared_link_pairs.add((ids[idx_a], ids[idx_b]))
                         shared_link_pairs.add((ids[idx_b], ids[idx_a]))
 
-    # 1. Pairwise semantic + shared-citation + cross-tier resonance candidates (anchor must be FULL_DOCUMENT depth!)
+    # 1. Pairwise semantic + shared-citation + cross-tier resonance candidates (anchor must be FULL_DOCUMENT depth & deep-eligible!)
     anchor_candidates = []
     for i, a in enumerate(embedded_items):
         if a["access_state"] not in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value):
+            continue
+        if "deep" not in (a.get("eligible_speeds") or ["deep"]):
+            continue
+        if a.get("pedigree") == "NEWS_WIRE" and a.get("format_kind") == "news_wire":
             continue
         if float(a.get("information_gain", 1.5)) < 1.30:
             continue
@@ -711,8 +733,6 @@ def assemble_edition_candidates(
                 bonus += 0.065
             elif a["tier"] != b["tier"]:
                 bonus += 0.035
-            if a["region"] != b["region"]:
-                bonus += 0.025
             if a["access_state"] == AccessState.OPEN_FULL_PDF.value:
                 bonus += 0.03
             res_val = _resonance_score(a, b, raw_cos)
@@ -722,11 +742,10 @@ def assemble_edition_candidates(
         if sims and (sims[0][2] >= 0.38 or sims[0][3]):
             top_score, top_match, _, top_shared = sims[0]
             cross_b = 0.075 if (a["tier"] != top_match["tier"] and 1 in (a["tier"], top_match["tier"])) else 0.0
-            india_b = 0.05 if ("india" in (a["region"], top_match["region"])) else 0.0
             conv_b = 0.08 if top_shared else 0.0
             radar_b = 0.055 if (a["id"] in radar_backed_ids or top_match["id"] in radar_backed_ids) else 0.0
             ig_b = min(0.18, max(0.0, float(a.get("information_gain", 1.4)) - 1.3) * 0.14)
-            anchor_candidates.append((top_score + cross_b + india_b + conv_b + radar_b + ig_b, a, sims[:8]))
+            anchor_candidates.append((top_score + cross_b + conv_b + radar_b + ig_b, a, sims[:8]))
 
     anchor_candidates.sort(key=lambda x: x[0], reverse=True)
 
@@ -823,7 +842,7 @@ def assemble_edition_candidates(
             }
         )
 
-    # 2. Disproportionate Silence ("Unheard" / "Paper to Pulse")
+    # 2. Speed 2B: Worth the time — Research nobody covered (`Unheard` / journals, working papers, preprints, think-tank & gov briefs)
     procedural_notice_re = re.compile(
         r"\b(?:certificates?\s+of\s+authorisation|automated\s+teller\s+machines?|corrigendum|"
         r"tender\s+notice|auction\s+result|underwriting\s+auctions?|press\s+release:\s*auction|"
@@ -832,10 +851,20 @@ def assemble_edition_candidates(
         r"master\s+direction\s*[–—-]\s*amendment|list\s+of\s+holidays|caution\s+advice|recruitment\s+for)\b",
         re.I,
     )
-    tier1_unused = [
+    def _is_preprint_item(it: dict) -> bool:
+        return it.get("format_kind") == "preprint" or str(it.get("source_id") or "").startswith(("arxiv-", "biorxiv-", "medrxiv-"))
+
+    def _is_research_eligible(it: dict) -> bool:
+        if "slow_research" in (it.get("eligible_speeds") or []):
+            return True
+        return it["tier"] == 1 and it.get("pedigree") in (
+            "WORKING_PAPER", "ACADEMIC_JOURNAL", "CENTRAL_BANK", "THINK_TANK", "PUBLIC_INSTITUTION"
+        )
+
+    research_unused = [
         it
         for it in embedded_items
-        if it["tier"] == 1
+        if _is_research_eligible(it)
         and it["id"] not in used_ids
         and it["id"] not in prior_item_ids
         and it["access_state"] in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value)
@@ -843,48 +872,63 @@ def assemble_edition_candidates(
         and not procedural_notice_re.search(it["title"] or "")
     ]
     silence_ranked = []
-    for p in tier1_unused:
+    for p in research_unused:
         if prior_leaf_vecs and max(cosine_similarity(vecs[p["id"]], pv) for pv in prior_leaf_vecs) >= 0.82:
+            continue
+        is_prep = _is_preprint_item(p)
+        # arXiv / bioRxiv / medRxiv gate: unreviewed preprints must have full PDF & high information_gain
+        if is_prep and (p["access_state"] != AccessState.OPEN_FULL_PDF.value or float(p.get("information_gain", 1.5)) < 1.85):
             continue
         blog_sims = [cosine_similarity(vecs[p["id"]], vecs[b["id"]]) for b in embedded_items if b["tier"] in (2, 3)]
         max_bs = max(blog_sims) if blog_sims else 0.0
         pdf_bonus = 1.15 if p["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0
+        # Modest preference for peer-reviewed journals / briefs over unreviewed preprints
+        review_bonus = 0.28 if p.get("format_kind") in ("peer_reviewed_journal", "think_tank_brief", "gov_policy_brief") else 0.0
         s_score = (
             min(p["numeric_density"], 12.0) * 0.22
             + float(p.get("information_gain", 1.5)) * 0.45
             + (1.0 - max_bs) * 2.0
             + min(p["char_len"], 5000) / 2200.0
             + pdf_bonus
-            + (0.35 if p["region"] == "india" else 0.0)
+            + review_bonus
         )
         silence_ranked.append((s_score, max_bs, p))
     silence_ranked.sort(key=lambda x: x[0], reverse=True)
 
     if len(packets) < max_packets and silence_ranked:
-        top_s_score, _, solo_p = silence_ranked[0]
-        solo_hash = hashlib.sha256(solo_p["id"].encode("utf-8")).hexdigest()[:10]
-        solo_pkt_id = f"pkt-{solo_hash}"
-        if (
-            solo_pkt_id not in prior_pkt_ids
-            and (solo_p["access_state"] == AccessState.OPEN_FULL_PDF.value or top_s_score >= 3.6)
-        ):
-            solo_src = [_format_packet_member(conn, 1, solo_p)]
-            if validate_packet_eligibility(solo_src)[0]:
-                used_ids.add(solo_p["id"])
-                packets.append(
-                    {
-                        "packet_id": solo_pkt_id,
-                        "kind": "solo_primary_silence",
-                        "anchor_title": solo_p["title"],
-                        "beat": solo_p["beat"],
-                        "india_linked": solo_p["region"] == "india",
-                        "cross_tier": False,
-                        "top_rerank_logit": 0.0,
-                        "centroid": vecs[solo_p["id"]],
-                        "sources": solo_src,
-                    }
-                )
-                silence_ranked = silence_ranked[1:]
+        solo_cand = next(
+            (
+                (sc, mb, sp)
+                for sc, mb, sp in silence_ranked
+                if "deep" in (sp.get("eligible_speeds") or ["deep"]) and not _is_preprint_item(sp)
+            ),
+            None,
+        )
+        if solo_cand is not None:
+            top_s_score, _, solo_p = solo_cand
+            solo_hash = hashlib.sha256(solo_p["id"].encode("utf-8")).hexdigest()[:10]
+            solo_pkt_id = f"pkt-{solo_hash}"
+            if (
+                solo_pkt_id not in prior_pkt_ids
+                and (solo_p["access_state"] == AccessState.OPEN_FULL_PDF.value or top_s_score >= 3.6)
+            ):
+                solo_src = [_format_packet_member(conn, 1, solo_p)]
+                if validate_packet_eligibility(solo_src)[0]:
+                    used_ids.add(solo_p["id"])
+                    packets.append(
+                        {
+                            "packet_id": solo_pkt_id,
+                            "kind": "solo_primary_silence",
+                            "anchor_title": solo_p["title"],
+                            "beat": solo_p["beat"],
+                            "india_linked": solo_p["region"] == "india",
+                            "cross_tier": False,
+                            "top_rerank_logit": 0.0,
+                            "centroid": vecs[solo_p["id"]],
+                            "sources": solo_src,
+                        }
+                    )
+                    silence_ranked = [t for t in silence_ranked if t[2]["id"] != solo_p["id"]]
 
     paper_to_pulse = []
     per_src_p: dict[str, int] = defaultdict(int)
@@ -899,16 +943,21 @@ def assemble_edition_candidates(
         "oa-pnas",
         "sci-advances",
         "nature-comms",
+        "oa-bmj",
     }
     bio_count = 0
+    preprint_count = 0
     for s_score, max_bs, p in silence_ranked:
-        if len(paper_to_pulse) >= 16:
+        if len(paper_to_pulse) >= 24:
             break
         if s_score < 2.6:
             continue
         sid = p["source_id"]
         fam = _source_family_key(sid)
         if p["id"] in used_ids or p["id"] in prior_item_ids:
+            continue
+        is_prep = _is_preprint_item(p)
+        if is_prep and preprint_count >= 2:
             continue
         is_bio = sid in bio_sources
         if is_bio and (bio_count >= 2 or per_src_p[sid] >= 1):
@@ -919,6 +968,8 @@ def assemble_edition_candidates(
         per_fam_p[fam] += 1
         if is_bio:
             bio_count += 1
+        if is_prep:
+            preprint_count += 1
         used_ids.add(p["id"])
         paper_to_pulse.append(
             {
@@ -928,13 +979,15 @@ def assemble_edition_candidates(
             }
         )
 
-    # 3. Opening Lines (Genuine Long-Form Essays — <= 30d open essays, zero digests/podcasts/crossposts/news stubs)
+    # 3. Speed 2A: Opening Lines (Genuine Long-Form Essays & Magazine Features — <= 30d open essays)
     now_cutoff_sec = 30 * 86400
     ref_now = now_ts or int(time.time())
     indie_raw = [
         it
         for it in all_factual
-        if it["tier"] in (2, 3)
+        if "slow_read" in (it.get("eligible_speeds") or ["slow_read"])
+        and it.get("pedigree") != "NEWS_WIRE"
+        and not _is_preprint_item(it)
         and it["id"] not in used_ids
         and it["id"] not in prior_item_ids
         and it["access_state"] == AccessState.OPEN_FULL_TEXT.value
@@ -975,7 +1028,6 @@ def assemble_edition_candidates(
             + (0.45 if x["pedigree"] in ("INDIE_ESSAY", "INDIE_BLOG") else 0.0)
             + min(x["char_len"], 16000) / 8000.0
             + min(x["numeric_density"], 10.0) * 0.12
-            + (0.65 if x["region"] == "india" or indie_scores[x["id"]].region_lens == "india" else 0.0)
         ),
         reverse=True,
     )
@@ -983,12 +1035,12 @@ def assemble_edition_candidates(
     seen_i_src: set[str] = set()
     domain_i_counts: dict[str, int] = defaultdict(int)
     for it in indie_pool:
-        if len(indie_long_reads) >= 8:
+        if len(indie_long_reads) >= 16:
             break
         if it["source_id"] in seen_i_src:
             continue
         dom = indie_scores[it["id"]].primary_class
-        if domain_i_counts[dom] >= 3:
+        if domain_i_counts[dom] >= 4:
             continue
         seen_i_src.add(it["source_id"])
         domain_i_counts[dom] += 1

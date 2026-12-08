@@ -12,6 +12,56 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 
+class SourceStatus(StrEnum):
+    """Operational lifecycle status of a curated source in `data/sources.json`."""
+
+    ACTIVE = "active"
+    DEGRADED = "degraded"
+    DORMANT = "dormant"
+    RETIRED = "retired"
+
+
+class SourceSpeed(StrEnum):
+    """Three-speed temporal taxonomy aligned to the public site + link radar."""
+
+    FAST = "fast"                    # Speed 1: What's new · A minute (`stream.json`)
+    SLOW_READ = "slow_read"          # Speed 2A: Worth the time · Long reads (`opening_lines`)
+    SLOW_RESEARCH = "slow_research"  # Speed 2B: Worth the time · Research nobody covered (`unheard`)
+    DEEP = "deep"                    # Speed 3: All the way down · Twenty minutes (`soundings`)
+    RADAR = "radar"                  # Outbound-link convergence radar only (never prose)
+
+
+class SourceFormatKind(StrEnum):
+    """Granular editorial format of a source's primary output."""
+
+    NEWS_WIRE = "news_wire"
+    BEAT_NEWS = "beat_news"
+    INSTITUTIONAL_NOTICE = "institutional_notice"
+    ANALYST_DISPATCH = "analyst_dispatch"
+    OP_ED_WIRE = "op_ed_wire"
+    LONG_ESSAY = "long_essay"
+    MAGAZINE_FEATURE = "magazine_feature"
+    PEER_REVIEWED_JOURNAL = "peer_reviewed_journal"
+    WORKING_PAPER = "working_paper"
+    PREPRINT = "preprint"
+    THINK_TANK_BRIEF = "think_tank_brief"
+    GOV_POLICY_BRIEF = "gov_policy_brief"
+    CENTRAL_BANK_RESEARCH = "central_bank_research"
+    EMPIRICAL_REPORT = "empirical_report"
+    RADAR = "radar"
+
+
+class IngestKind(StrEnum):
+    """Transport adapter used to ingest a source."""
+
+    RSS = "rss"
+    OPENALEX = "openalex"
+    WORLDBANK_WDS = "worldbank_wds"
+    WORLDBANK_OKR_JSON = "worldbank_okr_json"
+    WP_JSON = "wp_json"
+    EMAIL_DROP = "email_drop"
+
+
 class AccessState(StrEnum):
     """User-facing and compiler-enforced access/paywall status of a source item."""
 

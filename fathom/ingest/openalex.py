@@ -133,9 +133,12 @@ def _default_json_get(url: str, timeout: int = 15) -> dict:
 
 def _fetch_crossref_issn_fallback(issn: str, per_page: int = 8) -> list[OpenAlexWork]:
     """Sanctioned Crossref REST API fallback when OpenAlex's unauthenticated daily IP budget returns HTTP 429."""
+    from datetime import datetime, timedelta, timezone
+
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=540)).strftime("%Y-%m-%d")
     url = (
         f"{CROSSREF_BASE}/journals/{urllib.parse.quote(issn)}/works?"
-        f"{urllib.parse.urlencode({'sort': 'published', 'order': 'desc', 'rows': str(per_page), 'mailto': POLITE_MAILTO})}"
+        f"{urllib.parse.urlencode({'filter': f'from-pub-date:{cutoff},type:journal-article', 'sort': 'published', 'order': 'desc', 'rows': str(per_page), 'mailto': POLITE_MAILTO})}"
     )
     req = urllib.request.Request(url, headers={"User-Agent": POLITE_UA, "Accept": "application/json"})
     with safe_urlopen(req, timeout=15) as resp:
@@ -146,7 +149,13 @@ def _fetch_crossref_issn_fallback(issn: str, per_page: int = 8) -> list[OpenAlex
         titles = item.get("title") or []
         title = str(titles[0] if titles else "").strip()
         doi = str(item.get("DOI") or "").strip().lower()
-        if not title or not doi or title.lower() in ("front matter", "back matter", "issue information"):
+        t_low = title.lower()
+        if (
+            not title
+            or not doi
+            or t_low in ("front matter", "back matter", "issue information", "table of contents", "editorial board")
+            or t_low.startswith(("front matter", "back matter", "issue information", "editorial board"))
+        ):
             continue
         raw_abs = str(item.get("abstract") or "")
         clean_abs = re.sub(r"<[^>]+>", " ", raw_abs)
@@ -203,10 +212,16 @@ class OpenAlexClient:
     def __init__(self, json_get: JsonGetFn = _default_json_get) -> None:
         self.json_get = json_get
 
-    def fetch_feed_works(self, filter_expr: str, per_page: int = 10) -> list[OpenAlexWork]:
+    def fetch_feed_works(self, filter_expr: str, per_page: int = 10, max_age_days: int = 365) -> list[OpenAlexWork]:
+        eff_filter = filter_expr
+        if max_age_days > 0 and "publication_date" not in eff_filter and self.json_get is _default_json_get:
+            from datetime import datetime, timedelta, timezone
+
+            cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).strftime("%Y-%m-%d")
+            eff_filter = f"{eff_filter},from_publication_date:{cutoff}"
         params = urllib.parse.urlencode(
             {
-                "filter": filter_expr,
+                "filter": eff_filter,
                 "sort": "publication_date:desc",
                 "per-page": str(per_page),
             }

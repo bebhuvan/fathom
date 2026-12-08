@@ -452,6 +452,16 @@ def classify_items_access(
                     state = AccessState(raw_state) if raw_state in AccessState.__members__ else AccessState.OPEN_FULL_TEXT
                     pw_prob = max(0.0, min(1.0, float(v_obj.get("paywall_prob", 0.85 if state == AccessState.PAYWALLED_PREVIEW else 0.05))))
                     sat_prob = max(0.0, min(1.0, float(v_obj.get("satire_prob", 0.85 if v_obj.get("is_satire_or_fiction") else 0.02))))
+                    # Open publications with substantial rescued prose (>=1800 chars) and no cliff should not be
+                    # false-flagged as paywalled/stubs due to reader-donation banners ("Support our Journalism").
+                    src_item = by_id[vid]
+                    if (
+                        src_item.get("known_paywall_mode") == "always_open"
+                        and len(src_item.get("clean_text") or "") >= 1800
+                        and state in (AccessState.PAYWALLED_PREVIEW, AccessState.STUB_OR_NOISE)
+                    ):
+                        state = AccessState.OPEN_FULL_TEXT
+                        pw_prob = min(pw_prob, 0.05)
                     has_pw = (state != AccessState.STUB_OR_NOISE) and (
                         state == AccessState.PAYWALLED_PREVIEW or pw_prob >= 0.60
                     )

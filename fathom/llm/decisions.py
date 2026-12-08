@@ -23,6 +23,7 @@ from fathom.catalogue import (
     VARIA_CONFIDENCE_FLOOR,
     classify_domain_and_lenses,
 )
+from fathom.desk.editor_persona import build_batch_judge_system_prompt
 from fathom.llm.router import NIMRouter, parse_json_object
 from fathom.models import AccessState
 
@@ -202,19 +203,7 @@ def _heuristic_score_item(item: dict) -> ItemDecisionScore:
     )
 
 
-MINIMAX_BATCH_JUDGE_SYSTEM = (
-    "You are the Editorial Curation Judge for Fathom, an eclectic intellectual magazine. "
-    "Evaluate each item in the input array and return ONLY valid JSON: "
-    "{\"scores\": {\"<id>\": {\"information_gain\": 0.0-3.0, \"primary_class\": \"EC|GP|AI|EN|SC|HI|SO|VA\", "
-    "\"domain_confidence\": 0.0-1.0, \"half_life\": \"pulse|arc|lindy\", \"is_promo_prob\": 0.0-1.0, \"india_prob\": 0.0-1.0}}}.\n"
-    "Calibration rubric for information_gain (generalist intellectual payoff, NOT narrow trade-group formalities):\n"
-    "  - 0.2 to 1.0: Ceremonial/trade-association speech, routine central-bank auction/circular, PR, link roundup, or narrow insider notice.\n"
-    "  - 1.1 to 1.7: Competent domain update, standard commentary, or single-company news recap.\n"
-    "  - 1.8 to 2.4: Sharp non-obvious causal mechanism, counter-intuitive empirical finding, or deep cross-disciplinary essay.\n"
-    "  - 2.5 to 3.0: Landmark primary paper/dataset, formal proof, or paradigm-challenging synthesis.\n"
-    "Domains: EC (Macro/Markets), GP (Geopolitics/Statecraft), AI (AI/Computing), EN (Energy/Climate/Minerals), "
-    "SC (Science/Bio), HI (History/Law/Institutions), SO (Society/Demography), VA (Varia/Culture/Philosophy)."
-)
+MINIMAX_BATCH_JUDGE_SYSTEM = build_batch_judge_system_prompt()
 
 
 class DecisionJudge:

@@ -72,6 +72,7 @@ def normalize_proxy_endpoint(raw_url: str | None, fallback: str = DEFAULT_PROXY_
 class FathomConfig:
     root_dir: Path = ROOT_DIR
     db_path: Path = ROOT_DIR / "data" / "fathom.db"
+    sources_registry_path: Path = ROOT_DIR / "data" / "sources.json"
     pdf_cache_dir: Path = ROOT_DIR / "data" / "pdfs"
     site_cache_dir: Path = ROOT_DIR / "data" / "site_cache"
     smallweb_blogs_path: Path = DEFAULT_SMALLWEB_BLOGS
@@ -90,6 +91,7 @@ class FathomConfig:
     feed_timeout_sec: int = 25
     max_items_per_feed: int = 15
     max_future_days: int = 2
+    stream_window_hours: int = 72
     soundings_max_age_days: int = 14
 
     # PDF & OCR Waterfall Limits
@@ -127,6 +129,7 @@ class FathomConfig:
         return cls(
             root_dir=ROOT_DIR,
             db_path=db_path,
+            sources_registry_path=ROOT_DIR / "data" / "sources.json",
             pdf_cache_dir=ROOT_DIR / "data" / "pdfs",
             site_cache_dir=ROOT_DIR / "data" / "site_cache",
             nvidia_api_key=nvidia_key,
@@ -139,6 +142,7 @@ class FathomConfig:
             feed_timeout_sec=_parse_int(src.get("FEED_TIMEOUT_SEC"), 25, min_val=5),
             max_items_per_feed=_parse_int(src.get("MAX_ITEMS_PER_FEED"), 15, min_val=1),
             max_future_days=_parse_int(src.get("MAX_FUTURE_DAYS"), 2, min_val=0),
+            stream_window_hours=_parse_int(src.get("STREAM_WINDOW_HOURS"), 72, min_val=12),
             soundings_max_age_days=_parse_int(src.get("SOUNDINGS_MAX_AGE_DAYS"), 14, min_val=1),
             nim_rpm_ceiling=_parse_float(src.get("NIM_RPM_CEILING"), 28.0, min_val=1.0),
             nim_max_retries=_parse_int(src.get("NIM_MAX_RETRIES"), 3, min_val=0),

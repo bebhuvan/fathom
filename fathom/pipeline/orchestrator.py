@@ -14,7 +14,12 @@ import uuid
 
 from fathom.config import FathomConfig
 from fathom.guards.access_classifier import classify_items_access, contract_for_item
-from fathom.ingest.cohort import OPENALEX_SOURCES, build_rss_cohort
+from fathom.ingest.cohort import (
+    OPENALEX_SOURCES,
+    build_rss_cohort,
+    load_openalex_sources,
+    sync_sources_to_db,
+)
 from fathom.ingest.dates import resolve_item_date
 from fathom.ingest.email_drop import load_email_drop_entries
 from fathom.ingest.openalex import OpenAlexClient
@@ -283,6 +288,7 @@ def run_incremental_ingest(
     conn.commit()
 
     seed_field_guides(conn, config)
+    sync_sources_to_db(conn, config)
     oa_client = OpenAlexClient()
     rss_cohort = build_rss_cohort(config, include_radar=include_radar)
     if source_filter:
@@ -317,9 +323,11 @@ def run_incremental_ingest(
             """
             INSERT INTO sources(
                 id, name, tier, pedigree, region, beat, feed_url, site_url,
-                requires_proxy, expects_pdf, known_paywall_mode, etag, last_modified,
+                requires_proxy, expects_pdf, known_paywall_mode,
+                ingest_kind, primary_speed, eligible_speeds_json, format_kind,
+                status, status_reason, verified_at, etag, last_modified,
                 last_status, item_count, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET
                 name=excluded.name,
                 tier=excluded.tier,
@@ -328,6 +336,13 @@ def run_incremental_ingest(
                 requires_proxy=excluded.requires_proxy,
                 expects_pdf=excluded.expects_pdf,
                 known_paywall_mode=excluded.known_paywall_mode,
+                ingest_kind=excluded.ingest_kind,
+                primary_speed=excluded.primary_speed,
+                eligible_speeds_json=excluded.eligible_speeds_json,
+                format_kind=excluded.format_kind,
+                status=excluded.status,
+                status_reason=excluded.status_reason,
+                verified_at=excluded.verified_at,
                 etag=excluded.etag,
                 last_modified=excluded.last_modified,
                 last_status=excluded.last_status,
@@ -346,6 +361,13 @@ def run_incremental_ingest(
                 int(bool(src.get("requires_proxy"))),
                 int(bool(src.get("expects_pdf"))),
                 src.get("known_paywall_mode", "auto"),
+                src.get("ingest_kind", "rss"),
+                src.get("primary_speed", "slow_read"),
+                json.dumps(src.get("eligible_speeds") or ["fast", "slow_read", "deep"]),
+                src.get("format_kind", "analyst_dispatch"),
+                src.get("status", "active"),
+                src.get("status_reason", ""),
+                src.get("verified_at", ""),
                 out.etag,
                 out.last_modified,
                 out.status_label,
@@ -407,7 +429,8 @@ def run_incremental_ingest(
         conn.commit()
 
     # 2. OpenAlex Academic Journals & Working Papers
-    oa_sources = [s for s in OPENALEX_SOURCES if not source_filter or s["id"] in source_filter] if include_openalex else []
+    oa_pool = load_openalex_sources(config) if config.sources_registry_path != FathomConfig().sources_registry_path else (load_openalex_sources(config) or OPENALEX_SOURCES)
+    oa_sources = [s for s in oa_pool if not source_filter or s["id"] in source_filter] if include_openalex else []
     for oa_src in oa_sources:
         t0 = time.perf_counter()
         try:
@@ -417,9 +440,17 @@ def run_incremental_ingest(
                 """
                 INSERT INTO sources(
                     id, name, tier, pedigree, region, beat, feed_url, site_url,
-                    requires_proxy, expects_pdf, known_paywall_mode, last_status, item_count, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)
+                    requires_proxy, expects_pdf, known_paywall_mode,
+                    ingest_kind, primary_speed, eligible_speeds_json, format_kind,
+                    status, status_reason, verified_at, last_status, item_count, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, 'openalex', ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET
+                    ingest_kind='openalex',
+                    primary_speed=excluded.primary_speed,
+                    eligible_speeds_json=excluded.eligible_speeds_json,
+                    format_kind=excluded.format_kind,
+                    status=excluded.status,
+                    verified_at=excluded.verified_at,
                     last_status=excluded.last_status,
                     item_count=excluded.item_count,
                     updated_at=excluded.updated_at
@@ -432,9 +463,15 @@ def run_incremental_ingest(
                     oa_src["region"],
                     oa_src["beat"],
                     f"openalex:{oa_src['openalex_filter']}",
-                    "https://openalex.org",
+                    oa_src.get("site_url") or "https://openalex.org",
                     int(bool(oa_src.get("expects_pdf", True))),
                     oa_src.get("known_paywall_mode", "freemium"),
+                    oa_src.get("primary_speed", "slow_research"),
+                    json.dumps(oa_src.get("eligible_speeds") or ["slow_research", "deep"]),
+                    oa_src.get("format_kind", "peer_reviewed_journal"),
+                    oa_src.get("status", "active"),
+                    oa_src.get("status_reason", ""),
+                    oa_src.get("verified_at", ""),
                     f"OK OpenAlex ({len(works)} works)",
                     len(works),
                     now_iso,

@@ -29,6 +29,7 @@ BROWSER_UA = (
     "Mozilla/5.0 (compatible; FathomReader/0.2; +https://smallweb.blog) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
+READER_UA = "Fathom/1.0"
 
 RETRYABLE_PROXY_CODES = {401, 403, 408, 425, 429, 500, 502, 503, 504}
 SUBSTACK_HTML_HINTS = re.compile(
@@ -236,6 +237,104 @@ def _parse_worldbank_wds_json(raw_txt: str, max_items: int = 15) -> list[RawFeed
     return entries
 
 
+def _parse_worldbank_okr_json(raw_txt: str, max_items: int = 15) -> list[RawFeedEntry]:
+    """Parse World Bank Open Knowledge Repository (DSpace 7 HAL+JSON search response)."""
+    try:
+        payload = json.loads(raw_txt)
+    except Exception:
+        return []
+    objs = (((payload.get("_embedded") or {}).get("searchResult") or {}).get("_embedded") or {}).get("objects")
+    if not isinstance(objs, list):
+        return []
+    entries: list[RawFeedEntry] = []
+    for row in objs:
+        idx_obj = ((row.get("_embedded") or {}).get("indexableObject") or {}) if isinstance(row, dict) else {}
+        if not isinstance(idx_obj, dict):
+            continue
+        uuid_val = str(idx_obj.get("uuid") or idx_obj.get("id") or "").strip()
+        md = idx_obj.get("metadata") or {}
+        titles = md.get("dc.title") or []
+        title = re.sub(
+            r"\s+",
+            " ",
+            str((titles[0].get("value") if titles and isinstance(titles[0], dict) else idx_obj.get("name")) or ""),
+        ).strip()
+        if not title or not uuid_val:
+            continue
+        abs_list = md.get("dc.description.abstract") or []
+        raw_abs = str(abs_list[0].get("value") if abs_list and isinstance(abs_list[0], dict) else "").strip()
+        clean_abs = re.sub(r"\s+", " ", raw_abs).strip()
+        date_list = md.get("dc.date.issued") or []
+        pub_dt = str(date_list[0].get("value") if date_list and isinstance(date_list[0], dict) else "").strip()
+        doi_list = md.get("dc.identifier.doi") or md.get("okr.identifier.doi") or []
+        doi_raw = str(doi_list[0].get("value") if doi_list and isinstance(doi_list[0], dict) else "").strip()
+        pdf_list = md.get("okr.pdfurl") or []
+        okr_pdf_url = str(pdf_list[0].get("value") if pdf_list and isinstance(pdf_list[0], dict) else "").strip()
+        if okr_pdf_url and not okr_pdf_url.startswith(("http://", "https://")):
+            okr_pdf_url = ""
+        pub_url = f"https://openknowledge.worldbank.org/entities/publication/{uuid_val}"
+        doi = extract_doi(f"{pub_url} {doi_raw}")
+        entries.append(
+            RawFeedEntry(
+                title=title,
+                url=pub_url,
+                canonical_url=canonicalize_url(pub_url, "https://openknowledge.worldbank.org"),
+                raw_published=pub_dt,
+                clean_text=clean_abs[:18000],
+                raw_tail_text=clean_abs[-400:],
+                outbound_links=[],
+                pdf_enclosure_url=okr_pdf_url,
+                audio_enclosure_url="",
+                doi=doi,
+                is_substack_html=False,
+            )
+        )
+        if len(entries) >= max_items:
+            break
+    return entries
+
+
+def _parse_wp_v2_json(raw_txt: str, source_url: str = "", max_items: int = 15) -> list[RawFeedEntry]:
+    """Parse WordPress REST API v2 JSON arrays (`wp-json/wp/v2/...`, e.g. SF Fed Economic Letter)."""
+    try:
+        posts = json.loads(raw_txt)
+    except Exception:
+        return []
+    if not isinstance(posts, list):
+        return []
+    out: list[RawFeedEntry] = []
+    for p in posts[:max_items]:
+        if not isinstance(p, dict):
+            continue
+        link = str(p.get("link") or "").strip()
+        t_obj = p.get("title") or {}
+        raw_title = str(t_obj.get("rendered") if isinstance(t_obj, dict) else t_obj or "").strip()
+        title, _ = html_to_text_and_tail(raw_title)
+        c_obj = p.get("content") or {}
+        e_obj = p.get("excerpt") or {}
+        raw_html = str(
+            (c_obj.get("rendered") if isinstance(c_obj, dict) else "")
+            or (e_obj.get("rendered") if isinstance(e_obj, dict) else "")
+        )
+        clean_text, raw_tail = html_to_text_and_tail(raw_html)
+        if not link or not title:
+            continue
+        out.append(
+            RawFeedEntry(
+                title=title,
+                url=link,
+                canonical_url=canonicalize_url(link, source_url or link),
+                raw_published=str(p.get("date_gmt") or p.get("date") or ""),
+                clean_text=clean_text[:18000],
+                raw_tail_text=raw_tail,
+                outbound_links=extract_outbound_links(raw_html, source_url or link),
+                doi=extract_doi(f"{link} {raw_html[:1500]}"),
+                is_substack_html=False,
+            )
+        )
+    return out
+
+
 def parse_feed_bytes(xml_bytes: bytes, source_url: str = "", max_items: int = 15) -> list[RawFeedEntry]:
     """
     3-stage tolerant feed parser:
@@ -257,10 +356,18 @@ def parse_feed_bytes(xml_bytes: bytes, source_url: str = "", max_items: int = 15
     if not raw_txt:
         return []
 
+    if raw_txt.startswith("["):
+        wp_entries = _parse_wp_v2_json(raw_txt, source_url=source_url, max_items=max_items)
+        if wp_entries:
+            return wp_entries
     if raw_txt.startswith("{") and '"documents"' in raw_txt[:1200]:
         wb_entries = _parse_worldbank_wds_json(raw_txt, max_items=max_items)
         if wb_entries:
             return wb_entries
+    if raw_txt.startswith("{") and '"searchResult"' in raw_txt[:2400]:
+        okr_entries = _parse_worldbank_okr_json(raw_txt, max_items=max_items)
+        if okr_entries:
+            return okr_entries
 
     feed_level_substack = bool(
         re.search(r"<generator[^>]*>Substack</generator>", raw_txt[:2500], re.I)
@@ -350,20 +457,32 @@ SKIP_ARTICLE_RESCUE_URL_RE = re.compile(
 
 
 def _extract_readable_article_html(raw_html: str) -> str:
-    """Isolate `<article>` or `<main>` prose from full webpage HTML, stripping chrome/navigation."""
-    m = re.search(r"<article\b[^>]*>([\s\S]*?)</article>", raw_html, re.I)
-    if not m or len(m.group(1)) < 400:
-        m_main = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", raw_html, re.I)
-        if m_main and len(m_main.group(1)) > (len(m.group(1)) if m else 0):
-            m = m_main
-    fragment = m.group(1) if m else raw_html
-    fragment = re.sub(
+    """Isolate the longest `<article>` or `<main>` prose block from full webpage HTML, stripping chrome/navigation."""
+    strip_re = re.compile(
         r"<(?:nav|header|footer|aside|form|noscript|svg|button|iframe)\b[^>]*>[\s\S]*?</(?:nav|header|footer|aside|form|noscript|svg|button|iframe)>",
-        " ",
-        fragment,
         flags=re.I,
     )
-    return fragment
+    best_frag = ""
+    best_len = 0
+
+    for pat in (
+        r"<article\b[^>]*>([\s\S]*?)</article>",
+        r"<main\b[^>]*>([\s\S]*?)</main>",
+    ):
+        for m in re.finditer(pat, raw_html, re.I):
+            cand = strip_re.sub(" ", m.group(1))
+            text_len = len(re.sub(r"<[^>]+>", " ", cand).strip())
+            if text_len > best_len:
+                best_len = text_len
+                best_frag = cand
+
+    if best_len >= 420:
+        return best_frag
+
+    # Fallback when `<article>` / `<main>` wraps only a teaser or header (e.g., Lowy Interpreter):
+    # strip global chrome from the full document and let html_to_text_and_tail extract the article body.
+    fallback = strip_re.sub(" ", raw_html)
+    return fallback
 
 
 def enrich_short_open_entries_html(
@@ -371,7 +490,7 @@ def enrich_short_open_entries_html(
     src: dict,
     *,
     timeout: int = 10,
-    max_fetches: int = 6,
+    max_fetches: int = 15,
 ) -> int:
     """
     Upgrade summary-only open RSS entries (`ecb-blog`, `owid`, `aeon`, `asteriskmag`, `fed-speeches`,
@@ -388,11 +507,29 @@ def enrich_short_open_entries_html(
 
     ctx = ssl.create_default_context()
     site_url = src.get("site_url") or src.get("feed_url", "")
+    per_fetch_timeout = min(int(timeout), 6)
     upgraded = 0
     attempted = 0
+    consec_failures = 0
+    prefer_reader_ua = False
+
+    def _fetch_html(target_u: str, ua: str) -> tuple[str, str]:
+        req = urllib.request.Request(
+            target_u,
+            headers={
+                "User-Agent": ua,
+                "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+        )
+        with safe_urlopen(req, timeout=per_fetch_timeout, context=ctx) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "xml" not in ctype:
+                return "", ""
+            return resp.read(1_600_000).decode("utf-8", errors="replace"), ctype
 
     for entry in entries:
-        if attempted >= max_fetches:
+        if attempted >= max_fetches or consec_failures >= 2:
             break
         if len(entry.clean_text) >= 420:
             continue
@@ -404,19 +541,19 @@ def enrich_short_open_entries_html(
         fetch_url = urllib.parse.urlunsplit((parts.scheme, parts.netloc, norm_path, parts.query, ""))
         attempted += 1
         try:
-            req = urllib.request.Request(
-                fetch_url,
-                headers={
-                    "User-Agent": BROWSER_UA,
-                    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
-                    "Accept-Language": "en-US,en;q=0.9",
-                },
-            )
-            with safe_urlopen(req, timeout=timeout, context=ctx) as resp:
-                ctype = (resp.headers.get("Content-Type") or "").lower()
-                if "html" not in ctype and "xml" not in ctype:
-                    continue
-                raw_page = resp.read(1_600_000).decode("utf-8", errors="replace")
+            ua_to_use = READER_UA if prefer_reader_ua else BROWSER_UA
+            try:
+                raw_page, _ = _fetch_html(fetch_url, ua_to_use)
+            except TimeoutError:
+                if not prefer_reader_ua:
+                    raw_page, _ = _fetch_html(fetch_url, READER_UA)
+                    prefer_reader_ua = True
+                else:
+                    raise
+            if not raw_page:
+                consec_failures += 1
+                continue
+            consec_failures = 0
             frag = _extract_readable_article_html(raw_page)
             clean_txt, raw_tail = html_to_text_and_tail(frag)
             clean_txt = clean_txt.lstrip("\ufeff \t\r\n")
@@ -431,6 +568,7 @@ def enrich_short_open_entries_html(
                     entry.doi = extract_doi(f"{fetch_url} {frag[:2000]}")
                 upgraded += 1
         except Exception:
+            consec_failures += 1
             continue
 
     return upgraded
@@ -652,7 +790,7 @@ def fetch_single_feed(
 
         entries = parse_feed_bytes(raw_bytes, site_url, max_items=config.max_items_per_feed)
         if http_get is None and entries:
-            enrich_short_open_entries_html(entries, src, timeout=min(10, config.feed_timeout_sec), max_fetches=6)
+            enrich_short_open_entries_html(entries, src, timeout=min(10, config.feed_timeout_sec), max_fetches=15)
         return FeedFetchOutcome(
             source=src,
             ok=True,

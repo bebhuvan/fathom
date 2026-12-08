@@ -30,6 +30,7 @@ from fathom.catalogue import (
 from fathom.config import FathomConfig
 from fathom.db import unpack_vector_f32
 from fathom.desk.composer import extract_clean_opening_line
+from fathom.desk.editor_persona import select_stream_clusters_with_editor
 from fathom.llm.decisions import DecisionJudge, ItemDecisionScore
 from fathom.llm.registry import EMBED_PRIMARY_MODEL
 from fathom.llm.router import NIMRouter, cosine_similarity, parse_json_object
@@ -176,7 +177,8 @@ def build_and_export_stream_wire(
     _, prior_item_ids, _ = _load_prior_published_exclusions(conn, config, current_edition_slug=edition_slug)
     _, all_factual, radar_items = load_factual_pool(conn, config, now_ts=now_ts, router=router)
     ref_now = now_ts or int(time.time())
-    stream_window_sec = max(10, config.soundings_max_age_days) * 86400
+    fast_window_sec = max(24, int(getattr(config, "stream_window_hours", 72))) * 3600
+    fallback_window_sec = max(10, config.soundings_max_age_days) * 86400
 
     edition_item_to_acc: dict[str, str] = {}
     sounding_lead_ids: set[str] = set()
@@ -189,19 +191,50 @@ def build_and_export_stream_wire(
             if src.get("item_id") and acc:
                 edition_item_to_acc[str(src["item_id"])] = acc
 
-    # Build a tier- and network-balanced candidate pool so high-volume preprint feeds never drown out indie voices!
-    by_src_stream: dict[str, list[dict]] = defaultdict(list)
+    # Pre-compute radar & cross-source convergence hits so high-signal converged slow items can surface in Speed 1,
+    # while un-converged preprints stay gated out of Speed 1.
+    pre_radar_hits: dict[str, int] = defaultdict(int)
+    for r_it in radar_items:
+        for u in [r_it.get("url", ""), *(r_it.get("outbound_links") or [])]:
+            nu = _normalize_shared_url(u)
+            if nu:
+                pre_radar_hits[nu] += 1
+
+    pre_ext_sources: dict[str, set[str]] = defaultdict(set)
     for it in all_factual:
-        if (
-            it["published_ts"] > 0
-            and (ref_now - int(it["published_ts"])) <= stream_window_sec
-            and it["access_state"] != "STUB_OR_NOISE"
-            and (it["char_len"] >= 320 or (it["has_paywall"] and it["char_len"] >= 90))
-            and it["id"] not in prior_item_ids
-            and not CROSSPOST_TITLE_RE.search(it["title"])
-            and not STREAM_PROCEDURAL_SKIP_RE.search(it["title"])
-        ):
-            by_src_stream[it["source_id"]].append(dict(it))
+        if it["published_ts"] > 0 and (ref_now - int(it["published_ts"])) <= fallback_window_sec:
+            for u in it.get("outbound_links") or []:
+                nu = _normalize_shared_url(u)
+                if nu:
+                    pre_ext_sources[nu].add(str(it["source_id"]))
+
+    def _collect_fast_pool(window_sec: int) -> dict[str, list[dict]]:
+        by_src: dict[str, list[dict]] = defaultdict(list)
+        for it in all_factual:
+            if not (
+                it["published_ts"] > 0
+                and (ref_now - int(it["published_ts"])) <= window_sec
+                and it["access_state"] != "STUB_OR_NOISE"
+                and (it["char_len"] >= 320 or (it["has_paywall"] and it["char_len"] >= 90))
+                and it["id"] not in prior_item_ids
+                and not CROSSPOST_TITLE_RE.search(it["title"])
+                and not STREAM_PROCEDURAL_SKIP_RE.search(it["title"])
+            ):
+                continue
+            own_norm = _normalize_shared_url(it["url"])
+            conv_hits = pre_radar_hits.get(own_norm, 0) + len(pre_ext_sources.get(own_norm, set()) - {str(it["source_id"])})
+            is_preprint = it.get("format_kind") == "preprint" or str(it["source_id"]).startswith(("arxiv-", "biorxiv-", "medrxiv-"))
+            if is_preprint and conv_hits < 2:
+                continue
+            elig_speeds = it.get("eligible_speeds") or ["fast"]
+            if "fast" not in elig_speeds and conv_hits < 2:
+                continue
+            by_src[it["source_id"]].append(dict(it))
+        return by_src
+
+    by_src_stream = _collect_fast_pool(fast_window_sec)
+    if sum(len(v) for v in by_src_stream.values()) < 12:
+        by_src_stream = _collect_fast_pool(fallback_window_sec)
 
     trimmed_stream: list[dict] = []
     for _, s_items in by_src_stream.items():
@@ -279,8 +312,7 @@ def build_and_export_stream_wire(
         own_norm = _normalize_shared_url(it["url"])
         radar_boost = min(0.45, radar_url_hits.get(own_norm, 0) * 0.15)
         depth_boost = 0.12 if it["access_state"] in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT") else 0.0
-        india_boost = 0.08 if it.get("_region_lens") == "india" or it.get("region") == "india" else 0.0
-        return float(it["_info_gain"]) + recency_boost + radar_boost + depth_boost + india_boost
+        return float(it["_info_gain"]) + recency_boost + radar_boost + depth_boost
 
     vetted.sort(key=_anchor_priority, reverse=True)
     by_id = {it["id"]: it for it in vetted}
@@ -391,17 +423,22 @@ def build_and_export_stream_wire(
 
     raw_clusters.sort(key=lambda c: c["score"], reverse=True)
 
-    # Domain- and provenance-balanced selection across the 8 canonical domains & source networks
+    # Domain- and provenance-balanced shortlist + Editor-in-Chief Speed-1 slate selection
+    live_editor_enabled = bool(router and router.config.nvidia_api_key)
+    pool_cap = min(44, max(max_entries + 8, int(max_entries * 1.6))) if live_editor_enabled else max_entries
+
     selected: list[dict] = []
     class_counts: dict[str, int] = defaultdict(int)
     source_counts: dict[str, int] = defaultdict(int)
     family_counts: dict[str, int] = defaultdict(int)
     solo_paper_count = 0
-    class_cap = max(5, int(max_entries * 0.35))
-    solo_paper_cap = max(6, int(max_entries * 0.36))
+    news_wire_count = 0
+    class_cap = max(5, int(pool_cap * 0.35))
+    solo_paper_cap = max(4, int(pool_cap * 0.25))
+    news_wire_cap = max(6, int(pool_cap * 0.50))
 
     for cl in raw_clusters:
-        if len(selected) >= max_entries:
+        if len(selected) >= pool_cap:
             break
         lead_src = cl["lead"]["source_id"]
         fam = _source_family_key(lead_src)
@@ -409,11 +446,14 @@ def build_and_export_stream_wire(
             cl["badge"] != "CONVERGED"
             and cl["lead"].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL")
         )
+        is_news_wire = cl["lead"].get("pedigree") == "NEWS_WIRE"
         if source_counts[lead_src] >= (2 if cl["badge"] == "CONVERGED" else 1):
             continue
         if family_counts[fam] >= 3 and cl["badge"] != "CONVERGED":
             continue
         if is_solo_paper and solo_paper_count >= solo_paper_cap:
+            continue
+        if is_news_wire and news_wire_count >= news_wire_cap and cl["badge"] != "CONVERGED":
             continue
         if class_counts[cl["primary_class"]] >= class_cap:
             continue
@@ -423,12 +463,14 @@ def build_and_export_stream_wire(
         family_counts[fam] += 1
         if is_solo_paper:
             solo_paper_count += 1
+        if is_news_wire:
+            news_wire_count += 1
 
-    # Second pass if strict caps left a small synthetic pool under `max_entries`
-    if len(selected) < max_entries:
+    # Second pass if strict caps left a small synthetic pool under `pool_cap`
+    if len(selected) < pool_cap:
         sel_ids = {c["cluster_id"] for c in selected}
         for cl in raw_clusters:
-            if len(selected) >= max_entries:
+            if len(selected) >= pool_cap:
                 break
             if cl["cluster_id"] in sel_ids:
                 continue
@@ -439,6 +481,12 @@ def build_and_export_stream_wire(
             sel_ids.add(cl["cluster_id"])
             class_counts[cl["primary_class"]] += 1
             source_counts[lead_src] += 1
+
+    stream_editor_meta: dict = {"mode": "deterministic_fallback", "speed": "stream", "selected_count": min(len(selected), max_entries)}
+    if live_editor_enabled and len(selected) > 1:
+        selected, stream_editor_meta = select_stream_clusters_with_editor(router, selected, target_count=max_entries)
+    else:
+        selected = selected[:max_entries]
 
     def _delta_matches_cluster(delta: str, cl: dict) -> bool:
         """Verify at least 1 substantive token (`>=4` chars) or number in `delta` comes from `cl`'s own members!"""
@@ -625,6 +673,7 @@ def build_and_export_stream_wire(
             b: sum(1 for e in entries_out if e["cluster_badge"] == b)
             for b in ("CONVERGED", "SILENT_PRIMARY", "SIGNAL_DISPATCH")
         },
+        "editor_desk": stream_editor_meta,
         "entries": entries_out,
     }
     target = config.site_cache_dir / "stream.json"

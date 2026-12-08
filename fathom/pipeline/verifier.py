@@ -26,7 +26,25 @@ def verify_database_integrity(conn: sqlite3.Connection, min_healthy_sources: int
     warnings: list[str] = []
 
     total_sources = conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0]
-    healthy_sources = conn.execute("SELECT COUNT(*) FROM sources WHERE last_status LIKE 'OK%'").fetchone()[0]
+    active_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active'"
+    ).fetchone()[0]
+    inactive_sources = total_sources - active_sources
+    healthy_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active' AND last_status LIKE 'OK%'"
+    ).fetchone()[0]
+    fast_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active' AND COALESCE(eligible_speeds_json, '[]') LIKE '%\"fast\"%'"
+    ).fetchone()[0]
+    slow_read_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active' AND COALESCE(eligible_speeds_json, '[]') LIKE '%\"slow_read\"%'"
+    ).fetchone()[0]
+    slow_research_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active' AND COALESCE(eligible_speeds_json, '[]') LIKE '%\"slow_research\"%'"
+    ).fetchone()[0]
+    deep_sources = conn.execute(
+        "SELECT COUNT(*) FROM sources WHERE COALESCE(status, 'active') = 'active' AND COALESCE(eligible_speeds_json, '[]') LIKE '%\"deep\"%'"
+    ).fetchone()[0]
     total_items = conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]
     kept_items = conn.execute(
         """
@@ -113,8 +131,8 @@ def verify_database_integrity(conn: sqlite3.Connection, min_healthy_sources: int
     tripwires_cnt = conn.execute("SELECT COUNT(*) FROM tripwires").fetchone()[0]
     crossings_cnt = conn.execute("SELECT COUNT(*) FROM thread_crossings WHERE approved = 1").fetchone()[0]
 
-    if total_sources > 10 and healthy_sources / max(1, total_sources) < 0.70:
-        warnings.append(f"Only {healthy_sources}/{total_sources} feeds succeeded on latest check")
+    if active_sources > 10 and healthy_sources / max(1, active_sources) < 0.70:
+        warnings.append(f"Only {healthy_sources}/{active_sources} active feeds succeeded on latest check")
 
     return VerificationReport(
         ok=(len(errors) == 0),
@@ -122,7 +140,13 @@ def verify_database_integrity(conn: sqlite3.Connection, min_healthy_sources: int
         warnings=warnings,
         metrics={
             "total_sources": total_sources,
+            "active_sources": active_sources,
+            "inactive_sources": inactive_sources,
             "healthy_sources": healthy_sources,
+            "fast_sources": fast_sources,
+            "slow_read_sources": slow_read_sources,
+            "slow_research_sources": slow_research_sources,
+            "deep_sources": deep_sources,
             "total_items": total_items,
             "kept_factual_items": kept_items,
             "full_pdf_verified_items": pdf_verified_cnt,

@@ -220,14 +220,18 @@ def seed_canonical_domains(conn: sqlite3.Connection) -> None:
 
 
 def provenance_for_pedigree(pedigree: str, tier: int = 3) -> dict[str, str]:
-    """Return provenance kind, wash token, and accessible glyph (`■ ▲ ◆ ● ○`)."""
+    """Return provenance kind, wash token, and accessible glyph (`■ ▲ ◆ ● ○`) compatible with web/ schema."""
     ped = (pedigree or "").upper().strip()
-    if ped in ("CENTRAL_BANK", "STATISTICAL_AGENCY", "PUBLIC_INSTITUTION") or (tier == 1 and ped not in ("WORKING_PAPER", "ACADEMIC_JOURNAL")):
+    if ped in ("CENTRAL_BANK", "STATISTICAL_AGENCY", "PUBLIC_INSTITUTION"):
         return {"kind": "institution", "label": "Institution", "wash": "institution", "glyph": "■"}
     if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL"):
         return {"kind": "research", "label": "Research paper", "wash": "research", "glyph": "▲"}
+    if ped == "NEWS_WIRE":
+        return {"kind": "analyst", "label": "News desk", "wash": "writer", "glyph": "◆"}
     if ped in ("THINK_TANK", "ANALYST_DESK"):
         return {"kind": "analyst", "label": "Analyst desk", "wash": "writer", "glyph": "◆"}
+    if tier == 1 and ped not in ("INDIE_BLOG", "INDIE_ESSAY"):
+        return {"kind": "institution", "label": "Institution", "wash": "institution", "glyph": "■"}
     if ped == "INDIE_ESSAY":
         return {"kind": "essayist", "label": "Essayist", "wash": "writer", "glyph": "○"}
     return {"kind": "writer", "label": "Independent writer", "wash": "writer", "glyph": "●"}
@@ -282,19 +286,19 @@ def classify_domain_and_lenses(
             raw_scores[sec] += 0.9
 
     # Beat hints are mild priors (0.9) so actual content (`title` + `body`) always wins when an NBER feed posts history or bio!
-    if any(k in b for k in ("bio", "science")):
+    if any(k in b for k in ("bio", "science", "physics", "med", "health")):
         raw_scores["SC"] += 1.25
     elif any(k in b for k in ("ai", "semi", "cyber", "chokepoints-net", "tech")):
         raw_scores["AI"] += 1.05
     elif any(k in b for k in ("mineral", "energy", "climate", "grid", "industrial")):
         raw_scores["EN"] += 1.2
-    elif any(k in b for k in ("geo", "conflict", "chokepoint")):
+    elif any(k in b for k in ("geo", "conflict", "chokepoint", "defense", "security")):
         raw_scores["GP"] += 1.15
-    elif any(k in b for k in ("history", "state-capacity", "law", "india-policy")):
+    elif any(k in b for k in ("history", "state-capacity", "law", "india-policy", "governance")):
         raw_scores["HI"] += 1.05
-    elif any(k in b for k in ("demograph", "society", "india-development", "psych")):
+    elif any(k in b for k in ("demograph", "society", "india-development", "psych", "urban", "sociol")):
         raw_scores["SO"] += 1.05
-    elif any(k in b for k in ("macro", "econ", "central", "finance", "markets", "trade", "dev")):
+    elif any(k in b for k in ("macro", "econ", "central", "finance", "markets", "trade", "dev", "public-finance")):
         raw_scores["EC"] += 0.85
 
     # Title matches carry 2x weight over body matches

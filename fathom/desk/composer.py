@@ -463,8 +463,20 @@ def extract_verbatim_primary_excerpt(item: dict, max_chars: int = 440) -> tuple[
         chosen = acc if len(acc) >= 90 else chosen[:max_chars].rsplit(" ", 1)[0]
 
     ped = str(item.get("pedigree") or "").upper()
+    fmt = str(item.get("format_kind") or "").lower()
     title_low = str(item.get("title") or "").lower()
-    if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL"):
+    format_doc_kind = {
+        "peer_reviewed_journal": "Peer-reviewed journal",
+        "working_paper": "Working paper",
+        "preprint": "Preprint (unreviewed)",
+        "think_tank_brief": "Think-tank brief",
+        "gov_policy_brief": "Government brief",
+        "central_bank_research": "Central bank research",
+        "empirical_report": "Empirical report",
+    }
+    if fmt in format_doc_kind:
+        kind_lbl = format_doc_kind[fmt]
+    elif ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL"):
         kind_lbl = "Abstract"
     elif "speech" in title_low or "remarks" in title_low or "speeches" in str(item.get("source_name", "")).lower():
         kind_lbl = "Speech"
@@ -1059,7 +1071,8 @@ def compose_opening_line(_router: NIMRouter | None, item: dict) -> dict:
     opening = extract_clean_opening_line(haystack, title=item.get("title", ""), max_chars=275)
     if not (len(opening) >= 20 and normalize_for_grounding(opening) in normalize_for_grounding(haystack)):
         opening = _best_fallback_quote(haystack, max_chars=240, tier=int(item.get("tier", 3)))
-    read_mins = max(2, round(len(haystack) / 1150))
+    total_chars = int(item.get("char_len") or len(haystack))
+    read_mins = max(3, round(total_chars / 1200))
     return {
         "item_id": item["item_id"],
         "source_name": item["source_name"],

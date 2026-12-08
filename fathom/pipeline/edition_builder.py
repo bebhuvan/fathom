@@ -19,6 +19,12 @@ from fathom.catalogue import enrich_edition_with_catalogue_metadata
 from fathom.config import FathomConfig
 from fathom.db import unpack_vector_f32
 from fathom.desk.composer import ALLOWED_TWO_SIDED_PAIRS, compose_opening_line, compose_sounding, compose_unheard
+from fathom.desk.editor_persona import (
+    rank_final_soundings_with_editor,
+    select_opening_lines_with_editor,
+    select_sounding_packets_with_editor,
+    select_unheard_with_editor,
+)
 from fathom.enrich.indicators import refresh_indicators
 from fathom.llm.registry import EMBED_PRIMARY_MODEL
 from fathom.llm.router import NIMRouter, parse_json_object
@@ -229,70 +235,8 @@ def index_published_leaves(conn: sqlite3.Connection, edition_slug: str, sounding
 
 
 def rank_soundings_with_minimax(router: NIMRouter | None, soundings: list[dict]) -> list[dict]:
-    """
-    Post-composition Editor-in-Chief lead ranking via `minimaxai/minimax-m3.1-flash` (`cross_family_critic`).
-    Orders `READY` Soundings from #1 (Homepage Lead) to #N based on generalist intellectual payoff,
-    genuine cross-perspective tension, empirical weight, and non-specialist surprise.
-    """
-    if router is None or not router.config.nvidia_api_key or len(soundings) < 2:
-        return soundings
-    brief = [
-        {
-            "packet_id": str(s.get("packet_id")),
-            "headline": str(s.get("headline") or ""),
-            "claim": str(s.get("claim") or "")[:320],
-            "sources": [
-                f"{src.get('source_name')} ({src.get('pedigree')}, tier={src.get('tier')})"
-                for src in (s.get("sources") or [])
-            ],
-            "has_two_sided_contrast": bool(
-                (s.get("contrast") or {}).get("left") and (s.get("contrast") or {}).get("right")
-            ),
-            "has_figure": bool(
-                (s.get("figures") or {}).get("left") or (s.get("figures") or {}).get("right")
-            ),
-        }
-        for s in soundings
-    ]
-    try:
-        raw, _ = router.chat_role(
-            "cross_family_critic",
-            [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are the Editor-in-Chief of Fathom, an eclectic intellectual magazine. "
-                        "Order these approved stories from #1 (the strongest Homepage Lead) to last. "
-                        "Reward: (1) broad intellectual surprise and non-obvious causal mechanisms that reward a curious generalist reader, "
-                        "(2) genuine cross-perspective collision (e.g., primary research colliding with independent essayists/analysts, or verified two-sided tension), "
-                        "(3) concrete empirical stakes. Demote narrow trade-group formalities, routine speeches, or incremental bureaucratic updates. "
-                        "Return ONLY valid JSON: {\"ordered_packet_ids\": [\"pkt-...\", ...]}."
-                    ),
-                },
-                {"role": "user", "content": json.dumps(brief, ensure_ascii=False)},
-            ],
-            json_mode=True,
-            max_tokens=600,
-        )
-        parsed = parse_json_object(raw) or {}
-        ordered_ids = parsed.get("ordered_packet_ids")
-        if not isinstance(ordered_ids, list):
-            return soundings
-        by_pid = {str(s["packet_id"]): s for s in soundings}
-        ranked: list[dict] = []
-        seen: set[str] = set()
-        for pid in ordered_ids:
-            spid = str(pid)
-            if spid in by_pid and spid not in seen:
-                seen.add(spid)
-                ranked.append(by_pid[spid])
-        for s in soundings:
-            spid = str(s["packet_id"])
-            if spid not in seen:
-                ranked.append(s)
-        return ranked
-    except Exception:
-        return soundings
+    """Post-composition Editor-in-Chief lead ranking via `fathom.desk.editor_persona`."""
+    return rank_final_soundings_with_editor(router, soundings)
 
 
 def _recompute_centroid_for_sources(conn: sqlite3.Connection, sources: list[dict], fallback: list[float] | None = None) -> list[float] | None:
@@ -339,7 +283,17 @@ def build_and_export_edition(
 
     edition_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
     candidates = assemble_edition_candidates(
-        conn, config, router, max_packets=max_packets + 4, edition_slug=edition_slug
+        conn, config, router, max_packets=max_packets + 6, edition_slug=edition_slug
+    )
+
+    chosen_packets, pkt_editor_meta = select_sounding_packets_with_editor(
+        router, candidates["packets"], target_count=max_packets + 2
+    )
+    chosen_unheard, unheard_editor_meta = select_unheard_with_editor(
+        router, candidates["paper_to_pulse"], target_count=max_papers
+    )
+    chosen_openings, opening_editor_meta = select_opening_lines_with_editor(
+        router, candidates["indie_long_reads"], target_count=max_indies
     )
 
     ready_soundings: list[dict] = []
@@ -349,7 +303,7 @@ def build_and_export_edition(
     tripwire_updates: list[dict] = []
     tripwire_ledger: list[dict] = []
 
-    for pkt in candidates["packets"]:
+    for pkt in chosen_packets:
         if len(ready_soundings) >= max_packets:
             break
         t_match = match_packet_to_thread(conn, pkt, router=router)
@@ -438,8 +392,8 @@ def build_and_export_edition(
         ready_soundings = rank_soundings_with_minimax(router, ready_soundings)
 
     ensure_thread_centroids(conn, router)
-    unheard_list = [compose_unheard(conn, config, router, p) for p in candidates["paper_to_pulse"][:max_papers]]
-    opening_lines = [compose_opening_line(router, it) for it in candidates["indie_long_reads"][:max_indies]]
+    unheard_list = [compose_unheard(conn, config, router, p) for p in chosen_unheard]
+    opening_lines = [compose_opening_line(router, it) for it in chosen_openings]
 
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -497,6 +451,11 @@ def build_and_export_edition(
         "thread_updates": thread_updates,
         "tripwire_updates": tripwire_updates,
         "new_crossings": new_crossings,
+        "editor_desk": {
+            "packets": pkt_editor_meta,
+            "unheard": unheard_editor_meta,
+            "opening_lines": opening_editor_meta,
+        },
         "router_stats": dict(router.call_stats),
     }
 
