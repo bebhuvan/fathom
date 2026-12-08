@@ -229,14 +229,16 @@ export const frontWords = {
   latest: "The latest",
   updated: "Updated",
   also: (n: number) => `and ${n} more`,
-  deep: (stories: number, held: number) =>
-    `${stories === 1 ? "story" : "stories"} of our own today, each with the test that would prove it wrong. ${
+  index: "Our stories today",
+  indexNote: (stories: number, held: number) =>
+    `Each with the test that would prove it wrong. ${
       held === stories
         ? stories === 1
-          ? "The test still holds."
-          : `All ${stories} tests still hold.`
-        : `${held} of ${stories} tests still hold.`
+          ? "It still holds."
+          : `All ${stories} still hold.`
+        : `${held} of ${stories} still hold.`
     }`,
+  indexAll: (stories: number) => (stories === 1 ? "Read it" : `Read all ${stories}`),
 } as const;
 
 /** Common first words that read on after "We are wrong if" in lower case. Anything else (a name,

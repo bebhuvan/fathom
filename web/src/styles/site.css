@@ -722,33 +722,71 @@ input:focus-visible + .chip > span {
   margin-top: 20px;
   font-size: var(--fs-small);
 }
-.front-deep {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px;
-  margin-top: 28px;
-  padding: 18px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  text-decoration: none;
+.front-first,
+.front-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.front-deep-n {
+/* Our stories today: a quiet index beside the newest item, so our own work is on the first screen. */
+.fx {
+  padding: 20px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.fx-h {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.front-deep-text {
-  font-size: var(--fs-body);
-  line-height: 1.4;
-  max-width: 56ch;
-}
-.front-deep-go {
   font-size: var(--fs-h4);
+  letter-spacing: -0.02em;
 }
-.front-deep:hover .front-deep-text {
+.fx-sub {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--mute);
+}
+.fx-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.fx-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) 18px;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.fx-item .dot {
+  align-self: center;
+}
+.fx-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.fx-title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.fx-state {
+  align-self: center;
+  display: flex;
+}
+.fx-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -2755,13 +2793,28 @@ mark {
     font-size: 72px;
     margin-bottom: 14px;
   }
+  .front-body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 64px;
+  }
   .front-list {
+    grid-column: 1 / -1;
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 40px;
   }
   .fi-first {
-    grid-column: 1 / -1;
     padding-bottom: 48px;
+    border-bottom: 0;
+  }
+  .fx {
+    padding-top: 28px;
+    border-bottom: 0;
+  }
+  .front-list .fi {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
   }
   .front {
     padding-top: 56px;

@@ -99,10 +99,10 @@ Funnel faces are preloaded.
 - Phone first. Breakpoints: 640px, 800px (the phone layout ends here, so tablets in portrait get
   it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
 - Home, at every width, is one section under another, so the eye never has two things to follow.
-  The **front** is the newest of What's new on white: issue and date, the newest item set as a
-  headline (up to 76px), the next three in a row beneath it, then one line between black rules
-  pointing down to our stories and how many of their tests hold. No single story is ranked above
-  the rest. Under it the **contents**: the three speeds with their minutes set large (1, 10, 20).
+  The **front** is the newest of What's new on white: the newest item set as a headline (up to 54px)
+  with, beside it, **Our stories today**, a quiet index of every story with its subject dot and its
+  test's state, and the next three items in a row beneath. On phones the index follows the headline.
+  No single story is ranked above the rest. Under it the **contents**: the three speeds with their minutes set large (1, 10, 20).
   Then the sections in the order of the time they take, each with an **opener** (the time, the
   title, a sentence on what it holds): the rest of What's new as a ledger (one item to a row: time,
   subject, headline, source in fixed columns, hairlines between; eight items, the rest behind "Show

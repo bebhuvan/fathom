@@ -1,6 +1,6 @@
 ---
 // The home page: today's issue, one section under another so the eye never has two things to
-// follow. The front is the newest of What's new, set large, with a line down to our stories; then
+// follow. The front is the newest of What's new, set large, beside an index of our stories; then
 // the three speeds in the order of the time they take: the rest of What's new (a minute), Worth the
 // time (ten minutes) with research nobody covered, and All the way down (twenty minutes) with every
 // story; then the questions we follow, on white like the rest.
@@ -52,7 +52,7 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
   <h1 class="sr-only">
     {site.name}, {issueName(today.number)}: {formatLongDay(today.date)}
   </h1>
-  <Front entries={front} updated={collection.logUpdated} stories={today.stories.length} held={held} />
+  <Front entries={front} updated={collection.logUpdated} stories={today.stories} held={held} />
   <SpeedKey onHome />
 
   <section id="new" aria-labelledby="new-h" class="fast">

@@ -436,3 +436,13 @@ topics' arcs in their colours, the questions that moved today numbered and ringe
 questions sit beside it on hairlines, "Today" in the subject's colour instead of a filled tag.
 Rejected: a pale grey tray, which sets the section apart again for no reason the reader needs.
 The connections page and a question's own header keep their dark bands for now.
+
+## 42. Our stories as an index on the first screen (8 Dec 2026)
+
+With What's new opening the page (#40), the first screen was bare: a long headline, a blank space
+beside it, and our own stories reduced to one line. Bhuvanesh found it empty. Beside the newest item
+there is now an index of every story today, each with its subject dot and its test's state, and a
+link down to them. It fills the space with what only Pry has, and adds colour through the dots
+without a tinted block. It replaces the one-line pointer. Rejected: the 72-hour strip of when items
+came in, which is decoration rather than something to read and was taken off the home page before;
+moving the story cards up, which brings back cards competing at the top.
