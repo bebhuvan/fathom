@@ -1,7 +1,7 @@
 ---
 // One story on the home page and in an issue, drawn as a folder: a tab with its subject and
 // reference, then the headline, claim, their words, a chart when the story carries numbers, the
-// sources it rests on and the test that would prove it wrong. The lead's headline sits on its tint.
+// sources it rests on and the test that would prove it wrong.
 // The card links to the story's own page; nothing else on the site gets one.
 import type { Story } from "../data/collection.ts";
 import Mark from "./Mark.astro";
@@ -20,9 +20,8 @@ import {
 
 interface Props {
   story: Story;
-  lead?: boolean;
 }
-const { story, lead = false } = Astro.props;
+const { story } = Astro.props;
 const s = story.sounding;
 const href = `/stories/${story.id}/`;
 const quote = s.receipts[0];
@@ -31,7 +30,7 @@ const wrongIf = s.what_changes_the_story || s.tripwire.condition;
 const figure = s.figures?.left ?? s.figures?.right ?? null;
 ---
 
-<article class={`card ${subjectTone(s.catalogue_class)}${lead ? " card-lead" : ""}`}>
+<article class={`card ${subjectTone(s.catalogue_class)}`}>
   <p class="card-tab">
     <span class="card-subject">{subjectName(s.catalogue_class)}</span>
     <span class="card-ref">{s.accession_id}</span>
@@ -41,10 +40,9 @@ const figure = s.figures?.left ?? s.figures?.right ?? null;
       <h3 class="card-h">
         <a href={href}>{s.headline}</a>
       </h3>
-      {lead && <p class="card-claim">{stripCitations(s.claim)}</p>}
     </div>
     <div class="card-body">
-      {!lead && <p class="card-claim">{stripCitations(s.claim)}</p>}
+      <p class="card-claim">{stripCitations(s.claim)}</p>
       {quote && (
         <blockquote class={`quote ${sourceTone(quote.provenance_kind)}`}>
           <p>
