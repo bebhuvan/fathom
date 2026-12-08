@@ -44,11 +44,11 @@ colophon, thread …) fail a test (`tests/output/output.test.ts`) if they reappe
 
 Colour has three jobs, told apart by form. Never beige.
 
-| Job            | Form                                         | Classes                                        |
-| -------------- | -------------------------------------------- | ---------------------------------------------- |
-| Subject        | Flat colour: card heads, heroes, chips, dots | `c-ec` … `c-va` set `--c` (tint), `--ci` (ink) |
-| Kind of source | A wash under quoted words, and a mark        | `p-inst`, `p-res`, `p-ind` set `--w`, `--wi`   |
-| Test state     | The status icon and its word                 | `s-ok`, `s-warn`, `s-bad` set `--s`            |
+| Job            | Form                                                      | Classes                                        |
+| -------------- | --------------------------------------------------------- | ---------------------------------------------- |
+| Subject        | Flat colour: folder tabs, heroes, read cards, chips, dots | `c-ec` … `c-va` set `--c` (tint), `--ci` (ink) |
+| Kind of source | A highlighter wash under quoted words, and a mark         | `p-inst`, `p-res`, `p-ind` set `--w`, `--wi`   |
+| Test state     | The status icon and its word                              | `s-ok`, `s-warn`, `s-bad` set `--s`            |
 
 | Code | Reader name | Tint     |
 | ---- | ----------- | -------- |
@@ -82,7 +82,8 @@ Nothing is set below 11px. Sizes come from one ladder (11 · 12 · 13 · 14 · 1
 use `text-wrap: balance`, running text `pretty`, and citation numbers never wrap away from their
 word (`glueCitations`). DECISIONS.md #33.
 
-**Our words are plain. Writers' words are italic, on the wash of their kind of source.** All fonts
+**Our words are plain. Writers' words are italic; quotes sit on the wash of their kind of source,
+low across the letters like a highlighter, and a long read's first lines hang from a quotation mark.** All fonts
 are self-hosted from `public/fonts/` (SIL Open Font License) with `font-display: swap`; the two
 Funnel faces are preloaded.
 
@@ -90,8 +91,15 @@ Funnel faces are preloaded.
 
 - Phone first. Breakpoints: 640px, 800px (the phone layout ends here, so tablets in portrait get
   it), 1000px and 1240px. The page is at most 1440px wide with fluid side padding.
-- Home on a phone: What's new first (six items, then "Show all"), then the stories, then Worth the
-  time, then the questions band. On wide screens the stories and What's new sit side by side.
+- Home, at every width, is one section under another, so the eye never has two things to follow:
+  All the way down (the lead at full width, the other stories as folders, three to a row on wide
+  screens), then What's new (the latest eight, the rest behind "Show all"; on wide screens its
+  heading and 72-hour strip stay in view beside two columns of items), then Worth the time, then
+  the questions band. DECISIONS.md #38.
+- Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
+  hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
+  headlines, words and footers line up. Long reads sit on a card in their subject's tint, with the
+  writer's first lines in italic under a hanging quotation mark; their titles line up across a row.
 - On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
   44px, and the story's body lines up with its hero on both sides.
 - Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.

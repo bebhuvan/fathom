@@ -1,7 +1,8 @@
 ---
-// The home page: today's issue at three speeds. What's new (a minute) runs beside All the way down
-// (twenty minutes); on a phone What's new comes first. Then Worth the time (ten minutes), research
-// nobody covered, and the questions we follow on the dark band with the connections ring.
+// The home page: today's issue, one section under another so the eye never has two things to
+// follow. Pry's own stories first (twenty minutes), then What's new (a minute, the latest few with
+// the rest a tap away), then Worth the time (ten minutes) and research nobody covered, then the
+// questions we follow on the dark band with the connections ring.
 import Page from "../layouts/Page.astro";
 import SectionHead from "../components/SectionHead.astro";
 import SpeedKey from "../components/SpeedKey.astro";
@@ -26,7 +27,7 @@ const log = today.log ?? [];
 const held = today.stories.filter((s) => s.sounding.tripwire.status === "HOLDING").length;
 const map = connectionsMap(collection);
 const PAPERS_FULL = 4;
-const PHONE_SHOWN = 6;
+const SHOWN = 8;
 const lead = today.stories[0];
 const knownStoryIds = new Set(collection.stories.map((s) => s.id));
 ---
@@ -42,38 +43,39 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
   </h1>
   <SpeedKey onHome />
 
-  <div class="home-grid">
-    <section id="deep" aria-labelledby="deep-h" class="a-deep">
-      <SectionHead
-        id="deep-h"
-        title="All the way down"
-        speed="deep"
-        size="xl"
-        note={`${count(today.stories.length, "story", "stories")} worked through · ${held} of ${today.stories.length} tests still hold`}
-      />
-      {lead && <StoryCard story={lead} lead />}
+  <section id="deep" aria-labelledby="deep-h" class="deep">
+    <SectionHead
+      id="deep-h"
+      title="All the way down"
+      speed="deep"
+      size="xl"
+      note={`${count(today.stories.length, "story", "stories")} worked through · ${held} of ${today.stories.length} tests still hold`}
+    />
+    {lead && <StoryCard story={lead} lead />}
+    <div class="cards">
       {today.stories.slice(1).map((story) => (
         <StoryCard story={story} />
       ))}
-    </section>
-    <section id="new" aria-labelledby="new-h" class="a-fast">
+    </div>
+  </section>
+
+  <section id="new" aria-labelledby="new-h" class="fast">
+    <div class="fast-side">
       <SectionHead
         id="new-h"
         title="What’s new"
         speed="fast"
-        size="l"
+        size="xl"
         note={`Updated ${indiaTime(collection.logUpdated)} IST`}
       />
-      {log.length > 0 ? (
-        <>
-          <Pulse entries={log} now={collection.logUpdated} />
-          <Wire entries={log} phoneShown={PHONE_SHOWN} endLink knownStoryIds={knownStoryIds} />
-        </>
-      ) : (
-        <p class="empty">Nothing has come in for this issue yet.</p>
-      )}
-    </section>
-  </div>
+      {log.length > 0 && <Pulse entries={log} now={collection.logUpdated} />}
+    </div>
+    {log.length > 0 ? (
+      <Wire entries={log} phoneShown={SHOWN} endLink knownStoryIds={knownStoryIds} />
+    ) : (
+      <p class="empty">Nothing has come in for this issue yet.</p>
+    )}
+  </section>
 
   <section id="slow" aria-labelledby="slow-h" class="slow">
     <SectionHead

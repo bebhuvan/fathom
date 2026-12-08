@@ -1,6 +1,7 @@
 ---
-// One story on the home page and in an issue: its subject, headline, claim, their words, a chart
-// when the story carries numbers, the sources it rests on and the test that would prove it wrong.
+// One story on the home page and in an issue, drawn as a folder: a tab with its subject and
+// reference, then the headline, claim, their words, a chart when the story carries numbers, the
+// sources it rests on and the test that would prove it wrong. The lead's headline sits on its tint.
 // The card links to the story's own page; nothing else on the site gets one.
 import type { Story } from "../data/collection.ts";
 import Mark from "./Mark.astro";
@@ -31,56 +32,48 @@ const figure = s.figures?.left ?? s.figures?.right ?? null;
 ---
 
 <article class={`card ${subjectTone(s.catalogue_class)}${lead ? " card-lead" : ""}`}>
-  <div class="card-head">
-    <div class="card-top">
-      <span class="card-subject">{subjectName(s.catalogue_class)}</span>
-      <span class="card-ref">{s.accession_id}</span>
-    </div>
-    {lead && (
+  <p class="card-tab">
+    <span class="card-subject">{subjectName(s.catalogue_class)}</span>
+    <span class="card-ref">{s.accession_id}</span>
+  </p>
+  <div class="card-sheet">
+    <div class="card-head">
       <h3 class="card-h">
         <a href={href}>{s.headline}</a>
       </h3>
-    )}
-  </div>
-  <div class="card-body">
-    <div class="card-main">
-      {!lead && (
-        <h3 class="card-h">
-          <a href={href}>{s.headline}</a>
-        </h3>
-      )}
-      <p class="card-claim">{stripCitations(s.claim)}</p>
-      <StoryChart figure={figure} />
+      {lead && <p class="card-claim">{stripCitations(s.claim)}</p>}
     </div>
-    {quote && (
-      <div class="card-words">
+    <div class="card-body">
+      {!lead && <p class="card-claim">{stripCitations(s.claim)}</p>}
+      {quote && (
         <blockquote class={`quote ${sourceTone(quote.provenance_kind)}`}>
-          <span class="wash">“{quote.quote}”</span>
+          <p>
+            <span class="wash">“{quote.quote}”</span>
+          </p>
           <cite>
             <Mark kind={quote.provenance_kind} /> {quote.source_name}
           </cite>
         </blockquote>
-      </div>
-    )}
-  </div>
-  <div class="card-foot">
-    <ul class="evidence" aria-label="Sources">
-      {s.sources.map((src) => (
-        <li class={`ev ${sourceTone(src.provenance_kind)}`}>
-          <div class="ev-bar" aria-hidden="true" />
-          <p class="ev-name">
+      )}
+      <StoryChart figure={figure} />
+    </div>
+    <div class="card-foot">
+      <p class="card-sources">
+        <span class="card-sources-h">{s.sources.length === 1 ? "Source" : "Sources"}</span>
+        {s.sources.map((src) => (
+          <span class={`card-src ${sourceTone(src.provenance_kind)}`}>
             <Mark kind={src.provenance_kind} /> {src.source_name}
-          </p>
-          <p class="ev-kind">{sourceKinds[src.provenance_kind].singular}</p>
-        </li>
-      ))}
-    </ul>
-    <p class={`wrong-if ${stateTone(status)}`}>
-      <StatusIcon status={status} />
-      <span>
-        <b>We are wrong if</b> {afterWrongIf(wrongIf)}.{" "}
-        <span class="state-word">&nbsp;{testStates[status].label}</span>
-      </span>
-    </p>
+            <span class="sr-only">, {sourceKinds[src.provenance_kind].singular}</span>
+          </span>
+        ))}
+      </p>
+      <p class={`wrong-if ${stateTone(status)}`}>
+        <StatusIcon status={status} />
+        <span>
+          <b>We are wrong if</b> {afterWrongIf(wrongIf)}.{" "}
+          <span class="state-word">&nbsp;{testStates[status].label}</span>
+        </span>
+      </p>
+    </div>
   </div>
 </article>

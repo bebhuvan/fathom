@@ -381,3 +381,19 @@ their names: renaming them touches about 1,300 places, the owner's `.env` and th
 change a reader would see. Tests that had the old folder path written in now find their files
 relative to the project. Rejected: renaming everything at once (large, risky, and the repo and
 Worker renames need their own go-ahead).
+
+## 38. Home page restructured: one section under another, stories as folders (8 Dec 2026)
+
+Bhuvanesh found that the two-column home made the reader fight two things at once: the stories and a
+What's new list that ran far longer than them. The home is now one section under another at every
+width. Pry's own stories come first because they are what no one else publishes; a reader with a
+minute uses the speed key at the top to jump to What's new. What's new shows its latest eight with
+the rest behind "Show all", with its heading and 72-hour strip held beside two columns of items on
+wide screens. Story cards became folders (subject tab, a tinted line, no box), aligned across a row
+with CSS subgrid, and the lead uses the width for its headline and claim. Quotes now sit on a
+highlighter-style wash low across the letters instead of a block behind every line, which read as
+loud. Long reads lost the pink band (nearly every read was an independent writer, so every band was
+pink) and now sit on their subject's tint with the reading time and the writer's first lines in
+italic, since they are the writer's words. Research cards lost their boxes. Rejected: ascending
+order (a minute, ten, twenty), which matches the speed names but puts the stories three screens
+down; keeping What's new beside the stories with a shorter list, which still splits the eye.

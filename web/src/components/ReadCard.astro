@@ -1,9 +1,10 @@
 ---
-// A long read, opened with the writer's own first lines under a band in the colour of the kind of
-// source. It links to the writer; Fathom does not republish the piece.
+// A long read on a card in its subject's tint, opened with the writer's own first lines (their
+// words, so italic) and signed with the title and the writer. It links to the writer; Pry does not
+// republish the piece.
 import type { OpeningLine } from "../data/schema.ts";
 import Mark from "./Mark.astro";
-import { sourceKinds, sourceTone } from "./vocabulary.ts";
+import { sourceKinds, sourceTone, subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
   read: OpeningLine;
@@ -12,15 +13,20 @@ interface Props {
 const { read: o, id } = Astro.props;
 ---
 
-<article class={`read ${sourceTone(o.provenance_kind)}`} id={id}>
-  <p class="read-band">
-    <span>
-      <Mark kind={o.provenance_kind} /> {o.source_name}
-    </span>
-    <span>{sourceKinds[o.provenance_kind].singular}</span>
+<article class={`read ${subjectTone(o.catalogue_class)} ${sourceTone(o.provenance_kind)}`} id={id}>
+  <p class="read-top">
+    <span>{subjectName(o.catalogue_class)}</span>
+    {o.read_minutes > 0 && <span>{o.read_minutes} min</span>}
   </p>
-  <p class="read-line">{o.opening_line.trim()}</p>
-  <a class="read-title" href={o.url}>
-    {o.title} <span aria-hidden="true">↗</span>
-  </a>
+  <blockquote class="read-line">
+    <p>{o.opening_line.trim()}</p>
+  </blockquote>
+  <div class="read-sign">
+    <a class="read-title" href={o.url}>
+      {o.title}&nbsp;<span aria-hidden="true">↗</span>
+    </a>
+    <p class="read-by">
+      <Mark kind={o.provenance_kind} /> {o.source_name} · {sourceKinds[o.provenance_kind].singular}
+    </p>
+  </div>
 </article>

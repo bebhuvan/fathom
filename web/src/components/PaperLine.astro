@@ -21,7 +21,7 @@ const { paper: p, n } = Astro.props;
     <p class="meta">
       <span class="res-g" aria-hidden="true">
         ▲
-      </span>
+      </span>{" "}
       {p.source_name}
       {p.pdf_page_count > 0 ? ` · ${p.pdf_page_count} pages` : ""}
     </p>

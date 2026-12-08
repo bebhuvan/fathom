@@ -61,7 +61,7 @@ const n = edition.counts;
       size="xl"
       note={`${count(edition.stories.length, "story", "stories")} · ${held} of ${edition.stories.length} tests still hold`}
     />
-    <div class="issue-cards">
+    <div class="cards cards-all">
       {edition.stories.map((story) => (
         <StoryCard story={story} />
       ))}
