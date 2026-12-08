@@ -3,7 +3,7 @@
 // follow. The front is the newest of What's new, set large, with a line down to our stories; then
 // the three speeds in the order of the time they take: the rest of What's new (a minute), Worth the
 // time (ten minutes) with research nobody covered, and All the way down (twenty minutes) with every
-// story; then the questions we follow on the dark band.
+// story; then the questions we follow, on white like the rest.
 import Page from "../layouts/Page.astro";
 import SectionHead from "../components/SectionHead.astro";
 import SpeedKey from "../components/SpeedKey.astro";
@@ -129,7 +129,7 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
     </div>
   </section>
 
-  <section id="questions" aria-labelledby="q-h" class="qband bleed">
+  <section id="questions" aria-labelledby="q-h" class="qband">
     <SectionHead
       id="q-h"
       title="Questions we follow"
@@ -140,7 +140,7 @@ const knownStoryIds = new Set(collection.stories.map((s) => s.id));
     />
     <div class="qgrid">
       <figure class="ring-fig">
-        <Ring numbered={today.moved.map((m) => m.question.thread.slug)} />
+        <Ring numbered={today.moved.map((m) => m.question.thread.slug)} light />
         <figcaption>
           Every question we follow, grouped by topic. A line joins two when a source shows one bears on the
           other. Numbered: the ones that moved today. <a href="/connections/">Open the connections map →</a>

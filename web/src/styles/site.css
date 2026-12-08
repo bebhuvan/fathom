@@ -407,11 +407,6 @@ html[data-offline-saved] .offline {
 .site-foot a:hover {
   color: #d7caff;
 }
-.qband + .site-foot,
-main:has(> .wrap > .qband:last-child) + .site-foot {
-  margin-top: 0;
-  border-top: 1px solid var(--ink2);
-}
 
 /* ---------- section heads: the rule ramp ---------- */
 
@@ -1489,10 +1484,10 @@ input:focus-visible + .chip > span {
   font-size: var(--fs-meta);
 }
 
-/* Questions we follow: the dark band with the ring. */
+/* Questions we follow: on white like every other section (decision 41), the ring in thin lines. */
 .qband {
   margin-top: 72px;
-  padding: 40px 0 48px;
+  padding: 40px 0 24px;
 }
 .qgrid {
   display: grid;
@@ -1504,17 +1499,17 @@ input:focus-visible + .chip > span {
   margin-top: 10px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--pale);
+  color: var(--mute);
 }
 .ring-fig figcaption a {
-  color: #ffffff;
+  color: var(--ink);
 }
 .qcard {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 0 16px;
   padding: 20px 0;
-  border-top: 1px solid var(--ink2);
+  border-top: 1px solid var(--line);
 }
 .qnum {
   display: flex;
@@ -1530,7 +1525,7 @@ input:focus-visible + .chip > span {
   color: var(--ink);
 }
 .qcard .meta {
-  color: var(--c);
+  color: var(--ci);
   margin-bottom: 6px;
 }
 .qcard-h {
@@ -1540,7 +1535,7 @@ input:focus-visible + .chip > span {
   font-size: 22px;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--ink);
   text-decoration: none;
 }
 .qcard-h:hover {
@@ -1557,8 +1552,9 @@ input:focus-visible + .chip > span {
   vertical-align: 1px;
 }
 .qcard .tag {
-  color: var(--ink);
-  background: var(--c);
+  padding: 0;
+  font-weight: 600;
+  color: var(--ci);
 }
 .tag-dark {
   color: #ffffff;
@@ -1568,7 +1564,7 @@ input:focus-visible + .chip > span {
   margin-top: 6px;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--pale);
+  color: var(--mute);
 }
 .link-row {
   margin-top: 8px;
@@ -1612,6 +1608,7 @@ input:focus-visible + .chip > span {
 }
 .ring-light .ring-line {
   stroke: var(--ink);
+  stroke-opacity: 0.28;
 }
 .ring-dot {
   fill: var(--c);
@@ -1626,6 +1623,10 @@ input:focus-visible + .chip > span {
 .ring-dot-mark {
   stroke: #ffffff;
   stroke-width: 3;
+}
+.ring-light .ring-dot-mark {
+  stroke: var(--ci);
+  stroke-width: 2;
 }
 .ring-num {
   font-family: var(--display);

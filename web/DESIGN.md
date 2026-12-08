@@ -107,7 +107,8 @@ Funnel faces are preloaded.
   title, a sentence on what it holds): the rest of What's new as a ledger (one item to a row: time,
   subject, headline, source in fixed columns, hairlines between; eight items, the rest behind "Show
   all"; the 72-hour strip only on the full What's new page), Worth the time with research nobody
-  covered, All the way down with every story, then the questions band. DECISIONS.md #38, #39, #40.
+  covered, All the way down with every story, then Questions we follow on white, the ring in thin
+  lines beside the questions that moved today. DECISIONS.md #38, #39, #40, #41.
 - Story cards are folders: a tab in the subject's tint with the subject and reference, the sheet
   hanging from a line of the same tint, no box. In a grid, cards share rows (CSS subgrid) so
   headlines, words and footers line up. Long reads sit on a pale grey card under a line in their subject's tint (a page of solid tints
@@ -116,7 +117,7 @@ Funnel faces are preloaded.
 - On wide screens every tinted band (story hero, topic hero, lead card, "next" band) insets its text
   44px, and the story's body lines up with its hero on both sides.
 - Charts drawn in SVG size their labels for the width they are drawn at; axis years are HTML.
-- Dark full-width bands (the questions band, the connections ring) bleed to the window edges from
+- Dark full-width bands (the connections ring, a question's own header) bleed to the window edges from
   inside the page column without widening the page.
 - Filters (subjects on What's new and Research, states on Tests) are text tabs, the chosen one
   underlined, and CSS-only: radio inputs and

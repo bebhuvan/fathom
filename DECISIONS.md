@@ -426,3 +426,13 @@ carries on from the fifth item, and All the way down shows every story. The fron
 colour stays in the subject dots. Rejected: two or three lead stories, which are All the way down
 moved up and bring back cards competing at the top; keeping the lead below the newest items,
 which still ranks one story; repeating the newest four in the ledger, which shows them twice.
+
+## 41. Questions we follow on white, not a black band (8 Dec 2026)
+
+Bhuvanesh did not like the black band at the foot of the home page. It was the one place the page
+shouted, and it made the end of the page feel like another site. The section is now white like
+every other, with the same opener, and the ring is drawn in its light form: thin grey lines, the
+topics' arcs in their colours, the questions that moved today numbered and ringed. The moved
+questions sit beside it on hairlines, "Today" in the subject's colour instead of a filled tag.
+Rejected: a pale grey tray, which sets the section apart again for no reason the reader needs.
+The connections page and a question's own header keep their dark bands for now.
