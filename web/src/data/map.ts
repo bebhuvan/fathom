@@ -160,3 +160,90 @@ export function topicCrossings(map: ConnectionsMap): Array<{ a: string; b: strin
   }
   return [...out.values()];
 }
+
+/** A run of linked questions, read left to right: `links[i]` joins `stations[i]` and `stations[i + 1]`. */
+export interface Chain {
+  stations: RingDot[];
+  links: RingLine[];
+  /** Connections between questions of this chain that are not next to each other in it. */
+  others: RingLine[];
+  /** True when one of its connections was made on `today`. */
+  isNew: boolean;
+}
+
+/**
+ * The questions as chains, for reading in rows: each group of connected questions becomes one or
+ * more runs, walked from an end where there is one and along the newest connection first. Chains
+ * with a connection made today come first, then by their newest connection. Questions with no
+ * connection are returned apart, in the collection's order. `today` is a day, YYYY-MM-DD.
+ */
+export function questionChains(map: ConnectionsMap, today: string): { chains: Chain[]; alone: Question[] } {
+  const slug = (d: RingDot) => d.question.thread.slug;
+  const edges = new Map<string, RingLine[]>();
+  for (const line of map.lines) {
+    for (const end of [slug(line.a), slug(line.b)]) edges.set(end, [...(edges.get(end) ?? []), line]);
+  }
+  const other = (line: RingLine, from: string) => (slug(line.a) === from ? line.b : line.a);
+  const newest = (xs: RingLine[]) => xs.slice().sort((x, y) => y.lastCrossed.localeCompare(x.lastCrossed));
+  const seen = new Set<string>();
+  const chains: Chain[] = [];
+
+  for (const dot of map.dots) {
+    if (seen.has(slug(dot)) || !edges.has(slug(dot))) continue;
+    // The whole group this question belongs to.
+    const group: RingDot[] = [];
+    const queue = [dot];
+    const inGroup = new Set([slug(dot)]);
+    while (queue.length > 0) {
+      const d = queue.shift()!;
+      group.push(d);
+      for (const line of edges.get(slug(d)) ?? []) {
+        const o = other(line, slug(d));
+        if (!inGroup.has(slug(o))) {
+          inGroup.add(slug(o));
+          queue.push(o);
+        }
+      }
+    }
+    const groupLines = new Set(group.flatMap((d) => edges.get(slug(d)) ?? []));
+    const used = new Set<RingLine>();
+    const runs: Chain[] = [];
+    while (group.some((d) => !seen.has(slug(d)))) {
+      const left = group.filter((d) => !seen.has(slug(d)));
+      const free = (d: RingDot) =>
+        (edges.get(slug(d)) ?? []).filter((l) => !seen.has(slug(other(l, slug(d)))));
+      const start = left.find((d) => free(d).length <= 1) ?? left[0]!;
+      const stations = [start];
+      const links: RingLine[] = [];
+      seen.add(slug(start));
+      for (;;) {
+        const here = stations.at(-1)!;
+        const step = newest(free(here))[0];
+        if (step === undefined) break;
+        const next = other(step, slug(here));
+        seen.add(slug(next));
+        stations.push(next);
+        links.push(step);
+        used.add(step);
+      }
+      runs.push({
+        stations,
+        links,
+        others: [],
+        isNew: links.some((l) => l.lastCrossed.slice(0, 10) === today),
+      });
+    }
+    const others = [...groupLines].filter((l) => !used.has(l));
+    if (runs[0] !== undefined) {
+      runs[0].others = others;
+      runs[0].isNew ||= others.some((l) => l.lastCrossed.slice(0, 10) === today);
+    }
+    chains.push(...runs.filter((r) => r.links.length > 0 || r.others.length > 0));
+  }
+
+  const last = (c: Chain) => newest([...c.links, ...c.others])[0]?.lastCrossed ?? "";
+  chains.sort((x, y) => Number(y.isNew) - Number(x.isNew) || last(y).localeCompare(last(x)));
+  const linked = new Set(map.lines.flatMap((l) => [slug(l.a), slug(l.b)]));
+  const alone = map.dots.filter((d) => !linked.has(slug(d))).map((d) => d.question);
+  return { chains, alone };
+}

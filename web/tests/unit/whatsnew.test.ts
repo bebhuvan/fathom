@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byDay, indiaDay, indiaTime, pulse, PULSE } from "../../src/data/whatsnew.ts";
+import {
+  byDay,
+  indiaDay,
+  indiaTime,
+  mostCarried,
+  pulse,
+  PULSE,
+  singleSource,
+} from "../../src/data/whatsnew.ts";
 import { wireEntry } from "./fixtures.ts";
 
 test("days and times are India time", () => {
@@ -39,4 +47,32 @@ test("the strip draws only the last 84 hours, stacks items in one slot, and coun
   assert.ok((p.marks[1]?.y ?? 0) < (p.marks[0]?.y ?? 0));
   for (const m of p.marks) assert.ok(m.x >= 0 && m.x <= PULSE.width && m.y >= 0);
   assert.equal(p.days.length, 3);
+});
+
+test("most carried: by how many sources had it, only items two or more had", () => {
+  const items = [
+    wireEntry({ accession_id: "a", source_count: 3, published_at: "2026-11-28T01:00:00Z" }),
+    wireEntry({ accession_id: "b", source_count: 1 }),
+    wireEntry({ accession_id: "c", source_count: 7 }),
+    wireEntry({ accession_id: "d", source_count: 3, published_at: "2026-11-28T09:00:00Z" }),
+  ];
+  assert.deepEqual(
+    mostCarried(items, 3).map((e) => e.accession_id),
+    ["c", "d", "a"],
+  );
+  assert.deepEqual(mostCarried([wireEntry({ source_count: 1 })], 3), []);
+});
+
+test("only one source: items with no other source, newest first", () => {
+  const related = wireEntry().lead_link;
+  const items = [
+    wireEntry({ accession_id: "old", published_at: "2026-11-27T01:00:00Z" }),
+    wireEntry({ accession_id: "many", source_count: 4 }),
+    wireEntry({ accession_id: "linked", related_links: [related] }),
+    wireEntry({ accession_id: "new", published_at: "2026-11-28T09:00:00Z" }),
+  ];
+  assert.deepEqual(
+    singleSource(items, 3).map((e) => e.accession_id),
+    ["new", "old"],
+  );
 });

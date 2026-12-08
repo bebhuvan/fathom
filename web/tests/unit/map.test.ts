@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildCollection } from "../../src/data/collection.ts";
-import { connectionsMap, RING_SIZE, topicCrossings } from "../../src/data/map.ts";
+import { connectionsMap, questionChains, RING_SIZE, topicCrossings } from "../../src/data/map.ts";
 import { emptyNetwork, input, thread } from "./fixtures.ts";
 
 const threads = [
@@ -85,4 +85,71 @@ test("a connection is drawn only with evidence we can show", () => {
     [["item-ok"]],
   );
   assert.ok(c.quarantine.some((n) => n.what === "the whole connection"));
+});
+
+test("chains: linked questions in a row from an end, today's first, the rest alone", () => {
+  const five = [...threads, thread({ slug: "e", guide_slug: "g2" })];
+  const ok = [receipt("item-ok")];
+  const network = {
+    ...emptyNetwork,
+    edges: [
+      { ...edge, thread_a: "a", thread_b: "b", last_crossed_at: "2026-11-20", receipts: ok },
+      {
+        ...edge,
+        thread_a: "b",
+        thread_b: "c",
+        verb_label: "Shared actor",
+        last_crossed_at: "2026-11-21",
+        receipts: ok,
+      },
+      { ...edge, thread_a: "d", thread_b: "e", last_crossed_at: "2026-12-08", receipts: ok },
+    ],
+  };
+  const map = connectionsMap(buildCollection(input({ threads: five, guides, network })));
+  const { chains, alone } = questionChains(map, "2026-12-08");
+  assert.deepEqual(
+    chains.map((c) => [c.isNew, c.stations.map((d) => d.question.thread.slug).sort()]),
+    [
+      [true, ["d", "e"]],
+      [false, ["a", "b", "c"]],
+    ],
+  );
+  assert.equal(chains[1]?.stations[1]?.question.thread.slug, "b");
+  assert.deepEqual(
+    chains[1]?.links.map((l) => l.verb),
+    ["Policy spillover", "Shared actor"],
+  );
+  assert.deepEqual(alone, []);
+});
+
+test("chains: a fork keeps every question and lists the extra connection", () => {
+  const ok = [receipt("item-ok")];
+  const network = {
+    ...emptyNetwork,
+    edges: [
+      { ...edge, thread_a: "a", thread_b: "b", receipts: ok },
+      { ...edge, thread_a: "a", thread_b: "c", receipts: ok },
+      { ...edge, thread_a: "a", thread_b: "d", receipts: ok },
+    ],
+  };
+  const map = connectionsMap(buildCollection(input({ threads, guides, network })));
+  const { chains, alone } = questionChains(map, "2026-12-08");
+  const ends = chains.flatMap((c) => [
+    ...c.stations.map((d) => d.question.thread.slug),
+    ...c.others.flatMap((l) => [l.a.question.thread.slug, l.b.question.thread.slug]),
+  ]);
+  assert.deepEqual([...new Set(ends)].sort(), ["a", "b", "c", "d"]);
+  assert.deepEqual(alone, []);
+  const drawn = chains.reduce((n, c) => n + c.links.length + c.others.length, 0);
+  assert.equal(drawn, 3);
+});
+
+test("chains: a question with no connection stands alone", () => {
+  const map = connectionsMap(buildCollection(input({ threads, guides })));
+  const { chains, alone } = questionChains(map, "2026-12-08");
+  assert.equal(chains.length, 0);
+  assert.deepEqual(
+    alone.map((q) => q.thread.slug),
+    ["a", "b", "c", "d"],
+  );
 });

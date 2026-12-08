@@ -100,3 +100,21 @@ export function pulse(entries: StreamEntry[], now: string): Pulse {
   }
   return { marks, days, left };
 }
+
+/**
+ * The items the most outlets carried, most first (newer first on a tie). An item counts only when
+ * at least two sources had it, so a quiet day shows fewer rather than padding the list.
+ */
+export function mostCarried(entries: StreamEntry[], n: number): StreamEntry[] {
+  return newestFirst(entries)
+    .filter((e) => e.source_count >= 2)
+    .sort((a, b) => b.source_count - a.source_count)
+    .slice(0, n);
+}
+
+/** Items only one source had, newest first: the reports nobody else picked up. */
+export function singleSource(entries: StreamEntry[], n: number): StreamEntry[] {
+  return newestFirst(entries)
+    .filter((e) => e.source_count <= 1 && e.related_links.length === 0)
+    .slice(0, n);
+}
