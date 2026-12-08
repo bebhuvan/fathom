@@ -28,6 +28,7 @@ const map = connectionsMap(collection);
 const PAPERS_FULL = 4;
 const PHONE_SHOWN = 6;
 const lead = today.stories[0];
+const knownStoryIds = new Set(collection.stories.map((s) => s.id));
 ---
 
 <Page
@@ -66,7 +67,7 @@ const lead = today.stories[0];
       {log.length > 0 ? (
         <>
           <Pulse entries={log} now={collection.logUpdated} />
-          <Wire entries={log} phoneShown={PHONE_SHOWN} endLink />
+          <Wire entries={log} phoneShown={PHONE_SHOWN} endLink knownStoryIds={knownStoryIds} />
         </>
       ) : (
         <p class="empty">Nothing has come in for this issue yet.</p>

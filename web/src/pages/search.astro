@@ -4,6 +4,7 @@
 // it is off.
 import Page from "../layouts/Page.astro";
 import TitleBlock from "../components/TitleBlock.astro";
+import { site } from "../site.config.ts";
 import { getCollection } from "../data/load.ts";
 import { searchDocuments } from "../data/search.ts";
 import { breadcrumbs } from "../data/structured.ts";
@@ -15,7 +16,7 @@ const n = (kind: string) => docs.filter((d) => d.kind === kind).length;
 
 <Page
   title="Search"
-  description="Search every story, question we follow, paper nobody covered, long read and short item Fathom has published."
+  description={`Search every story, question we follow, paper nobody covered, long read and short item ${site.name} has published.`}
   path="/search/"
   current="search"
   noindex

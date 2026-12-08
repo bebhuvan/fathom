@@ -117,6 +117,7 @@ Funnel faces are preloaded.
 | `/editions/`, `/editions/<n>/`      | Past issues; one issue in full                                                                                                                                             |
 | `/search/`                          | Search over everything published, with filters by kind                                                                                                                     |
 | `/about/`                           | What Fathom is, the three speeds, how a story is made, the marks, and who makes it                                                                                         |
+| `/rss/`                             | A love letter to RSS: why open feeds endure and how to subscribe                                                                                                           |
 | `/404`, `/offline/`                 | Not found; offline and not saved                                                                                                                                           |
 
 ## Components (`src/components/`)

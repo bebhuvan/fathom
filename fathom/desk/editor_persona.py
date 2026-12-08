@@ -17,6 +17,7 @@ from collections.abc import Callable
 import json
 import re
 
+from fathom.desk.text_hygiene import clean_snippet_for_llm
 from fathom.llm.router import NIMRouter, parse_json_object
 
 FATHOM_EDITORIAL_CHARTER = """FATHOM EDITORIAL CHARTER:
@@ -46,7 +47,8 @@ ANTI-TASTE REJECTION LIST (Cut aggressively):
 SPEED_SELECTION_BRIEFS: dict[str, str] = {
     "stream": (
         "SPEED 1 (`STREAM` — A minute): Select the sharpest fast-moving factual developments from the last 72h purely on consequential merit. "
-        "Keep distinct mechanisms, hard numbers, primary policy shifts, and non-obvious domain events. "
+        "Keep distinct mechanisms, hard numbers, primary policy shifts, and non-obvious primary technical releases/evals "
+        "(preferring primary labs/institutes like OpenAI, DeepMind, Anthropic, METR, Epoch AI, and UK AISI over secondary wire rewrites). "
         "CUT aggressively: redundant wire items duplicating another cluster's event, routine PR/product chatter, narrow bureaucratic circulars, and weak filler."
     ),
     "opening_lines": (
@@ -77,14 +79,15 @@ def build_batch_judge_system_prompt() -> str:
         f"{FATHOM_EDITORIAL_CHARTER}\n\n"
         "TASK: Score each item in the input JSON array independently and return ONLY valid JSON:\n"
         "{\"scores\": {\"<id>\": {\"information_gain\": 0.0-3.0, \"primary_class\": \"EC|GP|AI|EN|SC|HI|SO|VA\", "
-        "\"domain_confidence\": 0.0-1.0, \"half_life\": \"pulse|arc|lindy\", \"is_promo_prob\": 0.0-1.0, \"india_prob\": 0.0-1.0}}}.\n"
+        "\"domain_confidence\": 0.0-1.0, \"half_life\": \"pulse|arc|lindy\", \"is_promo_prob\": 0.0-1.0, \"india_prob\": 0.0-1.0, \"is_english\": true|false}}}.\n"
         "Calibration rubric for `information_gain` (generalist intellectual payoff):\n"
         "  - 0.2 to 1.0: Ceremonial speech, routine auction/circular, vendor PR, link roundup, affiliate fluff, or empty teaser.\n"
         "  - 1.1 to 1.65: Competent domain update, routine wire coverage, or incremental benchmark/commentary.\n"
         "  - 1.7 to 2.35: Sharp non-obvious causal mechanism, base-rate correction, counter-intuitive empirical finding, or strong synthesis essay.\n"
         "  - 2.4 to 3.0: Landmark primary paper/dataset, definitive technical/historical audit, or frame-shifting work.\n"
-        "Domains: EC (Macro/Markets), GP (Geopolitics/Statecraft), AI (AI/Computing), EN (Energy/Climate/Minerals), "
-        "SC (Science/Bio), HI (History/Law/Institutions), SO (Society/Demography), VA (Varia/Culture/Philosophy)."
+        "Domains: EC (Macro/Markets/Taxation/Trade), GP (Geopolitics/Statecraft/Security), AI (AI/Computing/Chips/Crypto), "
+        "EN (Energy/Grid/Minerals/Climate), SC (Science/Bio/Medicine), HI (History/Law/Institutions/Governance), "
+        "SO (Society/Demography/Health/Education/Poverty), VA (Varia — ONLY for literary/cultural/cross-cutting essays that truly do not fit EC/GP/AI/EN/SC/HI/SO)."
     )
 
 
@@ -111,7 +114,7 @@ def select_slate_with_editor(
     if target_count <= 0 or not candidates:
         return [], {"mode": "empty", "speed": speed_key, "input_count": len(candidates), "selected_count": 0}
 
-    capped_input = list(candidates[:44])
+    capped_input = list(candidates[:56])
     if router is None or not router.config.nvidia_api_key or len(capped_input) <= 1:
         chosen = capped_input[:target_count]
         return chosen, {
@@ -233,7 +236,7 @@ def select_stream_clusters_with_editor(
             "pedigree": str((cl.get("lead") or {}).get("pedigree") or ""),
             "format_kind": str((cl.get("lead") or {}).get("format_kind") or ""),
             "title": _clean_text((cl.get("lead") or {}).get("title"), 160),
-            "snippet": _clean_text((cl.get("lead") or {}).get("clean_text"), 240),
+            "snippet": clean_snippet_for_llm(str((cl.get("lead") or {}).get("clean_text") or ""), str((cl.get("lead") or {}).get("title") or ""), 280),
             "member_count": len(cl.get("members") or []),
         },
     )
@@ -259,9 +262,11 @@ def select_opening_lines_with_editor(
             "format_kind": str(it.get("format_kind") or ""),
             "region": str(it.get("region") or "global"),
             "beat": str(it.get("beat") or ""),
-            "char_len": int(it.get("char_len") or 0),
+            "domain": str(it.get("catalogue_class") or ""),
+            "word_count": int(it.get("word_count") or 0),
+            "char_len": int(it.get("full_char_len") or it.get("char_len") or 0),
             "title": _clean_text(it.get("title"), 160),
-            "excerpt": _clean_text(it.get("clean_text"), 320),
+            "excerpt": clean_snippet_for_llm(str(it.get("clean_text") or ""), str(it.get("title") or ""), 360),
         },
     )
 
@@ -288,8 +293,9 @@ def select_unheard_with_editor(
             "silence_score": float(p.get("silence_score") or 0.0),
             "region": str(p.get("region") or "global"),
             "beat": str(p.get("beat") or ""),
+            "domain": str(p.get("catalogue_class") or ""),
             "title": _clean_text(p.get("title"), 160),
-            "excerpt": _clean_text(p.get("clean_text"), 320),
+            "excerpt": clean_snippet_for_llm(str(p.get("clean_text") or ""), str(p.get("title") or ""), 360),
         },
     )
 

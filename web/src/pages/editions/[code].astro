@@ -3,6 +3,7 @@
 // made. The latest issue is also the home page; this address keeps it once the day is over.
 import Page from "../../layouts/Page.astro";
 import TitleBlock from "../../components/TitleBlock.astro";
+import { site } from "../../site.config.ts";
 import SectionHead from "../../components/SectionHead.astro";
 import StoryCard from "../../components/StoryCard.astro";
 import ReadCard from "../../components/ReadCard.astro";
@@ -33,7 +34,7 @@ const n = edition.counts;
 
 <Page
   title={`${name}, ${formatLongDay(edition.date)}`}
-  description={`Fathom ${name}, ${formatLongDay(edition.date)}: ${count(edition.stories.length, "story", "stories")} with the test that would prove each wrong, ${count(edition.longReads.length, "long read", "long reads")} and ${count(edition.research.length, "paper", "papers")} nobody else covered.`}
+  description={`${site.name} ${name}, ${formatLongDay(edition.date)}: ${count(edition.stories.length, "story", "stories")} with the test that would prove each wrong, ${count(edition.longReads.length, "long read", "long reads")} and ${count(edition.research.length, "paper", "papers")} nobody else covered.`}
   path={path}
   current="issues"
   jsonLd={[

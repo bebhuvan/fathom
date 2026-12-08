@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 import hashlib
 import json
+import math
 import re
 import sqlite3
 import time
@@ -16,6 +17,11 @@ import urllib.parse
 
 from fathom.config import FathomConfig
 from fathom.db import unpack_vector_f32
+from fathom.desk.text_hygiene import (
+    clean_snippet_for_llm,
+    is_non_english_text,
+    normalize_shared_article_url,
+)
 from fathom.guards.epistemic_guard import validate_packet_eligibility
 from fathom.ingest.openalex import OpenAlexClient
 from fathom.ingest.pdf_waterfall import upgrade_candidate_item_pdf
@@ -36,63 +42,62 @@ NON_ESSAY_OPENING_RE = re.compile(
     re.I,
 )
 
-EVERGREEN_SKIP_HOSTS = (
-    "wikipedia.org",
-    "wikimedia.org",
-    "wiktionary.org",
-    "youtube.com",
-    "youtu.be",
-    "open.spotify.com",
-    "podcasts.apple.com",
-    "amazon.com",
-    "amzn.to",
-    "goodreads.com",
-    "archive.org",
+PROCEDURAL_NOTICE_RE = re.compile(
+    r"\b(?:certificates?\s+of\s+authorisation|automated\s+teller\s+machines?|corrigendum|"
+    r"tender\s+notice|auction\s+result|underwriting\s+auctions?|press\s+release:\s*auction|"
+    r"variable\s+rate\s+(?:repo|reverse\s+repo)|liquidity\s+adjustment\s+facility|"
+    r"call,\s*notice\s+and\s+term\s+money\s+markets|half\s+yearly\s+report\s+on\s+management\s+of\s+foreign\s+exchange|"
+    r"master\s+direction\s*[–—-]\s*amendment|list\s+of\s+holidays|caution\s+advice|recruitment\s+for)\b",
+    re.I,
 )
 
-OLD_PREPRINT_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(?:0\d|1\d|2[0-4])\d{2}\.", re.I)
+_SHARED_RARE_STOPWORDS = frozenset(
+    "about after against among analysis around because before between china global government "
+    "india international market markets policy report research review should state states study "
+    "their there these those through toward towards under using where which while world would could".split()
+)
 
 
 def _source_family_key(source_id: str) -> str:
     sid = str(source_id or "")
-    for pref in ("repec-nep-", "arxiv-", "rbi-", "fed-", "economist-", "ft-"):
+    for pref in (
+        "repec-nep-",
+        "arxiv-",
+        "rbi-",
+        "fed-",
+        "economist-",
+        "ft-",
+        "thehindu-",
+        "indianexpress-",
+        "guardian-",
+        "bbc-",
+        "nyt-",
+        "wsj-",
+        "reuters-",
+        "npr-",
+        "france24-",
+        "anthropic-",
+        "google-",
+    ):
         if sid.startswith(pref):
             return pref.rstrip("-")
     return sid
 
 
 def _normalize_shared_link_key(url: str) -> str:
-    try:
-        p = urllib.parse.urlsplit((url or "").strip())
-    except Exception:
-        return ""
-    if p.scheme not in ("http", "https") or not p.netloc:
-        return ""
-    host = p.netloc.lower().lstrip("www.")
-    path = p.path.rstrip("/")
-    if not path or len(path) < 4:
-        return ""
-    if any(host == h or host.endswith(f".{h}") for h in EVERGREEN_SKIP_HOSTS):
-        return ""
-    if host in (
-        "twitter.com",
-        "x.com",
-        "bsky.app",
-        "mastodon.social",
-        "news.ycombinator.com",
-        "techmeme.com",
-        "mediagazer.com",
-        "linkedin.com",
-        "facebook.com",
-        "substack.com",
-        "news.google.com",
-    ):
-        return ""
-    if "google.com" in host and path.startswith("/preferences"):
-        return ""
-    if OLD_PREPRINT_RE.search(url):
-        return ""
-    return f"{host}{path}"
+    return normalize_shared_article_url(url)
+
+
+def rare_title_tokens(title: str) -> set[str]:
+    """High-signal proper-noun / rare domain terms (`>= 5` chars or uppercase acronyms/numbers) for story matching."""
+    out: set[str] = set()
+    for w in re.findall(r"[A-Za-z0-9\-]{3,}", title or ""):
+        wl = w.lower().strip("-")
+        if not wl or wl in _SHARED_RARE_STOPWORDS or wl in _TITLE_STOPWORDS:
+            continue
+        if len(wl) >= 5 or w.isupper() or any(ch.isdigit() for ch in wl):
+            out.add(wl)
+    return out
 
 
 _TITLE_STOPWORDS = {
@@ -377,10 +382,11 @@ def load_factual_pool(
     rows = conn.execute(
         """
         SELECT i.id, i.source_id, i.title, i.url, i.canonical_url, i.doi,
-               i.published_at, i.published_ts, i.clean_text, i.char_len, i.numeric_density,
-               i.outbound_links_json, i.content_hash, i.access_state, i.evidence_depth,
+               i.published_at, i.published_ts, i.clean_text, i.char_len, i.full_char_len, i.word_count,
+               i.numeric_density, i.outbound_links_json, i.content_hash, i.access_state, i.evidence_depth,
                i.has_paywall, i.paywall_prob, i.ui_icon, i.pdf_url, i.pdf_page_count, i.pdf_status,
                s.name AS source_name, s.tier, s.pedigree, s.region, s.beat,
+               COALESCE(s.ingest_kind, 'rss') AS ingest_kind,
                COALESCE(s.primary_speed, 'slow_read') AS primary_speed,
                COALESCE(s.eligible_speeds_json, '["fast","slow_read","deep"]') AS eligible_speeds_json,
                COALESCE(s.format_kind, 'analyst_dispatch') AS format_kind,
@@ -394,10 +400,14 @@ def load_factual_pool(
         """
     ).fetchall()
 
+    oa_max_age_sec = max(max_age_sec, 45 * 86400)
     all_factual: list[dict] = []
     for r in rows:
         pub_ts = int(r["published_ts"] or 0)
-        is_recent = (pub_ts > 0) and ((now - pub_ts) <= max_age_sec)
+        ingest_kind = str(r["ingest_kind"] or "rss")
+        format_kind = str(r["format_kind"] or "analyst_dispatch")
+        win_sec = oa_max_age_sec if (ingest_kind == "openalex" or format_kind == "peer_reviewed_journal") else max_age_sec
+        is_recent = (pub_ts > 0) and ((now - pub_ts) <= win_sec)
         try:
             elig_speeds = json.loads(r["eligible_speeds_json"] or '["fast","slow_read","deep"]')
             if not isinstance(elig_speeds, list):
@@ -413,9 +423,10 @@ def load_factual_pool(
                 "pedigree": str(r["pedigree"]),
                 "region": str(r["region"]),
                 "beat": str(r["beat"]),
+                "ingest_kind": ingest_kind,
                 "primary_speed": str(r["primary_speed"]),
                 "eligible_speeds": [str(sp) for sp in elig_speeds],
-                "format_kind": str(r["format_kind"]),
+                "format_kind": format_kind,
                 "source_status": str(r["source_status"]),
                 "title": str(r["title"]),
                 "url": str(r["url"]),
@@ -426,6 +437,8 @@ def load_factual_pool(
                 "is_recent": is_recent,
                 "clean_text": str(r["clean_text"]),
                 "char_len": int(r["char_len"]),
+                "full_char_len": int(r["full_char_len"] or 0),
+                "word_count": int(r["word_count"] or 0),
                 "numeric_density": float(r["numeric_density"]),
                 "outbound_links": json.loads(r["outbound_links_json"] or "[]"),
                 "content_hash": str(r["content_hash"]),
@@ -473,51 +486,44 @@ def load_factual_pool(
         if it["is_recent"]
         and it["id"] not in excluded
         and not CROSSPOST_TITLE_RE.search(it["title"])
+        and not PROCEDURAL_NOTICE_RE.search(it["title"])
+        and not is_non_english_text(it["title"], it["clean_text"])
     ]
-    # Pre-balance per source before LLM batch scoring so MiniMax's call budget covers the diverse frontier!
-    pre_by_src: dict[str, list[dict]] = defaultdict(list)
-    for it in recent_candidates:
-        pre_by_src[it["source_id"]].append(it)
-    balanced_for_judge: list[dict] = []
-    for _, s_list in pre_by_src.items():
-        s_list.sort(
-            key=lambda x: (
-                (1 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0),
-                x["published_ts"],
-                min(x["char_len"], 10000),
-            ),
-            reverse=True,
-        )
-        cap = 4 if s_list and s_list[0].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL") else 2
-        balanced_for_judge.extend(s_list[:cap])
-    balanced_for_judge.sort(key=lambda x: x["published_ts"], reverse=True)
+    recent_candidates.sort(key=lambda x: (x["published_ts"], min(x["char_len"], 10000)), reverse=True)
 
+    # Full-pool batched LLM triage (SQLite-cached): no pre-judge source slicing so no hidden gem is dropped blindly!
     judge = DecisionJudge(conn, router=router)
-    scores_by_id = judge.score_pool(balanced_for_judge, max_live_calls=22 if router else 0)
+    scores_by_id = judge.score_pool(recent_candidates, max_live_calls=220 if router else 0)
 
     by_src: dict[str, list[dict]] = defaultdict(list)
-    for it in balanced_for_judge:
+    for it in recent_candidates:
         sc = scores_by_id.get(it["id"])
         if sc and sc.is_promo_or_roundup_prob >= 0.55:
+            continue
+        if sc and getattr(sc, "is_english", True) is False:
             continue
         if sc:
             it["information_gain"] = sc.information_gain
             it["catalogue_class"] = sc.primary_class
+            it["domain_confidence"] = float(sc.domain_confidence)
+            it["region_lens"] = sc.region_lens
             it["secondary_classes"] = sc.secondary_classes
             it["half_life"] = sc.half_life
         by_src[it["source_id"]].append(it)
 
-    # Balance across source families (`repec-nep-*`, `arxiv-*`, `rbi-*`, `economist-*`) so firehoses never crowd out indie blogs
+    # Keep highest-scoring items per source/family AFTER full triage so merit beats blind recency
     per_src_trimmed: list[dict] = []
     for _, s_items in by_src.items():
         s_items.sort(
             key=lambda x: (
-                float(x.get("information_gain", 1.4)) * 1.2
+                float(x.get("information_gain", 1.4)) * 1.25
                 + (0.55 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0)
+                + (0.15 if x["access_state"] == AccessState.OPEN_FULL_TEXT.value else 0.0)
             ),
             reverse=True,
         )
-        src_cap = 5 if s_items and s_items[0].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL") else 3
+        ped = s_items[0].get("pedigree") if s_items else ""
+        src_cap = 8 if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL", "THINK_TANK") else 4
         per_src_trimmed.extend(s_items[:src_cap])
 
     per_src_trimmed.sort(
@@ -534,13 +540,20 @@ def load_factual_pool(
     family_counts: dict[str, int] = defaultdict(int)
     tier_counts: dict[int, int] = defaultdict(int)
     for it in per_src_trimmed:
-        if len(recent_pool) >= 280:
+        if len(recent_pool) >= 720:
             break
         fam = _source_family_key(it["source_id"])
-        fam_cap = 12 if fam in ("repec-nep", "arxiv", "rbi", "fed", "economist") else 5 if it["tier"] == 1 else 3
+        if it.get("format_kind") == "news_wire":
+            fam_cap = 3
+        elif fam in ("repec-nep", "arxiv", "rbi", "fed", "economist"):
+            fam_cap = 36
+        elif it["tier"] == 1:
+            fam_cap = 10
+        else:
+            fam_cap = 5
         if family_counts[fam] >= fam_cap:
             continue
-        if tier_counts[int(it["tier"])] >= (125 if int(it["tier"]) == 1 else 100):
+        if tier_counts[int(it["tier"])] >= (400 if int(it["tier"]) == 1 else 320):
             continue
         family_counts[fam] += 1
         tier_counts[int(it["tier"])] += 1
@@ -576,9 +589,14 @@ def _format_packet_member(conn: sqlite3.Connection, idx: int, m: dict) -> dict:
         "pdf_url": m.get("pdf_url", ""),
         "pdf_page_count": m.get("pdf_page_count", 0),
         "char_len": int(m.get("char_len") or len(m.get("clean_text") or "")),
+        "full_char_len": int(m.get("full_char_len") or 0),
+        "word_count": int(m.get("word_count") or 0),
         "format_kind": str(m.get("format_kind") or ""),
         "primary_speed": str(m.get("primary_speed") or ""),
         "eligible_speeds": list(m.get("eligible_speeds") or []),
+        "catalogue_class": str(m.get("catalogue_class") or ""),
+        "domain_confidence": float(m.get("domain_confidence") or 0.0),
+        "region_lens": str(m.get("region_lens") or ""),
         "clean_text": m["clean_text"][:5500],
         "chunks": [
             {
@@ -667,6 +685,19 @@ def assemble_edition_candidates(
     embedded_items = [it for it in recent_pool if it["id"] in vecs]
     by_id = {it["id"]: it for it in embedded_items}
 
+    def _l2_normalize(v: list[float]) -> list[float]:
+        nrm = math.sqrt(math.sumprod(v, v))
+        return [x / nrm for x in v] if nrm else v
+
+    unit_vecs: dict[str, list[float]] = {iid: _l2_normalize(v) for iid, v in vecs.items()}
+    unit_prior_vecs: list[list[float]] = [_l2_normalize(pv) for pv in prior_leaf_vecs if pv]
+
+    def _u_cos(u1: list[float], u2: list[float]) -> float:
+        if len(u1) != len(u2):
+            m = min(len(u1), len(u2))
+            return math.sumprod(u1[:m], u2[:m])
+        return math.sumprod(u1, u2)
+
     # Build outbound shared-link index across recent embedded items + link radar so shared citations boost packets!
     radar_cited_keys: set[str] = set()
     for rit in radar_items or []:
@@ -710,18 +741,20 @@ def assemble_edition_candidates(
             continue
         if float(a.get("information_gain", 1.5)) < 1.30:
             continue
-        va = vecs[a["id"]]
-        if prior_leaf_vecs and max(cosine_similarity(va, pv) for pv in prior_leaf_vecs) >= 0.80:
+        va = unit_vecs[a["id"]]
+        if unit_prior_vecs and max(_u_cos(va, pv) for pv in unit_prior_vecs) >= 0.80:
             continue
         sims: list[tuple[float, dict, float, bool]] = []
+        a_src_id = a["source_id"]
+        a_fam = _source_family_key(a_src_id)
         for j, b in enumerate(embedded_items):
-            if i == j or b["source_id"] == a["source_id"]:
+            if i == j or b["source_id"] == a_src_id:
                 continue
             if float(b.get("information_gain", 1.5)) < 1.15:
                 continue
-            if _source_family_key(a["source_id"]) == _source_family_key(b["source_id"]) and a["tier"] == 1 and b["tier"] == 1:
+            if _source_family_key(b["source_id"]) == a_fam and a["tier"] == 1 and b["tier"] == 1:
                 continue
-            raw_cos = cosine_similarity(va, vecs[b["id"]])
+            raw_cos = _u_cos(va, unit_vecs[b["id"]])
             # Block near-duplicate crossposts / syndicated copies from pretending to be independent sources!
             if _is_syndicated_duplicate_pair(a, b, raw_cos):
                 continue
@@ -754,36 +787,61 @@ def assemble_edition_candidates(
     beat_counts: dict[str, int] = defaultdict(int)
     tier3_counts: dict[str, int] = defaultdict(int)
 
+    def _overlaps_existing_packet(cand_items: list[dict], cand_centroid: list[float]) -> bool:
+        for ep in packets:
+            if cosine_similarity(cand_centroid, ep["centroid"]) >= 0.44:
+                return True
+            for ci in cand_items:
+                vc = vecs.get(ci["id"])
+                if not vc:
+                    continue
+                for es in ep["sources"]:
+                    ve = vecs.get(es["item_id"])
+                    if ve and cosine_similarity(vc, ve) >= 0.58:
+                        return True
+                    if ve and len(rare_title_tokens(ci.get("title", "")) & rare_title_tokens(es.get("title", ""))) >= 2 and cosine_similarity(vc, ve) >= 0.36:
+                        return True
+        return False
+
+    rerank_calls = 0
+    max_rerank_calls = max(24, max_packets * 3)
     for _, anchor, top_sims in anchor_candidates:
         if len(packets) >= max_packets:
             break
         if anchor["id"] in used_ids:
             continue
         bb = _topic_bucket(anchor["beat"], anchor["title"], anchor["clean_text"])
-        if beat_counts[bb] >= 2:
+        if beat_counts[bb] >= 3 and max_packets <= 10:
             continue
         if anchor["tier"] == 3 and tier3_counts[anchor["source_id"]] >= 1:
             continue
-        if any(cosine_similarity(vecs[anchor["id"]], p["centroid"]) >= 0.48 for p in packets):
+        if _overlaps_existing_packet([anchor], vecs[anchor["id"]]):
             continue
 
         avail = [
             b
-            for _, b, _, _ in top_sims
-            if b["id"] not in used_ids and not (b["tier"] == 3 and tier3_counts[b["source_id"]] >= 1)
-        ][:8]
+            for _, b, c_ab, sh_ab in top_sims
+            if b["id"] not in used_ids
+            and not (b["tier"] == 3 and tier3_counts[b["source_id"]] >= 1)
+            and (c_ab >= 0.36 or (sh_ab and c_ab >= 0.30))
+            and not _is_syndicated_duplicate_pair(anchor, b, c_ab)
+        ][:10]
         if not avail:
             continue
 
-        q_txt = f"{anchor['title']}. {anchor['clean_text'][:1000]}"
-        p_txts = [f"{c['title']}. {c['clean_text'][:1000]}" for c in avail]
-        fallback_cos = [cosine_similarity(vecs[anchor["id"]], vecs[c["id"]]) * 4.0 - 2.2 for c in avail]
-        ranked = router.rerank(q_txt, p_txts, fallback_scores=fallback_cos)
+        fallback_cos = [_u_cos(unit_vecs[anchor["id"]], unit_vecs[c["id"]]) * 4.0 - 2.2 for c in avail]
+        if rerank_calls < max_rerank_calls and router.config.nvidia_api_key:
+            q_txt = f"{anchor['title']}. {clean_snippet_for_llm(anchor['clean_text'], anchor['title'], 1000)}"
+            p_txts = [f"{c['title']}. {clean_snippet_for_llm(c['clean_text'], c['title'], 1000)}" for c in avail]
+            ranked = router.rerank(q_txt, p_txts, fallback_scores=fallback_cos)
+            rerank_calls += 1
+        else:
+            ranked = sorted(enumerate(fallback_cos), key=lambda x: x[1], reverse=True)
 
         companions: list[tuple[float, dict]] = []
         seen_pref = {_source_family_key(anchor["source_id"]) if anchor["tier"] == 1 else anchor["source_id"]}
         for orig_idx, logit in ranked:
-            if len(companions) >= 3:
+            if len(companions) >= 4:
                 break
             cand = avail[orig_idx]
             pref = _source_family_key(cand["source_id"]) if cand["tier"] == 1 else cand["source_id"]
@@ -807,13 +865,16 @@ def assemble_edition_candidates(
             continue
 
         members = [anchor] + [c for _, c in companions]
+        dim = len(vecs[anchor["id"]])
+        centroid = [sum(vecs[m["id"]][d] for m in members) / len(members) for d in range(dim)]
+        if _overlaps_existing_packet(members, centroid):
+            continue
+
         pkt_hash = hashlib.sha256("|".join(sorted(m["id"] for m in members)).encode("utf-8")).hexdigest()[:10]
         pkt_id = f"pkt-{pkt_hash}"
         if pkt_id in prior_pkt_ids:
             continue
 
-        dim = len(vecs[anchor["id"]])
-        centroid = [sum(vecs[m["id"]][d] for m in members) / len(members) for d in range(dim)]
         if prior_leaf_vecs and max(cosine_similarity(centroid, pv) for pv in prior_leaf_vecs) >= 0.80:
             continue
 
@@ -843,14 +904,6 @@ def assemble_edition_candidates(
         )
 
     # 2. Speed 2B: Worth the time — Research nobody covered (`Unheard` / journals, working papers, preprints, think-tank & gov briefs)
-    procedural_notice_re = re.compile(
-        r"\b(?:certificates?\s+of\s+authorisation|automated\s+teller\s+machines?|corrigendum|"
-        r"tender\s+notice|auction\s+result|underwriting\s+auctions?|press\s+release:\s*auction|"
-        r"variable\s+rate\s+(?:repo|reverse\s+repo)|liquidity\s+adjustment\s+facility|"
-        r"call,\s*notice\s+and\s+term\s+money\s+markets|half\s+yearly\s+report\s+on\s+management\s+of\s+foreign\s+exchange|"
-        r"master\s+direction\s*[–—-]\s*amendment|list\s+of\s+holidays|caution\s+advice|recruitment\s+for)\b",
-        re.I,
-    )
     def _is_preprint_item(it: dict) -> bool:
         return it.get("format_kind") == "preprint" or str(it.get("source_id") or "").startswith(("arxiv-", "biorxiv-", "medrxiv-"))
 
@@ -869,18 +922,19 @@ def assemble_edition_candidates(
         and it["id"] not in prior_item_ids
         and it["access_state"] in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value)
         and (it["access_state"] == AccessState.OPEN_FULL_PDF.value or it["char_len"] >= 1100)
-        and not procedural_notice_re.search(it["title"] or "")
+        and not PROCEDURAL_NOTICE_RE.search(it["title"] or "")
     ]
+    tier23_unit = [unit_vecs[b["id"]] for b in embedded_items if b["tier"] in (2, 3) and b["id"] in unit_vecs]
     silence_ranked = []
     for p in research_unused:
-        if prior_leaf_vecs and max(cosine_similarity(vecs[p["id"]], pv) for pv in prior_leaf_vecs) >= 0.82:
+        up = unit_vecs[p["id"]]
+        if unit_prior_vecs and max(_u_cos(up, pv) for pv in unit_prior_vecs) >= 0.82:
             continue
         is_prep = _is_preprint_item(p)
         # arXiv / bioRxiv / medRxiv gate: unreviewed preprints must have full PDF & high information_gain
         if is_prep and (p["access_state"] != AccessState.OPEN_FULL_PDF.value or float(p.get("information_gain", 1.5)) < 1.85):
             continue
-        blog_sims = [cosine_similarity(vecs[p["id"]], vecs[b["id"]]) for b in embedded_items if b["tier"] in (2, 3)]
-        max_bs = max(blog_sims) if blog_sims else 0.0
+        max_bs = max((_u_cos(up, ub) for ub in tier23_unit), default=0.0)
         pdf_bonus = 1.15 if p["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0
         # Modest preference for peer-reviewed journals / briefs over unreviewed preprints
         review_bonus = 0.28 if p.get("format_kind") in ("peer_reviewed_journal", "think_tank_brief", "gov_policy_brief") else 0.0
@@ -944,11 +998,18 @@ def assemble_edition_candidates(
         "sci-advances",
         "nature-comms",
         "oa-bmj",
+        "oa-bmj-global-health",
+        "oa-plos-global-pub-health",
+        "oa-lancet",
+        "oa-lancet-public-health",
+        "oa-nature-medicine",
+        "oa-nature-neuroscience",
+        "oa-annual-rev-public-health",
     }
     bio_count = 0
     preprint_count = 0
     for s_score, max_bs, p in silence_ranked:
-        if len(paper_to_pulse) >= 24:
+        if len(paper_to_pulse) >= 40:
             break
         if s_score < 2.6:
             continue
@@ -960,9 +1021,9 @@ def assemble_edition_candidates(
         if is_prep and preprint_count >= 2:
             continue
         is_bio = sid in bio_sources
-        if is_bio and (bio_count >= 2 or per_src_p[sid] >= 1):
+        if is_bio and (bio_count >= 4 or per_src_p[sid] >= 1):
             continue
-        if per_src_p[sid] >= 2 or per_fam_p[fam] >= 2:
+        if per_src_p[sid] >= 2 or per_fam_p[fam] >= 5:
             continue
         per_src_p[sid] += 1
         per_fam_p[fam] += 1
@@ -999,32 +1060,34 @@ def assemble_edition_candidates(
         and not CROSSPOST_TITLE_RE.search(it["title"])
         and not NON_ESSAY_OPENING_RE.search(f"{it['title']}\n{it['clean_text'][:500]}")
         and not PROMO_OR_ROUNDUP_RE.search(it["title"])
+        and not is_non_english_text(it["title"], it["clean_text"])
     ]
-    # Diversify pre-filter per source (`<= 2` per writer) so one prolific daily newsletter doesn't monopolize candidate slots
-    by_indie_src: dict[str, list[dict]] = defaultdict(list)
-    for it in indie_raw:
-        by_indie_src[it["source_id"]].append(it)
-    indie_candidates: list[dict] = []
-    for _, s_list in by_indie_src.items():
-        s_list.sort(key=lambda x: x["published_ts"], reverse=True)
-        indie_candidates.extend(s_list[:1])
-    indie_candidates.sort(key=lambda x: (x["published_ts"], x["char_len"]), reverse=True)
-    indie_candidates = indie_candidates[:180]
+    indie_raw.sort(key=lambda x: (x["published_ts"], x["char_len"]), reverse=True)
 
+    # Score EVERY eligible 30-day open essay via cached batched triage (no blind 1-per-source / [:180] trim!)
     indie_judge = DecisionJudge(conn, router=router)
-    indie_scores = indie_judge.score_pool(indie_candidates, max_live_calls=20)
-    indie_pool = [
-        it
-        for it in indie_candidates
-        if it["id"] in indie_scores
-        and indie_scores[it["id"]].is_promo_or_roundup_prob < 0.45
-        and indie_scores[it["id"]].information_gain >= 1.45
-        and indie_scores[it["id"]].half_life in ("lindy", "arc")
-    ]
+    indie_scores = indie_judge.score_pool(indie_raw, max_live_calls=220 if router else 0)
+    indie_pool: list[dict] = []
+    for it in indie_raw:
+        sc = indie_scores.get(it["id"])
+        if not sc:
+            continue
+        if sc.is_promo_or_roundup_prob >= 0.45 or getattr(sc, "is_english", True) is False:
+            continue
+        if sc.information_gain < 1.45 or sc.half_life not in ("lindy", "arc"):
+            continue
+        it["information_gain"] = sc.information_gain
+        it["catalogue_class"] = sc.primary_class
+        it["domain_confidence"] = float(sc.domain_confidence)
+        it["region_lens"] = sc.region_lens
+        it["secondary_classes"] = sc.secondary_classes
+        it["half_life"] = sc.half_life
+        indie_pool.append(it)
+
     indie_pool.sort(
         key=lambda x: (
-            indie_scores[x["id"]].information_gain * 2.2
-            + (0.55 if indie_scores[x["id"]].half_life == "lindy" else 0.0)
+            float(x.get("information_gain", 1.45)) * 2.2
+            + (0.55 if x.get("half_life") == "lindy" else 0.0)
             + (0.45 if x["pedigree"] in ("INDIE_ESSAY", "INDIE_BLOG") else 0.0)
             + min(x["char_len"], 16000) / 8000.0
             + min(x["numeric_density"], 10.0) * 0.12
@@ -1035,12 +1098,12 @@ def assemble_edition_candidates(
     seen_i_src: set[str] = set()
     domain_i_counts: dict[str, int] = defaultdict(int)
     for it in indie_pool:
-        if len(indie_long_reads) >= 16:
+        if len(indie_long_reads) >= 32:
             break
         if it["source_id"] in seen_i_src:
             continue
         dom = indie_scores[it["id"]].primary_class
-        if domain_i_counts[dom] >= 4:
+        if domain_i_counts[dom] >= 6:
             continue
         seen_i_src.add(it["source_id"])
         domain_i_counts[dom] += 1
@@ -1051,6 +1114,8 @@ def assemble_edition_candidates(
         "packets": packets,
         "paper_to_pulse": paper_to_pulse,
         "indie_long_reads": indie_long_reads,
+        "all_factual": all_factual,
+        "radar_items": radar_items,
         "outbound_convergence": compute_outbound_convergence(
             all_factual, radar_items=radar_items, now_ts=now_ts, window_days=14
         ),

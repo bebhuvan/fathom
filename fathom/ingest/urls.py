@@ -40,13 +40,27 @@ SKIP_OUTBOUND_HOSTS = (
     "facebook.com",
     "linkedin.com",
     "instagram.com",
+    "reddit.com",
+    "t.me",
+    "telegram.me",
+    "wa.me",
+    "api.whatsapp.com",
+    "pinterest.com",
     "youtu.be",
     "gravatar.com",
+    "fonts.gstatic.com",
+    "fonts.googleapis.com",
+    "gettyimages.com",
     "stripe.com",
     "razorpay.com",
     "google.com/preferences",
     "news.google.com",
     "mailto:",
+)
+
+STATIC_ASSET_EXT_RE = re.compile(
+    r"\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|otf|css|js|mp3|mp4|m4a|wav)(?:$|\?)",
+    re.I,
 )
 
 
@@ -114,19 +128,25 @@ def extract_arxiv_id(url_or_text: str) -> str:
 
 def extract_outbound_links(raw_html: str, source_url: str) -> list[str]:
     source_host = normalize_host(source_url)
-    candidates = re.findall(r'href=["\'](https?://[^"\'\s>]+)["\']', raw_html or "", re.I)
-    candidates += re.findall(r'(?<![="\'])(https?://[^\s<>"\'\)]+)', raw_html or "", re.I)
+    candidates = re.findall(r'href=["\'](https?://[^"\'\s<>\\{}]+)["\']', raw_html or "", re.I)
+    candidates += re.findall(r'(?<![="\'])(https?://[^\s<>"\'\)\]\\{}]+)', raw_html or "", re.I)
 
     out: list[str] = []
     seen: set[str] = set()
     for raw_u in candidates:
-        u = canonicalize_url(html.unescape(raw_u))
+        cleaned_u = html.unescape(raw_u)
+        for sep in ('"', "\\", "{", "}"):
+            if sep in cleaned_u:
+                cleaned_u = cleaned_u.split(sep, 1)[0]
+        u = canonicalize_url(cleaned_u)
         if not u:
             continue
         host = normalize_host(u)
         if not host or (source_host and (host == source_host or host.endswith(f".{source_host}"))):
             continue
         if any(skip in host for skip in SKIP_OUTBOUND_HOSTS):
+            continue
+        if host == "substack.com" or STATIC_ASSET_EXT_RE.search(u):
             continue
         if u not in seen:
             seen.add(u)

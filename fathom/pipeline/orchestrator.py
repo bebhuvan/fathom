@@ -95,6 +95,8 @@ def _upsert_item_and_chunks(
     resolve_pdfs: bool = True,
     max_pdfs_counter: list[int] | None = None,
     max_pdfs_limit: int = 15,
+    full_char_len: int = 0,
+    word_count: int = 0,
 ) -> tuple[dict, bool]:
     """Upsert one ingested item + optional verified PDF chunks; returns `(item_dict, is_new)`."""
     item_id = hashlib.sha256(f"{source['id']}|{canonical_url}".encode("utf-8")).hexdigest()[:16]
@@ -160,7 +162,10 @@ def _upsert_item_and_chunks(
             pdf_status = f"ok:{res.resolution_source}"
             pdf_pages = res.page_count
             merged_sections = "\n\n".join(c.text for c in res.chunks if c.text)
-            clean_text = f"{clean_text}\n\n{merged_sections}"[:24000] if clean_text else merged_sections[:24000]
+            combined_full = f"{clean_text}\n\n{merged_sections}" if clean_text else merged_sections
+            full_char_len = max(full_char_len, len(combined_full))
+            word_count = max(word_count, len(combined_full.split()))
+            clean_text = combined_full[:24000]
         else:
             pdf_status = res.failure_reason or "unresolved"
     elif pdf_resolved:
@@ -174,8 +179,13 @@ def _upsert_item_and_chunks(
         ]
         if stored_chunks:
             merged_sections = "\n\n".join(stored_chunks)
-            clean_text = f"{clean_text}\n\n{merged_sections}"[:24000] if clean_text else merged_sections[:24000]
+            combined_full = f"{clean_text}\n\n{merged_sections}" if clean_text else merged_sections
+            full_char_len = max(full_char_len, len(combined_full))
+            word_count = max(word_count, len(combined_full.split()))
+            clean_text = combined_full[:24000]
 
+    eff_full_chars = max(full_char_len, len(clean_text))
+    eff_words = max(word_count, len(clean_text.split()))
     content_hash = hashlib.sha256(f"{title}\n{clean_text[:5000]}\n{pdf_resolved}".encode("utf-8")).hexdigest()
     num_dens = compute_numeric_density(clean_text)
 
@@ -183,15 +193,17 @@ def _upsert_item_and_chunks(
         """
         INSERT INTO items(
             id, source_id, title, url, canonical_url, doi, published_at, published_ts, first_seen_at,
-            clean_text, char_len, numeric_density, outbound_links_json, content_hash,
+            clean_text, char_len, full_char_len, word_count, numeric_density, outbound_links_json, content_hash,
             pdf_url, pdf_local_path, pdf_status, pdf_page_count
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
             title=excluded.title,
             published_at=excluded.published_at,
             published_ts=excluded.published_ts,
             clean_text=excluded.clean_text,
             char_len=excluded.char_len,
+            full_char_len=MAX(COALESCE(items.full_char_len, 0), excluded.full_char_len),
+            word_count=MAX(COALESCE(items.word_count, 0), excluded.word_count),
             numeric_density=excluded.numeric_density,
             outbound_links_json=excluded.outbound_links_json,
             content_hash=excluded.content_hash,
@@ -212,6 +224,8 @@ def _upsert_item_and_chunks(
             first_seen,
             clean_text,
             len(clean_text),
+            eff_full_chars,
+            eff_words,
             num_dens,
             json.dumps(outbound_links),
             content_hash,
@@ -272,7 +286,7 @@ def run_incremental_ingest(
     include_openalex: bool = True,
     include_radar: bool = True,
     resolve_pdfs: bool = True,
-    max_pdfs_per_run: int = 120,
+    max_pdfs_per_run: int = 220,
     source_filter: set[str] | None = None,
 ) -> dict:
     """
@@ -379,7 +393,7 @@ def run_incremental_ingest(
         src_new = 0
         src_pdf_counter = [0]
         for entry in out.entries:
-            allow_src_pdf = resolve_pdfs and (src_pdf_counter[0] < 15) and (pdf_counter[0] < max_pdfs_per_run)
+            allow_src_pdf = resolve_pdfs and (src_pdf_counter[0] < 4) and (pdf_counter[0] < max_pdfs_per_run)
             item_dict, was_new = _upsert_item_and_chunks(
                 conn,
                 source=src,
@@ -399,7 +413,9 @@ def run_incremental_ingest(
                 router=None,
                 resolve_pdfs=allow_src_pdf,
                 max_pdfs_counter=src_pdf_counter,
-                max_pdfs_limit=15,
+                max_pdfs_limit=4,
+                full_char_len=entry.full_char_len,
+                word_count=entry.word_count,
             )
             if allow_src_pdf and item_dict.get("pdf_resolved"):
                 pdf_counter[0] += 1
@@ -480,7 +496,7 @@ def run_incremental_ingest(
             src_new = 0
             oa_pdf_counter = [0]
             for w in works:
-                allow_oa_pdf = resolve_pdfs and (oa_pdf_counter[0] < 10) and (pdf_counter[0] < max_pdfs_per_run)
+                allow_oa_pdf = resolve_pdfs and (oa_pdf_counter[0] < 4) and (pdf_counter[0] < max_pdfs_per_run)
                 body_txt = w.abstract_text or f"{w.title} ({w.venue_name}, {w.published_date})"
                 item_dict, was_new = _upsert_item_and_chunks(
                     conn,
@@ -500,7 +516,7 @@ def run_incremental_ingest(
                     router=None,
                     resolve_pdfs=allow_oa_pdf,
                     max_pdfs_counter=oa_pdf_counter,
-                    max_pdfs_limit=10,
+                    max_pdfs_limit=4,
                 )
                 if allow_oa_pdf and item_dict.get("pdf_resolved"):
                     pdf_counter[0] += 1

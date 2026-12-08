@@ -1,0 +1,160 @@
+---
+// A love letter to RSS: why an open XML feed sitting politely at a URL is one of the web's
+// quietest miracles, why it is a Lindy technology, and how to subscribe to Fathom.
+import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs, publisher } from "../data/structured.ts";
+import { site } from "../site.config.ts";
+
+const latest = (await getCollection()).latest;
+const sourcesCount = latest.counts.feeds_checked.toLocaleString("en-IN");
+const feedUrl = new URL("/feed.xml", site.url).href;
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": new URL("/rss/", site.url).href,
+  url: new URL("/rss/", site.url).href,
+  headline: "A love letter to RSS",
+  description:
+    "Why RSS—a plain XML file sitting politely at a URL—is one of the greatest inventions of the open web, and why it is a true Lindy technology.",
+  inLanguage: site.locale,
+  datePublished: "2026-12-08",
+  dateModified: latest.date,
+  license: site.licence.url,
+  author: { "@type": "Person", name: site.owner.name, url: site.owner.url },
+  publisher: publisher(),
+};
+---
+
+<Page
+  title="A love letter to RSS"
+  description="Why RSS—a plain XML file sitting politely at a URL—is one of the greatest inventions of the open web, and why it is a true Lindy technology."
+  path="/rss/"
+  ogType="article"
+  card="page"
+  jsonLd={[breadcrumbs([["A love letter to RSS", "/rss/"]]), articleJsonLd]}
+>
+  <article class="essay">
+    <TitleBlock
+      title="A love letter to RSS"
+      note="Essay · Open web"
+      intro="A plain text file sitting politely at a URL, waiting for you to ask. Nearly thirty years on, nothing better has replaced it."
+      speed="deep"
+    />
+
+    <div class="essay-body">
+      <h2>I. The quietest miracle on the internet</h2>
+      <p>
+        Every morning, before most people have finished their first cup of coffee, {site.name} knocks on the
+        doors of {sourcesCount} newspapers, central banks, open journals, working-paper servers, and
+        independent writers. Nobody signs in. Nobody negotiates an API partnership. Nobody watches an
+        advertising tracker blink awake or slides past a dark-pattern consent banner.
+      </p>
+      <p>
+        Instead, a server answers with a plain, human-readable list of what was published recently, wrapped in
+        angle brackets that a curious teenager could understand over a weekend. Here is the title. Here is the
+        link. Here is when it appeared. Come back whenever you like.
+      </p>
+      <p>
+        We are so used to treating the internet as an attention casino—bright red badges, infinite scrolls,
+        opaque ranking models tuned to keep your thumb twitching—that it is easy to forget how radical an
+        ordinary syndication feed is. It is a public bulletin board pinned to the front door of a website,
+        written in an open dialect that belongs to nobody.
+      </p>
+
+      <aside class="essay-pull" aria-label="Example feed entry">
+        <p class="label">What the wire actually looks like</p>
+        <pre class="mono"><code>&lt;entry&gt;
+  &lt;title&gt;What changed today&lt;/title&gt;
+  &lt;link href="https://example.org/note" /&gt;
+  &lt;published&gt;2026-12-08&lt;/published&gt;
+&lt;/entry&gt;</code></pre>
+      </aside>
+
+      <h2>II. An accidental commons</h2>
+      <p>
+        RSS was born in 1999 out of a small, practical wish at Netscape: how could a portal page know when
+        another website had something new to say? Dan Libby and Ramanathan Guha sketched the first version—RDF
+        Site Summary—while Dave Winer was building scriptingNews into a wire any blog could emit. A year
+        later, a fourteen-year-old Aaron Swartz joined the working group that drafted RSS 1.0, arguing
+        fiercely for clean, extensible metadata that any tool could parse without asking permission.
+      </p>
+      <p>
+        By the mid-2000s, after a messy fork and a ceasefire that produced the cleaner Atom standard, the
+        basic contract had settled into place. Journalists put a little orange icon in the corner of their
+        pages. Podcasters discovered that wrapping an MP3 link inside an <code>&lt;enclosure&gt;</code>
+        tag turned every blog feed into an automatic radio station—an accidental invention that built an
+        entire global audio industry without a single central gatekeeper.
+      </p>
+
+      <h2>III. Why RSS is a Lindy technology</h2>
+      <p>
+        The Lindy effect says that for things which do not perish—ideas, books, tools, protocols—each year of
+        survival lengthens their expected future life. A fragile piece of software built to trap users inside
+        one company’s walls rarely ages well; the moment the business model pivots, the bridge is burned. A
+        simple, legible convention that asks almost nothing of its host tends to outlive empires.
+      </p>
+      <p>
+        Count how many obituaries have been written for RSS. In July 2013, when Google shut down Google
+        Reader, commentators declared the protocol dead before the week was out. Since then, we have watched
+        Twitter close its open firehose and break third-party clients, Facebook lure newsrooms into Instant
+        Articles and then abandon them, Google push and sunset AMP, and a parade of venture-backed news apps
+        rise, pivot, and vanish.
+      </p>
+      <p>
+        Through all of it, RSS never went down—because there is no “RSS” to shut down. There is no
+        headquarters, no quarterly earnings call, no Terms of Service update mailed out at midnight on a
+        Friday. A twenty-year-old Perl script on a university server in Munich, a Reserve Bank of India press
+        desk, a solo essayist on a static site generator, and a brand-new Astro build can all speak the same
+        syntax without knowing each other’s names. Like plain text, HTTP, email, and the bound book, RSS
+        endures because it refuses to be clever at your expense.
+      </p>
+
+      <h2>IV. Pull, not push</h2>
+      <p>
+        Most modern feeds are built on <em>push</em>: an unseen broker decides what will make you linger for
+        another forty seconds and drops it into your lap, interleaved with promoted outrage. RSS reverses the
+        arrow of agency. It is strictly <em>pull</em>. Nothing enters your reading room unless you invited it
+        there.
+      </p>
+      <p>
+        That small architectural reversal changes the texture of a mind. In a chronological feed reader, a
+        working paper on monetary transmission from Basel, a field dispatch on Asian grid bottlenecks, a
+        century-old botanical print from The Public Domain Review, and a systems programmer’s Sunday debugging
+        post arrive as equal citizens. None of them shouts louder because it bought an ad slot or triggered an
+        argument in the replies. Silence is allowed: when a thoughtful writer has nothing to say for four
+        months, they simply do not appear—and when they finally publish, they are not punished by an algorithm
+        for having been quiet.
+      </p>
+
+      <h2>V. Leaving a light on in the age of AI</h2>
+      <p>
+        If open feeds mattered in 2005, they are indispensable now. Synthetic noise is cheap and endless;
+        provenance is scarce. Ironically, even as frontier AI labs publish papers that reshape science, law,
+        and labour markets, many forget the simplest act of web citizenship: putting a working{" "}
+        <code>/feed.xml</code> at the root of their site so scholars, journalists, and readers can follow
+        primary announcements without living on a social network.
+      </p>
+      <p>
+        Every working feed is a small pact of trust between a publisher and a reader. It says:{" "}
+        <em>
+          you do not owe me your profile, your cookies, or your evenings. Here is what I made, at a clean
+          address, for as long as you care to read it.
+        </em>
+      </p>
+
+      <aside class="essay-cta" aria-labelledby="rss-cta-h">
+        <p class="label">Read {site.name} in your own reader</p>
+        <h2 id="rss-cta-h">Subscribe to our open wire</h2>
+        <p>
+          {site.name} publishes an Atom feed of every story we finish—alongside its claim, its sources, and
+          the test that would prove our reading wrong. Point any feed reader at{" "}
+          <a href="/feed.xml">/feed.xml</a>, or copy the address below.
+        </p>
+        <p class="essay-feed-url mono">{feedUrl}</p>
+      </aside>
+    </div>
+  </article>
+</Page>

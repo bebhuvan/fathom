@@ -12,6 +12,7 @@ Primary Engine:
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 import json
 import re
@@ -24,6 +25,7 @@ from fathom.catalogue import (
     classify_domain_and_lenses,
 )
 from fathom.desk.editor_persona import build_batch_judge_system_prompt
+from fathom.desk.text_hygiene import clean_snippet_for_llm, is_non_english_text
 from fathom.llm.router import NIMRouter, parse_json_object
 from fathom.models import AccessState
 
@@ -32,7 +34,7 @@ PROMO_OR_ROUNDUP_RE = re.compile(
     r"friday\s+links|assorted\s+links|reading\s+list|(?:partial[- )]+)?crosspost|year\s+in\s+illustration|"
     r"podcast\s+episode|episode\s+transcript|listen\s+and\s+watch\s+now|watch\s+on\s+youtube|"
     r"arrives\s+to\s+subscribers|gift\s+subscriptions?|gift-wrapped|"
-    r"housekeeping|subscriber\s+chat|book\s+review\s+contest|mailbag|"
+    r"housekeeping|subscriber\s+chat|book\s+review\s+contest|mailbag|\bpharmalittle\b|we['’]re\s+reading\s+about|"
     r"classifieds|sponsored\s+by|join\s+our\s+webinar|register\s+now|office\s+hours)\b)",
     re.I,
 )
@@ -118,6 +120,7 @@ class ItemDecisionScore:
     region_lens: str         # 'india' | 'china-asia' | 'us-eu' | 'global'
     secondary_classes: list[str]
     themes: list[str]
+    is_english: bool = True
 
 
 def _heuristic_score_item(item: dict) -> ItemDecisionScore:
@@ -221,7 +224,8 @@ class DecisionJudge:
         row = self.conn.execute(
             """
             SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
-                   half_life, information_gain, primary_class, domain_confidence, region_lens, secondary_classes_json
+                   half_life, information_gain, primary_class, domain_confidence, region_lens,
+                   secondary_classes_json, raw_answers_json
             FROM decision_scores
             WHERE item_id = ? AND content_hash = ?
             """,
@@ -242,30 +246,43 @@ class DecisionJudge:
             title=str(item.get("title") or ""),
             text=str(item.get("clean_text") or ""),
         )
+        raw_ans = {}
+        try:
+            raw_ans = json.loads(row["raw_answers_json"] or "{}") if row["raw_answers_json"] else {}
+        except Exception:
+            raw_ans = {}
+        is_eng_llm = raw_ans.get("is_english", True) if isinstance(raw_ans, dict) else True
+        is_eng = bool(is_eng_llm) and not is_non_english_text(str(item.get("title") or ""), str(item.get("clean_text") or ""))
+        llm_reg = str(row["region_lens"] or "")
+        reg_lens = "india" if (llm_reg == "india" and d_det["india_lens"]) else d_det["region_lens"]
+        p_promo = float(row["is_promo_or_roundup_prob"])
+        if PROMO_OR_ROUNDUP_RE.search(str(item.get("title") or "")):
+            p_promo = max(p_promo, 0.85)
         return ItemDecisionScore(
             item_id=item_id,
             judge_backend=backend,
             is_primary_prob=float(row["is_primary_prob"]),
-            is_promo_or_roundup_prob=float(row["is_promo_or_roundup_prob"]),
+            is_promo_or_roundup_prob=p_promo,
             india_transmission_prob=float(row["india_transmission_prob"]),
             half_life=str(row["half_life"]),
             information_gain=float(row["information_gain"]),
             primary_class=str(row["primary_class"]),
             domain_confidence=float(row["domain_confidence"]),
-            region_lens=str(row["region_lens"] or d_det["region_lens"]),
+            region_lens=reg_lens,
             secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
             themes=d_det["themes"],
+            is_english=is_eng,
         )
 
-    def _score_batch_minimax(self, batch: list[dict]) -> dict[str, ItemDecisionScore]:
+    def _fetch_minimax_batch_scores_map(self, batch: list[dict], *, use_cache: bool = True) -> dict:
         if not batch or self.router is None:
             return {}
         payload = [
             {
                 "id": str(it["id"]),
                 "source": f"{it.get('source_name', '')} ({it.get('pedigree', '')}, tier={it.get('tier', 3)})",
-                "title": str(it.get("title") or "")[:200],
-                "excerpt": str(it.get("clean_text") or "")[:650],
+                "title": str(it.get("title") or "")[:180],
+                "excerpt": clean_snippet_for_llm(str(it.get("clean_text") or ""), str(it.get("title") or ""), 420),
             }
             for it in batch
         ]
@@ -277,13 +294,16 @@ class DecisionJudge:
                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
                 ],
                 json_mode=True,
-                max_tokens=1600,
+                max_tokens=2600,
+                use_cache=use_cache,
             )
             parsed = parse_json_object(raw) or {}
             scores_map = parsed.get("scores") if isinstance(parsed.get("scores"), dict) else {}
+            return scores_map
         except Exception:
-            scores_map = {}
+            return {}
 
+    def _parse_and_persist_minimax_batch(self, batch: list[dict], scores_map: dict) -> dict[str, ItemDecisionScore]:
         results: dict[str, ItemDecisionScore] = {}
         for it in batch:
             iid = str(it["id"])
@@ -307,7 +327,9 @@ class DecisionJudge:
                     hl = heur.half_life
                 p_promo = round(max(heur.is_promo_or_roundup_prob, min(1.0, float(entry.get("is_promo_prob", 0.05)))), 3)
                 p_ind = round(max(0.0, min(1.0, float(entry.get("india_prob", heur.india_transmission_prob)))), 3)
-                reg_lens = "india" if p_ind >= 0.65 else d_det["region_lens"]
+                reg_lens = "india" if (p_ind >= 0.65 and d_det["india_lens"]) else d_det["region_lens"]
+                raw_eng = entry.get("is_english", True)
+                is_eng = bool(raw_eng) and not is_non_english_text(str(it.get("title") or ""), str(it.get("clean_text") or ""))
             except Exception:
                 continue
 
@@ -325,10 +347,15 @@ class DecisionJudge:
                 region_lens=reg_lens,
                 secondary_classes=[c for c in d_det["secondary_domains"] if c != p_cls][:2],
                 themes=d_det["themes"],
+                is_english=is_eng,
             )
             self._persist_score(chash, scored, entry)
             results[iid] = scored
         return results
+
+    def _score_batch_minimax(self, batch: list[dict]) -> dict[str, ItemDecisionScore]:
+        scores_map = self._fetch_minimax_batch_scores_map(batch, use_cache=True)
+        return self._parse_and_persist_minimax_batch(batch, scores_map)
 
     def score_item(self, item: dict, *, allow_live_api: bool = True) -> ItemDecisionScore:
         item_id = str(item["id"])
@@ -426,28 +453,57 @@ class DecisionJudge:
         self._persist_score(chash, fallback, {})
         return fallback
 
-    def score_pool(self, items: list[dict], *, max_live_calls: int = 80) -> dict[str, ItemDecisionScore]:
+    def score_pool(self, items: list[dict], *, max_live_calls: int = 150, batch_size: int = 25) -> dict[str, ItemDecisionScore]:
         out: dict[str, ItemDecisionScore] = {}
         if self.live_minimax_enabled and max_live_calls > 0:
             to_batch: list[dict] = []
+            seen_batch_ids: set[str] = set()
             for it in items:
+                iid = str(it["id"])
                 cached = self._get_cached_score(it)
                 if cached is not None:
-                    out[str(it["id"])] = cached
-                else:
+                    out[iid] = cached
+                elif iid not in seen_batch_ids:
+                    seen_batch_ids.add(iid)
                     to_batch.append(it)
 
-            batches_used = 0
-            for start in range(0, len(to_batch), 10):
-                chunk = to_batch[start : start + 10]
-                if batches_used < max_live_calls:
-                    batches_used += 1
-                    scored_chunk = self._score_batch_minimax(chunk)
-                    out.update(scored_chunk)
-                for it in chunk:
-                    iid = str(it["id"])
-                    if iid not in out:
-                        out[iid] = self.score_item(it, allow_live_api=False)
+            eff_batch = max(1, min(30, int(batch_size)))
+            all_chunks = [to_batch[start : start + eff_batch] for start in range(0, len(to_batch), eff_batch)]
+            live_chunks = all_chunks[:max_live_calls]
+            calls_used = len(live_chunks)
+
+            if len(live_chunks) == 1:
+                out.update(self._score_batch_minimax(live_chunks[0]))
+            elif len(live_chunks) > 1:
+                # Parallelize HTTP requests strictly paced by NIMRouter's thread-safe 28-RPM TokenBucket;
+                # keep SQLite reads/writes exclusively on the main thread!
+                batch_maps: dict[int, dict] = {}
+                with ThreadPoolExecutor(max_workers=5) as pool:
+                    futs = {
+                        pool.submit(self._fetch_minimax_batch_scores_map, ch, use_cache=False): idx
+                        for idx, ch in enumerate(live_chunks)
+                    }
+                    for fut in as_completed(futs):
+                        idx = futs[fut]
+                        try:
+                            batch_maps[idx] = fut.result()
+                        except Exception:
+                            batch_maps[idx] = {}
+                for idx, ch in enumerate(live_chunks):
+                    out.update(self._parse_and_persist_minimax_batch(ch, batch_maps.get(idx, {})))
+
+            # Retry any items accidentally omitted by a batch response using smaller batches
+            missed = [it for ch in live_chunks for it in ch if str(it["id"]) not in out]
+            if missed and calls_used < max_live_calls:
+                rem_calls = max_live_calls - calls_used
+                retry_chunks = [missed[s : s + 10] for s in range(0, len(missed), 10)][:rem_calls]
+                for rch in retry_chunks:
+                    out.update(self._score_batch_minimax(rch))
+
+            for it in to_batch:
+                iid = str(it["id"])
+                if iid not in out:
+                    out[iid] = self.score_item(it, allow_live_api=False)
             return out
 
         live_used = 0

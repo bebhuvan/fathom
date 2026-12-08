@@ -3,6 +3,7 @@
 // subject. One page per topic the pipeline keeps.
 import Page from "../../layouts/Page.astro";
 import SectionHead from "../../components/SectionHead.astro";
+import { site } from "../../site.config.ts";
 import Mark from "../../components/Mark.astro";
 import { getCollection } from "../../data/load.ts";
 import type { Question, Topic } from "../../data/collection.ts";
@@ -55,7 +56,7 @@ const views = topic.visuals.map(longView);
 
 <Page
   title={topic.title}
-  description={`${topic.subtitle} ${count(questions.length, "question", "questions")} Fathom follows in this topic.`}
+  description={`${topic.subtitle} ${count(questions.length, "question", "questions")} ${site.name} follows in this topic.`}
   path={`/topics/${topic.slug}/`}
   current="questions"
   jsonLd={[

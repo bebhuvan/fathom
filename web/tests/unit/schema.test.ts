@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { editionFile, threadsFile } from "../../src/data/schema.ts";
+import { editionFile, streamFile, threadsFile } from "../../src/data/schema.ts";
 import { loadCollection } from "../../src/data/load.ts";
-import { edition, sounding } from "./fixtures.ts";
+import { edition, sounding, wireEntry } from "./fixtures.ts";
 
 test("only http(s) links are accepted from the pipeline", () => {
   const s = sounding();
@@ -31,4 +31,24 @@ test("the pipeline's current output loads into a collection", async () => {
   assert.ok(collection.stories.length > 0, "the latest edition has stories");
   assert.ok(collection.questions.length > 0, "there are ongoing questions");
   assert.ok((collection.latest.log ?? []).length > 0, "the latest edition has a log");
+});
+
+test("stream entries carry edition cross-links and multi-source related links", () => {
+  const lead = wireEntry().lead_link;
+  const rel = { ...lead, item_id: "w2", source_name: "CNBC", url: "https://example.org/cnbc" };
+  const parsed = streamFile.safeParse({
+    edition_slug: "edition-2026-12-08",
+    updated_at: "2026-12-08T00:00:00Z",
+    entries: [
+      wireEntry({
+        cluster_badge: "CONVERGED",
+        source_count: 2,
+        related_links: [rel],
+        edition_accession_id: "GP·004·01",
+      }),
+    ],
+  });
+  assert.equal(parsed.success, true);
+  assert.equal(parsed.data.entries[0]?.edition_accession_id, "GP·004·01");
+  assert.equal(parsed.data.entries[0]?.related_links.length, 1);
 });

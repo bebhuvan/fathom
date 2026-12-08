@@ -17,6 +17,7 @@ import re
 import sqlite3
 
 from fathom.config import FathomConfig
+from fathom.desk.text_hygiene import strip_leading_editorial_chrome
 from fathom.enrich.figures import verify_and_render_figure
 from fathom.enrich.literature import enrich_literature_trail
 from fathom.enrich.origins import OriginContextNote, pull_verified_origin_context
@@ -65,16 +66,17 @@ Return ONLY valid JSON:
 
 CRITIC_SYSTEM = """You are Fathom's Cross-Family Fact & Precision Editor.
 Verify the DRAFT JSON against the NUMBERED SOURCES (and optional VERIFIED ORIGIN CONTEXT `[CTX]`):
-1. FACTUAL PRECISION (`claim`, `mechanism`, `contrast_pair`): Every number, timeframe, geographic scope, and percentage vs. percentage-point change (`0.6pp lift to 7.0%` != `7.0% lift`) must match `[1]..[N]` or `[CTX]` accurately, with `[idx]` pointing to the exact supporting source.
+1. FACTUAL PRECISION (`claim`, `mechanism`, `contrast_pair`, `figures`): Every number, timeframe, geographic scope, attribution, and percentage vs. percentage-point change (`0.6pp lift to 7.0%` != `7.0% lift`) must match `[1]..[N]` or `[CTX]` accurately, with `[idx]` pointing to the exact supporting source. Do NOT issue `REVISE` for benign synonymous phrasing that is literally supported in the source (e.g., "browser connections" when the source explicitly says "browser-generated connections").
 2. PROVENANCE LOCKS: Any source marked `ABSTRACT_ONLY` or `PAYWALLED_PREVIEW` must NOT have unread internal tables, methodology, or locked conclusions invented for it.
 3. CONTRAST HONESTY (`pair_forced`): Set `"pair_forced": true` if `contrast_pair` invents a fake opposition, pads a one-sided story into two columns, or uses unsupported claims on either side.
 4. TRIPWIRE RULE: `tripwire.condition` (or `what_changes_the_story`) is a FORWARD-LOOKING FALSIFIER stating what *future* data or event would prove the claim wrong. Do NOT penalize `tripwire` for describing a future shift that has not happened yet in `[1]..[N]`; only flag it if it misstates baseline facts from `[1]..[N]`.
+5. FIGURE CHECK: If `figures` contains any fabricated point or unstated value, demand removing that figure in `surgical_fix`.
 
 Return ONLY valid JSON:
 {
   "verdict": "PASS|REVISE|REJECT",
   "pair_forced": false,
-  "surgical_fix": "Exact concise factual correction needed for claim/mechanism/citations, or empty string if PASS"
+  "surgical_fix": "Exact concise factual correction needed for claim/mechanism/citations/figures, or empty string if PASS"
 }"""
 
 UNHEARD_GLOSS_SYSTEM = """You prepare minimal marginalia for an 'Unheard' primary research document in Fathom.
@@ -150,9 +152,9 @@ def _build_writer_system(config: FathomConfig, has_ctx: bool, suggested_pair: li
         "Aim for the exact register of our favorite writers (Matt Levine, Byrne Hobart, Derek Thompson, Works in Progress):\n"
         "- Expressive, clean, simple 50-cent words doing serious analytical work. Conversational, classy, lightly sardonic when the facts themselves are ironic, never stuffy or bureaucratic.\n"
         "- Never pad or invent connections. If only one side of a contrast is supported, set the second label to `null` and write one honest `open_note` explaining what remains unknown.\n"
-        "- Only emit a `figures` entry when 2+ comparable numbers or a clear range appear LITERALLY inside your verbatim `receipts` quotes (`source_idx`). No honest figure -> return `\"figures\": []`.\n"
+        "- Only emit a `figures` entry when 2+ distinct comparable numbers or a clear range appear LITERALLY inside your verbatim `receipts` quotes (`source_idx`); never reuse one number across two bars. No honest figure -> return `\"figures\": []`.\n"
         f"{ctx_rule}"
-        "- Respect every source's `EVIDENCE_DEPTH` banner (`OPEN_FULL_PDF`, `OPEN_FULL_TEXT`, `ABSTRACT_ONLY`, `PAYWALLED_PREVIEW`) and cite sources inline as `[1]`, `[2]`.\n\n"
+        "- Respect every source's `EVIDENCE_DEPTH` banner (`OPEN_FULL_PDF`, `OPEN_FULL_TEXT`, `ABSTRACT_ONLY`, `PAYWALLED_PREVIEW`) and cite EVERY kept source `[1]..[N]` inline in `claim` or `mechanism`.\n\n"
         f"REFERENCE VOICE EXEMPLARS:\n{exemplars_str}\n\n"
         f"Analyst suggested contrast frame: {pair_hint}\n"
         "Allowed two-sided pairs ONLY: [\"Headline\",\"Context\"], [\"Today\",\"History\"], [\"Surface\",\"Depth\"], [\"Gain\",\"Cost\"], [\"Promise\",\"Practice\"], [\"Claim\",\"Catch\"], or one-sided [\"Headline\", null], or null.\n\n"
@@ -414,13 +416,7 @@ def _best_fallback_quote(
 
 
 def extract_verbatim_primary_excerpt(item: dict, max_chars: int = 440) -> tuple[str, str]:
-    raw = (item.get("clean_text") or "").strip()
-    raw = re.sub(
-        r"^\s*arXiv:\d{4}\.\d+(?:v\d+)?\s*(?:Announce Type:\s*[\w\-]+\s*)?(?:Abstract:\s*)?",
-        "",
-        raw,
-        flags=re.I,
-    )
+    raw = strip_leading_editorial_chrome(item.get("clean_text") or "", title=item.get("title", "")).strip()
     raw = re.sub(r"\[(?:ABSTRACT|INTRO|FINDINGS|CONCLUSION|TABLE_MD)\s+p\.\d+\]", "\n\n", raw)
     raw = re.sub(r"(?<=[.!?])\s+(?=\d+\.\s+[A-Z])", "\n\n", raw)
 
@@ -486,22 +482,12 @@ def extract_verbatim_primary_excerpt(item: dict, max_chars: int = 440) -> tuple[
 
 
 def extract_clean_opening_line(clean_text: str, title: str = "", max_chars: int = 275) -> str:
+    stripped = strip_leading_editorial_chrome(clean_text or "", title=title)
     norm_title = normalize_for_grounding(title)
-    blocks = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n+", clean_text or "") if b.strip()]
+    blocks = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n+", stripped) if b.strip()]
 
-    skip_toc_mode = False
     candidate_blocks: list[str] = []
-
     for b in blocks:
-        low = b.lower().strip()
-        if low in ("table of contents", "contents"):
-            skip_toc_mode = True
-            continue
-        if skip_toc_mode:
-            if len(b) < 95 and len(b.split()) <= 14:
-                continue
-            skip_toc_mode = False
-
         if BOILERPLATE_LINE_PREFIXES.search(b) or AUTHOR_BYLINE_RE.match(b):
             continue
         if norm_title and normalize_for_grounding(b) == norm_title:
@@ -514,7 +500,7 @@ def extract_clean_opening_line(clean_text: str, title: str = "", max_chars: int 
         if len(candidate_blocks) >= 3:
             break
 
-    source_para = candidate_blocks[0] if candidate_blocks else re.sub(r"\s+", " ", clean_text or "").strip()
+    source_para = candidate_blocks[0] if candidate_blocks else re.sub(r"\s+", " ", stripped or clean_text or "").strip()
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“‘'])", source_para) if s.strip()]
     if not sents:
         return source_para[:max_chars].rsplit(" ", 1)[0] if len(source_para) > max_chars else source_para
@@ -688,9 +674,21 @@ def compose_sounding(
 
     ep_report = _run_epistemic_audit(norm_draft)
 
+    def _sanitize_draft_for_critic(raw_obj: dict, ep_rep) -> dict:
+        """Strip unverified figures before Critic review so honest figure pruning never stalls READY."""
+        cleaned = dict(raw_obj)
+        raw_figs = cleaned.get("figures")
+        if isinstance(raw_figs, list) and raw_figs:
+            v_quotes = {int(r["idx"]): str(r["quote"]) for r in ep_rep.repaired_receipts}
+            s_by_i = {int(s["idx"]): s for s in kept_sources}
+            kept_figs = [f for f in raw_figs if isinstance(f, dict) and verify_and_render_figure(f, v_quotes, s_by_i) is not None]
+            cleaned["figures"] = kept_figs
+        return cleaned
+
+    critic_draft_obj = _sanitize_draft_for_critic(raw_draft_obj, ep_report)
     critic_user = (
         f"SOURCES:\n{kept_envelopes}{ctx_block}\n\n"
-        f"DRAFT JSON:\n{json.dumps(raw_draft_obj, indent=2)}"
+        f"DRAFT JSON:\n{json.dumps(critic_draft_obj, indent=2)}"
     )
     critic_raw, critic_spec = router.chat_role(
         "cross_family_critic",
@@ -709,7 +707,7 @@ def compose_sounding(
     if critic.get("pair_forced"):
         norm_draft["contrast_pair"] = normalize_contrast_pair(norm_draft.get("contrast_pair"), force_downgrade=True)
 
-    for _pass in range(2):
+    for _pass in range(3):
         hard_viol = [
             v
             for v in ep_report.violations
@@ -720,9 +718,15 @@ def compose_sounding(
         fix_instructions = " ".join(p for p in [critic.get("surgical_fix", ""), "; ".join(hard_viol)] if p)
         if not fix_instructions:
             break
+        fig_instruction = (
+            "\n- Remove any invalid or disputed `figures` entries (`\"figures\": []`)."
+            if ("figure" in fix_instructions.lower() or "bar_compare" in fix_instructions.lower())
+            else ""
+        )
         polish_user = (
-            f"{writer_user}\n\nPREVIOUS DRAFT:\n{json.dumps(raw_draft_obj, indent=2)}\n\n"
-            f"PRECISION FIXES REQUIRED:\n{fix_instructions}\n\nReturn corrected complete JSON."
+            f"{writer_user}\n\nPREVIOUS DRAFT:\n{json.dumps(critic_draft_obj, indent=2)}\n\n"
+            f"PRECISION FIXES REQUIRED (apply EVERY point faithfully):\n{fix_instructions}{fig_instruction}\n\n"
+            "Return corrected complete JSON."
         )
         pol_raw, pol_spec = router.chat_role(
             "lead_writer",
@@ -730,7 +734,7 @@ def compose_sounding(
                 {"role": "system", "content": writer_sys},
                 {"role": "user", "content": polish_user},
             ],
-            temperature=0.18,
+            temperature=0.15,
             max_tokens=1800,
             json_mode=True,
         )
@@ -747,11 +751,13 @@ def compose_sounding(
         norm_draft = pol_norm
         revised = True
         ep_report = _run_epistemic_audit(norm_draft)
+        critic_draft_obj = _sanitize_draft_for_critic(raw_draft_obj, ep_report)
+        norm_draft["raw_figures"] = critic_draft_obj.get("figures") if isinstance(critic_draft_obj.get("figures"), list) else []
         critic_raw2, critic_spec = router.chat_role(
             "cross_family_critic",
             [
                 {"role": "system", "content": CRITIC_SYSTEM},
-                {"role": "user", "content": f"SOURCES:\n{kept_envelopes}{ctx_block}\n\nREVISED DRAFT:\n{json.dumps(raw_draft_obj, indent=2)}"},
+                {"role": "user", "content": f"SOURCES:\n{kept_envelopes}{ctx_block}\n\nREVISED DRAFT:\n{json.dumps(critic_draft_obj, indent=2)}"},
             ],
             temperature=0.1,
             max_tokens=600,
@@ -1071,8 +1077,12 @@ def compose_opening_line(_router: NIMRouter | None, item: dict) -> dict:
     opening = extract_clean_opening_line(haystack, title=item.get("title", ""), max_chars=275)
     if not (len(opening) >= 20 and normalize_for_grounding(opening) in normalize_for_grounding(haystack)):
         opening = _best_fallback_quote(haystack, max_chars=240, tier=int(item.get("tier", 3)))
-    total_chars = int(item.get("char_len") or len(haystack))
-    read_mins = max(3, round(total_chars / 1200))
+    word_cnt = int(item.get("word_count") or 0)
+    full_chars = int(item.get("full_char_len") or item.get("char_len") or len(haystack))
+    if word_cnt > 0:
+        read_mins = max(3, round(word_cnt / 230))
+    else:
+        read_mins = max(3, round(full_chars / 1200))
     return {
         "item_id": item["item_id"],
         "source_name": item["source_name"],

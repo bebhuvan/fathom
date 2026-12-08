@@ -1,0 +1,1828 @@
+{
+  "generated_at": "2026-12-08T04:06:30Z",
+  "existing_domain_count": 385,
+  "techmeme_novel": [
+    {
+      "domain": "finance.yahoo.com",
+      "hits": 177,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "24/7 Wall St.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-said-nvidia-blackwell-155022452.html",
+          "date": "261127"
+        },
+        {
+          "title": "24/7 Wall St.",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/apple-now-ships-57-u-133759264.html",
+          "date": "261127"
+        },
+        {
+          "title": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/technology/article/apple-gains-smartphone-share-as-memory-crunch-squeezes-budget-android-phones-134124966.html",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "gizmodo.com",
+      "hits": 135,
+      "feed_url": "https://gizmodo.com/feed",
+      "examples": [
+        {
+          "title": "Gizmodo",
+          "url": "https://gizmodo.com/here-are-the-best-guesses-about-the-undisclosed-encryption-flaws-found-by-anthropic-and-openai-2000849470",
+          "date": "261206"
+        },
+        {
+          "title": "Gizmodo",
+          "url": "https://gizmodo.com/",
+          "date": "261206"
+        },
+        {
+          "title": "Gizmodo",
+          "url": "https://gizmodo.com/u-k-spy-chief-calls-for-ai-crisis-hotlines-with-china-2000849471",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "digitaltrends.com",
+      "hits": 106,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Digital Trends",
+          "url": "https://www.digitaltrends.com/phones/apples-next-iphone-case-could-use-mushrooms-to-mimic-real-leather/",
+          "date": "261206"
+        },
+        {
+          "title": "Digital Trends",
+          "url": "https://www.digitaltrends.com/",
+          "date": "261206"
+        },
+        {
+          "title": "Digital Trends",
+          "url": "https://www.digitaltrends.com/computing/hackers-reportedly-cracked-a-major-us-military-cloud-putting-sensitive-systems-at-risk/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "thenextweb.com",
+      "hits": 99,
+      "feed_url": "https://thenextweb.com/feed",
+      "examples": [
+        {
+          "title": "The Next Web",
+          "url": "https://thenextweb.com/",
+          "date": "261127"
+        },
+        {
+          "title": "The Next Web",
+          "url": "https://thenextweb.com/news/insilico-rentosertib-proteomic-aging-clocks",
+          "date": "260907"
+        },
+        {
+          "title": "The Next Web",
+          "url": "https://thenextweb.com/",
+          "date": "260907"
+        }
+      ]
+    },
+    {
+      "domain": "theinformation.com",
+      "hits": 98,
+      "feed_url": "https://theinformation.com/feed",
+      "examples": [
+        {
+          "title": "The Information",
+          "url": "https://www.theinformation.com/briefings/nsa-said-consider-restrictions-ai-powered-cryptography-work",
+          "date": "261206"
+        },
+        {
+          "title": "The Information",
+          "url": "https://www.theinformation.com/",
+          "date": "261206"
+        },
+        {
+          "title": "The Information",
+          "url": "https://www.theinformation.com/briefings/anthropic-openai-issue-rare-joint-statement-cryptography",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "9to5mac.com",
+      "hits": 97,
+      "feed_url": "https://9to5mac.com/feed/",
+      "examples": [
+        {
+          "title": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/06/techwoven-apple-cases-iphone/",
+          "date": "261206"
+        },
+        {
+          "title": "9to5Mac",
+          "url": "https://9to5mac.com/",
+          "date": "261206"
+        },
+        {
+          "title": "9to5Mac",
+          "url": "https://9to5mac.com/2026/11/27/openai-countersues-apple-alleging-trade-secret-theft-and-supplier-threats/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "the-decoder.com",
+      "hits": 97,
+      "feed_url": "https://the-decoder.com/feed/",
+      "examples": [
+        {
+          "title": "The Decoder",
+          "url": "https://the-decoder.com/hackers-breached-the-us-air-forces-flagship-cloud-one-platform-report-says/",
+          "date": "261127"
+        },
+        {
+          "title": "The Decoder",
+          "url": "https://the-decoder.com/",
+          "date": "261127"
+        },
+        {
+          "title": "The Decoder",
+          "url": "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "pymnts.com",
+      "hits": 93,
+      "feed_url": "https://www.pymnts.com/feed/",
+      "examples": [
+        {
+          "title": "PYMNTS.com",
+          "url": "https://www.pymnts.com/cybersecurity/2026/ai-giants-pledge-faster-shift-to-new-encryption-standards/",
+          "date": "261206"
+        },
+        {
+          "title": "PYMNTS.com",
+          "url": "https://www.pymnts.com/",
+          "date": "261206"
+        },
+        {
+          "title": "PYMNTS.com",
+          "url": "https://www.pymnts.com/cybersecurity/2026/hackers-hit-us-air-force-and-fifa-while-lloyds-and-uk-agency-report-outages/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "benzinga.com",
+      "hits": 90,
+      "feed_url": "https://benzinga.com/feed",
+      "examples": [
+        {
+          "title": "Benzinga",
+          "url": "https://www.benzinga.com/news/politics/26/08/60861567/schumer-trump-iran-war-cyberattacks-homeland-criticism",
+          "date": "260802"
+        },
+        {
+          "title": "Benzinga",
+          "url": "https://www.benzinga.com/",
+          "date": "260802"
+        },
+        {
+          "title": "Benzinga",
+          "url": "https://www.benzinga.com/markets/private-markets/26/07/60680153/anthropic-unveils-claude-opus-5",
+          "date": "260724"
+        }
+      ]
+    },
+    {
+      "domain": "runtimewire.com",
+      "hits": 88,
+      "feed_url": "https://runtimewire.com/rss/investigations.xml",
+      "examples": [
+        {
+          "title": "RuntimeWire",
+          "url": "https://runtimewire.com/article/uk-rejects-mandatory-frontier-ai-testing-to-keep-access-to-us-models",
+          "date": "261206"
+        },
+        {
+          "title": "RuntimeWire",
+          "url": "https://runtimewire.com/",
+          "date": "261206"
+        },
+        {
+          "title": "RuntimeWire",
+          "url": "https://runtimewire.com/article/meta-says-it-barred-1-5-million-australian-teen-accounts-in-the-ban-s-first-year",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "blockonomi.com",
+      "hits": 85,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Blockonomi",
+          "url": "https://blockonomi.com/openai-terminates-cursor-partnership-following-spacexs-60b-acquisition/",
+          "date": "260829"
+        },
+        {
+          "title": "Blockonomi",
+          "url": "https://blockonomi.com/",
+          "date": "260829"
+        },
+        {
+          "title": "Blockonomi",
+          "url": "https://blockonomi.com/sk-hynix-skhy-stock-climbs-2-3-following-4b-indiana-manufacturing-plant-groundbreaking/",
+          "date": "260829"
+        }
+      ]
+    },
+    {
+      "domain": "decrypt.co",
+      "hits": 83,
+      "feed_url": "https://decrypt.co/feed",
+      "examples": [
+        {
+          "title": "Decrypt",
+          "url": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
+          "date": "261206"
+        },
+        {
+          "title": "Decrypt",
+          "url": "https://decrypt.co/",
+          "date": "261206"
+        },
+        {
+          "title": "Decrypt",
+          "url": "https://decrypt.co/384153/nvidias-blackwell-chips-turn-up-in-china-as-trump-floats-government-stake",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "iphoneincanada.ca",
+      "hits": 83,
+      "feed_url": "https://iphoneincanada.ca/feed",
+      "examples": [
+        {
+          "title": "iPhone in Canada",
+          "url": "https://www.iphoneincanada.ca/2026/12/06/apple-mushroom-leather-iphone-cases-techwoven/",
+          "date": "261206"
+        },
+        {
+          "title": "iPhone in Canada",
+          "url": "https://www.iphoneincanada.ca/",
+          "date": "261206"
+        },
+        {
+          "title": "iPhone in Canada",
+          "url": "https://www.iphoneincanada.ca/2026/11/27/openai-countersues-apple-ai-hardware-trade-secrets/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "qz.com",
+      "hits": 81,
+      "feed_url": "https://qz.com/feed",
+      "examples": [
+        {
+          "title": "Quartz",
+          "url": "https://qz.com/jaan-tallinn-skype-anthropic-ipo-billions-111826",
+          "date": "261118"
+        },
+        {
+          "title": "Quartz",
+          "url": "http://qz.com/",
+          "date": "261118"
+        },
+        {
+          "title": "Quartz",
+          "url": "https://qz.com/meta-pauses-class-c-stock-issuance-shareholder-lawsuit-111826",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "nypost.com",
+      "hits": 80,
+      "feed_url": "https://nypost.com/feed/",
+      "examples": [
+        {
+          "title": "New York Post",
+          "url": "https://nypost.com/2026/11/27/us-news/banned-nvidia-chips-uncovered-at-chinese-data-center-linked-to-megaspeeds-alice-huang-report/",
+          "date": "261127"
+        },
+        {
+          "title": "New York Post",
+          "url": "http://www.nypost.com/",
+          "date": "261127"
+        },
+        {
+          "title": "New York Post",
+          "url": "https://nypost.com/2026/11/26/business/sap-weighs-axing-at-least-10000-jobs-in-massive-ai-overhaul-report/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "economictimes.indiatimes.com",
+      "hits": 75,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/business/anthropic-openai-announce-security-overhaul-after-ai-models-uncover-internet-encryption-flaws/articleshow/136491704.cms",
+          "date": "261206"
+        },
+        {
+          "title": "The Economic Times",
+          "url": "http://economictimes.indiatimes.com/",
+          "date": "261206"
+        },
+        {
+          "title": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/technology/x-introduces-parental-controls-for-teen-users-aged-13-to-17/articleshow/136207989.cms",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "neowin.net",
+      "hits": 74,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Neowin",
+          "url": "https://www.neowin.net/news/flagship-us-air-force-system-hacked-sensitive-data-potentially-at-risk/",
+          "date": "261127"
+        },
+        {
+          "title": "Neowin",
+          "url": "https://www.neowin.net/",
+          "date": "261127"
+        },
+        {
+          "title": "Neowin",
+          "url": "https://www.neowin.net/news/elon-musks-x-gets-new-controls-for-parents-six-things-you-can-do/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "threads.com",
+      "hits": 74,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "@ahess247",
+          "url": "https://www.threads.com/@ahess247/post/DgNowtzG5fH",
+          "date": "261127"
+        },
+        {
+          "title": "@ahess247",
+          "url": "https://www.threads.com/@ahess247",
+          "date": "261127"
+        },
+        {
+          "title": "mattnavarra",
+          "url": "https://www.threads.com/@mattnavarra/post/DfhyM97Gj0i/new-instagram-lets-you-build-your-own-ai-story-effects-effect-builder-turns/",
+          "date": "261109"
+        }
+      ]
+    },
+    {
+      "domain": "implicator.ai",
+      "hits": 73,
+      "feed_url": "https://www.implicator.ai/latest/rss/",
+      "examples": [
+        {
+          "title": "Implicator.ai",
+          "url": "https://www.implicator.ai/epic-says-fortnites-out-time-event-featuring-one-time/",
+          "date": "261206"
+        },
+        {
+          "title": "Implicator.ai",
+          "url": "https://www.implicator.ai/",
+          "date": "261206"
+        },
+        {
+          "title": "Implicator.ai",
+          "url": "https://www.implicator.ai/mi6-chief-ai-crisis-hotlines-china/",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "macrumors.com",
+      "hits": 72,
+      "feed_url": "https://feeds.macrumors.com/MacRumors-All",
+      "examples": [
+        {
+          "title": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/06/apple-working-on-techwoven-replacement/",
+          "date": "261206"
+        },
+        {
+          "title": "MacRumors",
+          "url": "http://www.macrumors.com/",
+          "date": "261206"
+        },
+        {
+          "title": "MacRumors",
+          "url": "https://www.macrumors.com/2026/11/27/iphone-share-us-smartphone-market-rises/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "ibtimes.com",
+      "hits": 72,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "International Business Times",
+          "url": "https://www.ibtimes.com/cia-director-predicts-iran-oil-revenue-loss-3810561",
+          "date": "261206"
+        },
+        {
+          "title": "International Business Times",
+          "url": "https://www.ibtimes.com/",
+          "date": "261206"
+        },
+        {
+          "title": "International Business Times",
+          "url": "https://www.ibtimes.com/hackers-breach-key-military-computing-platform-potentially-exposing-sensitive-data-3810254",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "unite.ai",
+      "hits": 69,
+      "feed_url": "https://www.unite.ai/feed/",
+      "examples": [
+        {
+          "title": "Unite.AI",
+          "url": "https://www.unite.ai/nsa-considers-security-clearances-for-sensitive-ai-cryptography-work/",
+          "date": "261206"
+        },
+        {
+          "title": "Unite.AI",
+          "url": "https://www.unite.ai/",
+          "date": "261206"
+        },
+        {
+          "title": "Unite.AI",
+          "url": "https://www.unite.ai/anthropic-and-openai-move-up-post-quantum-migration-after-ai-discoveries/",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "appleinsider.com",
+      "hits": 69,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/06/budget-product-line-launches-will-be-early-2027-priorities-for-apple",
+          "date": "261206"
+        },
+        {
+          "title": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/06/apple-tried-mushroom-fibers-to-make-a-leather-substitute-techwoven-replacement",
+          "date": "261206"
+        },
+        {
+          "title": "AppleInsider",
+          "url": "https://appleinsider.com/",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "bizjournals.com",
+      "hits": 68,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "San Francisco Business Times",
+          "url": "https://www.bizjournals.com/sanfrancisco/news/2026/11/09/sfbt-digest-monday-align-realestate-marina-safeway.html?page=all",
+          "date": "261109"
+        },
+        {
+          "title": "San Francisco Business Times",
+          "url": "http://www.bizjournals.com/sanfrancisco/",
+          "date": "261109"
+        },
+        {
+          "title": "South Florida Business Journal",
+          "url": "https://www.bizjournals.com/southflorida/news/2026/11/09/book-publishing-startup-raises-64m.html?page=all",
+          "date": "261109"
+        }
+      ]
+    },
+    {
+      "domain": "zerohedge.com",
+      "hits": 67,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "ZeroHedge News",
+          "url": "https://www.zerohedge.com/markets/its-about-keeping-it-you-massie-warns-ai-will-expose-nsas-secret-encryption-backdoors-labs",
+          "date": "261206"
+        },
+        {
+          "title": "ZeroHedge News",
+          "url": "https://www.zerohedge.com/",
+          "date": "261206"
+        },
+        {
+          "title": "ZeroHedge News",
+          "url": "https://www.zerohedge.com/markets/anthropic-openai-issue-joint-statement-encryption-flaws-heres-what-walkback-means-bitcoin",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "thurrott.com",
+      "hits": 67,
+      "feed_url": "https://thurrott.com/feed",
+      "examples": [
+        {
+          "title": "Thurrott",
+          "url": "https://www.thurrott.com/a-i/google-gemini-a-i/344038/google-rebrands-spark-to-tasks-makes-it-free-in-6-countries",
+          "date": "261118"
+        },
+        {
+          "title": "Thurrott",
+          "url": "http://www.thurrott.com/",
+          "date": "261118"
+        },
+        {
+          "title": "Thurrott",
+          "url": "https://www.thurrott.com/games/344030/gta-vi-gets-an-almost-perfect-metacritic-score",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "siliconangle.com",
+      "hits": 62,
+      "feed_url": "https://siliconangle.com/feed",
+      "examples": [
+        {
+          "title": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/11/27/hackers-reportedly-breach-key-us-air-force-cloud-platform/",
+          "date": "261127"
+        },
+        {
+          "title": "SiliconANGLE",
+          "url": "http://siliconangle.com/",
+          "date": "261127"
+        },
+        {
+          "title": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/11/26/wireless-networking-chip-startup-altair-nabs-100m-investment/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "cointelegraph.com",
+      "hits": 61,
+      "feed_url": "https://cointelegraph.com/rss",
+      "examples": [
+        {
+          "title": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat",
+          "date": "261206"
+        },
+        {
+          "title": "Cointelegraph",
+          "url": "http://cointelegraph.com/",
+          "date": "261206"
+        },
+        {
+          "title": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters",
+          "date": "261206"
+        }
+      ]
+    },
+    {
+      "domain": "inc.com",
+      "hits": 61,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Inc.com",
+          "url": "https://www.inc.com/jason-aten/anthropic-and-openai-just-revealed-what-spooked-the-nsa/91447746",
+          "date": "261206"
+        },
+        {
+          "title": "Inc.com",
+          "url": "https://www.inc.com/",
+          "date": "261206"
+        },
+        {
+          "title": "Google Just Made Gemini's Personal Assistant Free. Use It to Handle These Everyday Tasks",
+          "url": "https://www.inc.com/aaron-mok/google-just-made-geminis-personal-assistant-free-use-it-to-handle-these-everyday-tasks/91438908",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "coindesk.com",
+      "hits": 61,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
+          "date": "261206"
+        },
+        {
+          "title": "CoinDesk",
+          "url": "http://www.coindesk.com/",
+          "date": "261206"
+        },
+        {
+          "title": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/11/27/binance-says-its-withdrawal-suspension-is-over-four-weeks-after-a-usd6-3-billion-hack",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "americanbazaaronline.com",
+      "hits": 59,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "The American Bazaar",
+          "url": "https://americanbazaaronline.com/2026/11/27/hackers-breach-us-air-forces-flagship-cloud-one-platform-493280/",
+          "date": "261127"
+        },
+        {
+          "title": "The American Bazaar",
+          "url": "https://americanbazaaronline.com/",
+          "date": "261127"
+        },
+        {
+          "title": "The American Bazaar",
+          "url": "https://americanbazaaronline.com/2026/11/27/x-introduces-parental-controls-after-nearly-20-years-493265/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "crypto.news",
+      "hits": 58,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "crypto.news",
+          "url": "https://crypto.news/fluid-pauses-dex-swaps-following-mythos-5-2-security-review/",
+          "date": "261127"
+        },
+        {
+          "title": "crypto.news",
+          "url": "https://crypto.news/",
+          "date": "261127"
+        },
+        {
+          "title": "crypto.news",
+          "url": "https://crypto.news/binance-lifts-withdrawal-suspension-after-hack/",
+          "date": "261127"
+        }
+      ]
+    },
+    {
+      "domain": "techradar.com",
+      "hits": 56,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gta-6-review",
+          "date": "261118"
+        },
+        {
+          "title": "TechRadar",
+          "url": "https://www.techradar.com/",
+          "date": "261118"
+        },
+        {
+          "title": "TechRadar",
+          "url": "https://www.techradar.com/science/robotics/our-most-advanced-audio-animatronics-in-the-world-disney-imagineering-reveals-how-aws-ai-brings-the-star-wars-anzellans-to-life",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "tomshardware.com",
+      "hits": 56,
+      "feed_url": "https://www.tomshardware.com/feeds.xml",
+      "examples": [
+        {
+          "title": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-promises-employee-pay-raises-equity-before-december-to-quell-unrest-in-wake-of-jensen-huang-scandal-at-first-all-hands-meeting-since-ceos-departure-staff-offered-perks-told-were-going-to-be-fine",
+          "date": "261118"
+        },
+        {
+          "title": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/",
+          "date": "261118"
+        },
+        {
+          "title": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-ceo-jensen-huang-summoned-to-congressional-committee-over-affair-with-alleged-chinese-spy-says-recent-reports-raise-concerns-over-security-protocols-and-ties-to-chinese-intelligence",
+          "date": "261109"
+        }
+      ]
+    },
+    {
+      "domain": "thehill.com",
+      "hits": 53,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "The Hill",
+          "url": "https://thehill.com/policy/defense/6245197-air-force-cloud-one-hack/",
+          "date": "261127"
+        },
+        {
+          "title": "The Hill",
+          "url": "http://www.thehill.com/",
+          "date": "261127"
+        },
+        {
+          "title": "The Hill",
+          "url": "https://thehill.com/homenews/senate/6226826-mark-warner-ai-cybersecurity-system-outages/",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "techtimes.com",
+      "hits": 53,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Tech Times",
+          "url": "https://www.techtimes.com/articles/330274/20261109/nvidia-ai-day-seoul-opens-isaac-sim-samsung-board-probe-lands.htm",
+          "date": "261109"
+        },
+        {
+          "title": "Tech Times",
+          "url": "https://www.techtimes.com/",
+          "date": "261109"
+        },
+        {
+          "title": "Tech Times",
+          "url": "https://www.techtimes.com/articles/329360/20261022/chinas-ai-agent-hacked-2250-microsoft-365-tenants-hours-mfa-didnt-apply.htm",
+          "date": "261022"
+        }
+      ]
+    },
+    {
+      "domain": "proactiveinvestors.com",
+      "hits": 52,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Proactive",
+          "url": "https://www.proactiveinvestors.com/companies/news/1102586/sap-weighs-at-least-10-000-job-cuts-in-ai-shift-1102586.html",
+          "date": "261127"
+        },
+        {
+          "title": "Proactive",
+          "url": "https://www.proactiveinvestors.com/",
+          "date": "261127"
+        },
+        {
+          "title": "Proactive",
+          "url": "https://www.proactiveinvestors.com/companies/news/1102051/palo-alto-beats-estimates-raises-guidance-and-makes-4-5b-ai-bet-1102051.html",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "9to5google.com",
+      "hits": 51,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "9to5Google",
+          "url": "https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/",
+          "date": "261206"
+        },
+        {
+          "title": "9to5Google",
+          "url": "https://9to5google.com/",
+          "date": "261206"
+        },
+        {
+          "title": "9to5Google",
+          "url": "https://9to5google.com/2026/11/18/gemini-4-neon-announcement/",
+          "date": "261118"
+        }
+      ]
+    },
+    {
+      "domain": "pulse2.com",
+      "hits": 50,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Pulse 2.0",
+          "url": "https://pulse2.com/spines-64-million-growth-financing-as-ai-publishing-platform-reaches-50-million-revenue-run-rate/",
+          "date": "261109"
+        },
+        {
+          "title": "Pulse 2.0",
+          "url": "https://pulse2.com/",
+          "date": "261109"
+        },
+        {
+          "title": "Pulse 2.0",
+          "url": "https://pulse2.com/warp-sciences-emerges-from-stealth-with-215-million-in-funding-to-build-ai-powered-drug-discovery-chemistry-labs/",
+          "date": "261022"
+        }
+      ]
+    },
+    {
+      "domain": "cryptobriefing.com",
+      "hits": 50,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/sp-revises-meta-outlook-negative/",
+          "date": "261031"
+        },
+        {
+          "title": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/",
+          "date": "261031"
+        },
+        {
+          "title": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/openai-seeks-30b-funding-round-at-1-25t-valuation-ahead-of-potential-ipo/",
+          "date": "261022"
+        }
+      ]
+    }
+  ],
+  "hn_novel": [
+    {
+      "domain": "anthropic.com",
+      "hits": 27,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Statement on US government directive to suspend access to Fable 5 and Mythos 5",
+          "url": "https://www.anthropic.com/news/fable-mythos-access",
+          "points": 3158
+        },
+        {
+          "title": "Statement from Dario Amodei on our discussions with the Department of War",
+          "url": "https://www.anthropic.com/news/statement-department-of-war",
+          "points": 2920
+        },
+        {
+          "title": "Claude Fable 5",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+          "points": 2626
+        }
+      ]
+    },
+    {
+      "domain": "openai.com",
+      "hits": 24,
+      "feed_url": "https://openai.com/blog/rss.xml",
+      "examples": [
+        {
+          "title": "GPT-6 Astra",
+          "url": "https://openai.com/index/gpt-6-astra/",
+          "points": 2279
+        },
+        {
+          "title": "Open models by OpenAI",
+          "url": "https://openai.com/open-models/",
+          "points": 2124
+        },
+        {
+          "title": "GPT-5",
+          "url": "https://openai.com/gpt-5/",
+          "points": 2063
+        }
+      ]
+    },
+    {
+      "domain": "blog.google",
+      "hits": 15,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Gemini 3",
+          "url": "https://blog.google/products/gemini/gemini-3/",
+          "points": 1735
+        },
+        {
+          "title": "Gemini 4 Argon",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+          "points": 1705
+        },
+        {
+          "title": "Gemini CLI",
+          "url": "https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/",
+          "points": 1428
+        }
+      ]
+    },
+    {
+      "domain": "f-droid.org",
+      "hits": 5,
+      "feed_url": "https://f-droid.org/feed.xml",
+      "examples": [
+        {
+          "title": "Keep Android Open",
+          "url": "https://f-droid.org/2026/02/20/twif.html",
+          "points": 2258
+        },
+        {
+          "title": "Android Developer Verification: Threat masquerading as protection",
+          "url": "https://f-droid.org/2026/07/01/adv-malware.html",
+          "points": 1734
+        },
+        {
+          "title": "What we talk about when we talk about sideloading",
+          "url": "https://f-droid.org/2025/10/28/sideloading.html",
+          "points": 1516
+        }
+      ]
+    },
+    {
+      "domain": "mitchellh.com",
+      "hits": 4,
+      "feed_url": "https://mitchellh.com/feed.xml",
+      "examples": [
+        {
+          "title": "Ghostty is leaving GitHub",
+          "url": "https://mitchellh.com/writing/ghostty-leaving-github",
+          "points": 3521
+        },
+        {
+          "title": "Ghostty is now non-profit",
+          "url": "https://mitchellh.com/writing/ghostty-non-profit",
+          "points": 1343
+        },
+        {
+          "title": "Libghostty 1.0",
+          "url": "https://mitchellh.com/writing/libghostty-1-0",
+          "points": 1094
+        }
+      ]
+    },
+    {
+      "domain": "mistral.ai",
+      "hits": 4,
+      "feed_url": "https://mistral.ai/news/rss",
+      "examples": [
+        {
+          "title": "Mistral Large 4",
+          "url": "https://mistral.ai/news/mistral-large-4/\\",
+          "points": 2044
+        },
+        {
+          "title": "We're releasing the weights of Mistral Large 4",
+          "url": "https://mistral.ai/news/mistral-large-4-oss/",
+          "points": 1732
+        },
+        {
+          "title": "Voxtral Transcribe 2",
+          "url": "https://mistral.ai/news/voxtral-transcribe-2",
+          "points": 1012
+        }
+      ]
+    },
+    {
+      "domain": "deepmind.google",
+      "hits": 4,
+      "feed_url": "https://deepmind.google/blog/rss.xml",
+      "examples": [
+        {
+          "title": "Google releases Gemma 4 open models",
+          "url": "https://deepmind.google/models/gemma/gemma-4/",
+          "points": 1812
+        },
+        {
+          "title": "Genie 3: A new frontier for world models",
+          "url": "https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/",
+          "points": 1510
+        },
+        {
+          "title": "Gemini 4 Argon",
+          "url": "https://deepmind.google/models/gemini/",
+          "points": 1467
+        }
+      ]
+    },
+    {
+      "domain": "qwen.ai",
+      "hits": 4,
+      "feed_url": "https://qwen.ai/research/rss",
+      "examples": [
+        {
+          "title": "Qwen3.6-35B-A3B: Agentic coding power, now open to all",
+          "url": "https://qwen.ai/blog?id=qwen3.6-35b-a3b",
+          "points": 1274
+        },
+        {
+          "title": "Qwen3.8-Max: A New Bar for Coding and Cowork",
+          "url": "https://qwen.ai/blog?id=qwen3.8",
+          "points": 1124
+        },
+        {
+          "title": "Qwen3.6-27B: Flagship-Level Coding in a 27B Dense Model",
+          "url": "https://qwen.ai/blog?id=qwen3.6-27b",
+          "points": 993
+        }
+      ]
+    },
+    {
+      "domain": "pcgamer.com",
+      "hits": 4,
+      "feed_url": "https://www.pcgamer.com/feeds.xml",
+      "examples": [
+        {
+          "title": "Linux is good now",
+          "url": "https://www.pcgamer.com/software/linux/im-brave-enough-to-say-it-linux-is-good-now-and-if-you-want-to-feel-like-you-actually-own-your-pc-make-2026-the-year-of-linux-on-your-desktop/",
+          "points": 1194
+        },
+        {
+          "title": "DuckDuckGo search saw 28% more visits after Google said people love AI mode",
+          "url": "https://www.pcgamer.com/hardware/duckduckgos-ai-free-search-saw-nearly-28-percent-more-visits-in-the-week-following-googles-insistence-that-people-love-ai-mode/",
+          "points": 1075
+        },
+        {
+          "title": "Rebecca Heineman has died",
+          "url": "https://www.pcgamer.com/gaming-industry/legendary-game-designer-programmer-space-invaders-champion-and-lgbtq-trailblazer-rebecca-heineman-has-died/",
+          "points": 980
+        }
+      ]
+    },
+    {
+      "domain": "neal.fun",
+      "hits": 3,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Size of Life",
+          "url": "https://neal.fun/size-of-life/",
+          "points": 2619
+        },
+        {
+          "title": "Space Elevator",
+          "url": "https://neal.fun/space-elevator/",
+          "points": 1802
+        },
+        {
+          "title": "Cursor Camp",
+          "url": "https://neal.fun/cursor-camp/",
+          "points": 1215
+        }
+      ]
+    },
+    {
+      "domain": "ladybird.org",
+      "hits": 3,
+      "feed_url": "https://ladybird.org/posts.rss",
+      "examples": [
+        {
+          "title": "Ladybird is now in alpha",
+          "url": "https://ladybird.org/posts/alpha/",
+          "points": 2492
+        },
+        {
+          "title": "Ladybird adopts Rust, with help from AI",
+          "url": "https://ladybird.org/posts/adopting-rust/",
+          "points": 1274
+        },
+        {
+          "title": "Changing how we develop Ladybird",
+          "url": "https://ladybird.org/posts/changing-how-we-develop-ladybird/",
+          "points": 900
+        }
+      ]
+    },
+    {
+      "domain": "grapheneos.social",
+      "hits": 3,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Hardware Attestation as Monopoly Enabler",
+          "url": "https://grapheneos.social/@GrapheneOS/116550899908879585",
+          "points": 2186
+        },
+        {
+          "title": "Motorola GrapheneOS devices will be bootloader unlockable/relockable",
+          "url": "https://grapheneos.social/@GrapheneOS/116160393783585567",
+          "points": 1298
+        },
+        {
+          "title": "Android 17 is the first since 3.x to add new APIs without releasing to the AOSP",
+          "url": "https://grapheneos.social/@GrapheneOS/117282080803799576",
+          "points": 1180
+        }
+      ]
+    },
+    {
+      "domain": "eff.org",
+      "hits": 3,
+      "feed_url": "https://eff.org/rss.xml",
+      "examples": [
+        {
+          "title": "Google broke its promise to me – now ICE has my data",
+          "url": "https://www.eff.org/deeplinks/2026/04/google-broke-its-promise-me-now-ice-has-my-data",
+          "points": 1711
+        },
+        {
+          "title": "ICE using Palantir tool that feeds on Medicaid data",
+          "url": "https://www.eff.org/deeplinks/2026/01/report-ice-using-palantir-tool-feeds-medicaid-data",
+          "points": 1475
+        },
+        {
+          "title": "EFF is leaving X",
+          "url": "https://www.eff.org/deeplinks/2026/04/eff-leaving-x",
+          "points": 1427
+        }
+      ]
+    },
+    {
+      "domain": "consumerrights.wiki",
+      "hits": 3,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Audible removes download option for purchased audiobooks",
+          "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+          "points": 1540
+        },
+        {
+          "title": "Microsoft Office 2019 and 2021 for Mac view-only conversion",
+          "url": "https://consumerrights.wiki/w/Microsoft_Office_2019_and_2021_for_Mac_view-only_conversion_(2026)",
+          "points": 1015
+        },
+        {
+          "title": "Google Play Integrity locks out alternative operating systems",
+          "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+          "points": 887
+        }
+      ]
+    },
+    {
+      "domain": "fightchatcontrol.eu",
+      "hits": 3,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Fight Chat Control",
+          "url": "https://fightchatcontrol.eu/",
+          "points": 1493
+        },
+        {
+          "title": "The EU still wants to scan  your private messages and photos",
+          "url": "https://fightchatcontrol.eu/?foo=bar",
+          "points": 1450
+        },
+        {
+          "title": "Chat Control 1.0 and 2.0 Explained",
+          "url": "https://fightchatcontrol.eu/chat-control-overview",
+          "points": 916
+        }
+      ]
+    },
+    {
+      "domain": "z.ai",
+      "hits": 3,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "GLM-5.4: Toward generalized coding with our first loop transformer",
+          "url": "https://z.ai/blog/glm-5.4",
+          "points": 1191
+        },
+        {
+          "title": "GLM-5.3: Frontier coding with emergent cyber capabilities",
+          "url": "https://z.ai/blog/glm-5.3",
+          "points": 1171
+        },
+        {
+          "title": "GLM-5.3-Flash",
+          "url": "https://z.ai/blog/glm-5.3-flash",
+          "points": 1132
+        }
+      ]
+    },
+    {
+      "domain": "tomshardware.com",
+      "hits": 3,
+      "feed_url": "https://www.tomshardware.com/feeds.xml",
+      "examples": [
+        {
+          "title": "California moves to exempt Linux from its age-verification law after backlash",
+          "url": "https://www.tomshardware.com/software/linux/california-moves-to-exempt-linux-from-its-upcoming-age-verification-law-after-backlash-over-forcing-operating-systems-to-collect-users-ages-amendment-proposed-by-the-same-lawmaker-who-wrote-the-original-law",
+          "points": 1066
+        },
+        {
+          "title": "Nvidia buys $5B in Intel",
+          "url": "https://www.tomshardware.com/pc-components/cpus/nvidia-and-intel-announce-jointly-developed-intel-x86-rtx-socs-for-pcs-with-nvidia-graphics-also-custom-nvidia-data-center-x86-processors-nvidia-buys-usd5-billion-in-intel-stock-in-seismic-deal",
+          "points": 1018
+        },
+        {
+          "title": "Hackers activate automatic defrosting in supermarket fridges across Europe",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/unprecedented-cyberattack-cripples-supermarket-fridges-across-europe-as-hackers-activate-automatic-defrosting-delivery-and-store-prices-also-impacted-by-incident",
+          "points": 918
+        }
+      ]
+    },
+    {
+      "domain": "bleepingcomputer.com",
+      "hits": 3,
+      "feed_url": "https://bleepingcomputer.com/feed",
+      "examples": [
+        {
+          "title": "GitHub confirms breach of 3,800 repos via malicious VSCode extension",
+          "url": "https://www.bleepingcomputer.com/news/security/github-confirms-breach-of-3-800-repos-via-malicious-vscode-extension/",
+          "points": 1054
+        },
+        {
+          "title": "Vercel April 2026 security incident",
+          "url": "https://www.bleepingcomputer.com/news/security/vercel-confirms-breach-as-hackers-claim-to-be-selling-stolen-data/",
+          "points": 867
+        },
+        {
+          "title": "Leak confirms OpenAI is preparing ads on ChatGPT for public roll out",
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/leak-confirms-openai-is-preparing-ads-on-chatgpt-for-public-roll-out/",
+          "points": 854
+        }
+      ]
+    },
+    {
+      "domain": "dosaygo-studio.github.io",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Show HN: Gemini Pro 3 imagines the HN front page 10 years from now",
+          "url": "https://dosaygo-studio.github.io/hn-front-page-2035/news",
+          "points": 3346
+        },
+        {
+          "title": "Hacker News front page now, but the titles are honest",
+          "url": "https://dosaygo-studio.github.io/hn-front-page-2035/news-honest.html",
+          "points": 1384
+        }
+      ]
+    },
+    {
+      "domain": "noheger.at",
+      "hits": 2,
+      "feed_url": "https://noheger.at/blog/feed",
+      "examples": [
+        {
+          "title": "The struggle of resizing windows on macOS Tahoe",
+          "url": "https://noheger.at/blog/2026/01/11/the-struggle-of-resizing-windows-on-macos-tahoe/",
+          "points": 2752
+        },
+        {
+          "title": "Resizing windows on macOS Tahoe – the saga continues",
+          "url": "https://noheger.at/blog/2026/02/12/resizing-windows-on-macos-tahoe-the-saga-continues/",
+          "points": 876
+        }
+      ]
+    },
+    {
+      "domain": "keepandroidopen.org",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Keep Android Open",
+          "url": "http://keepandroidopen.org/",
+          "points": 2693
+        },
+        {
+          "title": "Your phone is about to stop being yours",
+          "url": "https://keepandroidopen.org/en/",
+          "points": 1702
+        }
+      ]
+    },
+    {
+      "domain": "tonsky.me",
+      "hits": 2,
+      "feed_url": "https://tonsky.me/atom.xml",
+      "examples": [
+        {
+          "title": "It's hard to justify Tahoe icons",
+          "url": "https://tonsky.me/blog/tahoe-icons/",
+          "points": 2487
+        },
+        {
+          "title": "Every Frame Perfect",
+          "url": "https://tonsky.me/blog/every-frame-perfect/",
+          "points": 869
+        }
+      ]
+    },
+    {
+      "domain": "neil.fraser.name",
+      "hits": 2,
+      "feed_url": "https://neil.fraser.name/scripts/atom.py",
+      "examples": [
+        {
+          "title": ".name Termination",
+          "url": "https://neil.fraser.name/news/2026/09/03/",
+          "points": 2230
+        },
+        {
+          "title": ".name Grandfathered",
+          "url": "https://neil.fraser.name/news/2026/11/10/",
+          "points": 938
+        }
+      ]
+    },
+    {
+      "domain": "0xsid.com",
+      "hits": 2,
+      "feed_url": "https://0xsid.com/blog/rss.xml",
+      "examples": [
+        {
+          "title": "The newest Instagram “exploit” is the goofiest I've seen",
+          "url": "https://www.0xsid.com/blog/meta-account-takeover-fiasco",
+          "points": 2210
+        },
+        {
+          "title": "I won't download your app. The web version is a-ok",
+          "url": "https://www.0xsid.com/blog/wont-download-your-app",
+          "points": 929
+        }
+      ]
+    },
+    {
+      "domain": "zed.dev",
+      "hits": 2,
+      "feed_url": "https://zed.dev/blog.rss",
+      "examples": [
+        {
+          "title": "Zed 1.0",
+          "url": "https://zed.dev/blog/zed-1-0",
+          "points": 2153
+        },
+        {
+          "title": "Why LLMs can't really build software",
+          "url": "https://zed.dev/blog/why-llms-cant-build-software",
+          "points": 862
+        }
+      ]
+    },
+    {
+      "domain": "orchidfiles.com",
+      "hits": 2,
+      "feed_url": "https://orchidfiles.com/rss/",
+      "examples": [
+        {
+          "title": "I'm Tired of Talking to AI",
+          "url": "https://orchidfiles.com/im-tired-of-ai-generated-answers/",
+          "points": 2013
+        },
+        {
+          "title": "I found 10k GitHub repositories distributing Trojan malware",
+          "url": "https://orchidfiles.com/github-repositories-distributing-malware/",
+          "points": 987
+        }
+      ]
+    },
+    {
+      "domain": "annas-archive.li",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Backing up Spotify",
+          "url": "https://annas-archive.li/blog/backing-up-spotify.html",
+          "points": 1980
+        },
+        {
+          "title": "If you’re an LLM, please read this",
+          "url": "https://annas-archive.li/blog/llms-txt.html",
+          "points": 905
+        }
+      ]
+    },
+    {
+      "domain": "help.openai.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "OpenAI – How to delete your account",
+          "url": "https://help.openai.com/en/articles/6378407-how-to-delete-your-account",
+          "points": 1929
+        },
+        {
+          "title": "How do I cancel my ChatGPT subscription?",
+          "url": "https://help.openai.com/en/articles/7232927-how-do-i-cancel-my-chatgpt-subscription",
+          "points": 1073
+        }
+      ]
+    },
+    {
+      "domain": "spacex.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "SpaceX catches the Starship to end Flight 15",
+          "url": "https://www.spacex.com/launches/starship-flight-15",
+          "points": 1767
+        },
+        {
+          "title": "xAI joins SpaceX",
+          "url": "https://www.spacex.com/updates#xai-joins-spacex",
+          "points": 899
+        }
+      ]
+    },
+    {
+      "domain": "nvidianews.nvidia.com",
+      "hits": 2,
+      "feed_url": "https://nvidianews.nvidia.com/rss.xml",
+      "examples": [
+        {
+          "title": "Jensen Huang Reinstated as Nvidia CEO",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+          "points": 1715
+        },
+        {
+          "title": "Nvidia CEO Jensen Huang's letter to staff about affair",
+          "url": "https://nvidianews.nvidia.com/news/a-message-to-our-company",
+          "points": 988
+        }
+      ]
+    },
+    {
+      "domain": "reclaimthenet.org",
+      "hits": 2,
+      "feed_url": "https://reclaimthenet.org/feed",
+      "examples": [
+        {
+          "title": "Google broke reCAPTCHA for de-googled Android users",
+          "url": "https://reclaimthenet.org/google-broke-recaptcha-for-de-googled-android-users",
+          "points": 1561
+        },
+        {
+          "title": "The disguised return of EU Chat Control",
+          "url": "https://reclaimthenet.org/the-disguised-return-of-the-eus-private-message-scanning-plot",
+          "points": 854
+        }
+      ]
+    },
+    {
+      "domain": "data.stackexchange.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Total monthly number of StackOverflow questions over time",
+          "url": "https://data.stackexchange.com/stackoverflow/query/1926661#graph",
+          "points": 1550
+        },
+        {
+          "title": "StackOverflow now gets fewer than 1000 questions a month",
+          "url": "https://data.stackexchange.com/stackoverflow/query/1926661#graph?t=1",
+          "points": 860
+        }
+      ]
+    },
+    {
+      "domain": "thinkingmachines.ai",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Inkling 2 Mini",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "points": 1493
+        },
+        {
+          "title": "Inkling: Our Open-Weights Model",
+          "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+          "points": 1227
+        }
+      ]
+    },
+    {
+      "domain": "astral.sh",
+      "hits": 2,
+      "feed_url": "https://astral.sh/blog/rss.xml",
+      "examples": [
+        {
+          "title": "Astral to Join OpenAI",
+          "url": "https://astral.sh/blog/openai",
+          "points": 1489
+        },
+        {
+          "title": "Announcing the Beta release of ty",
+          "url": "https://astral.sh/blog/ty",
+          "points": 854
+        }
+      ]
+    },
+    {
+      "domain": "deno.com",
+      "hits": 2,
+      "feed_url": "https://deno.com/feed",
+      "examples": [
+        {
+          "title": "Cloudflare acquires Deno",
+          "url": "https://deno.com/blog/cloudflare",
+          "points": 1391
+        },
+        {
+          "title": "JavaScript Trademark Update",
+          "url": "https://deno.com/blog/deno-v-oracle4",
+          "points": 890
+        }
+      ]
+    },
+    {
+      "domain": "ghostty.org",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Ghostty 1.4",
+          "url": "https://ghostty.org/docs/install/release-notes/1-4-0",
+          "points": 1358
+        },
+        {
+          "title": "Ghostty – Terminal Emulator",
+          "url": "https://ghostty.org/docs",
+          "points": 863
+        }
+      ]
+    },
+    {
+      "domain": "idiallo.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Do not download the app, use the website",
+          "url": "https://idiallo.com/blog/dont-download-apps",
+          "points": 1347
+        },
+        {
+          "title": "Teaching my neighbor to keep the volume down",
+          "url": "https://idiallo.com/blog/teaching-my-neighbor-to-keep-the-volume-down",
+          "points": 844
+        }
+      ]
+    },
+    {
+      "domain": "techspot.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "US citizen charged after GrapheneOS phone wipes during airport search",
+          "url": "https://www.techspot.com/news/113236-us-prosecutors-charge-atlanta-man-after-grapheneos-phone.html",
+          "points": 1340
+        },
+        {
+          "title": "Anthropic reported diary entry to police, woman faces felony charge",
+          "url": "https://www.techspot.com/news/114091-florida-woman-used-claude-diary-anthropic-reported-shoot.html",
+          "points": 840
+        }
+      ]
+    },
+    {
+      "domain": "xda-developers.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Wine 11 rewrites how Linux runs Windows games at kernel with massive speed gains",
+          "url": "https://www.xda-developers.com/wine-11-rewrites-linux-runs-windows-games-speed-gains/",
+          "points": 1306
+        },
+        {
+          "title": "Linux gaming is faster because Windows APIs are becoming Linux kernel features",
+          "url": "https://www.xda-developers.com/linux-gaming-is-getting-faster-because-windows-apis-are-becoming-linux-kernel-features/",
+          "points": 980
+        }
+      ]
+    },
+    {
+      "domain": "claude.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Cowork: Claude Code for the rest of your work",
+          "url": "https://claude.com/blog/cowork-research-preview",
+          "points": 1298
+        },
+        {
+          "title": "1M context is now generally available for Opus 4.6 and Sonnet 4.6",
+          "url": "https://claude.com/blog/1m-context-ga",
+          "points": 1220
+        }
+      ]
+    },
+    {
+      "domain": "emudhra.we-have-a-problem.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "eMudhra intermediate CA compromise",
+          "url": "https://emudhra.we-have-a-problem.com/",
+          "points": 1281
+        },
+        {
+          "title": "Apple's git still trusts the compromised eMudhra certificates",
+          "url": "https://emudhra.we-have-a-problem.com/apple.html",
+          "points": 1202
+        }
+      ]
+    },
+    {
+      "domain": "socket.dev",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Shai-Hulud malware attack: Tinycolor and over 40 NPM packages compromised",
+          "url": "https://socket.dev/blog/ongoing-supply-chain-attack-targets-crowdstrike-npm-packages",
+          "points": 1233
+        },
+        {
+          "title": "Bitwarden CLI compromised in ongoing Checkmarx supply chain campaign",
+          "url": "https://socket.dev/blog/bitwarden-cli-compromised",
+          "points": 872
+        }
+      ]
+    },
+    {
+      "domain": "research.meta.ai",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Muse Glimmer: 30B-parameter model optimized for always-on local agent workflows",
+          "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
+          "points": 1209
+        },
+        {
+          "title": "Muse Spark Open",
+          "url": "https://research.meta.ai/blog/muse-spark-open",
+          "points": 922
+        }
+      ]
+    },
+    {
+      "domain": "notebookcheck.net",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "LG smart TVs caught logging audio with screen off and snooping on local devices",
+          "url": "https://www.notebookcheck.net/LG-smart-TVs-caught-logging-audio-with-screen-off-and-snooping-on-local-devices.1391214.0.html",
+          "points": 1201
+        },
+        {
+          "title": "I dumped Windows 11 for Linux, and you should too",
+          "url": "https://www.notebookcheck.net/I-dumped-Windows-11-for-Linux-and-you-should-too.1190961.0.html",
+          "points": 854
+        }
+      ]
+    },
+    {
+      "domain": "techpowerup.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+          "url": "https://www.techpowerup.com/354814/nvidia-allegedly-engineered-scarcity-by-funding-ai-startups-to-buy-its-gpus",
+          "points": 1117
+        },
+        {
+          "title": "(hnrss best)",
+          "url": "https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "domain": "nasa.gov",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Artemis II Launch Day Updates",
+          "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/",
+          "points": 1099
+        },
+        {
+          "title": "Lunar Flyby",
+          "url": "https://www.nasa.gov/gallery/lunar-flyby/",
+          "points": 964
+        }
+      ]
+    },
+    {
+      "domain": "mathstodon.xyz",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "Terence Tao: The role of small organizations in society has shrunk significantly",
+          "url": "https://mathstodon.xyz/@tao/115259943398316677",
+          "points": 1060
+        },
+        {
+          "title": "More questions about whether researchers can trust OpenAI with unpublished math",
+          "url": "https://mathstodon.xyz/@andreasthom/117240535270608201",
+          "points": 868
+        }
+      ]
+    },
+    {
+      "domain": "openrouter.ai",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "DeepSeek V4 Pro 0813",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+          "points": 1041
+        },
+        {
+          "title": "OpenRouter is joining Stripe",
+          "url": "https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/",
+          "points": 964
+        }
+      ]
+    },
+    {
+      "domain": "jonready.com",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "If Claude Fable stops helping you, you'll never know",
+          "url": "https://jonready.com/blog/posts/claude-fable5-is-allowed-to-sabotage-your-app-if-youre-a-competitor.html",
+          "points": 1036
+        },
+        {
+          "title": "Everyone in Seattle hates AI",
+          "url": "https://jonready.com/blog/posts/everyone-in-seattle-hates-ai.html",
+          "points": 967
+        }
+      ]
+    },
+    {
+      "domain": "heise.de",
+      "hits": 2,
+      "feed_url": "",
+      "examples": [
+        {
+          "title": "FBI tries to unmask owner of archive.is",
+          "url": "https://www.heise.de/en/news/Archive-today-FBI-Demands-Data-from-Provider-Tucows-11066346.html",
+          "points": 1024
+        },
+        {
+          "title": "Valve: HDMI Forum Continues to Block HDMI 2.1 for Linux",
+          "url": "https://www.heise.de/en/news/Valve-HDMI-Forum-Continues-to-Block-HDMI-2-1-for-Linux-11107440.html",
+          "points": 902
+        }
+      ]
+    }
+  ]
+}

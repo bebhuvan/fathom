@@ -51,6 +51,8 @@ class RawFeedEntry:
     audio_enclosure_url: str = ""
     doi: str = ""
     is_substack_html: bool = False
+    full_char_len: int = 0
+    word_count: int = 0
 
 
 @dataclass
@@ -189,6 +191,8 @@ def _parse_via_et(root: ET.Element, source_url: str, max_items: int, feed_level_
                 audio_enclosure_url=audio_link,
                 doi=doi,
                 is_substack_html=is_sub,
+                full_char_len=len(clean_text),
+                word_count=len(clean_text.split()),
             )
         )
     return entries
@@ -230,6 +234,8 @@ def _parse_worldbank_wds_json(raw_txt: str, max_items: int = 15) -> list[RawFeed
                 audio_enclosure_url="",
                 doi=doi,
                 is_substack_html=False,
+                full_char_len=len(clean_abs),
+                word_count=len(clean_abs.split()),
             )
         )
         if len(entries) >= max_items:
@@ -287,6 +293,8 @@ def _parse_worldbank_okr_json(raw_txt: str, max_items: int = 15) -> list[RawFeed
                 audio_enclosure_url="",
                 doi=doi,
                 is_substack_html=False,
+                full_char_len=len(clean_abs),
+                word_count=len(clean_abs.split()),
             )
         )
         if len(entries) >= max_items:
@@ -330,6 +338,8 @@ def _parse_wp_v2_json(raw_txt: str, source_url: str = "", max_items: int = 15) -
                 outbound_links=extract_outbound_links(raw_html, source_url or link),
                 doi=extract_doi(f"{link} {raw_html[:1500]}"),
                 is_substack_html=False,
+                full_char_len=len(clean_text),
+                word_count=len(clean_text.split()),
             )
         )
     return out
@@ -438,6 +448,8 @@ def parse_feed_bytes(xml_bytes: bytes, source_url: str = "", max_items: int = 15
                 audio_enclosure_url=audio_link,
                 doi=doi,
                 is_substack_html=is_sub,
+                full_char_len=len(clean_text),
+                word_count=len(clean_text.split()),
             )
         )
     return entries
@@ -500,7 +512,7 @@ def enrich_short_open_entries_html(
     if (
         not entries
         or src.get("known_paywall_mode") == "hard_paywall"
-        or bool(src.get("expects_pdf"))
+        or (bool(src.get("expects_pdf")) and src.get("id") != "everycrsreport")
         or src.get("pedigree") == "MICROBLOG_RADAR"
     ):
         return 0
@@ -559,6 +571,8 @@ def enrich_short_open_entries_html(
             clean_txt = clean_txt.lstrip("\ufeff \t\r\n")
             if len(clean_txt) >= max(420, len(entry.clean_text) + 250):
                 entry.clean_text = clean_txt[:18000]
+                entry.full_char_len = len(clean_txt)
+                entry.word_count = len(clean_txt.split())
                 entry.raw_tail_text = raw_tail
                 new_links = extract_outbound_links(frag, site_url or fetch_url)
                 if new_links:
@@ -572,6 +586,65 @@ def enrich_short_open_entries_html(
             continue
 
     return upgraded
+
+
+def refresh_truncated_essay_word_counts(
+    conn: object,
+    items: list[dict],
+    *,
+    timeout: int = 6,
+) -> int:
+    """
+    Recompute exact pre-truncation `word_count` and `full_char_len` for non-paywalled
+    chosen `Opening Lines` essays whose RSS body hit the `18,000`-char cap without saved word count.
+    """
+    candidates = [
+        it
+        for it in items
+        if not it.get("has_paywall")
+        and int(it.get("word_count") or 0) <= 0
+        and int(it.get("char_len") or 0) >= 17500
+        and str(it.get("url") or "").startswith(("http://", "https://"))
+    ]
+    if not candidates:
+        return 0
+
+    ctx = ssl.create_default_context()
+    updated = 0
+    for it in candidates[:8]:
+        url = str(it["url"])
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": BROWSER_UA,
+                    "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+                },
+            )
+            with safe_urlopen(req, timeout=timeout, context=ctx) as resp:
+                ctype = (resp.headers.get("Content-Type") or "").lower()
+                if "html" not in ctype and "xml" not in ctype:
+                    continue
+                raw_page = resp.read(2_000_000).decode("utf-8", errors="replace")
+            frag = _extract_readable_article_html(raw_page)
+            clean_txt, _ = html_to_text_and_tail(frag)
+            clean_txt = clean_txt.lstrip("\ufeff \t\r\n")
+            wc = len(clean_txt.split())
+            fc = len(clean_txt)
+            if fc > int(it.get("char_len") or 0) and wc > 2000:
+                it["full_char_len"] = fc
+                it["word_count"] = wc
+                if hasattr(conn, "execute"):
+                    conn.execute(
+                        "UPDATE items SET full_char_len = ?, word_count = ? WHERE id = ?",
+                        (fc, wc, str(it.get("item_id") or it.get("id") or "")),
+                    )
+                updated += 1
+        except Exception:
+            continue
+    if updated and hasattr(conn, "commit"):
+        conn.commit()
+    return updated
 
 
 def _try_wordpress_rest_entries(
@@ -625,6 +698,8 @@ def _try_wordpress_rest_entries(
                         outbound_links=extract_outbound_links(raw_html, site_url or link),
                         doi=extract_doi(f"{link} {raw_html[:1500]}"),
                         is_substack_html=False,
+                        full_char_len=len(clean_text),
+                        word_count=len(clean_text.split()),
                     )
                 )
             if out:
@@ -667,6 +742,8 @@ def _try_wordpress_rest_entries(
                         outbound_links=extract_outbound_links(raw_html, site_url or link),
                         doi=extract_doi(f"{link} {raw_html[:1500]}"),
                         is_substack_html=False,
+                        full_char_len=len(clean_text),
+                        word_count=len(clean_text.split()),
                     )
                 )
             if out:

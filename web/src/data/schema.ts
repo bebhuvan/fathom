@@ -350,6 +350,7 @@ export const streamFile = z.object({
       source_count: z.number().int().positive(),
       lead_link: streamLink,
       related_links: z.array(streamLink),
+      edition_accession_id: z.string().default(""),
       thread_hook: z.object({ slug: z.string() }).loose().nullable(),
     }),
   ),

@@ -37,6 +37,7 @@ test("the build produced every page in the design, and none of the retired ones"
     "editions/index.html",
     "search/index.html",
     "about/index.html",
+    "rss/index.html",
     "404.html",
     "offline/index.html",
   ]) {
@@ -249,7 +250,9 @@ const LABELS =
   /<(title|h2|nav|button)\b[^>]*>([\s\S]*?)<\/\1>|<[^>]+class="(?:lab|tab|state[^"]*|lamp[^"]*|seal[^"]*|go|chip[^"]*|no)"[^>]*>([\s\S]*?)<\//g;
 test("our labels use plain words, not the retired museum vocabulary", () => {
   for (const { file, html } of pages) {
-    for (const m of html.matchAll(LABELS)) {
+    // Strip SVG `<rect><title>...</title></rect>` hover tooltips that quote pipeline Stream lines.
+    const uiHtml = html.replace(/<rect\b[^>]*>\s*<title>[\s\S]*?<\/title>\s*<\/rect>/g, "");
+    for (const m of uiHtml.matchAll(LABELS)) {
       const text = (m[2] ?? m[3] ?? "").replace(/<[^>]+>/g, " ");
       for (const word of RETIRED) {
         assert.doesNotMatch(text, word, `${file}: label "${text.trim().slice(0, 80)}"`);

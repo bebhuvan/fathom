@@ -2,6 +2,7 @@
 // Past issues: each day's reading, kept as it was published, newest first.
 import Page from "../../layouts/Page.astro";
 import TitleBlock from "../../components/TitleBlock.astro";
+import { site } from "../../site.config.ts";
 import { getCollection } from "../../data/load.ts";
 import { breadcrumbs } from "../../data/structured.ts";
 import { count, formatLongDay, issueName, subjectTone } from "../../components/vocabulary.ts";
@@ -11,7 +12,7 @@ const collection = await getCollection();
 
 <Page
   title="Past issues"
-  description={`Every Fathom issue so far, kept as it was published: ${count(collection.editions.length, "issue", "issues")}, each a day’s stories, long reads and research.`}
+  description={`Every ${site.name} issue so far, kept as it was published: ${count(collection.editions.length, "issue", "issues")}, each a day’s stories, long reads and research.`}
   path="/editions/"
   current="issues"
   jsonLd={[breadcrumbs([["Past issues", "/editions/"]])]}

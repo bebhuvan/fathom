@@ -3,6 +3,7 @@
 // connection a source showed. The list under it is the same in words, newest first.
 import Page from "../layouts/Page.astro";
 import TitleBlock from "../components/TitleBlock.astro";
+import { site } from "../site.config.ts";
 import SectionHead from "../components/SectionHead.astro";
 import Ring from "../components/Ring.astro";
 import { getCollection } from "../data/load.ts";
@@ -17,7 +18,7 @@ const crossings = topicCrossings(map);
 
 <Page
   title="Connections"
-  description={`Every question Fathom follows on one ring, grouped by topic: ${count(map.dots.length, "question", "questions")} and ${count(map.lines.length, "connection", "connections")}, each shown only when a source showed one question bears on another.`}
+  description={`Every question ${site.name} follows on one ring, grouped by topic: ${count(map.dots.length, "question", "questions")} and ${count(map.lines.length, "connection", "connections")}, each shown only when a source showed one question bears on another.`}
   path="/connections/"
   current="questions"
   jsonLd={[breadcrumbs([["Connections", "/connections/"]])]}

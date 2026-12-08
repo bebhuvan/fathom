@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 import time
 from pathlib import Path
 
@@ -26,8 +27,9 @@ from fathom.desk.editor_persona import (
     select_unheard_with_editor,
 )
 from fathom.enrich.indicators import refresh_indicators
+from fathom.ingest.rss import refresh_truncated_essay_word_counts
 from fathom.llm.registry import EMBED_PRIMARY_MODEL
-from fathom.llm.router import NIMRouter, parse_json_object
+from fathom.llm.router import NIMRouter, cosine_similarity, parse_json_object
 from fathom.memory.connections import (
     discover_and_adjudicate_crossings,
     export_connections_atlas,
@@ -43,7 +45,7 @@ from fathom.memory.threads import (
 )
 from fathom.pipeline.orchestrator import seed_field_guides
 from fathom.search.engine import export_client_search_index
-from fathom.signals.packets import assemble_edition_candidates
+from fathom.signals.packets import _title_token_jaccard, assemble_edition_candidates
 from fathom.signals.stream import build_and_export_stream_wire
 
 
@@ -206,6 +208,8 @@ def export_memory_snapshots(conn: sqlite3.Connection, config: FathomConfig) -> d
 
 
 def index_published_leaves(conn: sqlite3.Connection, edition_slug: str, soundings: list[dict], published_at: str) -> None:
+    conn.execute("DELETE FROM published_leaves WHERE edition_slug = ?", (edition_slug,))
+    conn.execute("DELETE FROM published_leaves_fts WHERE edition_slug = ?", (edition_slug,))
     for s in soundings:
         pid = str(s["packet_id"])
         tslug = str((s.get("running_thread") or {}).get("slug") or "")
@@ -282,19 +286,20 @@ def build_and_export_edition(
     ensure_thread_centroids(conn, router)
 
     edition_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
+    print(f"[compose] assembling candidates for {edition_slug}", file=sys.stderr, flush=True)
     candidates = assemble_edition_candidates(
         conn, config, router, max_packets=max_packets + 6, edition_slug=edition_slug
     )
+    print(
+        f"[compose] assembled packets={len(candidates['packets'])} unheard={len(candidates['paper_to_pulse'])} openings={len(candidates['indie_long_reads'])}",
+        file=sys.stderr,
+        flush=True,
+    )
 
     chosen_packets, pkt_editor_meta = select_sounding_packets_with_editor(
-        router, candidates["packets"], target_count=max_packets + 2
+        router, candidates["packets"], target_count=max_packets + 4
     )
-    chosen_unheard, unheard_editor_meta = select_unheard_with_editor(
-        router, candidates["paper_to_pulse"], target_count=max_papers
-    )
-    chosen_openings, opening_editor_meta = select_opening_lines_with_editor(
-        router, candidates["indie_long_reads"], target_count=max_indies
-    )
+    print(f"[compose] composing {len(chosen_packets)} soundings", file=sys.stderr, flush=True)
 
     ready_soundings: list[dict] = []
     needs_eye_soundings: list[dict] = []
@@ -392,8 +397,57 @@ def build_and_export_edition(
         ready_soundings = rank_soundings_with_minimax(router, ready_soundings)
 
     ensure_thread_centroids(conn, router)
+
+    # Filter Unheard & Opening Lines against published Ready Soundings so stories never repeat across sections
+    ready_sounding_item_ids: set[str] = set()
+    ready_sounding_centroids: list[list[float]] = []
+    ready_sounding_titles: list[str] = []
+    for pkt, s in ready_packets_with_soundings:
+        if pkt.get("centroid"):
+            ready_sounding_centroids.append(pkt["centroid"])
+        ready_sounding_titles.append(str(s.get("headline") or ""))
+        for src in s.get("sources") or []:
+            if src.get("item_id"):
+                ready_sounding_item_ids.add(str(src["item_id"]))
+            if src.get("title"):
+                ready_sounding_titles.append(str(src["title"]))
+
+    def _overlaps_ready_sounding(item: dict) -> bool:
+        iid = str(item.get("item_id") or "")
+        if iid in ready_sounding_item_ids:
+            return True
+        it_title = str(item.get("title") or "")
+        if any(_title_token_jaccard(it_title, rt) >= 0.70 for rt in ready_sounding_titles):
+            return True
+        iv = _recompute_centroid_for_sources(conn, [item], fallback=None)
+        if iv and ready_sounding_centroids:
+            if max(cosine_similarity(iv, rc) for rc in ready_sounding_centroids) >= 0.56:
+                return True
+        return False
+
+    filtered_unheard_pool = [p for p in candidates["paper_to_pulse"] if not _overlaps_ready_sounding(p)]
+    chosen_unheard, unheard_editor_meta = select_unheard_with_editor(
+        router, filtered_unheard_pool or candidates["paper_to_pulse"], target_count=max_papers
+    )
+    unheard_item_ids = {str(p.get("item_id") or "") for p in chosen_unheard}
+
+    filtered_opening_pool = [
+        o for o in candidates["indie_long_reads"]
+        if str(o.get("item_id") or "") not in unheard_item_ids and not _overlaps_ready_sounding(o)
+    ]
+    chosen_openings, opening_editor_meta = select_opening_lines_with_editor(
+        router, filtered_opening_pool or candidates["indie_long_reads"], target_count=max_indies
+    )
+    if router and router.config.nvidia_api_key:
+        refresh_truncated_essay_word_counts(conn, chosen_openings)
+
     unheard_list = [compose_unheard(conn, config, router, p) for p in chosen_unheard]
     opening_lines = [compose_opening_line(router, it) for it in chosen_openings]
+    print(
+        f"[compose] ready_soundings={len(ready_soundings)} held={len(needs_eye_soundings)} unheard={len(unheard_list)} openings={len(opening_lines)}",
+        file=sys.stderr,
+        flush=True,
+    )
 
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -407,15 +461,21 @@ def build_and_export_edition(
         held_soundings=needs_eye_soundings,
     )
 
-    # Compile Techmeme-style fast Stream wire (`data/site_cache/stream.json`)
+    # Compile Techmeme-style fast Stream wire (`data/site_cache/stream.json`), excluding Unheard & Opening Lines too
+    stream_exclude_ids = ready_sounding_item_ids | unheard_item_ids | {str(o.get("item_id") or "") for o in chosen_openings}
     stream_bundle = build_and_export_stream_wire(
         conn,
         config,
         router,
         edition_slug=edition_slug,
         soundings=ready_soundings,
+        exclude_item_ids=stream_exclude_ids,
+        exclude_centroids=ready_sounding_centroids,
+        all_factual_pool=candidates.get("all_factual"),
+        radar_pool=candidates.get("radar_items"),
         max_entries=max_stream,
     )
+    print(f"[compose] stream={stream_bundle['total_entries']} entries; adjudicating crossings", file=sys.stderr, flush=True)
 
     # Adjudicate earned cross-domain connections across BOTH Soundings and Stream clusters
     new_crossings = discover_and_adjudicate_crossings(

@@ -42,9 +42,9 @@ const steps: Array<[string, string]> = [
   <section class="pitch">
     <h1>What the primary record and the best independent writers said, sorted by how long you have.</h1>
     <p>
-      Fathom reads central banks, statistics offices, journals, specialist analysts and independent writers,
-      and shows you what they actually said: in their words, with a link to each source, and with the test
-      that would prove our reading wrong.
+      {site.name} reads central banks, statistics offices, journals, specialist analysts and independent
+      writers, and shows you what they actually said: in their words, with a link to each source, and with the
+      test that would prove our reading wrong.
     </p>
   </section>
   <SectionHead title="Three speeds" size="l" note="One page, three ways in" />
@@ -99,8 +99,9 @@ const steps: Array<[string, string]> = [
     <section>
       <SectionHead title="We link out" size="xs" note="Sources" />
       <p class="prose">
-        Long reads, papers and news items go straight to the people who wrote them. Fathom does not republish
-        their work. Only our own stories have pages here.
+        Long reads, papers and news items go straight to the people who wrote them. {site.name} does not
+        republish their work. Only our own stories have pages here. Most of our daily reading arrives over
+        open feeds: <a href="/rss/">read our love letter to RSS →</a>
       </p>
     </section>
   </div>
@@ -108,14 +109,15 @@ const steps: Array<[string, string]> = [
     <SectionHead title="Who makes it" size="s" id="owner-h" />
     <div class="two">
       <p>
-        Fathom is made by <a href={site.owner.url}>{site.owner.name}</a>, who likes tumbling down weird and
-        wonderful rabbit holes and built this to read the primary record more widely than one person could
+        {site.name} is made by <a href={site.owner.url}>{site.owner.name}</a>, who likes tumbling down weird
+        and wonderful rabbit holes and built this to read the primary record more widely than one person could
         alone. The reading, sorting and first drafts are done by AI models, checked by a second model and by
         the rules on this page.
       </p>
       <div>
         <p>
-          <b>Licence.</b> Fathom’s own words and data (the stories, summaries, questions and tests) are under{" "}
+          <b>Licence.</b> {site.name}’s own words and data (the stories, summaries, questions and tests) are
+          under{" "}
           <a href={site.licence.url} rel="license">
             {site.licence.name}
           </a>

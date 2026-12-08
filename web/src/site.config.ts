@@ -1,7 +1,7 @@
 // The one place for the publication's name and address. The name is not final
 // (see ../docs/naming-round-2.md): changing it here changes every page, feed and the app manifest.
 export const site = {
-  name: "Fathom",
+  name: "Pry",
   /** Shown under the name in search results, feeds and the installed app. */
   tagline: "India and the world, from the primary record and the best independent writers",
   description:

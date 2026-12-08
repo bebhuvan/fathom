@@ -141,6 +141,7 @@ export function wireEntry(over: Partial<StreamEntry> = {}): StreamEntry {
     source_count: 1,
     lead_link: link,
     related_links: [],
+    edition_accession_id: "",
     thread_hook: null,
     ...over,
   };

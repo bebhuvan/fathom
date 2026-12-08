@@ -3,6 +3,7 @@
 // buttons and CSS, no script). Each item is our one-line summary; it links out to the source.
 // On a phone the home page shows the first few and a button for the rest.
 import type { StreamEntry } from "../data/schema.ts";
+import { storyIdFromReference } from "../data/collection.ts";
 import { byDay, indiaTime } from "../data/whatsnew.ts";
 import { itemAnchor } from "../data/search.ts";
 import Mark from "./Mark.astro";
@@ -18,8 +19,19 @@ interface Props {
   endLink?: boolean;
   /** Heading level for the days: 3 under a section heading (home), 2 on a page of its own. */
   dayLevel?: 2 | 3;
+  /** Known `/stories/<id>/` IDs and `/questions/<slug>/` slugs for safe cross-section links. */
+  knownStoryIds?: Set<string>;
+  knownQuestionSlugs?: Set<string>;
 }
-const { entries, phoneShown, anchors = false, endLink = false, dayLevel = 3 } = Astro.props;
+const {
+  entries,
+  phoneShown,
+  anchors = false,
+  endLink = false,
+  dayLevel = 3,
+  knownStoryIds,
+  knownQuestionSlugs,
+} = Astro.props;
 const DayHeading = dayLevel === 2 ? "h2" : "h3";
 const days = byDay(entries);
 const present = subjectOrder.filter((c) => entries.some((e) => e.catalogue_class === c));
@@ -69,6 +81,12 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
             const first = i === 0;
             const link = x.lead_link;
             const rel = x.related_links;
+            const storyId = x.edition_accession_id ? storyIdFromReference(x.edition_accession_id) : "";
+            const hasStory = Boolean(storyId && knownStoryIds?.has(storyId));
+            const qSlug = x.thread_hook?.slug ?? "";
+            const hasQuestion = Boolean(anchors && qSlug && knownQuestionSlugs?.has(qSlug));
+            const showRelDirect = rel.length > 0 && (first || phoneShown === undefined);
+            const showRelToggle = rel.length > 0 && !showRelDirect;
             return (
               <li
                 class={`item ${subjectTone(x.catalogue_class)}${first ? " item-latest" : ""}${isExtra(i) ? " extra" : ""}`}
@@ -83,9 +101,8 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                 </a>
                 <p class="item-src">
                   <Mark kind={link.provenance_kind} /> <b>{link.source_name}</b> · {link.title}
-                  {!first && rel.length > 0 && <span class="more"> +{rel.length} more</span>}
                 </p>
-                {first && rel.length > 0 && (
+                {showRelDirect && (
                   <ul class="item-also">
                     {rel.map((r) => (
                       <li>
@@ -94,6 +111,35 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                       </li>
                     ))}
                   </ul>
+                )}
+                {showRelToggle && (
+                  <details class="item-more">
+                    <summary class="more">
+                      +{rel.length} more ·{" "}
+                      {rel
+                        .slice(0, 2)
+                        .map((r) => r.source_name)
+                        .join(", ")}
+                      {rel.length > 2 ? "…" : ""}
+                    </summary>
+                    <ul class="item-also">
+                      {rel.map((r) => (
+                        <li>
+                          <Mark kind={r.provenance_kind} /> <b>{r.source_name}</b> ·{" "}
+                          <a href={r.url}>{r.title}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {(hasStory || hasQuestion) && (
+                  <p class="item-bridge">
+                    {hasStory && <a href={`/stories/${encodeURIComponent(storyId)}/`}>Full story →</a>}
+                    {hasStory && hasQuestion && " · "}
+                    {hasQuestion && (
+                      <a href={`/questions/${encodeURIComponent(qSlug)}/`}>Ongoing question →</a>
+                    )}
+                  </p>
                 )}
               </li>
             );

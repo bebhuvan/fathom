@@ -997,6 +997,25 @@ input:focus-visible + .chip > span {
 .item-src .more {
   color: var(--faint);
 }
+.item-more {
+  margin-top: 5px;
+}
+.item-more summary {
+  list-style: none;
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+  cursor: pointer;
+}
+.item-more summary::-webkit-details-marker {
+  display: none;
+}
+.item-more summary:hover,
+.item-more[open] summary {
+  color: var(--ink);
+  text-decoration: underline;
+}
 .item-also {
   margin-top: 4px;
   font-size: 13px;
@@ -1009,6 +1028,21 @@ input:focus-visible + .chip > span {
 .item-also b {
   font-weight: 600;
   color: var(--ink);
+}
+.item-bridge {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.item-bridge a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+.item-bridge a:hover {
+  text-decoration-color: var(--ink);
 }
 .item-latest {
   padding: 16px 16px 18px 24px;
@@ -3022,7 +3056,9 @@ aside > .label {
 a.pline-h,
 .older a,
 .lately a,
-a.item-h {
+a.item-h,
+.item-more summary,
+.item-bridge a {
   display: inline-block;
   padding-block: 11px;
   margin-block: -11px;
@@ -3142,4 +3178,79 @@ a[rel="license"] {
 .testbox-h,
 .test-card-h {
   hyphens: manual;
+}
+
+/* Long-form essay pages (e.g. A love letter to RSS). */
+.essay-body {
+  margin-top: 36px;
+  max-width: 64ch;
+}
+.essay-body h2 {
+  margin: 44px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.essay-body p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+.essay-body p + p {
+  margin-top: 18px;
+}
+.essay-body code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--tray);
+  padding: 1px 5px;
+}
+.essay-pull {
+  margin: 28px 0;
+  padding: 16px 18px;
+  background: var(--tray);
+  border-left: 3px solid var(--ink);
+}
+.essay-pull pre {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--ink);
+}
+.essay-pull pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.essay-cta {
+  margin-top: 48px;
+  border: 2px solid var(--ink);
+  padding: 20px 20px 22px;
+}
+.essay-cta h2 {
+  margin: 8px 0 10px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 24px;
+}
+.essay-cta p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.essay-cta a {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+.essay-feed-url {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--tray);
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--ink);
+  overflow-x: auto;
 }

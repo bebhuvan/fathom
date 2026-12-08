@@ -36,9 +36,9 @@ def _prepare_quote_for_number_matching(text: str, strip_years: list[str] | None 
     return cleaned
 
 
-def _number_appears_in_text(val: float, prepared_text: str) -> bool:
+def _count_number_occurrences(val: float, prepared_text: str) -> int:
     if not prepared_text or not math.isfinite(val):
-        return False
+        return 0
     abs_str = _format_decimal_exact(abs(val))
     if "." in abs_str:
         num_pat = rf"{re.escape(abs_str)}0*"
@@ -46,12 +46,14 @@ def _number_appears_in_text(val: float, prepared_text: str) -> bool:
         num_pat = rf"{re.escape(abs_str)}(?:\.0+)?"
 
     if val < 0:
-        # Must explicitly carry a negative sign in the text!
         pat = rf"(?<![\d.])-(?:\s*\$?)?{num_pat}(?![\d.,]\d)"
     else:
-        # Must NOT be preceded by a negative sign (`-2.5` cannot verify `+2.5`!)
         pat = rf"(?<![\d.,\-])(?<!-\s)(?<!-\$){num_pat}(?![\d.,]\d)"
-    return bool(re.search(pat, prepared_text))
+    return len(re.findall(pat, prepared_text))
+
+
+def _number_appears_in_text(val: float, prepared_text: str) -> bool:
+    return _count_number_occurrences(val, prepared_text) > 0
 
 
 def verify_and_render_figure(
@@ -124,6 +126,15 @@ def verify_and_render_figure(
         if kind == "range" and (val < 0 or (high_val is not None and high_val < 0)):
             return None
         clean_pts.append({"label": lbl, "value": val, "high": high_val})
+
+    # Prevent reusing a single cited number across multiple distinct bars in `bar_compare`
+    if kind == "bar_compare" and len(clean_pts) >= 2:
+        from collections import Counter
+
+        val_counts = Counter(pt["value"] for pt in clean_pts)
+        for v_dup, cnt in val_counts.items():
+            if cnt > 1 and _count_number_occurrences(v_dup, prepared_quote) < cnt:
+                return None
 
     svg = ""
     if kind == "trend" and len(clean_pts) >= 2:

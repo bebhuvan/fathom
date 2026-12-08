@@ -554,7 +554,10 @@ class NIMRouter:
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b))
-    na = math.sqrt(sum(x * x for x in a))
-    nb = math.sqrt(sum(y * y for y in b))
-    return dot / (na * nb) if na and nb else 0.0
+    if len(a) != len(b):
+        n = min(len(a), len(b))
+        a = a[:n]
+        b = b[:n]
+    na = math.sqrt(math.sumprod(a, a))
+    nb = math.sqrt(math.sumprod(b, b))
+    return math.sumprod(a, b) / (na * nb) if na and nb else 0.0

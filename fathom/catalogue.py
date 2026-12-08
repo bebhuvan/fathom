@@ -129,6 +129,7 @@ _DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
         r"government\s+securities|liquidity|export\s+surge|nearshoring|manufacturing|macroeconom\w*|"
         r"recessions?|financial\s+cris[ie]s|bond\s+markets?|hedge\s+funds?|stablecoins?|tariffs?|importers?|exporters?|"
         r"productivity|r&d|capital\s+flows?|asset\s+pricing|commodit(?:y|ies)|depreciation|valuation|"
+        r"taxation|mobile\s+money|transaction\s+volume|welfare|surplus|externality|missing\s+markets?|price\s+takers?|"
         r"payment\s+systems?|remittances?|economic\s+development|commercial\s+farming|agricultur\w*|firms?|derivatives?)\b",
         re.I,
     ),
@@ -136,7 +137,7 @@ _DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(?:geopolit\w*|geoeconomic\w*|sanctions?|tariff\s+war|export\s+controls?|chokepoints?|strait|hormuz|red\s+sea|taiwan|south\s+china\s+sea|"
         r"pentagon|civil-military|military\s+alliance|combined\s+arms|nato|warfare|\bwar\b|deterrence|diplomacy|diplomatic|summit|putin|\bxi\b|transshipment|"
         r"rules\s+of\s+origin|national\s+security|espionage|foreign\s+policy|nuclear\s+proliferation|arms\s+control|"
-        r"great\s+power|middle\s+powers?|sovereignty|insurgency|defense\s+industrial|ukraine|russia)\b",
+        r"militancy|separatist|balochistan|security\s+guarantees?|foreign\s+investment|insurgency|great\s+power|middle\s+powers?|sovereignty|defense\s+industrial|ukraine|russia)\b",
         re.I,
     ),
     "AI": re.compile(
@@ -145,22 +146,24 @@ _DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
         r"alphafold\d*|cloudflare|waf|cve-\d+|vulnerabilit(?:y|ies)|remote\s+code\s+execution|open-weight\w*|agentic|"
         r"coding\s+agents?|language\s+models?|softmax|attention\s+mechanism|autoregressive|inference|cryptograph\w*|"
         r"post-quantum|encryption|exploit\s+generation|compilers?|distributed\s+systems?|software|open[- ]source|\bfoss\b|"
+        r"diode-transistor|logic\s+chip|integrated\s+circuit|nand\s+gates?|reverse\s+engineering|transistor|"
         r"databases?|duckdb|linux|protocols?|algorithm\w*|machine\s+learning|neural\s+networks?)\b",
         re.I,
     ),
     "EN": re.compile(
-        r"\b(?:lithium|cobalt|rare\s+earths?|gallium|germanium|antimony|graphite|nickel|copper|critical\s+minerals?|"
+        r"\b(?:lithium|cobalt|rare\s+earths?|gallium|germanium|antimony|graphite|nickel|copper|critical\s+minerals?|copper-gold|mining|"
         r"refining\s+monopoly|solar|wind\s+power|wind\s+and\s+solar|hydropower|rooftop\s+pv|battery|batteries|kwh|\btwh\b|"
         r"grid\s+queues?|grids?|interconnection|transformers?|electricity|thermal\s+substitution|gas\s+storage|natural\s+gas|"
         r"gigawatts?|megawatts?|nuclear\s+reactors?|nuclear\s+power|lng|decarboniz\w*|clean\s+energy|green\s+energy|clean-tech|"
-        r"emissions?|co2|carbon\s+border|cbam|fossil[- ]fuels?|warming|2°c|el\s+niño|climate\s+change|electric\s+vehicles?|\bevs?\b)\b",
+        r"green\s+revolution|fertilis\w+|fertiliz\w+|carbon\s+pricing|emissions?|co2|carbon\s+border|cbam|fossil[- ]fuels?|warming|2°c|el\s+niño|climate\s+change|electric\s+vehicles?|\bevs?\b)\b",
         re.I,
     ),
     "SC": re.compile(
         r"\b(?:synuclein|parkinson|astrocytes?|oligodendrocytes?|cortical|mouse|mice|mutagenesis|lysine|"
         r"acetylation|proteins?|structural\s+biolog\w*|biolog\w*|crispr|gene\s+editing|mrna|vaccines?|"
+        r"cell\s+therapy|car-t|smallpox|eradication|antibiotic\w*|drug\s+resistance|pathogens?|"
         r"clinical\s+trials?|cell\s+biolog\w*|cells?|neurons?|neural\s+circuits?|brain|biochemical|neuroscience|"
-        r"pathogens?|genomes?|genomic\w*|molecular|epidemiolog\w*|therapeutics?|oncolog\w*|cancer|immunolog\w*|"
+        r"genomes?|genomic\w*|molecular|epidemiolog\w*|therapeutics?|oncolog\w*|cancer|immunolog\w*|"
         r"patients?|diseases?|mortality|species|evolution\w*|quantum\s+mechanics|physics|chemistry|astrophysic\w*|zeta\s+values|mathematic\w*)\b",
         re.I,
     ),
@@ -168,16 +171,16 @@ _DOMAIN_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(?:dynast(?:y|ies)|ming\s+dynasty|\b1[4-8]\d{2}\b|nineteenth\s+century|twentieth\s+century|historical\s+evidence|"
         r"empires?|garrisons?|salt\s+merchants|court\s+records|bureaucratic|bureaucrac(?:y|ies)|constitutional|"
         r"procurement\s+reform|public\s+procurement|permitting\s+reform|permitting|nepa|injunctions?|litigation|"
-        r"administrative\s+state|state\s+capacity|supreme\s+court|antitrust|treat(?:y|ies)|colonial|statutory|"
-        r"congress\b|senate\b|parliament\b|elections?|polling|regulatory|regulation|rail\s+transit|commuter\s+rail)\b",
+        r"administrative\s+(?:state|burden)|state\s+capacity|supreme\s+court|antitrust|treat(?:y|ies)|colonial|statutory|"
+        r"counter\s+history|far-right|prejudice|congress\b|senate\b|parliament\b|elections?|polling|regulatory|regulation|rail\s+transit|commuter\s+rail)\b",
         re.I,
     ),
     "SO": re.compile(
-        r"\b(?:household\s+consumption|expenditure\s+survey|affluent\s+households|poverty|inequality|"
-        r"retirement|annuitization|annuities|survival\s+probabilities|life\s+expectancy|longevity|"
-        r"fertility|birth\s+rates?|demographic\w*|migration|immigration|tribal\s+welfare|education|schooling|tuition|"
+        r"\b(?:household\s+consumption|expenditure\s+survey|affluent\s+households|poverty|missing\s+poor|censuses?|inequality|"
+        r"retirement|annuitization|annuities|survival\s+probabilities|life\s+expectancy|longevity|obesity|medicaid|"
+        r"fertility|birth\s+rates?|demographic\w*|migration|migrants?|immigration|tribal\s+welfare|education|schooling|pedagog\w*|tuition|"
         r"housing\s+supply|non-college\s+workers|labor\s+supply|working-age\s+population|occupational|mental\s+health|"
-        r"loneliness|social\s+networks?|public\s+health|welfare)\b",
+        r"loneliness|social\s+networks?|public\s+health|welfare|prison\s+inmates|detenues)\b",
         re.I,
     ),
 }
@@ -240,17 +243,34 @@ def provenance_for_pedigree(pedigree: str, tier: int = 3) -> dict[str, str]:
 def detect_region_lens(*, region: str = "", beat: str = "", guide_slug: str = "", title: str = "", text: str = "") -> tuple[str, bool]:
     """
     Orthogonal geographic lens (`india` | `china-asia` | `us-eu` | `global`) + `india_lens` boolean.
+    Strips academic affiliation lines before geographic regex matching so a Beijing observatory
+    address on an astrophysics paper never mis-tags a pure science paper as `china-asia`.
     Never competes with subject domain!
     """
-    sample = f"{title}\n{(text or '')[:1800]}"
+    title_str = title or ""
+    body_lines = [
+        ln
+        for ln in (text or "")[:1800].splitlines()
+        if not re.search(
+            r"(?:University|Observator(?:y|ies)|Academy\s+of\s+Sciences|Institute\s+of\b|"
+            r"School\s+of\b|Laboratory|Department\s+of\b|Faculty\s+of\b|"
+            r"\b\d{5,6}\b|,\s*(?:China|India|P\.?\s*R\.?\s*China|USA|U\.K\.)\.?\s*$|@)",
+            ln,
+            re.I,
+        )
+    ]
+    sample = f"{title_str}\n" + "\n".join(body_lines)
     if (region or "").lower() == "india" or "india" in (beat or "").lower() or guide_slug == "india-in-the-world":
         return "india", True
+    if (region or "").lower() == "china-asia":
+        return "china-asia", bool(_INDIA_RE.search(sample))
     in_hits = len(_INDIA_RE.findall(sample))
     if in_hits >= 2:
         return "india", True
+    cn_title_hits = len(_CHINA_ASIA_RE.findall(title_str))
     cn_hits = len(_CHINA_ASIA_RE.findall(sample))
     us_hits = len(_US_EU_RE.findall(sample))
-    if cn_hits >= 2 and cn_hits > us_hits:
+    if (cn_title_hits >= 1 or cn_hits >= 2) and cn_hits > us_hits:
         return "china-asia", in_hits >= 1
     if us_hits >= 2 and us_hits >= cn_hits:
         return "us-eu", in_hits >= 1
@@ -578,6 +598,108 @@ def allocate_accession_id(
     return acc_id
 
 
+def _load_item_decision_and_context(conn: sqlite3.Connection, item_ids: list[str]) -> tuple[dict[str, dict], dict[str, dict]]:
+    """Load cached LLM `decision_scores` + full item/source context (`beat`, `region`, `clean_text`) for domain resolution."""
+    clean_ids = [str(i) for i in item_ids if i]
+    if not clean_ids:
+        return {}, {}
+    scores_map: dict[str, dict] = {}
+    ctx_map: dict[str, dict] = {}
+    for start in range(0, len(clean_ids), 200):
+        chunk = clean_ids[start : start + 200]
+        ph = ",".join("?" for _ in chunk)
+        try:
+            for r in conn.execute(
+                f"""
+                SELECT ds.item_id, ds.judge_backend, ds.primary_class, ds.domain_confidence,
+                       ds.region_lens, ds.secondary_classes_json
+                FROM decision_scores ds
+                WHERE ds.item_id IN ({ph})
+                """,
+                tuple(chunk),
+            ).fetchall():
+                scores_map[str(r["item_id"])] = {
+                    "judge_backend": str(r["judge_backend"] or ""),
+                    "primary_class": str(r["primary_class"] or "VA"),
+                    "domain_confidence": float(r["domain_confidence"] or 0.0),
+                    "region_lens": str(r["region_lens"] or "global"),
+                    "secondary_classes": json.loads(r["secondary_classes_json"] or "[]"),
+                }
+        except sqlite3.OperationalError:
+            pass
+        try:
+            for r in conn.execute(
+                f"""
+                SELECT i.id, i.clean_text, s.region, s.beat
+                FROM items i JOIN sources s ON s.id = i.source_id
+                WHERE i.id IN ({ph})
+                """,
+                tuple(chunk),
+            ).fetchall():
+                ctx_map[str(r["id"])] = {
+                    "clean_text": str(r["clean_text"] or ""),
+                    "region": str(r["region"] or ""),
+                    "beat": str(r["beat"] or ""),
+                }
+        except sqlite3.OperationalError:
+            pass
+    return scores_map, ctx_map
+
+
+def _apply_authoritative_domain(
+    det: dict,
+    *,
+    llm_score: dict | None = None,
+    source_scores: list[tuple[dict, float]] | None = None,
+) -> dict:
+    """
+    Reconcile deterministic regex domain with calibrated LLM `decision_scores` so items with clear
+    LLM domain assignments (e.g. `SO` 0.92, `EC` 0.88, `EN` 0.86) never collapse into `VA`.
+    """
+    out = dict(det)
+    llm_backends = {"gemini-decision-1", "minimax-m3.1-flash", "nemotron-3.5-lightning-30b-a3b"}
+
+    if llm_score:
+        p_cls = str(llm_score.get("primary_class") or "VA")
+        d_conf = float(llm_score.get("domain_confidence") or 0.0)
+        is_llm = str(llm_score.get("judge_backend") or "") in llm_backends
+        if p_cls in CATALOGUE_CLASSES and (is_llm or (p_cls != "VA" and d_conf >= VARIA_CONFIDENCE_FLOOR)):
+            if p_cls != "VA" and d_conf >= VARIA_CONFIDENCE_FLOOR:
+                out["domain_code"] = p_cls
+                out["domain_confidence"] = round(max(d_conf, float(out.get("domain_confidence") or 0.0)), 3)
+            elif out["domain_code"] != "VA" and not is_llm:
+                pass
+            if llm_score.get("region_lens") == "india" and out.get("india_lens"):
+                out["region_lens"] = "india"
+                out["india_lens"] = True
+            secs = [c for c in (llm_score.get("secondary_classes") or []) if c in CATALOGUE_CLASSES and c not in ("VA", out["domain_code"])]
+            if secs:
+                out["secondary_domains"] = list(dict.fromkeys([*secs, *(out.get("secondary_domains") or [])]))[:2]
+
+    elif source_scores and (out["domain_code"] == "VA" or float(out.get("domain_confidence") or 0.0) < 0.60):
+        votes: dict[str, float] = {}
+        for sc, weight in source_scores:
+            p_cls = str(sc.get("primary_class") or "VA")
+            d_conf = float(sc.get("domain_confidence") or 0.0)
+            if p_cls in CATALOGUE_CLASSES and p_cls != "VA" and d_conf >= VARIA_CONFIDENCE_FLOOR:
+                votes[p_cls] = votes.get(p_cls, 0.0) + (d_conf * weight)
+        if out["domain_code"] != "VA":
+            votes[out["domain_code"]] = votes.get(out["domain_code"], 0.0) + float(out.get("domain_confidence") or 0.0)
+        if votes:
+            best_dom, best_w = max(votes.items(), key=lambda kv: kv[1])
+            if best_w >= 0.55:
+                total_w = sum(votes.values())
+                out["domain_code"] = best_dom
+                out["domain_confidence"] = round(min(0.95, max(0.55, best_w / max(total_w, 1e-6))), 3)
+
+    meta = CATALOGUE_CLASSES[out["domain_code"]]
+    out["domain_slug"] = meta["slug"]
+    out["domain_name"] = meta["name"]
+    out["palette_family"] = meta["palette_family"]
+    out["secondary_domains"] = [c for c in (out.get("secondary_domains") or []) if c != out["domain_code"] and c != "VA"][:2]
+    return out
+
+
 def enrich_edition_with_catalogue_metadata(
     conn: sqlite3.Connection,
     edition_slug: str,
@@ -590,17 +712,38 @@ def enrich_edition_with_catalogue_metadata(
     seed_canonical_domains(conn)
     drawer_no = get_or_create_drawer_no(conn, edition_slug)
 
+    all_item_ids: list[str] = []
+    for s in [*soundings, *(held_soundings or [])]:
+        for src in s.get("sources") or []:
+            if src.get("item_id"):
+                all_item_ids.append(str(src["item_id"]))
+    for u in unheard_list:
+        if u.get("item_id"):
+            all_item_ids.append(str(u["item_id"]))
+    for ol in opening_lines:
+        if ol.get("item_id"):
+            all_item_ids.append(str(ol["item_id"]))
+    dec_by_id, ctx_by_id = _load_item_decision_and_context(conn, all_item_ids)
+
     for s in soundings:
         rt = s.get("running_thread") or {}
         sources = s.get("sources") or []
         lead_reg = "india" if s.get("india_linked") else (sources[0].get("region", "") if sources else "")
-        d = classify_domain_and_lenses(
+        src_titles = " ".join(str(src.get("title") or "") for src in sources)
+        d_det = classify_domain_and_lenses(
             region=lead_reg,
             beat=s.get("beat", ""),
             guide_slug=rt.get("guide_slug", ""),
-            title=s.get("headline", ""),
+            title=f"{s.get('headline', '')} {src_titles}".strip(),
             text=f"{s.get('claim', '')}\n{s.get('mechanism', '')}",
         )
+        src_votes: list[tuple[dict, float]] = []
+        for idx_s, src in enumerate(sources):
+            sc = dec_by_id.get(str(src.get("item_id") or ""))
+            if sc:
+                w = 1.35 if idx_s == 0 or int(src.get("tier", 3)) == 1 else 1.0
+                src_votes.append((sc, w))
+        d = _apply_authoritative_domain(d_det, source_scores=src_votes)
         acc_id = allocate_accession_id(
             conn,
             edition_slug=edition_slug,
@@ -651,12 +794,22 @@ def enrich_edition_with_catalogue_metadata(
             s["tripwire"]["locator"] = f"{acc_id}·tw"
 
     for u in unheard_list:
-        d = classify_domain_and_lenses(
-            region="india" if "rbi" in str(u.get("source_name", "")).lower() else "",
-            beat="",
+        uid = str(u.get("item_id") or "")
+        u_ctx = ctx_by_id.get(uid, {})
+        u_region = u_ctx.get("region") or ("india" if "rbi" in str(u.get("source_name", "")).lower() else "")
+        u_text = "\n".join(p for p in [u.get("verbatim_excerpt", ""), u.get("finding", ""), u_ctx.get("clean_text", "")[:2400]] if p)
+        d_det = classify_domain_and_lenses(
+            region=u_region,
+            beat=u_ctx.get("beat") or u.get("beat", ""),
             title=u.get("title", ""),
-            text=f"{u.get('verbatim_excerpt', '')}\n{u.get('finding', '')}",
+            text=u_text,
         )
+        llm_u = dec_by_id.get(uid) or (
+            {"judge_backend": "minimax-m3.1-flash", "primary_class": u.get("catalogue_class"), "domain_confidence": u.get("domain_confidence", 0.7)}
+            if u.get("catalogue_class") in CATALOGUE_CLASSES and u.get("catalogue_class") != "VA"
+            else None
+        )
+        d = _apply_authoritative_domain(d_det, llm_score=llm_u)
         acc_id = allocate_accession_id(
             conn,
             edition_slug=edition_slug,
@@ -681,12 +834,21 @@ def enrich_edition_with_catalogue_metadata(
         u["provenance_glyph"] = prov["glyph"]
 
     for ol in opening_lines:
-        d = classify_domain_and_lenses(
-            region="",
-            beat=ol.get("beat", ""),
+        oid = str(ol.get("item_id") or "")
+        ol_ctx = ctx_by_id.get(oid, {})
+        ol_text = "\n".join(p for p in [ol.get("opening_line", ""), ol_ctx.get("clean_text", "")[:3200]] if p)
+        d_det = classify_domain_and_lenses(
+            region=ol_ctx.get("region") or "",
+            beat=ol.get("beat", "") or ol_ctx.get("beat", ""),
             title=ol.get("title", ""),
-            text=ol.get("opening_line", ""),
+            text=ol_text,
         )
+        llm_ol = dec_by_id.get(oid) or (
+            {"judge_backend": "minimax-m3.1-flash", "primary_class": ol.get("catalogue_class"), "domain_confidence": ol.get("domain_confidence", 0.7)}
+            if ol.get("catalogue_class") in CATALOGUE_CLASSES and ol.get("catalogue_class") != "VA"
+            else None
+        )
+        d = _apply_authoritative_domain(d_det, llm_score=llm_ol)
         acc_id = allocate_accession_id(
             conn,
             edition_slug=edition_slug,
@@ -712,12 +874,20 @@ def enrich_edition_with_catalogue_metadata(
 
     deaccessioned_out: list[dict] = []
     for hs in held_soundings or []:
-        d = classify_domain_and_lenses(
+        hs_sources = hs.get("sources") or []
+        hs_titles = " ".join(str(src.get("title") or "") for src in hs_sources)
+        d_det = classify_domain_and_lenses(
             region="india" if hs.get("india_linked") else "",
             beat=hs.get("beat", ""),
-            title=hs.get("headline", ""),
+            title=f"{hs.get('headline', '')} {hs_titles}".strip(),
             text=hs.get("claim", ""),
         )
+        hs_votes = [
+            (dec_by_id[str(src.get("item_id") or "")], 1.2 if i == 0 else 1.0)
+            for i, src in enumerate(hs_sources)
+            if str(src.get("item_id") or "") in dec_by_id
+        ]
+        d = _apply_authoritative_domain(d_det, source_scores=hs_votes)
         acc_id = allocate_accession_id(
             conn,
             edition_slug=edition_slug,

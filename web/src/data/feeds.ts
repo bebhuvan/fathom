@@ -43,7 +43,7 @@ export function atomFeed(collection: Collection): string {
   <link rel="alternate" type="text/html" href="${escapeXml(abs("/"))}"/>
   <updated>${updated}</updated>
   <author><name>${escapeXml(site.owner.name)}</name><uri>${escapeXml(site.owner.url)}</uri></author>
-  <rights>Fathom's own words: ${escapeXml(site.licence.name)} (${escapeXml(site.licence.url)}). Quoted and linked work belongs to its authors.</rights>
+  <rights>${escapeXml(site.name)}'s own words: ${escapeXml(site.licence.name)} (${escapeXml(site.licence.url)}). Quoted and linked work belongs to its authors.</rights>
 ${items.join("\n")}
 </feed>
 `;
@@ -59,6 +59,7 @@ export function sitePaths(collection: Collection): Array<{ path: string; lastmod
     { path: "/research/", lastmod: collection.latest.date },
     { path: "/editions/", lastmod: collection.latest.date },
     { path: "/about/", lastmod: collection.latest.date },
+    { path: "/rss/", lastmod: collection.latest.date },
     ...collection.editions.map((e) => ({ path: `/editions/${e.code}/`, lastmod: e.date })),
     ...collection.topics.map((t) => ({ path: `/topics/${t.slug}/`, lastmod: collection.latest.date })),
     ...collection.stories

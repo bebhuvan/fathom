@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T11:07:50Z",
+  "updated_at": "2026-12-08T05:53:32Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -143,21 +143,48 @@
   ],
   "domain_bridges": [
     {
-      "guide_a": "grid-and-green-transition",
-      "guide_b": "india-in-the-world",
-      "class_a": "EN",
-      "class_b": "EC",
-      "verified_crossings": 1,
-      "latest_reason": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau.",
-      "link_kind": "SHARED_MECHANISM"
+      "guide_a": "ai-and-power",
+      "guide_b": "science-and-biotech",
+      "class_a": "AI",
+      "class_b": "SC",
+      "verified_crossings": 2,
+      "latest_reason": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery.",
+      "link_kind": "SHARED_ACTOR"
     },
     {
       "guide_a": "ai-and-power",
       "guide_b": "global-macro-and-debt",
       "class_a": "AI",
       "class_b": "EC",
+      "verified_crossings": 2,
+      "latest_reason": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "chokepoints",
+      "guide_b": "grid-and-green-transition",
+      "class_a": "GP",
+      "class_b": "EN",
       "verified_crossings": 1,
-      "latest_reason": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle.",
+      "latest_reason": "U.S. Section 232 tariffs raise panel prices, shifting the binding constraint from cheap hardware to grid queues and permitting.",
+      "link_kind": "POLICY_SPILLOVER"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "grid-and-green-transition",
+      "class_a": "AI",
+      "class_b": "EN",
+      "verified_crossings": 1,
+      "latest_reason": "AI infrastructure costs consume 77 cents of every AI revenue dollar, directly tying power and capital spending to the productivity gap.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "india-in-the-world",
+      "class_a": "EN",
+      "class_b": "EC",
+      "verified_crossings": 1,
+      "latest_reason": "India's renewable energy expansion demonstrates the clean-tech deployment driving the global emissions plateau.",
       "link_kind": "SHARED_MECHANISM"
     },
     {
@@ -177,15 +204,6 @@
       "verified_crossings": 1,
       "latest_reason": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth.",
       "link_kind": "SHARED_MECHANISM"
-    },
-    {
-      "guide_a": "ai-and-power",
-      "guide_b": "science-and-biotech",
-      "class_a": "AI",
-      "class_b": "SC",
-      "verified_crossings": 1,
-      "latest_reason": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls.",
-      "link_kind": "POLICY_SPILLOVER"
     }
   ],
   "nodes": [
@@ -201,13 +219,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "",
+      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "economics-of-foundation-models",
@@ -225,9 +243,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 4
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -241,13 +259,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 0,
       "stream_count": 2,
-      "tripwire_alert": false,
-      "weight": 3
+      "tripwire_alert": true,
+      "weight": 4
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -301,9 +319,9 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
-      "story_so_far": "",
+      "story_so_far": "India reports more renewable capacity than fossil, yet independent data suggests the real figure is far lower because plant-level records are hidden and satellites cannot verify grid links. Until hardware cost is the binding constraint, measurement and grid uncertainty may already be the ceiling.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -345,9 +363,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -545,9 +563,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "programmable-biotech-and-clinical-translation",
@@ -592,6 +610,86 @@
   ],
   "edges": [
     {
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "programmable-biotech-and-clinical-translation",
+      "guide_a": "ai-and-power",
+      "guide_b": "science-and-biotech",
+      "domain_a": "AI",
+      "domain_b": "SC",
+      "class_a": "AI",
+      "class_b": "SC",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery.",
+      "last_crossed_at": "2026-12-08",
+      "crossings_history": [
+        {
+          "id": "4484c4a500cea578",
+          "date": "2026-12-08",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "0b4be62e19b72942",
+          "title": "Here\u2019s how AI is hijacking the drug industry from the inside",
+          "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+          "source_name": "MIT Technology Review",
+          "published_at": "2026-12-04T10:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "cheap-panels-slow-grids",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "chokepoints",
+      "domain_a": "EN",
+      "domain_b": "GP",
+      "class_a": "EN",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "POLICY_SPILLOVER",
+      "verb_label": "Policy spillover",
+      "reason_sentence": "U.S. Section 232 tariffs raise panel prices, shifting the binding constraint from cheap hardware to grid queues and permitting.",
+      "last_crossed_at": "2026-12-08",
+      "crossings_history": [
+        {
+          "id": "5093118da9ed40db",
+          "date": "2026-12-08",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Section 232 tariffs raise panel prices, shifting the binding constraint from cheap hardware to grid queues and permitting."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "1efa4af62c829eae",
+          "title": "How America\u2019s solar industry is reacting as big new tariffs set in",
+          "url": "https://www.canarymedia.com/articles/solar/america-solar-industry-new-tariffs",
+          "source_name": "Canary Media",
+          "published_at": "2026-12-03T22:00:00Z",
+          "catalogue_class": "EN",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "cheap-panels-slow-grids",
       "thread_b": "permitting-and-state-delivery",
       "guide_a": "grid-and-green-transition",
@@ -623,6 +721,86 @@
           "source_name": "Noahpinion",
           "published_at": "2026-11-28T17:17:22Z",
           "catalogue_class": "HI",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "credit-cycles-and-frontier-innovation",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "guide_a": "global-macro-and-debt",
+      "guide_b": "ai-and-power",
+      "domain_a": "EC",
+      "domain_b": "AI",
+      "class_a": "EC",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation.",
+      "last_crossed_at": "2026-12-08",
+      "crossings_history": [
+        {
+          "id": "e7dc9000e9617e8c",
+          "date": "2026-12-08",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "3867e9133bd78109",
+          "title": "China\u2019s sci-tech bond boom is leaving start-ups behind",
+          "url": "https://eastasiaforum.org/2026/12/07/chinas-sci-tech-bond-boom-is-leaving-start-ups-behind/",
+          "source_name": "East Asia Forum (ANU)",
+          "published_at": "2026-12-07T11:00:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "datacenter-power-and-grid-allocation",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "ai-and-power",
+      "domain_a": "EN",
+      "domain_b": "AI",
+      "class_a": "EN",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "AI infrastructure costs consume 77 cents of every AI revenue dollar, directly tying power and capital spending to the productivity gap.",
+      "last_crossed_at": "2026-12-08",
+      "crossings_history": [
+        {
+          "id": "1cebeb5aea66db59",
+          "date": "2026-12-08",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI infrastructure costs consume 77 cents of every AI revenue dollar, directly tying power and capital spending to the productivity gap."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "25792651e80818c2",
+          "title": "The Revenue of the AI-Conomy: CHART OF THE DAY",
+          "url": "https://braddelong.substack.com/p/the-revenue-of-the-ai-conomy-chart",
+          "source_name": "Grasping Reality",
+          "published_at": "2026-12-07T19:11:21Z",
+          "catalogue_class": "AI",
           "provenance_kind": "writer",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25cf",
@@ -783,9 +961,9 @@
           "source_name": "CEPR / VoxEU",
           "published_at": "2026-11-25T00:00:00Z",
           "catalogue_class": "EC",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -793,6 +971,295 @@
     }
   ],
   "story_bridges": [
+    {
+      "accession_id": "GP\u00b7004\u00b7S13",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "UK bans children under 16 from social media starting May 26, 2027 under Children\u2019s Wellbeing and Schools Act",
+      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S11",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Trump administration used over $300 million TikTok settlement funds for Washington DC beautification projects",
+      "url": "https://www.wired.com/story/trumps-doj-has-been-cagey-about-its-controversial-tiktok-deal-for-months/",
+      "source_name": "Wired",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S05",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Tesla and SpaceX abandoned merger talks after failing to agree on valuation terms, ending two months of negotiations between special committees",
+      "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+      "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7004\u00b7S12",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Telangana issues Nipah virus advisory after two suspected deaths and 350 people under surveillance in Jagtial district",
+      "url": "https://scroll.in/latest/1097590/nipah-virus-telangana-issues-advisory-after-reports-of-illness-in-jagtial-district?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S19",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Two years after Assad's ouster, Syria's Mediterranean-coast minorities mourn violence victims and question their place in the new Syria",
+      "url": "https://www.dw.com/en/syria-2-years-after-assad-s-ouster-progress-but-obstacles-remain/a-80143413?maca=en-rss-en-world-4025-xml-mrss",
+      "source_name": "Deutsche Welle (DW) World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S15",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Medicaid fraud scandal ripples through Somali American community in Columbus, Ohio home health care sector",
+      "url": "https://www.propublica.org/article/medicaid-fraud-ohio-somali-home-healthcare",
+      "source_name": "ProPublica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7004\u00b7S17",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Assam, Bihar, and Madhya Pradesh ratify delimitation bill, joining 11 states toward the 14-state threshold needed for presidential assent",
+      "url": "https://scroll.in/latest/1097583/delimitation-bjp-ruled-assam-bihar-madhya-pradesh-ratify-bill?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7004\u00b7S09",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "ICJ finds Myanmar responsible for genocide against Rohingya, the court\u2019s first-ever state-level genocide ruling",
+      "url": "https://www.ejiltalk.org/displacement-destruction-and-restitution-the-icjs-judgment-in-the-gambia-v-myanmar/",
+      "source_name": "EJIL: Talk! (International Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7004\u00b7S02",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "Balochistan Liberation Front militants attacked the Reko Diq gold and copper mine in Pakistan's Chagai district on December 4, killing nine people including three foreign workers",
+      "url": "https://www.lowyinstitute.org/the-interpreter/reko-diq-why-pakistan-s-security-guarantees-aren-t-enough",
+      "source_name": "The Interpreter (Lowy Institute)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S03",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "EN"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "EN"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Gadi Eisenkot announced a coalition on December 6 to form Israel's minority government with his bloc holding just 47 of 120 Knesset seats",
+      "url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
+      "source_name": "The Conversation (Global Curated Desk)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S16",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Papua New Guinea parliament votes against Bougainville independence, though over 20% of MPs backed statehood bid",
+      "url": "https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet",
+      "source_name": "The Interpreter (Lowy Institute)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S26",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "Anthropic-affiliated mathematician Levent Alp\u00f6ge released an AI-assisted proof of the generalized Riemann hypothesis using an internal version of Claude",
+      "url": "https://www.palladiummag.com/2026/12/05/mathematics-has-been-conquered/",
+      "source_name": "Palladium Magazine (Governance & Statecraft)",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S06",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "A US F-16 fighter jet went down near the Strait of Hormuz after being mistakenly shot down by another American aircraft due to incorrect targeting",
+      "url": "https://responsiblestatecraft.org/f-16-us-aircraft-desroyed-iran/",
+      "source_name": "Responsible Statecraft",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
     {
       "accession_id": "AI\u00b7003\u00b7S02",
       "kind": "stream",
@@ -924,219 +1391,32 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7003\u00b7S42",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Anthropic mathematician Levent Alp\u00f6ge and AI model Claude posted a four-page proof of the Riemann hypothesis on November 20, 2026",
-      "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
-      "source_name": "What's New (Terence Tao)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S45",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Anthropic mathematician Levent Alp\u00f6ge claims Claude helped prove the Riemann Hypothesis in a November 20 note",
-      "url": "https://terrytao.wordpress.com/2026/12/03/who-owns-the-embedding-of-your-mathematics/",
-      "source_name": "What's New (Terence Tao)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7003\u00b7S35",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [],
-      "headline": "Study finds causal effect of ocean temperature variations on fishing revenue using 2.5 million observations from European vessels between 2013 and 2022",
-      "url": "https://www.nber.org/system/files/working_papers/w35994/w35994.pdf",
-      "source_name": "RePEc Environmental & Resource Economics (NEP-ENV)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S10",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "US AI slowdown would not necessarily slow Chinese labs, which may keep advancing at roughly the same speed regardless of US regulation",
-      "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
-      "source_name": "ChinaTalk (Jordan Schneider)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S46",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "US AI slowdown debate asks whether Chinese labs would pace frontier or keep advancing at same speed",
-      "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
-      "source_name": "ChinaTalk (Jordan Schneider)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S36",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "ThePrint, Aeon, and Nautilus publish essays on AI reliability, the history of coding, and early nut exposure preventing food allergies",
-      "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
-      "source_name": "ThePrint Opinion",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S51",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP",
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP",
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "AI models confidently lie, Indians must ask three questions before trusting them",
-      "url": "https://theprint.in/opinion/ai-models-confident-truth-indians-trust/3116244/",
-      "source_name": "ThePrint Opinion",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7003\u00b7S09",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI",
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI",
-        "SC"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "The seventh edition of the All Living Things Environmental Film Festival runs December 3 to 13 across 41 locations in India",
-      "url": "https://theprint.in/opinion/flipkarts-ipo-walmart/3116243/",
-      "source_name": "ThePrint Opinion",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S07",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [],
-      "headline": "Light mixture-of-experts model predicts sepsis within the first 30 minutes in low-resource environments without lab panels",
-      "url": "https://arxiv.org/pdf/2612.02472.pdf",
-      "source_name": "arXiv AI, Computation & Machine Learning",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
-  "borderline_eic_queue": []
+  "borderline_eic_queue": [
+    {
+      "id": "dcfeba89077fa75f",
+      "thread_a": "datacenter-power-and-grid-allocation",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "Nvidia's financial instability from the China-linked spy investigation threatens funding for both AI data center power infrastructure and export-controlled chip supply chains.",
+      "crossing_date": "2026-12-08"
+    },
+    {
+      "id": "ac848d25e55e5389",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "datacenter-power-and-grid-allocation",
+      "link_kind": "SHARED_BOTTLENECK",
+      "reason_sentence": "Self-sustaining AI agents buying their own compute will compete directly with hyperscale data centers for finite electricity and grid capacity.",
+      "crossing_date": "2026-12-08"
+    },
+    {
+      "id": "56e2e2db0180783c",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-formal-math-and-scientific-discovery",
+      "link_kind": "SHARED_MECHANISM",
+      "reason_sentence": "AI-driven R&D automation accelerates both labor displacement and the creation of machine-verified proofs that humans cannot understand.",
+      "crossing_date": "2026-12-08"
+    }
+  ]
 }

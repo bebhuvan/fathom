@@ -13,6 +13,8 @@ import { count, formatLongDay } from "../components/vocabulary.ts";
 const collection = await getCollection();
 const log = collection.latest.log ?? [];
 const days = byDay(log);
+const knownStoryIds = new Set(collection.stories.map((s) => s.id));
+const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug));
 ---
 
 <Page
@@ -33,7 +35,13 @@ const days = byDay(log);
       {log.length > 0 ? (
         <>
           <Pulse entries={log} now={collection.logUpdated} />
-          <Wire entries={log} anchors dayLevel={2} />
+          <Wire
+            entries={log}
+            anchors
+            dayLevel={2}
+            knownStoryIds={knownStoryIds}
+            knownQuestionSlugs={knownQuestionSlugs}
+          />
         </>
       ) : (
         <p class="empty">Nothing has come in yet.</p>
@@ -67,7 +75,7 @@ const days = byDay(log);
         <li class="p-ind">
           <span class="g">●</span> Writer · <span class="g">○</span> Essayist: an independent writer
         </li>
-        <li>“+2 more” means other sources carried the same news.</li>
+        <li>“+2 more” expands to show every source that covered the same news.</li>
       </ul>
     </aside>
   </div>

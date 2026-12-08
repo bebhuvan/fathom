@@ -3,6 +3,7 @@
 // issue first. Filters are radio buttons and CSS, no script.
 import Page from "../layouts/Page.astro";
 import TitleBlock from "../components/TitleBlock.astro";
+import { site } from "../site.config.ts";
 import StatusIcon from "../components/StatusIcon.astro";
 import StatusTag from "../components/StatusTag.astro";
 import { getCollection } from "../data/load.ts";
@@ -29,7 +30,7 @@ const tripped = n("TRIPPED");
 
 <Page
   title="Tests"
-  description={`Every story Fathom works through names the evidence that would prove it wrong. ${count(stories.length, "test", "tests")}, checked daily: ${n("HOLDING")} still hold, ${n("STRAINED")} under pressure, ${tripped} proved wrong.`}
+  description={`Every story ${site.name} works through names the evidence that would prove it wrong. ${count(stories.length, "test", "tests")}, checked daily: ${n("HOLDING")} still hold, ${n("STRAINED")} under pressure, ${tripped} proved wrong.`}
   path="/tests/"
   current="tests"
   jsonLd={[breadcrumbs([["Tests", "/tests/"]])]}

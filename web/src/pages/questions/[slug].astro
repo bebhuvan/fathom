@@ -3,6 +3,7 @@
 // it sits among the other questions. An honest empty state when nothing has happened yet.
 import Page from "../../layouts/Page.astro";
 import Ring from "../../components/Ring.astro";
+import { site } from "../../site.config.ts";
 import StatusTag from "../../components/StatusTag.astro";
 import { getCollection } from "../../data/load.ts";
 import type { Question } from "../../data/collection.ts";
@@ -37,7 +38,7 @@ const storyFor = (ids: string[]) =>
 const otherQuestion = (slug: string) => all.find((q) => q.thread.slug === slug) ?? null;
 const description =
   t.story_so_far ||
-  `A question Fathom follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question} No entries yet.`;
+  `A question ${site.name} follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question} No entries yet.`;
 ---
 
 <Page

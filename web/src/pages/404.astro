@@ -2,11 +2,12 @@
 // Not found. Cloudflare serves this file with a 404 status for any address that has no page.
 import Page from "../layouts/Page.astro";
 import SpeedKey from "../components/SpeedKey.astro";
+import { site } from "../site.config.ts";
 ---
 
 <Page
   title="Not on file"
-  description="There is no page at this address on Fathom. Try search, or start from one of the three speeds."
+  description={`There is no page at this address on ${site.name}. Try search, or start from one of the three speeds.`}
   path="/404/"
   noindex
 >
