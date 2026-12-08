@@ -340,3 +340,75 @@ test("the fonts stay within their budget", async () => {
     `fonts are ${total} bytes, over the ${FONT_BUDGET_BYTES}-byte budget`,
   );
 });
+
+test("the service worker saves fonts in the cache it serves them from", async () => {
+  const sw = await readFile(join(DIST, "sw.js"), "utf8");
+  // Fonts are answered cache-first from ASSETS, so install must put them there, not in PAGES.
+  assert.match(sw, /url\.startsWith\("\/fonts\/"\)\) await assetCache\.put\(url, response\)/);
+  assert.match(sw, /startsWith\("\/fonts\/"\)\)\s*\{\s*event\.respondWith\(cacheFirst\(request\)\)/);
+  for (const m of sw.matchAll(/"(\/fonts\/[^"]+)"/g)) {
+    assert.ok(
+      files.some((f) => f.endsWith(m[1]!)),
+      `${m[1]} is precached but not built`,
+    );
+  }
+});
+
+test("every page's footer links to the four sections, so a phone reader can reach them", () => {
+  for (const { file, html } of pages) {
+    const foot = html.slice(html.indexOf('<footer class="site-foot"'));
+    if (!html.includes('<footer class="site-foot"')) continue;
+    for (const href of ["/new/", "/questions/", "/tests/", "/research/"]) {
+      assert.ok(foot.includes(`href="${href}"`), `${file}: footer has no link to ${href}`);
+    }
+  }
+});
+
+/** WCAG contrast of two #rrggbb colours. */
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * bl!;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+test("every colour used for text reads at 4.5:1 on its paper, light and dark", async () => {
+  const dir = join(DIST, "_astro");
+  const css = (
+    await Promise.all(
+      (await readdir(dir)).filter((f) => f.endsWith(".css")).map((f) => readFile(join(dir, f), "utf8")),
+    )
+  ).join("\n");
+  const block = (start: number) => css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
+  const light = block(css.indexOf(":root"));
+  const darkAt = css.search(/prefers-color-scheme:\s*dark/);
+  assert.ok(darkAt > 0, "no dark tokens found");
+  const dark = block(css.indexOf(":root", darkAt));
+  // Minified CSS may shorten #ffffff to #fff.
+  const token = (b: string, name: string) => {
+    const hex = new RegExp(`${name}:\\s*#([0-9a-f]{6}|[0-9a-f]{3})\\b`, "i").exec(b)?.[1];
+    if (hex === undefined) return undefined;
+    return `#${hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex}`;
+  };
+  for (const [mode, b] of [
+    ["light", light],
+    ["dark", dark],
+  ] as const) {
+    const paper = token(b, "--paper");
+    assert.ok(paper, `${mode}: no --paper`);
+    assert.ok(token(b, "--mute"), `${mode}: no --mute found; the test would check nothing`);
+    for (const name of ["--ink", "--ink2", "--ink3", "--mute", "--warn", "--bad", "--accent-ink"]) {
+      const ink = token(b, name);
+      if (ink === undefined) continue; // not overridden in this mode, or not a plain colour
+      assert.ok(
+        contrast(ink, paper!) >= 4.5,
+        `${mode} ${name} ${ink} on ${paper} is ${contrast(ink, paper!).toFixed(2)}:1`,
+      );
+    }
+  }
+});

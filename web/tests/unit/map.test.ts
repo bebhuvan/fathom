@@ -236,3 +236,23 @@ test("chains: a link made today that only fits the 'also connected' list still m
   assert.equal(today.length, 1);
   assert.ok([...(chains[0]?.links ?? []), ...(chains[0]?.others ?? [])].includes(today[0]!));
 });
+
+test("chains: groups with nothing new today come most recent first", () => {
+  const ok = [receipt("item-ok")];
+  const network = {
+    ...emptyNetwork,
+    edges: [
+      { ...edge, thread_a: "a", thread_b: "b", last_crossed_at: "2026-11-01", receipts: ok },
+      { ...edge, thread_a: "c", thread_b: "d", last_crossed_at: "2026-11-20", receipts: ok },
+    ],
+  };
+  const map = connectionsMap(buildCollection(input({ threads, guides, network })));
+  const { chains } = questionChains(map, "2026-12-08");
+  assert.deepEqual(
+    chains.map((c) => c.stations.map((d) => d.question.thread.slug).sort()),
+    [
+      ["c", "d"],
+      ["a", "b"],
+    ],
+  );
+});

@@ -11,11 +11,11 @@ import PullQuote from "../../components/PullQuote.astro";
 import StatusIcon from "../../components/StatusIcon.astro";
 import StoryChart from "../../components/StoryChart.astro";
 import { getCollection } from "../../data/load.ts";
+import { placeQuotes } from "../../data/quotes.ts";
 import type { Question, Story } from "../../data/collection.ts";
 import { breadcrumbs, storyArticle } from "../../data/structured.ts";
 import {
   afterWrongIf,
-  citedIn,
   count,
   formatShortDay,
   issueName,
@@ -68,12 +68,7 @@ const dropped = s.audit.coherence_dropped_count;
 const nQuotes = s.receipts.length;
 // The story's figures, drawn from numbers found in its sources (the same ones its card shows).
 const figures = [s.figures?.left ?? null, s.figures?.right ?? null].filter((f) => f !== null);
-// The first quote is the pull quote; each other quote sits beside the first paragraph citing it.
-const [pull, ...sideQuotes] = s.receipts;
-const firstCiting = (idx: number) => paras.findIndex((p) => citedIn(p).includes(idx));
-const beside = paras.map((_, i) => sideQuotes.filter((r) => firstCiting(r.idx) === i));
-const loose = sideQuotes.filter((r) => firstCiting(r.idx) === -1);
-const pullAfter = pull ? Math.max(0, Math.min(paras.length - 1, firstCiting(pull.idx))) : -1;
+const { pull, pullAfter, beside, loose } = placeQuotes(paras, s.receipts);
 ---
 
 <Page
@@ -160,7 +155,7 @@ const pullAfter = pull ? Math.max(0, Math.min(paras.length - 1, firstCiting(pull
           {pull && i === pullAfter && <PullQuote quote={pull} />}
         </>
       ))}
-      {pull && paras.length === 0 && <PullQuote quote={pull} />}
+      {pull && pullAfter === -1 && <PullQuote quote={pull} />}
       {loose.length > 0 && (
         <div class="mg story-loose">
           <p class="label">In their words</p>

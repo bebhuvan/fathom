@@ -37,8 +37,7 @@
   --ink3: #45474f;
   /* Labels and small text never go lighter than this: 4.9:1 on white. */
   --mute: #6e7079;
-  /* For decoration and large italic only, never for small text. */
-  --soft: #9b9da4;
+  /* For decoration only (outlines), never for text. */
   --pale: #c9cad0;
   --rule: #c9cad0;
   --edge: #e3e3e7;
@@ -84,7 +83,6 @@
     --ink2: #d5d5da;
     --ink3: #b3b4bb;
     --mute: #9496a0;
-    --soft: #6c6e77;
     --pale: #4a4b53;
     --rule: #3a3b42;
     --edge: #2e2f36;
@@ -1491,9 +1489,23 @@ html[data-offline-saved] .offline {
     right: 10px;
     width: 7px;
     height: 7px;
-    border-top: 1.5px solid var(--ink);
-    border-right: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--turn, var(--ink));
+    border-right: 1.5px solid var(--turn, var(--ink));
     transform: rotate(135deg);
+  }
+  .stop:nth-child(4n).stop-on:has(.stop-new)::after,
+  .stop:nth-child(4n).stop-on:has(.stop-new) + .stop::before {
+    --turn: var(--accent);
+  }
+  /* ...and the next row starts with a short line coming in, so it reads as the same chain. */
+  .stop:nth-child(4n) + .stop::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -22px;
+    width: 22px;
+    height: 1px;
+    background: var(--turn, var(--ink));
   }
   .stop {
     padding: 0 28px 0 0;

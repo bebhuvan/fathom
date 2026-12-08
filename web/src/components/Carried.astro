@@ -33,7 +33,8 @@ const { most, one } = Astro.props;
                 </a>
                 <p class="tag">
                   <i class="ring" aria-hidden="true" />
-                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name} {carriedWords.others}
+                  {subjectName(x.catalogue_class)} · {x.lead_link.source_name}{" "}
+                  {carriedWords.others(x.source_count)}
                 </p>
               </div>
             </li>

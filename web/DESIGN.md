@@ -27,19 +27,19 @@ Every word a reader sees lives in `src/components/vocabulary.ts`. Use it; never 
 page. The retired museum words (drawer, object, accession, tripwire, holding, strained, tripped,
 colophon, thread …) fail a test (`tests/output/output.test.ts`) if they reappear in our labels.
 
-| Reader sees                                 | Code name                                     | Meaning                                                |
-| ------------------------------------------- | --------------------------------------------- | ------------------------------------------------------ |
-| Issue, "No. 003"; Past issues               | `Edition`, `issueName()`                      | One day's reading (addresses keep `/editions/`)        |
-| Story                                       | `Story`                                       | One claim, its sources, their words and its test       |
-| The test; "We are wrong if …"               | pipeline: tripwire; `afterWrongIf()`          | The event or reading that would prove a story wrong    |
-| Still holds / Under pressure / Proved wrong | `testStates`, `StatusIcon`                    | The test's state: check, exclamation, cross            |
-| Questions we follow                         | `Question` (pipeline: thread)                 | A question followed for months, entry by entry         |
-| Topic                                       | `Topic` (pipeline: field guide)               | A group of related questions, with its long view       |
-| What's new                                  | `edition.log` (pipeline: stream)              | Short items as they come in, one line each             |
-| Research nobody covered                     | `edition.research` (pipeline: unheard)        | Papers no blog or newsletter we read has written about |
-| Long reads                                  | `edition.longReads` (pipeline: opening_lines) | Long pieces, introduced by the writer's own words      |
-| Connections                                 | `connectionsMap` (`src/data/map.ts`)          | Every question on one ring, lines for proven links     |
-| Reference SC·003·07                         | `accession_id`, `readableReference()`         | Subject · issue · story; permanent, for citing         |
+| Reader sees                                 | Code name                                                 | Meaning                                                |
+| ------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| Issue, "No. 003"; Past issues               | `Edition`, `issueName()`                                  | One day's reading (addresses keep `/editions/`)        |
+| Story                                       | `Story`                                                   | One claim, its sources, their words and its test       |
+| The test; "We are wrong if …"               | pipeline: tripwire; `afterWrongIf()`                      | The event or reading that would prove a story wrong    |
+| Still holds / Under pressure / Proved wrong | `testStates`, `StatusIcon`                                | The test's state: check, exclamation, cross            |
+| Questions we follow                         | `Question` (pipeline: thread)                             | A question followed for months, entry by entry         |
+| Topic                                       | `Topic` (pipeline: field guide)                           | A group of related questions, with its long view       |
+| What's new                                  | `edition.log` (pipeline: stream)                          | Short items as they come in, one line each             |
+| Research nobody covered                     | `edition.research` (pipeline: unheard)                    | Papers no blog or newsletter we read has written about |
+| Long reads                                  | `edition.longReads` (pipeline: opening_lines)             | Long pieces, introduced by the writer's own words      |
+| Connections                                 | `connectionsMap` (`src/data/map.ts`)                      | Every question on one ring, lines for proven links     |
+| Reference SC·003·07                         | `accession_id` (`readableReference()` in structured data) | Subject · issue · story; permanent, for citing         |
 
 ## Colour
 
@@ -125,7 +125,7 @@ the script and run it.
   names the newest item, the first long read and the first story); then each section with its
   **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
   - What's new: **Most carried** (items many of our sources picked up, the count of sources set
-    large; the pipeline stops counting at 12, shown as "12+") beside **Only one source had it**
+    large; the pipeline stops counting at 12, shown as "12+") beside **Only one of our sources had it**
     (the newest items only one of our sources reported); then the subject filters and the first eight items by day, the rest
     behind "Show all".
   - Worth the time: the first long read larger, the rest in a grid, each opening with the writer's
@@ -173,7 +173,7 @@ the script and run it.
 | ------------------------------------ | ------------------------------------------------------------------------------ |
 | `SiteHeader`, `SiteFooter`           | The two-tier masthead (contents on home, sections elsewhere); the light footer |
 | `Opener`                             | A home section's opener: the mark in the margin, title, sentence, count        |
-| `Carried`                            | Most carried and Only one source had it, above What's new                      |
+| `Carried`                            | Most carried and Only one of our sources had it, above What’s new              |
 | `SectionHead`, `TitleBlock`          | A section's title on inner pages; a page's h1 with its note                    |
 | `SpeedKey`                           | The three speeds, linking into the home page                                   |
 | `StoryCard`, `StoryChart`            | One story, open (with its case and test) or as a list entry; its figure        |

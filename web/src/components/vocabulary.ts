@@ -234,9 +234,10 @@ export const coverWords = {
 export const carriedWords = {
   most: "Most carried",
   mostNote: "How many of the sources we read carried each one",
-  one: "Only one source had it",
+  one: "Only one of our sources had it",
   oneNote: "Reported by just one of the sources we read, newest first",
-  others: "and others",
+  /** After the lead source: the rest of the sources that carried an item (n is the total). */
+  others: (n: number) => (n === 2 ? "and one other" : "and others"),
   /** The pipeline stops adding sources to an item at 12, so 12 means "12 or more". */
   carriedCount: (n: number) => (n >= 12 ? "12+" : String(n)),
 } as const;
