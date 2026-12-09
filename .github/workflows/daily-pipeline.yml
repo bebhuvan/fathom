@@ -55,7 +55,7 @@ jobs:
     needs: resolve-mode
     if: needs.resolve-mode.outputs.mode != 'deploy-only'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -65,12 +65,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y poppler-utils sqlite3 zstd
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
       - name: Setup Node (for Wrangler R2 sync)
-        uses: jdx/mise-action@e79ddf65a11cec7b0e882bedced08d6e976efb2d # v3.6.2
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           working_directory: web
 
@@ -126,7 +126,7 @@ jobs:
 
       - name: Commit verified site_cache snapshots
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/site_cache/
           if ! git diff --staged --quiet; then
