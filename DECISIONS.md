@@ -661,3 +661,17 @@ Not done here, for the pipeline: headlines run 100–130 characters, so few item
 same story can arrive as several items (Saxony-Anhalt twice, Nvidia six times); they should be
 merged with their sources counted together.
 
+
+## 51. Cloudflare Web Analytics' beacon is allowed (9 Dec 2026)
+
+The owner asked that Cloudflare Web Analytics not be blocked. Cloudflare adds its beacon to every
+page at the edge, and Pry's policy (`script-src 'self'`) was refusing it, so no visits were
+counted. The Content-Security-Policy in `web/public/_headers` now allows exactly two outside
+addresses: the beacon's files (`https://static.cloudflareinsights.com/beacon.min.js/`, a path, not
+the whole host) in script-src, and `https://cloudflareinsights.com`, where it reports, in
+connect-src. The beacon sets no cookies and keeps no personal data, which fits the rule to collect
+as little as possible. The output test checks for exactly these two additions; anything else from
+outside still fails the build.
+
+Rejected: allowing the whole `static.cloudflareinsights.com` host (wider than the one script);
+turning the beacon off in Cloudflare (the owner wants the counts).

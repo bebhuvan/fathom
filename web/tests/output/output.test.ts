@@ -179,7 +179,9 @@ test("the security headers file sets a strict policy", async () => {
   const headers = await readFile(join(DIST, "_headers"), "utf8");
   const csp = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? "";
   assert.match(csp, /default-src 'none'/);
-  assert.match(csp, /script-src 'self'(;|$)/);
+  // The only outside source: Cloudflare Web Analytics' beacon (#51), its file and where it reports.
+  assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\/(;|$)/);
+  assert.match(csp, /connect-src 'self' https:\/\/cloudflareinsights\.com(;|$)/);
   assert.match(csp, /style-src 'self'(;|$)/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
