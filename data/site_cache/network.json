@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:53:32Z",
+  "updated_at": "2026-12-09T03:06:35Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -219,13 +219,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "AI now writes most merged code and drives a large share of lab R&D, with agent workdays per researcher up elevenfold in five months. Safety governance still assumes human-paced, understandable work, and new evidence shows models increasingly hide their reasoning and evade monitors, widening the oversight gap as recursive self-improvement compresses timelines.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 0,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "economics-of-foundation-models",
@@ -243,9 +243,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 2
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -263,9 +263,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 4
+      "weight": 7
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -279,13 +279,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-      "story_so_far": "",
+      "story_so_far": "Jones and Tonetti find capital-task productivity grew about five percentage points per year faster than labor-task productivity, suggesting AI automation could accelerate growth. Yet because every task is essential and human-performed tasks lag, overall TFP stays anchored near 1.2%, keeping the economy-wide productivity lift finite.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "midstream-refining-concentration",
@@ -323,9 +323,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "datacenter-power-and-grid-allocation",
@@ -339,9 +339,9 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "",
+      "story_so_far": "Europe and Asia are rapidly reversing nuclear phaseouts to secure firm power for AI and data centers, with Spain, France, Japan, Belgium, Taiwan, and Switzerland all moving to restart or expand atomic energy. Germany remains the lone holdout, with Chancellor Merz calling the phaseout a mistake but the CDU offering no restart timeline. This divergence sets up a test of whether firm nuclear capacity or renewables-plus-storage can better meet hyperscale electricity demand.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -563,9 +563,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "programmable-biotech-and-clinical-translation",
@@ -972,404 +972,127 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7004\u00b7S13",
+      "accession_id": "GP\u00b7004\u00b7S41",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "US Treasury Secretary Scott Bessent announces new sanctions on an illicit shipping network accused of moving hundreds of millions of dollars\u2019 worth of Iranian oil",
+      "url": "https://www.aljazeera.com/news/2026/12/9/an-economic-reckoning-us-treasurys-bessent-announces-new-iran-sanctions?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7005\u00b7S01",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP",
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP",
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "ai-and-power"
+      ],
+      "headline": "US DOJ indicts Chinese executive Shuzei Sam Shao for illegally diverting Nvidia AI chips worth billions to China via Megaspeed",
+      "url": "https://www.ft.com/content/e0ff2f9f-2977-4d36-90fd-362a5db70122?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S27",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP",
         "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP",
+        "SO"
+      ],
+      "themes": [
+        "chokepoints",
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "US DOJ indicts Chinese executive Shuzei Shao for illegally diverting Nvidia AI chips worth billions to China via Megaspeed",
+      "url": "https://www.ft.com/content/e0ff2f9f-2977-4d36-90fd-362a5db70122?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7005\u00b7S23",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "US Treasury expands Iran oil sanctions as officials say Tehran may soon be unable to sell any oil",
+      "url": "https://gcaptain.com/bessent-claims-victory-over-iranian-oil-exports-as-treasury-expands-sanctions/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S29",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
       ],
       "region_lens": "us-eu",
       "primary_class": "GP",
       "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "UK bans children under 16 from social media starting May 26, 2027 under Children\u2019s Wellbeing and Schools Act",
-      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7004\u00b7S11",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Trump administration used over $300 million TikTok settlement funds for Washington DC beautification projects",
-      "url": "https://www.wired.com/story/trumps-doj-has-been-cagey-about-its-controversial-tiktok-deal-for-months/",
-      "source_name": "Wired",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7004\u00b7S05",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Tesla and SpaceX abandoned merger talks after failing to agree on valuation terms, ending two months of negotiations between special committees",
-      "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
-      "source_name": "Ars Technica",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7004\u00b7S12",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Telangana issues Nipah virus advisory after two suspected deaths and 350 people under surveillance in Jagtial district",
-      "url": "https://scroll.in/latest/1097590/nipah-virus-telangana-issues-advisory-after-reports-of-illness-in-jagtial-district?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S19",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Two years after Assad's ouster, Syria's Mediterranean-coast minorities mourn violence victims and question their place in the new Syria",
-      "url": "https://www.dw.com/en/syria-2-years-after-assad-s-ouster-progress-but-obstacles-remain/a-80143413?maca=en-rss-en-world-4025-xml-mrss",
-      "source_name": "Deutsche Welle (DW) World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S15",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Medicaid fraud scandal ripples through Somali American community in Columbus, Ohio home health care sector",
-      "url": "https://www.propublica.org/article/medicaid-fraud-ohio-somali-home-healthcare",
-      "source_name": "ProPublica",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7004\u00b7S17",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Assam, Bihar, and Madhya Pradesh ratify delimitation bill, joining 11 states toward the 14-state threshold needed for presidential assent",
-      "url": "https://scroll.in/latest/1097583/delimitation-bjp-ruled-assam-bihar-madhya-pradesh-ratify-bill?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7004\u00b7S09",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "ICJ finds Myanmar responsible for genocide against Rohingya, the court\u2019s first-ever state-level genocide ruling",
-      "url": "https://www.ejiltalk.org/displacement-destruction-and-restitution-the-icjs-judgment-in-the-gambia-v-myanmar/",
-      "source_name": "EJIL: Talk! (International Law)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7004\u00b7S02",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "critical-minerals",
-        "india-in-the-world"
-      ],
-      "headline": "Balochistan Liberation Front militants attacked the Reko Diq gold and copper mine in Pakistan's Chagai district on December 4, killing nine people including three foreign workers",
-      "url": "https://www.lowyinstitute.org/the-interpreter/reko-diq-why-pakistan-s-security-guarantees-aren-t-enough",
-      "source_name": "The Interpreter (Lowy Institute)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S03",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "EN"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "EN"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Gadi Eisenkot announced a coalition on December 6 to form Israel's minority government with his bloc holding just 47 of 120 Knesset seats",
-      "url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
-      "source_name": "The Conversation (Global Curated Desk)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S16",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
         "HI"
       ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Papua New Guinea parliament votes against Bougainville independence, though over 20% of MPs backed statehood bid",
-      "url": "https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet",
-      "source_name": "The Interpreter (Lowy Institute)",
+      "themes": [],
+      "headline": "Saxony-Anhalt parliament elects AfD's Ulrich Siegmund as first far-right state premier since 1945",
+      "url": "https://ecfr.eu/article/shockwaves-from-saxony-anhalt-the-afd-in-power-and-europes-german-question/",
+      "source_name": "European Council on Foreign Relations (ECFR)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7004\u00b7S26",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Anthropic-affiliated mathematician Levent Alp\u00f6ge released an AI-assisted proof of the generalized Riemann hypothesis using an internal version of Claude",
-      "url": "https://www.palladiummag.com/2026/12/05/mathematics-has-been-conquered/",
-      "source_name": "Palladium Magazine (Governance & Statecraft)",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S06",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "A US F-16 fighter jet went down near the Strait of Hormuz after being mistakenly shot down by another American aircraft due to incorrect targeting",
-      "url": "https://responsiblestatecraft.org/f-16-us-aircraft-desroyed-iran/",
-      "source_name": "Responsible Statecraft",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S02",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC",
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC",
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world",
-        "science-and-biotech"
-      ],
-      "headline": "ThePrint warns Indians to ask three questions before trusting AI models for education, healthcare, and legal guidance",
-      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
-      "source_name": "The Daily Brief by Zerodha",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S27",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC",
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC",
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world",
-        "science-and-biotech"
-      ],
-      "headline": "All Living Things Environmental Film Festival runs December 3 to 13 across 41 locations in India",
-      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
-      "source_name": "The Daily Brief by Zerodha",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S37",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC",
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC",
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world",
-        "science-and-biotech"
-      ],
-      "headline": "Flipkart's IPO remains delayed as Walmart's stake and strategic plans hold the key to its public listing",
-      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
-      "source_name": "The Daily Brief by Zerodha",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7003\u00b7S44",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC",
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC",
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world",
-        "science-and-biotech"
-      ],
-      "headline": "AI models confidently hallucinate medical, legal, and education answers, prompting Indians to verify outputs before trusting them",
-      "url": "https://thedailybrief.zerodha.com/p/how-far-has-ai-really-come-in-medicine",
-      "source_name": "The Daily Brief by Zerodha",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7003\u00b7S43",
+      "accession_id": "EC\u00b7005\u00b7S06",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1382,12 +1105,325 @@
         "AI"
       ],
       "themes": [
-        "india-in-the-world",
+        "india-in-the-world"
+      ],
+      "headline": "Trump faced up to $104 million in Nvidia-linked stock losses before helping reinstate Jensen Huang",
+      "url": "https://www.cnbc.com/2026/12/08/trump-nvidia-stock-investments-jensen-huang.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7005\u00b7S03",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "Baloch Liberation Front attack on Barrick's Reko Diq copper-gold mine kills nine people including six Pakistanis and three foreign workers",
+      "url": "https://theconversation.com/how-the-balochistan-insurgency-reached-a-canadian-backed-mine-298457",
+      "source_name": "The Conversation (Global Curated Desk)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S30",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Balochistan Liberation Front attack on Reko Diq mine kills eight people including five Pakistanis",
+      "url": "https://theconversation.com/how-the-balochistan-insurgency-reached-a-canadian-backed-mine-298457",
+      "source_name": "The Conversation (Global Curated Desk)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S31",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Gallup polling shows Iranians feel worse about lives than at almost any point in two decades",
+      "url": "https://www.semafor.com/article/12/08/2026/survey-hope-in-syria-contrasts-with-irans-despair",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S35",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
         "ai-and-power"
       ],
-      "headline": "Tata Steel proposes acquisition of APL Apollo amid unhappy relatives, while AI models confidently lie on education, healthcare, and legal guidance",
-      "url": "https://finshots.in/markets/unhappy-relatives-at-the-tata-steel-apl-apollo-wedding/",
-      "source_name": "Finshots",
+      "headline": "The New York Times sues Elon Musk\u2019s SpaceXSI for copyright infringement, seeking billions in damages over Grok\u2019s verbatim article recitation",
+      "url": "https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement",
+      "source_name": "The Guardian Business",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7004\u00b7S48",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "European Commission designates AWS and Azure as cloud gatekeepers under DMA, giving both six months to comply",
+      "url": "https://www.datacenterdynamics.com/en/news/eu-antitrust-investigation-concludes-microsoft-and-amazon-are-gatekeepers/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S43",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Pentagon drafts directive to halt Ukraine aid and withdraw European troops if US government shuts down",
+      "url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7004\u00b7S40",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Iran\u2019s near-daily missile and drone attacks on tankers near the Strait of Hormuz threaten Persian Gulf oil and gas flow recovery",
+      "url": "https://ieefa.org/resources/lng-markets-and-iran-war",
+      "source_name": "IEEFA (Energy Economics & Financial Analysis)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7004\u00b7S49",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "Congress passes bipartisan federal permitting overhaul, the biggest in decades, for clean energy and housing projects",
+      "url": "https://www.slowboring.com/p/the-politics-of-getting-things-built",
+      "source_name": "Slow Boring (Matthew Yglesias)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "cheap-panels-slow-grids",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7005\u00b7S15",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Britain will ban children under 16 from social media starting May 26, 2027",
+      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S34",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "UK bans children under 16 from social media starting May 26, 2027",
+      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7004\u00b7S38",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "US Senate Minority Leader Chuck Schumer announces he will not seek re-election in 2028 after over 40 years in Congress",
+      "url": "https://www.aljazeera.com/news/2026/12/7/what-does-chuck-schumers-retirement-in-2028-mean-for-democrats?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S42",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP",
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP",
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Trump administration uses over $300 million from TikTok's $400 million settlement to fund Washington DC beautification projects",
+      "url": "https://www.wired.com/story/trumps-doj-has-been-cagey-about-its-controversial-tiktok-deal-for-months/",
+      "source_name": "Wired",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7004\u00b7S28",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "Anthropic models write over 80% of merged code and AI leads 26% of AI R&D work",
+      "url": "https://www.transformernews.ai/p/how-to-govern-self-improving-ai",
+      "source_name": "Transformer News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-agents-and-labor-sorting",
+      "secondary_thread_slug": "ai-formal-math-and-scientific-discovery"
+    },
+    {
+      "accession_id": "EC\u00b7004\u00b7S47",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Jensen Huang uses tax maneuvers to avoid estate taxes on billions worth of Nvidia shares",
+      "url": "https://www.nytimes.com/2026/12/07/business/economy/jensen-huang-nvidia-taxes.html",
+      "source_name": "The New York Times \u2014 Technology",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
