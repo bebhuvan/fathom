@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T06:16:48Z",
+  "updated_at": "2026-12-09T22:06:41Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -241,9 +241,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 1,
       "tripwire_alert": true,
-      "weight": 5
+      "weight": 3
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -261,9 +261,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 7
     },
     {
       "slug": "economics-of-foundation-models",
@@ -281,9 +281,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -301,9 +301,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 11,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 13
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -441,9 +441,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -601,7 +601,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -1230,7 +1230,7 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EC\u00b7005\u00b7S71",
+      "accession_id": "EC\u00b7005\u00b7S83",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1242,14 +1242,54 @@
       "secondary_classes": [
         "GP"
       ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Trafigura reports record annual net profit of $8.3 billion, more than tripling the $2.7 billion earned a year earlier",
-      "url": "https://gcaptain.com/trafigura-posts-record-profit-as-hormuz-crisis-reshapes-global-shipping/",
-      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "themes": [],
+      "headline": "Federal Reserve raises interest rates by a quarter point unanimously and signals two or three more hikes next year",
+      "url": "https://www.semafor.com/article/12/09/2026/fed-votes-unanimously-to-raise-rates",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7005\u00b7S86",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Trump aide Natalie Harp emailed Federal Reserve board members demanding interest-rate cuts ahead of Wednesday's rate decision",
+      "url": "https://www.ft.com/content/b7038898-3d17-49fd-a619-8093cab65a36?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7005\u00b7S103",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [],
+      "headline": "Ancient hominins butchered an elephant 2.6 million years ago with stone tools, oldest proboscidean butchery found",
+      "url": "https://www.nature.com/articles/d41586-026-04029-4",
+      "source_name": "Nature",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -1312,142 +1352,6 @@
       "source_name": "gCaptain (Maritime & Chokepoints)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7005\u00b7S25",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP",
-        "SO"
-      ],
-      "themes": [
-        "chokepoints",
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "US indicts three men for diverting roughly $2.5 billion in Nvidia GPU server equipment to China via Megaspeed in export-control violation",
-      "url": "https://www.ft.com/content/e0ff2f9f-2977-4d36-90fd-362a5db70122?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Companies",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7005\u00b7S45",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "NATO chief Rutte warns AI advances could break the alliance's encryption standard sooner than anticipated",
-      "url": "https://newsletter.safe.ai/p/aisn-87-ai-discoveries-prompt-urgent",
-      "source_name": "AI Safety Newsletter (CAIS)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
-    },
-    {
-      "accession_id": "EN\u00b7005\u00b7S21",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "US and other LNG suppliers partially replaced Middle East shipments cut off by the Iran war but failed to shield Asian buyers",
-      "url": "https://ieefa.org/resources/lng-markets-and-iran-war",
-      "source_name": "IEEFA (Energy Economics & Financial Analysis)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7005\u00b7S19",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Nvidia agreed to undisclosed Chinese regulatory conditions to secure approval for a key deal, congressional testimony reveals",
-      "url": "https://www.france24.com/en/technology/20261208-nvidia-agreed-undisclosed-chinese-conditions-secure-key-technology",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7004\u00b7S13",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "UK bans children under 16 from social media starting May 26, 2027 under Children\u2019s Wellbeing and Schools Act",
-      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7005\u00b7S65",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "UK bans children under 16 from social media platforms including TikTok, Instagram, Facebook and YouTube starting May 26, 2027",
-      "url": "https://www.france24.com/en/europe/20261207-uk-may-2027-social-media-ban-under-16s",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],
