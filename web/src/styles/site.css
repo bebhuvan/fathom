@@ -486,16 +486,7 @@ html[data-offline-saved] .offline {
   text-decoration-thickness: 2px;
   text-underline-offset: 0.5em;
 }
-.mast-contents ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-}
-.mast-contents a {
-  display: block;
-  padding: 4px 0;
-  text-decoration: none;
-}
+
 .mast-mark {
   display: block;
   font-family: var(--serif);
@@ -521,12 +512,7 @@ html[data-offline-saved] .offline {
   font-size: var(--fs-small);
   font-weight: 500;
 }
-.mast-contents a:hover .mast-title {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
+
 .mast-note {
   display: block;
   margin-top: 2px;
@@ -684,38 +670,6 @@ html[data-offline-saved] .offline {
   }
 }
 
-/* ---------- home: cover ---------- */
-
-.cover {
-  gap: 14px;
-  padding: 44px 0 64px;
-}
-.cover-margin {
-  font-family: var(--sans);
-  font-size: var(--fs-meta);
-  color: var(--mute);
-}
-.cover-line {
-  font-size: clamp(28px, 4.1vw, 47px);
-  line-height: 1.2;
-  font-weight: 350;
-  letter-spacing: -0.007em;
-  max-width: 960px;
-  text-wrap: pretty;
-}
-.cover-line i {
-  font-weight: 300;
-  color: var(--mute);
-}
-.cover-line a {
-  text-decoration: none;
-}
-.cover-line a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-}
-
 /* ---------- home: a speed, opened by its time in the margin ---------- */
 
 .speed {
@@ -832,54 +786,6 @@ html[data-offline-saved] .offline {
 }
 .editor-note a:hover {
   text-decoration-color: var(--accent);
-}
-
-/* ---------- home: most carried and only one source ---------- */
-
-.carried {
-  display: grid;
-  gap: 36px;
-  margin-bottom: 48px;
-}
-.carried-h {
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 400;
-}
-.carried-note {
-  margin: 4px 0 10px;
-  font-family: var(--sans);
-  font-size: var(--fs-meta);
-  color: var(--mute);
-}
-.carried-item {
-  padding: 16px 0;
-  border-top: 1px solid var(--hair);
-}
-.carried-n {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 0 8px;
-}
-.carried-count {
-  font-size: 38px;
-  line-height: 0.9;
-  font-weight: 200;
-  letter-spacing: -0.03em;
-}
-.carried-hl {
-  display: block;
-  font-size: var(--fs-lead);
-  line-height: 1.32;
-  text-decoration: none;
-  text-wrap: pretty;
-}
-.carried-hl:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-}
-.carried-item .tag {
-  margin-top: 6px;
 }
 
 /* ---------- What's new: filters and the list by day (home and /new/) ---------- */
@@ -1000,65 +906,14 @@ html[data-offline-saved] .offline {
   font-weight: 500;
   color: var(--ink3);
 }
-.item-more summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--sans);
-  font-size: var(--fs-meta);
-  color: var(--mute);
-  cursor: pointer;
-}
-.item-more summary:hover {
-  color: var(--ink);
-}
 .item-bridge {
   margin-top: 6px;
   font-family: var(--sans);
   font-size: var(--fs-meta);
 }
-/* The home page shows its first items and a button for the rest; the full page shows them all. */
-/* The checkbox comes after the list (so the button sits under it), which is why this asks the
-   whole wire rather than a following sibling: ".more-input ~ .river" could never match. */
-.wire:has(.more-input:not(:checked)) .river .extra {
-  display: none;
-}
-.more-toggle {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 16px;
-  font-family: var(--sans);
-  font-size: var(--fs-small);
-  text-decoration: underline;
-  text-decoration-color: var(--underline);
-  text-underline-offset: 0.22em;
-  cursor: pointer;
-}
-.more-input:checked ~ .more-toggle {
-  display: none;
-}
 .wire {
   display: flex;
   flex-direction: column;
-}
-.wire .river {
-  order: 1;
-}
-.wire .more-input,
-.wire .more-toggle {
-  order: 2;
-}
-.wire-end {
-  order: 3;
-  margin-top: 24px;
-  font-size: var(--fs-small);
-}
-.wire-end a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink);
 }
 /* One subject at a time: hide the other items, and days left empty. */
 .wire:has(#wf-EC:checked) .item:not(.c-ec),
@@ -1079,13 +934,6 @@ html[data-offline-saved] .offline {
 .wire:has(#wf-HI:checked) .day:not(:has(.c-hi)),
 .wire:has(#wf-SO:checked) .day:not(:has(.c-so)),
 .wire:has(#wf-VA:checked) .day:not(:has(.c-va)) {
-  display: none;
-}
-/* A filter shows everything in its subject, not just the first few. */
-.wire:has(.chips :checked:not(#wf-all)) .extra {
-  display: revert;
-}
-.wire:has(.chips :checked:not(#wf-all)) .more-toggle {
   display: none;
 }
 
@@ -1315,12 +1163,8 @@ html[data-offline-saved] .offline {
   .mast-motto {
     display: block;
   }
-  .carried,
   .case-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .carried {
-    gap: 0 56px;
   }
 }
 
@@ -1328,10 +1172,7 @@ html[data-offline-saved] .offline {
   .mast-util li:not(:last-child) {
     display: list-item;
   }
-  .mast-contents ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 28px;
-  }
+
   .mast-mark {
     font-size: 46px;
   }
@@ -1367,12 +1208,7 @@ html[data-offline-saved] .offline {
     gap: 0 32px;
     font-size: 15px;
   }
-  .cover {
-    padding: 96px 0 120px;
-  }
-  .cover-margin {
-    padding-top: 10px;
-  }
+
   .speed {
     padding: 64px 0 40px;
   }
@@ -3055,7 +2891,6 @@ a[rel="license"] {
 
 .opener-h,
 .day-h,
-.carried-h,
 .sub-h h3,
 .story-case h3,
 .story-test-h,
@@ -3149,23 +2984,6 @@ a[rel="license"] {
   .opener-h {
     padding-top: 10px;
   }
-
-  /* 1′: the clock time of each item hangs in the margin, set against the gutter. */
-  .sp-fast .item {
-    position: relative;
-  }
-  .sp-fast .item-time {
-    position: absolute;
-    right: calc(100% + var(--gap));
-    top: 15px;
-    padding: 0;
-    text-align: right;
-    white-space: nowrap;
-  }
-  .sp-fast .item-time strong {
-    display: inline;
-    margin-right: 8px;
-  }
   .sp-fast .day-h {
     position: relative;
   }
@@ -3229,9 +3047,7 @@ a[rel="license"] {
 .sp-fast .opener {
   margin-bottom: 28px;
 }
-.carried {
-  padding-bottom: 8px;
-}
+
 .day {
   margin-top: 40px;
 }
@@ -3247,40 +3063,6 @@ a[rel="license"] {
 }
 .day > ol {
   grid-template-columns: minmax(0, 1fr);
-}
-.sp-fast .item {
-  display: block;
-  padding: 13px 0 14px;
-}
-.sp-fast .item > * {
-  grid-column: 1;
-}
-.sp-fast .item-h {
-  font-size: 18px;
-  line-height: 1.35;
-  max-width: 760px;
-}
-.sp-fast .item-more {
-  display: inline;
-}
-.sp-fast .item-more:not([open]) summary {
-  display: inline;
-  min-height: 0;
-  padding: 10px 0;
-}
-.sp-fast .item-h {
-  display: block;
-  margin-bottom: 4px;
-}
-@media (max-width: 999px) {
-  .sp-fast .item-time {
-    grid-row: auto;
-    padding: 0 0 2px;
-  }
-  .sp-fast .item-time strong {
-    display: inline;
-    margin-right: 6px;
-  }
 }
 /* Filters run in one line and scroll sideways on a phone, rather than wrapping to two. */
 @media (max-width: 799px) {
@@ -3653,14 +3435,6 @@ section[id] {
   content: "· ";
   color: var(--mute);
 }
-/* In What's new, "and 5 others" joins the source line. */
-.sp-fast .item > .src {
-  display: inline;
-}
-.sp-fast .item-more summary::before {
-  content: " · ";
-  color: var(--mute);
-}
 
 /* ---------- papers: the finding is the headline ---------- */
 
@@ -3719,52 +3493,8 @@ section[id] {
 /* ---------- phone: less chrome above the reading ---------- */
 
 @media (max-width: 639px) {
-  /* The issue's contents as four short rows: the mark, what the section is, and how much is in
-     it. Marks alone were tried and dropped: on their own they read as a puzzle. */
-  .mast-contents ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .mast-contents li + li {
-    border-top: 1px solid var(--line);
-  }
-  .mast-contents a {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: 8px;
-    min-height: 48px;
-    padding: 12px 0 10px;
-  }
-  .mast-contents .mast-mark {
-    font-size: 26px;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .mast-contents .mast-title {
-    margin-top: 0;
-    font-size: 15px;
-  }
-  .mast-contents .mast-note {
-    margin-top: 0;
-    text-align: right;
-  }
   .mast-main {
     padding-bottom: 10px;
-  }
-  /* The day is enough on a phone; the clock goes, "Latest" stays. */
-  .sp-fast .item-time {
-    display: none;
-  }
-  .sp-fast .item-latest .item-time {
-    display: block;
-    font-size: 0;
-  }
-  .sp-fast .item-latest .item-time strong {
-    font-size: var(--fs-meta);
-  }
-  .cover {
-    padding: 28px 0 40px;
   }
 }
 @media (max-width: 639px) {
@@ -4116,5 +3846,594 @@ section[id] {
    otherwise override the hidden attribute. */
 .later-share[hidden],
 .copy-feed[hidden] {
+  display: none;
+}
+
+/* ---------- 12. the landing, third pass (DECISIONS.md #50) ---------- */
+
+/* The masthead's index: the date, then a lead from each speed. Each row is set heavier and larger
+   the longer its speed takes; a bar under the mark shows that time (a sliver for 1′, the whole bar
+   for 20′, dotted for months, which run on). */
+.mast-home .mast-main {
+  align-items: start;
+}
+.mast-index {
+  min-width: 0;
+}
+.mi-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.mi-day {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+.mi-note {
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+}
+.mi + .mi {
+  border-top: 1px solid var(--line);
+}
+.mi a {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 18px;
+  padding: 24px 0;
+  text-decoration: none;
+}
+.mi-mark {
+  display: block;
+  padding-top: 2px;
+}
+.mi-time {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.mi-bar {
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--line);
+}
+.mi-bar i {
+  display: block;
+  height: 2px;
+  background: var(--ink);
+}
+.mi-kick {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+}
+.mi-h {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif);
+  text-wrap: balance;
+}
+.mi a:hover .mi-h {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.mi-more {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--ink3);
+}
+.mi-fast .mi-time {
+  font-weight: 300;
+  font-size: 34px;
+}
+.mi-fast .mi-bar i {
+  width: 5%;
+}
+.mi-fast .mi-h {
+  font-weight: 350;
+  font-size: clamp(21px, 2.3vw, 27px);
+  line-height: 1.22;
+}
+.mi-slow .mi-time {
+  font-weight: 400;
+  font-size: 40px;
+}
+.mi-slow .mi-bar i {
+  width: 50%;
+}
+.mi-slow .mi-h {
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+.mi-deep .mi-time {
+  font-weight: 550;
+  font-size: 46px;
+}
+.mi-deep .mi-bar i {
+  width: 100%;
+}
+.mi-deep .mi-h {
+  font-weight: 550;
+  font-size: clamp(27px, 3.4vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.mi-months .mi-time {
+  font-weight: 300;
+  font-size: 26px;
+}
+.mi-months .mi-bar {
+  background: none;
+  border-top: 2px dotted var(--ink);
+  height: 0;
+}
+.mi-months .mi-bar i {
+  display: none;
+}
+.mi-months .mi-h {
+  font-weight: 350;
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.28;
+  color: var(--ink2);
+}
+
+/* A running head over each home section, as in a magazine. */
+.folio {
+  margin: -24px 0 36px;
+}
+.folio-run {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section heads inside a speed: a title and a note on one line, over a rule. */
+.carried-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+.carried-head h3 {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.carried-head p {
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+}
+
+/* The three-day strip. */
+.ticks {
+  margin: 0 0 40px;
+  max-width: 760px;
+}
+.ticks svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ticks-k {
+  fill: var(--ci, var(--mute));
+}
+.ticks-day {
+  stroke: var(--edge);
+  stroke-dasharray: 3 3;
+}
+.ticks-base {
+  stroke: var(--ink);
+}
+.ticks-label {
+  font-family: var(--sans);
+  font-size: 13px;
+  fill: var(--mute);
+}
+.ticks-now {
+  fill: var(--ink);
+}
+.ticks figcaption {
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+/* Widely reported: the lead with its count large, the rest with a dot per source. */
+.carried {
+  max-width: 760px;
+  margin-bottom: 52px;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.dots-big {
+  gap: 5px;
+  margin-top: 14px;
+}
+.dots-big i {
+  width: 9px;
+  height: 9px;
+}
+.carried-lead {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 20px;
+  padding: 26px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.carried-big {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 80px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.carried-big span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  letter-spacing: 0;
+  color: var(--mute);
+}
+.carried-lead-h {
+  display: block;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 450;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.carried-lead .tag {
+  margin-top: 10px;
+}
+.carried-rows li {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.carried-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--ink3);
+  font-variant-numeric: tabular-nums;
+}
+.carried-count .dots {
+  gap: 3px;
+  width: 105px;
+}
+.carried-hl {
+  font-size: var(--fs-lead);
+  font-weight: 450;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.carried-lead-h:hover,
+.carried-hl:hover,
+.rail-h:hover,
+.shelf-h:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+.carried-rows .tag,
+.rail-text .tag,
+.shelf-item .tag {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* The timeline: items hang off a thin rail, a dot in the subject's colour at each. */
+.rail {
+  max-width: 760px;
+}
+.one-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.08em;
+}
+.carried-head .one-dot {
+  margin-left: 0;
+}
+.rail-part,
+.rail-item {
+  display: grid;
+  grid-template-columns: 44px 20px minmax(0, 1fr);
+  column-gap: 14px;
+}
+.rail-part > ol {
+  grid-column: 1 / -1;
+}
+.rail-when {
+  grid-column: 3;
+  position: relative;
+  padding: 26px 0 6px;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.rail-when::before {
+  content: "";
+  position: absolute;
+  left: -24.5px;
+  top: 40px;
+  bottom: 0;
+  width: 1px;
+  background: var(--edge);
+}
+.rail-time {
+  padding-top: 11px;
+  text-align: right;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.rail-item {
+  position: relative;
+}
+.rail-item::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 1px;
+  background: var(--edge);
+}
+.rail-item::after {
+  content: "";
+  position: absolute;
+  left: 63.5px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ci, var(--mute));
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.rail-text {
+  grid-column: 3;
+  grid-row: 1;
+  padding: 9px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.rail-h {
+  text-decoration: none;
+}
+.rail-end {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+.rail-end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Worth the time opens with the first long read's opening words, set large. */
+.read-wide {
+  margin: 0 0 56px;
+}
+.read-wide .read-featured .read-line p {
+  font-size: clamp(30px, 3.8vw, 52px);
+  line-height: 1.14;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.read-wide .read-featured .read-open {
+  color: var(--accent);
+}
+
+/* The shelf: one read to a line, a bar for its reading time (full at an hour). */
+.shelf {
+  max-width: 760px;
+}
+.shelf-item {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+.shelf-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--ink3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shelf-bar {
+  width: 56px;
+  height: 3px;
+  flex: none;
+}
+.shelf-track {
+  fill: var(--hair);
+}
+.shelf-fill {
+  fill: var(--ink);
+}
+.shelf-h {
+  text-decoration: none;
+}
+
+/* Questions beside the ring of how they connect. */
+.q-ring {
+  margin: 32px 0 0;
+}
+.q-ring .ringmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 360px;
+}
+.q-ring figcaption {
+  margin-top: 12px;
+  max-width: 360px;
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+@media (min-width: 1000px) {
+  .mi a {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 0;
+  }
+  .mi-fast .mi-time {
+    font-size: 44px;
+  }
+  .mi-slow .mi-time {
+    font-size: 54px;
+  }
+  .mi-deep .mi-time {
+    font-size: 62px;
+  }
+  .mi-months .mi-time {
+    font-size: 32px;
+  }
+  .mi-bar {
+    width: 96px;
+  }
+  /* After the open story, the rest two to a row, set smaller so a pair reads as one band. */
+  .story-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+  }
+  .story-list .story-entry {
+    padding: 32px 0 36px;
+  }
+  .story-list .story-entry-h {
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: -0.016em;
+  }
+  .story-list .story-entry-claim {
+    font-size: 17px;
+  }
+  .story-list .story-n {
+    display: block;
+    position: static;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+  .q-with-ring {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 56px;
+    align-items: start;
+  }
+  .q-ring {
+    position: sticky;
+    top: 72px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .mi a {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .mi-bar {
+    width: 52px;
+  }
+  .carried-lead,
+  .carried-rows li,
+  .shelf-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .carried-big {
+    font-size: 60px;
+  }
+  .rail-part,
+  .rail-item {
+    grid-template-columns: 0 16px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .rail-time {
+    display: none;
+  }
+  .rail-when::before {
+    left: -18px;
+  }
+  .rail-item::after {
+    left: 13px;
+  }
+  .ticks-label {
+    font-size: 26px;
+  }
+  .folio {
+    margin-top: -12px;
+  }
+}
+/* The index under the masthead says the day large; the top line need not say it again. */
+.mast-home .mast-issue {
   display: none;
 }

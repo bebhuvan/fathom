@@ -1,66 +1,73 @@
 ---
-// Two columns above What's new on the home page: what many of the outlets we read carried, with how
-// many sources had it set large, and what only one source had. Both come straight from the items'
-// source counts; a quiet day shows fewer rather than padding either list. Under each headline, the
-// source that ran it first; the count already says how many others did.
+// Widely reported, above What's new on the home page: the items the most outlets we read carried. The
+// first is the lead, its count of sources set large; every item shows its count as a row of dots,
+// one per source, so how widely a story travelled reads as a shape. Under the lead, who ran it
+// first. Items only one source had are marked in the timeline below instead.
 import type { StreamEntry } from "../data/schema.ts";
-import SourceLine from "./SourceLine.astro";
+import { sourceParts } from "../data/sources.ts";
 import { carriedWords, subjectName, subjectTone } from "./vocabulary.ts";
 
 interface Props {
   most: StreamEntry[];
-  one: StreamEntry[];
 }
-const { most, one } = Astro.props;
+const { most } = Astro.props;
+const [lead, ...rest] = most;
+/** One dot per source, capped where the pipeline stops counting. */
+const dots = (n: number) => Array.from({ length: Math.min(12, Math.max(1, n)) });
 ---
 
-{(most.length > 0 || one.length > 0) && (
-  <div class="carried">
-    {most.length > 0 && (
-      <section class="carried-col" aria-labelledby="most-h">
-        <h3 id="most-h" class="carried-h">
-          {carriedWords.most}
-        </h3>
-        <p class="carried-note">{carriedWords.mostNote}</p>
-        <ol>
-          {most.map((x) => (
-            <li class={`carried-item carried-n ${subjectTone(x.catalogue_class)}`}>
-              <span class="carried-count">
-                {carriedWords.carriedCount(x.source_count)}
-                <span class="sr-only"> sources</span>
+{lead && (
+  <section class="carried" aria-labelledby="most-h">
+    <div class="carried-head">
+      <h3 id="most-h">{carriedWords.most}</h3>
+      <p>{carriedWords.mostNote}</p>
+    </div>
+    <article class={`carried-lead ${subjectTone(lead.catalogue_class)}`}>
+      <p class="carried-big">
+        {carriedWords.carriedCount(lead.source_count)}
+        <span>{carriedWords.leadUnit}</span>
+      </p>
+      <div>
+        <a class="carried-lead-h" href={lead.lead_link.url}>
+          {lead.delta_line}
+          <span class="sr-only"> ({subjectName(lead.catalogue_class)})</span>
+        </a>
+        <p class="dots dots-big" aria-hidden="true">
+          {dots(lead.source_count).map(() => (
+            <i />
+          ))}
+        </p>
+        <p class="tag">
+          {carriedWords.leadFirst(sourceParts(lead.lead_link.source_name).name, lead.source_count - 1)}
+        </p>
+      </div>
+    </article>
+    {rest.length > 0 && (
+      <ol class="carried-rows">
+        {rest.map((x) => (
+          <li class={subjectTone(x.catalogue_class)}>
+            <p class="carried-count">
+              <span class="dots" aria-hidden="true">
+                {dots(x.source_count).map(() => (
+                  <i />
+                ))}
               </span>
-              <div>
-                <a class="carried-hl" href={x.lead_link.url}>
-                  {x.delta_line}
-                  <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
-                </a>
-                <SourceLine name={x.lead_link.source_name} />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+              {carriedWords.carriedCount(x.source_count)}
+              <span class="sr-only"> sources</span>
+            </p>
+            <p>
+              <a class="carried-hl" href={x.lead_link.url}>
+                {x.delta_line}
+                <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
+              </a>{" "}
+              <span class="tag">
+                <i class="ring" aria-hidden="true" />
+                {sourceParts(x.lead_link.source_name).name}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ol>
     )}
-    {one.length > 0 && (
-      <section class="carried-col" aria-labelledby="one-h">
-        <h3 id="one-h" class="carried-h">
-          {carriedWords.one}
-        </h3>
-        <p class="carried-note">{carriedWords.oneNote}</p>
-        <ol>
-          {one.map((x) => (
-            <li class={`carried-item ${subjectTone(x.catalogue_class)}`}>
-              <div>
-                <a class="carried-hl" href={x.lead_link.url}>
-                  {x.delta_line}
-                  <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
-                </a>
-                <SourceLine name={x.lead_link.source_name} />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
-  </div>
+  </section>
 )}

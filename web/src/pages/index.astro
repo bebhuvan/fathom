@@ -1,31 +1,37 @@
 ---
-// The home page: today's issue, sorted by how long you have. The masthead carries the contents. The
-// cover says the day in one sentence, a headline from each speed after its time. Then the three
-// speeds in the order of the time they take, each opened by its time in the margin: What's new (a
-// minute) with what many outlets carried and what only one had; Worth the time (ten minutes), long
-// reads and research few have noticed; Our stories (twenty minutes), every story with its test;
-// then the questions we follow, by what has happened to them; last, how to follow Pry by feed.
+// The home page: today's issue, sorted by how long you have. The masthead carries the index: the
+// date, then the lead from each speed, set heavier the longer it takes. Then the three speeds in the
+// order of the time they take, each under a running head and opened by its time in the margin:
+// What's new (a minute), with the three-day strip, what most outlets carried and a timeline of the
+// rest; Worth the time (ten minutes), the first long read's opening words across the page, the shelf
+// by reading time and research few have noticed; Our stories (twenty minutes), every story with its
+// test; then the questions we follow beside the ring of how they connect; last, how to follow by feed.
 import Page from "../layouts/Page.astro";
 import Opener from "../components/Opener.astro";
 import Carried from "../components/Carried.astro";
+import Ticks from "../components/Ticks.astro";
+import Rail from "../components/Rail.astro";
 import StoryCard from "../components/StoryCard.astro";
-import Wire from "../components/Wire.astro";
 import EditorNote from "../components/EditorNote.astro";
 import ReadCard from "../components/ReadCard.astro";
-import PaperCard from "../components/PaperCard.astro";
+import ReadLine from "../components/ReadLine.astro";
 import PaperLine from "../components/PaperLine.astro";
 import QuestionsNow from "../components/QuestionsNow.astro";
+import Ring from "../components/Ring.astro";
 import FollowFeed from "../components/FollowFeed.astro";
 import { getCollection } from "../data/load.ts";
+import { byActivity } from "../data/questions.ts";
 import { issuePage, website } from "../data/structured.ts";
-import { indiaTime, mostCarried, newestFirst, singleSource } from "../data/whatsnew.ts";
+import { isAcknowledgement } from "../data/quotes.ts";
+import { indiaTime, mostCarried } from "../data/whatsnew.ts";
 import {
   count,
-  coverWords,
+  folio,
   formatLongDay,
   issueName,
   questionsIntro,
   questionsMark,
+  shelfWords,
   speedIntros,
   speeds,
 } from "../components/vocabulary.ts";
@@ -34,21 +40,23 @@ import { site } from "../site.config.ts";
 const collection = await getCollection();
 const today = collection.latest;
 const log = today.log ?? [];
+const issue = issueName(today.number);
 const held = today.stories.filter((s) => s.sounding.tripwire.status === "HOLDING").length;
-const PAPERS_FULL = 3;
-const PAPER_LINES = 3;
-const SHOWN = 8;
-const newest = newestFirst(log)[0];
-const firstRead = today.longReads[0];
+const PAPERS = 6;
+const RAIL = 12;
+// The read whose first lines open Worth the time: the first that opens with the writer's own words.
+const featured = today.longReads.find((o) => !isAcknowledgement(o.opening_line));
+const shelf = today.longReads.filter((o) => o !== featured);
 const firstStory = today.stories[0];
-const knownStoryIds = new Set(collection.stories.map((s) => s.id));
-const most = mostCarried(log, 3);
-const one = singleSource(log, 3);
-// An item already shown under Widely reported or Easy to miss is not repeated in the list below.
-const shownAbove = new Set([...most, ...one].map((x) => x.accession_id));
+const most = mostCarried(log, 5);
+// An item already shown under Widely reported is not repeated in the timeline below.
+const shownAbove = new Set(most.map((x) => x.accession_id));
 const river = log.filter((x) => !shownAbove.has(x.accession_id));
-/** A headline as it reads inside the cover's sentence: with a full stop, once. */
-const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
+const railed = river
+  .slice()
+  .sort((a, b) => b.published_at.localeCompare(a.published_at))
+  .slice(0, RAIL);
+const moved = byActivity(collection.questions).moved.map((q) => q.thread.slug);
 ---
 
 <Page
@@ -62,30 +70,6 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
     {site.name}, {issueName(today.number)}: {formatLongDay(today.date)}
   </h1>
 
-  {(newest || firstRead || firstStory) && (
-    <section class="cover mg" aria-label="Today in brief">
-      <p class="cover-margin">{coverWords.margin}</p>
-      <p class="cover-line">
-        {newest && (
-          <>
-            <i>{coverWords.fast}</i> <a href={newest.lead_link.url}>{sentence(newest.delta_line)}</a>{" "}
-          </>
-        )}
-        {firstRead && (
-          <>
-            <i>{coverWords.slow}</i> <a href={firstRead.url}>{sentence(firstRead.title)}</a>{" "}
-          </>
-        )}
-        {firstStory && (
-          <>
-            <i>{coverWords.deep}</i>{" "}
-            <a href={`/stories/${firstStory.id}/`}>{sentence(firstStory.sounding.headline)}</a>
-          </>
-        )}
-      </p>
-    </section>
-  )}
-
   <section id={speeds.fast.anchor} aria-labelledby="new-h" class="speed sp-fast">
     <Opener
       id="new-h"
@@ -94,16 +78,18 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
       intro={speedIntros.fast}
       note={`${count(log.length, "item", "items")} · updated ${indiaTime(collection.logUpdated)} IST`}
       tone="fast"
+      folio={folio(issue, speeds.fast.title, 1)}
     />
     <div class="mg">
       <span />
       <div class="speed-main">
+        <Ticks entries={log} now={collection.logUpdated} />
         <EditorNote paragraphs={collection.editorNote} />
-        <Carried most={most} one={one} />
-        {river.length > 0 ? (
-          <Wire entries={river} phoneShown={SHOWN} endLink={log.length} knownStoryIds={knownStoryIds} />
+        <Carried most={most} />
+        {railed.length > 0 ? (
+          <Rail entries={railed} now={collection.logUpdated} total={log.length} />
         ) : log.length > 0 ? (
-          <p class="wire-end meta">
+          <p class="rail-end">
             <a href="/new/">All {log.length} items, by day →</a>
           </p>
         ) : (
@@ -121,17 +107,28 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
       intro={speedIntros.slow}
       note={`${count(today.longReads.length, "long read", "long reads")} · ${count(today.research.length, "paper", "papers")}`}
       tone="slow"
+      folio={folio(issue, speeds.slow.title, 2)}
     />
     <div class="mg">
       <span />
       <div class="speed-main">
-        {firstRead && <ReadCard read={firstRead} featured />}
-        {today.longReads.length > 1 && (
-          <div class="reads">
-            {today.longReads.slice(1).map((o) => (
-              <ReadCard read={o} />
-            ))}
+        {featured && (
+          <div class="read-wide">
+            <ReadCard read={featured} featured />
           </div>
+        )}
+        {shelf.length > 0 && (
+          <section class="shelf" aria-labelledby="shelf-h">
+            <div class="carried-head">
+              <h3 id="shelf-h">{shelfWords.title}</h3>
+              <p>{shelfWords.note}</p>
+            </div>
+            <ol>
+              {shelf.map((o) => (
+                <ReadLine read={o} />
+              ))}
+            </ol>
+          </section>
         )}
         {today.longReads.length === 0 && <p class="empty">No long reads in this issue.</p>}
         <div class="sub-h">
@@ -141,19 +138,15 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
             <a href="/research/">all {count(today.research.length, "paper", "papers")}</a>
           </p>
         </div>
-        <div class="pcards">
-          {today.research.slice(0, PAPERS_FULL).map((p) => (
-            <PaperCard paper={p} />
-          ))}
-        </div>
-        {today.research.length > PAPERS_FULL && (
+        {today.research.length > 0 ? (
           <ol class="plist">
-            {today.research.slice(PAPERS_FULL, PAPERS_FULL + PAPER_LINES).map((p, i) => (
-              <PaperLine paper={p} n={i + PAPERS_FULL + 1} />
+            {today.research.slice(0, PAPERS).map((p, i) => (
+              <PaperLine paper={p} n={i + 1} />
             ))}
           </ol>
+        ) : (
+          <p class="empty">No papers in this issue.</p>
         )}
-        {today.research.length === 0 && <p class="empty">No papers in this issue.</p>}
       </div>
     </div>
   </section>
@@ -166,6 +159,7 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
       intro={speedIntros.deep}
       note={`${count(today.stories.length, "story", "stories")} · ${held} still hold`}
       tone="deep"
+      folio={folio(issue, speeds.deep.title, 3)}
     />
     <div class="mg">
       <span />
@@ -191,15 +185,27 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
       intro={questionsIntro}
       note={`${count(collection.questions.length, "question", "questions")} · ${collection.questions.filter((q) => q.thread.nodes.length > 0).length} recently moved`}
       tone="months"
+      folio={folio(issue, "Questions we follow", 4)}
     />
     <div class="mg">
       <span />
       <div class="speed-main">
-        <QuestionsNow questions={collection.questions} />
-        <p class="link-row">
-          <a href="/questions/">All {collection.questions.length} questions</a> ·{" "}
-          <a href="/connections/">how they connect</a>
-        </p>
+        <div class="q-with-ring">
+          <div>
+            <QuestionsNow questions={collection.questions} />
+            <p class="link-row">
+              <a href="/questions/">All {collection.questions.length} questions</a> ·{" "}
+              <a href="/connections/">how they connect</a>
+            </p>
+          </div>
+          <figure class="q-ring">
+            <Ring highlight={moved} labels={false} light />
+            <figcaption>
+              All {collection.questions.length} questions on one ring, in their subjects’ colours. A line is a
+              link a source has shown between two. Circled: recently moved.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>

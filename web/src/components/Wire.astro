@@ -1,7 +1,6 @@
 ---
 // What's new as a ledger: one item to a row (time, subject, headline, source), newest first, grouped by day, with subject filters (radio
 // buttons and CSS, no script). Each item is our one-line summary; it links out to the source.
-// On a phone the home page shows the first few and a button for the rest.
 import type { StreamEntry } from "../data/schema.ts";
 import { storyIdFromReference } from "../data/collection.ts";
 import { byDay, indiaTime } from "../data/whatsnew.ts";
@@ -12,31 +11,22 @@ import { formatShortDay, subjectName, subjectOrder, subjectTone } from "./vocabu
 
 interface Props {
   entries: StreamEntry[];
-  /** How many a phone shows before "Show all"; omit to always show everything. */
-  phoneShown?: number;
   /** Give each item an id, so search results can point at it (only one list per site may). */
   anchors?: boolean;
-  /** A line under the river linking to the full list, with how many items it holds. */
-  endLink?: number;
   /** Heading level for the days: 3 under a section heading (home), 2 on a page of its own. */
   dayLevel?: 2 | 3;
   /** Known `/stories/<id>/` IDs and `/questions/<slug>/` slugs for safe cross-section links. */
   knownStoryIds?: Set<string>;
   knownQuestionSlugs?: Set<string>;
-  /** The newest items are shown above (the home page's front), so none of these is the latest. */
-  continued?: boolean;
   /** Lead each source with its kind-of-source mark; for pages that key the marks. */
   marks?: boolean;
 }
 const {
   entries,
-  phoneShown,
   anchors = false,
-  endLink,
   dayLevel = 3,
   knownStoryIds,
   knownQuestionSlugs,
-  continued = false,
   marks = false,
 } = Astro.props;
 const DayHeading = dayLevel === 2 ? "h2" : "h3";
@@ -50,13 +40,11 @@ const rows = days.map((d) => {
     ...d,
     name: weekday.format(new Date(`${d.day}T12:00:00+05:30`)),
     items,
-    extra: phoneShown !== undefined && items.every((x) => x.i >= phoneShown),
   };
 });
-const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
 ---
 
-<div class={`wire${phoneShown === undefined ? " wire-all" : ""}`}>
+<div class="wire">
   {present.length > 1 && (
     <fieldset class="chips">
       <legend>Filter by subject</legend>
@@ -78,24 +66,22 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
   )}
   <ol class="river">
     {rows.map((d) => (
-      <li class={`day${d.extra ? " extra" : ""}`} id={anchors ? `d-${d.day}` : undefined}>
+      <li class="day" id={anchors ? `d-${d.day}` : undefined}>
         <DayHeading class="day-h">
           {d.name} <span>{formatShortDay(d.day)}</span>
         </DayHeading>
         <ol>
           {d.items.map(({ entry: x, i }) => {
-            const first = !continued && i === 0;
+            const first = i === 0;
             const link = x.lead_link;
             const rel = x.related_links;
             const storyId = x.edition_accession_id ? storyIdFromReference(x.edition_accession_id) : "";
             const hasStory = Boolean(storyId && knownStoryIds?.has(storyId));
             const qSlug = x.thread_hook?.slug ?? "";
             const hasQuestion = Boolean(anchors && qSlug && knownQuestionSlugs?.has(qSlug));
-            const showRelDirect = rel.length > 0 && (first || phoneShown === undefined);
-            const showRelToggle = rel.length > 0 && !showRelDirect;
             return (
               <li
-                class={`item ${subjectTone(x.catalogue_class)}${first ? " item-latest" : ""}${isExtra(i) ? " extra" : ""}`}
+                class={`item ${subjectTone(x.catalogue_class)}${first ? " item-latest" : ""}`}
                 id={anchors ? itemAnchor("e", x.accession_id) : undefined}
               >
                 <p class="item-time">
@@ -107,7 +93,7 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                   <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
                 </a>
                 <SourceLine name={link.source_name} kind={marks ? link.provenance_kind : undefined} />
-                {showRelDirect && (
+                {rel.length > 0 && (
                   <ul class="item-also">
                     {rel.map((r) => (
                       <li>
@@ -116,21 +102,6 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
                       </li>
                     ))}
                   </ul>
-                )}
-                {showRelToggle && (
-                  <details class="item-more">
-                    <summary class="more">
-                      {rel.length === 1 ? "and 1 other" : `and ${rel.length} others`}
-                    </summary>
-                    <ul class="item-also">
-                      {rel.map((r) => (
-                        <li>
-                          {marks && <Mark kind={r.provenance_kind} />} <b>{r.source_name}</b> ·{" "}
-                          <a href={r.url}>{r.title}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
                 )}
                 {(hasStory || hasQuestion) && (
                   <p class="item-bridge">
@@ -148,17 +119,4 @@ const isExtra = (i: number) => phoneShown !== undefined && i >= phoneShown;
       </li>
     ))}
   </ol>
-  {phoneShown !== undefined && entries.length > phoneShown && (
-    <>
-      <input type="checkbox" id="wire-more" class="chip-input more-input" />
-      <label for="wire-more" class="more-toggle">
-        Show the other {entries.length - phoneShown}
-      </label>
-    </>
-  )}
-  {endLink !== undefined && (
-    <p class="wire-end meta">
-      <a href="/new/">All {endLink} items, by day →</a>
-    </p>
-  )}
 </div>

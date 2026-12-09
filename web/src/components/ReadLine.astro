@@ -1,0 +1,30 @@
+---
+// A long read on the shelf under the featured read: a short bar for its reading time (full at an
+// hour), the minutes, then the title and the publication. It links to the writer.
+import type { OpeningLine } from "../data/schema.ts";
+import { sourceParts } from "../data/sources.ts";
+import { subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  read: OpeningLine;
+}
+const { read: o } = Astro.props;
+const minutes = Math.max(0, o.read_minutes);
+---
+
+<li class={`shelf-item ${subjectTone(o.catalogue_class)}`}>
+  <p class="shelf-time">
+    <svg class="shelf-bar" viewBox="0 0 60 3" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="shelf-track" width="60" height="3" />
+      <rect class="shelf-fill" width={Math.min(60, minutes)} height="3" />
+    </svg>
+    {minutes > 0 ? `${minutes} min` : ""}
+  </p>
+  <p>
+    <a class="shelf-h" href={o.url}>
+      {o.title}
+      <span class="sr-only"> ({subjectName(o.catalogue_class)})</span>
+    </a>{" "}
+    <span class="tag">{sourceParts(o.source_name).name}</span>
+  </p>
+</li>

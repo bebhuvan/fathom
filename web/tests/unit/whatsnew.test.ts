@@ -2,6 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   byDay,
+  byPartOfDay,
+  partOfDay,
+  ticks,
   indiaDay,
   indiaTime,
   mostCarried,
@@ -75,4 +78,58 @@ test("only one source: items with no other source, newest first", () => {
     singleSource(items, 3).map((e) => e.accession_id),
     ["new", "old"],
   );
+});
+
+test("parts of the day are said relative to now, in India time", () => {
+  const now = "2026-12-09T06:00:00Z"; // 11:30 IST, Wednesday
+  assert.equal(partOfDay("2026-12-09T04:45:00Z", now), "This morning"); // 10:15
+  assert.equal(partOfDay("2026-12-08T20:00:00Z", now), "Overnight"); // 01:30 Wed
+  assert.equal(partOfDay("2026-12-08T14:00:00Z", now), "Yesterday evening"); // 19:30 Tue
+  assert.equal(partOfDay("2026-12-08T04:00:00Z", now), "Yesterday"); // 09:30 Tue
+  assert.equal(partOfDay("2026-12-07T04:00:00Z", now), "Monday");
+});
+
+test("items group by part of day, newest first", () => {
+  const now = "2026-12-09T06:00:00Z";
+  const parts = byPartOfDay(
+    [
+      wireEntry({ accession_id: "a", published_at: "2026-12-08T20:00:00Z" }),
+      wireEntry({ accession_id: "b", published_at: "2026-12-09T04:45:00Z" }),
+      wireEntry({ accession_id: "c", published_at: "2026-12-08T21:00:00Z" }),
+    ],
+    now,
+  );
+  assert.deepEqual(
+    parts.map((p) => [p.label, p.entries.map((e) => e.accession_id)]),
+    [
+      ["This morning", ["b"]],
+      ["Overnight", ["c", "a"]],
+    ],
+  );
+});
+
+test("the three-day strip keeps only its window, grows with sources and marks midnights", () => {
+  const now = "2026-12-09T04:45:00Z";
+  const t = ticks(
+    [
+      wireEntry({ published_at: "2026-12-09T04:45:00Z", source_count: 10 }),
+      wireEntry({ published_at: "2026-12-06T04:45:00Z", source_count: 1 }),
+      wireEntry({ published_at: "2026-12-01T00:00:00Z" }),
+    ],
+    now,
+  );
+  assert.equal(t.ticks.length, 2);
+  assert.deepEqual(
+    t.ticks.map((k) => [k.x, k.h]),
+    [
+      [99.7, 60],
+      [0, 15],
+    ],
+  );
+  assert.deepEqual(
+    t.days.map((d) => d.label),
+    ["Mon", "Tue", "Wed"],
+  );
+  assert.equal(t.days[0]?.x, 19.1);
+  assert.equal(t.start, "Sun");
 });

@@ -118,3 +118,87 @@ export function singleSource(entries: StreamEntry[], n: number): StreamEntry[] {
     .filter((e) => e.source_count <= 1 && e.related_links.length === 0)
     .slice(0, n);
 }
+
+export interface Tick {
+  /** Left edge as a percentage of the strip's width, 0–100. */
+  x: number;
+  /** Height in px: taller when more sources carried the item. */
+  h: number;
+  subject: ClassCode;
+}
+
+export interface Ticks {
+  ticks: Tick[];
+  /** Midnights in India inside the window, as a percentage of the width, with the day's name. */
+  days: Array<{ x: number; label: string }>;
+  /** The weekday the window opens on. */
+  start: string;
+}
+
+export const TICKS = { hours: 72, base: 10, perSource: 5, max: 64 } as const;
+
+/**
+ * The home page's three-day strip: one thin tick per item, placed by when it came in, its height
+ * growing with how many sources carried it. Items older than the window are left out.
+ */
+export function ticks(entries: StreamEntry[], now: string): Ticks {
+  const end = Date.parse(now);
+  const span = TICKS.hours * HOUR;
+  const start = end - span;
+  const pct = (t: number) => Math.round(Math.min(99.7, Math.max(0, ((t - start) / span) * 100)) * 10) / 10;
+  const out: Tick[] = [];
+  for (const entry of entries) {
+    const t = Date.parse(entry.published_at);
+    if (t < start || t > end) continue;
+    out.push({
+      x: pct(t),
+      h: Math.min(TICKS.max, TICKS.base + Math.max(1, entry.source_count) * TICKS.perSource),
+      subject: entry.catalogue_class,
+    });
+  }
+  const days: Ticks["days"] = [];
+  const firstMidnight = Math.ceil((start + IST_OFFSET_MS) / (24 * HOUR)) * 24 * HOUR - IST_OFFSET_MS;
+  for (let d = firstMidnight; d < end; d += 24 * HOUR) {
+    days.push({ x: pct(d), label: WEEKDAY[new Date(d + IST_OFFSET_MS).getUTCDay()] ?? "" });
+  }
+  return { ticks: out, days, start: WEEKDAY[new Date(start + IST_OFFSET_MS).getUTCDay()] ?? "" };
+}
+
+const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/**
+ * The part of the day an item came in, said the way a reader would, relative to `now` (both in
+ * India time): "Overnight" (midnight to 5am today), "This morning", "This afternoon", "This
+ * evening"; "Yesterday evening" or "Yesterday"; older days by name.
+ */
+export function partOfDay(iso: string, now: string): string {
+  const day = indiaDay(iso);
+  const today = indiaDay(now);
+  const hour = Number(indiaTime(iso).slice(0, 2));
+  if (day === today) {
+    if (hour < 5) return "Overnight";
+    if (hour < 12) return "This morning";
+    if (hour < 17) return "This afternoon";
+    return "This evening";
+  }
+  const yesterday = indiaDay(new Date(Date.parse(now) - 24 * HOUR).toISOString());
+  if (day === yesterday) return hour >= 17 ? "Yesterday evening" : "Yesterday";
+  return WEEKDAY_LONG[new Date(`${day}T12:00:00+05:30`).getUTCDay()] ?? day;
+}
+
+export interface Part {
+  label: string;
+  entries: StreamEntry[];
+}
+
+/** Items newest first, grouped by `partOfDay`. */
+export function byPartOfDay(entries: StreamEntry[], now: string): Part[] {
+  const parts: Part[] = [];
+  for (const entry of newestFirst(entries)) {
+    const label = partOfDay(entry.published_at, now);
+    const last = parts.at(-1);
+    if (last?.label === label) last.entries.push(entry);
+    else parts.push({ label, entries: [entry] });
+  }
+  return parts;
+}

@@ -429,28 +429,39 @@ test("every colour used for text reads at 4.5:1 on its paper, light and dark", a
   }
 });
 
-test("“Show the other N” hides the rest of What's new until pressed (the checkbox follows the list)", async () => {
+test("the home page does not repeat an item from Widely reported in the timeline below", () => {
   const home = pages.find((p) => p.file === "index.html")!.html;
-  const river = home.indexOf('class="river"');
-  const toggle = home.indexOf('class="chip-input more-input"');
-  assert.ok(river > 0 && toggle > river, "the checkbox comes after the list");
-  // So a rule starting ".more-input ~" can never reach the list; it must ask the whole wire.
-  const dir = join(DIST, "_astro");
-  const css = (
-    await Promise.all(
-      (await readdir(dir)).filter((f) => f.endsWith(".css")).map((f) => readFile(join(dir, f), "utf8")),
-    )
-  ).join("");
-  assert.match(css, /\.wire:has\(\.more-input:not\(:checked\)\)\s*\.river\s*\.extra\s*\{\s*display:\s*none/);
+  const start = home.indexOf('class="carried"');
+  const end = home.indexOf('class="rail"');
+  assert.ok(start > 0 && end > start, "Widely reported comes before the timeline");
+  const carried = home.slice(start, end);
+  const above = [...carried.matchAll(/class="carried(?:-lead-h|-hl)" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(above.length > 0, "Widely reported lists items");
+  const below = [...home.slice(end).matchAll(/class="rail-h" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(below.length > 0, "the timeline lists items");
+  for (const url of above) assert.ok(!below.includes(url), `${url} is listed twice`);
 });
 
-test("the home page does not repeat an item from Widely reported or Easy to miss in the list below", () => {
+test("the home page index leads with one item from each speed and never a thank-you line", () => {
   const home = pages.find((p) => p.file === "index.html")!.html;
-  const carried = home.slice(home.indexOf('class="carried"'), home.indexOf('class="river"'));
-  const above = [...carried.matchAll(/class="carried-hl" href="([^"]+)"/g)].map((m) => m[1]);
-  const river = home.slice(home.indexOf('class="river"'));
-  const below = [...river.matchAll(/class="item-h" href="([^"]+)"/g)].map((m) => m[1]);
-  for (const url of above) assert.ok(!below.includes(url), `${url} is listed twice`);
+  const index = home.slice(
+    home.indexOf('class="mast-index"'),
+    home.indexOf("</nav>", home.indexOf('class="mast-index"')),
+  );
+  for (const tone of ["mi-fast", "mi-slow", "mi-deep", "mi-months"])
+    assert.match(index, new RegExp(`class="mi ${tone}`));
+  const lead = home.slice(home.indexOf('class="read-wide"'), home.indexOf('class="read-wide"') + 2000);
+  assert.doesNotMatch(lead, /Many thanks|Thanks to/i);
+});
+
+test("the three-day strip draws a tick per recent item, positions as attributes, no inline styles", () => {
+  const home = pages.find((p) => p.file === "index.html")!.html;
+  const strip = home.slice(
+    home.indexOf('class="ticks"'),
+    home.indexOf("</figure>", home.indexOf('class="ticks"')),
+  );
+  assert.ok((strip.match(/class="ticks-k /g) ?? []).length > 0, "the strip has ticks");
+  assert.doesNotMatch(strip, /style=/);
 });
 
 test("read-later links go to Readwise's documented save address, with the piece's address encoded", () => {

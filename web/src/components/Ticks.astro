@@ -1,0 +1,60 @@
+---
+// The three-day strip at the top of What's new on the home page: every item a thin tick in its
+// subject's colour, placed by when it came in; the more sources carried it, the taller. Drawn at
+// build time as SVG (positions are attributes, so the strict style policy holds); dashed lines fall
+// on midnight in India. The list below says the same in words.
+import type { StreamEntry } from "../data/schema.ts";
+import { TICKS, ticks } from "../data/whatsnew.ts";
+import { count, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  entries: StreamEntry[];
+  now: string;
+}
+const { entries, now } = Astro.props;
+const strip = ticks(entries, now);
+// Drawn at the reading column's width; it scales evenly, labels included (phones set them larger).
+const W = 760;
+const BASE = TICKS.max + 6;
+const H = BASE + 24;
+const at = (x: number) => Math.round((x / 100) * (W - 4) * 10) / 10;
+---
+
+{strip.ticks.length > 0 && (
+  <figure class="ticks">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`${count(strip.ticks.length, "item", "items")} over the last three days, each a tick in its subject’s colour; taller ticks were carried by more sources`}
+    >
+      {strip.days.map((d) => (
+        <line class="ticks-day" x1={at(d.x)} x2={at(d.x)} y1="0" y2={BASE} />
+      ))}
+      {strip.ticks.map((k) => (
+        <rect
+          class={`ticks-k ${subjectTone(k.subject)}`}
+          x={at(k.x)}
+          y={BASE - k.h}
+          width="3"
+          height={k.h}
+          rx="1"
+        />
+      ))}
+      <line class="ticks-base" x1="0" x2={W} y1={BASE} y2={BASE} />
+      <text class="ticks-label" x="0" y={H - 4}>
+        {strip.start}
+      </text>
+      {strip.days.map((d) => (
+        <text class="ticks-label" x={at(d.x) + 6} y={H - 4}>
+          {d.label}
+        </text>
+      ))}
+      <text class="ticks-label ticks-now" x={W} y={H - 4} text-anchor="end">
+        now
+      </text>
+    </svg>
+    <figcaption>
+      Each tick is one line, in its subject’s colour. The taller it is, the more of our sources ran it.
+    </figcaption>
+  </figure>
+)}

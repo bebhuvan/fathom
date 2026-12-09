@@ -9,7 +9,22 @@
 import { site } from "../site.config.ts";
 import { getCollection } from "../data/load.ts";
 import TimeMark from "./TimeMark.astro";
-import { count, formatLongDay, issueName, motto, questionsMark, speeds } from "./vocabulary.ts";
+import { byActivity } from "../data/questions.ts";
+import { isAcknowledgement } from "../data/quotes.ts";
+import { indiaTime, newestFirst } from "../data/whatsnew.ts";
+import { sourceParts } from "../data/sources.ts";
+import {
+  count,
+  formatLongDay,
+  indexWords,
+  issueName,
+  motto,
+  questionsMark,
+  speeds,
+  subjectName,
+  subjectTone,
+  testStates,
+} from "./vocabulary.ts";
 
 export type Current = "new" | "questions" | "tests" | "research" | "issues" | "about" | "search";
 
@@ -59,6 +74,58 @@ const contents = [
     tone: "m-months",
   },
 ];
+// The home page's index: today's lead item from each speed, set heavier the longer it takes.
+const log = latest.log ?? [];
+const newest = newestFirst(log)[0];
+const firstRead = latest.longReads.find((o) => !isAcknowledgement(o.opening_line)) ?? latest.longReads[0];
+const firstStory = latest.stories[0];
+const firstQuestion = byActivity(collection.questions).moved[0];
+const index = [
+  newest && {
+    href: `#${speeds.fast.anchor}`,
+    mark: speeds.fast.mark,
+    tone: "mi-fast",
+    subject: subjectTone(newest.catalogue_class),
+    kicker: `${subjectName(newest.catalogue_class)} · ${sourceParts(newest.lead_link.source_name).name} · ${indiaTime(newest.published_at)} IST`,
+    headline: newest.delta_line,
+    more: indexWords.fastMore(log.length - 1),
+  },
+  firstRead && {
+    href: `#${speeds.slow.anchor}`,
+    mark: speeds.slow.mark,
+    tone: "mi-slow",
+    subject: subjectTone(firstRead.catalogue_class),
+    kicker: `${indexWords.slowKicker} · ${sourceParts(firstRead.source_name).name}${firstRead.read_minutes > 0 ? ` · ${firstRead.read_minutes} min` : ""}`,
+    headline: firstRead.title,
+    more: indexWords.slowMore(latest.longReads.length - 1, latest.research.length),
+  },
+  firstStory && {
+    href: `#${speeds.deep.anchor}`,
+    mark: speeds.deep.mark,
+    tone: "mi-deep",
+    subject: subjectTone(firstStory.sounding.catalogue_class),
+    kicker: `${indexWords.deepKicker} · ${subjectName(firstStory.sounding.catalogue_class)} · ${testStates[firstStory.sounding.tripwire.status].label.toLowerCase()}`,
+    headline: firstStory.sounding.headline,
+    more: indexWords.deepMore(latest.stories.length - 1),
+  },
+  firstQuestion && {
+    href: "#questions",
+    mark: questionsMark,
+    tone: "mi-months",
+    subject: subjectTone(firstQuestion.subject ?? "VA"),
+    kicker: indexWords.monthsKicker,
+    headline: firstQuestion.thread.question,
+    more: indexWords.monthsMore(collection.questions.length),
+  },
+].filter((x) => Boolean(x)) as Array<{
+  href: string;
+  mark: string;
+  tone: string;
+  subject: string;
+  kicker: string;
+  headline: string;
+  more: string;
+}>;
 const sections: Array<[Current, string, string]> = [
   ["new", "/new/", "What’s new"],
   ["questions", "/questions/", "Questions"],
@@ -124,20 +191,37 @@ const utility: Array<[Current, string, string]> = [
       </span>
     </a>
     {home ? (
-      <nav class="mast-contents" aria-label="Today’s issue">
-        <ul>
-          {contents.map((c) => (
-            <li>
-              <a href={c.href} class={c.tone}>
-                <span class="mast-mark" aria-hidden="true">
-                  <TimeMark mark={c.mark} />
+      <nav class="mast-index" aria-label="Today’s issue">
+        <p class="mi-date">
+          <span class="mi-day">{formatLongDay(latest.date)}</span>
+          <span class="mi-note">
+            {issueName(latest.number)} · {indexWords.note}
+          </span>
+        </p>
+        <ol>
+          {index.map((c) => (
+            <li class={`mi ${c.tone} ${c.subject}`}>
+              <a href={c.href}>
+                <span class="mi-mark" aria-hidden="true">
+                  <span class="mi-time">
+                    <TimeMark mark={c.mark} />
+                  </span>
+                  <span class="mi-bar">
+                    <i />
+                  </span>
                 </span>
-                <span class="mast-title">{c.title}</span>
-                <span class="mast-note">{c.note}</span>
+                <span class="mi-body">
+                  <span class="mi-kick">
+                    <i class="ring" aria-hidden="true" />
+                    {c.kicker}
+                  </span>
+                  <span class="mi-h">{c.headline}</span>
+                  <span class="mi-more">{c.more}</span>
+                </span>
               </a>
             </li>
           ))}
-        </ul>
+        </ol>
       </nav>
     ) : (
       <nav class="mast-nav" aria-label="Sections">

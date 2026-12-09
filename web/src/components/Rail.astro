@@ -1,0 +1,65 @@
+---
+// What's new on the home page after Widely reported: the items as they came in, hung off a thin rail,
+// grouped by part of the day ("This morning", "Overnight", "Yesterday evening"). Each row: the time
+// in India, a dot on the rail in the subject's colour, the headline and its source; a coral dot
+// after the source when only one of our sources has run it so far. It links out to the source.
+// The full list, with filters, is on /new/.
+import type { StreamEntry } from "../data/schema.ts";
+import { byPartOfDay, indiaTime } from "../data/whatsnew.ts";
+import { sourceParts } from "../data/sources.ts";
+import { railWords, subjectName, subjectTone } from "./vocabulary.ts";
+
+interface Props {
+  entries: StreamEntry[];
+  now: string;
+  /** How many items the full list holds, for the link under the rail. */
+  total: number;
+}
+const { entries, now, total } = Astro.props;
+const parts = byPartOfDay(entries, now);
+---
+
+{parts.length > 0 && (
+  <section class="rail" aria-labelledby="rail-h">
+    <div class="carried-head">
+      <h3 id="rail-h">{railWords.title}</h3>
+      <p>
+        <i class="one-dot" aria-hidden="true" />
+        {railWords.key}
+      </p>
+    </div>
+    {parts.map((part) => (
+      <div class="rail-part">
+        <h4 class="rail-when">{part.label}</h4>
+        <ol>
+          {part.entries.map((x) => {
+            const one = x.source_count <= 1 && x.related_links.length === 0;
+            return (
+              <li class={`rail-item ${subjectTone(x.catalogue_class)}`}>
+                <p class="rail-time">{indiaTime(x.published_at)}</p>
+                <p class="rail-text">
+                  <a class="rail-h" href={x.lead_link.url}>
+                    {x.delta_line}
+                    <span class="sr-only"> ({subjectName(x.catalogue_class)})</span>
+                  </a>{" "}
+                  <span class="tag">
+                    {sourceParts(x.lead_link.source_name).name}
+                    {one && (
+                      <>
+                        <i class="one-dot" aria-hidden="true" />
+                        <span class="sr-only">, {railWords.oneSource}</span>
+                      </>
+                    )}
+                  </span>
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+    <p class="rail-end">
+      <a href="/new/">{railWords.all(total)}</a>
+    </p>
+  </section>
+)}

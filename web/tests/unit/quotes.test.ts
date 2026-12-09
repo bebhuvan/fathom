@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { placeQuotes } from "../../src/data/quotes.ts";
+import { placeQuotes, isAcknowledgement } from "../../src/data/quotes.ts";
 
 const q = (idx: number) => ({ idx });
 
@@ -37,4 +37,12 @@ test("no quotes, nothing placed", () => {
   const placed = placeQuotes(["One."], []);
   assert.equal(placed.pull, undefined);
   assert.deepEqual(placed.loose, []);
+});
+
+test("a thank-you note is not taken for a writer's opening line", () => {
+  assert.equal(isAcknowledgement("Many thanks to Max Farrens for pairing with me."), true);
+  assert.equal(isAcknowledgement("“Thanks to everyone who read drafts.”"), true);
+  assert.equal(isAcknowledgement("I’m grateful to my editors."), true);
+  assert.equal(isAcknowledgement("In the middle of Norway’s Hardangerfjord, I steady myself."), false);
+  assert.equal(isAcknowledgement("Thankfully, the grid held."), false);
 });

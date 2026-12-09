@@ -4,6 +4,8 @@
 // grows with the time the section takes. Anything passed in the slot (filters) follows the sentence.
 // On wide screens the mark is pinned instead: a copy rides in the margin for the length of the
 // section (sticky, zero height), and gains the section's name once it is pinned (CSS scroll-state).
+// A running head (folio) can sit above it, the issue and section on the left, its place of four on
+// the right.
 // The opener sits directly in its section, so the pin's sticky range is that section.
 import TimeMark from "./TimeMark.astro";
 
@@ -14,10 +16,21 @@ interface Props {
   intro: string;
   note?: string;
   tone: "fast" | "slow" | "deep" | "months";
+  /** The running head over the section, as in a magazine: issue and section, its place of four. */
+  folio?: { left: string; right: string };
 }
-const { id, mark, title, intro, note, tone } = Astro.props;
+const { id, mark, title, intro, note, tone, folio } = Astro.props;
 ---
 
+{folio && (
+  <p class="folio mg" aria-hidden="true">
+    <span />
+    <span class="folio-run">
+      <span>{folio.left}</span>
+      <span>{folio.right}</span>
+    </span>
+  </p>
+)}
 <div class="pin" aria-hidden="true">
   <span class="pin-mark">
     <TimeMark mark={mark} />

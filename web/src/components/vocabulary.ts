@@ -222,22 +222,51 @@ export const questionsMark = "months";
 /** The line in the masthead beside the date. */
 export const motto = "Sorted by how long you have.";
 
-/** The cover: the day as one sentence, a headline from each speed after its time. */
-export const coverWords = {
-  margin: "Today in brief",
-  fast: "In a minute,",
-  slow: "In ten,",
-  deep: "In twenty,",
-} as const;
-
-/** Above What's new on the home page: what many outlets carried, and what only one had. */
+/** Above What's new on the home page: the items the most outlets carried, each source a dot. */
 export const carriedWords = {
   most: "Widely reported",
-  mostNote: "The number is how many sources ran it.",
-  one: "Easy to miss",
-  oneNote: "Only one source has run these so far.",
+  mostNote: "Each dot is one of our sources that ran it",
+  leadUnit: "sources ran it",
+  /** Under the lead item: who ran it first, and how many followed. */
+  leadFirst: (source: string, others: number) =>
+    others > 0 ? `First in ${source}, then ${others} more of the feeds we read` : `In ${source}`,
   /** The pipeline stops adding sources to an item at 12, so 12 means "12 or more". */
   carriedCount: (n: number) => (n >= 12 ? "12+" : String(n)),
+} as const;
+
+/** The timeline under Widely reported. */
+export const railWords = {
+  title: "As it came in",
+  key: "only one source so far · times in IST",
+  oneSource: "only one source so far",
+  all: (n: number) => `All ${n} lines, by subject →`,
+} as const;
+
+/** The home page's index of the day, under the date: a lead from each speed. */
+export const indexWords = {
+  note: "the day at four speeds",
+  fastMore: (n: number) => (n > 0 ? `and ${n} more ${n === 1 ? "line" : "lines"} from three days →` : "→"),
+  slowKicker: "A long read",
+  slowMore: (reads: number, papers: number) =>
+    `${reads > 0 ? `and ${reads} more long ${reads === 1 ? "read" : "reads"}` : "and"}${papers > 0 ? `, ${papers} ${papers === 1 ? "paper" : "papers"}` : ""} →`,
+  deepKicker: "Our story",
+  deepMore: (n: number) =>
+    n > 0
+      ? `and ${n} more ${n === 1 ? "story" : "stories"}, each with the test that would prove it wrong →`
+      : "→",
+  monthsKicker: "A question we follow · moved recently",
+  monthsMore: (n: number) => `one of ${n} questions, followed entry by entry →`,
+} as const;
+
+/** A home section's running head, as in a magazine: the issue and the section, its place of four. */
+export function folio(issue: string, section: string, n: number): { left: string; right: string } {
+  return { left: `Pry ${issue} — ${section}`, right: `${String(n).padStart(2, "0")} / 04` };
+}
+
+/** Over the long reads on the home page. */
+export const shelfWords = {
+  title: "The shelf, by how long they take",
+  note: "Each bar is the reading time, to an hour",
 } as const;
 
 /** The last line of every page. */

@@ -23,3 +23,14 @@ export function placeQuotes<Q extends { idx: number }>(paras: string[], receipts
     loose: rest.filter((r) => firstCiting(r.idx) === -1),
   };
 }
+
+/**
+ * True when a piece's first line is a thank-you note rather than the writer's opening (essays often
+ * begin "Many thanks to … for reading drafts"). Such a line is no way into the piece, so the home
+ * page does not lead with it; the read still appears, by its title.
+ */
+export function isAcknowledgement(line: string): boolean {
+  return /^\W*(many thanks|thanks (?:to|for)|thank you|special thanks|i(?:'|’)m (?:grateful|indebted)|i am (?:grateful|indebted)|with thanks)\b/i.test(
+    line.trim(),
+  );
+}
