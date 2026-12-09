@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T02:20:00Z",
+  "updated_at": "2026-12-09T04:03:00Z",
   "sources": [
     {
       "id": "carbonbrief",
@@ -377,8 +377,8 @@
       "site_url": "https://scroll.in",
       "requires_proxy": false,
       "expects_pdf": false,
-      "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "known_paywall_mode": "freemium",
+      "verified_at": "2026-12-09"
     },
     {
       "id": "stat-news",
@@ -496,7 +496,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "rbi-notifications",
@@ -518,7 +518,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "rbi-press",
@@ -540,7 +540,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "404media",
@@ -562,8 +562,8 @@
       "site_url": "https://www.404media.co",
       "requires_proxy": false,
       "expects_pdf": false,
-      "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "known_paywall_mode": "freemium",
+      "verified_at": "2026-12-09"
     },
     {
       "id": "arstechnica",
@@ -1613,7 +1613,7 @@
     {
       "id": "lowy-interpreter",
       "name": "The Interpreter (Lowy Institute)",
-      "status": "active",
+      "status": "degraded",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -1632,7 +1632,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "RSS emits ~174-char excerpts and article HTML uses .prose divs without <article>/<main> (81.8% STUB_OR_NOISE in DB; restore once HTML extractor supports .prose containers)"
     },
     {
       "id": "mit-techreview",
@@ -1997,7 +1998,7 @@
     {
       "id": "sub-fedguy",
       "name": "Fed Guy (Joseph Wang)",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -2016,7 +2017,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Feb 2026 (288d) and RSS emits ~550-char stubs"
     },
     {
       "id": "sub-ifp",
@@ -3005,7 +3007,7 @@
     {
       "id": "sw-artificialbureaucracy",
       "name": "Artificial Bureaucracy",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -3024,7 +3026,8 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Mar 2026 (262d)"
     },
     {
       "id": "sw-astralcodexten",
@@ -3461,7 +3464,7 @@
     {
       "id": "sw-helentoner",
       "name": "Helen Toner",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -3480,7 +3483,8 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Apr 2026 (246d)"
     },
     {
       "id": "sw-henrikkarlsson",
@@ -3653,7 +3657,7 @@
     {
       "id": "sw-karpathy",
       "name": "Andrej Karpathy",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -3672,7 +3676,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Feb 2026 (299d)"
     },
     {
       "id": "sw-klementoninvesting",
@@ -3797,7 +3802,7 @@
     {
       "id": "sw-nadh",
       "name": "Kailash Nadh",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -3816,7 +3821,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Jan 2026 (313d)"
     },
     {
       "id": "sw-nicholasdecker",
@@ -3907,12 +3913,12 @@
       "region": "global",
       "beat": "tech",
       "default_domain": "AI",
-      "feed_url": "https://filipesilva.github.io/paulgraham-rss/feed.rss",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_paulgraham.xml",
       "site_url": "https://paulgraham.com",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sw-paulkrugman",
@@ -4109,7 +4115,7 @@
     {
       "id": "sw-seanheelan",
       "name": "Sean Heelan",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -4128,7 +4134,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Jan 2026 (324d)"
     },
     {
       "id": "sw-simonwillison",
@@ -4541,7 +4548,7 @@
     {
       "id": "bitsaboutmoney",
       "name": "Bits About Money (Patrick McKenzie)",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -4560,12 +4567,13 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since May 2026 (221d)"
     },
     {
       "id": "boringmoney",
       "name": "Boring Money",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -4584,7 +4592,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No posts since Mar 2026 (260d)"
     },
     {
       "id": "bostonreview",
@@ -4805,7 +4814,7 @@
     {
       "id": "danwang",
       "name": "Dan Wang",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
@@ -4824,7 +4833,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "No new posts since Jan 2026 annual letter (341d)"
     },
     {
       "id": "donotresearch",
@@ -6508,6 +6518,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -6522,7 +6533,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "jair",
@@ -6577,6 +6588,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -6591,7 +6603,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nature-comms",
@@ -6600,6 +6612,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -6614,7 +6627,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nyu-law-review",
@@ -6694,7 +6707,7 @@
     {
       "id": "oa-bpea",
       "name": "Brookings Papers on Economic Activity",
-      "status": "active",
+      "status": "dormant",
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
@@ -6714,7 +6727,8 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-07",
+      "status_reason": "OpenAlex returns 0 works inside rolling 365-day window (newest indexed 2025-09-01, 464d old)"
     },
     {
       "id": "oa-cliometrica",
@@ -6849,6 +6863,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -6865,7 +6880,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-energy-policy",
@@ -7075,6 +7090,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7091,7 +7107,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-joule",
@@ -7200,6 +7216,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7216,7 +7233,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nat-energy",
@@ -7225,6 +7242,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7241,7 +7259,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nat-hum-behav",
@@ -7250,6 +7268,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7259,14 +7278,14 @@
       "region": "global",
       "beat": "demography",
       "default_domain": "SO",
-      "feed_url": "openalex:primary_location.source.issn:2397-3374,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2397-3374,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2397-3374,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2397-3374,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.nature.com/nathumbehav",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nat-mach-intell",
@@ -7275,6 +7294,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7291,7 +7311,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nat-sustain",
@@ -7300,6 +7320,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7309,14 +7330,14 @@
       "region": "global",
       "beat": "energy",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:2398-9629,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2398-9629,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2398-9629,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2398-9629,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/natsustain",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-pnas",
@@ -7325,6 +7346,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7341,7 +7363,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-quant-econ",
@@ -7450,6 +7472,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7464,7 +7487,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "plos-clim",
@@ -7473,6 +7496,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7487,7 +7511,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "plos-compbio",
@@ -7519,6 +7543,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7533,7 +7558,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "prx-aps",
@@ -7638,6 +7663,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -7647,14 +7673,14 @@
       "region": "global",
       "beat": "science-bio",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:2375-2548,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2375-2548,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2375-2548,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2375-2548,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.science.org/journal/sciadv",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sociological-science",
@@ -7917,7 +7943,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "rbi-speeches",
@@ -7941,7 +7967,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sffed-economic-letter",
@@ -8522,6 +8548,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -8536,7 +8563,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "boe-publications",
@@ -8593,6 +8620,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -8607,7 +8635,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "fed-ifdp",
@@ -8616,6 +8644,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -8630,7 +8659,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "medrxiv-epi",
@@ -8685,6 +8714,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -8701,7 +8731,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "repec-nep-cba",
@@ -9009,6 +9039,7 @@
       "ingest_kind": "worldbank_okr_json",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -9023,7 +9054,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "radar-bsky-adamtooze",
@@ -9503,6 +9534,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9517,7 +9549,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "freaktakes",
@@ -9526,6 +9558,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9540,7 +9573,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "interconnected",
@@ -9549,6 +9582,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9563,7 +9597,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "lesswrong-curated",
@@ -9595,6 +9629,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9609,7 +9644,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-carnegie",
@@ -9618,6 +9653,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -9634,7 +9670,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-csis",
@@ -9643,6 +9679,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -9659,7 +9696,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-piie",
@@ -9668,6 +9705,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -9684,7 +9722,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "overcomingbias",
@@ -9740,6 +9778,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9754,7 +9793,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "publicbooks",
@@ -9763,6 +9802,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9777,7 +9817,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "robinsloan",
@@ -9786,6 +9826,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9800,7 +9841,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "slowboring",
@@ -9833,6 +9874,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9847,7 +9889,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-andymasley",
@@ -9856,6 +9898,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9870,7 +9913,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-blundercheck",
@@ -9902,6 +9945,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9916,7 +9960,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "thepointmag",
@@ -9925,6 +9969,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -9939,7 +9984,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "transformer-ai",
@@ -9972,6 +10017,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -9986,7 +10032,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-07"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nyt-world",
@@ -10349,6 +10395,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10363,7 +10410,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-vpostrel",
@@ -10372,6 +10419,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10386,7 +10434,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-samdumitriu",
@@ -10395,6 +10443,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10409,7 +10458,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-secondbest",
@@ -10418,6 +10467,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10432,7 +10482,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "sub-brankomilanovic",
@@ -10441,6 +10491,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10455,7 +10506,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "caseyhandmer",
@@ -10464,6 +10515,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10478,7 +10530,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "austinvernon",
@@ -10487,6 +10539,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10501,7 +10554,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "jacobtrefethen",
@@ -10510,6 +10563,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10524,7 +10578,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "emilyoster",
@@ -10533,6 +10587,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10547,7 +10602,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "openai-news",
@@ -10696,6 +10751,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -10710,7 +10766,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "apple-ml",
@@ -10719,6 +10775,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -10733,7 +10790,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nvidia-tech",
@@ -10813,6 +10870,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10827,7 +10885,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "anthropic-news",
@@ -10954,6 +11012,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10968,7 +11027,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "transluce-ai",
@@ -10977,6 +11036,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -10991,7 +11051,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "epoch-ai",
@@ -11143,6 +11203,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11157,7 +11218,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "mitchellh",
@@ -11262,6 +11323,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11276,7 +11338,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "fabien-sanglard",
@@ -11285,6 +11347,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11299,7 +11362,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "ladybird-blog",
@@ -11734,6 +11797,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11748,7 +11812,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "lse-politics",
@@ -11757,6 +11821,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11771,7 +11836,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "strong-towns",
@@ -11804,6 +11869,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11818,7 +11884,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "lyman-stone",
@@ -11947,6 +12013,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -11961,7 +12028,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "auto",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-lancet-public-health",
@@ -11970,6 +12037,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -11986,7 +12054,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-soc-sci-med",
@@ -12079,14 +12147,14 @@
       "region": "global",
       "beat": "urbanism",
       "default_domain": "SO",
-      "feed_url": "openalex:primary_location.source.issn:0094-1190,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0094-1190,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0094-1190,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0094-1190,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.sciencedirect.com/journal/journal-of-urban-economics",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-annual-rev-sociology",
@@ -12145,6 +12213,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12161,7 +12230,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-plos-global-pub-health",
@@ -12170,6 +12239,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12186,7 +12256,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "repec-nep-agr",
@@ -12428,6 +12498,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12442,7 +12513,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "intercalation",
@@ -12499,6 +12570,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12508,14 +12580,14 @@
       "region": "global",
       "beat": "food-systems",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:2662-1355,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2662-1355,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2662-1355,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2662-1355,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/natfood/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nature-water",
@@ -12524,6 +12596,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12533,14 +12606,14 @@
       "region": "global",
       "beat": "water-resources",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:2731-6084,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2731-6084,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2731-6084,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2731-6084,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/natwater/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-one-earth",
@@ -12558,14 +12631,14 @@
       "region": "global",
       "beat": "climate-earth",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:2590-3322,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2590-3322,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2590-3322,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2590-3322,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.cell.com/one-earth/home",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-applied-energy",
@@ -12583,14 +12656,14 @@
       "region": "global",
       "beat": "energy-systems",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:0306-2619,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0306-2619,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0306-2619,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0306-2619,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.sciencedirect.com/journal/applied-energy",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-energy-res-soc-sci",
@@ -12608,14 +12681,14 @@
       "region": "global",
       "beat": "energy-policy",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:2214-6296,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:2214-6296,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:2214-6296,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:2214-6296,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.sciencedirect.com/journal/energy-research-and-social-science",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-global-env-change",
@@ -12633,14 +12706,14 @@
       "region": "global",
       "beat": "climate-policy",
       "default_domain": "EN",
-      "feed_url": "openalex:primary_location.source.issn:0959-3780,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0959-3780,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0959-3780,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0959-3780,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.sciencedirect.com/journal/global-environmental-change",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "knowable-mag",
@@ -12721,6 +12794,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12735,7 +12809,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "eos-agu",
@@ -12768,6 +12842,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12782,7 +12857,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "issues-nasem",
@@ -12791,6 +12866,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12805,7 +12881,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "shtetl-optimized",
@@ -12838,6 +12914,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12852,7 +12929,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "preposterous-universe",
@@ -12861,6 +12938,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12875,7 +12953,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "not-even-wrong",
@@ -12884,6 +12962,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -12898,7 +12977,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-lancet",
@@ -12907,6 +12986,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12916,14 +12996,14 @@
       "region": "global",
       "beat": "medicine",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:0140-6736,is_oa:true,type:article",
-      "openalex_filter": "primary_location.source.issn:0140-6736,is_oa:true,type:article",
+      "feed_url": "openalex:primary_location.source.issn:0140-6736,is_oa:true,type:article,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0140-6736,is_oa:true,type:article,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.thelancet.com",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-pnas-nexus",
@@ -12932,6 +13012,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12948,7 +13029,7 @@
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-roy-soc-open-sci",
@@ -12957,6 +13038,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12973,7 +13055,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nature-medicine",
@@ -12982,6 +13064,7 @@
       "ingest_kind": "openalex",
       "primary_speed": "slow_research",
       "eligible_speeds": [
+        "fast",
         "slow_research",
         "deep"
       ],
@@ -12991,14 +13074,14 @@
       "region": "global",
       "beat": "medicine",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:1078-8956,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:1078-8956,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:1078-8956,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:1078-8956,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.nature.com/nm/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nature-neuroscience",
@@ -13016,14 +13099,14 @@
       "region": "global",
       "beat": "neuroscience",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:1097-6256,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:1097-6256,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:1097-6256,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:1097-6256,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/neuro/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nature-physics",
@@ -13041,14 +13124,14 @@
       "region": "global",
       "beat": "physics",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:1745-2473,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:1745-2473,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:1745-2473,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:1745-2473,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/nphys/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-nature-biotech",
@@ -13066,14 +13149,14 @@
       "region": "global",
       "beat": "biotech",
       "default_domain": "SC",
-      "feed_url": "openalex:primary_location.source.issn:0733-222X,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0733-222X,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0733-222X,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0733-222X,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.nature.com/nbt/",
       "requires_proxy": false,
       "expects_pdf": true,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-research-integrity",
@@ -13178,6 +13261,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13192,7 +13276,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "bellingcat",
@@ -13273,6 +13357,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13287,7 +13372,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "responsible-statecraft",
@@ -13354,14 +13439,14 @@
       "region": "china-asia",
       "beat": "china-studies",
       "default_domain": "GP",
-      "feed_url": "openalex:primary_location.source.issn:1067-0564,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:1067-0564,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:1067-0564,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:1067-0564,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.tandfonline.com/toc/cjcc20/current",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-j-peace-research",
@@ -13386,7 +13471,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-rev-intl-pol-econ",
@@ -13404,14 +13489,14 @@
       "region": "global",
       "beat": "political-economy",
       "default_domain": "GP",
-      "feed_url": "openalex:primary_location.source.issn:0969-2290,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0969-2290,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0969-2290,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0969-2290,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.tandfonline.com/toc/rrip20/current",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "engelsberg-ideas",
@@ -13420,6 +13505,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13434,7 +13520,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "contingent-mag",
@@ -13443,6 +13529,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13457,7 +13544,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nursing-clio",
@@ -13466,6 +13553,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13480,7 +13568,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "age-of-revolutions",
@@ -13489,6 +13577,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13503,7 +13592,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "ejil-talk",
@@ -13560,6 +13649,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13574,7 +13664,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "repec-nep-law",
@@ -13629,6 +13719,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13643,7 +13734,7 @@
       "requires_proxy": true,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "laphams-quarterly",
@@ -13652,6 +13743,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13666,7 +13758,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-j-global-history",
@@ -13876,14 +13968,14 @@
       "region": "global",
       "beat": "development",
       "default_domain": "EC",
-      "feed_url": "openalex:primary_location.source.issn:0305-750X,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0305-750X,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0305-750X,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0305-750X,is_oa:true,has_abstract:true",
       "per_page": 6,
       "site_url": "https://www.sciencedirect.com/journal/world-development",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "oa-j-dev-econ",
@@ -13901,14 +13993,14 @@
       "region": "global",
       "beat": "development",
       "default_domain": "EC",
-      "feed_url": "openalex:primary_location.source.issn:0304-3878,is_oa:true",
-      "openalex_filter": "primary_location.source.issn:0304-3878,is_oa:true",
+      "feed_url": "openalex:primary_location.source.issn:0304-3878,is_oa:true,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0304-3878,is_oa:true,has_abstract:true",
       "per_page": 5,
       "site_url": "https://www.sciencedirect.com/journal/journal-of-development-economics",
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "damn-interesting",
@@ -13917,6 +14009,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13931,7 +14024,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "themarginalian",
@@ -13940,6 +14033,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -13954,7 +14048,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "atlas-obscura",
@@ -13987,6 +14081,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -14001,7 +14096,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "freemium",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "guernica-mag",
@@ -14010,6 +14105,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -14024,7 +14120,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "strange-matters",
@@ -14033,6 +14129,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -14047,7 +14144,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "nlr-sidecar",
@@ -14056,6 +14153,7 @@
       "ingest_kind": "rss",
       "primary_speed": "slow_read",
       "eligible_speeds": [
+        "fast",
         "slow_read",
         "deep"
       ],
@@ -14070,7 +14168,7 @@
       "requires_proxy": false,
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
-      "verified_at": "2026-12-08"
+      "verified_at": "2026-12-09"
     },
     {
       "id": "open-culture",
@@ -14095,6 +14193,1500 @@
       "expects_pdf": false,
       "known_paywall_mode": "always_open",
       "verified_at": "2026-12-08"
+    },
+    {
+      "id": "oa-oecd-reports",
+      "name": "OECD Flagship Reports & Publications (incl. Critical Minerals & Trade)",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "empirical_report",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "global",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "openalex:primary_location.source.id:S4306463687,type:book|report,has_abstract:true",
+      "openalex_filter": "primary_location.source.id:S4306463687,type:book|report,has_abstract:true",
+      "per_page": 8,
+      "site_url": "https://www.oecd.org/en/publications.html",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-oecd-econ-wp",
+      "name": "OECD Economics Department Working Papers",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "working_paper",
+      "tier": 1,
+      "pedigree": "WORKING_PAPER",
+      "region": "global",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "openalex:primary_location.source.id:S4210239538,has_abstract:true",
+      "openalex_filter": "primary_location.source.id:S4210239538,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.oecd.org/en/publications/oecd-economics-department-working-papers_18151973.html",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-oecd-trade-wp",
+      "name": "OECD Trade Policy Papers",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "working_paper",
+      "tier": 1,
+      "pedigree": "WORKING_PAPER",
+      "region": "global",
+      "beat": "trade-geopolitics",
+      "default_domain": "EC",
+      "feed_url": "openalex:primary_location.source.id:S4210240609,has_abstract:true",
+      "openalex_filter": "primary_location.source.id:S4210240609,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.oecd.org/en/publications/oecd-trade-policy-papers_18166873.html",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-oecd-sti-wp",
+      "name": "OECD Science, Technology and Industry Working Papers",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "working_paper",
+      "tier": 1,
+      "pedigree": "WORKING_PAPER",
+      "region": "global",
+      "beat": "industrial-policy",
+      "default_domain": "EC",
+      "feed_url": "openalex:primary_location.source.id:S4210210614,has_abstract:true",
+      "openalex_filter": "primary_location.source.id:S4210210614,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.oecd.org/en/publications/oecd-science-technology-and-industry-working-papers_18151965.html",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-oecd-ai",
+      "name": "OECD Artificial Intelligence Papers",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "gov_policy_brief",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "global",
+      "beat": "ai-governance",
+      "default_domain": "AI",
+      "feed_url": "openalex:primary_location.source.id:S4393920202,has_abstract:true",
+      "openalex_filter": "primary_location.source.id:S4393920202,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.oecd.org/en/topics/artificial-intelligence.html",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "wto-news",
+      "name": "World Trade Organization (WTO) News & Trade Policy Reviews",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "institutional_notice",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "global",
+      "beat": "trade-geopolitics",
+      "default_domain": "EC",
+      "feed_url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "site_url": "https://www.wto.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-unctad",
+      "name": "UNCTAD Flagship Reports (UN Trade & Development)",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "empirical_report",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "global",
+      "beat": "trade-geopolitics",
+      "default_domain": "EC",
+      "feed_url": "openalex:authorships.institutions.id:I4405271075,type:book|report|article,has_abstract:true",
+      "openalex_filter": "authorships.institutions.id:I4405271075,type:book|report|article,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://unctad.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "sipri",
+      "name": "SIPRI (Stockholm International Peace Research Institute)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 1,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "security-defense",
+      "default_domain": "GP",
+      "feed_url": "https://www.sipri.org/rss/combined.xml",
+      "site_url": "https://www.sipri.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "chatham-house",
+      "name": "Chatham House (Expert Comment & Analysis)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 1,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "geopolitics",
+      "default_domain": "GP",
+      "feed_url": "https://www.chathamhouse.org/path/83/feed.xml",
+      "site_url": "https://www.chathamhouse.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-orf-india",
+      "name": "Observer Research Foundation (ORF) OA Research",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "india",
+      "beat": "india-policy",
+      "default_domain": "GP",
+      "feed_url": "openalex:authorships.institutions.id:I2802103719,has_abstract:true",
+      "openalex_filter": "authorships.institutions.id:I2802103719,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.orfonline.org",
+      "requires_proxy": false,
+      "expects_pdf": true,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oa-imf-fd",
+      "name": "IMF Finance & Development (F&D)",
+      "status": "active",
+      "ingest_kind": "openalex",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "global",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "openalex:primary_location.source.issn:0015-1947,has_abstract:true",
+      "openalex_filter": "primary_location.source.issn:0015-1947,has_abstract:true",
+      "per_page": 6,
+      "site_url": "https://www.imf.org/en/Publications/fandd",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "sec-press",
+      "name": "U.S. SEC Press Releases",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "institutional_notice",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "us-eu",
+      "beat": "financial-regulation",
+      "default_domain": "EC",
+      "feed_url": "https://www.sec.gov/news/pressreleases.rss",
+      "site_url": "https://www.sec.gov/newsroom/press-releases",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "sec-speeches",
+      "name": "U.S. SEC Speeches & Statements",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "gov_policy_brief",
+      "tier": 1,
+      "pedigree": "PUBLIC_INSTITUTION",
+      "region": "us-eu",
+      "beat": "financial-regulation",
+      "default_domain": "EC",
+      "feed_url": "https://www.sec.gov/news/speeches-statements.rss",
+      "site_url": "https://www.sec.gov/newsroom/speeches-statements",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "boj-whatsnew",
+      "name": "Bank of Japan (BoJ) Releases & Statistics",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "central_bank_research",
+      "tier": 1,
+      "pedigree": "CENTRAL_BANK",
+      "region": "china-asia",
+      "beat": "central-banks",
+      "default_domain": "EC",
+      "feed_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "site_url": "https://www.boj.or.jp/en/",
+      "requires_proxy": false,
+      "expects_pdf": true,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "ecb-press",
+      "name": "European Central Bank (ECB) Press Releases & Speeches",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "central_bank_research",
+      "tier": 1,
+      "pedigree": "CENTRAL_BANK",
+      "region": "us-eu",
+      "beat": "central-banks",
+      "default_domain": "EC",
+      "feed_url": "https://www.ecb.europa.eu/rss/press.html",
+      "site_url": "https://www.ecb.europa.eu",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "fed-press",
+      "name": "Federal Reserve Board Press Releases",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "institutional_notice",
+      "tier": 1,
+      "pedigree": "CENTRAL_BANK",
+      "region": "us-eu",
+      "beat": "central-banks",
+      "default_domain": "EC",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "site_url": "https://www.federalreserve.gov",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "the-verge",
+      "name": "The Verge",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "tech-industry",
+      "default_domain": "AI",
+      "feed_url": "https://www.theverge.com/rss/index.xml",
+      "site_url": "https://www.theverge.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "tech-industry",
+      "default_domain": "AI",
+      "feed_url": "https://techcrunch.com/feed/",
+      "site_url": "https://techcrunch.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "semiengineering",
+      "name": "Semiconductor Engineering",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "semiconductors-ai",
+      "default_domain": "AI",
+      "feed_url": "https://semiengineering.com/feed/",
+      "site_url": "https://semiengineering.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cyberscoop",
+      "name": "CyberScoop",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "security-engineering",
+      "default_domain": "AI",
+      "feed_url": "https://cyberscoop.com/feed/",
+      "site_url": "https://cyberscoop.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "openai-research",
+      "name": "OpenAI Research",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-research",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_research.xml",
+      "site_url": "https://openai.com/research",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "openai-eng",
+      "name": "OpenAI Engineering",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-systems",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_engineering.xml",
+      "site_url": "https://openai.com/news/engineering",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "anthropic-red",
+      "name": "Anthropic Frontier Red Team",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-safety",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml",
+      "site_url": "https://red.anthropic.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cohere-ai",
+      "name": "Cohere AI Blog",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-systems",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml",
+      "site_url": "https://cohere.com/blog",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "surge-ai-blog",
+      "name": "Surge AI Research & Evals Blog",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-evals",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_blogsurgeai.xml",
+      "site_url": "https://www.surgehq.ai/blog",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cursor-blog",
+      "name": "Cursor Engineering & Research Blog",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-systems",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml",
+      "site_url": "https://cursor.com/blog",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "the-batch",
+      "name": "The Batch (DeepLearning.AI)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "ai-research",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_the_batch.xml",
+      "site_url": "https://www.deeplearning.ai/the-batch/",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "timaeus-ai",
+      "name": "Timaeus (Developmental Interpretability)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "ai-safety",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_timaeus.xml",
+      "site_url": "https://timaeus.co",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "eleuther-papers",
+      "name": "EleutherAI Papers",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "preprint",
+      "tier": 2,
+      "pedigree": "WORKING_PAPER",
+      "region": "global",
+      "beat": "ai-research",
+      "default_domain": "AI",
+      "feed_url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_eleuther_papers.xml",
+      "site_url": "https://www.eleuther.ai/papers",
+      "requires_proxy": false,
+      "expects_pdf": true,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "lawfare",
+      "name": "Lawfare (National Security & Tech Law)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "us-eu",
+      "beat": "law-security",
+      "default_domain": "HI",
+      "feed_url": "https://www.lawfaremedia.org/feeds/articles",
+      "site_url": "https://www.lawfaremedia.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "foreign-policy",
+      "name": "Foreign Policy",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "geopolitics",
+      "default_domain": "GP",
+      "feed_url": "https://foreignpolicy.com/feed/",
+      "site_url": "https://foreignpolicy.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "freemium",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "politico-us",
+      "name": "Politico (US Politics & Congress)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "us-politics",
+      "default_domain": "GP",
+      "feed_url": "https://rss.politico.com/politics-news.xml",
+      "site_url": "https://www.politico.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "al-monitor",
+      "name": "Al-Monitor (Middle East)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "global",
+      "beat": "middle-east",
+      "default_domain": "GP",
+      "feed_url": "https://www.al-monitor.com/rss",
+      "site_url": "https://www.al-monitor.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "freemium",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "amwaj-media",
+      "name": "Amwaj.media (Iran, Iraq & Arabian Peninsula)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "middle-east",
+      "default_domain": "GP",
+      "feed_url": "https://amwaj.media/feed",
+      "site_url": "https://amwaj.media",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "eurasianet",
+      "name": "Eurasianet (Caucasus & Central Asia)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "global",
+      "beat": "eurasia",
+      "default_domain": "GP",
+      "feed_url": "https://eurasianet.org/rss",
+      "site_url": "https://eurasianet.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "balkan-insight",
+      "name": "Balkan Insight (BIRN)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "beat_news",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "europe-policy",
+      "default_domain": "GP",
+      "feed_url": "https://balkaninsight.com/feed/",
+      "site_url": "https://balkaninsight.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "meduza-en",
+      "name": "Meduza (English)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "news_wire",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "russia-eurasia",
+      "default_domain": "GP",
+      "feed_url": "https://meduza.io/rss/en/all",
+      "site_url": "https://meduza.io/en",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "fulcrum-iseas",
+      "name": "Fulcrum (ISEAS–Yusof Ishak Institute)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "china-asia",
+      "beat": "southeast-asia",
+      "default_domain": "GP",
+      "feed_url": "https://fulcrum.sg/feed/",
+      "site_url": "https://fulcrum.sg",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cfr-analysis",
+      "name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 1,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "geopolitics",
+      "default_domain": "GP",
+      "feed_url": "https://www.cfr.org/feed",
+      "site_url": "https://www.cfr.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "rusi-commentary",
+      "name": "RUSI (Royal United Services Institute)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 1,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "security-defense",
+      "default_domain": "GP",
+      "feed_url": "https://www.rusi.org/rss/latest-commentary.xml",
+      "site_url": "https://www.rusi.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "jamestown-briefs",
+      "name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "china-asia",
+      "beat": "china-eurasia",
+      "default_domain": "GP",
+      "feed_url": "https://jamestown.org/feed/",
+      "site_url": "https://jamestown.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "aspi-strategist",
+      "name": "ASPI The Strategist",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "china-asia",
+      "beat": "indo-pacific",
+      "default_domain": "GP",
+      "feed_url": "https://www.aspistrategist.org.au/feed/",
+      "site_url": "https://www.aspistrategist.org.au",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "e3g-climate",
+      "name": "E3G (Climate & Energy Transition Diplomacy)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "think_tank_brief",
+      "tier": 2,
+      "pedigree": "THINK_TANK",
+      "region": "global",
+      "beat": "climate-policy",
+      "default_domain": "EN",
+      "feed_url": "https://www.e3g.org/feed/",
+      "site_url": "https://www.e3g.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "lse-europp",
+      "name": "LSE European Politics and Policy (EUROPP)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "us-eu",
+      "beat": "europe-policy",
+      "default_domain": "GP",
+      "feed_url": "https://blogs.lse.ac.uk/europpblog/feed/",
+      "site_url": "https://blogs.lse.ac.uk/europpblog/",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "lse-usapp",
+      "name": "LSE US Centre (USAPP American Politics & Policy)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "us-eu",
+      "beat": "us-politics",
+      "default_domain": "GP",
+      "feed_url": "https://blogs.lse.ac.uk/usappblog/feed/",
+      "site_url": "https://blogs.lse.ac.uk/usappblog/",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "bloomberg-markets",
+      "name": "Bloomberg Markets",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "news_wire",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "global",
+      "beat": "markets-finance",
+      "default_domain": "EC",
+      "feed_url": "https://feeds.bloomberg.com/markets/news.rss",
+      "site_url": "https://www.bloomberg.com/markets",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "bloomberg-economics",
+      "name": "Bloomberg Economics",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "global",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "https://feeds.bloomberg.com/economics/news.rss",
+      "site_url": "https://www.bloomberg.com/economics",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "bloomberg-technology",
+      "name": "Bloomberg Technology",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "global",
+      "beat": "tech-industry",
+      "default_domain": "AI",
+      "feed_url": "https://feeds.bloomberg.com/technology/news.rss",
+      "site_url": "https://www.bloomberg.com/technology",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "ft-markets",
+      "name": "Financial Times — Markets",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "markets-finance",
+      "default_domain": "EC",
+      "feed_url": "https://www.ft.com/markets?format=rss",
+      "site_url": "https://www.ft.com/markets",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "ft-companies",
+      "name": "Financial Times — Companies",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "corporate-finance",
+      "default_domain": "EC",
+      "feed_url": "https://www.ft.com/companies?format=rss",
+      "site_url": "https://www.ft.com/companies",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "ft-global-economy",
+      "name": "Financial Times — Global Economy",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 1,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "https://www.ft.com/global-economy?format=rss",
+      "site_url": "https://www.ft.com/global-economy",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "wsj-economy",
+      "name": "Wall Street Journal — Economy",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "macro-econ",
+      "default_domain": "EC",
+      "feed_url": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed",
+      "site_url": "https://www.wsj.com/economy",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "wsj-us-business",
+      "name": "Wall Street Journal — U.S. Business",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "beat_news",
+      "tier": 1,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "corporate-finance",
+      "default_domain": "EC",
+      "feed_url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+      "site_url": "https://www.wsj.com/business",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "hard_paywall",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cnbc-markets",
+      "name": "CNBC Markets",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "news_wire",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "markets-finance",
+      "default_domain": "EC",
+      "feed_url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
+      "site_url": "https://www.cnbc.com/markets/",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "cnbc-finance",
+      "name": "CNBC Finance",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "fast",
+      "eligible_speeds": [
+        "fast"
+      ],
+      "format_kind": "news_wire",
+      "tier": 2,
+      "pedigree": "NEWS_WIRE",
+      "region": "us-eu",
+      "beat": "markets-finance",
+      "default_domain": "EC",
+      "feed_url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "site_url": "https://www.cnbc.com/finance/",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "mit-sloan",
+      "name": "MIT Sloan Management Review",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "strategy-org",
+      "default_domain": "EC",
+      "feed_url": "https://sloanreview.mit.edu/feed/",
+      "site_url": "https://sloanreview.mit.edu",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "freemium",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "daily-nous",
+      "name": "Daily Nous (Philosophy News & Debates)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "philosophy",
+      "default_domain": "VA",
+      "feed_url": "https://dailynous.com/feed/",
+      "site_url": "https://dailynous.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "sep-whatsnew",
+      "name": "Stanford Encyclopedia of Philosophy (What's New)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_research",
+      "eligible_speeds": [
+        "fast",
+        "slow_research",
+        "deep"
+      ],
+      "format_kind": "peer_reviewed_journal",
+      "tier": 1,
+      "pedigree": "ACADEMIC_JOURNAL",
+      "region": "global",
+      "beat": "philosophy",
+      "default_domain": "VA",
+      "feed_url": "https://plato.stanford.edu/rss/sep.xml",
+      "site_url": "https://plato.stanford.edu",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "blog-apa",
+      "name": "Blog of the APA (American Philosophical Association)",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "analyst_dispatch",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "philosophy",
+      "default_domain": "VA",
+      "feed_url": "https://blog.apaonline.org/feed/",
+      "site_url": "https://blog.apaonline.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "oxford-practical-ethics",
+      "name": "Oxford Practical Ethics",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "long_essay",
+      "tier": 2,
+      "pedigree": "INDIE_ESSAY",
+      "region": "global",
+      "beat": "ethics-philosophy",
+      "default_domain": "VA",
+      "feed_url": "https://blog.practicalethics.ox.ac.uk/feed/",
+      "site_url": "https://blog.practicalethics.ox.ac.uk",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "three-quarks-daily",
+      "name": "3 Quarks Daily",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 2,
+      "pedigree": "INDIE_ESSAY",
+      "region": "global",
+      "beat": "letters-ideas",
+      "default_domain": "VA",
+      "feed_url": "https://3quarksdaily.com/feed",
+      "site_url": "https://3quarksdaily.com",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "history-workshop",
+      "name": "History Workshop Online",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 2,
+      "pedigree": "INDIE_ESSAY",
+      "region": "global",
+      "beat": "history",
+      "default_domain": "HI",
+      "feed_url": "https://www.historyworkshop.org.uk/feed/",
+      "site_url": "https://www.historyworkshop.org.uk",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
+    },
+    {
+      "id": "undark",
+      "name": "Undark Magazine",
+      "status": "active",
+      "ingest_kind": "rss",
+      "primary_speed": "slow_read",
+      "eligible_speeds": [
+        "fast",
+        "slow_read",
+        "deep"
+      ],
+      "format_kind": "magazine_feature",
+      "tier": 2,
+      "pedigree": "ANALYST_DESK",
+      "region": "global",
+      "beat": "science-policy",
+      "default_domain": "SC",
+      "feed_url": "https://undark.org/feed/",
+      "site_url": "https://undark.org",
+      "requires_proxy": false,
+      "expects_pdf": false,
+      "known_paywall_mode": "always_open",
+      "verified_at": "2026-12-09"
     }
   ]
 }

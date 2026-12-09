@@ -1,5 +1,5 @@
 """
-Empirically verified NVIDIA Build & Google Decisions API model registry (verified 2026-11-28).
+Empirically verified NVIDIA Build & Google Decisions API model registry (verified 2026-12-08).
 
 Centralizes:
   1. Per-family thinking/reasoning payload controls (so models never spin & truncate).
@@ -68,7 +68,7 @@ VERIFIED_MODELS: dict[str, ModelSpec] = {
         role="extractor_and_table_vlm",
         extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         supports_vision=True,
-        default_timeout_sec=55,
+        default_timeout_sec=65,
     ),
     # Lead Editorial Writer (1.26s probe, 4/4 verbatim, top prose in blind tests)
     "ultra_writer": ModelSpec(
@@ -77,7 +77,7 @@ VERIFIED_MODELS: dict[str, ModelSpec] = {
         endpoint_url=INTEGRATE_CHAT_URL,
         role="lead_writer",
         extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-        default_timeout_sec=65,
+        default_timeout_sec=75,
     ),
     # Cross-family Hostile Critic & Co-Writer (MiniMax family, 4.18s)
     "minimax_critic": ModelSpec(
@@ -86,16 +86,16 @@ VERIFIED_MODELS: dict[str, ModelSpec] = {
         endpoint_url=INTEGRATE_CHAT_URL,
         role="cross_family_critic",
         extra_body={"reasoning_effort": "low"},
-        default_timeout_sec=55,
+        default_timeout_sec=75,
     ),
-    # Third independent family backup (Poolside family, 4.68s)
+    # Third independent family backup (Poolside family, 2.54s & rtok=0 with enable_thinking=False; reasoning_effort="low" burned 700-1089 tokens and truncated)
     "poolside_backup": ModelSpec(
         model_id="poolside/laguna-xs-2.1",
         family="poolside",
         endpoint_url=INTEGRATE_CHAT_URL,
         role="backup_writer_critic",
-        extra_body={"reasoning_effort": "low"},
-        default_timeout_sec=55,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        default_timeout_sec=65,
     ),
     # Lightning 30B backup extractor (0.49s)
     "lightning": ModelSpec(
@@ -112,7 +112,7 @@ EMBED_PRIMARY_MODEL = "nvidia/nemotron-3.5-embed-8b"
 EMBED_FAST_FALLBACK = "nvidia/nemotron-3.5-embed-1b"
 RERANK_PRIMARY_MODEL = "nvidia/nemotron-3.5-rerank-8b"
 
-# Explicitly blocked based on live probes on 2026-11-28 so callers fail fast with clear context
+# Explicitly blocked based on live probes (2026-11-28 & 2026-12-08) so callers fail fast with clear context
 RETIRED_OR_UNSTABLE_MODELS: dict[str, str] = {
     "nvidia/nemotron-parse": "HTTP 410 Gone (EOL 2026-11-16); use local pdftotext + PaddleOCR + super_vl",
     "nvidia/nemotron-3.5-parse": "HTTP 422 false-positive content-safety rejections on academic tables",
@@ -124,16 +124,22 @@ RETIRED_OR_UNSTABLE_MODELS: dict[str, str] = {
     "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1": "HTTP 404 Function Not Found",
     "google/gemma-3-12b-it": "HTTP 404 Function Not Found on NVIDIA Build",
     "google/gemma-3-4b-it": "HTTP 404 Function Not Found on NVIDIA Build",
-    "moonshotai/kimi-k3.1-pro": "40s+ request timeouts on NVIDIA Build",
+    "moonshotai/kimi-k3.1-pro": "enable_thinking=False disables reasoning and enables VLM/JSON, but endpoint suffers frequent HTTP 503 queue max_wait_ms overload and ~69s batch latency",
     "z-ai/glm-5.3-flash": "40s+ request timeouts on NVIDIA Build",
     "nvidia/riva-translate-4b-instruct-v2": "25s+ read timeouts on NVIDIA Build",
+    "thinkingmachines/inkling-2-small": "Uncontrollable reasoning burn (142-187 reasoning_tokens even with enable_thinking=False), 35s-75s+ ReadTimeouts on nested JSON/batch/writer/critic/VLM, HTTP 422 on thinking_budget",
+    "perplexity-ai/pplx-decider-v1.3": "HTTP 404 page not found on /v1/chat/completions and /v1/completions",
+    "nvidia/cosmos-reason2-8b": "HTTP 404 Function Not Found on NVIDIA Build",
+    "mistralai/mistral-large-4-1t-a52b": "HTTP 400 on reasoning_effort=none|minimal; 35s timeout on enable_thinking=False; burns max_tokens on reasoning",
+    "stepfun-ai/step-5-preview": "35s+ ReadTimeouts across all thinking knobs (none/minimal/low/enable_thinking=False) on NVIDIA Build",
 }
 
 ROLE_FALLBACK_CHAINS: dict[str, list[str]] = {
     "fast_sieve": ["lightning", "super_vl", "bolt"],
+    "batch_triage": ["super_vl", "minimax_critic", "lightning"],
     "uncertainty_calibration": ["ising_calibrator", "minimax_critic", "bolt"],
     "extractor": ["super_vl", "lightning", "minimax_critic"],
-    "lead_writer": ["ultra_writer", "minimax_critic", "poolside_backup"],
+    "lead_writer": ["ultra_writer", "minimax_critic", "poolside_backup", "super_vl"],
     "cross_family_critic": ["minimax_critic", "poolside_backup", "ising_calibrator"],
     "fast_vision": ["nano_omni_vl", "super_vl"],
     "table_vision": ["super_vl", "nano_omni_vl"],

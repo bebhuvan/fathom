@@ -2,8 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { editionFile, streamFile, threadsFile } from "../../src/data/schema.ts";
+import { buildCollection } from "../../src/data/collection.ts";
 import { loadCollection } from "../../src/data/load.ts";
-import { edition, sounding, wireEntry } from "./fixtures.ts";
+import { edition, input, sounding, wireEntry } from "./fixtures.ts";
 
 test("only http(s) links are accepted from the pipeline", () => {
   const s = sounding();
@@ -65,4 +66,43 @@ test("twice-daily edition slugs (-am / -pm) are accepted", () => {
     }).success,
     true,
   );
+});
+
+test("stream editor_note validates links and strips links to unknown stories", () => {
+  const validNote = [
+    [
+      { text: "Central banks diverged as " },
+      { text: "the ECB cut rates", url: "https://example.org/ecb" },
+      { text: "." },
+    ],
+    [
+      { text: "See also " },
+      { text: "our story", url: "/stories/gp-001-01/" },
+      { text: " and " },
+      { text: "an unknown story", url: "/stories/gp-999-99/" },
+      { text: "." },
+    ],
+  ];
+  const parsed = streamFile.safeParse({
+    edition_slug: "edition-2026-11-28",
+    updated_at: "2026-11-29T00:00:00Z",
+    editor_note: validNote,
+    entries: [wireEntry()],
+  });
+  assert.equal(parsed.success, true);
+
+  const built = buildCollection(
+    input({
+      stream: {
+        edition_slug: "edition-2026-11-28",
+        updated_at: "2026-11-29T00:00:00Z",
+        editor_note: validNote,
+        entries: [wireEntry()],
+      },
+    }),
+  );
+  assert.equal(built.editorNote[0]?.[1]?.url, "https://example.org/ecb");
+  assert.equal(built.editorNote[1]?.[1]?.url, "/stories/gp-001-01/");
+  assert.equal(built.editorNote[1]?.[3]?.text, "an unknown story");
+  assert.equal(built.editorNote[1]?.[3]?.url, undefined);
 });

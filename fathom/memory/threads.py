@@ -27,18 +27,18 @@ from fathom.llm.router import NIMRouter, cosine_similarity, parse_json_object
 
 THREAD_JUDGE_SYSTEM = """You maintain a multi-month 'Running Thread' ('The Plot') for Fathom.
 Given the Running Thread's GOVERNING QUESTION, its CURRENT STORY SO FAR, and a NEW PIECE, decide how the new piece affects the plot:
-- `OPENED`: If CURRENT STORY SO FAR is empty, establish the initial 2-3 sentence plain-English catch-up (`updated_story_so_far`) and a crisp 6-10 word node headline.
+- `OPENED`: If CURRENT STORY SO FAR is empty, establish the initial 2-paragraph plain-English catch-up (`updated_story_so_far`, paragraphs separated by `\n\n`, ~90-160 words total: Paragraph 1 sets the baseline & core mechanism, Paragraph 2 states the initial tension or evidence gap) and a crisp 6-10 word node headline.
 - `CORROBORATED`: The new piece reinforces what we already know without changing the mechanism or key numbers. (We will fold it silently without cluttering the timeline.)
-- `TWIST`: The new piece introduces a concrete new bottleneck, surprise number, policy move, or second-order tension that advances the plot.
-- `MIND_CHANGED`: Hard evidence in the new piece contradicts or reverses a key part of CURRENT STORY SO FAR. Provide both `prior_view` (1 sentence) and `revised_view` (1 sentence).
+- `TWIST`: The new piece introduces a concrete new bottleneck, surprise number, policy move, or second-order tension that advances the plot. Rewrite `updated_story_so_far` as 2 crisp paragraphs separated by `\n\n` integrating the twist.
+- `MIND_CHANGED`: Hard evidence in the new piece contradicts or reverses a key part of CURRENT STORY SO FAR. Provide both `prior_view` (1 sentence) and `revised_view` (1 sentence), and update `updated_story_so_far` to 2 crisp paragraphs (`\n\n`).
 
-Write in plain, classy, non-stuffy 50-cent words.
+Write in plain, classy, non-stuffy 50-cent words (zero filler).
 Return ONLY valid JSON:
 {
   "operation": "OPENED|CORROBORATED|TWIST|MIND_CHANGED",
   "node_headline": "6-10 word plain-English twist headline (or empty if CORROBORATED)",
   "body_note": "1-2 crisp sentences on what shifted and why it matters",
-  "updated_story_so_far": "Updated 2-3 sentence catch-up for new readers",
+  "updated_story_so_far": "2 concise plain-English paragraphs separated by \\n\\n for new readers (~90-160 words total)",
   "prior_view": "Empty unless MIND_CHANGED",
   "revised_view": "Empty unless MIND_CHANGED"
 }"""
@@ -59,7 +59,14 @@ Return ONLY valid JSON:
 
 
 def ensure_thread_centroids(conn: sqlite3.Connection, router: NIMRouter) -> dict[str, list[float]]:
-    rows = conn.execute("SELECT slug, question, story_so_far, centroid_vector_json FROM threads").fetchall()
+    rows = conn.execute(
+        """
+        SELECT t.slug, t.question, t.story_so_far, t.centroid_vector_json,
+               g.title AS guide_title, g.lens_summary AS guide_lens
+        FROM threads t
+        LEFT JOIN field_guides g ON g.slug = t.guide_slug
+        """
+    ).fetchall()
     vecs: dict[str, list[float]] = {}
     to_embed: list[tuple[str, str]] = []
     slug_by_hash: dict[str, str] = {}
@@ -72,7 +79,13 @@ def ensure_thread_centroids(conn: sqlite3.Connection, router: NIMRouter) -> dict
                 continue
             except Exception:
                 pass
-        text = f"{r['question']}\n{r['story_so_far'] or ''}".strip()
+        story_txt = str(r["story_so_far"] or "").strip()
+        if story_txt:
+            text = f"{r['question']}\n{story_txt}".strip()
+        else:
+            guide_hdr = f"{r['guide_title']}: " if r["guide_title"] else ""
+            lens_part = f"\n{r['guide_lens']}" if r["guide_lens"] else ""
+            text = f"{guide_hdr}{r['question']}{lens_part}".strip()
         chash = hashlib.sha256(f"thread:{slug}:{text}".encode("utf-8")).hexdigest()
         slug_by_hash[chash] = slug
         to_embed.append((chash, text))
@@ -236,7 +249,7 @@ def apply_thread_state_transition(
                     {"role": "user", "content": user_msg},
                 ],
                 temperature=0.1,
-                max_tokens=650,
+                max_tokens=1600,
                 json_mode=True,
             )
             decision = parse_json_object(raw)
@@ -424,7 +437,7 @@ def evaluate_thread_tripwires(
                 {"role": "user", "content": user_msg},
             ],
             temperature=0.0,
-            max_tokens=600,
+            max_tokens=1600,
             json_mode=True,
         )
         parsed = parse_json_object(raw) or {}

@@ -40,8 +40,10 @@ flowchart TD
 
 - **Speed 1 (`stream.py` — `fast`, "What's new · A minute"):**
   - 72-hour rolling window (`config.stream_window_hours`, falling back to `soundings_max_age_days` only if `< 12` vetted items exist).
-  - Selects sources with `"fast"` in `eligible_speeds` (or items with `>= 2` radar/outbound convergence hits).
-  - Excludes unconverged `format_kind == "preprint"` items; caps `NEWS_WIRE` (`news_wire` + `beat_news`) at `<= 50%` and solo papers at `<= 25%`.
+  - Dual-axis Stage-1 scoring (`wire_significance` for fast-stream event consequence across AI, markets, politics/geopolitics, macro, science, history, and philosophy alongside `information_gain` for analytical depth).
+  - Selects sources with `"fast"` in `eligible_speeds`, converged slow items, and high-merit Tier-1/2 open items (`eff_merit >= 1.95`), while keeping unconverged `format_kind == "preprint"` items gated out (`conv_hits >= 2`).
+  - Uses tight entity-aware same-event clustering (`shared_url` or `cos >= 0.76` with entity/title overlap or `cos >= 0.62` with `>= 2` rare entities) so distinct stories in the same beat never collapse into one cluster and single-source scoops stay visible.
+  - Merit-first slate selection via the Editor-in-Chief without artificial domain or wire-percentage quotas, and supports cross-speed co-presence (`edition_accession_id` bridges to Soundings).
 - **Speed 2A (`packets.py` + `composer.py` — `slow_read`, "Long reads"):**
   - Selects open long-form essays and magazine features (`"slow_read"` in `eligible_speeds`, never `NEWS_WIRE` or `preprint`, `char_len >= 3,200`, low link density, `arc`/`lindy` half-life).
   - `compose_opening_line()` calculates `read_minutes = max(3, round(char_len / 1200))` from the item's full DB `char_len` rather than the truncated snippet.
@@ -53,8 +55,8 @@ flowchart TD
   - Anchors must carry `"deep"` in `eligible_speeds` (pure `["fast"]` `news_wire` items may join as supporting context, never anchor or solo).
   - Unreviewed preprints never solo a `solo_primary_silence` packet.
 - **Canonical Editor-in-Chief Slate Selection (`fathom/desk/editor_persona.py`):**
-  - Unifies `FATHOM_EDITORIAL_CHARTER`, Stage-1 `DecisionJudge` rubric (`build_batch_judge_system_prompt()`), and pre-composition slate selection (`select_stream_clusters_with_editor`, `select_opening_lines_with_editor`, `select_unheard_with_editor`, `select_sounding_packets_with_editor`, plus `rank_final_soundings_with_editor`) through `cross_family_critic` (`minimaxai/minimax-m3.1-flash`, fallback Poolside).
-  - Enforces exact candidate-ID validation (stripping hallucinated/duplicate IDs), an automatic deterministic floor if a model response is malformed or overly narrow, and zero-API deterministic fallback when `NVIDIA_API_KEY` is unset.
+  - Unifies `FATHOM_EDITORIAL_CHARTER`, Stage-1 `DecisionJudge` dual-axis rubric (`build_batch_judge_system_prompt()`), and pre-composition slate selection (`select_stream_clusters_with_editor`, `select_opening_lines_with_editor`, `select_unheard_with_editor`, `select_sounding_packets_with_editor`, plus `rank_final_soundings_with_editor`) through `cross_family_critic` (`minimaxai/minimax-m3.1-flash`, fallback Poolside) with un-hobbled `max_tokens=4096` and multi-batch stream evaluation (`<= 132` candidates).
+  - Enforces exact candidate-ID validation (stripping hallucinated/duplicate IDs), zero forced padding of weak items, an automatic deterministic fallback if offline or if `0` valid IDs are returned, and zero-API deterministic fallback when `NVIDIA_API_KEY` is unset.
 
 ---
 
@@ -106,6 +108,6 @@ All endpoints run behind `NIMRouter`'s **28-RPM token bucket** and per-model cir
 .venv/bin/fathom ingest --max-pdfs 12            # Incremental ingest + PDF waterfall
 .venv/bin/fathom enrich                          # Seed Field Guides/Threads & OWID/WB series
 .venv/bin/fathom compose --max-packets 5         # Compile Three-Speed Edition & export site_cache/
-.venv/bin/fathom stream --max-entries 26         # Fast Speed-1 refresh
+.venv/bin/fathom stream --max-entries 80         # Fast Speed-1 refresh
 .venv/bin/fathom verify --min-healthy 20         # Deterministic DB & provenance integrity gate
 ```

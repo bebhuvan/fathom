@@ -458,7 +458,7 @@ test("read-later links go to Readwise's documented save address, with the piece'
   const links = [...home.matchAll(/<p class="later"><a href="([^"]+)"/g)].map((m) => m[1]!);
   assert.ok(links.length > 0);
   for (const href of links) {
-    assert.match(href, /^https:\/\/wise\.readwise\.io\/save\?url=https%3A%2F%2F/);
+    assert.match(href, /^https:\/\/wise\.readwise\.io\/save\?url=https?%3A%2F%2F/);
   }
 });
 

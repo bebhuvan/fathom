@@ -348,7 +348,8 @@ CREATE TABLE IF NOT EXISTS decision_scores (
     is_promo_or_roundup_prob REAL NOT NULL DEFAULT 0.1,
     india_transmission_prob REAL NOT NULL DEFAULT 0.0,
     half_life TEXT NOT NULL DEFAULT 'arc', -- 'pulse' | 'arc' | 'lindy'
-    information_gain REAL NOT NULL DEFAULT 1.5, -- 0.0 .. 3.0 calibrated rubric
+    information_gain REAL NOT NULL DEFAULT 1.5, -- 0.0 .. 3.0 calibrated rubric (Slow/Deep analytical depth)
+    wire_significance REAL NOT NULL DEFAULT 0.0, -- 0.0 .. 3.0 calibrated rubric (Fast Stream event consequence)
     primary_class TEXT NOT NULL DEFAULT 'VA',   -- 'EC' | 'GP' | 'AI' | 'EN' | 'SC' | 'HI' | 'SO' | 'VA'
     domain_confidence REAL NOT NULL DEFAULT 0.5,
     region_lens TEXT NOT NULL DEFAULT 'global', -- 'india' | 'china-asia' | 'us-eu' | 'global'
@@ -431,6 +432,7 @@ MIGRATION_COLUMNS: list[tuple[str, str, str]] = [
     ("threads", "started_at", "TEXT DEFAULT ''"),
     ("decision_scores", "domain_confidence", "REAL NOT NULL DEFAULT 0.5"),
     ("decision_scores", "region_lens", "TEXT NOT NULL DEFAULT 'global'"),
+    ("decision_scores", "wire_significance", "REAL NOT NULL DEFAULT 0.0"),
     ("stream_entries", "region_lens", "TEXT NOT NULL DEFAULT 'global'"),
 ]
 

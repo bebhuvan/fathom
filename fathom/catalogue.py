@@ -657,7 +657,14 @@ def _apply_authoritative_domain(
     LLM domain assignments (e.g. `SO` 0.92, `EC` 0.88, `EN` 0.86) never collapse into `VA`.
     """
     out = dict(det)
-    llm_backends = {"gemini-decision-1", "minimax-m3.1-flash", "nemotron-3.5-lightning-30b-a3b"}
+    llm_backends = {
+        "gemini-decision-1",
+        "minimax-m3.1-flash",
+        "minimaxai/minimax-m3.1-flash",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nemotron-3.5-lightning-30b-a3b",
+    }
 
     if llm_score:
         p_cls = str(llm_score.get("primary_class") or "VA")

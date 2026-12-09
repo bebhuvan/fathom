@@ -61,6 +61,8 @@ def verify_and_render_figure(
     verified_quotes_by_idx: dict[int, str],
     sources_by_idx: dict[int, dict],
     width: int = 290,
+    *,
+    full_texts_by_idx: dict[int, str] | None = None,
 ) -> dict | None:
     if not isinstance(fig_spec, dict):
         return None
@@ -96,12 +98,19 @@ def verify_and_render_figure(
         for pt in raw_pts[:5]
         if isinstance(pt, dict) and re.fullmatch(r"(?:19|20)\d{2}", str(pt.get("label") or pt.get("period") or "").strip())
     ]
+    is_full_open = str(src_obj.get("access_state") or "") in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT")
     full_src_txt = f"{quote_txt} {src_obj.get('clean_text', '')}"
+    if is_full_open and full_texts_by_idx is not None and full_texts_by_idx.get(src_idx):
+        evidence_haystack = str(full_texts_by_idx[src_idx])
+        if quote_txt.strip() and quote_txt.strip()[:40].lower() not in evidence_haystack.lower():
+            evidence_haystack = f"{quote_txt}\n{evidence_haystack}"
+    else:
+        evidence_haystack = quote_txt
     for yr in year_labels:
-        if yr not in full_src_txt:
+        if yr not in full_src_txt and yr not in evidence_haystack:
             return None
 
-    prepared_quote = _prepare_quote_for_number_matching(quote_txt, strip_years=year_labels)
+    prepared_quote = _prepare_quote_for_number_matching(evidence_haystack, strip_years=year_labels)
 
     clean_pts: list[dict] = []
     for pt in raw_pts[:5]:

@@ -22,6 +22,10 @@
         {
           "slug": "ai-agents-and-labor-sorting",
           "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?"
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?"
         }
       ]
     },
@@ -73,6 +77,10 @@
         {
           "slug": "dollar-hegemony-and-sanctions-plumbing",
           "question": "Do financial sanctions and reserve freezes fracture dollar settlement, or entrench dollar liquidity via offshore workarounds?"
+        },
+        {
+          "slug": "energy-sanctions-and-import-bills",
+          "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?"
         }
       ]
     },
@@ -128,6 +136,10 @@
         {
           "slug": "permitting-and-state-delivery",
           "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?"
+        },
+        {
+          "slug": "international-courts-treaties-and-state-conduct",
+          "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?"
         }
       ]
     },
@@ -145,6 +157,10 @@
         {
           "slug": "programmable-biotech-and-clinical-translation",
           "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?"
+        },
+        {
+          "slug": "disease-eradication-and-antimicrobial-economics",
+          "question": "Why do high-return public-health tools like vaccines, eradication campaigns, and new antibiotics stall on market incentives and delivery?"
         }
       ]
     },

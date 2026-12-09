@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from fathom.guards.epistemic_guard import audit_draft_epistemics, validate_packet_eligibility
-from fathom.llm.registry import resolve_spec
+from fathom.llm.registry import ROLE_FALLBACK_CHAINS, VERIFIED_MODELS, resolve_spec
 from fathom.llm.router import parse_json_object, reconstruct_paddleocr_text
 from fathom.models import AccessState, EpistemicContract, UIBadgeIcon
 
@@ -24,6 +24,22 @@ def test_blocked_eol_models_fail_fast_with_reason() -> None:
         resolve_spec("nvidia/nemotron-parse")
     with pytest.raises(ValueError, match="HTTP 404"):
         resolve_spec("google/gemma-3-12b-it")
+    for model_id in (
+        "thinkingmachines/inkling-2-small",
+        "perplexity-ai/pplx-decider-v1.3",
+        "nvidia/cosmos-reason2-8b",
+        "mistralai/mistral-large-4-1t-a52b",
+        "stepfun-ai/step-5-preview",
+        "moonshotai/kimi-k3.1-pro",
+    ):
+        with pytest.raises(ValueError, match="blocked"):
+            resolve_spec(model_id)
+
+
+@pytest.mark.unit
+def test_registry_batch_triage_and_poolside_knobs() -> None:
+    assert ROLE_FALLBACK_CHAINS["batch_triage"] == ["super_vl", "minimax_critic", "lightning"]
+    assert VERIFIED_MODELS["poolside_backup"].extra_body == {"chat_template_kwargs": {"enable_thinking": False}}
 
 
 @pytest.mark.unit

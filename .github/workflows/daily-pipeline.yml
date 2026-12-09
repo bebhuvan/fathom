@@ -5,10 +5,8 @@ on:
     # Full editions (morning & evening IST = UTC+5:30):
     - cron: '30 0 * * *'   # 06:00 IST — full morning edition (-am)
     - cron: '30 12 * * *'  # 18:00 IST — full evening edition (-pm)
-    # Fast Speed-1 stream refreshes (3x/day IST between full editions):
-    - cron: '30 4 * * *'   # 10:00 IST — fast stream refresh
-    - cron: '30 8 * * *'   # 14:00 IST — fast stream refresh
-    - cron: '30 16 * * *'  # 22:00 IST — fast stream refresh
+    # Fast Speed-1 stream refreshes (every 2 hours between full editions):
+    - cron: '30 2,4,6,8,10,14,16,18,20,22 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -104,12 +102,12 @@ jobs:
         run: |
           MODE="${{ needs.resolve-mode.outputs.mode }}"
           if [ "${MODE}" = "full-am" ]; then
-            fathom run-daily --slot am --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
+            fathom run-daily --slot am --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 80 --min-healthy 250
           elif [ "${MODE}" = "full-pm" ]; then
-            fathom run-daily --slot pm --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
+            fathom run-daily --slot pm --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 80 --min-healthy 250
           else
-            fathom ingest --no-pdfs --no-openalex --no-radar
-            fathom stream --max-entries 26
+            fathom ingest --no-pdfs --no-openalex
+            fathom stream --max-entries 80
           fi
 
       - name: Persist updated SQLite memory to Cloudflare R2

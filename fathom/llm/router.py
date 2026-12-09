@@ -218,7 +218,7 @@ class NIMRouter:
         messages: list[dict],
         *,
         temperature: float = 0.15,
-        max_tokens: int = 1600,
+        max_tokens: int = 4096,
         json_mode: bool = True,
         exclude_family: str | None = None,
         use_cache: bool = True,
@@ -266,7 +266,7 @@ class NIMRouter:
         messages: list[dict],
         *,
         temperature: float = 0.15,
-        max_tokens: int = 1600,
+        max_tokens: int = 4096,
         json_mode: bool = True,
         use_cache: bool = True,
     ) -> str:
@@ -287,8 +287,10 @@ class NIMRouter:
                 "SELECT response_text FROM llm_cache WHERE cache_key = ?", (cache_key,)
             ).fetchone()
             if row and str(row[0]).strip():
-                self.call_stats["cache_hits"] += 1
-                return str(row[0])
+                cached_txt = str(row[0])
+                if not json_mode or parse_json_object(cached_txt) is not None:
+                    self.call_stats["cache_hits"] += 1
+                    return cached_txt
 
         payload: dict = {
             "model": spec.model_id,
@@ -319,9 +321,13 @@ class NIMRouter:
             raise RuntimeError(f"HTTP {status} from {spec.model_id}: {body[:240]}")
 
         parsed = json.loads(body)
-        content = strip_think_tags((parsed.get("choices") or [{}])[0].get("message", {}).get("content") or "")
+        choice0 = (parsed.get("choices") or [{}])[0]
+        finish_reason = choice0.get("finish_reason")
+        content = strip_think_tags(choice0.get("message", {}).get("content") or "")
         if not content:
             raise RuntimeError(f"Empty content from {spec.model_id}")
+        if json_mode and parse_json_object(content) is None:
+            raise RuntimeError(f"Malformed or truncated JSON from {spec.model_id} (finish_reason={finish_reason})")
 
         self._record_success(spec.model_id)
         if use_cache and self.conn is not None:

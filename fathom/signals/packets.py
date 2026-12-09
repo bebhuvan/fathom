@@ -52,19 +52,47 @@ PROCEDURAL_NOTICE_RE = re.compile(
 )
 
 _SHARED_RARE_STOPWORDS = frozenset(
-    "about after against among analysis around because before between china global government "
-    "india international market markets policy report research review should state states study "
-    "their there these those through toward towards under using where which while world would could".split()
+    "about after against also amid among analysis annual around because before between billion billions "
+    "central china could federal first global government how india international just many market markets "
+    "million millions monthly more most much national new news now official officials other over percent "
+    "policy quarter report reports research reserve review said says should some state states study than "
+    "that their them then there these they this those through today toward towards trillion under using "
+    "very weekly well what when where which while why will with world would years".split()
+)
+
+_SHORT_PROPER_NOUNS = frozenset(
+    "iran iraq gaza oman cuba peru mali chad laos kyiv kiev nato opec modi musk meta xai qwen "
+    "sony arm amd tsmc asml uber visa ford cern nasa isro jaxa fomc sebi cftc fdic oecd imf bis "
+    "wto iea yuan euro yen peso lira".split()
 )
 
 
 def _source_family_key(source_id: str) -> str:
     sid = str(source_id or "")
+    if sid.startswith("oa-oecd-"):
+        return "oecd"
+    if sid.startswith("oa-imf-"):
+        return "imf"
     for pref in (
         "repec-nep-",
         "arxiv-",
+        "biorxiv-",
+        "medrxiv-",
+        "plos-",
+        "oa-nature-",
+        "oa-science-",
+        "nber-",
+        "imf-",
+        "bis-",
+        "ecb-",
+        "oecd-",
         "rbi-",
         "fed-",
+        "sec-",
+        "lse-",
+        "openai-",
+        "bloomberg-",
+        "cnbc-",
         "economist-",
         "ft-",
         "thehindu-",
@@ -81,6 +109,10 @@ def _source_family_key(source_id: str) -> str:
     ):
         if sid.startswith(pref):
             return pref.rstrip("-")
+    if sid in ("oa-nature", "oa-nature-medicine", "oa-nature-physics"):
+        return "oa-nature"
+    if sid in ("oa-science", "oa-science-adv"):
+        return "oa-science"
     return sid
 
 
@@ -89,13 +121,13 @@ def _normalize_shared_link_key(url: str) -> str:
 
 
 def rare_title_tokens(title: str) -> set[str]:
-    """High-signal proper-noun / rare domain terms (`>= 5` chars or uppercase acronyms/numbers) for story matching."""
+    """High-signal proper-noun / rare domain terms (`>= 5` chars, known short proper nouns like Iran/Modi/Meta, acronyms, or numbers)."""
     out: set[str] = set()
     for w in re.findall(r"[A-Za-z0-9\-]{3,}", title or ""):
         wl = w.lower().strip("-")
         if not wl or wl in _SHARED_RARE_STOPWORDS or wl in _TITLE_STOPWORDS:
             continue
-        if len(wl) >= 5 or w.isupper() or any(ch.isdigit() for ch in wl):
+        if len(wl) >= 5 or (w.isupper() and len(wl) >= 3) or wl in _SHORT_PROPER_NOUNS or any(ch.isdigit() for ch in wl):
             out.add(wl)
     return out
 
@@ -370,6 +402,7 @@ def load_factual_pool(
     *,
     router: NIMRouter | None = None,
     exclude_item_ids: set[str] | None = None,
+    fast_clusters: list[dict] | None = None,
 ) -> tuple[list[dict], list[dict], list[dict]]:
     """
     Returns `(recent_pool, all_factual_prose_items, recent_radar_items)`.
@@ -495,6 +528,19 @@ def load_factual_pool(
     judge = DecisionJudge(conn, router=router)
     scores_by_id = judge.score_pool(recent_candidates, max_live_calls=220 if router else 0)
 
+    fast_cluster_by_item_id: dict[str, dict] = {}
+    for cl in fast_clusters or []:
+        c_members = cl.get("members") or []
+        is_conv = (cl.get("badge") == "CONVERGED" and len(c_members) >= 2)
+        if not is_conv and float(cl.get("wire_significance") or 0.0) < 2.15:
+            continue
+        for m in c_members:
+            mid = str(m.get("id") or "")
+            if mid:
+                prev = fast_cluster_by_item_id.get(mid)
+                if prev is None or len(c_members) > len(prev.get("members") or []):
+                    fast_cluster_by_item_id[mid] = cl
+
     by_src: dict[str, list[dict]] = defaultdict(list)
     for it in recent_candidates:
         sc = scores_by_id.get(it["id"])
@@ -504,19 +550,27 @@ def load_factual_pool(
             continue
         if sc:
             it["information_gain"] = sc.information_gain
+            it["wire_significance"] = float(getattr(sc, "wire_significance", 0.0) or 0.0)
             it["catalogue_class"] = sc.primary_class
             it["domain_confidence"] = float(sc.domain_confidence)
             it["region_lens"] = sc.region_lens
             it["secondary_classes"] = sc.secondary_classes
             it["half_life"] = sc.half_life
+        fcl = fast_cluster_by_item_id.get(it["id"])
+        if fcl:
+            f_members = fcl.get("members") or []
+            it["fast_converged"] = (fcl.get("badge") == "CONVERGED" and len(f_members) >= 2)
+            it["fast_source_count"] = len(f_members)
+            it["fast_wire_sig"] = float(fcl.get("wire_significance") or 0.0)
         by_src[it["source_id"]].append(it)
 
-    # Keep highest-scoring items per source/family AFTER full triage so merit beats blind recency
+    # Keep highest-scoring items per source/family AFTER full triage so merit + live fast convergence beat blind recency
     per_src_trimmed: list[dict] = []
     for _, s_items in by_src.items():
         s_items.sort(
             key=lambda x: (
                 float(x.get("information_gain", 1.4)) * 1.25
+                + (0.45 if x.get("fast_converged") else 0.0)
                 + (0.55 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0)
                 + (0.15 if x["access_state"] == AccessState.OPEN_FULL_TEXT.value else 0.0)
             ),
@@ -526,15 +580,20 @@ def load_factual_pool(
         src_cap = 8 if ped in ("WORKING_PAPER", "ACADEMIC_JOURNAL", "THINK_TANK") else 4
         per_src_trimmed.extend(s_items[:src_cap])
 
-    per_src_trimmed.sort(
-        key=lambda x: (
+    def _pool_rank(x: dict) -> float:
+        fc_cnt = int(x.get("fast_source_count") or 0)
+        fast_conv_b = 0.35 if x.get("fast_converged") else 0.0
+        fast_cnt_b = 0.15 * min(2.0, math.log2(max(1, fc_cnt))) if fc_cnt >= 2 else 0.0
+        return (
             float(x.get("information_gain", 1.4))
+            + fast_conv_b
+            + fast_cnt_b
             + (0.45 if x["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0)
             + (0.15 if x["access_state"] == AccessState.OPEN_FULL_TEXT.value else 0.0)
             + min(x["char_len"], 8000) / 32000.0
-        ),
-        reverse=True,
-    )
+        )
+
+    per_src_trimmed.sort(key=_pool_rank, reverse=True)
 
     recent_pool: list[dict] = []
     family_counts: dict[str, int] = defaultdict(int)
@@ -544,9 +603,9 @@ def load_factual_pool(
             break
         fam = _source_family_key(it["source_id"])
         if it.get("format_kind") == "news_wire":
-            fam_cap = 3
-        elif fam in ("repec-nep", "arxiv", "rbi", "fed", "economist"):
-            fam_cap = 36
+            fam_cap = 6 if it.get("fast_converged") else 3
+        elif fam in ("repec-nep", "arxiv", "rbi", "fed", "economist", "oa-nature", "nber", "imf", "bis", "ecb", "oecd"):
+            fam_cap = 24
         elif it["tier"] == 1:
             fam_cap = 10
         else:
@@ -617,7 +676,7 @@ def _upgrade_shortlisted_pdfs(
     config: FathomConfig,
     router: NIMRouter | None,
     *,
-    max_upgrades: int = 24,
+    max_upgrades: int = 40,
 ) -> int:
     """
     Lazily resolve full PDFs for top shortlisted `ABSTRACT_ONLY` Tier-1 candidates across diverse sources
@@ -648,7 +707,7 @@ def _upgrade_shortlisted_pdfs(
         if resolved_cnt >= max_upgrades or tried_cnt >= max_upgrades * 2:
             break
         fam = _source_family_key(it["source_id"])
-        if per_src_tried[fam] >= 4:
+        if per_src_tried[fam] >= 6:
             continue
         per_src_tried[fam] += 1
         tried_cnt += 1
@@ -665,14 +724,20 @@ def assemble_edition_candidates(
     max_packets: int = 6,
     now_ts: int | None = None,
     edition_slug: str | None = None,
+    fast_clusters: list[dict] | None = None,
 ) -> dict:
     prior_pkt_ids, prior_item_ids, prior_leaf_vecs = _load_prior_published_exclusions(
         conn, config, current_edition_slug=edition_slug
     )
     recent_pool, all_factual, radar_items = load_factual_pool(
-        conn, config, now_ts=now_ts, router=router, exclude_item_ids=prior_item_ids
+        conn,
+        config,
+        now_ts=now_ts,
+        router=router,
+        exclude_item_ids=prior_item_ids,
+        fast_clusters=fast_clusters,
     )
-    _upgrade_shortlisted_pdfs(conn, recent_pool, config, router, max_upgrades=24)
+    _upgrade_shortlisted_pdfs(conn, recent_pool, config, router, max_upgrades=40)
 
     embed_pairs = [(it["content_hash"], f"{it['title']}\n\n{it['clean_text'][:1800]}") for it in recent_pool]
     hash_vecs = router.embed_passages(embed_pairs) if recent_pool else {}
@@ -730,7 +795,19 @@ def assemble_edition_candidates(
                         shared_link_pairs.add((ids[idx_a], ids[idx_b]))
                         shared_link_pairs.add((ids[idx_b], ids[idx_a]))
 
-    # 1. Pairwise semantic + shared-citation + cross-tier resonance candidates (anchor must be FULL_DOCUMENT depth & deep-eligible!)
+    same_fast_cluster_pairs: set[tuple[str, str]] = set()
+    for fcl in fast_clusters or []:
+        f_members = fcl.get("members") or []
+        if fcl.get("badge") != "CONVERGED" or len(f_members) < 2:
+            continue
+        f_ids = [str(m.get("id") or "") for m in f_members if m.get("id")]
+        for idx_a in range(len(f_ids)):
+            for idx_b in range(idx_a + 1, len(f_ids)):
+                if f_ids[idx_a] != f_ids[idx_b]:
+                    same_fast_cluster_pairs.add((f_ids[idx_a], f_ids[idx_b]))
+                    same_fast_cluster_pairs.add((f_ids[idx_b], f_ids[idx_a]))
+
+    # 1. Pairwise semantic + shared-citation + cross-tier + fast-convergence resonance candidates
     anchor_candidates = []
     for i, a in enumerate(embedded_items):
         if a["access_state"] not in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value):
@@ -747,6 +824,7 @@ def assemble_edition_candidates(
         sims: list[tuple[float, dict, float, bool]] = []
         a_src_id = a["source_id"]
         a_fam = _source_family_key(a_src_id)
+        a_rare = rare_title_tokens(a["title"])
         for j, b in enumerate(embedded_items):
             if i == j or b["source_id"] == a_src_id:
                 continue
@@ -759,8 +837,12 @@ def assemble_edition_candidates(
             if _is_syndicated_duplicate_pair(a, b, raw_cos):
                 continue
             shares_link = (a["id"], b["id"]) in shared_link_pairs
+            same_fast = (a["id"], b["id"]) in same_fast_cluster_pairs
+            rare_shared = len(a_rare & rare_title_tokens(b["title"]))
             bonus = 0.0
             if shares_link:
+                bonus += 0.14
+            if same_fast:
                 bonus += 0.14
             if a["tier"] != b["tier"] and 1 in (a["tier"], b["tier"]):
                 bonus += 0.065
@@ -768,22 +850,43 @@ def assemble_edition_candidates(
                 bonus += 0.035
             if a["access_state"] == AccessState.OPEN_FULL_PDF.value:
                 bonus += 0.03
+            # Penalize loose essay-to-essay thematic pairings that share no link, fast cluster, or entity
+            if (
+                a["tier"] >= 2
+                and b["tier"] >= 2
+                and a.get("pedigree") in ("INDIE_ESSAY", "INDIE_BLOG")
+                and b.get("pedigree") in ("INDIE_ESSAY", "INDIE_BLOG")
+                and not shares_link
+                and not same_fast
+                and rare_shared == 0
+                and raw_cos < 0.64
+            ):
+                bonus -= 0.18
             res_val = _resonance_score(a, b, raw_cos)
             ig_pair = max(0.0, float(b.get("information_gain", 1.4)) - 1.3) * 0.08
-            sims.append((res_val + bonus + ig_pair, b, raw_cos, shares_link))
+            sims.append((res_val + bonus + ig_pair, b, raw_cos, shares_link or same_fast))
         sims.sort(key=lambda x: x[0], reverse=True)
         if sims and (sims[0][2] >= 0.38 or sims[0][3]):
             top_score, top_match, _, top_shared = sims[0]
             cross_b = 0.075 if (a["tier"] != top_match["tier"] and 1 in (a["tier"], top_match["tier"])) else 0.0
             conv_b = 0.08 if top_shared else 0.0
             radar_b = 0.055 if (a["id"] in radar_backed_ids or top_match["id"] in radar_backed_ids) else 0.0
+            a_fast_cnt = int(a.get("fast_source_count") or 0)
+            fast_wsig = max(float(a.get("fast_wire_sig") or 0.0), float(top_match.get("fast_wire_sig") or 0.0))
+            if a.get("fast_converged"):
+                fast_b = 0.11 * min(2.4, math.log2(max(2, a_fast_cnt)))
+            elif top_match.get("fast_converged"):
+                fast_b = 0.06
+            else:
+                fast_b = 0.0
+            fast_b += 0.05 * max(0.0, fast_wsig - 1.85)
             ig_b = min(0.18, max(0.0, float(a.get("information_gain", 1.4)) - 1.3) * 0.14)
-            anchor_candidates.append((top_score + cross_b + conv_b + radar_b + ig_b, a, sims[:8]))
+            anchor_candidates.append((top_score + cross_b + conv_b + radar_b + fast_b + ig_b, a, sims[:8]))
 
     anchor_candidates.sort(key=lambda x: x[0], reverse=True)
 
     packets: list[dict] = []
-    used_ids: set[str] = set()
+    packet_used_ids: set[str] = set()
     beat_counts: dict[str, int] = defaultdict(int)
     tier3_counts: dict[str, int] = defaultdict(int)
 
@@ -808,10 +911,10 @@ def assemble_edition_candidates(
     for _, anchor, top_sims in anchor_candidates:
         if len(packets) >= max_packets:
             break
-        if anchor["id"] in used_ids:
+        if anchor["id"] in packet_used_ids:
             continue
         bb = _topic_bucket(anchor["beat"], anchor["title"], anchor["clean_text"])
-        if beat_counts[bb] >= 3 and max_packets <= 10:
+        if beat_counts[bb] >= 6 and max_packets <= 10:
             continue
         if anchor["tier"] == 3 and tier3_counts[anchor["source_id"]] >= 1:
             continue
@@ -821,7 +924,7 @@ def assemble_edition_candidates(
         avail = [
             b
             for _, b, c_ab, sh_ab in top_sims
-            if b["id"] not in used_ids
+            if b["id"] not in packet_used_ids
             and not (b["tier"] == 3 and tier3_counts[b["source_id"]] >= 1)
             and (c_ab >= 0.36 or (sh_ab and c_ab >= 0.30))
             and not _is_syndicated_duplicate_pair(anchor, b, c_ab)
@@ -856,8 +959,16 @@ def assemble_edition_candidates(
             ):
                 continue
             shares_link = (anchor["id"], cand["id"]) in shared_link_pairs
-            # Require genuine cross-encoder + embedding agreement (or shared citation + semantic fit)
-            if (logit > -2.6 and c_val >= 0.36) or c_val >= 0.54 or (shares_link and c_val >= 0.30 and logit > -3.6):
+            same_fc = (anchor["id"], cand["id"]) in same_fast_cluster_pairs
+            rare_sh = len(rare_title_tokens(anchor["title"]) & rare_title_tokens(cand["title"]))
+            # Require genuine cross-encoder + embedding agreement (prevent un-reranked thematic essay mashups)
+            if (
+                (logit > -2.0 and c_val >= 0.38)
+                or (logit > -2.8 and c_val >= 0.50 and (rare_sh >= 1 or same_fc))
+                or (c_val >= 0.72 and (rare_sh >= 1 or same_fc))
+                or (shares_link and c_val >= 0.32 and logit > -3.5)
+                or (same_fc and c_val >= 0.38 and logit > -3.2)
+            ):
                 companions.append((logit, cand))
                 seen_pref.add(pref)
 
@@ -885,7 +996,7 @@ def assemble_edition_candidates(
 
         beat_counts[bb] += 1
         for m in members:
-            used_ids.add(m["id"])
+            packet_used_ids.add(m["id"])
             if m["tier"] == 3:
                 tier3_counts[m["source_id"]] += 1
 
@@ -897,6 +1008,8 @@ def assemble_edition_candidates(
                 "beat": anchor["beat"],
                 "india_linked": any(m["region"] == "india" for m in members),
                 "cross_tier": len({m["tier"] for m in members}) > 1 and any(m["tier"] == 1 for m in members),
+                "stream_converged": any(bool(m.get("fast_converged")) for m in members),
+                "stream_source_count": max((int(m.get("fast_source_count") or 0) for m in members), default=0),
                 "top_rerank_logit": round(companions[0][0], 3),
                 "centroid": centroid,
                 "sources": formatted_sources,
@@ -918,7 +1031,6 @@ def assemble_edition_candidates(
         it
         for it in embedded_items
         if _is_research_eligible(it)
-        and it["id"] not in used_ids
         and it["id"] not in prior_item_ids
         and it["access_state"] in (AccessState.OPEN_FULL_PDF.value, AccessState.OPEN_FULL_TEXT.value)
         and (it["access_state"] == AccessState.OPEN_FULL_PDF.value or it["char_len"] >= 1100)
@@ -935,14 +1047,26 @@ def assemble_edition_candidates(
         if is_prep and (p["access_state"] != AccessState.OPEN_FULL_PDF.value or float(p.get("information_gain", 1.5)) < 1.85):
             continue
         max_bs = max((_u_cos(up, ub) for ub in tier23_unit), default=0.0)
-        pdf_bonus = 1.15 if p["access_state"] == AccessState.OPEN_FULL_PDF.value else 0.0
-        # Modest preference for peer-reviewed journals / briefs over unreviewed preprints
-        review_bonus = 0.28 if p.get("format_kind") in ("peer_reviewed_journal", "think_tank_brief", "gov_policy_brief") else 0.0
+        pdf_bonus = 0.65 if p["access_state"] == AccessState.OPEN_FULL_PDF.value else (0.30 if p["char_len"] >= 2500 else 0.0)
+        # Prefer peer-reviewed journals, think-tank briefs, central-bank research & gov reports legible to a generalist
+        review_bonus = (
+            0.35
+            if p.get("format_kind")
+            in (
+                "peer_reviewed_journal",
+                "think_tank_brief",
+                "gov_policy_brief",
+                "central_bank_research",
+                "working_paper",
+                "empirical_report",
+            )
+            else 0.0
+        )
         s_score = (
-            min(p["numeric_density"], 12.0) * 0.22
-            + float(p.get("information_gain", 1.5)) * 0.45
-            + (1.0 - max_bs) * 2.0
-            + min(p["char_len"], 5000) / 2200.0
+            float(p.get("information_gain", 1.5)) * 1.45
+            + min(p["numeric_density"], 8.0) * 0.10
+            + (1.0 - max_bs) * 1.85
+            + min(p["char_len"], 6000) / 3000.0
             + pdf_bonus
             + review_bonus
         )
@@ -964,11 +1088,12 @@ def assemble_edition_candidates(
             solo_pkt_id = f"pkt-{solo_hash}"
             if (
                 solo_pkt_id not in prior_pkt_ids
+                and solo_p["id"] not in packet_used_ids
                 and (solo_p["access_state"] == AccessState.OPEN_FULL_PDF.value or top_s_score >= 3.6)
             ):
                 solo_src = [_format_packet_member(conn, 1, solo_p)]
                 if validate_packet_eligibility(solo_src)[0]:
-                    used_ids.add(solo_p["id"])
+                    packet_used_ids.add(solo_p["id"])
                     packets.append(
                         {
                             "packet_id": solo_pkt_id,
@@ -977,6 +1102,8 @@ def assemble_edition_candidates(
                             "beat": solo_p["beat"],
                             "india_linked": solo_p["region"] == "india",
                             "cross_tier": False,
+                            "stream_converged": bool(solo_p.get("fast_converged")),
+                            "stream_source_count": int(solo_p.get("fast_source_count") or 0),
                             "top_rerank_logit": 0.0,
                             "centroid": vecs[solo_p["id"]],
                             "sources": solo_src,
@@ -987,51 +1114,25 @@ def assemble_edition_candidates(
     paper_to_pulse = []
     per_src_p: dict[str, int] = defaultdict(int)
     per_fam_p: dict[str, int] = defaultdict(int)
-    bio_sources = {
-        "biorxiv-neuro",
-        "medrxiv-epi",
-        "oa-elife",
-        "plos-bio",
-        "plos-med",
-        "plos-compbio",
-        "oa-pnas",
-        "sci-advances",
-        "nature-comms",
-        "oa-bmj",
-        "oa-bmj-global-health",
-        "oa-plos-global-pub-health",
-        "oa-lancet",
-        "oa-lancet-public-health",
-        "oa-nature-medicine",
-        "oa-nature-neuroscience",
-        "oa-annual-rev-public-health",
-    }
-    bio_count = 0
     preprint_count = 0
     for s_score, max_bs, p in silence_ranked:
-        if len(paper_to_pulse) >= 40:
+        if len(paper_to_pulse) >= 48:
             break
         if s_score < 2.6:
             continue
         sid = p["source_id"]
         fam = _source_family_key(sid)
-        if p["id"] in used_ids or p["id"] in prior_item_ids:
+        if p["id"] in prior_item_ids:
             continue
         is_prep = _is_preprint_item(p)
         if is_prep and preprint_count >= 2:
             continue
-        is_bio = sid in bio_sources
-        if is_bio and (bio_count >= 4 or per_src_p[sid] >= 1):
-            continue
-        if per_src_p[sid] >= 2 or per_fam_p[fam] >= 5:
+        if per_src_p[sid] >= 2 or per_fam_p[fam] >= 3:
             continue
         per_src_p[sid] += 1
         per_fam_p[fam] += 1
-        if is_bio:
-            bio_count += 1
         if is_prep:
             preprint_count += 1
-        used_ids.add(p["id"])
         paper_to_pulse.append(
             {
                 **_format_packet_member(conn, 1, p),
@@ -1049,7 +1150,6 @@ def assemble_edition_candidates(
         if "slow_read" in (it.get("eligible_speeds") or ["slow_read"])
         and it.get("pedigree") != "NEWS_WIRE"
         and not _is_preprint_item(it)
-        and it["id"] not in used_ids
         and it["id"] not in prior_item_ids
         and it["access_state"] == AccessState.OPEN_FULL_TEXT.value
         and it["char_len"] >= 3200
@@ -1095,18 +1195,14 @@ def assemble_edition_candidates(
         reverse=True,
     )
     indie_long_reads = []
-    seen_i_src: set[str] = set()
-    domain_i_counts: dict[str, int] = defaultdict(int)
+    src_i_counts: dict[str, int] = defaultdict(int)
     for it in indie_pool:
-        if len(indie_long_reads) >= 32:
+        if len(indie_long_reads) >= 44:
             break
-        if it["source_id"] in seen_i_src:
+        src_cap_i = 2 if float(it.get("information_gain", 0.0)) >= 2.15 else 1
+        if src_i_counts[it["source_id"]] >= src_cap_i:
             continue
-        dom = indie_scores[it["id"]].primary_class
-        if domain_i_counts[dom] >= 6:
-            continue
-        seen_i_src.add(it["source_id"])
-        domain_i_counts[dom] += 1
+        src_i_counts[it["source_id"]] += 1
         indie_long_reads.append(_format_packet_member(conn, 1, it))
 
     return {

@@ -134,6 +134,8 @@ export interface Collection {
   latest: Edition;
   /** When the pipeline last wrote the latest edition's log (ISO). */
   logUpdated: string;
+  /** Link-grounded Editor's Note at the top of What's new (two concise paragraphs). */
+  editorNote: NonNullable<StreamFile["editor_note"]>;
   stories: Story[];
   questions: Question[];
   topics: Topic[];
@@ -148,6 +150,9 @@ export function findGarbledText(stream: StreamFile, editions: EditionFile[]): st
   const check = (where: string, text: string) => {
     if (GARBLED.test(text)) found.push(`garbled characters in ${where}: "${text.slice(0, 80)}"`);
   };
+  for (const para of stream.editor_note ?? []) {
+    for (const seg of para) check("editor note", seg.text);
+  }
   for (const e of stream.entries) {
     check(`log ${e.accession_id} line`, e.delta_line);
     check(`log ${e.accession_id} source title`, e.lead_link.title);
@@ -370,6 +375,16 @@ export function buildCollection(input: CollectionInput): Collection {
   if (latest === undefined) throw new CollectionError("No editions");
 
   const stories = editions.flatMap((e) => e.stories);
+  const knownStoryIds = new Set(stories.map((s) => s.id));
+  const editorNote: NonNullable<StreamFile["editor_note"]> = (input.stream.editor_note ?? []).map((para) =>
+    para.map((seg) => {
+      if (seg.url?.startsWith("/stories/")) {
+        const sid = seg.url.slice("/stories/".length).replace(/\/$/, "");
+        if (!knownStoryIds.has(sid)) return { text: seg.text };
+      }
+      return seg;
+    }),
+  );
   const firstCopy = new Map<string, Story>();
   const repeats: string[] = [];
   for (const story of stories.slice().sort((a, b) => a.edition.number - b.edition.number)) {
@@ -465,6 +480,7 @@ export function buildCollection(input: CollectionInput): Collection {
     editions,
     latest,
     logUpdated: input.stream.updated_at,
+    editorNote,
     stories,
     questions,
     topics,

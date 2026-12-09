@@ -146,7 +146,7 @@ def adjudicate_thread_crossing(
                 {"role": "user", "content": context_blob},
             ],
             temperature=0.1,
-            max_tokens=350,
+            max_tokens=1200,
             json_mode=True,
         )
         prop = parse_json_object(prop_raw) or {}
@@ -171,7 +171,7 @@ def adjudicate_thread_crossing(
                 {"role": "user", "content": skeptic_user},
             ],
             temperature=0.0,
-            max_tokens=300,
+            max_tokens=1200,
             json_mode=True,
             exclude_family=prop_spec.family,
         )
@@ -357,6 +357,14 @@ def discover_and_adjudicate_crossings(
                   AND s.pedigree != 'MICROBLOG_RADAR'
                   AND i.access_state IN ('OPEN_FULL_PDF', 'OPEN_FULL_TEXT')
                   AND e.vector_blob IS NOT NULL
+                  AND (
+                    EXISTS (SELECT 1 FROM stream_entries se WHERE se.lead_item_id = i.id)
+                    OR EXISTS (SELECT 1 FROM accession_ledger al WHERE al.object_key = i.id AND al.object_kind IN ('UNHEARD', 'OPENING_LINE'))
+                    OR EXISTS (
+                        SELECT 1 FROM decision_scores ds
+                        WHERE ds.item_id = i.id AND ds.information_gain >= 2.05 AND ds.is_promo_or_roundup_prob < 0.35
+                    )
+                  )
                 ORDER BY i.published_ts DESC
                 LIMIT 650
                 """,
@@ -368,9 +376,9 @@ def discover_and_adjudicate_crossings(
                 iv = list(unpack_vector_f32(bytes(ir["vector_blob"])))
                 sims = sorted([(cosine_similarity(iv, tv), slug, g) for slug, g, tv in thread_vecs], reverse=True)
                 top1 = sims[0]
-                if top1[0] < 0.30:
+                if top1[0] < 0.35:
                     continue
-                top_cross = next((x for x in sims[1:] if x[2] != top1[2] and x[0] >= 0.265), None)
+                top_cross = next((x for x in sims[1:] if x[2] != top1[2] and x[0] >= 0.31), None)
                 if not top_cross:
                     continue
                 pair = canonical_thread_pair(top1[1], top_cross[1])

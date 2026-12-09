@@ -48,7 +48,8 @@ Inspect the numbered sources carefully:
    - `PRIMARY_EMPIRICAL`: Central bank release, working paper, official dataset, court/regulatory filing, or benchmark measurement.
    - `ANALYST_SYNTHESIS`: Substantive policy, market, or technical analysis grounded in real facts.
    - `SPECULATIVE_OR_RUMOR`: Fictional future scenario, uncorroborated personal gossip, or satire riff. (Must NOT be kept as factual news!)
-2. COHERENCE CHECK (`keep_indices`): Keep ONLY sources that genuinely illuminate the SAME mechanism, policy problem, or market tension, AND exclude any `SPECULATIVE_OR_RUMOR` source.
+2. COHERENCE CHECK (`keep_indices`): Keep ONLY sources that genuinely illuminate the SAME concrete event, policy problem, dataset, or causal mechanism, AND exclude any `SPECULATIVE_OR_RUMOR` source.
+   - If the paired sources cover two separate historical episodes, distinct diseases/technologies, or unrelated essays that merely sit in the same broad field without a shared mechanism, do NOT stitch them into a compound story: return `[1]` ONLY if `[1]` is a self-standing `PRIMARY_EMPIRICAL` full report, or return `[]` to drop the incoherent mashup.
 3. CONTEXTUAL CONTRAST FRAME (`contrast_pair_labels`): When kept sources (`>= 2`) present genuine empirical tension, mechanism vs. constraint, projection vs. baseline, or policy promise vs. implementation friction, pick ONE two-sided pair from this exact menu:
    `["Headline", "Context"]`, `["Today", "History"]`, `["Surface", "Depth"]`, `["Gain", "Cost"]`, `["Promise", "Practice"]`, `["Claim", "Catch"]`.
    Only when a story is genuinely one-sided with no factual counter-angle in the sources, return `["Headline", null]`, or `null` if no contrast box adds value.
@@ -152,7 +153,7 @@ def _build_writer_system(config: FathomConfig, has_ctx: bool, suggested_pair: li
         "Aim for the exact register of our favorite writers (Matt Levine, Byrne Hobart, Derek Thompson, Works in Progress):\n"
         "- Expressive, clean, simple 50-cent words doing serious analytical work. Conversational, classy, lightly sardonic when the facts themselves are ironic, never stuffy or bureaucratic.\n"
         "- Never pad or invent connections. If only one side of a contrast is supported, set the second label to `null` and write one honest `open_note` explaining what remains unknown.\n"
-        "- Only emit a `figures` entry when 2+ distinct comparable numbers or a clear range appear LITERALLY inside your verbatim `receipts` quotes (`source_idx`); never reuse one number across two bars. No honest figure -> return `\"figures\": []`.\n"
+        "- Only emit a `figures` entry when 2+ distinct comparable numbers or a clear empirical range appear LITERALLY in your cited `source_idx` text (for `ABSTRACT_ONLY` or `PAYWALLED_PREVIEW` sources, ONLY numbers present inside the visible abstract/preview); never reuse one number across two bars. No honest figure -> return `\"figures\": []`.\n"
         f"{ctx_rule}"
         "- Respect every source's `EVIDENCE_DEPTH` banner (`OPEN_FULL_PDF`, `OPEN_FULL_TEXT`, `ABSTRACT_ONLY`, `PAYWALLED_PREVIEW`) and cite EVERY kept source `[1]..[N]` inline in `claim` or `mechanism`.\n\n"
         f"REFERENCE VOICE EXEMPLARS:\n{exemplars_str}\n\n"
@@ -549,7 +550,7 @@ def compose_sounding(
                     {"role": "user", "content": raw_envelopes},
                 ],
                 temperature=0.1,
-                max_tokens=550,
+                max_tokens=1600,
                 json_mode=True,
             )
             ana = parse_json_object(ana_raw) or {}
@@ -565,6 +566,7 @@ def compose_sounding(
                 if "SPECULATIVE" in m_up or "RUMOR" in m_up or "FICTION" in m_up:
                     quarantined.add(k_int)
 
+            has_keep_list = isinstance(ana.get("keep_indices"), list)
             cand_keep = [int(i) for i in (ana.get("keep_indices") or []) if isinstance(i, int)]
             valid_idx = {int(s["idx"]) for s in orig_sources} - quarantined
             filtered_keep = [i for i in cand_keep if i in valid_idx]
@@ -574,6 +576,9 @@ def compose_sounding(
                     # Never resurrect incoherent sources when the coherent subset cannot stand alone!
                     return None
                 keep_indices = filtered_keep
+            elif has_keep_list:
+                # Analyst deliberately rejected the incoherent mashup (`keep_indices: []`) or kept only quarantined items
+                return None
             elif quarantined:
                 surviving = [i for i in keep_indices if i not in quarantined]
                 subset = [s for s in orig_sources if int(s["idx"]) in surviving]
@@ -649,7 +654,7 @@ def compose_sounding(
             {"role": "user", "content": writer_user},
         ],
         temperature=0.28,
-        max_tokens=1800,
+        max_tokens=4096,
         json_mode=True,
     )
     raw_draft_obj = parse_json_object(draft_raw) or {}
@@ -674,18 +679,42 @@ def compose_sounding(
 
     ep_report = _run_epistemic_audit(norm_draft)
 
+    def _join_quotes_by_idx(receipts_list: list[dict]) -> dict[int, str]:
+        grouped: dict[int, list[str]] = {}
+        for r in receipts_list or []:
+            if isinstance(r, dict) and str(r.get("idx", "")).isdigit() and r.get("quote"):
+                grouped.setdefault(int(r["idx"]), []).append(str(r["quote"]))
+        return {k: " ".join(v) for k, v in grouped.items()}
+
     def _sanitize_draft_for_critic(raw_obj: dict, ep_rep) -> dict:
         """Strip unverified figures before Critic review so honest figure pruning never stalls READY."""
         cleaned = dict(raw_obj)
         raw_figs = cleaned.get("figures")
         if isinstance(raw_figs, list) and raw_figs:
-            v_quotes = {int(r["idx"]): str(r["quote"]) for r in ep_rep.repaired_receipts}
+            v_quotes = _join_quotes_by_idx(ep_rep.repaired_receipts)
+            for s in kept_sources:
+                si = int(s["idx"])
+                if si not in v_quotes and full_haystacks.get(si):
+                    fb = _best_fallback_quote(
+                        full_haystacks[si],
+                        max_chars=150 if s.get("has_paywall") else 220,
+                        tier=int(s.get("tier", 3)),
+                    )
+                    if fb:
+                        v_quotes[si] = fb
             s_by_i = {int(s["idx"]): s for s in kept_sources}
-            kept_figs = [f for f in raw_figs if isinstance(f, dict) and verify_and_render_figure(f, v_quotes, s_by_i) is not None]
+            kept_figs = [
+                f
+                for f in raw_figs
+                if isinstance(f, dict)
+                and verify_and_render_figure(f, v_quotes, s_by_i, full_texts_by_idx=full_haystacks) is not None
+            ]
             cleaned["figures"] = kept_figs
         return cleaned
 
     critic_draft_obj = _sanitize_draft_for_critic(raw_draft_obj, ep_report)
+    pass1_verified_figs = list(critic_draft_obj.get("figures") or [])
+    norm_draft["raw_figures"] = pass1_verified_figs
     critic_user = (
         f"SOURCES:\n{kept_envelopes}{ctx_block}\n\n"
         f"DRAFT JSON:\n{json.dumps(critic_draft_obj, indent=2)}"
@@ -697,7 +726,7 @@ def compose_sounding(
             {"role": "user", "content": critic_user},
         ],
         temperature=0.1,
-        max_tokens=700,
+        max_tokens=2048,
         json_mode=True,
         exclude_family=writer_spec.family,
     )
@@ -708,20 +737,26 @@ def compose_sounding(
         norm_draft["contrast_pair"] = normalize_contrast_pair(norm_draft.get("contrast_pair"), force_downgrade=True)
 
     for _pass in range(3):
+        # Let deterministic `_best_fallback_quote` repair quote-length / formatting slips cleanly
+        # instead of firing an extra 550B rewrite pass purely for `unverified_quote`.
         hard_viol = [
             v
             for v in ep_report.violations
-            if "abstract_overreach" in v or "dangling_citation" in v or "unverified_quote" in v
+            if "abstract_overreach" in v or "dangling_citation" in v
         ]
         if critic.get("verdict") != "REVISE" and not hard_viol:
             break
         fix_instructions = " ".join(p for p in [critic.get("surgical_fix", ""), "; ".join(hard_viol)] if p)
         if not fix_instructions:
             break
+        figs_disputed = any(
+            kw in fix_instructions.lower()
+            for kw in ("figure", "bar_compare", "chart", "plot", "graph", "svg", "visual", "bars")
+        )
         fig_instruction = (
             "\n- Remove any invalid or disputed `figures` entries (`\"figures\": []`)."
-            if ("figure" in fix_instructions.lower() or "bar_compare" in fix_instructions.lower())
-            else ""
+            if figs_disputed
+            else "\n- Preserve any verified `figures` entries unless correcting a number inside them."
         )
         polish_user = (
             f"{writer_user}\n\nPREVIOUS DRAFT:\n{json.dumps(critic_draft_obj, indent=2)}\n\n"
@@ -735,7 +770,7 @@ def compose_sounding(
                 {"role": "user", "content": polish_user},
             ],
             temperature=0.15,
-            max_tokens=1800,
+            max_tokens=4096,
             json_mode=True,
         )
         pol_obj = parse_json_object(pol_raw)
@@ -748,6 +783,13 @@ def compose_sounding(
             break
         writer_spec = pol_spec  # Track actual writer family in case of failover!
         raw_draft_obj = pol_obj or raw_draft_obj
+        if (
+            not figs_disputed
+            and pass1_verified_figs
+            and not (isinstance(raw_draft_obj.get("figures"), list) and raw_draft_obj.get("figures"))
+        ):
+            raw_draft_obj["figures"] = pass1_verified_figs
+            pol_norm["raw_figures"] = pass1_verified_figs
         norm_draft = pol_norm
         revised = True
         ep_report = _run_epistemic_audit(norm_draft)
@@ -760,7 +802,7 @@ def compose_sounding(
                 {"role": "user", "content": f"SOURCES:\n{kept_envelopes}{ctx_block}\n\nREVISED DRAFT:\n{json.dumps(critic_draft_obj, indent=2)}"},
             ],
             temperature=0.1,
-            max_tokens=600,
+            max_tokens=2048,
             json_mode=True,
             exclude_family=writer_spec.family,
         )
@@ -901,10 +943,15 @@ def compose_sounding(
         r.setdefault("url", so.get("url", ""))
         r.setdefault("pedigree", so.get("pedigree", ""))
 
-    verified_quote_strings = {int(r["idx"]): str(r["quote"]) for r in final_receipts if r.get("verified")}
+    verified_quote_strings = _join_quotes_by_idx([r for r in final_receipts if r.get("verified")])
     verified_figures: dict[str, dict | None] = {"left": None, "right": None}
     for f_spec in norm_draft["raw_figures"][:3]:
-        rendered = verify_and_render_figure(f_spec, verified_quote_strings, sources_by_idx)
+        rendered = verify_and_render_figure(
+            f_spec,
+            verified_quote_strings,
+            sources_by_idx,
+            full_texts_by_idx=full_haystacks,
+        )
         if rendered is None and isinstance(f_spec, dict) and str(f_spec.get("source_idx", "")).isdigit():
             f_idx = int(f_spec["source_idx"])
             s_obj = sources_by_idx.get(f_idx)
@@ -919,7 +966,12 @@ def compose_sounding(
                 )
                 if cand_q and normalize_for_grounding(cand_q) in normalize_for_grounding(full_haystacks[f_idx]):
                     trial_quotes = {**verified_quote_strings, f_idx: cand_q}
-                    trial_fig = verify_and_render_figure(f_spec, trial_quotes, sources_by_idx)
+                    trial_fig = verify_and_render_figure(
+                        f_spec,
+                        trial_quotes,
+                        sources_by_idx,
+                        full_texts_by_idx=full_haystacks,
+                    )
                     if trial_fig is not None:
                         for r_obj in final_receipts:
                             if int(r_obj["idx"]) == f_idx:
@@ -1000,7 +1052,7 @@ def compose_unheard(conn: sqlite3.Connection, config: FathomConfig, router: NIMR
                 "extractor",
                 [{"role": "system", "content": UNHEARD_GLOSS_SYSTEM}, {"role": "user", "content": env}],
                 temperature=0.15,
-                max_tokens=600,
+                max_tokens=1600,
                 json_mode=True,
             )
             obj = parse_json_object(raw) or {}

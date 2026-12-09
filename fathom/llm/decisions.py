@@ -95,12 +95,22 @@ ITEM_CURATION_QUESTIONS: dict = {
     },
     "information_gain": {
         "type": "score",
-        "instructions": "Rate the empirical information density and analytical novelty of this piece.",
+        "instructions": "Rate the empirical information density and analytical novelty of this piece for Slow/Deep sections.",
         "criteria": [
             "Pure PR, housekeeping, fluff, or stale rehash",
             "Competent summary or commentary with minor new framing",
             "Strong empirical numbers, primary policy signal, or sharp non-obvious causal mechanism",
             "Landmark primary dataset, formal proof, or paradigm-challenging empirical finding",
+        ],
+    },
+    "wire_significance": {
+        "type": "score",
+        "instructions": "Rate the fast-stream event significance of this piece for What's New (AI releases/evals/chips, markets/M&A/macro, geopolitics/policy/courts, science/history/philosophy).",
+        "criteria": [
+            "Trivial PR, link dump, routine auction notice, or filler",
+            "Minor beat update or narrow commentary of limited broader consequence",
+            "Consequential event, policy shift, market/deal move, primary release, or strong regional/specialist scoop",
+            "Major inflection point, landmark institutional report, systemic market/policy shock, or frontier release",
         ],
     },
 }
@@ -121,6 +131,38 @@ class ItemDecisionScore:
     secondary_classes: list[str]
     themes: list[str]
     is_english: bool = True
+    wire_significance: float = 0.0
+
+
+WIRE_EVENT_SIGNALS_RE = re.compile(
+    r"\b(?:announces?|launches?|unveils?|releases?|acquires?|acquisition|merger|raises?|valuation|"
+    r"indicts?|charges?|sanctions?|tariffs?|export\s+controls?|approves?|passes?|enacts?|strikes?\s+down|"
+    r"rules?\s+that|supreme\s+court|icj|antitrust|gatekeepers?|cuts?\s+rates?|hikes?\s+rates?|fomc|rbi|"
+    r"central\s+bank|treasury|gdp|inflation|ipo|earnings|billion|million|gpt|claude|gemini|openai|"
+    r"anthropic|deepmind|nvidia|tsmc|oecd|bis|imf|iea|report\s+finds|first\s+images)\b",
+    re.I,
+)
+
+
+def _heuristic_wire_significance(item: dict, base_info_gain: float, promo_prob: float) -> float:
+    """Compute fast-stream consequence score without penalizing wire/market items for shorter length or paywalls."""
+    if promo_prob >= 0.50:
+        return round(max(0.10, base_info_gain - 0.15), 3)
+    title = str(item.get("title") or "")
+    text = str(item.get("clean_text") or "")
+    ped = str(item.get("pedigree") or "").upper()
+    fmt = str(item.get("format_kind") or "").lower()
+    num_dens = float(item.get("numeric_density") or 0.0)
+    sample = f"{title}\n{text[:1500]}"
+    wire_hits = len(WIRE_EVENT_SIGNALS_RE.findall(sample))
+    sig = max(1.05, base_info_gain)
+    if ped in ("NEWS_WIRE", "ANALYST_DESK", "CENTRAL_BANK", "PUBLIC_INSTITUTION", "THINK_TANK"):
+        sig = max(sig, 1.25)
+    if fmt in ("beat_news", "news_wire", "central_bank_research", "think_tank_brief", "gov_policy_brief"):
+        sig += 0.12
+    sig += min(0.65, wire_hits * 0.14)
+    sig += min(0.32, num_dens * 0.04)
+    return round(max(0.10, min(2.95, sig)), 3)
 
 
 def _heuristic_score_item(item: dict) -> ItemDecisionScore:
@@ -189,6 +231,7 @@ def _heuristic_score_item(item: dict) -> ItemDecisionScore:
     if promo_prob >= 0.50:
         info_gain -= 1.05
     info_gain = round(max(0.10, min(2.95, info_gain)), 3)
+    wire_sig = _heuristic_wire_significance(item, info_gain, promo_prob)
 
     return ItemDecisionScore(
         item_id=str(item["id"]),
@@ -203,10 +246,19 @@ def _heuristic_score_item(item: dict) -> ItemDecisionScore:
         region_lens=d["region_lens"],
         secondary_classes=d["secondary_domains"],
         themes=d["themes"],
+        wire_significance=wire_sig,
     )
 
 
 MINIMAX_BATCH_JUDGE_SYSTEM = build_batch_judge_system_prompt()
+
+LLM_JUDGE_BACKENDS: tuple[str, ...] = (
+    "gemini-decision-1",
+    "minimax-m3.1-flash",
+    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+)
 
 
 class DecisionJudge:
@@ -224,7 +276,7 @@ class DecisionJudge:
         row = self.conn.execute(
             """
             SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
-                   half_life, information_gain, primary_class, domain_confidence, region_lens,
+                   half_life, information_gain, wire_significance, primary_class, domain_confidence, region_lens,
                    secondary_classes_json, raw_answers_json
             FROM decision_scores
             WHERE item_id = ? AND content_hash = ?
@@ -234,11 +286,11 @@ class DecisionJudge:
         if not row or str(row["primary_class"]) not in CATALOGUE_CLASSES:
             return None
         backend = str(row["judge_backend"])
-        is_llm_judged = backend in ("gemini-decision-1", "minimax-m3.1-flash")
+        is_llm_judged = backend in LLM_JUDGE_BACKENDS
         live_any = self.live_gemini_enabled or self.live_minimax_enabled
         if not is_llm_judged and live_any:
             return None
-        if backend not in ("gemini-decision-1", "minimax-m3.1-flash", "calibrated-fallback-v3"):
+        if backend not in (*LLM_JUDGE_BACKENDS, "calibrated-fallback-v3"):
             return None
         d_det = classify_domain_and_lenses(
             region=str(item.get("region") or ""),
@@ -258,6 +310,9 @@ class DecisionJudge:
         p_promo = float(row["is_promo_or_roundup_prob"])
         if PROMO_OR_ROUNDUP_RE.search(str(item.get("title") or "")):
             p_promo = max(p_promo, 0.85)
+        ig_val = float(row["information_gain"])
+        raw_ws = float(row["wire_significance"] or 0.0) if "wire_significance" in row.keys() else 0.0
+        ws_val = raw_ws if raw_ws > 0.0 else max(ig_val, _heuristic_wire_significance(item, ig_val, p_promo))
         return ItemDecisionScore(
             item_id=item_id,
             judge_backend=backend,
@@ -265,18 +320,19 @@ class DecisionJudge:
             is_promo_or_roundup_prob=p_promo,
             india_transmission_prob=float(row["india_transmission_prob"]),
             half_life=str(row["half_life"]),
-            information_gain=float(row["information_gain"]),
+            information_gain=ig_val,
             primary_class=str(row["primary_class"]),
             domain_confidence=float(row["domain_confidence"]),
             region_lens=reg_lens,
             secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
             themes=d_det["themes"],
             is_english=is_eng,
+            wire_significance=round(ws_val, 3),
         )
 
-    def _fetch_minimax_batch_scores_map(self, batch: list[dict], *, use_cache: bool = True) -> dict:
+    def _fetch_batch_scores_with_backend(self, batch: list[dict], *, use_cache: bool = True) -> tuple[dict, str]:
         if not batch or self.router is None:
-            return {}
+            return {}, ""
         payload = [
             {
                 "id": str(it["id"]),
@@ -287,23 +343,34 @@ class DecisionJudge:
             for it in batch
         ]
         try:
-            raw, _ = self.router.chat_role(
-                "cross_family_critic",
+            raw, spec = self.router.chat_role(
+                "batch_triage",
                 [
                     {"role": "system", "content": MINIMAX_BATCH_JUDGE_SYSTEM},
                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
                 ],
                 json_mode=True,
-                max_tokens=2600,
+                max_tokens=4096,
                 use_cache=use_cache,
             )
             parsed = parse_json_object(raw) or {}
             scores_map = parsed.get("scores") if isinstance(parsed.get("scores"), dict) else {}
-            return scores_map
+            return scores_map, spec.model_id
         except Exception:
-            return {}
+            return {}, ""
 
-    def _parse_and_persist_minimax_batch(self, batch: list[dict], scores_map: dict) -> dict[str, ItemDecisionScore]:
+    def _fetch_minimax_batch_scores_map(self, batch: list[dict], *, use_cache: bool = True) -> dict:
+        scores_map, _ = self._fetch_batch_scores_with_backend(batch, use_cache=use_cache)
+        return scores_map
+
+    def _parse_and_persist_minimax_batch(
+        self,
+        batch: list[dict],
+        scores_map: dict,
+        *,
+        judge_backend: str = "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    ) -> dict[str, ItemDecisionScore]:
+        eff_backend = judge_backend or "nvidia/nemotron-3.5-super-vl-120b-a12b"
         results: dict[str, ItemDecisionScore] = {}
         for it in batch:
             iid = str(it["id"])
@@ -319,6 +386,12 @@ class DecisionJudge:
             heur = _heuristic_score_item(it)
             try:
                 ig = round(max(0.1, min(3.0, float(entry.get("information_gain", heur.information_gain)))), 3)
+                raw_ws = entry.get("wire_significance")
+                ws = (
+                    round(max(0.1, min(3.0, float(raw_ws))), 3)
+                    if raw_ws is not None
+                    else round(max(ig, heur.wire_significance), 3)
+                )
                 raw_dom = str(entry.get("primary_class") or d_det["domain_code"]).upper()
                 dom_conf = round(max(0.0, min(1.0, float(entry.get("domain_confidence", 0.65)))), 3)
                 p_cls = "VA" if (raw_dom not in CATALOGUE_CLASSES or dom_conf < VARIA_CONFIDENCE_FLOOR) else raw_dom
@@ -336,7 +409,7 @@ class DecisionJudge:
             chash = str(it.get("content_hash") or iid)
             scored = ItemDecisionScore(
                 item_id=iid,
-                judge_backend="minimax-m3.1-flash",
+                judge_backend=eff_backend,
                 is_primary_prob=heur.is_primary_prob if p_promo < 0.5 else round(max(0.08, heur.is_primary_prob - 0.4), 3),
                 is_promo_or_roundup_prob=p_promo,
                 india_transmission_prob=p_ind,
@@ -348,14 +421,15 @@ class DecisionJudge:
                 secondary_classes=[c for c in d_det["secondary_domains"] if c != p_cls][:2],
                 themes=d_det["themes"],
                 is_english=is_eng,
+                wire_significance=ws,
             )
             self._persist_score(chash, scored, entry)
             results[iid] = scored
         return results
 
     def _score_batch_minimax(self, batch: list[dict]) -> dict[str, ItemDecisionScore]:
-        scores_map = self._fetch_minimax_batch_scores_map(batch, use_cache=True)
-        return self._parse_and_persist_minimax_batch(batch, scores_map)
+        scores_map, backend_id = self._fetch_batch_scores_with_backend(batch, use_cache=True)
+        return self._parse_and_persist_minimax_batch(batch, scores_map, judge_backend=backend_id)
 
     def score_item(self, item: dict, *, allow_live_api: bool = True) -> ItemDecisionScore:
         item_id = str(item["id"])
@@ -373,25 +447,30 @@ class DecisionJudge:
             row = self.conn.execute(
                 """
                 SELECT judge_backend, is_primary_prob, is_promo_or_roundup_prob, india_transmission_prob,
-                       half_life, information_gain, primary_class, domain_confidence, region_lens, secondary_classes_json
+                       half_life, information_gain, wire_significance, primary_class, domain_confidence, region_lens, secondary_classes_json
                 FROM decision_scores WHERE item_id = ? AND content_hash = ?
                 """,
                 (item_id, chash),
             ).fetchone()
             if row and str(row["primary_class"]) in CATALOGUE_CLASSES and str(row["judge_backend"]) == "calibrated-fallback-v3":
+                ig_val = float(row["information_gain"])
+                p_promo = float(row["is_promo_or_roundup_prob"])
+                raw_ws = float(row["wire_significance"] or 0.0) if "wire_significance" in row.keys() else 0.0
+                ws_val = raw_ws if raw_ws > 0.0 else max(ig_val, _heuristic_wire_significance(item, ig_val, p_promo))
                 return ItemDecisionScore(
                     item_id=item_id,
                     judge_backend=str(row["judge_backend"]),
                     is_primary_prob=float(row["is_primary_prob"]),
-                    is_promo_or_roundup_prob=float(row["is_promo_or_roundup_prob"]),
+                    is_promo_or_roundup_prob=p_promo,
                     india_transmission_prob=float(row["india_transmission_prob"]),
                     half_life=str(row["half_life"]),
-                    information_gain=float(row["information_gain"]),
+                    information_gain=ig_val,
                     primary_class=str(row["primary_class"]),
                     domain_confidence=float(row["domain_confidence"]),
                     region_lens=str(row["region_lens"] or d_det["region_lens"]),
                     secondary_classes=json.loads(row["secondary_classes_json"] or "[]"),
                     themes=d_det["themes"],
+                    wire_significance=round(ws_val, 3),
                 )
 
         if self.live_gemini_enabled and allow_live_api and self.router is not None:
@@ -431,6 +510,8 @@ class DecisionJudge:
 
                 reg_lens = "india" if p_ind >= 0.65 else d_det["region_lens"]
                 ig = round(float((ans.get("information_gain") or {}).get("score", 1.5)), 3)
+                ws_raw = (ans.get("wire_significance") or {}).get("score")
+                ws = round(float(ws_raw), 3) if ws_raw is not None else max(ig, _heuristic_wire_significance(item, ig, p_promo))
 
                 scored = ItemDecisionScore(
                     item_id=item_id,
@@ -445,6 +526,7 @@ class DecisionJudge:
                     region_lens=reg_lens,
                     secondary_classes=sec_cls,
                     themes=d_det["themes"],
+                    wire_significance=ws,
                 )
                 self._persist_score(chash, scored, ans)
                 return scored
@@ -453,7 +535,7 @@ class DecisionJudge:
         self._persist_score(chash, fallback, {})
         return fallback
 
-    def score_pool(self, items: list[dict], *, max_live_calls: int = 150, batch_size: int = 25) -> dict[str, ItemDecisionScore]:
+    def score_pool(self, items: list[dict], *, max_live_calls: int = 150, batch_size: int = 20) -> dict[str, ItemDecisionScore]:
         out: dict[str, ItemDecisionScore] = {}
         if self.live_minimax_enabled and max_live_calls > 0:
             to_batch: list[dict] = []
@@ -477,10 +559,10 @@ class DecisionJudge:
             elif len(live_chunks) > 1:
                 # Parallelize HTTP requests strictly paced by NIMRouter's thread-safe 28-RPM TokenBucket;
                 # keep SQLite reads/writes exclusively on the main thread!
-                batch_maps: dict[int, dict] = {}
+                batch_maps: dict[int, tuple[dict, str]] = {}
                 with ThreadPoolExecutor(max_workers=5) as pool:
                     futs = {
-                        pool.submit(self._fetch_minimax_batch_scores_map, ch, use_cache=False): idx
+                        pool.submit(self._fetch_batch_scores_with_backend, ch, use_cache=False): idx
                         for idx, ch in enumerate(live_chunks)
                     }
                     for fut in as_completed(futs):
@@ -488,9 +570,10 @@ class DecisionJudge:
                         try:
                             batch_maps[idx] = fut.result()
                         except Exception:
-                            batch_maps[idx] = {}
+                            batch_maps[idx] = ({}, "")
                 for idx, ch in enumerate(live_chunks):
-                    out.update(self._parse_and_persist_minimax_batch(ch, batch_maps.get(idx, {})))
+                    s_map, b_id = batch_maps.get(idx, ({}, ""))
+                    out.update(self._parse_and_persist_minimax_batch(ch, s_map, judge_backend=b_id))
 
             # Retry any items accidentally omitted by a batch response using smaller batches
             missed = [it for ch in live_chunks for it in ch if str(it["id"]) not in out]
@@ -546,9 +629,9 @@ class DecisionJudge:
             """
             INSERT OR REPLACE INTO decision_scores(
                 item_id, content_hash, judge_backend, is_primary_prob, is_promo_or_roundup_prob,
-                india_transmission_prob, half_life, information_gain, primary_class,
+                india_transmission_prob, half_life, information_gain, wire_significance, primary_class,
                 domain_confidence, region_lens, secondary_classes_json, raw_answers_json, scored_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 sc.item_id,
@@ -559,6 +642,7 @@ class DecisionJudge:
                 sc.india_transmission_prob,
                 sc.half_life,
                 sc.information_gain,
+                sc.wire_significance,
                 sc.primary_class,
                 sc.domain_confidence,
                 sc.region_lens,

@@ -10,6 +10,7 @@ import Opener from "../components/Opener.astro";
 import Carried from "../components/Carried.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Wire from "../components/Wire.astro";
+import EditorNote from "../components/EditorNote.astro";
 import ReadCard from "../components/ReadCard.astro";
 import PaperCard from "../components/PaperCard.astro";
 import PaperLine from "../components/PaperLine.astro";
@@ -97,6 +98,7 @@ const sentence = (text: string) => (/[.!?…]$/.test(text.trim()) ? text.trim() 
     <div class="mg">
       <span />
       <div class="speed-main">
+        <EditorNote paragraphs={collection.editorNote} />
         <Carried most={most} one={one} />
         {river.length > 0 ? (
           <Wire entries={river} phoneShown={SHOWN} endLink={log.length} knownStoryIds={knownStoryIds} />

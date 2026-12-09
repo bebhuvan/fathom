@@ -46,7 +46,7 @@ from fathom.memory.threads import (
 from fathom.pipeline.orchestrator import seed_field_guides
 from fathom.search.engine import export_client_search_index
 from fathom.signals.packets import _title_token_jaccard, assemble_edition_candidates
-from fathom.signals.stream import build_and_export_stream_wire
+from fathom.signals.stream import build_and_export_stream_wire, discover_fast_stream_clusters
 
 
 def verify_edition_bundle(edition: dict, *, require_ready: bool = False) -> tuple[bool, list[str]]:
@@ -277,7 +277,7 @@ def build_and_export_edition(
     max_packets: int = 7,
     max_papers: int = 12,
     max_indies: int = 8,
-    max_stream: int = 26,
+    max_stream: int = 80,
     refresh_open_data: bool = True,
     edition_slot: str | None = None,
 ) -> dict:
@@ -291,9 +291,16 @@ def build_and_export_edition(
         raise ValueError(f"Unsupported edition_slot={edition_slot!r}; expected 'am' or 'pm'")
     base_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
     edition_slug = f"{base_slug}-{slot}" if slot else base_slug
-    print(f"[compose] assembling candidates for {edition_slug}", file=sys.stderr, flush=True)
+    print(f"[compose] discovering fast-stream clusters for {edition_slug}", file=sys.stderr, flush=True)
+    fast_clusters, fast_vecs, _, _ = discover_fast_stream_clusters(conn, config, router)
+    print(f"[compose] assembling candidates for {edition_slug} (fast_clusters={len(fast_clusters)})", file=sys.stderr, flush=True)
     candidates = assemble_edition_candidates(
-        conn, config, router, max_packets=max_packets + 6, edition_slug=edition_slug
+        conn,
+        config,
+        router,
+        max_packets=max_packets + 6,
+        edition_slug=edition_slug,
+        fast_clusters=fast_clusters,
     )
     print(
         f"[compose] assembled packets={len(candidates['packets'])} unheard={len(candidates['paper_to_pulse'])} openings={len(candidates['indie_long_reads'])}",
@@ -403,34 +410,51 @@ def build_and_export_edition(
 
     ensure_thread_centroids(conn, router)
 
-    # Filter Unheard & Opening Lines against published Ready Soundings so stories never repeat across sections
+    # Filter Unheard & Opening Lines thoughtfully against Ready Soundings (while permitting cross-speed co-presence where appropriate)
     ready_sounding_item_ids: set[str] = set()
+    ready_sounding_lead_ids: set[str] = set()
     ready_sounding_centroids: list[list[float]] = []
     ready_sounding_titles: list[str] = []
+    ready_sounding_lead_titles: list[str] = []
     for pkt, s in ready_packets_with_soundings:
         if pkt.get("centroid"):
             ready_sounding_centroids.append(pkt["centroid"])
-        ready_sounding_titles.append(str(s.get("headline") or ""))
-        for src in s.get("sources") or []:
+        s_hl = str(s.get("headline") or "")
+        ready_sounding_titles.append(s_hl)
+        ready_sounding_lead_titles.append(s_hl)
+        srcs = s.get("sources") or []
+        if srcs:
+            if srcs[0].get("item_id"):
+                ready_sounding_lead_ids.add(str(srcs[0]["item_id"]))
+            if srcs[0].get("title"):
+                ready_sounding_lead_titles.append(str(srcs[0]["title"]))
+        for src in srcs:
             if src.get("item_id"):
                 ready_sounding_item_ids.add(str(src["item_id"]))
             if src.get("title"):
                 ready_sounding_titles.append(str(src["title"]))
 
-    def _overlaps_ready_sounding(item: dict) -> bool:
+    def _overlaps_ready_sounding_unheard(item: dict) -> bool:
         iid = str(item.get("item_id") or "")
         if iid in ready_sounding_item_ids:
             return True
         it_title = str(item.get("title") or "")
-        if any(_title_token_jaccard(it_title, rt) >= 0.70 for rt in ready_sounding_titles):
+        if any(_title_token_jaccard(it_title, rt) >= 0.72 for rt in ready_sounding_titles):
             return True
         iv = _recompute_centroid_for_sources(conn, [item], fallback=None)
         if iv and ready_sounding_centroids:
-            if max(cosine_similarity(iv, rc) for rc in ready_sounding_centroids) >= 0.56:
+            if max(cosine_similarity(iv, rc) for rc in ready_sounding_centroids) >= 0.78:
                 return True
         return False
 
-    filtered_unheard_pool = [p for p in candidates["paper_to_pulse"] if not _overlaps_ready_sounding(p)]
+    def _overlaps_ready_sounding_opening(item: dict) -> bool:
+        iid = str(item.get("item_id") or "")
+        if iid in ready_sounding_lead_ids:
+            return True
+        it_title = str(item.get("title") or "")
+        return any(_title_token_jaccard(it_title, rt) >= 0.80 for rt in ready_sounding_lead_titles)
+
+    filtered_unheard_pool = [p for p in candidates["paper_to_pulse"] if not _overlaps_ready_sounding_unheard(p)]
     chosen_unheard, unheard_editor_meta = select_unheard_with_editor(
         router, filtered_unheard_pool or candidates["paper_to_pulse"], target_count=max_papers
     )
@@ -438,7 +462,7 @@ def build_and_export_edition(
 
     filtered_opening_pool = [
         o for o in candidates["indie_long_reads"]
-        if str(o.get("item_id") or "") not in unheard_item_ids and not _overlaps_ready_sounding(o)
+        if str(o.get("item_id") or "") not in unheard_item_ids and not _overlaps_ready_sounding_opening(o)
     ]
     chosen_openings, opening_editor_meta = select_opening_lines_with_editor(
         router, filtered_opening_pool or candidates["indie_long_reads"], target_count=max_indies
@@ -466,18 +490,18 @@ def build_and_export_edition(
         held_soundings=needs_eye_soundings,
     )
 
-    # Compile Techmeme-style fast Stream wire (`data/site_cache/stream.json`), excluding Unheard & Opening Lines too
-    stream_exclude_ids = ready_sounding_item_ids | unheard_item_ids | {str(o.get("item_id") or "") for o in chosen_openings}
+    # Compile Techmeme-style fast Stream wire (`data/site_cache/stream.json`), allowing cross-speed co-presence with `Our story` bridges
     stream_bundle = build_and_export_stream_wire(
         conn,
         config,
         router,
         edition_slug=edition_slug,
         soundings=ready_soundings,
-        exclude_item_ids=stream_exclude_ids,
-        exclude_centroids=ready_sounding_centroids,
+        exclude_item_ids=None,
+        exclude_centroids=None,
         all_factual_pool=candidates.get("all_factual"),
         radar_pool=candidates.get("radar_items"),
+        precomputed_discovery=(fast_clusters, fast_vecs),
         max_entries=max_stream,
     )
     print(f"[compose] stream={stream_bundle['total_entries']} entries; adjudicating crossings", file=sys.stderr, flush=True)

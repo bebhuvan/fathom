@@ -31,7 +31,7 @@ BROWSER_UA = (
 )
 READER_UA = "Fathom/1.0"
 
-RETRYABLE_PROXY_CODES = {401, 403, 408, 425, 429, 500, 502, 503, 504}
+RETRYABLE_PROXY_CODES = {401, 403, 406, 408, 418, 425, 429, 500, 502, 503, 504}
 SUBSTACK_HTML_HINTS = re.compile(
     r"(?:substackcdn\.com|substack-post-media|already a paid subscriber\?\s*sign in|substack\.com/app-link)",
     re.I,
@@ -506,16 +506,19 @@ def enrich_short_open_entries_html(
 ) -> int:
     """
     Upgrade summary-only open RSS entries (`ecb-blog`, `owid`, `aeon`, `asteriskmag`, `fed-speeches`,
-    `icrier`, etc.) by fetching clean `<article>`/`<main>` prose via SSRF-safe `safe_urlopen`.
-    Never runs on `hard_paywall`, `expects_pdf`, or `MICROBLOG_RADAR` feeds.
+    `icrier`, `ceew-india`, `rbi-*`, etc.) by fetching clean `<article>`/`<main>` prose via SSRF-safe `safe_urlopen`,
+    and discover `.pdf` links on 0-char institutional landing pages (`expects_pdf=1`).
+    Never runs on `hard_paywall` or `MICROBLOG_RADAR` feeds.
     """
     if (
         not entries
         or src.get("known_paywall_mode") == "hard_paywall"
-        or (bool(src.get("expects_pdf")) and src.get("id") != "everycrsreport")
         or src.get("pedigree") == "MICROBLOG_RADAR"
     ):
         return 0
+
+    is_pdf_src = bool(src.get("expects_pdf")) and src.get("id") != "everycrsreport"
+    eff_max_fetches = min(max_fetches, 8) if is_pdf_src else max_fetches
 
     ctx = ssl.create_default_context()
     site_url = src.get("site_url") or src.get("feed_url", "")
@@ -541,9 +544,12 @@ def enrich_short_open_entries_html(
             return resp.read(1_600_000).decode("utf-8", errors="replace"), ctype
 
     for entry in entries:
-        if attempted >= max_fetches or consec_failures >= 2:
+        if attempted >= eff_max_fetches or consec_failures >= 2:
             break
-        if len(entry.clean_text) >= 420:
+        if is_pdf_src:
+            if len(entry.clean_text) >= 240 or entry.pdf_enclosure_url or entry.url.lower().endswith(".pdf"):
+                continue
+        elif len(entry.clean_text) >= 420:
             continue
         if not entry.url.startswith(("http://", "https://")) or SKIP_ARTICLE_RESCUE_URL_RE.search(entry.url):
             continue
@@ -566,20 +572,30 @@ def enrich_short_open_entries_html(
                 consec_failures += 1
                 continue
             consec_failures = 0
+            page_links = extract_outbound_links(raw_page, site_url or fetch_url)
+            if is_pdf_src and not entry.pdf_enclosure_url:
+                from fathom.ingest.pdf_waterfall import extract_landing_page_pdf_urls
+
+                discovered_pdfs = extract_landing_page_pdf_urls(
+                    fetch_url, raw_page.encode("utf-8", errors="replace")
+                )
+                if discovered_pdfs:
+                    entry.pdf_enclosure_url = discovered_pdfs[0]
             frag = _extract_readable_article_html(raw_page)
             clean_txt, raw_tail = html_to_text_and_tail(frag)
             clean_txt = clean_txt.lstrip("\ufeff \t\r\n")
-            if len(clean_txt) >= max(420, len(entry.clean_text) + 250):
+            frag_links = extract_outbound_links(frag, site_url or fetch_url)
+            new_links = list(dict.fromkeys([*entry.outbound_links, *frag_links, *page_links]))
+            if new_links:
+                entry.outbound_links = new_links[:60]
+            if not entry.doi:
+                entry.doi = extract_doi(f"{fetch_url} {frag[:2000]}")
+            min_accept = 180 if len(entry.clean_text) < 160 else max(420, len(entry.clean_text) + 250)
+            if len(clean_txt) >= min_accept and len(clean_txt) > len(entry.clean_text):
                 entry.clean_text = clean_txt[:18000]
                 entry.full_char_len = len(clean_txt)
                 entry.word_count = len(clean_txt.split())
                 entry.raw_tail_text = raw_tail
-                new_links = extract_outbound_links(frag, site_url or fetch_url)
-                if new_links:
-                    merged = list(dict.fromkeys([*entry.outbound_links, *new_links]))
-                    entry.outbound_links = merged[:60]
-                if not entry.doi:
-                    entry.doi = extract_doi(f"{fetch_url} {frag[:2000]}")
                 upgraded += 1
         except Exception:
             consec_failures += 1
@@ -816,7 +832,7 @@ def fetch_single_feed(
             except urllib.error.HTTPError as exc:
                 if exc.code == 304:
                     return 304, b"", prev_etag, prev_lm
-                if via_proxy and exc.code in (403, 429) and attempt < retries:
+                if via_proxy and exc.code in (403, 418, 429, 503) and attempt < retries:
                     sleeper(attempt * 4.0)
                     continue
                 raise
@@ -880,7 +896,7 @@ def fetch_single_feed(
             last_modified=new_lm or prev_lm,
         )
     except urllib.error.HTTPError as exc:
-        if http_get is None and exc.code in (401, 403, 406, 429):
+        if http_get is None and exc.code in (401, 403, 406, 418, 429):
             wp_entries = _try_wordpress_rest_entries(site_url, feed_url, config.feed_timeout_sec, config.max_items_per_feed)
             if wp_entries:
                 enrich_short_open_entries_html(wp_entries, src, timeout=min(10, config.feed_timeout_sec), max_fetches=4)

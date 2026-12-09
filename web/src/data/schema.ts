@@ -333,10 +333,17 @@ const streamLink = z.object({
   published_at: isoDateTime,
 });
 
+const noteSegment = z.object({
+  text: z.string().min(1),
+  url: z.union([webUrl, z.string().regex(/^\/stories\/[a-z0-9-]+\/$/)]).optional(),
+});
+export type NoteSegment = z.infer<typeof noteSegment>;
+
 /** The day's wire: every item that moved, one machine-written line each, linked to its source. */
 export const streamFile = z.object({
   edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}(?:-(?:am|pm))?$/),
   updated_at: isoDateTime,
+  editor_note: z.array(z.array(noteSegment)).optional(),
   entries: z.array(
     z.object({
       accession_id: z.string().regex(/^[A-Z]{2}·\d{3}·S\d+$/, "expected a wire accession like EC·001·S05"),

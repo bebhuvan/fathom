@@ -16,6 +16,7 @@ from __future__ import annotations
 from collections import defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sqlite3
@@ -30,7 +31,10 @@ from fathom.catalogue import (
 from fathom.config import FathomConfig
 from fathom.db import unpack_vector_f32
 from fathom.desk.composer import extract_clean_opening_line
-from fathom.desk.editor_persona import select_stream_clusters_with_editor
+from fathom.desk.editor_persona import (
+    compose_stream_editor_note,
+    select_stream_clusters_with_editor,
+)
 from fathom.desk.text_hygiene import (
     clean_snippet_for_llm,
     is_non_english_text,
@@ -42,7 +46,7 @@ from fathom.llm.router import NIMRouter, cosine_similarity, parse_json_object
 from fathom.memory.threads import score_threads_for_packet
 from fathom.signals.packets import (
     CROSSPOST_TITLE_RE,
-    _load_prior_published_exclusions,
+    _is_syndicated_duplicate_pair,
     _source_family_key,
     _title_token_jaccard,
     load_factual_pool,
@@ -118,15 +122,19 @@ def _load_cached_vectors(conn: sqlite3.Connection, hashes: list[str]) -> dict[st
 
 PRIMARY_LAB_RELEASE_IDS = frozenset({
     "openai-news",
+    "openai-research",
+    "openai-eng",
     "allenai-blog",
     "google-deepmind",
     "google-ai-blog",
     "anthropic-news",
     "anthropic-research",
     "anthropic-eng",
+    "anthropic-red",
     "mistral-ai",
     "qwen-blog",
     "xai-news",
+    "cohere-ai",
     "huggingface-blog",
     "microsoft-research",
     "apple-ml",
@@ -140,6 +148,10 @@ PRIMARY_LAB_RELEASE_IDS = frozenset({
     "redwood-research",
     "cset-georgetown",
     "uk-aisi",
+    "timaeus-ai",
+    "eleuther-papers",
+    "surge-ai-blog",
+    "cursor-blog",
 })
 
 
@@ -181,54 +193,44 @@ def _format_stream_link(item: dict) -> dict:
     }
 
 
-def build_and_export_stream_wire(
+def _build_fast_anchor_priority(ref_now: int, radar_url_hits: dict[str, int]):
+    def _anchor_priority(it: dict) -> float:
+        age_days = max(0.0, (ref_now - int(it["published_ts"])) / 86400.0)
+        recency_boost = max(0.0, 1.0 - (age_days / 4.0)) * 0.48
+        own_norm = _normalize_shared_url(it["url"])
+        radar_boost = min(0.45, radar_url_hits.get(own_norm, 0) * 0.15)
+        depth_boost = 0.08 if it["access_state"] in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT") else 0.0
+        merit = float(it.get("_wire_sig", it["_info_gain"]))
+        return merit + recency_boost + radar_boost + depth_boost
+
+    return _anchor_priority
+
+
+def discover_fast_stream_clusters(
     conn: sqlite3.Connection,
     config: FathomConfig,
     router: NIMRouter | None,
     *,
-    edition_slug: str,
-    soundings: list[dict] | None = None,
-    exclude_item_ids: set[str] | None = None,
-    exclude_centroids: list[list[float]] | None = None,
     all_factual_pool: list[dict] | None = None,
     radar_pool: list[dict] | None = None,
-    max_entries: int = 20,
+    exclude_item_ids: set[str] | None = None,
     now_ts: int | None = None,
-) -> dict:
+) -> tuple[list[dict], dict[str, list[float]], list[dict], list[dict]]:
     """
-    Compile Techmeme-style `Stream` wire (`data/site_cache/stream.json` + `stream_entries`).
-    Screens the full recent fast-eligible pool without per-source slicing, consolidates same-event
-    clusters across wires & analysts, prevents cross-section duplicates against Ready Soundings,
-    Unheard, and Opening Lines, and attaches Running Thread hooks.
+    Discover, triage, cluster, consolidate, and coherence-verify Speed-1 (`What's new`)
+    event clusters across the rolling 72h window WITHOUT truncating by downstream slate count.
+    Returns `(raw_clusters, vecs_by_hash, all_factual, radar_items)` so Speed 3 (`Our stories`)
+    can see live multi-outlet convergence before packet assembly.
     """
-    _, prior_item_ids, _ = _load_prior_published_exclusions(conn, config, current_edition_slug=edition_slug)
     if all_factual_pool is not None:
         all_factual = all_factual_pool
         radar_items = radar_pool or []
     else:
-        _, all_factual, radar_items = load_factual_pool(conn, config, now_ts=now_ts, router=router)
+        _, all_factual, radar_items = load_factual_pool(conn, config, now_ts=now_ts, router=None)
     ref_now = now_ts or int(time.time())
     fast_window_sec = max(24, int(getattr(config, "stream_window_hours", 72))) * 3600
     fallback_window_sec = max(10, config.soundings_max_age_days) * 86400
-
     extra_excluded: set[str] = {str(x) for x in (exclude_item_ids or set()) if x}
-    edition_item_to_acc: dict[str, str] = {}
-    sounding_lead_ids: set[str] = set()
-    sounding_all_ids: set[str] = set()
-    sounding_hashes: list[str] = []
-    for s in soundings or []:
-        acc = str(s.get("accession_id") or "")
-        srcs = s.get("sources") or []
-        if srcs and srcs[0].get("item_id"):
-            sounding_lead_ids.add(str(srcs[0]["item_id"]))
-        for src in srcs:
-            iid = str(src.get("item_id") or "")
-            if iid:
-                sounding_all_ids.add(iid)
-                if acc:
-                    edition_item_to_acc[iid] = acc
-                if src.get("content_hash"):
-                    sounding_hashes.append(str(src["content_hash"]))
 
     # Pre-compute radar & cross-source convergence hits so high-signal converged slow items can surface in Speed 1,
     # while un-converged preprints stay gated out of Speed 1.
@@ -255,7 +257,6 @@ def build_and_export_stream_wire(
                 and (ref_now - int(it["published_ts"])) <= window_sec
                 and it["access_state"] != "STUB_OR_NOISE"
                 and (it["char_len"] >= 320 or (it["has_paywall"] and it["char_len"] >= 90))
-                and it["id"] not in prior_item_ids
                 and it["id"] not in extra_excluded
                 and not CROSSPOST_TITLE_RE.search(it["title"])
                 and not STREAM_PROCEDURAL_SKIP_RE.search(it["title"])
@@ -268,9 +269,16 @@ def build_and_export_stream_wire(
             if is_preprint and conv_hits < 2:
                 continue
             elig_speeds = it.get("eligible_speeds") or ["fast"]
-            if "fast" not in elig_speeds and conv_hits < 2:
-                continue
-            collected.append(dict(it))
+            is_fast_elig = "fast" in elig_speeds
+            if not is_fast_elig and conv_hits < 1:
+                if not (
+                    int(it.get("tier") or 3) in (1, 2)
+                    and it.get("access_state") in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT")
+                ):
+                    continue
+            row_copy = dict(it)
+            row_copy["_requires_high_merit"] = (not is_fast_elig) and conv_hits < 2
+            collected.append(row_copy)
         return collected
 
     candidates = _collect_fast_pool(fast_window_sec)
@@ -281,20 +289,25 @@ def build_and_export_stream_wire(
     judge = DecisionJudge(conn, router=router)
     scores: dict[str, ItemDecisionScore] = judge.score_pool(
         candidates,
-        max_live_calls=220 if (router and router.config.nvidia_api_key) else 0,
+        max_live_calls=320 if (router and router.config.nvidia_api_key) else 0,
     )
 
-    # Filter out promos/roundups, non-English, and low-signal fluff across ALL scored candidates
+    # Filter out promos/roundups, non-English, and low-signal fluff using dual-axis merit (`wire_significance` / `information_gain`)
     vetted: list[dict] = []
     for it in candidates:
         sc = scores[it["id"]]
+        raw_ws = float(getattr(sc, "wire_significance", 0.0) or 0.0)
+        eff_merit = max(raw_ws, float(sc.information_gain))
         if (
             sc.is_promo_or_roundup_prob >= 0.50
-            or sc.information_gain < 1.22
+            or eff_merit < 1.20
             or getattr(sc, "is_english", True) is False
         ):
             continue
+        if it.get("_requires_high_merit") and eff_merit < 1.95:
+            continue
         it["_info_gain"] = sc.information_gain
+        it["_wire_sig"] = round(eff_merit, 3)
         it["_half_life"] = sc.half_life
         it["_primary_class"] = sc.primary_class
         it["_domain_conf"] = sc.domain_confidence
@@ -322,7 +335,7 @@ def build_and_export_stream_wire(
             if nu:
                 url_to_item_ids[nu].append(it["id"])
 
-    hashes = list({it["content_hash"] for it in vetted} | set(sounding_hashes))
+    hashes = list({it["content_hash"] for it in vetted})
     vecs = _load_cached_vectors(conn, hashes)
     if router and router.config.nvidia_api_key:
         missing_pairs = [
@@ -333,26 +346,7 @@ def build_and_export_stream_wire(
         if missing_pairs:
             vecs.update(router.embed_passages(missing_pairs))
 
-    # Build Soundings exclusion vectors so Stream never repeats a published Ready Sounding topic
-    sounding_exclusion_vecs: list[list[float]] = [list(v) for v in (exclude_centroids or []) if v]
-    for s in soundings or []:
-        c_vec = s.get("centroid")
-        if isinstance(c_vec, list) and c_vec:
-            sounding_exclusion_vecs.append(c_vec)
-        for src in s.get("sources") or []:
-            ch = str(src.get("content_hash") or "")
-            if ch and ch in vecs:
-                sounding_exclusion_vecs.append(vecs[ch])
-
-    # Sort vetted items by information_gain + recency freshness + radar convergence (without unfair Tier-1 double-boost!)
-    def _anchor_priority(it: dict) -> float:
-        age_days = max(0.0, (ref_now - int(it["published_ts"])) / 86400.0)
-        recency_boost = max(0.0, 1.0 - (age_days / 14.0)) * 0.55
-        own_norm = _normalize_shared_url(it["url"])
-        radar_boost = min(0.45, radar_url_hits.get(own_norm, 0) * 0.15)
-        depth_boost = 0.12 if it["access_state"] in ("OPEN_FULL_PDF", "OPEN_FULL_TEXT") else 0.0
-        return float(it["_info_gain"]) + recency_boost + radar_boost + depth_boost
-
+    _anchor_priority = _build_fast_anchor_priority(ref_now, radar_url_hits)
     vetted.sort(key=_anchor_priority, reverse=True)
     by_id = {it["id"]: it for it in vetted}
 
@@ -366,31 +360,36 @@ def build_and_export_stream_wire(
     def _items_belong_to_same_story(a: dict, b: dict, *, shared_url: bool = False) -> tuple[bool, bool]:
         """
         Return `(is_same_story, is_exact_duplicate)` using clean shared URL + embedding cosine + rare entities.
-        In Stream, distinct outlets covering the same breaking event even with high semantic similarity (`cos >= 0.54`,
-        including `>= 0.88`) belong together as `CONVERGED` multi-source links; only exact canonical copies or
-        same-family wire syndications with near-identical headlines fold silently.
+        Requires both high semantic similarity and entity/title overlap unless articles share an explicit primary URL,
+        so distinct stories in the same beat (e.g., separate AI announcements) never collapse into one cluster.
         """
         canon_a = str(a.get("canonical_url") or a.get("url") or "").strip()
         canon_b = str(b.get("canonical_url") or b.get("url") or "").strip()
         jacc = _title_token_jaccard(a["title"], b["title"])
-        if (canon_a and canon_a == canon_b) or (
-            jacc >= 0.84 and _source_family_key(a["source_id"]) == _source_family_key(b["source_id"])
-        ):
-            return True, True
         va = vecs.get(a["content_hash"])
         vb = vecs.get(b["content_hash"])
         cos = cosine_similarity(va, vb) if (va and vb) else None
         rare_shared = len(rare_title_tokens(a["title"]) & rare_title_tokens(b["title"]))
         same_family = _source_family_key(a["source_id"]) == _source_family_key(b["source_id"])
+        if (
+            (canon_a and canon_a == canon_b)
+            or (jacc >= 0.84 and same_family)
+            or (same_family and _is_syndicated_duplicate_pair(a, b, cos or 0.0))
+        ):
+            return True, True
         if shared_url:
             if same_family and (cos is None or cos < 0.54):
                 return False, False
             if cos is None:
-                return True, False
-            if cos >= 0.30 or rare_shared >= 2:
+                return (rare_shared >= 1 or jacc >= 0.20), False
+            if (cos >= 0.50 and rare_shared >= 1) or cos >= 0.68:
                 return True, False
             return False, False
-        if cos is not None and (cos >= 0.54 or (cos >= 0.48 and rare_shared >= 2)):
+        if cos is not None and (
+            (cos >= 0.76 and (rare_shared >= 1 or jacc >= 0.22))
+            or (cos >= 0.62 and rare_shared >= 2)
+            or (cos >= 0.56 and rare_shared >= 3)
+        ):
             return True, False
         return False, False
 
@@ -412,21 +411,36 @@ def build_and_export_stream_wire(
                 if pid != anchor["id"] and pid in by_id and pid not in claimed_ids:
                     shared_peer_ids.add(pid)
 
+        def _is_group_duplicate(peer: dict) -> bool:
+            p_canon = str(peer.get("canonical_url") or peer.get("url") or "").strip()
+            p_fam = _source_family_key(peer["source_id"])
+            pv = vecs.get(peer["content_hash"])
+            for em in group:
+                e_canon = str(em.get("canonical_url") or em.get("url") or "").strip()
+                if p_canon and e_canon and p_canon == e_canon:
+                    return True
+                if _source_family_key(em["source_id"]) == p_fam:
+                    ev = vecs.get(em["content_hash"])
+                    c_em = cosine_similarity(ev, pv) if (ev and pv) else 0.0
+                    if _title_token_jaccard(em["title"], peer["title"]) >= 0.72 or _is_syndicated_duplicate_pair(em, peer, c_em):
+                        return True
+            return False
+
         for pid in shared_peer_ids:
             peer = by_id[pid]
             same_story, is_dup = _items_belong_to_same_story(anchor, peer, shared_url=True)
             if not same_story:
                 continue
-            if is_dup:
+            if is_dup or _is_group_duplicate(peer):
                 folded_dups.append(peer["id"])
                 continue
             if peer["source_id"] not in seen_sources and len(group) < 12:
                 group.append(peer)
                 seen_sources.add(peer["source_id"])
 
-        # 2. Same-event semantic & entity companions (`0.54 <= cos < 0.88`, or `>= 0.48` with `>= 2` rare entities)
+        # 2. Same-event semantic & entity companions
         va = vecs.get(anchor["content_hash"])
-        if va and len(group) < 12:
+        if va:
             sem_peers: list[tuple[float, dict, bool]] = []
             for other in vetted:
                 if other["id"] in claimed_ids or other["id"] == anchor["id"] or other["source_id"] in seen_sources:
@@ -439,7 +453,7 @@ def build_and_export_stream_wire(
                 sem_peers.append((c_val, other, is_dup))
             sem_peers.sort(key=lambda x: x[0], reverse=True)
             for _, peer, is_dup in sem_peers:
-                if is_dup:
+                if is_dup or _is_group_duplicate(peer):
                     folded_dups.append(peer["id"])
                     continue
                 if peer["source_id"] not in seen_sources and len(group) < 12:
@@ -466,7 +480,7 @@ def build_and_export_stream_wire(
             }
         )
 
-    # 3. Cluster Consolidation Pass: merge split wire clusters covering the exact same event (`Nvidia / Jensen Huang`)
+    # 3. Cluster Consolidation Pass: merge split wire clusters covering the exact same event
     consolidated: list[dict] = []
     for cl_pre in raw_clusters_pre:
         merged_into = False
@@ -479,9 +493,9 @@ def build_and_export_stream_wire(
             lead_fams_b = {_source_family_key(m["source_id"]) for m in target["members"]}
             distinct_fam_ext = shared_ext and not (lead_fams_a == lead_fams_b and len(lead_fams_a) == 1)
             if (
-                c_cos >= 0.52
-                or (c_cos >= 0.44 and rare_ov >= 2)
-                or (distinct_fam_ext and (c_cos >= 0.32 or cent_a is None or cent_b is None))
+                (c_cos >= 0.76 and rare_ov >= 1)
+                or (c_cos >= 0.60 and rare_ov >= 2)
+                or (distinct_fam_ext and (c_cos >= 0.68 or (c_cos >= 0.52 and rare_ov >= 1)))
             ):
                 seen_src_t = {m["source_id"] for m in target["members"]}
                 seen_id_t = {m["id"] for m in target["members"]}
@@ -517,58 +531,19 @@ def build_and_export_stream_wire(
         if not merged_into:
             consolidated.append(cl_pre)
 
+    requeued_orphans: list[dict] = []
     raw_clusters: list[dict] = []
-    for cl_c in consolidated:
-        group = list(cl_c["members"])
-        group.sort(key=_link_sort_key)
-        lead = group[0]
-        # Verify coherence of every supporting companion against lead before publishing
-        lead_vec = vecs.get(lead["content_hash"])
-        lead_urls = _item_shared_urls(lead)
-        verified_group = [lead]
-        for cand in group[1:]:
-            if cand["id"] in sounding_all_ids or cand["id"] in extra_excluded:
-                continue
-            cand_vec = vecs.get(cand["content_hash"])
-            sh_u = bool(lead_urls & _item_shared_urls(cand))
-            if lead_vec and cand_vec:
-                c_cos = cosine_similarity(lead_vec, cand_vec)
-                r_sh = len(rare_title_tokens(lead["title"]) & rare_title_tokens(cand["title"]))
-                if c_cos >= 0.38 or (sh_u and c_cos >= 0.30) or (c_cos >= 0.34 and r_sh >= 2):
-                    verified_group.append(cand)
-            else:
-                verified_group.append(cand)
 
-        if len(verified_group) == 1 and verified_group[0]["id"] in sounding_all_ids:
-            continue
-        if len(verified_group) == 1 and verified_group[0]["id"] in sounding_lead_ids:
-            continue
-
-        # Cross-section Soundings dedup: skip Stream clusters duplicating a published Ready Sounding topic
-        m_vecs = [vecs[m["content_hash"]] for m in verified_group if m["content_hash"] in vecs]
-        cl_centroid = (
-            [sum(v[d] for v in m_vecs) / len(m_vecs) for d in range(len(m_vecs[0]))]
-            if m_vecs
-            else None
-        )
-        if cl_centroid and sounding_exclusion_vecs:
-            max_snd_sim = max(cosine_similarity(cl_centroid, sv) for sv in sounding_exclusion_vecs)
-            if max_snd_sim >= 0.54:
-                continue
-        if any(m["id"] in sounding_all_ids for m in verified_group) and len(verified_group) < 3:
-            continue
-
-        group = verified_group
-        lead = group[0]
-        supporting = group[1:6]
-
-        # Merge secondary domains, region lenses, & themes across cluster members
-        p_cls = str(lead["_primary_class"])
+    def _finalize_cluster(group_items: list[dict]) -> dict:
+        group_sorted = sorted(group_items, key=_link_sort_key)
+        lead_item = group_sorted[0]
+        supp = group_sorted[1:6]
+        p_cls = str(lead_item["_primary_class"])
         sec_set: list[str] = []
         theme_set: list[str] = []
-        has_india_member = any(m.get("_region_lens") == "india" or m.get("region") == "india" for m in group)
-        reg_lens = "india" if has_india_member else str(lead.get("_region_lens") or "global")
-        for m in group:
+        has_india_member = any(m.get("_region_lens") == "india" or m.get("region") == "india" for m in group_sorted)
+        reg_lens = "india" if has_india_member else str(lead_item.get("_region_lens") or "global")
+        for m in group_sorted:
             for c in [m["_primary_class"], *m["_secondary_classes"]]:
                 if c != p_cls and c != "VA" and c in CATALOGUE_CLASSES and c not in sec_set:
                     sec_set.append(c)
@@ -576,117 +551,226 @@ def build_and_export_stream_wire(
                 if th not in theme_set:
                     theme_set.append(th)
 
-        distinct_tiers = {int(m["tier"]) for m in group}
-        if len(group) >= 2:
+        distinct_tiers = {int(m["tier"]) for m in group_sorted}
+        if len(group_sorted) >= 2:
             badge = "CONVERGED"
-        elif int(lead["tier"]) == 1 and float(lead["_info_gain"]) >= 1.85:
+        elif int(lead_item["tier"]) == 1 and float(lead_item["_info_gain"]) >= 1.85:
             badge = "SILENT_PRIMARY"
         else:
             badge = "SIGNAL_DISPATCH"
 
-        c_hash = hashlib.sha256("|".join(sorted(m["id"] for m in group)).encode("utf-8")).hexdigest()[:12]
-        cluster_score = max(_anchor_priority(m) for m in group) + (0.45 * min(len(group) - 1, 4)) + (0.25 if len(distinct_tiers) > 1 else 0.0)
-
-        raw_clusters.append(
-            {
-                "cluster_id": f"stm-{c_hash}",
-                "score": round(cluster_score, 3),
-                "badge": badge,
-                "primary_class": p_cls,
-                "domain_confidence": float(lead.get("_domain_conf", 0.5)),
-                "region_lens": reg_lens,
-                "secondary_classes": sec_set[:2],
-                "themes": theme_set[:4],
-                "half_life": lead["_half_life"],
-                "information_gain": round(max(float(m["_info_gain"]) for m in group), 3),
-                "lead": lead,
-                "supporting": supporting,
-                "members": group,
-            }
+        c_hash = hashlib.sha256("|".join(sorted(m["id"] for m in group_sorted)).encode("utf-8")).hexdigest()[:12]
+        cluster_score = (
+            max(_anchor_priority(m) for m in group_sorted)
+            + (0.18 * math.log2(max(1, len(group_sorted))))
+            + (0.08 if len(distinct_tiers) > 1 else 0.0)
         )
+        m_vecs = [vecs[m["content_hash"]] for m in group_sorted if m["content_hash"] in vecs]
+        c_cent = (
+            [sum(v[d] for v in m_vecs) / len(m_vecs) for d in range(len(m_vecs[0]))]
+            if m_vecs
+            else None
+        )
+        return {
+            "cluster_id": f"stm-{c_hash}",
+            "score": round(cluster_score, 3),
+            "badge": badge,
+            "primary_class": p_cls,
+            "domain_confidence": float(lead_item.get("_domain_conf", 0.5)),
+            "region_lens": reg_lens,
+            "secondary_classes": sec_set[:2],
+            "themes": theme_set[:4],
+            "half_life": lead_item["_half_life"],
+            "information_gain": round(max(float(m["_info_gain"]) for m in group_sorted), 3),
+            "wire_significance": round(max(float(m.get("_wire_sig", m["_info_gain"])) for m in group_sorted), 3),
+            "lead": lead_item,
+            "supporting": supp,
+            "members": group_sorted,
+            "member_ids": [m["id"] for m in group_sorted],
+            "centroid": c_cent,
+        }
+
+    for cl_c in consolidated:
+        group = list(cl_c["members"])
+        group.sort(key=_link_sort_key)
+        lead = group[0]
+        # Verify coherence of every supporting companion against lead before publishing;
+        # incoherent companions are requeued as standalone dispatches instead of silently dropped!
+        lead_vec = vecs.get(lead["content_hash"])
+        lead_urls = _item_shared_urls(lead)
+        verified_group = [lead]
+        for cand in group[1:]:
+            if cand["id"] in extra_excluded:
+                continue
+            cand_vec = vecs.get(cand["content_hash"])
+            sh_u = bool(lead_urls & _item_shared_urls(cand))
+            r_sh = len(rare_title_tokens(lead["title"]) & rare_title_tokens(cand["title"]))
+            j_sh = _title_token_jaccard(lead["title"], cand["title"])
+            if lead_vec and cand_vec:
+                c_cos = cosine_similarity(lead_vec, cand_vec)
+                if c_cos >= 0.72 or (c_cos >= 0.56 and r_sh >= 1) or (sh_u and c_cos >= 0.50 and r_sh >= 1):
+                    verified_group.append(cand)
+                else:
+                    requeued_orphans.append(cand)
+            elif r_sh >= 1 or j_sh >= 0.22:
+                verified_group.append(cand)
+            else:
+                requeued_orphans.append(cand)
+
+        if not verified_group or verified_group[0]["id"] in extra_excluded:
+            continue
+        raw_clusters.append(_finalize_cluster(verified_group))
+
+    for orph in requeued_orphans:
+        if orph["id"] not in extra_excluded:
+            raw_clusters.append(_finalize_cluster([orph]))
 
     raw_clusters.sort(key=lambda c: c["score"], reverse=True)
+    return raw_clusters, vecs, all_factual, radar_items
 
-    # Domain- and provenance-balanced shortlist + Editor-in-Chief Speed-1 slate selection
+
+def build_and_export_stream_wire(
+    conn: sqlite3.Connection,
+    config: FathomConfig,
+    router: NIMRouter | None,
+    *,
+    edition_slug: str,
+    soundings: list[dict] | None = None,
+    exclude_item_ids: set[str] | None = None,
+    exclude_centroids: list[list[float]] | None = None,
+    all_factual_pool: list[dict] | None = None,
+    radar_pool: list[dict] | None = None,
+    precomputed_discovery: tuple[list[dict], dict[str, list[float]]] | None = None,
+    max_entries: int = 80,
+    now_ts: int | None = None,
+) -> dict:
+    """
+    Compile Techmeme-style `Stream` wire (`data/site_cache/stream.json` + `stream_entries`).
+    Screens the full 72h rolling fast pool on dual-axis merit (`wire_significance` / `information_gain`),
+    consolidates true same-event clusters without beat-wide over-merging, preserves single-source scoops,
+    supports cross-speed co-presence (attaching `Our story` bridges to Soundings), and attaches Running Thread hooks.
+    """
+    extra_excluded: set[str] = {str(x) for x in (exclude_item_ids or set()) if x}
+    if precomputed_discovery is not None:
+        raw_clusters_in, vecs_in = precomputed_discovery
+        refreshed_by_id = {str(it["id"]): it for it in (all_factual_pool or []) if it.get("id")}
+        raw_clusters = []
+        for c in raw_clusters_in:
+            clean_members = [m for m in (c.get("members") or []) if m.get("id") not in extra_excluded]
+            if not clean_members:
+                continue
+            for m in clean_members:
+                upd = refreshed_by_id.get(str(m.get("id") or ""))
+                if upd:
+                    for fk in ("access_state", "pdf_url", "ui_icon", "clean_text", "evidence_depth"):
+                        if upd.get(fk):
+                            m[fk] = upd[fk]
+            c_copy = dict(c)
+            c_copy["members"] = clean_members
+            c_copy["lead"] = clean_members[0]
+            c_copy["supporting"] = clean_members[1:6]
+            c_copy["member_ids"] = [m["id"] for m in clean_members]
+            raw_clusters.append(c_copy)
+        vecs = dict(vecs_in)
+    else:
+        raw_clusters, vecs, _, _ = discover_fast_stream_clusters(
+            conn,
+            config,
+            router,
+            all_factual_pool=all_factual_pool,
+            radar_pool=radar_pool,
+            exclude_item_ids=exclude_item_ids,
+            now_ts=now_ts,
+        )
+
+    edition_item_to_acc: dict[str, str] = {}
+    sounding_hashes: list[str] = []
+    sounding_meta: list[dict] = []
+    # Resolve Sounding item content_hashes from SQLite so `Our story` semantic bridges work even when
+    # `latest_edition.json` omits `content_hash` and `centroid` (e.g. standalone `fathom stream`).
+    sounding_iids = [
+        str(src["item_id"])
+        for s in (soundings or [])
+        for src in (s.get("sources") or [])
+        if src.get("item_id")
+    ]
+    item_hash_by_id: dict[str, str] = {}
+    if sounding_iids:
+        for i in range(0, len(sounding_iids), 200):
+            chunk_ids = sounding_iids[i : i + 200]
+            ph = ",".join("?" for _ in chunk_ids)
+            for row in conn.execute(f"SELECT id, content_hash FROM items WHERE id IN ({ph})", tuple(chunk_ids)).fetchall():
+                if row["content_hash"]:
+                    item_hash_by_id[str(row["id"])] = str(row["content_hash"])
+
+    for s in soundings or []:
+        acc = str(s.get("accession_id") or "")
+        srcs = s.get("sources") or []
+        s_hashes: list[str] = []
+        s_rare = rare_title_tokens(str(s.get("headline") or ""))
+        for src in srcs:
+            iid = str(src.get("item_id") or "")
+            if iid and acc:
+                edition_item_to_acc[iid] = acc
+            if src.get("title"):
+                s_rare |= rare_title_tokens(str(src["title"]))
+            ch = str(src.get("content_hash") or item_hash_by_id.get(iid) or "")
+            if ch:
+                sounding_hashes.append(ch)
+                s_hashes.append(ch)
+        if acc:
+            sounding_meta.append(
+                {
+                    "accession_id": acc,
+                    "rare_tokens": s_rare,
+                    "centroid": s.get("centroid"),
+                    "hashes": s_hashes,
+                }
+            )
+
+    missing_s_hashes = [h for h in set(sounding_hashes) if h not in vecs]
+    if missing_s_hashes:
+        vecs.update(_load_cached_vectors(conn, missing_s_hashes))
+
+    # Resolve Sounding centroids for optional `Our story ->` cross-links (NEVER suppressing Stream items!)
+    for sm in sounding_meta:
+        if not sm.get("centroid") and sm.get("hashes"):
+            s_vecs = [vecs[h] for h in sm["hashes"] if h in vecs]
+            if s_vecs:
+                sm["centroid"] = [sum(v[d] for v in s_vecs) / len(s_vecs) for d in range(len(s_vecs[0]))]
+
+    # Merit-first shortlist (anti-spam per-source ceiling & exact-URL dedup only, zero artificial domain/wire quotas!)
     live_editor_enabled = bool(router and router.config.nvidia_api_key)
-    pool_cap = min(54, max(max_entries + 12, int(max_entries * 1.9))) if live_editor_enabled else max_entries
+    pool_cap = min(120, max(max_entries + 24, int(max_entries * 1.5))) if live_editor_enabled else max_entries
 
     selected: list[dict] = []
-    class_counts: dict[str, int] = defaultdict(int)
     source_counts: dict[str, int] = defaultdict(int)
     family_counts: dict[str, int] = defaultdict(int)
-    solo_paper_count = 0
-    news_wire_count = 0
-    class_cap = max(6, int(pool_cap * 0.38))
-    solo_paper_cap = max(4, int(pool_cap * 0.25))
-    news_wire_cap = max(6, int(pool_cap * 0.48))
+    seen_lead_urls: set[str] = set()
 
     for cl in raw_clusters:
         if len(selected) >= pool_cap:
             break
         lead_src = cl["lead"]["source_id"]
+        lead_canon = str(cl["lead"].get("canonical_url") or cl["lead"].get("url") or "").strip()
+        if lead_canon and lead_canon in seen_lead_urls:
+            continue
         fam = _source_family_key(lead_src)
-        is_solo_paper = (
-            cl["badge"] != "CONVERGED"
-            and cl["lead"].get("pedigree") in ("WORKING_PAPER", "ACADEMIC_JOURNAL")
-        )
-        is_news_wire = cl["lead"].get("pedigree") == "NEWS_WIRE"
-        if source_counts[lead_src] >= (2 if cl["badge"] == "CONVERGED" else 1):
+        if source_counts[lead_src] >= (4 if cl["badge"] == "CONVERGED" else 3):
             continue
-        if family_counts[fam] >= 3 and cl["badge"] != "CONVERGED":
-            continue
-        if is_solo_paper and solo_paper_count >= solo_paper_cap:
-            continue
-        if is_news_wire and news_wire_count >= news_wire_cap and cl["badge"] != "CONVERGED":
-            continue
-        if class_counts[cl["primary_class"]] >= class_cap:
+        if family_counts[fam] >= 6 and cl["badge"] != "CONVERGED":
             continue
         selected.append(cl)
-        class_counts[cl["primary_class"]] += 1
+        if lead_canon:
+            seen_lead_urls.add(lead_canon)
         source_counts[lead_src] += 1
         family_counts[fam] += 1
-        if is_solo_paper:
-            solo_paper_count += 1
-        if is_news_wire:
-            news_wire_count += 1
-
-    # Second pass if strict caps left a small synthetic pool under `pool_cap`
-    if len(selected) < pool_cap:
-        sel_ids = {c["cluster_id"] for c in selected}
-        for cl in raw_clusters:
-            if len(selected) >= pool_cap:
-                break
-            if cl["cluster_id"] in sel_ids:
-                continue
-            lead_src = cl["lead"]["source_id"]
-            if source_counts[lead_src] >= 2 or class_counts[cl["primary_class"]] >= class_cap:
-                continue
-            selected.append(cl)
-            sel_ids.add(cl["cluster_id"])
-            class_counts[cl["primary_class"]] += 1
-            source_counts[lead_src] += 1
 
     stream_editor_meta: dict = {"mode": "deterministic_fallback", "speed": "stream", "selected_count": min(len(selected), max_entries)}
     if live_editor_enabled and len(selected) > 1:
         selected, stream_editor_meta = select_stream_clusters_with_editor(router, selected, target_count=max_entries)
     else:
         selected = selected[:max_entries]
-
-    # Guard final wire ratio: NEWS_WIRE must never exceed 50% when quality non-wire clusters are available
-    max_wires = max(1, len(selected) // 2)
-    wire_in_sel = [c for c in selected if (c.get("lead") or {}).get("pedigree") == "NEWS_WIRE"]
-    if len(wire_in_sel) > max_wires:
-        sel_ids = {c["cluster_id"] for c in selected}
-        non_wire_pool = [
-            c for c in raw_clusters
-            if c["cluster_id"] not in sel_ids and (c.get("lead") or {}).get("pedigree") != "NEWS_WIRE"
-        ]
-        while len([c for c in selected if (c.get("lead") or {}).get("pedigree") == "NEWS_WIRE"]) > max_wires and non_wire_pool:
-            drop_idx = max(
-                i for i, c in enumerate(selected)
-                if (c.get("lead") or {}).get("pedigree") == "NEWS_WIRE"
-            )
-            selected[drop_idx] = non_wire_pool.pop(0)
 
     def _delta_matches_cluster(delta: str, cl: dict) -> bool:
         """Verify at least 1 substantive token (`>=4` chars) or number in `delta` comes from `cl`'s own members!"""
@@ -698,11 +782,34 @@ def build_and_export_stream_wire(
         h_nums = set(re.findall(r"\b\d+(?:\.\d+)?\b", hay))
         return len(d_toks & h_toks) >= 2 or (len(d_toks & h_toks) >= 1 and bool(d_nums & h_nums))
 
-    # Batch-generate crisp Techmeme-style 1-line deltas in small chunks keyed by `cluster_id` (immune to index shift!)
+    # Reuse verified delta headlines for unchanged clusters across 2-hourly refreshes, and generate new ones
     llm_deltas: dict[str, str] = {}
-    if router and router.config.nvidia_api_key and selected:
-        for start_i in range(0, len(selected), 8):
-            chunk_cls = selected[start_i : start_i + 8]
+    if selected:
+        sel_cids = [cl["cluster_id"] for cl in selected]
+        ph_cids = ",".join("?" for _ in sel_cids)
+        cached_deltas: dict[str, str] = {}
+        try:
+            for dr in conn.execute(
+                f"SELECT cluster_id, delta_line FROM stream_entries WHERE cluster_id IN ({ph_cids})",
+                tuple(sel_cids),
+            ).fetchall():
+                cached_deltas[str(dr["cluster_id"])] = str(dr["delta_line"] or "").strip()
+        except sqlite3.OperationalError:
+            cached_deltas = {}
+        for cl in selected:
+            prev_d = cached_deltas.get(cl["cluster_id"], "")
+            if (
+                prev_d
+                and 35 <= len(prev_d) <= 210
+                and not META_SLOP_RE.search(prev_d)
+                and _delta_matches_cluster(prev_d, cl)
+            ):
+                llm_deltas[cl["cluster_id"]] = prev_d
+
+    need_delta_clusters = [cl for cl in selected if cl["cluster_id"] not in llm_deltas]
+    if router and router.config.nvidia_api_key and need_delta_clusters:
+        for start_i in range(0, len(need_delta_clusters), 8):
+            chunk_cls = need_delta_clusters[start_i : start_i + 8]
             prompt_blocks = []
             for cl in chunk_cls:
                 cid = cl["cluster_id"]
@@ -719,7 +826,7 @@ def build_and_export_stream_wire(
                         {"role": "user", "content": "\n\n".join(prompt_blocks)},
                     ],
                     temperature=0.1,
-                    max_tokens=1100,
+                    max_tokens=2400,
                     json_mode=True,
                 )
                 parsed = parse_json_object(raw_json) or {}
@@ -783,6 +890,18 @@ def build_and_export_stream_wire(
         )
 
         ed_acc = next((edition_item_to_acc[m["id"]] for m in cl["members"] if m["id"] in edition_item_to_acc), "")
+        if not ed_acc and cluster_centroid and sounding_meta:
+            cl_rare = set()
+            for m in cl["members"]:
+                cl_rare |= rare_title_tokens(m["title"])
+            best_sim = 0.0
+            for sm in sounding_meta:
+                sc = sm.get("centroid")
+                if sc and len(cl_rare & sm["rare_tokens"]) >= 2:
+                    sim = cosine_similarity(cluster_centroid, sc)
+                    if sim >= 0.76 and sim > best_sim:
+                        best_sim = sim
+                        ed_acc = sm["accession_id"]
         dom_meta = CATALOGUE_CLASSES[cl["primary_class"]]
 
         entry = {
@@ -858,6 +977,27 @@ def build_and_export_stream_wire(
         )
     conn.commit()
 
+    # Compose or reuse 2-paragraph Editor's Note across top What's New entries + Our stories bridges
+    target = config.site_cache_dir / "stream.json"
+    editor_note: list[list[dict[str, str]]] = []
+    top_sig = [str(e.get("cluster_id") or "") for e in entries_out[:12]]
+    if target.exists() and top_sig:
+        try:
+            prev_payload = json.loads(target.read_text(encoding="utf-8"))
+            prev_sig = [str(e.get("cluster_id") or "") for e in (prev_payload.get("entries") or [])[:12]]
+            prev_note = prev_payload.get("editor_note")
+            if (
+                prev_payload.get("edition_slug") == edition_slug
+                and prev_sig == top_sig
+                and isinstance(prev_note, list)
+                and len(prev_note) >= 2
+            ):
+                editor_note = prev_note
+        except Exception:
+            editor_note = []
+    if not editor_note and entries_out:
+        editor_note = compose_stream_editor_note(router, entries_out, soundings=soundings)
+
     domain_breakdown = {k: sum(1 for e in entries_out if e["domain_code"] == k) for k in CATALOGUE_CLASSES}
     region_breakdown = {
         r: sum(1 for e in entries_out if e["region_lens"] == r)
@@ -875,9 +1015,9 @@ def build_and_export_stream_wire(
             for b in ("CONVERGED", "SILENT_PRIMARY", "SIGNAL_DISPATCH")
         },
         "editor_desk": stream_editor_meta,
+        "editor_note": editor_note,
         "entries": entries_out,
     }
-    target = config.site_cache_dir / "stream.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")

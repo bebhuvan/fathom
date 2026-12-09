@@ -39,6 +39,12 @@ const otherQuestion = (slug: string) => all.find((q) => q.thread.slug === slug) 
 const description =
   t.story_so_far ||
   `A question ${site.name} follows${question.topic ? ` in ${question.topic.title}` : ""}: ${t.question}`;
+const soFarParas = t.story_so_far
+  ? t.story_so_far
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+  : [];
 ---
 
 <Page
@@ -81,8 +87,12 @@ const description =
   <div class="side">
     <div>
       <h2 class="label">The story so far</h2>
-      {t.story_so_far ? (
-        <p class="so-far">{t.story_so_far}</p>
+      {soFarParas.length > 0 ? (
+        <div class="so-far-prose">
+          {soFarParas.map((p) => (
+            <p class="so-far">{p}</p>
+          ))}
+        </div>
       ) : (
         <p class="so-far empty">
           Nothing new yet. We follow this because our sources keep coming back to it.

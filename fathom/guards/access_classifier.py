@@ -420,7 +420,7 @@ def classify_items_access(
                             {"role": "user", "content": user_blob},
                         ],
                         temperature=0.0,
-                        max_tokens=1500,
+                        max_tokens=2800,
                         json_mode=True,
                     )
                     parsed = parse_json_object(raw_resp) or {}
@@ -488,7 +488,7 @@ def classify_items_access(
                                     {"role": "user", "content": _build_item_digest(by_id[vid])},
                                 ],
                                 temperature=0.0,
-                                max_tokens=450,
+                                max_tokens=1024,
                                 json_mode=True,
                             )
                             cal_obj = parse_json_object(cal_raw)

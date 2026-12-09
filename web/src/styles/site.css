@@ -807,6 +807,33 @@ html[data-offline-saved] .offline {
   font-size: var(--fs-small);
 }
 
+/* ---------- home: what's new editor's note ---------- */
+
+.editor-note {
+  margin: 0 0 28px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--rule);
+  max-width: 64ch;
+}
+.editor-note p {
+  font-size: 18px;
+  line-height: 1.62;
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+.editor-note p + p {
+  margin-top: 12px;
+}
+.editor-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.editor-note a:hover {
+  text-decoration-color: var(--accent);
+}
+
 /* ---------- home: most carried and only one source ---------- */
 
 .carried {
@@ -2011,11 +2038,20 @@ html[data-offline-saved] .offline {
 .qhero .meta {
   margin-top: 18px;
 }
-.so-far {
+.so-far-prose {
   margin: 0 0 44px;
+}
+.so-far {
+  margin: 0 0 18px;
   font-size: 20px;
   line-height: 1.55;
   max-width: 60ch;
+}
+.so-far-prose .so-far:last-child {
+  margin-bottom: 0;
+}
+.so-far.empty {
+  margin-bottom: 44px;
 }
 .timeline {
   margin-left: 7px;

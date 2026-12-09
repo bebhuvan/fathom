@@ -284,10 +284,12 @@ def test_stream_wire_72h_window_news_wire_cap_and_preprint_convergence(tmp_path:
     assert "item-arxiv-unconv" not in lead_ids
     assert "item-arxiv-conv" in lead_ids
 
-    # Check NEWS_WIRE admitted AND capped at <= 50% of final entries
+    # Check merit-first selection across NEWS_WIRE, central banks, and converged preprints without artificial 50% wire truncation
     wire_count = sum(1 for e in payload["entries"] if e["lead_link"]["pedigree"] == "NEWS_WIRE")
+    cb_count = sum(1 for e in payload["entries"] if e["lead_link"]["pedigree"] == "CENTRAL_BANK")
     assert wire_count >= 1
-    assert wire_count <= max(1, len(payload["entries"]) // 2)
+    assert cb_count >= 1
+    assert len(payload["entries"]) == 14
     assert all(e["lead_link"]["provenance_kind"] in V23_PROVENANCE_KINDS for e in payload["entries"])
 
 

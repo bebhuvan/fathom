@@ -1,0 +1,17 @@
+---
+// Two-paragraph briefing from the editor at the top of What's new, linking directly into key dispatches and stories.
+import type { NoteSegment } from "../data/schema.ts";
+
+interface Props {
+  paragraphs: NoteSegment[][];
+}
+const { paragraphs } = Astro.props;
+---
+
+{paragraphs.length > 0 && (
+  <div class="editor-note" role="note" aria-label="From the editor">
+    {paragraphs.map((segs) => (
+      <p>{segs.map((seg) => (seg.url ? <a href={seg.url}>{seg.text}</a> : seg.text))}</p>
+    ))}
+  </div>
+)}

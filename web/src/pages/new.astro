@@ -4,6 +4,7 @@
 import Page from "../layouts/Page.astro";
 import TitleBlock from "../components/TitleBlock.astro";
 import Pulse from "../components/Pulse.astro";
+import EditorNote from "../components/EditorNote.astro";
 import Wire from "../components/Wire.astro";
 import { getCollection } from "../data/load.ts";
 import { breadcrumbs } from "../data/structured.ts";
@@ -32,6 +33,7 @@ const knownQuestionSlugs = new Set(collection.questions.map((q) => q.thread.slug
   />
   <div class="side">
     <div class="measure">
+      <EditorNote paragraphs={collection.editorNote} />
       {log.length > 0 ? (
         <>
           <Pulse entries={log} now={collection.logUpdated} />

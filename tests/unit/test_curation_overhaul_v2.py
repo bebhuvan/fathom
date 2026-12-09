@@ -423,10 +423,26 @@ def test_minimax_editorial_judge_containment_dedup_and_resonance_curve(tmp_path)
         ],
         max_live_calls=2,
     )
-    assert scored["it-pdai"].judge_backend == "minimax-m3.1-flash"
+    assert scored["it-pdai"].judge_backend == "nvidia/nemotron-3.5-super-vl-120b-a12b"
     assert scored["it-pdai"].information_gain == 0.9
     assert scored["it-weber"].information_gain == 2.45
     assert scored["it-weber"].primary_class == "HI"
+
+    # Legacy `minimax-m3.1-flash` and new `super_vl` cached rows both stay valid cache hits
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO decision_scores(
+            item_id, content_hash, judge_backend, is_primary_prob, is_promo_or_roundup_prob,
+            india_transmission_prob, half_life, information_gain, primary_class,
+            domain_confidence, region_lens, secondary_classes_json, raw_answers_json, scored_at
+        ) VALUES ('it-legacy-mm', 'h-legacy', 'minimax-m3.1-flash', 0.85, 0.05, 0.1, 'lindy', 2.2, 'EC', 0.9, 'global', '[]', '{}', '2026-12-08T00:00:00Z')
+        """
+    )
+    conn.commit()
+    cached_legacy = judge._get_cached_score({"id": "it-legacy-mm", "content_hash": "h-legacy", "title": "Legacy", "clean_text": "Macro data."})
+    assert cached_legacy is not None and cached_legacy.judge_backend == "minimax-m3.1-flash"
+    cached_new = judge._get_cached_score({"id": "it-pdai", "content_hash": "h1", "title": "PDAI Seminar Address", "clean_text": "Remarks to dealers."})
+    assert cached_new is not None and cached_new.judge_backend == "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
     ranked = rank_soundings_with_minimax(
         router,

@@ -252,8 +252,9 @@ def cmd_triage(args: argparse.Namespace, config: FathomConfig) -> int:
 def cmd_stream(args: argparse.Namespace, config: FathomConfig) -> int:
     """Fast standalone refresh of Techmeme-style `stream.json` + cross-domain `network.json`."""
     import time as _time
-    from fathom.memory.connections import discover_and_adjudicate_crossings, export_connections_atlas
+    from fathom.memory.connections import discover_and_adjudicate_crossings
     from fathom.memory.threads import ensure_thread_centroids
+    from fathom.pipeline.edition_builder import export_memory_snapshots
 
     conn = open_db(config.db_path)
     seed_field_guides(conn, config)
@@ -281,7 +282,7 @@ def cmd_stream(args: argparse.Namespace, config: FathomConfig) -> int:
             router=router,
             stream_entries=stream_bundle["entries"],
         )
-    net_stats = export_connections_atlas(conn, config.site_cache_dir / "connections.json")
+    mem_stats = export_memory_snapshots(conn, config)
     print(
         json.dumps(
             {
@@ -290,7 +291,7 @@ def cmd_stream(args: argparse.Namespace, config: FathomConfig) -> int:
                 "class_breakdown": stream_bundle["class_breakdown"],
                 "badge_breakdown": stream_bundle["badge_breakdown"],
                 "new_crossings_count": len(new_crossings),
-                **net_stats,
+                **mem_stats,
             },
             indent=2,
         )
@@ -319,7 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--max-packets", type=int, default=7)
     p_cmp.add_argument("--max-papers", type=int, default=12)
     p_cmp.add_argument("--max-indies", type=int, default=8)
-    p_cmp.add_argument("--max-stream", type=int, default=26)
+    p_cmp.add_argument("--max-stream", type=int, default=80)
     p_cmp.add_argument("--skip-open-data", action="store_true")
     p_cmp.add_argument("--slot", choices=["am", "pm"], default=None, help="Optional twice-daily slot suffix (-am / -pm)")
 
@@ -329,7 +330,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_day.add_argument("--max-packets", type=int, default=7)
     p_day.add_argument("--max-papers", type=int, default=12)
     p_day.add_argument("--max-indies", type=int, default=8)
-    p_day.add_argument("--max-stream", type=int, default=26)
+    p_day.add_argument("--max-stream", type=int, default=80)
     p_day.add_argument("--min-healthy", type=int, default=20)
     p_day.add_argument("--slot", choices=["am", "pm"], default=None, help="Optional twice-daily slot suffix (-am / -pm)")
 
@@ -357,7 +358,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tri.add_argument("--include-held", action="store_true", help="Also review held NEEDS_EYE drafts during interactive triage")
 
     p_stm = sub.add_parser("stream", help="Refresh Techmeme-style stream.json & cross-theme network.json")
-    p_stm.add_argument("--max-entries", type=int, default=20)
+    p_stm.add_argument("--max-entries", type=int, default=80)
     p_stm.add_argument("--adjudicate-network", action="store_true", help="Also run Cross-Family Connection Court on new Stream bridges")
 
     p_ver = sub.add_parser("verify", help="Run deterministic database & epistemic provenance checks")

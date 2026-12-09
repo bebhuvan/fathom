@@ -45,6 +45,7 @@ const PROSE = new Set([
   "status_reason",
   "story_so_far",
   "subtitle",
+  "text",
   "title",
   "unknown_note",
   "verb_label",
