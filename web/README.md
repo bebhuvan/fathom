@@ -88,8 +88,8 @@ pnpm verify                       # builds dist/ and checks it
 npx wrangler@4.171.0 deploy       # uploads dist/; needs a Cloudflare login (wrangler login)
 ```
 
-Nothing deploys automatically: the daily pipeline commits new data, and the site shows it only
-after the next build and deploy.
+A push to `main` also deploys: `.github/workflows/site.yml` runs `pnpm verify` and, if it passes,
+the same `wrangler deploy`. So the daily pipeline's data commits reach the site on their own.
 
 ## Owner and licence
 

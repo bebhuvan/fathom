@@ -626,3 +626,38 @@ Rejected: a frosted-glass bar (a stock trope, and text showed through); dateline
 headline (pushed the news back; tried in v24 and dropped at the owner's call); the contents as
 marks alone on phones (a puzzle); app logos for read-later (a share-bar look, and each needs its
 maker's permission).
+
+## 50. The landing, third pass: an index of the day, a timeline, and a little visuality (9 Dec 2026)
+
+The owner asked whether What's new was shown well and set a world-class benchmark for the landing
+(FT Weekend and The Economist for type discipline, NYT The Morning for an answer above the fold,
+The Browser for one line per item, Monocle for air). The landing was redesigned on a design canvas
+with today's real items, revised in comments, and taken live on the owner's word:
+
+- **The index of the day** replaces the cover sentence and the four-column contents: the date, then
+  a row per speed with its lead item, each set heavier the longer the speed takes, with a bar for
+  its time. The day is answered before the first scroll.
+- **Running heads** over each section, as in a magazine ("Pry No. 005 — What's new · 01 / 04").
+- **What's new**: a three-day strip (one tick per item, coloured by subject, taller when more
+  sources carried it); **Widely reported** with the lead's count set large and a dot per source;
+  then **a timeline** grouped by part of the day, where a coral dot marks an item only one source
+  has run. Easy to miss is retired as a column: its signal is that dot. The home page no longer
+  repeats the full river; `/new/` has it, with filters. The Wire's home-only parts ("Show the
+  other N", "continued", the end link) are removed with their styles and test.
+- **Worth the time**: the first long read's opening words set large; the rest on **the shelf**, a
+  bar for each read's time. A thank-you first line ("Many thanks to …") never leads
+  (`isAcknowledgement()`; the pipeline picked one for issue 005).
+- **Our stories**: after the open story, two to a row on wide screens, set smaller.
+- **Questions**: the connections ring sits beside the list, recently moved questions circled. This
+  brings back a picture of how questions connect, which #49 retired from the home page as a chain;
+  the ring is the connections page's own drawing, small and without labels, not the chain.
+
+Kept from #48: "Widely reported", not the canvas's "Most carried" ("carried" is trade jargon).
+Rejected on the canvas: findings cards with large figures for the papers and a two-column shelf
+(the owner called them odd and asked to revert); the first read's quote crossing the margin (it
+collides with the pinned section marks); a drawn frame left on the canvas.
+Not done here, for the pipeline: headlines run 100–130 characters, so few items fit on one line
+(an 80-character limit when they are written would let "a line at a time" be literal), and the
+same story can arrive as several items (Saxony-Anhalt twice, Nvidia six times); they should be
+merged with their sources counted together.
+

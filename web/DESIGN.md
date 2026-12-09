@@ -123,9 +123,13 @@ the script and run it.
   paragraph that cites them); the reading column holds what you read. Below 1000px it is one column
   and the margin comes first. Breakpoints: 640px, 800px, 1000px. The page is at most 1280px wide (`--max`).
 - **Masthead**: a thin top line (motto, the day and issue, Past issues, About, search), then the name
-  set large in italic in the margin. On the home page the name sits beside the issue's contents:
-  1′ 10′ 20′ months, each with its section and today's count (on a phone, four short rows: the
-  marks alone read as a puzzle). On every other page, beside the sections. Closed by a heavy rule.
+  set large in italic in the margin. On the home page the name sits beside the **index** (#50): the
+  day in italic over a heavy rule, then a row for each speed (1′ 10′ 20′ months) with its lead
+  item: the subject's ring and a short label, the headline, and "and N more →". Each row is set
+  heavier and larger the longer its speed takes (1′ light, 10′ italic because it is a writer's
+  title, 20′ semibold, months a quieter question), and a bar under the mark shows the time (a sliver,
+  half, the whole bar, dotted for months). The top line drops the day there, since the index says
+  it. On every other page the name sits beside the sections. Closed by a heavy rule.
 - **The phone bar**: once the masthead has scrolled away, a slim plain-paper bar slides in: the name,
   then on the home page the four marks (the section you are in underlined), elsewhere the sections;
   and search. Wide screens on the home page have the pinned marks instead. While it is away it is
@@ -139,27 +143,38 @@ the script and run it.
 - **A source** sits on its own line under the headline: the publication in ink, the writer in grey
   beside it when the source's name gives one (`sourceParts()`), the subject's ring in front; the
   subject is read out with the headline. Kind-of-source marks appear only where `/new/` keys them.
-- **Home**, one section under another: the **cover** ("Today in brief": one sentence that
-  names the newest item, the first long read and the first story); then each section with its
-  **opener** (the mark large in the margin, the title in italic, a sentence on what it holds).
+- **Home**, one section under another, after the masthead's index: each section under a
+  **running head** (the issue and the section on the left, its place of four on the right, as in a
+  magazine), then its **opener** (the mark large in the margin, the title in italic, a sentence on
+  what it holds).
   - Each speed is set at its own pace: What's new a tight single column (a ticker), Worth the time
     a single column with room, Our stories one story to a row, large.
-  - What's new: **Widely reported** (items many of our sources picked up, the count of sources set
-    large; the pipeline stops counting at 12, shown as "12+") beside **Easy to miss**
-    (the newest items only one of our sources reported); then the subject filters and the first
-    eight items by day, the rest behind "Show the other N". An item shown in either list above is
-    not repeated below. On a phone the clock times go (the day says enough); "Latest" stays.
-  - Worth the time: each long read opens with the writer's first lines in italic under a coral
-    quotation mark, the first one larger; the title and source follow as its caption, then "Save to
-    Readwise Reader · Share". Then Research few have noticed: three papers as cards led by **what
-    they found** (the journal and the question above, why it matters below a thin rule), three as
-    lines.
+  - What's new: the **three-day strip** (every item a thin tick in its subject's colour, placed by
+    when it came in, taller when more sources carried it; dashed lines at midnight in India; SVG,
+    positions as attributes, so the strict style policy holds), the editor's note, then **Widely
+    reported**: the item most of our sources carried leads, its count set large over a row of dots,
+    one per source, with who ran it first; four more follow, each with its own row of dots (the
+    pipeline stops counting at 12, shown as "12+"). Then **As it came in**: a timeline, the newest
+    twelve items hung off a thin rail, grouped by part of the day ("This morning", "Overnight",
+    "Yesterday evening"; `partOfDay()`), each with its time, a dot in its subject's colour on the
+    rail, and a coral dot after the source when only one of our sources has run it so far. An item
+    under Widely reported is not repeated in the timeline. The full list, with filters, is
+    `/new/`. On a phone the rail's clock times go; the part of the day says enough.
+  - Worth the time: the first long read opens with the writer's first lines set large in italic
+    under a coral quotation mark, then the title and source as its caption, then "Save to Readwise
+    Reader · Share". A first line that is a thank-you note ("Many thanks to …",
+    `isAcknowledgement()`) is no way into a piece, so the first read that opens with its writer's own
+    words leads. The rest sit on **the shelf**: one to a line, a bar for the reading time (full at
+    an hour), the minutes, the title and the publication. Then Research few have noticed: six papers
+    as numbered lines, each its question, why it matters and the journal.
   - Our stories: the first story open (the case for and against as a facing pair, filled and
-    hollow marks, then its test), the rest one to a row; **every story shows its test** as one
+    hollow marks, then its test), the rest two to a row on wide screens, set smaller; **every story shows its test** as one
     object: a heavy rule in the state's colour, the state, "We are wrong if …".
   - Questions: **Recently moved** (each question with an entry, newest first, its latest entry hung
     off it on a short rule) and **Still waiting** (the rest, quieter, two columns on desktop). Each
-    says how many others it is linked to; the connections page draws the links.
+    says how many others it is linked to. Beside them on wide screens (under them on a phone), the
+    connections ring without labels, the recently moved questions circled; the connections page
+    draws it full size with its reasons.
   - Last, **Read Pry in your feed reader**: the feed's address, a Copy link, and the RSS letter.
 - **A story page**: facts in the margin (subject, reference, date, sources, how it was drafted;
   on a phone the title comes first and the facts follow on one line), the title large; each paragraph with the quote it cites beside it in the margin; one pull quote;
@@ -178,7 +193,7 @@ the script and run it.
 
 | Page                                | What it shows                                                                                                                                                              |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                 | The cover sentence; What's new with Widely reported; reads and papers; our stories; questions by what has happened; follow by feed                                         |
+| `/`                                 | The index of the day; What's new with the strip, Widely reported and the timeline; reads and papers; our stories; questions with the ring; follow by feed                  |
 | `/stories/<ref>/`                   | Hero with claim and test state; text with citations; "In their words"; the case and what is missing; the test; background; sources; the question it feeds; how it was made |
 | `/new/`                             | Everything in What's new, by day, with subject filters and the marks key                                                                                                   |
 | `/questions/`, `/questions/<slug>/` | Questions grouped by topic, with the ring; one question's story so far, entries and tests                                                                                  |
@@ -194,23 +209,25 @@ the script and run it.
 
 ## Components (`src/components/`)
 
-| Component                            | What it is                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------ |
-| `SiteHeader`, `SiteFooter`           | The two-tier masthead (contents on home, sections elsewhere); the light footer |
-| `Opener`                             | A home section's opener: the mark in the margin, title, sentence, count        |
-| `Carried`                            | Widely reported and Easy to miss, above What’s new                             |
-| `SectionHead`, `TitleBlock`          | A section's title on inner pages; a page's h1 with its note                    |
-| `SpeedKey`                           | The three speeds, linking into the home page                                   |
-| `StoryCard`, `StoryChart`            | One story, open (with its case and test) or as a list entry; its figure        |
-| `Cited`                              | Our text with [n] turned into citation numbers coloured by kind of source      |
-| `Mark`, `StatusIcon`, `StatusTag`    | A source's mark; a test's icon; icon plus word                                 |
-| `Pulse`, `Wire`                      | The 72-hour strip; the river of short items by day, with filters               |
-| `ReadCard`, `PaperCard`, `PaperLine` | A long read; a paper as a card; a paper as one line                            |
-| `QuestionsNow`                       | Questions recently moved and still waiting (data from `byActivity()`)          |
-| `SourceLine`, `ReadLater`            | A source under its headline; save-for-later and share links                    |
-| `TestObject`                         | A story's test, drawn the same everywhere                                      |
-| `FollowFeed`                         | The end of the home page: the feed's address and how to use it                 |
-| `Ring`                               | The connections ring (SVG, drawn at build time; class `ringmap`)               |
+| Component                            | What it is                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `SiteHeader`, `SiteFooter`           | The two-tier masthead (the index of the day on home, sections elsewhere); the light footer |
+| `Opener`                             | A home section's running head and opener: the mark in the margin, title, sentence, count   |
+| `Carried`                            | Widely reported, above What’s new: the lead with its count, a dot per source               |
+| `Ticks`, `Rail`                      | The three-day strip; the timeline of What’s new by part of the day                         |
+| `ReadLine`                           | A long read on the shelf: a bar for its reading time, title, publication                   |
+| `SectionHead`, `TitleBlock`          | A section's title on inner pages; a page's h1 with its note                                |
+| `SpeedKey`                           | The three speeds, linking into the home page                                               |
+| `StoryCard`, `StoryChart`            | One story, open (with its case and test) or as a list entry; its figure                    |
+| `Cited`                              | Our text with [n] turned into citation numbers coloured by kind of source                  |
+| `Mark`, `StatusIcon`, `StatusTag`    | A source's mark; a test's icon; icon plus word                                             |
+| `Pulse`, `Wire`                      | The 72-hour strip; the river of short items by day, with filters                           |
+| `ReadCard`, `PaperCard`, `PaperLine` | A long read; a paper as a card; a paper as one line                                        |
+| `QuestionsNow`                       | Questions recently moved and still waiting (data from `byActivity()`)                      |
+| `SourceLine`, `ReadLater`            | A source under its headline; save-for-later and share links                                |
+| `TestObject`                         | A story's test, drawn the same everywhere                                                  |
+| `FollowFeed`                         | The end of the home page: the feed's address and how to use it                             |
+| `Ring`                               | The connections ring (SVG, drawn at build time; class `ringmap`)                           |
 
 ## Honesty rules
 
