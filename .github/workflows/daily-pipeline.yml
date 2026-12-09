@@ -57,7 +57,7 @@ jobs:
     needs: resolve-mode
     if: needs.resolve-mode.outputs.mode != 'deploy-only'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -104,9 +104,9 @@ jobs:
         run: |
           MODE="${{ needs.resolve-mode.outputs.mode }}"
           if [ "${MODE}" = "full-am" ]; then
-            fathom run-daily --slot am --max-pdfs 120 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
+            fathom run-daily --slot am --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
           elif [ "${MODE}" = "full-pm" ]; then
-            fathom run-daily --slot pm --max-pdfs 120 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
+            fathom run-daily --slot pm --max-pdfs 40 --max-packets 7 --max-papers 12 --max-indies 8 --max-stream 26 --min-healthy 250
           else
             fathom ingest --no-pdfs --no-openalex --no-radar
             fathom stream --max-entries 26
