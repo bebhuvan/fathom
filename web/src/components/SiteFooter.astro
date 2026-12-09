@@ -54,10 +54,19 @@ const n = latest.counts;
           <li>
             <a href="/#follow-h">Follow in a feed reader</a>
           </li>
+          <li>
+            <a href={site.repo.url} rel="noopener" target="_blank">
+              Source on {site.repo.label}
+            </a>
+          </li>
         </ul>
       </nav>
       <p class="foot-licence">
-        {site.name}’s words and data:{" "}
+        Code:{" "}
+        <a href={`${site.repo.url}/blob/main/LICENSE`} rel="noopener" target="_blank">
+          {site.repo.licence}
+        </a>
+        . {site.name}’s words and data:{" "}
         <a href={site.licence.url} rel="license">
           {site.licence.name}
         </a>

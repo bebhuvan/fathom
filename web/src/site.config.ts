@@ -13,6 +13,12 @@ export const site = {
   url: process.env["SITE_URL"] ?? "https://pry.bebhuvan.com",
   /** Who makes Fathom, and how to reach them. Shown on About and in the footer. */
   owner: { name: "Bhuvan", url: "https://bebhuvan.com", email: "bhuvan@bebhuvan.com" },
+  /** Open-source repository for the pipeline and site (MIT licensed). */
+  repo: {
+    url: "https://github.com/bebhuvan/fathom",
+    label: "GitHub",
+    licence: "MIT",
+  },
   /**
    * Fathom's own words and data (stories, summaries, questions, tests). Quoted and linked material
    * stays with its owners. DECISIONS.md #32.
