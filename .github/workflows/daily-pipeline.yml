@@ -133,7 +133,7 @@ jobs:
           git add data/site_cache/
           if ! git diff --staged --quiet; then
             git commit -m "chore(edition): refresh site_cache (${{ needs.resolve-mode.outputs.mode }})"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
 
