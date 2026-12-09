@@ -1,6 +1,6 @@
 # Checks the public site (web/) on every push and pull request: formatting, types, tests, build,
-# checks on the built pages, and a dependency audit. It does not deploy.
-name: Site verify
+# checks on the built pages, and a dependency audit. Deploys automatically on push to main.
+name: Site verify & deploy
 
 on:
   push:
@@ -8,6 +8,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: site-deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -22,6 +26,9 @@ jobs:
         with:
           working_directory: web
       - run: pnpm install --frozen-lockfile
-      # The site builds from the pipeline's output in data/site_cache. Until that output is
-      # committed or fetched in CI, point FATHOM_DATA_DIR at wherever it lives.
       - run: pnpm verify
+      - name: Deploy to Cloudflare Workers (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler@4.171.0 deploy

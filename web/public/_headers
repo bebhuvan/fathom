@@ -17,3 +17,9 @@
 
 /sw.js
   Cache-Control: no-cache
+
+/search-index.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/feed.xml
+  Cache-Control: public, max-age=0, must-revalidate

@@ -279,13 +279,18 @@ def build_and_export_edition(
     max_indies: int = 8,
     max_stream: int = 26,
     refresh_open_data: bool = True,
+    edition_slot: str | None = None,
 ) -> dict:
     seed_field_guides(conn, config)
     if refresh_open_data:
         refresh_indicators(conn, config)
     ensure_thread_centroids(conn, router)
 
-    edition_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
+    slot = (edition_slot or "").strip().lower()
+    if slot and slot not in ("am", "pm"):
+        raise ValueError(f"Unsupported edition_slot={edition_slot!r}; expected 'am' or 'pm'")
+    base_slug = time.strftime("edition-%Y-%m-%d", time.gmtime())
+    edition_slug = f"{base_slug}-{slot}" if slot else base_slug
     print(f"[compose] assembling candidates for {edition_slug}", file=sys.stderr, flush=True)
     candidates = assemble_edition_candidates(
         conn, config, router, max_packets=max_packets + 6, edition_slug=edition_slug

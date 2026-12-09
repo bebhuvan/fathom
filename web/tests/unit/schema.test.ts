@@ -52,3 +52,17 @@ test("stream entries carry edition cross-links and multi-source related links", 
   assert.equal(parsed.data.entries[0]?.edition_accession_id, "GP·004·01");
   assert.equal(parsed.data.entries[0]?.related_links.length, 1);
 });
+
+test("twice-daily edition slugs (-am / -pm) are accepted", () => {
+  assert.equal(editionFile.safeParse(edition({ edition_slug: "edition-2026-12-09-am" })).success, true);
+  assert.equal(editionFile.safeParse(edition({ edition_slug: "edition-2026-12-09-pm" })).success, true);
+  assert.equal(editionFile.safeParse(edition({ edition_slug: "edition-2026-12-09-noon" })).success, false);
+  assert.equal(
+    streamFile.safeParse({
+      edition_slug: "edition-2026-12-09-pm",
+      updated_at: "2026-12-09T12:30:00Z",
+      entries: [],
+    }).success,
+    true,
+  );
+});

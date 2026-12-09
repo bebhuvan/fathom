@@ -172,7 +172,7 @@ const deaccessioned = z.object({
 });
 
 export const editionFile = z.object({
-  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}$/),
+  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}(?:-(?:am|pm))?$/),
   generated_at: isoDateTime,
   telemetry: z.object({
     feeds_checked: z.number().int().nonnegative(),
@@ -335,7 +335,7 @@ const streamLink = z.object({
 
 /** The day's wire: every item that moved, one machine-written line each, linked to its source. */
 export const streamFile = z.object({
-  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}$/),
+  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}(?:-(?:am|pm))?$/),
   updated_at: isoDateTime,
   entries: z.array(
     z.object({
