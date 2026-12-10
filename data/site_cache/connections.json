@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:13:56Z",
+  "updated_at": "2026-12-10T11:15:08Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -241,9 +241,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": true,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -261,9 +261,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 8
     },
     {
       "slug": "economics-of-foundation-models",
@@ -301,9 +301,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 14,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 17
+      "weight": 16
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -381,9 +381,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -401,9 +401,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 4
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -441,9 +441,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -481,7 +481,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -1309,47 +1309,91 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7006\u00b7S06",
+      "accession_id": "AI\u00b7006\u00b7S96",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "GP"
+        "EC"
       ],
-      "region_lens": "global",
+      "region_lens": "china-asia",
       "primary_class": "AI",
       "secondary_classes": [
-        "GP"
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Nscale pauses $45bn Anthropic datacentre construction in West Virginia after cash crunch, cutting CEO salary to $1",
+      "url": "https://www.theguardian.com/business/live/2026/dec/10/uk-house-price-falls-demand-falters-recovery-stock-markets-ftse-fed-nvidia-latest-news-updates",
+      "source_name": "The Guardian Business",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7006\u00b7S108",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "HI"
       ],
       "themes": [],
-      "headline": "Nvidia warns of material fines from export-control violations in delayed quarterly filing",
-      "url": "https://www.semafor.com/article/12/09/2026/nvidia-warns-of-material-fines-issues-top-brass-15-million-apiece",
-      "source_name": "Semafor",
+      "headline": "Sinocism\u2019s Sharp China covered the December Politburo readout, Central Economic Work Conference, NDAA chip crackdowns, and Nvidia-gate ahead of the G20 summit",
+      "url": "https://sinocism.com/p/sharp-china-politburo-meeting-and",
+      "source_name": "Sinocism (Bill Bishop)",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7006\u00b7S101",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Indian Prime Minister Narendra Modi begins a four-nation trade diplomacy tour of Czechia, Canada, the United States, and Belgium on December 10",
+      "url": "https://www.ft.com/content/6200b9e7-2577-4867-9018-696b197abaab?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Global Economy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7006\u00b7S67",
+      "accession_id": "HI\u00b7006\u00b7S112",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
-        "EC",
-        "GP"
+        "EC"
       ],
-      "region_lens": "global",
-      "primary_class": "AI",
+      "region_lens": "us-eu",
+      "primary_class": "HI",
       "secondary_classes": [
-        "EC",
-        "GP"
+        "EC"
       ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Nvidia missed its 10-Q filing deadline after flagging material weaknesses following revelations of CEO Jensen Huang\u2019s affairs, with shares falling nearly 6% Monday and nearly 8% Friday",
-      "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "themes": [],
+      "headline": "The Trump administration revoked the American Bar Association\u2019s authority to accredit law schools",
+      "url": "https://www.cnbc.com/2026/12/10/trump-american-bar-association-accrediting-law-schools.html",
+      "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -1380,7 +1424,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7006\u00b7S26",
+      "accession_id": "AI\u00b7006\u00b7S89",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1392,33 +1436,10 @@
       "secondary_classes": [
         "GP"
       ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Nvidia disclosed SEC, Justice, and Commerce Department investigations over export-control compliance and Jensen Huang conduct, warning of significant fines",
-      "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
-      "source_name": "Wired",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7006\u00b7S13",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
       "themes": [],
-      "headline": "Federal Reserve lifts interest rates for second time in 2026 despite Trump demands",
-      "url": "https://foreignpolicy.com/2026/12/09/federal-reserve-raises-interest-rates-trump-kevin-warsh-inflation/",
-      "source_name": "Foreign Policy",
+      "headline": "Nvidia faces material fines over Taiwan deliveries of controlled products to one customer amid US export-control review",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
+      "source_name": "Bloomberg Technology",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -1445,22 +1466,22 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7006\u00b7S19",
+      "accession_id": "SO\u00b7006\u00b7S87",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
       "secondary_domains": [
         "GP"
       ],
-      "region_lens": "global",
-      "primary_class": "EC",
+      "region_lens": "india",
+      "primary_class": "SO",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "Trump aide Natalie Harp emailed Federal Reserve board members demanding interest-rate cuts ahead of Wednesday's rate decision",
-      "url": "https://www.ft.com/content/b7038898-3d17-49fd-a619-8093cab65a36?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "headline": "UK bans children under 16 from accessing social media starting May 26, 2027, requiring platforms to enforce age verification on services with infinite scrolling and recommender algorithms",
+      "url": "https://www.medianama.com/2026/12/223-uk-social-media-ban-under-16s-2027/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
