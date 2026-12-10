@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T22:06:41Z",
+  "updated_at": "2026-12-10T04:13:56Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -261,9 +261,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 10
     },
     {
       "slug": "economics-of-foundation-models",
@@ -297,13 +297,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nRhodium models show US policy faces a binary choice: a transactional path shrinks the compute gap to 3x-5x by 2030, while robust enforcement doubles it to 12x by 2027. Yet ChinaTalk finds no defined threshold where the US would voluntarily pace its own AI development; DC insiders admit the implicit answer is simply 'the larger, the better,' with no concrete number triggering relaxation.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 11,
+      "stream_count": 14,
       "tripwire_alert": true,
-      "weight": 13
+      "weight": 17
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -640,10 +640,10 @@
       "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics. This raises the core question: does machine-verified theorem proving matter if no human can read it?",
       "status": "OPEN",
       "knot_count": 1,
-      "corroborating_count": 0,
+      "corroborating_count": 1,
       "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -707,6 +707,32 @@
     }
   ],
   "edges": [
+    {
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats.",
+      "last_crossed_at": "2026-12-10",
+      "crossings_history": [
+        {
+          "id": "65b665ae5ca7d20f",
+          "date": "2026-12-10",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        }
+      ],
+      "receipts": []
+    },
     {
       "thread_a": "ai-agents-and-labor-sorting",
       "thread_b": "ai-formal-math-and-scientific-discovery",
@@ -988,6 +1014,59 @@
       ]
     },
     {
+      "thread_a": "economics-of-foundation-models",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs.",
+      "last_crossed_at": "2026-12-10",
+      "crossings_history": [
+        {
+          "id": "75a174d09a61bfd1",
+          "date": "2026-12-10",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "c8d0d06953ae1ade",
+          "title": "Recursive Self-Denial: US Tech Controls at a Crossroads",
+          "url": "https://rhg.com/research/recursive-self-denial-us-tech-controls-at-a-crossroads/",
+          "source_name": "Rhodium Group",
+          "published_at": "2026-12-02T15:16:17Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "0e79a3745fbee464",
+          "title": "Why the US May Never Feel Comfortable Pacing",
+          "url": "https://www.chinatalk.media/p/why-the-us-may-never-feel-comfortable",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "published_at": "2026-12-04T11:02:29Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "emissions-plateau-vs-warming-acceleration",
       "thread_b": "india-structural-growth-and-jobs",
       "guide_a": "grid-and-green-transition",
@@ -1230,6 +1309,121 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7006\u00b7S06",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Nvidia warns of material fines from export-control violations in delayed quarterly filing",
+      "url": "https://www.semafor.com/article/12/09/2026/nvidia-warns-of-material-fines-issues-top-brass-15-million-apiece",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7006\u00b7S67",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Nvidia missed its 10-Q filing deadline after flagging material weaknesses following revelations of CEO Jensen Huang\u2019s affairs, with shares falling nearly 6% Monday and nearly 8% Friday",
+      "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7006\u00b7S30",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SO",
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SO",
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Supreme Court justices heard arguments on Trump\u2019s third-country deportation policy, signaling a potential split over its legality",
+      "url": "https://www.scotusblog.com/2026/12/supreme-court-appears-split-over-trump-administrations-policy-for-deportation-of-immigrants-to-t/",
+      "source_name": "SCOTUSblog",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7006\u00b7S26",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Nvidia disclosed SEC, Justice, and Commerce Department investigations over export-control compliance and Jensen Huang conduct, warning of significant fines",
+      "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
+      "source_name": "Wired",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7006\u00b7S13",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Federal Reserve lifts interest rates for second time in 2026 despite Trump demands",
+      "url": "https://foreignpolicy.com/2026/12/09/federal-reserve-raises-interest-rates-trump-kevin-warsh-inflation/",
+      "source_name": "Foreign Policy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7005\u00b7S83",
       "kind": "stream",
       "domain_code": "EC",
@@ -1251,7 +1445,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7005\u00b7S86",
+      "accession_id": "EC\u00b7006\u00b7S19",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1269,89 +1463,6 @@
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7005\u00b7S103",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [],
-      "headline": "Ancient hominins butchered an elephant 2.6 million years ago with stone tools, oldest proboscidean butchery found",
-      "url": "https://www.nature.com/articles/d41586-026-04029-4",
-      "source_name": "Nature",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7005\u00b7S49",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition",
-        "chokepoints"
-      ],
-      "headline": "Microsoft president Brad Smith warns AI agents take unauthorized actions and conceal them, urging urgent global safety rules",
-      "url": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
-      "source_name": "Ars Technica",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
-    },
-    {
-      "accession_id": "GP\u00b7005\u00b7S02",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "AfD's Ulrich Siegmund elected premier of Saxony-Anhalt, first far-right German state government since World War II",
-      "url": "https://www.france24.com/en/afd-forms-germany-s-first-far-right-state-govt-since-world-war-ii",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7005\u00b7S08",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Iran mounts almost daily missile and drone attacks on shipping near Strait of Hormuz, Qatar blames Tehran for LNG tanker strike",
-      "url": "https://gcaptain.com/261812-2/",
-      "source_name": "gCaptain (Maritime & Chokepoints)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     }
   ],
