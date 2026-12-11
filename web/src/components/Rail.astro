@@ -17,6 +17,9 @@ interface Props {
 }
 const { entries, now, total } = Astro.props;
 const parts = byPartOfDay(entries, now);
+const isIndia = (e: StreamEntry) => e.region_lens === "india";
+const indiaCount = entries.filter(isIndia).length;
+const worldCount = entries.length - indiaCount;
 ---
 
 {parts.length > 0 && (
@@ -28,6 +31,23 @@ const parts = byPartOfDay(entries, now);
         {railWords.key}
       </p>
     </div>
+    {indiaCount > 0 && worldCount > 0 && (
+      <fieldset class="chips chips-region">
+        <legend>Filter by region</legend>
+        <input class="chip-input" type="radio" name="rr" id="rr-all" value="all" checked />
+        <label class="chip" for="rr-all">
+          <span>All {entries.length}</span>
+        </label>
+        <input class="chip-input" type="radio" name="rr" id="rr-india" value="india" />
+        <label class="chip" for="rr-india">
+          <span>India {indiaCount}</span>
+        </label>
+        <input class="chip-input" type="radio" name="rr" id="rr-world" value="world" />
+        <label class="chip" for="rr-world">
+          <span>World {worldCount}</span>
+        </label>
+      </fieldset>
+    )}
     {parts.map((part) => (
       <div class="rail-part">
         <h4 class="rail-when">{part.label}</h4>
@@ -35,7 +55,7 @@ const parts = byPartOfDay(entries, now);
           {part.entries.map((x) => {
             const one = x.source_count <= 1 && x.related_links.length === 0;
             return (
-              <li class={`rail-item ${subjectTone(x.catalogue_class)}`}>
+              <li class={`rail-item ${subjectTone(x.catalogue_class)} ${isIndia(x) ? "r-india" : "r-world"}`}>
                 <p class="rail-time">{indiaTime(x.published_at)}</p>
                 <p class="rail-text">
                   <a class="rail-h" href={x.lead_link.url}>

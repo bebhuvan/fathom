@@ -539,7 +539,53 @@ _EDITOR_NOTE_RETIRED_RE = re.compile(
     r"\b(?:drawers?|accessions?|tripwires?|colophons?|soundings?|unheard\s+papers?|opening\s+lines?)\b",
     re.I,
 )
+_EDITOR_NOTE_SLOP_RE = re.compile(
+    r"(?:"
+    r"\b(?:the\s+day'?s|today'?s)\s+most\s+(?:consequential|important|notable|significant)\b|"
+    r"\bdevelopments?\s+center\s+on\b|"
+    r"\bin\s+a\s+quieter\s+(?:but|yet)\b|"
+    r"\bon\s+the\s+[a-z-]+\s+front\b|"
+    r"\bin\s+the\s+realm\s+of\b|"
+    r"\bmeanwhile,\s+in\s+(?:the\s+)?(?:world|realm|field|arena)\s+of\b|"
+    r"\bunderscore(?:s|d)?\s+the\s+(?:high\s+stakes|importance|urgency|growing|fact|need)\b|"
+    r"\bhighlight(?:s|ed)?\s+the\s+(?:dual\s+nature|importance|tension|broader|growing)\b|"
+    r"\bpush(?:es|ing)?\s+the\s+boundaries\s+of\s+what\s+is\s+possible\b|"
+    r"\bcould\s+revolutionize\b|"
+    r"\ba\s+milestone\s+that\s+could\b|"
+    r"\bintense\s+scrutiny\b|"
+    r"\b(?:a\s+)?(?:stark|sobering)\s+reminder\b|"
+    r"\btestament\s+to\b|"
+    r"\bdouble-edged\s+sword\b|"
+    r"\bwatershed\s+moment\b|"
+    r"\bparadigm\s+shift\b|"
+    r"\bat\s+a\s+crossroads\b|"
+    r"\breshaping\s+the\s+landscape\b|"
+    r"\bremains\s+to\s+be\s+seen\b|"
+    r"\bshare\s+a\s+common\s+signature\b|"
+    r"\bform\s+a\s+single\s+(?:empirical\s+)?pattern\b|"
+    r"\bare\s+not\s+separate\s+stories\s+but\b"
+    r")",
+    re.I,
+)
 _MD_LINK_RE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+_BARE_REF_RE = re.compile(r"\[(?:S|D)\d+\](?!\()")
+_STACKED_LINKS_RE = re.compile(r"\]\([^()\s]+\)\s*\[")
+
+
+def find_editor_note_slop(raw_paragraphs: list[str]) -> list[str]:
+    """Return distinct banned cliché matches found in candidate editor-note paragraphs."""
+    hits: list[str] = []
+    seen: set[str] = set()
+    for raw_p in raw_paragraphs:
+        p_txt = str(raw_p or "")
+        for pat in (_EDITOR_NOTE_GREETING_RE, _EDITOR_NOTE_RETIRED_RE, _EDITOR_NOTE_SLOP_RE):
+            for m in pat.finditer(p_txt):
+                val = m.group(0).strip()
+                key = val.lower()
+                if val and key not in seen:
+                    seen.add(key)
+                    hits.append(val)
+    return hits
 
 
 def parse_editor_note_paragraphs(
@@ -550,7 +596,7 @@ def parse_editor_note_paragraphs(
     Validate and convert Editor's Note markdown paragraphs `[anchor](S1)` into
     `[[{"text": "..."}, {"text": "anchor", "url": "https://..."}], ...]` segments.
     Returns `[]` if fewer than 2 strong paragraphs or fewer than 2 resolved links exist,
-    or if greeting clichés / retired internal vocabulary appear.
+    or if greeting clichés, AI-slop platitudes, or retired internal vocabulary appear.
     """
     if not isinstance(raw_paragraphs, list) or len(raw_paragraphs) < 2 or not ref_urls:
         return []
@@ -560,7 +606,15 @@ def parse_editor_note_paragraphs(
 
     for raw_p in raw_paragraphs[:3]:
         p_txt = re.sub(r"\s+", " ", str(raw_p or "")).strip()
-        if len(p_txt) < 110 or _EDITOR_NOTE_GREETING_RE.search(p_txt) or _EDITOR_NOTE_RETIRED_RE.search(p_txt):
+        p_txt = re.sub(r"\*{1,2}([^*\n]+)\*{1,2}", r"\1", p_txt)
+        if (
+            len(p_txt) < 110
+            or _EDITOR_NOTE_GREETING_RE.search(p_txt)
+            or _EDITOR_NOTE_RETIRED_RE.search(p_txt)
+            or _EDITOR_NOTE_SLOP_RE.search(p_txt)
+            or _BARE_REF_RE.search(p_txt)
+            or _STACKED_LINKS_RE.search(p_txt)
+        ):
             continue
 
         segs: list[dict[str, str]] = []
@@ -599,7 +653,7 @@ def parse_editor_note_paragraphs(
 
     if len(parsed_paras) < 2 or total_links < 2:
         return []
-    return parsed_paras[:2]
+    return parsed_paras[:3]
 
 
 def compose_stream_editor_note(
@@ -609,8 +663,9 @@ def compose_stream_editor_note(
     soundings: list[dict] | None = None,
 ) -> list[list[dict[str, str]]]:
     """
-    Have Fathom's Editor-in-Chief write a crisp, link-dense 2-paragraph morning/stream briefing
-    at the top of `What's new` synthesizing the most consequential developments and cross-domain rhymes.
+    Have Nemotron Ultra (`lead_writer`) compose a contextual, link-grounded 2-to-3 paragraph
+    editor's note at the top of `What's new`, bridging fast-feed items, ongoing questions,
+    and Pry's own deep stories without LLM throat-clearing or wrap-up clichés.
     """
     if router is None or not router.config.nvidia_api_key or len(selected_entries) < 5:
         return []
@@ -624,16 +679,27 @@ def compose_stream_editor_note(
         if not url.startswith(("http://", "https://")):
             continue
         ref_urls[ref_key] = url
-        stream_briefs.append(
-            {
-                "ref": ref_key,
-                "domain": str(entry.get("catalogue_class") or entry.get("domain_code") or ""),
-                "badge": str(entry.get("cluster_badge") or ""),
-                "source_count": int(entry.get("source_count") or 1),
-                "source": str(lead.get("source_name") or ""),
-                "delta": _clean_text(entry.get("delta_line"), 190),
-            }
-        )
+        related_sources = [
+            str(r.get("source_name") or "").strip()
+            for r in (entry.get("related_links") or [])[:4]
+            if str(r.get("source_name") or "").strip()
+        ]
+        hook = entry.get("thread_hook") or {}
+        brief_item: dict = {
+            "ref": ref_key,
+            "domain": str(entry.get("domain_name") or entry.get("catalogue_class") or entry.get("domain_code") or ""),
+            "region": str(entry.get("region_lens") or ""),
+            "badge": str(entry.get("cluster_badge") or ""),
+            "source_count": int(entry.get("source_count") or 1),
+            "source": str(lead.get("source_name") or ""),
+            "title": _clean_text(lead.get("title"), 160),
+            "delta": _clean_text(entry.get("delta_line"), 280),
+        }
+        if related_sources:
+            brief_item["also_covered_by"] = related_sources
+        if isinstance(hook, dict) and hook.get("question"):
+            brief_item["ongoing_question"] = _clean_text(hook.get("question"), 180)
+        stream_briefs.append(brief_item)
 
     sounding_briefs: list[dict] = []
     for idx, s in enumerate((soundings or [])[:6], 1):
@@ -643,53 +709,87 @@ def compose_stream_editor_note(
         story_id = acc.lower().replace("·", "-")
         ref_key = f"D{idx}"
         ref_urls[ref_key] = f"/stories/{story_id}/"
-        sounding_briefs.append(
-            {
-                "ref": ref_key,
-                "domain": str(s.get("catalogue_class") or ""),
-                "headline": _clean_text(s.get("headline"), 140),
-                "claim": _clean_text(s.get("claim"), 220),
-            }
-        )
+        rt = s.get("running_thread") or {}
+        s_brief: dict = {
+            "ref": ref_key,
+            "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
+            "headline": _clean_text(s.get("headline"), 140),
+            "claim": _clean_text(s.get("claim"), 260),
+            "mechanism": _clean_text(s.get("mechanism"), 260),
+        }
+        if isinstance(rt, dict) and rt.get("question"):
+            s_brief["ongoing_question"] = _clean_text(rt.get("question"), 180)
+        sounding_briefs.append(s_brief)
 
     if len(stream_briefs) < 5:
         return []
 
     sys_prompt = (
-        f"You are the Editor-in-Chief of Fathom.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
-        "TASK: Write a crisp, link-dense 2-paragraph briefing to sit at the top of `What's new`.\n"
-        "Rules:\n"
-        "- Exactly 2 paragraphs (55 to 95 words each) in sharp, restrained editorial prose (like the Economist Bagehot/Buttonwood opener or Matt Levine).\n"
-        "- Paragraph 1: Highlight the day's two or three highest-consequence inflections and how they connect across domains or markets.\n"
-        "- Paragraph 2: Spot a quieter, underrated signal or primary release (and tie in an Our story `D#` if genuinely connected).\n"
-        "- EVERY paragraph MUST include at least 2 inline markdown links (2 to 4 per paragraph) using ONLY exact ref keys from `ITEMS` / `STORIES`, formatted `[natural anchor phrase](S1)` or `[our story](D1)`. NEVER write raw URLs or invent ref keys.\n"
-        "- State ONLY concrete facts/numbers present in `ITEMS` / `STORIES`.\n"
-        "- NO greeting clichés ('Good morning', 'Welcome to', 'Today's stream', 'In a rapidly changing world') and NO internal jargon ('drawer', 'accession', 'tripwire', 'thread', 'sounding').\n\n"
-        'Return ONLY valid JSON: {"paragraphs": ["First paragraph with [inline link](S1)...", "Second paragraph with [inline link](S5)..."]}'
+        f"You are the Editor-in-Chief of Pry.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
+        "TASK: Write a contextual, stylish 2-to-3 paragraph editor's note to sit at the top of `What's new`.\n"
+        "Voice & craft:\n"
+        "- Write like an FT Lex column or The Economist's Buttonwood/Bagehot at its sharpest: dry, concrete, historically and structurally aware, trusting an intelligent reader.\n"
+        "- Start cold on a concrete actor, number, ruling, or contradiction. NEVER open with throat-clearing ('The day's most consequential developments...', 'Today in...', 'Good morning', 'Welcome to', 'In a rapidly changing world').\n"
+        "- Give real context, not a paraphrase of headlines: explain the incentive, bottleneck, policy contradiction, or second-order consequence that makes two or three items illuminate each other.\n"
+        "- Write 2 or 3 substantial paragraphs (roughly 70 to 115 words each; 180 to 300 words total). Vary sentence length and paragraph structure; let concrete details carry the weight instead of adjectives.\n"
+        "- LINKING FORMAT (CRITICAL): Every link anchor MUST be a natural grammatical phrase woven INSIDE the sentence—never tacked onto the end of a sentence as a footnote or stacked back-to-back.\n"
+        "  GOOD: \"House committees released [a 253-page transcript of Jensen Huang's testimony](S1) the same week prosecutors [charged three men with smuggling Nvidia GPUs](S10).\"\n"
+        "  BAD (NEVER DO THIS): \"House committees released a 253-page transcript... [Huang's testimony](S1)[US charges three men](S10).\" or \"...in China [S1][S10].\"\n"
+        "- Keep attribution strictly accurate: never merge two separate items into one clause so that one source appears to report another source's facts.\n"
+        "- NEVER use the repetitive 'X, Y, and Z share a common signature / form a single pattern / are not separate stories' wrap-up formula, and NEVER force unrelated items under a fake umbrella thesis.\n"
+        "- When shifting to a different beat in paragraph 2 or 3, pivot directly on the subject itself. NEVER write 'On the scientific front...', 'Meanwhile, in the realm of...', 'Meanwhile, the physical substrate...', or 'In a quieter but equally significant move...'.\n"
+        "- NEVER end with a moralizing or airy wrap-up sentence ('These advances highlight the dual nature...', 'push the boundaries of what is possible', 'underscore the high stakes', 'remains to be seen', 'could revolutionize', 'a stark reminder'). End on a concrete fact, ironic contrast, or open empirical question.\n"
+        "- EVERY paragraph MUST include 2 to 4 natural inline markdown links using ONLY exact ref keys from `ITEMS` / `STORIES`. When `STORIES` is non-empty, weave in at least one `D#` story where it genuinely deepens the context. NEVER write raw URLs or invent ref keys.\n"
+        "- State ONLY facts, names, and numbers present in `ITEMS` / `STORIES` (plus plain structural context). NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
+        'Return ONLY valid JSON: {"paragraphs": ["First paragraph with [inline link](S1)...", "Second paragraph with [inline link](S4) and [our story](D1)..."]}'
     )
 
-    for role_name in ("cross_family_critic", "lead_writer"):
-        try:
-            raw, _ = router.chat_role(
-                role_name,
-                [
-                    {"role": "system", "content": sys_prompt},
-                    {
-                        "role": "user",
-                        "content": json.dumps(
-                            {"ITEMS": stream_briefs, "STORIES": sounding_briefs},
-                            ensure_ascii=False,
-                        ),
-                    },
-                ],
-                temperature=0.25,
-                max_tokens=1800,
-                json_mode=True,
-            )
-            parsed = parse_json_object(raw) or {}
-            segs = parse_editor_note_paragraphs(parsed.get("paragraphs") or [], ref_urls)
-            if segs:
-                return segs
-        except Exception:
-            continue
+    user_payload = json.dumps(
+        {"ITEMS": stream_briefs, "STORIES": sounding_briefs},
+        ensure_ascii=False,
+    )
+
+    for role_name in ("lead_writer", "cross_family_critic"):
+        messages = [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": user_payload},
+        ]
+        for attempt in range(2):
+            try:
+                raw, _ = router.chat_role(
+                    role_name,
+                    messages,
+                    temperature=0.45,
+                    max_tokens=2400,
+                    json_mode=True,
+                )
+                parsed = parse_json_object(raw) or {}
+                raw_paras = parsed.get("paragraphs") or []
+                segs = parse_editor_note_paragraphs(raw_paras, ref_urls)
+                if segs:
+                    return segs
+                if attempt == 0 and isinstance(raw_paras, list) and raw_paras:
+                    slop_hits = find_editor_note_slop(raw_paras)
+                    has_bare_refs = any(_BARE_REF_RE.search(str(p or "")) for p in raw_paras)
+                    has_stacked_links = any(_STACKED_LINKS_RE.search(str(p or "")) for p in raw_paras)
+                    if slop_hits:
+                        feedback = (
+                            f"Your draft tripped the anti-slop filter on: {slop_hits}. "
+                            "Rewrite without those clichés, throat-clearing, or wrap-up platitudes; "
+                            "keep 2-3 concrete paragraphs with 2-4 exact markdown links [anchor](S#/D#) per paragraph."
+                        )
+                    elif has_bare_refs or has_stacked_links:
+                        feedback = (
+                            "Your draft used bare [S1] tags or stacked links back-to-back at the end of a sentence. "
+                            "Weave each [natural grammatical phrase](S1) directly INSIDE the sentence (never stacked together or tacked on at the end)."
+                        )
+                    else:
+                        feedback = "Your draft had fewer than 2 valid linked paragraphs. Return 2-3 substantial paragraphs, each with at least 2 exact markdown links [anchor](S#/D#) from ITEMS/STORIES."
+                    messages = messages + [
+                        {"role": "assistant", "content": raw},
+                        {"role": "user", "content": feedback},
+                    ]
+                    continue
+            except Exception:
+                break
     return []

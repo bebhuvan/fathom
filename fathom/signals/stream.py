@@ -312,6 +312,7 @@ def discover_fast_stream_clusters(
         it["_primary_class"] = sc.primary_class
         it["_domain_conf"] = sc.domain_confidence
         it["_region_lens"] = sc.region_lens
+        it["_india_prob"] = float(getattr(sc, "india_transmission_prob", 0.0) or 0.0)
         it["_secondary_classes"] = sc.secondary_classes
         it["_themes"] = sc.themes
         vetted.append(it)
@@ -541,8 +542,14 @@ def discover_fast_stream_clusters(
         p_cls = str(lead_item["_primary_class"])
         sec_set: list[str] = []
         theme_set: list[str] = []
-        has_india_member = any(m.get("_region_lens") == "india" or m.get("region") == "india" for m in group_sorted)
-        reg_lens = "india" if has_india_member else str(lead_item.get("_region_lens") or "global")
+        lead_india_prob = float(lead_item.get("_india_prob", 0.0) or 0.0)
+        lead_is_india = (lead_item.get("_region_lens") == "india" and lead_india_prob >= 0.35) or lead_india_prob >= 0.65
+        if lead_is_india:
+            reg_lens = "india"
+        elif lead_item.get("_region_lens") == "india":
+            reg_lens = "global"
+        else:
+            reg_lens = str(lead_item.get("_region_lens") or "global")
         for m in group_sorted:
             for c in [m["_primary_class"], *m["_secondary_classes"]]:
                 if c != p_cls and c != "VA" and c in CATALOGUE_CLASSES and c not in sec_set:
@@ -739,38 +746,79 @@ def build_and_export_stream_wire(
             if s_vecs:
                 sm["centroid"] = [sum(v[d] for v in s_vecs) / len(s_vecs) for d in range(len(s_vecs[0]))]
 
-    # Merit-first shortlist (anti-spam per-source ceiling & exact-URL dedup only, zero artificial domain/wire quotas!)
+    # Two-lane merit selection (India + World) so high-signal Indian policy/macro/tech items
+    # are curated on their own merit instead of being crowded out by global-wire significance inflation.
     live_editor_enabled = bool(router and router.config.nvidia_api_key)
-    pool_cap = min(120, max(max_entries + 24, int(max_entries * 1.5))) if live_editor_enabled else max_entries
 
-    selected: list[dict] = []
-    source_counts: dict[str, int] = defaultdict(int)
-    family_counts: dict[str, int] = defaultdict(int)
-    seen_lead_urls: set[str] = set()
+    def _shortlist_lane(clusters: list[dict], cap: int) -> list[dict]:
+        out: list[dict] = []
+        src_counts: dict[str, int] = defaultdict(int)
+        fam_counts: dict[str, int] = defaultdict(int)
+        seen_urls: set[str] = set()
+        for cl in clusters:
+            if len(out) >= cap:
+                break
+            lead_src = cl["lead"]["source_id"]
+            lead_canon = str(cl["lead"].get("canonical_url") or cl["lead"].get("url") or "").strip()
+            if lead_canon and lead_canon in seen_urls:
+                continue
+            fam = _source_family_key(lead_src)
+            if src_counts[lead_src] >= (4 if cl["badge"] == "CONVERGED" else 3):
+                continue
+            if fam_counts[fam] >= 6 and cl["badge"] != "CONVERGED":
+                continue
+            out.append(cl)
+            if lead_canon:
+                seen_urls.add(lead_canon)
+            src_counts[lead_src] += 1
+            fam_counts[fam] += 1
+        return out
 
-    for cl in raw_clusters:
-        if len(selected) >= pool_cap:
-            break
-        lead_src = cl["lead"]["source_id"]
-        lead_canon = str(cl["lead"].get("canonical_url") or cl["lead"].get("url") or "").strip()
-        if lead_canon and lead_canon in seen_lead_urls:
-            continue
-        fam = _source_family_key(lead_src)
-        if source_counts[lead_src] >= (4 if cl["badge"] == "CONVERGED" else 3):
-            continue
-        if family_counts[fam] >= 6 and cl["badge"] != "CONVERGED":
-            continue
-        selected.append(cl)
-        if lead_canon:
-            seen_lead_urls.add(lead_canon)
-        source_counts[lead_src] += 1
-        family_counts[fam] += 1
+    india_raw = [cl for cl in raw_clusters if cl["region_lens"] == "india"]
+    world_raw = [cl for cl in raw_clusters if cl["region_lens"] != "india"]
 
-    stream_editor_meta: dict = {"mode": "deterministic_fallback", "speed": "stream", "selected_count": min(len(selected), max_entries)}
-    if live_editor_enabled and len(selected) > 1:
-        selected, stream_editor_meta = select_stream_clusters_with_editor(router, selected, target_count=max_entries)
+    india_target = min(len(india_raw), max(1, round(max_entries * 0.25))) if india_raw else 0
+    world_target = max(0, max_entries - india_target)
+
+    india_cap = min(36, max(india_target + 10, int(india_target * 1.6))) if live_editor_enabled else india_target
+    world_cap = min(96, max(world_target + 16, int(world_target * 1.5))) if live_editor_enabled else world_target
+
+    india_pool = _shortlist_lane(india_raw, india_cap) if india_target > 0 else []
+    world_pool = _shortlist_lane(world_raw, world_cap) if world_target > 0 else []
+
+    stream_editor_meta: dict = {
+        "mode": "deterministic_fallback",
+        "speed": "stream",
+        "india_pool": len(india_pool),
+        "world_pool": len(world_pool),
+    }
+
+    if live_editor_enabled and len(india_pool) > india_target and india_target > 0:
+        india_sel, ind_meta = select_stream_clusters_with_editor(router, india_pool, target_count=india_target)
+        stream_editor_meta["mode"] = ind_meta.get("mode", "editor_selected")
     else:
-        selected = selected[:max_entries]
+        india_sel = india_pool[:india_target]
+
+    world_needed = max(0, max_entries - len(india_sel))
+    if live_editor_enabled and len(world_pool) > world_needed and world_needed > 0:
+        world_sel, wld_meta = select_stream_clusters_with_editor(router, world_pool, target_count=world_needed)
+        stream_editor_meta["mode"] = wld_meta.get("mode", stream_editor_meta["mode"])
+    else:
+        world_sel = world_pool[:world_needed]
+
+    # Interleave top World & India items so the Editor's Note sees both lanes in its top 18
+    selected = sorted(india_sel + world_sel, key=lambda c: (-float(c["score"]), -int(c["lead"]["published_ts"])))
+    if len(selected) < max_entries:
+        picked_ids = {c["cluster_id"] for c in selected}
+        for cl in raw_clusters:
+            if len(selected) >= max_entries:
+                break
+            if cl["cluster_id"] not in picked_ids:
+                selected.append(cl)
+                picked_ids.add(cl["cluster_id"])
+    stream_editor_meta["selected_count"] = len(selected)
+    stream_editor_meta["india_selected"] = sum(1 for c in selected if c["region_lens"] == "india")
+    stream_editor_meta["world_selected"] = sum(1 for c in selected if c["region_lens"] != "india")
 
     def _delta_matches_cluster(delta: str, cl: dict) -> bool:
         """Verify at least 1 substantive token (`>=4` chars) or number in `delta` comes from `cl`'s own members!"""

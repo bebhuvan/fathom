@@ -936,6 +936,24 @@ html[data-offline-saved] .offline {
 .wire:has(#wf-VA:checked) .day:not(:has(.c-va)) {
   display: none;
 }
+/* Region filter (All / India / World) on /new/ and the home rail; composes with subject filters. */
+.chips-region {
+  margin-bottom: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--hair);
+}
+.wire:has(#wr-india:checked) .item:not(.r-india),
+.wire:has(#wr-world:checked) .item:not(.r-world),
+.wire:has(#wr-india:checked) .day:not(:has(.r-india)),
+.wire:has(#wr-world:checked) .day:not(:has(.r-world)) {
+  display: none;
+}
+.rail:has(#rr-india:checked) .rail-item:not(.r-india),
+.rail:has(#rr-world:checked) .rail-item:not(.r-world),
+.rail:has(#rr-india:checked) .rail-part:not(:has(.r-india)),
+.rail:has(#rr-world:checked) .rail-part:not(:has(.r-world)) {
+  display: none;
+}
 
 /* ---------- Worth the time ---------- */
 

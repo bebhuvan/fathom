@@ -32,6 +32,9 @@ const {
 const DayHeading = dayLevel === 2 ? "h2" : "h3";
 const days = byDay(entries);
 const present = subjectOrder.filter((c) => entries.some((e) => e.catalogue_class === c));
+const isIndia = (e: StreamEntry) => e.region_lens === "india";
+const indiaCount = entries.filter(isIndia).length;
+const worldCount = entries.length - indiaCount;
 const weekday = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "Asia/Kolkata" });
 let index = 0;
 const rows = days.map((d) => {
@@ -45,6 +48,23 @@ const rows = days.map((d) => {
 ---
 
 <div class="wire">
+  {indiaCount > 0 && worldCount > 0 && (
+    <fieldset class="chips chips-region">
+      <legend>Filter by region</legend>
+      <input class="chip-input" type="radio" name="wr" id="wr-all" value="all" checked />
+      <label class="chip" for="wr-all">
+        <span>All {entries.length}</span>
+      </label>
+      <input class="chip-input" type="radio" name="wr" id="wr-india" value="india" />
+      <label class="chip" for="wr-india">
+        <span>India {indiaCount}</span>
+      </label>
+      <input class="chip-input" type="radio" name="wr" id="wr-world" value="world" />
+      <label class="chip" for="wr-world">
+        <span>World {worldCount}</span>
+      </label>
+    </fieldset>
+  )}
   {present.length > 1 && (
     <fieldset class="chips">
       <legend>Filter by subject</legend>
@@ -81,7 +101,7 @@ const rows = days.map((d) => {
             const hasQuestion = Boolean(anchors && qSlug && knownQuestionSlugs?.has(qSlug));
             return (
               <li
-                class={`item ${subjectTone(x.catalogue_class)}${first ? " item-latest" : ""}`}
+                class={`item ${subjectTone(x.catalogue_class)} ${isIndia(x) ? "r-india" : "r-world"}${first ? " item-latest" : ""}`}
                 id={anchors ? itemAnchor("e", x.accession_id) : undefined}
               >
                 <p class="item-time">

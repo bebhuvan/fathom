@@ -669,6 +669,15 @@ def test_editor_note_parser_validates_links_and_blocks_greeting_slop(tmp_path: P
     )
     assert bad == []
 
+    slop = parse_editor_note_paragraphs(
+        [
+            "The day's most consequential developments center on [the ECB release](S1) and underscore the high stakes for European bond desks.",
+            "On the scientific front, [our analysis](D1) highlights the dual nature of today's news and pushes the boundaries of what is possible.",
+        ],
+        refs,
+    )
+    assert slop == []
+
     # Offline router returns [] cleanly
     cfg = FathomConfig(db_path=tmp_path / "en.db", nvidia_api_key="", gemini_api_key="")
     assert compose_stream_editor_note(NIMRouter(cfg, sleeper=lambda _: None), [{"lead_link": {"url": "https://ex.test/1"}, "delta_line": "x"}] * 6) == []
