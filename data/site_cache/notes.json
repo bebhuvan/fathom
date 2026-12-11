@@ -1,6 +1,54 @@
 {
-  "updated_at": "2026-12-10T04:12:05Z",
+  "updated_at": "2026-12-11T03:05:03Z",
   "notes": [
+    {
+      "id": "note-2026-12-11-am",
+      "edition_slug": "edition-2026-12-11-am",
+      "edition_no": 7,
+      "published_at": "2026-12-11T03:05:03Z",
+      "kicker": "AI & Export Controls",
+      "headline": "The Chip That Became a Foreign Policy",
+      "paragraphs": [
+        [
+          {
+            "text": "Nvidia’s response to alleged China diversion is to become the landlord of the AI boom: "
+          },
+          {
+            "text": "retain ownership of chips supplied to cloud providers",
+            "url": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion"
+          },
+          {
+            "text": ", add physical inspections, and cut "
+          },
+          {
+            "text": "Jensen Huang’s pay to $1",
+            "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss"
+          },
+          {
+            "text": " while warning of potential fines. The first two ideas are supply-chain controls; the third is corporate governance theater. The real admission is that the chip was never just a chip. It was a strategic asset with a destination problem."
+          }
+        ],
+        [
+          {
+            "text": "That makes Nvidia’s troubles unusually revealing. The company is simultaneously being treated as a defense contractor, an intelligence target, and a public utility, while the "
+          },
+          {
+            "text": "SEC, DOJ, and Commerce Department investigate",
+            "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c?syn-25a6b1a6=1"
+          },
+          {
+            "text": " its Taiwan deliveries. Meanwhile, "
+          },
+          {
+            "text": "DeepSeek is reportedly targeting a $250 billion Shanghai valuation",
+            "url": "https://www.scmp.com/tech/article/3377612/chinese-ai-champion-deepseek-said-target-us250-billion-valuation-shanghai-ipo"
+          },
+          {
+            "text": ", nearly tripling its worth in months. The market is pricing Chinese AI as if the export rules are a speed bump rather than a wall."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-10-pm",
       "edition_slug": "edition-2026-12-10-pm",

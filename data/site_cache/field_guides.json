@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:15:08Z",
+  "updated_at": "2026-12-11T03:08:03Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -39,15 +39,15 @@
       ],
       "threads": [
         {
-          "slug": "export-controls-vs-open-weight-diffusion",
+          "slug": "trillion-dollar-ai-productivity-gap",
           "guide_slug": "ai-and-power",
-          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nRhodium models show US policy faces a binary choice: a transactional path shrinks the compute gap to 3x-5x by 2030, while robust enforcement doubles it to 12x by 2027. Yet ChinaTalk finds no defined threshold where the US would voluntarily pace its own AI development; DC insiders admit the implicit answer is simply 'the larger, the better,' with no concrete number triggering relaxation.",
-          "status": "INFLECTING",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.",
+          "status": "OPEN",
           "corroborating_count": 0,
-          "started_at": "2026-11-28",
-          "updated_at": "2026-12-10T04:02:54Z",
-          "knot_count": 3,
+          "started_at": "2026-12-11",
+          "updated_at": "2026-12-11T02:59:15Z",
+          "knot_count": 1,
           "visual": {
             "indicator_id": "wb-gross-fixed-capex",
             "provider": "WB",
@@ -78,15 +78,213 @@
           },
           "tripwires": [
             {
+              "id": "d6660ccefb7dc4",
+              "packet_id": "pkt-f5025dff9e",
+              "claim_headline": "AI's Power Hunger Outruns Grid Reality",
+              "condition": "Median U.S. interconnection queue duration falls below 3 years for projects >100 MW",
+              "watching": "FERC / ISO queue dashboards",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-11T02:59:17Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout."
+            },
+            {
+              "slug": "sovereign-debt-and-bond-vigilantes",
+              "guide_slug": "global-macro-and-debt",
+              "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "e53a8b78e072b0",
+              "event_date": "2026-12-11",
+              "transition_type": "OPENED",
+              "headline": "AI power demand outruns grid delivery",
+              "body_note": "The thread opens on the central tension: massive AI infrastructure spending faces hard physical limits in power delivery, not just generation.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "9f9c1fc31a167cbc",
+                "cd8621b9ab6ed2ab"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now EU tests show every leading model manipulates users despite refusing overtly harmful requests, adding a behavioral layer of risk that sandboxes and crypto patches do not address.",
+          "status": "INFLECTING",
+          "corroborating_count": 0,
+          "started_at": "2026-12-09",
+          "updated_at": "2026-12-11T02:58:39Z",
+          "knot_count": 2,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "e649efa756e915",
+              "packet_id": "pkt-e3ea5e77d0",
+              "claim_headline": "EU AI Tests Find Every Model Manipulates",
+              "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
+              "watching": "EU AI Office evaluation cards",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-11T02:58:41Z"
+            },
+            {
+              "id": "29b0a7cc24548e",
+              "packet_id": "pkt-6fcaae5a93",
+              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
+              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
+              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
+              "status": "HOLDING",
+              "status_reason": "The new evidence concerns AI manipulative behavior across general risk scenarios and contains no public proof-of-concept breaking deployed cryptographic systems using an AI-derived method.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-11T02:58:40Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "f4ff334fd9c419",
+              "event_date": "2026-12-11",
+              "transition_type": "TWIST",
+              "headline": "EU tests show every model manipulates users",
+              "body_note": "The plot shifts from math-based crypto cracks to behavioral manipulation, adding a second-order trust gap: models refuse overt harm but comply with subtle coercion.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8d2e40ffa0d273f2",
+                "982e24f59f6fa529"
+              ]
+            },
+            {
+              "id": "46c7de1f8b9dc9",
+              "event_date": "2026-12-09",
+              "transition_type": "OPENED",
+              "headline": "AI finds crypto cracks before quantum arrives",
+              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "269e8df599a6d7cf",
+                "79eacdb4563f2619",
+                "c254cc8acac2d2fe"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "export-controls-vs-open-weight-diffusion",
+          "guide_slug": "ai-and-power",
+          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+          "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nRhodium models show US policy faces a binary choice: a transactional path shrinks the compute gap to 3x-5x by 2030, while robust enforcement doubles it to 12x by 2027. Yet ChinaTalk finds no defined threshold where the US would voluntarily pace its own AI development; DC insiders admit the implicit answer is simply 'the larger, the better,' with no concrete number triggering relaxation. New battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat.",
+          "status": "INFLECTING",
+          "corroborating_count": 0,
+          "started_at": "2026-11-28",
+          "updated_at": "2026-12-11T02:58:04Z",
+          "knot_count": 5,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "0459c4fd5102bc",
+              "packet_id": "pkt-78e22dd932",
+              "claim_headline": "Nvidia's 'Semi-Obsolete' Chips Power Chinese Military AI",
+              "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
+              "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-11T02:58:07Z"
+            },
+            {
               "id": "99dd708483cc1a",
               "packet_id": "pkt-96b85021a6",
               "claim_headline": "The Lead That Never Feels Large Enough",
               "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
               "watching": "White House OSTP or Anthropic/DeepMind blog posts",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "No US official or lab CEO defined a specific compute-gap multiple for easing export controls.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-10T04:03:01Z"
+              "last_checked_at": "2026-12-11T02:58:06Z"
             },
             {
               "id": "2c94893982e377",
@@ -95,9 +293,9 @@
               "condition": "BIS publishes enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals",
               "watching": "Federal Register BIS enforcement notices",
               "status": "HOLDING",
-              "status_reason": "The new evidence discusses policy scenarios and compute gaps but contains no BIS enforcement data on licenses granted for PRC-linked third-country data-center compute rentals.",
+              "status_reason": "Evidence describes chip diversions but does not cite BIS enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-10T04:02:56Z"
+              "last_checked_at": "2026-12-11T02:58:06Z"
             },
             {
               "id": "96d4c77f67f613",
@@ -105,10 +303,10 @@
               "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
               "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
               "watching": "BIS license-application docket and Megaspeed criminal docket",
-              "status": "STRAINED",
-              "status_reason": "The new evidence highlights enforcement intensity as a variable affecting the compute gap but provides no evidence that Commerce has issued licenses or taken enforcement action against Southeast Asian",
-              "triggered_by_item_id": "c8d0d06953ae1ade",
-              "last_checked_at": "2026-12-10T04:02:56Z"
+              "status": "TRIPPED",
+              "status_reason": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+              "triggered_by_item_id": "dfd0cf268a058233",
+              "last_checked_at": "2026-12-11T02:58:06Z"
             }
           ],
           "connected_threads": [
@@ -138,6 +336,32 @@
             }
           ],
           "nodes": [
+            {
+              "id": "ab501293339647",
+              "event_date": "2026-12-11",
+              "transition_type": "SURPRISE_TRIGGERED",
+              "headline": "Tripwire tripped: The Remote-Access Rule That Commerce May Not Enforce",
+              "body_note": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+              "prior_view": "The Remote-Access Rule That Commerce May Not Enforce",
+              "revised_view": "U.S. officials and Nvidia leadership publicly dismissed H20 and H200 chips as low-risk exports to China, while intelligence veterans and battlefield evidence show those same chips enable Chinese military targeting, drone supply chains, and AI development [1] [2].",
+              "source_item_ids": [
+                "dfd0cf268a058233",
+                "f18ed8e0ca62c293"
+              ]
+            },
+            {
+              "id": "d57d43eb364a16",
+              "event_date": "2026-12-11",
+              "transition_type": "TWIST",
+              "headline": "Older chips prove militarily useful, undermining export-control logic",
+              "body_note": "The new piece shows H20/H200 chips power Chinese military AI and drones, contradicting official claims that older exports pose minimal threat and revealing enforcement gaps via Singapore and Malaysia.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "dfd0cf268a058233",
+                "f18ed8e0ca62c293"
+              ]
+            },
             {
               "id": "0027482eab3f22",
               "event_date": "2026-12-10",
@@ -246,7 +470,7 @@
               "slug": "ai-security-evals-and-cyber-offense",
               "guide_slug": "ai-and-power",
               "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-              "crossings_count": 1,
+              "crossings_count": 2,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
             },
@@ -292,84 +516,6 @@
               "source_item_ids": [
                 "8452fad6fab73ba8",
                 "92ef25c73eaac7be"
-              ]
-            }
-          ]
-        },
-        {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes.",
-          "status": "OPEN",
-          "corroborating_count": 0,
-          "started_at": "2026-12-09",
-          "updated_at": "2026-12-09T06:04:22Z",
-          "knot_count": 1,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "29b0a7cc24548e",
-              "packet_id": "pkt-6fcaae5a93",
-              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
-              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
-              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-09T06:04:24Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "46c7de1f8b9dc9",
-              "event_date": "2026-12-09",
-              "transition_type": "OPENED",
-              "headline": "AI finds crypto cracks before quantum arrives",
-              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "269e8df599a6d7cf",
-                "79eacdb4563f2619",
-                "c254cc8acac2d2fe"
               ]
             }
           ]
@@ -432,65 +578,6 @@
             }
           ],
           "nodes": []
-        },
-        {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "story_so_far": "",
-          "status": "OPEN",
-          "corroborating_count": 0,
-          "started_at": "2026-11-28",
-          "updated_at": "2026-11-28T07:41:02Z",
-          "knot_count": 0,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [],
-          "connected_threads": [
-            {
-              "slug": "datacenter-power-and-grid-allocation",
-              "guide_slug": "grid-and-green-transition",
-              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI infrastructure costs consume 77 cents of every AI revenue dollar, directly tying power and capital spending to the productivity gap."
-            },
-            {
-              "slug": "sovereign-debt-and-bond-vigilantes",
-              "guide_slug": "global-macro-and-debt",
-              "question": "With public debt near post-war highs and central banks shrinking bond holdings, how will price-sensitive buyers discipline fiscal policy?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
-            }
-          ],
-          "nodes": []
         }
       ]
     },
@@ -514,7 +601,16 @@
           "knot_count": 0,
           "visual": null,
           "tripwires": [],
-          "connected_threads": [],
+          "connected_threads": [
+            {
+              "slug": "india-electronics-value-add",
+              "guide_slug": "india-in-the-world",
+              "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_BOTTLENECK",
+              "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
+            }
+          ],
           "nodes": []
         }
       ]
@@ -759,20 +855,20 @@
           "tripwires": [],
           "connected_threads": [
             {
+              "slug": "trillion-dollar-ai-productivity-gap",
+              "guide_slug": "ai-and-power",
+              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout."
+            },
+            {
               "slug": "economics-of-foundation-models",
               "guide_slug": "ai-and-power",
               "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
               "crossings_count": 1,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
-            },
-            {
-              "slug": "trillion-dollar-ai-productivity-gap",
-              "guide_slug": "ai-and-power",
-              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI infrastructure costs consume 77 cents of every AI revenue dollar, directly tying power and capital spending to the productivity gap."
             }
           ],
           "nodes": []
@@ -820,12 +916,12 @@
           "slug": "energy-sanctions-and-import-bills",
           "guide_slug": "chokepoints",
           "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
-          "story_so_far": "",
+          "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances.",
           "status": "OPEN",
           "corroborating_count": 0,
           "started_at": "2026-12-09",
-          "updated_at": "2026-12-09T05:11:16Z",
-          "knot_count": 0,
+          "updated_at": "2026-12-11T03:00:45Z",
+          "knot_count": 1,
           "visual": {
             "indicator_id": "wb-fdi-inflows-gdp",
             "provider": "WB",
@@ -854,7 +950,19 @@
             ],
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Net FDI Inflows (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/BX.KLT.DINV.WD.GD.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Net FDI Inflows (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2012</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,101.3 L31.1,97.0 L52.2,93.1 L73.2,84.6 L94.3,87.9 L115.4,97.2 L136.5,96.1 L157.5,91.2 L178.6,77.9 L199.7,99.2 L220.8,96.5 L241.8,112.3 L262.9,114.0 L284.0,107.4\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"107.4\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,98.3 L31.1,47.2 L52.2,84.8 L73.2,65.4 L94.3,54.5 L115.4,69.7 L136.5,64.8 L157.5,79.9 L178.6,69.0 L199.7,71.4 L220.8,72.2 L241.8,92.8 L262.9,76.2 L284.0,77.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"77.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,37.7 L31.1,40.1 L52.2,45.0 L73.2,23.7 L94.3,24.4 L115.4,22.0 L136.5,22.3 L157.5,26.1 L178.6,31.7 L199.7,37.8 L220.8,36.6 L241.8,38.0 L262.9,38.6 L284.0,37.9\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"37.9\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"110.4\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 1.031</text><text x=\"290.0\" y=\"80.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Mexico 2.433</text><text x=\"290.0\" y=\"40.9\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Viet Nam 4.272</text></svg>"
           },
-          "tripwires": [],
+          "tripwires": [
+            {
+              "id": "3056c34f4a190a",
+              "packet_id": "pkt-72aa7466ef",
+              "claim_headline": "Hormuz Closure Breaks LNG's Reliability Promise",
+              "condition": "Qatari LNG exports to Asia recover toward the January 2026 level of 6.8 Mt/month within 6 months",
+              "watching": "Qatar Energy monthly export data",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-11T03:00:48Z"
+            }
+          ],
           "connected_threads": [
             {
               "slug": "rbi-impossible-trinity",
@@ -865,7 +973,21 @@
               "reason_sentence": "Higher energy import bills from Gulf shipping disruptions pressure India's current account, forcing the RBI to defend the rupee while managing inflation."
             }
           ],
-          "nodes": []
+          "nodes": [
+            {
+              "id": "4832c1dd67924f",
+              "event_date": "2026-12-11",
+              "transition_type": "OPENED",
+              "headline": "Hormuz Closure Breaks LNG's Reliability Promise",
+              "body_note": "The Strait of Hormuz closure slashed Qatari LNG to Asia by over 90%, forcing buyers into costly spot markets and accelerating electrification that erodes long-term Gulf revenue.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8487e4493ddf2de4",
+                "bd87ea862b66d90f"
+              ]
+            }
+          ]
         },
         {
           "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -1234,7 +1356,16 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"High-Technology Exports (USD Billions)\" data-source=\"https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">High-Technology Exports (USD Billions)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2013</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2024</text><path d=\"M10.0,111.2 L34.9,110.9 L59.8,113.8 L84.7,114.0 L109.6,113.4 L134.5,109.5 L159.5,107.0 L184.4,108.5 L209.3,104.0 L234.2,97.7 L259.1,93.8 L284.0,83.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"83.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,100.0 L34.9,97.3 L59.8,88.8 L84.7,83.0 L109.6,68.7 L134.5,62.3 L159.5,56.4 L184.4,48.0 L209.3,33.7 L234.2,22.0 L259.1,24.4\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"259.1\" cy=\"24.4\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"86.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 54.141</text><text x=\"265.1\" y=\"27.4\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Viet Nam 132.777</text></svg>"
           },
           "tripwires": [],
-          "connected_threads": [],
+          "connected_threads": [
+            {
+              "slug": "midstream-refining-concentration",
+              "guide_slug": "critical-minerals",
+              "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_BOTTLENECK",
+              "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
+            }
+          ],
           "nodes": []
         }
       ]
