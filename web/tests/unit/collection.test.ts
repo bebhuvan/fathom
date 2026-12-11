@@ -292,3 +292,44 @@ test("a story published again in a later issue is marked as a repeat of the firs
   assert.equal(byId.get("gp-002-01")?.repeatOf?.id, "gp-001-01");
   assert.ok(c.warnings.some((w) => w.includes("GP·002·01 repeats GP·001·01")));
 });
+
+test("distinct stories that share a headline still get unique page titles", () => {
+  const first = edition({}, [sounding({ headline: "The Proof No One Can Read", claim: "First claim." })]);
+  const second = edition(
+    {
+      edition_slug: "edition-2026-11-29",
+      generated_at: "2026-11-29T16:00:00Z",
+      catalogue: { drawer_no: 2, drawer_code: "002", deaccessioned: [] },
+    },
+    [
+      sounding({
+        accession_id: "GP·002·01",
+        drawer_no: 2,
+        headline: "The Proof No One Can Read",
+        claim: "Second, different claim.",
+      }),
+      sounding({
+        accession_id: "GP·002·02",
+        drawer_no: 2,
+        headline: "The Proof No One Can Read",
+        claim: "Third claim in the same issue.",
+      }),
+    ],
+  );
+  const c = buildCollection(
+    input({
+      editions: [
+        { file: first, origin: "archive", path: "a" },
+        { file: second, origin: "latest", path: "b" },
+      ],
+      stream: { edition_slug: "edition-2026-11-29", updated_at: "2026-11-29T00:00:00Z", entries: [] },
+    }),
+  );
+  const byId = new Map(c.stories.map((s) => [s.id, s]));
+  assert.equal(byId.get("gp-001-01")?.repeatOf, null);
+  assert.equal(byId.get("gp-002-01")?.repeatOf, null);
+  assert.equal(byId.get("gp-002-02")?.repeatOf, null);
+  assert.equal(byId.get("gp-001-01")?.pageTitle, "The Proof No One Can Read");
+  assert.equal(byId.get("gp-002-01")?.pageTitle, "The Proof No One Can Read (No. 002)");
+  assert.equal(byId.get("gp-002-02")?.pageTitle, "The Proof No One Can Read (GP·002·02)");
+});

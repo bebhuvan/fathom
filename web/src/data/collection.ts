@@ -66,6 +66,12 @@ export interface Story {
    * the first one and stays out of the sitemap and feed.
    */
   repeatOf: Story | null;
+  /**
+   * Browser/SEO page title for this story. Normally its headline; if an earlier distinct story
+   * already used the same headline, qualified with the issue number (or reference) so every
+   * indexable page keeps a unique title.
+   */
+  pageTitle: string;
 }
 
 export interface Pulled {
@@ -331,6 +337,7 @@ export function buildCollection(input: CollectionInput): Collection {
         edition: ref,
         questionSlug,
         repeatOf: null,
+        pageTitle: sounding.headline.trim(),
       };
     });
     return {
@@ -395,6 +402,20 @@ export function buildCollection(input: CollectionInput): Collection {
       story.repeatOf = first;
       repeats.push(`${story.sounding.accession_id} repeats ${first.sounding.accession_id}`);
     }
+  }
+  const seenTitles = new Set<string>();
+  for (const story of stories
+    .slice()
+    .sort((a, b) => a.edition.number - b.edition.number || a.id.localeCompare(b.id))) {
+    if (story.repeatOf !== null) continue;
+    const base = story.sounding.headline.trim();
+    if (!seenTitles.has(base)) {
+      story.pageTitle = base;
+    } else {
+      const withIssue = `${base} (No. ${story.edition.code})`;
+      story.pageTitle = seenTitles.has(withIssue) ? `${base} (${story.sounding.accession_id})` : withIssue;
+    }
+    seenTitles.add(story.pageTitle);
   }
   const subjectBySlug = new Map(input.network.nodes.map((n) => [n.slug, n.catalogue_class]));
   const topics: Topic[] = input.guides.field_guides.map((g) => ({
