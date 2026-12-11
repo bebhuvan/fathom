@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T03:08:03Z",
+  "updated_at": "2026-12-11T06:55:11Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -144,20 +144,20 @@
   "domain_bridges": [
     {
       "guide_a": "ai-and-power",
-      "guide_b": "grid-and-green-transition",
-      "class_a": "AI",
-      "class_b": "EN",
-      "verified_crossings": 3,
-      "latest_reason": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout.",
-      "link_kind": "SHARED_BOTTLENECK"
-    },
-    {
-      "guide_a": "ai-and-power",
       "guide_b": "science-and-biotech",
       "class_a": "AI",
       "class_b": "SC",
-      "verified_crossings": 3,
-      "latest_reason": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs.",
+      "verified_crossings": 4,
+      "latest_reason": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development.",
+      "link_kind": "SHARED_ACTOR"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "grid-and-green-transition",
+      "class_a": "AI",
+      "class_b": "EN",
+      "verified_crossings": 4,
+      "latest_reason": "Grid interconnection delays and reliability-first regulation determine whether AI data centers receive power on schedule, directly affecting whether the $1T infrastructure buildout can lift productivity before costs bite.",
       "link_kind": "SHARED_MECHANISM"
     },
     {
@@ -167,6 +167,15 @@
       "class_b": "EC",
       "verified_crossings": 2,
       "latest_reason": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "institutions-and-state-capacity",
+      "class_a": "AI",
+      "class_b": "HI",
+      "verified_crossings": 1,
+      "latest_reason": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule.",
       "link_kind": "SHARED_MECHANISM"
     },
     {
@@ -250,9 +259,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": true,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -270,9 +279,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 10,
+      "stream_count": 12,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 14
     },
     {
       "slug": "economics-of-foundation-models",
@@ -306,13 +315,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nRhodium models show US policy faces a binary choice: a transactional path shrinks the compute gap to 3x-5x by 2030, while robust enforcement doubles it to 12x by 2027. Yet ChinaTalk finds no defined threshold where the US would voluntarily pace its own AI development; DC insiders admit the implicit answer is simply 'the larger, the better,' with no concrete number triggering relaxation. New battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat.",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nNew battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat. Meanwhile, US remote-access chip controls and tighter anti-distillation safeguards are eroding China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply remains insufficient and capital is scarce.",
       "status": "INFLECTING",
-      "knot_count": 5,
+      "knot_count": 6,
       "corroborating_count": 0,
-      "stream_count": 18,
+      "stream_count": 26,
       "tripwire_alert": true,
-      "weight": 23
+      "weight": 32
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -330,9 +339,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "midstream-refining-concentration",
@@ -370,9 +379,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "datacenter-power-and-grid-allocation",
@@ -386,13 +395,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -570,7 +579,7 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -626,9 +635,9 @@
       "catalogue_class": "HI",
       "catalogue_class_name": "History, Law & Institutions",
       "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-      "story_so_far": "",
+      "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -686,9 +695,9 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-      "story_so_far": "",
+      "story_so_far": "AI tools such as AlphaFold and Pfizer's generative model FLOWR are becoming standard for identifying molecular candidates, raising the probability of technical success in early drug discovery. Yet the patent system still requires a human inventor, and regulators continue to demand multi-year safety data from human trials.\n\nThe slowest parts of development\u2014clinical testing, manufacturing scale-up, and global sales infrastructure\u2014remain stubbornly human. As Pfizer's R&D chief puts it, AI is \"creeping in,\" but the cargo ship of drug development only moves faster at the margins.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 0,
       "tripwire_alert": false,
@@ -717,38 +726,6 @@
   ],
   "edges": [
     {
-      "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "ai-security-evals-and-cyber-offense",
-      "guide_a": "ai-and-power",
-      "guide_b": "ai-and-power",
-      "domain_a": "AI",
-      "domain_b": "AI",
-      "class_a": "AI",
-      "class_b": "AI",
-      "is_cross_guide": false,
-      "is_cross_class": false,
-      "weight": 2,
-      "link_kind": "SHARED_MECHANISM",
-      "verb_label": "Shared mechanism",
-      "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing.",
-      "last_crossed_at": "2026-12-11",
-      "crossings_history": [
-        {
-          "id": "0c81b6d03f56a4e7",
-          "date": "2026-12-11",
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing."
-        },
-        {
-          "id": "65b665ae5ca7d20f",
-          "date": "2026-12-10",
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-        }
-      ],
-      "receipts": []
-    },
-    {
       "thread_a": "datacenter-power-and-grid-allocation",
       "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "grid-and-green-transition",
@@ -759,12 +736,18 @@
       "class_b": "AI",
       "is_cross_guide": true,
       "is_cross_class": true,
-      "weight": 2,
-      "link_kind": "SHARED_BOTTLENECK",
-      "verb_label": "Shared bottleneck",
-      "reason_sentence": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout.",
+      "weight": 3,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Grid interconnection delays and reliability-first regulation determine whether AI data centers receive power on schedule, directly affecting whether the $1T infrastructure buildout can lift productivity before costs bite.",
       "last_crossed_at": "2026-12-11",
       "crossings_history": [
+        {
+          "id": "b16c01ab4b1f5609",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Grid interconnection delays and reliability-first regulation determine whether AI data centers receive power on schedule, directly affecting whether the $1T infrastructure buildout can lift productivity before costs bite."
+        },
         {
           "id": "8f5adcf5fa33242e",
           "date": "2026-12-11",
@@ -779,6 +762,32 @@
         }
       ],
       "receipts": [
+        {
+          "item_id": "8857546c76acacac",
+          "title": "Build It And\u2026?",
+          "url": "https://phenomenalworld.org/analysis/build-it-and/",
+          "source_name": "Phenomenal World (Jain Family Institute)",
+          "published_at": "2026-12-01T01:10:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "7c6ffd7d5238823f",
+          "title": "Long-Duration Energy Storage and the Electric Grid: Considerations for Congress",
+          "url": "https://www.EveryCRSReport.com/reports/R49532.html",
+          "source_name": "Congressional Research Service Reports (EveryCRSReport)",
+          "published_at": "2026-12-08T05:00:00Z",
+          "catalogue_class": "EN",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
         {
           "item_id": "cd8621b9ab6ed2ab",
           "title": "What Happens When AI Can\u2019t Get The Power It Needs?",
@@ -815,6 +824,136 @@
           "provenance_kind": "writer",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 2,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing.",
+      "last_crossed_at": "2026-12-11",
+      "crossings_history": [
+        {
+          "id": "0c81b6d03f56a4e7",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing."
+        },
+        {
+          "id": "65b665ae5ca7d20f",
+          "date": "2026-12-10",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        }
+      ],
+      "receipts": []
+    },
+    {
+      "thread_a": "economics-of-foundation-models",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 2,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "US remote-access chip controls erode Chinese labs' open-weight, low-cost advantage by restricting the compute they need to train competitive models.",
+      "last_crossed_at": "2026-12-11",
+      "crossings_history": [
+        {
+          "id": "8954f01c7b692277",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "US remote-access chip controls erode Chinese labs' open-weight, low-cost advantage by restricting the compute they need to train competitive models."
+        },
+        {
+          "id": "75a174d09a61bfd1",
+          "date": "2026-12-10",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "f61bef022322468a",
+          "title": "Winter Is Coming: The Diminishing Edge of Chinese AI Models",
+          "url": "https://rhg.com/research/winter-is-coming-the-diminishing-edge-of-chinese-ai-models/",
+          "source_name": "Rhodium Group",
+          "published_at": "2026-12-10T14:00:12Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "91170e761e832307",
+          "title": "If US AI slows down, what happens to Chinese AI?",
+          "url": "https://www.chinatalk.media/p/if-us-ai-slows-down-what-happens",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "published_at": "2026-12-03T10:58:26Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "9253b3c12be7de66",
+          "title": "Trump\u2019s AI Chip Controls and Malaysia\u2019s Data Centre Dilemma",
+          "url": "https://fulcrum.sg/article/commentaries/trumps-ai-chip-controls-and-malaysias-data-centre-dilemma/",
+          "source_name": "Fulcrum (ISEAS\u2013Yusof Ishak Institute)",
+          "published_at": "2026-12-02T04:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "c8d0d06953ae1ade",
+          "title": "Recursive Self-Denial: US Tech Controls at a Crossroads",
+          "url": "https://rhg.com/research/recursive-self-denial-us-tech-controls-at-a-crossroads/",
+          "source_name": "Rhodium Group",
+          "published_at": "2026-12-02T15:16:17Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "0e79a3745fbee464",
+          "title": "Why the US May Never Feel Comfortable Pacing",
+          "url": "https://www.chinatalk.media/p/why-the-us-may-never-feel-comfortable",
+          "source_name": "ChinaTalk (Jordan Schneider)",
+          "published_at": "2026-12-04T11:02:29Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -882,6 +1021,46 @@
           "date": "2026-12-08",
           "link_kind": "SHARED_ACTOR",
           "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "0b4be62e19b72942",
+          "title": "Here\u2019s how AI is hijacking the drug industry from the inside",
+          "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+          "source_name": "MIT Technology Review",
+          "published_at": "2026-12-04T10:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "ai-security-evals-and-cyber-offense",
+      "thread_b": "programmable-biotech-and-clinical-translation",
+      "guide_a": "ai-and-power",
+      "guide_b": "science-and-biotech",
+      "domain_a": "AI",
+      "domain_b": "SC",
+      "class_a": "AI",
+      "class_b": "SC",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development.",
+      "last_crossed_at": "2026-12-11",
+      "crossings_history": [
+        {
+          "id": "21ebc2cd87fe830a",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
         }
       ],
       "receipts": [
@@ -1061,37 +1240,37 @@
       ]
     },
     {
-      "thread_a": "economics-of-foundation-models",
-      "thread_b": "export-controls-vs-open-weight-diffusion",
-      "guide_a": "ai-and-power",
-      "guide_b": "ai-and-power",
-      "domain_a": "AI",
-      "domain_b": "AI",
-      "class_a": "AI",
-      "class_b": "AI",
+      "thread_a": "disease-eradication-and-antimicrobial-economics",
+      "thread_b": "programmable-biotech-and-clinical-translation",
+      "guide_a": "science-and-biotech",
+      "guide_b": "science-and-biotech",
+      "domain_a": "SC",
+      "domain_b": "SC",
+      "class_a": "SC",
+      "class_b": "SC",
       "is_cross_guide": false,
       "is_cross_class": false,
       "weight": 1,
-      "link_kind": "SHARED_MECHANISM",
-      "verb_label": "Shared mechanism",
-      "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs.",
-      "last_crossed_at": "2026-12-10",
+      "link_kind": "SHARED_BOTTLENECK",
+      "verb_label": "Shared bottleneck",
+      "reason_sentence": "Both questions identify clinical testing and manufacturing scale-up as stubbornly human bottlenecks that prevent faster delivery of health tools.",
+      "last_crossed_at": "2026-12-11",
       "crossings_history": [
         {
-          "id": "75a174d09a61bfd1",
-          "date": "2026-12-10",
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
+          "id": "262bf7755f496393",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Both questions identify clinical testing and manufacturing scale-up as stubbornly human bottlenecks that prevent faster delivery of health tools."
         }
       ],
       "receipts": [
         {
-          "item_id": "c8d0d06953ae1ade",
-          "title": "Recursive Self-Denial: US Tech Controls at a Crossroads",
-          "url": "https://rhg.com/research/recursive-self-denial-us-tech-controls-at-a-crossroads/",
-          "source_name": "Rhodium Group",
-          "published_at": "2026-12-02T15:16:17Z",
-          "catalogue_class": "VA",
+          "item_id": "647ba0e2e9455adc",
+          "title": "AI is helping to discover new medicines. Is the patent system fit for purpose?",
+          "url": "https://www.chathamhouse.org/2026/12/ai-helping-discover-new-medicines-patent-system-fit-purpose",
+          "source_name": "Chatham House (Expert Comment & Analysis)",
+          "published_at": "2026-12-10T13:03:21Z",
+          "catalogue_class": "AI",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -1099,12 +1278,12 @@
           "has_paywall": false
         },
         {
-          "item_id": "0e79a3745fbee464",
-          "title": "Why the US May Never Feel Comfortable Pacing",
-          "url": "https://www.chinatalk.media/p/why-the-us-may-never-feel-comfortable",
-          "source_name": "ChinaTalk (Jordan Schneider)",
-          "published_at": "2026-12-04T11:02:29Z",
-          "catalogue_class": "VA",
+          "item_id": "0b4be62e19b72942",
+          "title": "Here\u2019s how AI is hijacking the drug industry from the inside",
+          "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+          "source_name": "MIT Technology Review",
+          "published_at": "2026-12-04T10:00:00Z",
+          "catalogue_class": "AI",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -1354,6 +1533,46 @@
       ]
     },
     {
+      "thread_a": "permitting-and-state-delivery",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
+      "guide_a": "institutions-and-state-capacity",
+      "guide_b": "ai-and-power",
+      "domain_a": "HI",
+      "domain_b": "AI",
+      "class_a": "HI",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule.",
+      "last_crossed_at": "2026-12-11",
+      "crossings_history": [
+        {
+          "id": "21ba5a0d881ee77b",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "2b88b8e73f23b03d",
+          "title": "America Just Passed the Most Important Energy Law in a Generation",
+          "url": "https://www.cfr.org/articles/america-just-passed-the-most-important-energy-law-in-a-generation",
+          "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
+          "published_at": "2026-12-04T19:21:51Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "sovereign-debt-and-bond-vigilantes",
       "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "global-macro-and-debt",
@@ -1396,6 +1615,87 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "HI\u00b7008\u00b7S70",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Delhi High Court seeks an Additional Sessions Judge's explanation after an AI-drafted judicial order contained an unfilled drafting instruction",
+      "url": "https://www.medianama.com/2026/12/223-delhi-high-court-ai-in-judicial-order-explanation/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7008\u00b7S67",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Grassroots protests in Visakhapatnam and Thane challenge India's AI data center buildout over water, power, and community impact",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-11/india-s-data-center-boom-faces-backlash-video",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": "trillion-dollar-ai-productivity-gap"
+    },
+    {
+      "accession_id": "EN\u00b7008\u00b7S71",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "IEEFA analysts say India\u2019s battery-storage auctions must require bids capable of actual delivery",
+      "url": "https://ieefa.org/resources/indias-battery-storage-auctions-need-bids-can-deliver",
+      "source_name": "IEEFA (Energy Economics & Financial Analysis)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "cheap-panels-slow-grids",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7008\u00b7S10",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Anthropic raises its assessment of catastrophic AI risks from unreleased models, citing misalignment and automated research advances",
+      "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7007\u00b7S18",
       "kind": "stream",
       "domain_code": "AI",
@@ -1417,7 +1717,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7007\u00b7S70",
+      "accession_id": "EN\u00b7008\u00b7S73",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -1441,7 +1741,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7007\u00b7S47",
+      "accession_id": "AI\u00b7008\u00b7S46",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1462,7 +1762,30 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7007\u00b7S25",
+      "accession_id": "AI\u00b7008\u00b7S63",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "AI systems now outperform top humans in domains like mathematics, threatening massive disruption to political, economic, legal, and cultural institutions",
+      "url": "https://asteriskmag.com/issues/16/against-against-against-handover",
+      "source_name": "Asterisk Magazine",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-agents-and-labor-sorting",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7008\u00b7S22",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1507,6 +1830,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7008\u00b7S03",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Nvidia will retain ownership of AI chips supplied to cloud providers and monitor usage to prevent diversion to China",
+      "url": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7007\u00b7S01",
       "kind": "stream",
       "domain_code": "GP",
@@ -1528,7 +1876,30 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7007\u00b7S77",
+      "accession_id": "GP\u00b7008\u00b7S01",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Gadi Eisenkot wins Knesset vote to become Israel's prime minister, unseating Benjamin Netanyahu with a fragile minority coalition",
+      "url": "https://foreignpolicy.com/2026/12/10/israel-eisenkot-coalition-government-netanyahu-knesset-vote/",
+      "source_name": "Foreign Policy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7008\u00b7S78",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1548,7 +1919,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7007\u00b7S78",
+      "accession_id": "EN\u00b7008\u00b7S79",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -1573,7 +1944,7 @@
       "secondary_thread_slug": "india-electronics-value-add"
     },
     {
-      "accession_id": "AI\u00b7007\u00b7S22",
+      "accession_id": "AI\u00b7008\u00b7S20",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1594,7 +1965,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7007\u00b7S68",
+      "accession_id": "EC\u00b7008\u00b7S69",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1617,7 +1988,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7007\u00b7S31",
+      "accession_id": "EN\u00b7008\u00b7S29",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -1638,147 +2009,6 @@
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S08",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "DeepSeek plans a Shanghai IPO at around $250 billion valuation, nearly tripling its worth from a few months ago",
-      "url": "https://www.scmp.com/tech/article/3377612/chinese-ai-champion-deepseek-said-target-us250-billion-valuation-shanghai-ipo",
-      "source_name": "South China Morning Post \u2014 Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7006\u00b7S96",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Nscale pauses $45bn Anthropic datacentre construction in West Virginia after cash crunch, cutting CEO salary to $1",
-      "url": "https://www.theguardian.com/business/live/2026/dec/10/uk-house-price-falls-demand-falters-recovery-stock-markets-ftse-fed-nvidia-latest-news-updates",
-      "source_name": "The Guardian Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S30",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Nscale halts construction of its $45 billion Anthropic datacentre amid a funding squeeze",
-      "url": "https://www.theguardian.com/business/live/2026/dec/10/uk-house-price-falls-demand-falters-recovery-stock-markets-ftse-fed-nvidia-latest-news-updates",
-      "source_name": "The Guardian Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": "trillion-dollar-ai-productivity-gap"
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S03",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP",
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP",
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Nvidia cut CEO Jensen Huang\u2019s salary to $1 and warned of material fines over potential US export-control violations",
-      "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7006\u00b7S108",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "HI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "HI"
-      ],
-      "themes": [],
-      "headline": "Sinocism\u2019s Sharp China covered the December Politburo readout, Central Economic Work Conference, NDAA chip crackdowns, and Nvidia-gate ahead of the G20 summit",
-      "url": "https://sinocism.com/p/sharp-china-politburo-meeting-and",
-      "source_name": "Sinocism (Bill Bishop)",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7007\u00b7S46",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Indian Prime Minister Narendra Modi begins a four-nation trade diplomacy tour of Czechia, Canada, the United States, and Belgium on December 10",
-      "url": "https://www.ft.com/content/6200b9e7-2577-4867-9018-696b197abaab?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Global Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],

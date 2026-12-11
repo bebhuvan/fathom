@@ -1,6 +1,426 @@
 {
-  "updated_at": "2026-12-11T03:08:03Z",
+  "updated_at": "2026-12-11T06:55:11Z",
   "threads": [
+    {
+      "slug": "permitting-and-state-delivery",
+      "guide_slug": "institutions-and-state-capacity",
+      "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+      "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability.",
+      "status": "OPEN",
+      "corroborating_count": 0,
+      "started_at": "2026-12-04",
+      "updated_at": "2026-12-11T06:50:41Z",
+      "knot_count": 1,
+      "visual": null,
+      "tripwires": [
+        {
+          "id": "7bdc8cd6e3f4c0",
+          "packet_id": "pkt-281c81a452",
+          "claim_headline": "How Legal Reformers Broke Building and BAAJA Tries to Fix It",
+          "condition": "Interregional transmission build rate fails to exceed 1.5x the prior decade average within three years of BAAJA enactment",
+          "watching": "Rhodium Group annual transmission build reports",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-11T06:50:43Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
+        },
+        {
+          "slug": "cheap-panels-slow-grids",
+          "guide_slug": "grid-and-green-transition",
+          "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "284f7808c033bb",
+          "event_date": "2026-12-11",
+          "transition_type": "OPENED",
+          "headline": "BAAJA Sets Hard Deadlines to Speed Energy Builds",
+          "body_note": "Thread opens on how post-1970s litigation rules slowed infrastructure and whether BAAJA's deadlines can restore speed without losing accountability.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "2b88b8e73f23b03d",
+            "897280d3ea65ba25"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "datacenter-power-and-grid-allocation",
+      "guide_slug": "grid-and-green-transition",
+      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative.",
+      "status": "OPEN",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-11T06:49:47Z",
+      "knot_count": 1,
+      "visual": {
+        "indicator_id": "owid-installed-solar",
+        "provider": "OWID",
+        "title": "Installed Solar PV Capacity (GW)",
+        "unit": "GW",
+        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "1.0218 (2010)",
+            "latest": "1202.18 GW (2025)",
+            "delta": 1201.16
+          },
+          {
+            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "3.382 (2010)",
+            "latest": "210.859 GW (2025)",
+            "delta": 207.48
+          },
+          {
+            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "0.0688 (2010)",
+            "latest": "135.501 GW (2025)",
+            "delta": 135.43
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "96965f2717d330",
+          "packet_id": "pkt-3f928904e7",
+          "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
+          "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
+          "watching": "State PUC integrated resource plan dockets",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-11T06:49:49Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "crossings_count": 3,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Grid interconnection delays and reliability-first regulation determine whether AI data centers receive power on schedule, directly affecting whether the $1T infrastructure buildout can lift productivity before costs bite."
+        },
+        {
+          "slug": "economics-of-foundation-models",
+          "guide_slug": "ai-and-power",
+          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "47cdf08e2d1542",
+          "event_date": "2026-12-11",
+          "transition_type": "OPENED",
+          "headline": "Regulators choose gas over renewables for AI load",
+          "body_note": "Thread opens: data-center demand could lower rates, but reliability rules are driving a 51 GW gas buildout instead of cheaper clean options.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "7c6ffd7d5238823f",
+            "8857546c76acacac"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "export-controls-vs-open-weight-diffusion",
+      "guide_slug": "ai-and-power",
+      "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nNew battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat. Meanwhile, US remote-access chip controls and tighter anti-distillation safeguards are eroding China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply remains insufficient and capital is scarce.",
+      "status": "INFLECTING",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-11T06:42:24Z",
+      "knot_count": 6,
+      "visual": {
+        "indicator_id": "wb-gross-fixed-capex",
+        "provider": "WB",
+        "title": "Gross Fixed Capital Formation (% of GDP)",
+        "unit": "% of GDP",
+        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "43.52 (2010)",
+            "latest": "39.652 % of GDP (2024)",
+            "delta": -3.87
+          },
+          {
+            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "33.23 (2010)",
+            "latest": "31.679 % of GDP (2025)",
+            "delta": -1.55
+          },
+          {
+            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "18.314 (2010)",
+            "latest": "21.35 % of GDP (2024)",
+            "delta": 3.04
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "92f84c2e5eb637",
+          "packet_id": "pkt-98e1468043",
+          "claim_headline": "Chinese AI's Open, Cheap, Good-Enough Edge Is Eroding",
+          "condition": "A shift in US policy or a faster-than-expected ramp in domestic Chinese chips hastens the thaw",
+          "watching": "BIS license approvals; domestic chip capacity announcements",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-11T06:42:28Z"
+        },
+        {
+          "id": "0459c4fd5102bc",
+          "packet_id": "pkt-78e22dd932",
+          "claim_headline": "Nvidia's 'Semi-Obsolete' Chips Power Chinese Military AI",
+          "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
+          "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
+          "status": "STRAINED",
+          "status_reason": "New US remote-access chip controls requiring licenses for advanced chips exported to Southeast Asia partially pressure Chinese AI chip access, but do not block all H20/H200 sales or show degraded mili",
+          "triggered_by_item_id": "f61bef022322468a",
+          "last_checked_at": "2026-12-11T06:42:26Z"
+        },
+        {
+          "id": "99dd708483cc1a",
+          "packet_id": "pkt-96b85021a6",
+          "claim_headline": "The Lead That Never Feels Large Enough",
+          "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
+          "watching": "White House OSTP or Anthropic/DeepMind blog posts",
+          "status": "HOLDING",
+          "status_reason": "The new evidence discusses remote-access controls and model-drafting strategies but contains no US official or lab CEO defining a specific compute-gap multiple for easing export controls.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-11T06:42:26Z"
+        },
+        {
+          "id": "2c94893982e377",
+          "packet_id": "pkt-54fc4ed6de",
+          "claim_headline": "Chip Controls Meet the Rental Loophole",
+          "condition": "BIS publishes enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals",
+          "watching": "Federal Register BIS enforcement notices",
+          "status": "STRAINED",
+          "status_reason": "New evidence indicates ~1 million H100-equivalent chips served Chinese clients via remote access, mostly in Southeast Asia, contradicting a zero-license enforcement outcome but not yet providing BIS l",
+          "triggered_by_item_id": "f61bef022322468a",
+          "last_checked_at": "2026-12-11T06:42:26Z"
+        },
+        {
+          "id": "96d4c77f67f613",
+          "packet_id": "pkt-ede57c1fe2",
+          "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
+          "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
+          "watching": "BIS license-application docket and Megaspeed criminal docket",
+          "status": "TRIPPED",
+          "status_reason": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+          "triggered_by_item_id": "dfd0cf268a058233",
+          "last_checked_at": "2026-12-11T02:58:06Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "economics-of-foundation-models",
+          "guide_slug": "ai-and-power",
+          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
+          "crossings_count": 2,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
+        },
+        {
+          "slug": "credit-cycles-and-frontier-innovation",
+          "guide_slug": "global-macro-and-debt",
+          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "50bac7f046e162",
+          "event_date": "2026-12-11",
+          "transition_type": "TWIST",
+          "headline": "US controls erode China's open, cheap AI edge",
+          "body_note": "Remote-access chip controls and anti-distillation safeguards simultaneously strip China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply stays insufficient.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "91170e761e832307",
+            "9253b3c12be7de66",
+            "f61bef022322468a"
+          ]
+        },
+        {
+          "id": "ab501293339647",
+          "event_date": "2026-12-11",
+          "transition_type": "SURPRISE_TRIGGERED",
+          "headline": "Tripwire tripped: The Remote-Access Rule That Commerce May Not Enforce",
+          "body_note": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+          "prior_view": "The Remote-Access Rule That Commerce May Not Enforce",
+          "revised_view": "U.S. officials and Nvidia leadership publicly dismissed H20 and H200 chips as low-risk exports to China, while intelligence veterans and battlefield evidence show those same chips enable Chinese military targeting, drone supply chains, and AI development [1] [2].",
+          "source_item_ids": [
+            "dfd0cf268a058233",
+            "f18ed8e0ca62c293"
+          ]
+        },
+        {
+          "id": "d57d43eb364a16",
+          "event_date": "2026-12-11",
+          "transition_type": "TWIST",
+          "headline": "Older chips prove militarily useful, undermining export-control logic",
+          "body_note": "The new piece shows H20/H200 chips power Chinese military AI and drones, contradicting official claims that older exports pose minimal threat and revealing enforcement gaps via Singapore and Malaysia.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "dfd0cf268a058233",
+            "f18ed8e0ca62c293"
+          ]
+        },
+        {
+          "id": "0027482eab3f22",
+          "event_date": "2026-12-10",
+          "transition_type": "TWIST",
+          "headline": "No defined threshold for US AI self-pacing",
+          "body_note": "The new piece adds a concrete political bottleneck: even robust enforcement that widens the compute gap to 12x yields no voluntary US slowdown trigger, removing the off-ramp assumed by control advocates.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "0e79a3745fbee464",
+            "c8d0d06953ae1ade"
+          ]
+        },
+        {
+          "id": "0639367b6f0615",
+          "event_date": "2026-12-08",
+          "transition_type": "TWIST",
+          "headline": "Rental-compute rule leaves third-country gaps open",
+          "body_note": "The new piece shows Chinese-linked Southeast Asian data centers backed by U.S. capital can exploit enforcement gaps to access advanced chips, turning the rental-compute rule into a sieve rather than a shield.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "aaf97d66ddce66d5",
+            "cabf56a633fb29aa"
+          ]
+        },
+        {
+          "id": "281f2b337f311a",
+          "event_date": "2026-12-04",
+          "transition_type": "OPENED",
+          "headline": "Rental-compute rule meets enforcement doubt",
+          "body_note": "The new export-control rule targets overseas GPU access, but a chip-diversion scandal and alleged political stalling cast doubt on whether Commerce can actually enforce it.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "cc5222902145f29a",
+            "e4c3e0b8092ceb58"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "programmable-biotech-and-clinical-translation",
+      "guide_slug": "science-and-biotech",
+      "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+      "story_so_far": "AI tools such as AlphaFold and Pfizer's generative model FLOWR are becoming standard for identifying molecular candidates, raising the probability of technical success in early drug discovery. Yet the patent system still requires a human inventor, and regulators continue to demand multi-year safety data from human trials.\n\nThe slowest parts of development\u2014clinical testing, manufacturing scale-up, and global sales infrastructure\u2014remain stubbornly human. As Pfizer's R&D chief puts it, AI is \"creeping in,\" but the cargo ship of drug development only moves faster at the margins.",
+      "status": "OPEN",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-11T06:40:19Z",
+      "knot_count": 1,
+      "visual": null,
+      "tripwires": [
+        {
+          "id": "ac2d5aa125790f",
+          "packet_id": "pkt-7652827c5a",
+          "claim_headline": "AI Discovers Drugs, Humans Still Approve Them",
+          "condition": "An AI-designed drug receives regulatory approval without completing standard Phase III human trials",
+          "watching": "FDA/EMA novel drug approvals",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-11T06:40:21Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
+        },
+        {
+          "slug": "disease-eradication-and-antimicrobial-economics",
+          "guide_slug": "science-and-biotech",
+          "question": "Why do high-return public-health tools like vaccines, eradication campaigns, and new antibiotics stall on market incentives and delivery?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Both questions identify clinical testing and manufacturing scale-up as stubbornly human bottlenecks that prevent faster delivery of health tools."
+        },
+        {
+          "slug": "ai-agents-and-labor-sorting",
+          "guide_slug": "ai-and-power",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+        },
+        {
+          "slug": "export-controls-vs-open-weight-diffusion",
+          "guide_slug": "ai-and-power",
+          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "9663852c800966",
+          "event_date": "2026-12-11",
+          "transition_type": "OPENED",
+          "headline": "AI speeds discovery but trials still crawl",
+          "body_note": "Thread opens on the gap between AI-accelerated drug discovery and the stubbornly slow human clinical, manufacturing, and regulatory gauntlet.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "0b4be62e19b72942",
+            "647ba0e2e9455adc"
+          ]
+        }
+      ]
+    },
     {
       "slug": "energy-sanctions-and-import-bills",
       "guide_slug": "chokepoints",
@@ -134,9 +554,17 @@
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "crossings_count": 2,
+          "crossings_count": 3,
           "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout."
+          "reason_sentence": "Grid interconnection delays and reliability-first regulation determine whether AI data centers receive power on schedule, directly affecting whether the $1T infrastructure buildout can lift productivity before costs bite."
+        },
+        {
+          "slug": "permitting-and-state-delivery",
+          "guide_slug": "institutions-and-state-capacity",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
         },
         {
           "slug": "sovereign-debt-and-bond-vigilantes",
@@ -233,6 +661,14 @@
           "crossings_count": 2,
           "link_kind": "SHARED_MECHANISM",
           "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
         }
       ],
       "nodes": [
@@ -261,184 +697,6 @@
             "269e8df599a6d7cf",
             "79eacdb4563f2619",
             "c254cc8acac2d2fe"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "export-controls-vs-open-weight-diffusion",
-      "guide_slug": "ai-and-power",
-      "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a new rental-compute rule requiring licenses for foreign data centers. However, enforcement credibility is shaky following a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence. Now, a CRS report and Times investigation reveal that Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, allowing PRC entities to obtain advanced computing via third-country data centers and alternative foreign suppliers.\n\nRhodium models show US policy faces a binary choice: a transactional path shrinks the compute gap to 3x-5x by 2030, while robust enforcement doubles it to 12x by 2027. Yet ChinaTalk finds no defined threshold where the US would voluntarily pace its own AI development; DC insiders admit the implicit answer is simply 'the larger, the better,' with no concrete number triggering relaxation. New battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat.",
-      "status": "INFLECTING",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-12-11T02:58:04Z",
-      "knot_count": 5,
-      "visual": {
-        "indicator_id": "wb-gross-fixed-capex",
-        "provider": "WB",
-        "title": "Gross Fixed Capital Formation (% of GDP)",
-        "unit": "% of GDP",
-        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "43.52 (2010)",
-            "latest": "39.652 % of GDP (2024)",
-            "delta": -3.87
-          },
-          {
-            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "33.23 (2010)",
-            "latest": "31.679 % of GDP (2025)",
-            "delta": -1.55
-          },
-          {
-            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "18.314 (2010)",
-            "latest": "21.35 % of GDP (2024)",
-            "delta": 3.04
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "0459c4fd5102bc",
-          "packet_id": "pkt-78e22dd932",
-          "claim_headline": "Nvidia's 'Semi-Obsolete' Chips Power Chinese Military AI",
-          "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
-          "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-11T02:58:07Z"
-        },
-        {
-          "id": "99dd708483cc1a",
-          "packet_id": "pkt-96b85021a6",
-          "claim_headline": "The Lead That Never Feels Large Enough",
-          "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
-          "watching": "White House OSTP or Anthropic/DeepMind blog posts",
-          "status": "HOLDING",
-          "status_reason": "No US official or lab CEO defined a specific compute-gap multiple for easing export controls.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-11T02:58:06Z"
-        },
-        {
-          "id": "2c94893982e377",
-          "packet_id": "pkt-54fc4ed6de",
-          "claim_headline": "Chip Controls Meet the Rental Loophole",
-          "condition": "BIS publishes enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals",
-          "watching": "Federal Register BIS enforcement notices",
-          "status": "HOLDING",
-          "status_reason": "Evidence describes chip diversions but does not cite BIS enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-11T02:58:06Z"
-        },
-        {
-          "id": "96d4c77f67f613",
-          "packet_id": "pkt-ede57c1fe2",
-          "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
-          "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
-          "watching": "BIS license-application docket and Megaspeed criminal docket",
-          "status": "TRIPPED",
-          "status_reason": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
-          "triggered_by_item_id": "dfd0cf268a058233",
-          "last_checked_at": "2026-12-11T02:58:06Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "economics-of-foundation-models",
-          "guide_slug": "ai-and-power",
-          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
-        },
-        {
-          "slug": "credit-cycles-and-frontier-innovation",
-          "guide_slug": "global-macro-and-debt",
-          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
-        },
-        {
-          "slug": "programmable-biotech-and-clinical-translation",
-          "guide_slug": "science-and-biotech",
-          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "ab501293339647",
-          "event_date": "2026-12-11",
-          "transition_type": "SURPRISE_TRIGGERED",
-          "headline": "Tripwire tripped: The Remote-Access Rule That Commerce May Not Enforce",
-          "body_note": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
-          "prior_view": "The Remote-Access Rule That Commerce May Not Enforce",
-          "revised_view": "U.S. officials and Nvidia leadership publicly dismissed H20 and H200 chips as low-risk exports to China, while intelligence veterans and battlefield evidence show those same chips enable Chinese military targeting, drone supply chains, and AI development [1] [2].",
-          "source_item_ids": [
-            "dfd0cf268a058233",
-            "f18ed8e0ca62c293"
-          ]
-        },
-        {
-          "id": "d57d43eb364a16",
-          "event_date": "2026-12-11",
-          "transition_type": "TWIST",
-          "headline": "Older chips prove militarily useful, undermining export-control logic",
-          "body_note": "The new piece shows H20/H200 chips power Chinese military AI and drones, contradicting official claims that older exports pose minimal threat and revealing enforcement gaps via Singapore and Malaysia.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "dfd0cf268a058233",
-            "f18ed8e0ca62c293"
-          ]
-        },
-        {
-          "id": "0027482eab3f22",
-          "event_date": "2026-12-10",
-          "transition_type": "TWIST",
-          "headline": "No defined threshold for US AI self-pacing",
-          "body_note": "The new piece adds a concrete political bottleneck: even robust enforcement that widens the compute gap to 12x yields no voluntary US slowdown trigger, removing the off-ramp assumed by control advocates.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "0e79a3745fbee464",
-            "c8d0d06953ae1ade"
-          ]
-        },
-        {
-          "id": "0639367b6f0615",
-          "event_date": "2026-12-08",
-          "transition_type": "TWIST",
-          "headline": "Rental-compute rule leaves third-country gaps open",
-          "body_note": "The new piece shows Chinese-linked Southeast Asian data centers backed by U.S. capital can exploit enforcement gaps to access advanced chips, turning the rental-compute rule into a sieve rather than a shield.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "aaf97d66ddce66d5",
-            "cabf56a633fb29aa"
-          ]
-        },
-        {
-          "id": "281f2b337f311a",
-          "event_date": "2026-12-04",
-          "transition_type": "OPENED",
-          "headline": "Rental-compute rule meets enforcement doubt",
-          "body_note": "The new export-control rule targets overseas GPU access, but a chip-diversion scandal and alleged political stalling cast doubt on whether Commerce can actually enforce it.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "cc5222902145f29a",
-            "e4c3e0b8092ceb58"
           ]
         }
       ]
@@ -658,7 +916,16 @@
       "knot_count": 0,
       "visual": null,
       "tripwires": [],
-      "connected_threads": [],
+      "connected_threads": [
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Both questions identify clinical testing and manufacturing scale-up as stubbornly human bottlenecks that prevent faster delivery of health tools."
+        }
+      ],
       "nodes": []
     },
     {
@@ -922,30 +1189,6 @@
       "nodes": []
     },
     {
-      "slug": "permitting-and-state-delivery",
-      "guide_slug": "institutions-and-state-capacity",
-      "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-      "story_so_far": "",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-12-04",
-      "updated_at": "2026-12-04T03:54:37Z",
-      "knot_count": 0,
-      "visual": null,
-      "tripwires": [],
-      "connected_threads": [
-        {
-          "slug": "cheap-panels-slow-grids",
-          "guide_slug": "grid-and-green-transition",
-          "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
-        }
-      ],
-      "nodes": []
-    },
-    {
       "slug": "longevity-fertility-and-retirement",
       "guide_slug": "society-and-demography",
       "question": "As fertility falls below replacement and lifespans lengthen, how must retirement finance, migration, and labor markets adapt?",
@@ -1066,7 +1309,7 @@
           "slug": "export-controls-vs-open-weight-diffusion",
           "guide_slug": "ai-and-power",
           "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "crossings_count": 1,
+          "crossings_count": 2,
           "link_kind": "SHARED_MECHANISM",
           "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
         },
@@ -1074,65 +1317,6 @@
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
-        }
-      ],
-      "nodes": []
-    },
-    {
-      "slug": "datacenter-power-and-grid-allocation",
-      "guide_slug": "grid-and-green-transition",
-      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-11-28T16:01:45Z",
-      "knot_count": 0,
-      "visual": {
-        "indicator_id": "owid-installed-solar",
-        "provider": "OWID",
-        "title": "Installed Solar PV Capacity (GW)",
-        "unit": "GW",
-        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "1.0218 (2010)",
-            "latest": "1202.18 GW (2025)",
-            "delta": 1201.16
-          },
-          {
-            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "3.382 (2010)",
-            "latest": "210.859 GW (2025)",
-            "delta": 207.48
-          },
-          {
-            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "0.0688 (2010)",
-            "latest": "135.501 GW (2025)",
-            "delta": 135.43
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
-      },
-      "tripwires": [],
-      "connected_threads": [
-        {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "crossings_count": 2,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Grid infrastructure delays and local political resistance block both AI data center power delivery and the economy-wide productivity gains from the $1T infrastructure buildout."
-        },
-        {
-          "slug": "economics-of-foundation-models",
-          "guide_slug": "ai-and-power",
-          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
           "crossings_count": 1,
           "link_kind": "SHARED_MECHANISM",
           "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
@@ -1180,38 +1364,6 @@
       },
       "tripwires": [],
       "connected_threads": [],
-      "nodes": []
-    },
-    {
-      "slug": "programmable-biotech-and-clinical-translation",
-      "guide_slug": "science-and-biotech",
-      "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-      "story_so_far": "",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-11-28T16:01:45Z",
-      "knot_count": 0,
-      "visual": null,
-      "tripwires": [],
-      "connected_threads": [
-        {
-          "slug": "ai-agents-and-labor-sorting",
-          "guide_slug": "ai-and-power",
-          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
-        },
-        {
-          "slug": "export-controls-vs-open-weight-diffusion",
-          "guide_slug": "ai-and-power",
-          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
-        }
-      ],
       "nodes": []
     },
     {

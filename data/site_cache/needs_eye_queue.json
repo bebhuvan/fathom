@@ -1,4 +1,203 @@
 {
-  "updated_at": "2026-12-11T03:05:03Z",
-  "held_soundings": []
+  "updated_at": "2026-12-11T06:52:35Z",
+  "held_soundings": [
+    {
+      "packet_id": "pkt-41b5b91490",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "AI Finds the Cracks, Patches Break the Wall",
+      "claim": "Nine major tech firms urge acceleration of migration to NIST post-quantum standards [1], while a leading theory attributes a single week's outages at Microsoft, Chase Bank, and the NSA's classified network to rushed patches for separate AI-exposed vulnerabilities [3].",
+      "mechanism": "Frontier models from OpenAI and Anthropic produced non-public advancements that triggered NSA, CISA, and ONCD advisories and a coordinated industry push for PQC migration [2]. Separately, the same AI acceleration that finds flaws compresses attack stages that used to take months into days or even hours, forcing defenders to deploy fixes before they can be fully tested \u2014 turning remediation into a new attack surface [3].",
+      "body_markdown": "Nine major tech firms urge acceleration of migration to NIST post-quantum standards [1], while a leading theory attributes a single week's outages at Microsoft, Chase Bank, and the NSA's classified network to rushed patches for separate AI-exposed vulnerabilities [3].\n\nFrontier models from OpenAI and Anthropic produced non-public advancements that triggered NSA, CISA, and ONCD advisories and a coordinated industry push for PQC migration [2]. Separately, the same AI acceleration that finds flaws compresses attack stages that used to take months into days or even hours, forcing defenders to deploy fixes before they can be fully tested \u2014 turning remediation into a new attack surface [3].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          null
+        ],
+        "left_points": [
+          "Nine tech giants endorse NIST PQC standards and urge acceleration 'as soon as possible' [1]",
+          "Federal agencies warn AI has become good enough at math to endanger encryption systems [3]"
+        ],
+        "right_points": [],
+        "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "condition": "A major critical-infrastructure operator suffers a cascading outage traced to a rushed, insufficiently tested security patch",
+        "watching": "CISA Known Exploited Vulnerabilities catalog and DOE OE-417 electric disturbance reports",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "A major critical-infrastructure operator suffers a cascading outage traced to a rushed, insufficiently tested security patch",
+      "beat": "ai-research",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle.",
+          "source_name": "OpenAI News",
+          "pedigree": "ANALYST_DESK",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "Our systems are less secure than we expected, and will remain secure for less time than we expected.",
+          "source_name": "Don't Worry About the Vase",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 3,
+          "quote": "In a single week, Microsoft, Chase Bank, and the NSA's classified network all went down. The leading theory is that patches rushed to fix software vulnerabilities, themselves exposed by AI, were to blame.",
+          "source_name": "Latitude Media",
+          "pedigree": "NEWS_WIRE",
+          "url": "https://www.latitudemedia.com/news/whats-real-about-the-grids-cybersecurity-risks/",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "b636524ee8bb5a77",
+          "source_id": "openai-news",
+          "source_name": "OpenAI News",
+          "tier": 2,
+          "pedigree": "ANALYST_DESK",
+          "region": "global",
+          "beat": "ai-research",
+          "title": "Joint statement on transition to post-quantum cryptography",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+          "doi": "",
+          "published_at": "2026-12-02T08:00:00Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 957,
+          "full_char_len": 957,
+          "word_count": 137,
+          "format_kind": "analyst_dispatch",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast",
+            "deep"
+          ],
+          "catalogue_class": "AI",
+          "domain_confidence": 0.9,
+          "region_lens": "global",
+          "clean_text": "OpenAI December 2, 2026\n Security \n Joint statement on transition to post-quantum cryptography\n\n A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle. \n\n Share \n\n We strongly support the guidance issued \u2060 (opens in a new window) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet. \n\n Cybersecurity \n 2026 \n Author\n OpenAI\n\n Keep reading\n\n View all \n\n Democratic governance of frontier AI, part II: Empowering cyber defenders\n Global Affairs Oct 21, 2026 \n\n Expanding AI access across every level of US government\n Global Affairs Sep 10, 2026 \n\n Strengthening NATO and allied cyber defenses with AI\n Global Affairs Nov 17, 2026",
+          "chunks": [],
+          "epistemic_modality": "PRIMARY_EMPIRICAL"
+        },
+        {
+          "idx": 2,
+          "item_id": "c46c1750f12f6fe6",
+          "source_id": "sw-thezvi",
+          "source_name": "Don't Worry About the Vase",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "tech",
+          "title": "AI Makes Breakthroughs in Cryptography",
+          "url": "https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography",
+          "doi": "",
+          "published_at": "2026-12-05T13:05:19Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 18000,
+          "full_char_len": 51336,
+          "word_count": 8407,
+          "format_kind": "long_essay",
+          "primary_speed": "slow_read",
+          "eligible_speeds": [
+            "fast",
+            "slow_read",
+            "deep"
+          ],
+          "catalogue_class": "AI",
+          "domain_confidence": 0.95,
+          "region_lens": "global",
+          "clean_text": "For a while there were rumors that AI companies are sitting on discoveries that could compromise encryption in various ways. \n Then it turned out these were more than rumors. Our systems are less secure than we expected, and will remain secure for less time than we expected. \n The NSA has issued an advisory , and there was a joint warning statement from most of our top corporations and AI labs to urge everyone to migrate to post-quantum cryptography. We now know these warnings were triggered by non-public advancements found by both OpenAI and Anthropic, that are distinct from the original Anthropic papers that has now been released. People now claim the coverage was overblown.\n There were also a bunch of unfounded rumors. There always are. Even in hindsight a lot of the early talk looks like a misinterpretation of Scott Aaronson , from when he was saying that labs were almost certainly \u2018sitting on one or more bombshells\u2019 and predicted \u2018some of those algorithms will break currently deployed cryptosystems.\u2019 One can imagine why this created some panic. \n There were those throwing around the word \u2018cracked.\u2019 That is not, to the best of our understanding, the case.\n This is an illustration that AI will figure things out, in ways you did not anticipate, and that will give it capabilities you did not expect, along with the ones you do expect. When that happens you and the world will act and feel a certain way, as long as you remain alive to do so.\n I urge you, as Eliezer Yudkowsky did about AI proving the Riemann Hypothesis: Attempt to feel now, how you will feel then. \n Table of Contents\n The Timeline. \n\n Here Is Some Direct Communication. \n\n The Joint Statement. \n\n What Could We Conclude From That? \n\n The Second Best Time to Migrate Your Systems. \n\n The Internet Dislikes the Vaguepost Kings. \n\n All Hail the Vaguepost Kings. \n\n Okay Yes I Agree All of This Was Not Ideal Communication. \n\n Perhaps You Would Have Preferred This Communication Style? \n\n Taking Action. \n\n What Dominoes Are Up Next? \n\n This Day Was Always Going to Come. \n\n Okay, Our Three Weapons. \n\n SUDRA. \n\n We Continue. \n\n The Timeline\n Here is the order of the key events:\n Wednesday, November 25: Scott Aaronson posts that he is virtually certain the labs are sitting on cryptographic bombshells. \n\n Saturday, November 28: Speculation has been running rampant. Peter Wildeford tweets \u2018still an \u2018if\u2019\u2019 about the whole thing.\n\n Sunday, November 29: Charles Hoskinson, saying he has been briefed on Anthropic\u2019s paper, posts the paper\u2019s title as an unsalted hash . \n\n Monday, November 30, 7:10am: The hash is reversed, revealing the title .\n\n Monday, November 30, 6pm: Anthropic posts a thread on the papers. CIRG\u2019s statement comes out saying no short term danger. \n\n Wednesday, December 2, by 12:35pm: The NSA advisory and ONCD/NSA/CISA joint statements go out. \n\n Wednesday, December 2, evening: Filippo posts their analysis of the situation. Vitalik criticizes the communications. \n\n Wednesday, December 2, 10:23pm: Cloudflare posts the joint industry statement . Cloudflare CEO Prince warns: Do not ignore this, and offers additional details.\n\n Thursday, December 3, 12:18am: Elon Musk warns us. Various groups put out statements and plans.\n\n Thursday, December 3: Google and Mozilla announce migration away from P-256. \n\n Friday, December 4, 5:19am: Elon Musk says \u2018no immediate risk.\u2019 \n\n Friday, December 4: Martin Shkreli trolls the internet claiming there is a proof of P=BQP, forcing OpenAI\u2019s Mark Chen to flat out deny this . \n\n Here Is Some Direct Communication\n Anthropic (November 30, 6:01pm): Today, we released a set of theoretical papers on lattice cryptography\u2014a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack. The results do not have practical, real-world consequences for today\u2019s security systems. The main result from one paper is an algorithm that, in theory, solves some of the math problems behind two \u201cpost-quantum\u201d standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods. But it does so only for very large key sizes (much larger than are used in reality; key size is the length of the data string used when protecting or verifying information). For real-world key sizes, the method is still dramatically slower than the methods that already exist. We tested whether it could be extended to pose a practical threat to widely-deployed security schemes\u2014it could not. We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available. These results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future. Notably, though, the other three papers we\u2019re releasing today raise our overall confidence in unstructured lattices. We shared these results, which were found using unreleased Claude models, in draft form with a group of outside cryptographers and the US government. The group\u2019s statement is available at the link below. We are now publishing the most impactful full papers and proofs so that others can test the work, find its limits, and use it to guide stronger standards. We recommend continuing the transition to post-quantum cryptography , using hybrid ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 3,
+          "item_id": "463f6d229daba4e6",
+          "source_id": "latitude-media",
+          "source_name": "Latitude Media",
+          "tier": 2,
+          "pedigree": "NEWS_WIRE",
+          "region": "us-eu",
+          "beat": "energy-grid",
+          "title": "What\u2019s real about the grid\u2019s cybersecurity risks?",
+          "url": "https://www.latitudemedia.com/news/whats-real-about-the-grids-cybersecurity-risks/",
+          "doi": "",
+          "published_at": "2026-12-04T22:35:37Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 6063,
+          "full_char_len": 6063,
+          "word_count": 986,
+          "format_kind": "beat_news",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast",
+            "deep"
+          ],
+          "catalogue_class": "EN",
+          "domain_confidence": 0.85,
+          "region_lens": "global",
+          "clean_text": "A version of this story was published in the Latitude Weekly newsletter on December 4, 2026.\u00a0 Subscribe \u00a0to get pieces like this \u2014 plus a round-up of our reporting \u2014 in your inbox every Friday. \n\n In May 2025, Payal Thakkar told Latitude Media reporter Bianca Giacobone that \u201ccybersecurity is the next storm\u201d when it comes to utility resilience. A watchdog had recently warned of an increase in the number of weak spots on the grid, and cyberattacks were up over previous years.\n\n At the time, artificial intelligence was beginning to create a paradox for utilities . AI was in part to blame for those new risks, but it could also be used to help defend vulnerable systems \u2014 though Thakkar, who is the industrials and energy cybersecurity leader for EY Americas, noted that utilities tend to be cautious about adopting new technologies.\n\n But the world has radically changed in the year and a half since then. We are now firmly in the cybersecurity storm, as AI supercharges cyber risk, and public alarm.\n\n In a single week, Microsoft, Chase Bank, and the NSA\u2019s classified network all went down. The leading theory is that patches rushed to fix software vulnerabilities, themselves exposed by AI, were to blame. Concern over the impact of widespread tech failures has mounted so much that \u2014 as evidenced by both a New York Times trend piece , and the advice of a few of my better-prepared colleagues \u2014 \u201cprepping\u201d has gone mainstream.\n\n Then this week, we saw a joint statement from the National Security Agency and two other federal cyber agencies, essentially warning that AI has gotten so good at math that it could endanger the encryption systems guarding digital information. They urged organizations to upgrade their encryption standards as soon as possible.\n\n On the same day, a group of AI and tech giants released a joint statement of their own: Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle said that they \u201cstrongly\u201d support that guidance.\n\n But when it comes to the power grid, what is the actual risk? How exposed is the infrastructure that so many of our essential services rely on?\n\n Two Latitude Media podcast episodes this week parsed these questions \u2014 and I\u2019m not sure I came away feeling better about the state of things. My main takeaway is that we have a speed problem. AI is finding vulnerabilities faster than we can fix them.\n\n But there\u2019s a Catch-22: Rushing the fixes may itself cause outages, as evidenced by the Microsoft-Chase-NSA incidents.\n\n Jonathan Monken is a senior partner at Converge Strategies, where he works on cybersecurity strategies for critical industries and runs threat exercises for utilities. \u201cYou\u2019re actually undermining the structural integrity of the wall you\u2019re trying to build\u201d with these patches, he said on Open Circuit this week .\n\n (Monken also joined the podcast a month ago, for another great episode on the subject .)\n\n AI has exposed the years of underinvestment in the grid\u2019s cybersecurity, Monken added, suggesting that these vulnerabilities are the \u201cnew normal.\u201d He called for a sharp increase in spending \u2014 although I wonder how that will play in 2027, given that load growth has already sparked contentious rate case fights and political discontent directed at utilities nationwide .\n\n Meanwhile on Catalyst , host Shayle Kann interviewed Jason Christopher, senior VP of AI, cybersecurity, and resilience at Energy Impact Partners, who also worked as a technical lead on the Department of Energy\u2019s cybersecurity team. Christopher also described budget and staffing problems as reasons that weak spots have gone unaddressed for years.\n\n Christopher emphasized that this speed problem is in part because AI has made every stage of a cyberattack faster: What used to take months now takes days or even hours. For comparison, the major 2015 attack that caused parts of Ukraine\u2019s grid to lose control of operational technology (or OT) was the result of nine to 12 months of reconnaissance.\n\n Historically, he added, targeting OT (meaning the tech that actually controls the grid\u2019s function) required deep understanding of how the grid worked. Information technology (IT) is a pretty easy target in any organization, and there are thousands of attackers who can get into those systems. For that reason, utilities keep a gulf between IT and OT. But AI is making even OT more vulnerable, as machine learning is capable of amassing what was once specialized expertise.\n\n Monken and Christopher\u00a0had a few differences of opinion:\n\n How much of the problem can be solved by manual operation? Christopher backed the idea of keeping some systems off the internet to prevent access from hackers, while Monken said that likely isn\u2019t realistic at scale for the power grid.\n\n Where\u2019s the blind spot?\u00a0Christopher emphasized behind-the-meter generation for large loads as a vulnerability, while Monken is more concerned about a lack of utility visibility into distributed energy resources that aren\u2019t covered by mandatory standards.\n\n Both agreed that incidents will certainly happen; the industry\u2019s task is making sure recovery is\u00a0as fast as possible. And AI can indeed also help utilities move faster and more deftly on defense \u2014 even if they are outpaced by AI attackers.\n\n \u201cThe defining characteristic of security in general is that you\u2019re always playing catch-up,\u201d Monken said.\u00a0Christopher was more bullish on AI for defense, while Monken noted that only a few utilities so far have the resources to experiment with the technolog",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "REVISE",
+        "critic_note": "In the claim, replace \"separate AI-exposed vulnerabilities\" with \"software vulnerabilities exposed by AI\" \u2014 [3] does not state the vulnerabilities were separate. In the mechanism, replace \"produced non-public advancements that triggered NSA, CISA, and ONCD advisories\" with \"made non-public advancements that [2] says triggered the NSA advisory and the ONCD/NSA/CISA joint statements\" \u2014 [2] attributes the trigger to the advancements, not directly to the models, and [3] describes the joint statement as coming from the NSA and two other federal cyber agencies without naming them. Also soften \"forcing defenders to deploy fixes before they can be fully tested\" to \"creating pressure to rush fixes, which may itself cause outages\" \u2014 [3] supports the speed problem and the risk from rushing fixes, but not the specific claim that fixes were deployed before full testing.",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 3,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "AI\u00b7008\u00b7X1",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "region_lens": "global",
+      "catalogue_class": "AI",
+      "secondary_classes": []
+    }
+  ]
 }
