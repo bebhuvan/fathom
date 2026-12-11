@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T06:55:11Z",
+  "updated_at": "2026-12-11T07:41:25Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -259,9 +259,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 1,
       "tripwire_alert": true,
-      "weight": 5
+      "weight": 3
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -319,9 +319,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 0,
-      "stream_count": 26,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 28
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -339,9 +339,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "midstream-refining-concentration",
@@ -359,7 +359,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -1762,29 +1762,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7008\u00b7S63",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "AI systems now outperform top humans in domains like mathematics, threatening massive disruption to political, economic, legal, and cultural institutions",
-      "url": "https://asteriskmag.com/issues/16/against-against-against-handover",
-      "source_name": "Asterisk Magazine",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-agents-and-labor-sorting",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EC\u00b7008\u00b7S22",
       "kind": "stream",
       "domain_code": "EC",
@@ -1800,6 +1777,29 @@
       "themes": [],
       "headline": "Trump says the U.S. will extend its trade truce with China ahead of his G20 meeting with Xi Jinping",
       "url": "https://www.semafor.com/article/12/10/2026/trump-expresses-optimism-about-china-trade-truce",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7008\u00b7S85",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "US stocks plunge as November inflation holds at 3.7% annual rate, S&P down 2.9% and Nasdaq down 3.03%",
+      "url": "https://www.semafor.com/article/12/10/2026/us-stocks-tumble-on-november-inflation-data",
       "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
@@ -1830,7 +1830,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7008\u00b7S03",
+      "accession_id": "AI\u00b7008\u00b7S82",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1847,7 +1847,7 @@
         "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "Nvidia will retain ownership of AI chips supplied to cloud providers and monitor usage to prevent diversion to China",
+      "headline": "Nvidia will retain ownership of AI systems supplied to cloud providers and add physical inspections to block China chip diversion",
       "url": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion",
       "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
@@ -1876,7 +1876,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7008\u00b7S01",
+      "accession_id": "GP\u00b7008\u00b7S81",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -1888,12 +1888,35 @@
       "secondary_classes": [
         "HI"
       ],
+      "themes": [],
+      "headline": "Gadi Eisenkot wins Knesset vote to become Israel\u2019s prime minister, unseating Benjamin Netanyahu with a narrow minority coalition",
+      "url": "https://foreignpolicy.com/2026/12/10/israel-eisenkot-coalition-government-netanyahu-knesset-vote/",
+      "source_name": "Foreign Policy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7008\u00b7S107",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP",
+        "SO"
+      ],
       "themes": [
         "india-in-the-world"
       ],
-      "headline": "Gadi Eisenkot wins Knesset vote to become Israel's prime minister, unseating Benjamin Netanyahu with a fragile minority coalition",
-      "url": "https://foreignpolicy.com/2026/12/10/israel-eisenkot-coalition-government-netanyahu-knesset-vote/",
-      "source_name": "Foreign Policy",
+      "headline": "India and the US launch an energy security pact to deepen trade and investment between the two nations",
+      "url": "https://www.thehindu.com/business/india-us-launch-energy-security-pact-to-deepen-trade-investment/article71801130.ece",
+      "source_name": "The Hindu Business",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -1916,99 +1939,6 @@
       "source_name": "RBI Press Releases",
       "provenance_glyph": "\u25a0",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7008\u00b7S79",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "critical-minerals",
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India holds world's third-largest rare earth resource base yet remains import-dependent due to weak processing and manufacturing capacity",
-      "url": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-world-4025-xml-mrss",
-      "source_name": "Deutsche Welle (DW) World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "midstream-refining-concentration",
-      "secondary_thread_slug": "india-electronics-value-add"
-    },
-    {
-      "accession_id": "AI\u00b7008\u00b7S20",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Restricted Nvidia Blackwell, H100, and H200 chips reached Chinese government-connected firms physically or via remote computing power",
-      "url": "https://www.justsecurity.org/166538/nvidia-chips-china-what-trump-admin-knew/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-chips-china-what-trump-admin-knew",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7008\u00b7S69",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "India proposes shared liability framework making social media and telecom firms financially accountable for digital fraud losses",
-      "url": "https://www.medianama.com/2026/12/223-govt-social-media-accountable-digital-fraud-compensation/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7008\u00b7S29",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "India allows state refiners to use Chinese and Hong Kong vessels for oil and gas imports for six months or until the West Asia conflict ends",
-      "url": "https://scroll.in/latest/1097674/india-allows-refiners-to-use-chinese-ships-for-oil-gas-imports-until-west-asia-conflict-ends?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     }
   ],
