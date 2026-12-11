@@ -21,6 +21,8 @@ from fathom.config import FathomConfig
 from fathom.db import unpack_vector_f32
 from fathom.desk.composer import ALLOWED_TWO_SIDED_PAIRS, compose_opening_line, compose_sounding, compose_unheard
 from fathom.desk.editor_persona import (
+    append_desk_note,
+    compose_desk_note,
     rank_final_soundings_with_editor,
     select_opening_lines_with_editor,
     select_sounding_packets_with_editor,
@@ -555,6 +557,26 @@ def build_and_export_edition(
         index_published_leaves(conn, edition_slug, ready_soundings, now_iso)
         _atomic_write_json(config.site_cache_dir / "latest_edition.json", edition_bundle)
         _atomic_write_json(config.site_cache_dir / "editions" / f"{edition_slug}.json", edition_bundle)
+        try:
+            notes_path = config.site_cache_dir / "notes.json"
+            recent_notes: list[dict] = []
+            if notes_path.exists():
+                recent_notes = (json.loads(notes_path.read_text(encoding="utf-8")).get("notes") or [])[:5]
+            desk_note = compose_desk_note(
+                router,
+                edition_slug=edition_slug,
+                edition_no=int(catalogue_meta["drawer_no"]),
+                published_at=now_iso,
+                stream_entries=stream_bundle.get("entries") or [],
+                soundings=ready_soundings,
+                opening_lines=opening_lines,
+                unheard=unheard_list,
+                recent_notes=recent_notes,
+            )
+            if desk_note:
+                append_desk_note(notes_path, desk_note)
+        except Exception as exc:
+            print(f"[compose] desk_note skipped: {exc}", file=sys.stderr, flush=True)
     elif not (config.site_cache_dir / "latest_edition.json").exists():
         # Cold-start fallback when all drafts are held in NEEDS_EYE: never publish unapproved soundings!
         _atomic_write_json(config.site_cache_dir / "latest_edition.json", edition_bundle)

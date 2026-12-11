@@ -681,3 +681,26 @@ def test_editor_note_parser_validates_links_and_blocks_greeting_slop(tmp_path: P
     # Offline router returns [] cleanly
     cfg = FathomConfig(db_path=tmp_path / "en.db", nvidia_api_key="", gemini_api_key="")
     assert compose_stream_editor_note(NIMRouter(cfg, sleeper=lambda _: None), [{"lead_link": {"url": "https://ex.test/1"}, "delta_line": "x"}] * 6) == []
+
+
+@pytest.mark.unit
+def test_append_desk_note_dedupes_by_edition_and_keeps_newest_first(tmp_path: Path) -> None:
+    from fathom.desk.editor_persona import append_desk_note
+
+    p = tmp_path / "notes.json"
+    n1 = {
+        "id": "note-2026-12-09-am",
+        "edition_slug": "edition-2026-12-09-am",
+        "edition_no": 5,
+        "published_at": "2026-12-09T06:00:00Z",
+        "kicker": "Macro",
+        "headline": "First take",
+        "paragraphs": [[{"text": "Body one."}]],
+    }
+    n2 = {**n1, "id": "note-2026-12-10-pm", "edition_slug": "edition-2026-12-10-pm", "edition_no": 6, "published_at": "2026-12-10T18:00:00Z", "headline": "Second take"}
+    n2_rev = {**n2, "headline": "Second take revised"}
+
+    append_desk_note(p, n1)
+    append_desk_note(p, n2)
+    out = append_desk_note(p, n2_rev)
+    assert [n["headline"] for n in out["notes"]] == ["Second take revised", "First take"]

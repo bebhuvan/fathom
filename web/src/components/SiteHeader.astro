@@ -26,7 +26,7 @@ import {
   testStates,
 } from "./vocabulary.ts";
 
-export type Current = "new" | "questions" | "tests" | "research" | "issues" | "about" | "search";
+export type Current = "new" | "notes" | "questions" | "tests" | "research" | "issues" | "about" | "search";
 
 interface Props {
   current?: Current | undefined;
@@ -128,6 +128,7 @@ const index = [
 }>;
 const sections: Array<[Current, string, string]> = [
   ["new", "/new/", "What’s new"],
+  ["notes", "/notes/", "Notes"],
   ["questions", "/questions/", "Questions"],
   ["tests", "/tests/", "Tests"],
   ["research", "/research/", "Research"],

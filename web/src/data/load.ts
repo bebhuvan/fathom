@@ -10,6 +10,7 @@ import {
   fieldGuidesFile,
   needsEyeFile,
   networkFile,
+  notesFile,
   streamFile,
   threadsFile,
 } from "./schema.ts";
@@ -52,6 +53,13 @@ export async function loadCollection(dataDir: string): Promise<Collection> {
     }
     editions.push({ file: await readJson(path, editionFile), origin: "archive", path });
   }
+  const notesPath = join(dir, "notes.json");
+  let notesData: Awaited<ReturnType<typeof readJson<typeof notesFile>>> | undefined;
+  try {
+    notesData = await readJson(notesPath, notesFile);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code !== "ENOENT") throw err;
+  }
   const collection = buildCollection({
     editions,
     threads: (await readJson(join(dir, "threads.json"), threadsFile)).threads,
@@ -59,6 +67,7 @@ export async function loadCollection(dataDir: string): Promise<Collection> {
     guides: await readJson(join(dir, "field_guides.json"), fieldGuidesFile),
     needsEye: await readJson(join(dir, "needs_eye_queue.json"), needsEyeFile),
     stream: await readJson(join(dir, "stream.json"), streamFile),
+    ...(notesData ? { notes: notesData } : {}),
   });
   for (const warning of collection.warnings) {
     console.warn(`[fathom] fix in the pipeline: ${warning}`);

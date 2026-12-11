@@ -1,0 +1,83 @@
+---
+// Desk Notes: a running editorial notebook of short, dated takes and cross-domain connections
+// written after each full edition, newest first.
+import Page from "../layouts/Page.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import { getCollection } from "../data/load.ts";
+import { breadcrumbs } from "../data/structured.ts";
+import { count, formatLongDay, issueName } from "../components/vocabulary.ts";
+
+const collection = await getCollection();
+const notes = collection.notes;
+const editionByNo = new Map(collection.editions.map((e) => [e.number, e]));
+---
+
+<Page
+  title="Desk notes"
+  description="Short, dated takes from Pry’s editorial desk — connecting dots, contradictions, and overlooked details across issues."
+  path="/notes/"
+  current="notes"
+  jsonLd={[breadcrumbs([["Desk notes", "/notes/"]])]}
+>
+  <TitleBlock
+    title="Desk notes"
+    note={notes.length > 0 ? count(notes.length, "note", "notes") : "Starting now"}
+    intro="A running notebook from the desk: one sharp connection, contradiction, or overlooked detail after each full issue."
+  />
+  <div class="side">
+    <div class="measure">
+      {notes.length > 0 ? (
+        <ol class="desk-notes">
+          {notes.map((n) => {
+            const ed = editionByNo.get(n.edition_no);
+            return (
+              <li id={n.id}>
+                <article class="desk-note">
+                  <p class="desk-note-meta">
+                    <span class="desk-note-kicker">{n.kicker}</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={n.published_at}>{formatLongDay(n.published_at)}</time>
+                    {ed && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <a href={`/editions/${ed.code}/`}>{issueName(ed.number)}</a>
+                      </>
+                    )}
+                  </p>
+                  <h2 class="desk-note-h">{n.headline}</h2>
+                  <div class="desk-note-body">
+                    {n.paragraphs.map((segs) => (
+                      <p>{segs.map((seg) => (seg.url ? <a href={seg.url}>{seg.text}</a> : seg.text))}</p>
+                    ))}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p class="empty">The first desk note will appear with the next full issue.</p>
+      )}
+    </div>
+    <aside>
+      {notes.length > 1 && (
+        <>
+          <h2 class="label">Recent notes</h2>
+          <ul class="days-list">
+            {notes.slice(0, 12).map((n) => (
+              <li>
+                <a href={`#${n.id}`}>{n.headline}</a>
+                <span class="meta">{formatLongDay(n.published_at)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 class="label">How these are written</h2>
+      <p class="meta">
+        One note is added after each morning and evening issue, grounded strictly in the linked sources and
+        our own reporting, with earlier notes in context so we don’t repeat ourselves.
+      </p>
+    </aside>
+  </div>
+</Page>

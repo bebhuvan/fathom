@@ -53,6 +53,7 @@ export function sitePaths(collection: Collection): Array<{ path: string; lastmod
   return [
     { path: "/", lastmod: collection.latest.date },
     { path: "/new/", lastmod: collection.logUpdated.slice(0, 10) || collection.latest.date },
+    { path: "/notes/", lastmod: collection.notes[0]?.published_at ?? collection.latest.date },
     { path: "/questions/", lastmod: collection.latest.date },
     { path: "/connections/", lastmod: collection.latest.date },
     { path: "/tests/", lastmod: collection.latest.date },

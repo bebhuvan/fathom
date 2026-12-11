@@ -13,11 +13,13 @@
 //   question: leave it out and record it in `quarantine`, which the build prints.
 import type {
   ClassCode,
+  DeskNote,
   EditionFile,
   FieldGuidesFile,
   GuideVisual,
   NeedsEyeFile,
   NetworkFile,
+  NotesFile,
   OpeningLine,
   Sounding,
   StreamEntry,
@@ -42,6 +44,8 @@ export interface CollectionInput {
   needsEye: NeedsEyeFile;
   /** Today's log for one edition (the pipeline keeps only the latest edition's). */
   stream: StreamFile;
+  /** Running archive of dated Desk Notes written after full editions. */
+  notes?: NotesFile;
 }
 
 export interface EditionRef {
@@ -142,6 +146,8 @@ export interface Collection {
   logUpdated: string;
   /** Link-grounded Editor's Note at the top of What's new (two concise paragraphs). */
   editorNote: NonNullable<StreamFile["editor_note"]>;
+  /** Running archive of dated Desk Notes, newest first. */
+  notes: DeskNote[];
   stories: Story[];
   questions: Question[];
   topics: Topic[];
@@ -392,6 +398,18 @@ export function buildCollection(input: CollectionInput): Collection {
       return seg;
     }),
   );
+  const notes: DeskNote[] = (input.notes?.notes ?? []).map((note) => ({
+    ...note,
+    paragraphs: note.paragraphs.map((para) =>
+      para.map((seg) => {
+        if (seg.url?.startsWith("/stories/")) {
+          const sid = seg.url.slice("/stories/".length).replace(/\/$/, "");
+          if (!knownStoryIds.has(sid)) return { text: seg.text };
+        }
+        return seg;
+      }),
+    ),
+  }));
   const firstCopy = new Map<string, Story>();
   const repeats: string[] = [];
   for (const story of stories.slice().sort((a, b) => a.edition.number - b.edition.number)) {
@@ -502,6 +520,7 @@ export function buildCollection(input: CollectionInput): Collection {
     latest,
     logUpdated: input.stream.updated_at,
     editorNote,
+    notes,
     stories,
     questions,
     topics,

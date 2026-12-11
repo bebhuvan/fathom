@@ -364,3 +364,21 @@ export const streamFile = z.object({
 });
 export type StreamFile = z.infer<typeof streamFile>;
 export type StreamEntry = StreamFile["entries"][number];
+
+const deskNote = z.object({
+  id: z.string().min(1),
+  edition_slug: z.string().regex(/^edition-\d{4}-\d{2}-\d{2}(?:-(?:am|pm))?$/),
+  edition_no: z.number().int().positive(),
+  published_at: isoDateTime,
+  kicker: z.string().min(1),
+  headline: z.string().min(1),
+  paragraphs: z.array(z.array(noteSegment)).min(1),
+});
+export type DeskNote = z.infer<typeof deskNote>;
+
+/** Running editorial notebook: one dated mini-essay per full edition, newest first. */
+export const notesFile = z.object({
+  updated_at: z.string(),
+  notes: z.array(deskNote).default([]),
+});
+export type NotesFile = z.infer<typeof notesFile>;

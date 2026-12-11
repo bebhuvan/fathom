@@ -793,3 +793,214 @@ def compose_stream_editor_note(
             except Exception:
                 break
     return []
+
+
+def compose_desk_note(
+    router: NIMRouter | None,
+    *,
+    edition_slug: str,
+    edition_no: int,
+    published_at: str,
+    stream_entries: list[dict],
+    soundings: list[dict] | None = None,
+    opening_lines: list[dict] | None = None,
+    unheard: list[dict] | None = None,
+    recent_notes: list[dict] | None = None,
+) -> dict | None:
+    """
+    Have Nemotron Ultra (`lead_writer`) write a dated mini-essay / desk note with a genuine
+    point of view, unexpected connection, or overlooked detail for `/notes/`.
+    Returns a validated note dict ready for `data/site_cache/notes.json`, or `None`.
+    """
+    if router is None or not router.config.nvidia_api_key:
+        return None
+
+    ref_urls: dict[str, str] = {}
+    items_brief: list[dict] = []
+    for idx, entry in enumerate(stream_entries[:20], 1):
+        lead = entry.get("lead_link") or {}
+        url = str(lead.get("url") or lead.get("article_url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        ref_key = f"S{idx}"
+        ref_urls[ref_key] = url
+        items_brief.append(
+            {
+                "ref": ref_key,
+                "region": str(entry.get("region_lens") or "global"),
+                "domain": str(entry.get("domain_name") or entry.get("catalogue_class") or ""),
+                "source": str(lead.get("source_name") or ""),
+                "title": _clean_text(lead.get("title"), 150),
+                "delta": _clean_text(entry.get("delta_line"), 260),
+            }
+        )
+
+    stories_brief: list[dict] = []
+    for idx, s in enumerate((soundings or [])[:6], 1):
+        acc = str(s.get("accession_id") or "").strip()
+        if not acc:
+            continue
+        ref_key = f"D{idx}"
+        ref_urls[ref_key] = f"/stories/{acc.lower().replace('·', '-')}/"
+        stories_brief.append(
+            {
+                "ref": ref_key,
+                "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
+                "headline": _clean_text(s.get("headline"), 140),
+                "claim": _clean_text(s.get("claim"), 260),
+                "mechanism": _clean_text(s.get("mechanism"), 260),
+            }
+        )
+
+    reads_brief: list[dict] = []
+    for idx, r in enumerate((opening_lines or [])[:5], 1):
+        url = str(r.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        ref_key = f"R{idx}"
+        ref_urls[ref_key] = url
+        reads_brief.append(
+            {
+                "ref": ref_key,
+                "source": str(r.get("source_name") or ""),
+                "title": _clean_text(r.get("title"), 140),
+                "opening": _clean_text(r.get("opening_line"), 200),
+            }
+        )
+
+    papers_brief: list[dict] = []
+    for idx, p in enumerate((unheard or [])[:5], 1):
+        url = str(p.get("url") or p.get("pdf_url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        ref_key = f"P{idx}"
+        ref_urls[ref_key] = url
+        papers_brief.append(
+            {
+                "ref": ref_key,
+                "source": str(p.get("source_name") or ""),
+                "title": _clean_text(p.get("title"), 140),
+                "finding": _clean_text(p.get("finding") or p.get("why_it_matters"), 220),
+            }
+        )
+
+    if len(items_brief) + len(stories_brief) < 3:
+        return None
+
+    prior_brief = [
+        {
+            "edition_slug": str(n.get("edition_slug") or ""),
+            "headline": _clean_text(n.get("headline"), 120),
+            "opening": _clean_text(
+                "".join(seg.get("text", "") for seg in (n.get("paragraphs") or [[]])[0]),
+                180,
+            ),
+        }
+        for n in (recent_notes or [])[:5]
+        if isinstance(n, dict) and n.get("headline")
+    ]
+
+    sys_prompt = (
+        f"You are the lead writer of Pry's Desk Notes — a running editorial notebook.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
+        "TASK: Write ONE short, memorable mini-essay (180 to 320 words, 2 to 4 paragraphs) with a real point of view, "
+        "an unexpected cross-domain connection, or an overlooked structural detail from this issue.\n"
+        "Craft rules:\n"
+        "- This is NOT a news roundup. Pick ONE sharp angle, contradiction, or rhyme (2 to 5 linked pieces that illuminate each other) and actually argue a point.\n"
+        "- Voice: think Matt Levine, Marginal Revolution, or FT Lex — dry, concrete, curious, slightly wry, zero pomp.\n"
+        "- Headline: 4 to 11 words, specific and intriguing (never 'Today in Tech' or 'Weekly Roundup').\n"
+        "- Kicker: 1 to 3 plain words naming the beat or theme (e.g. 'Export Controls', 'India Macro', 'AI & Proof', 'Courts & Markets').\n"
+        "- Start cold on a concrete fact, number, or irony. NEVER open with throat-clearing or close with a moralizing platitude.\n"
+        "- Check RECENT_NOTES so you NEVER repeat the same angle or headline; if an earlier note set up today's development, a brief callback is welcome.\n"
+        "- LINKING FORMAT (CRITICAL): Embed 2 to 4 inline markdown links per essay using exact ref keys (`S#`, `D#`, `R#`, `P#`) as natural grammatical phrases INSIDE sentences—NEVER bare `[S1]` tags or stacked links at the end of a sentence.\n"
+        "  GOOD: \"House committees released [a 253-page transcript](S1) the same week prosecutors [charged three men](S10).\"\n"
+        "- Use ONLY facts, names, and numbers present in the input JSON. Plain prose only (no markdown italics/bold).\n"
+        "- NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
+        'Return ONLY valid JSON: {"headline": "...", "kicker": "...", "paragraphs": ["First paragraph with [inline link](S1)...", "Second paragraph..."]}'
+    )
+
+    user_payload = json.dumps(
+        {
+            "EDITION": {"slug": edition_slug, "number": edition_no},
+            "RECENT_NOTES": prior_brief,
+            "ITEMS": items_brief,
+            "STORIES": stories_brief,
+            "LONG_READS": reads_brief,
+            "RESEARCH": papers_brief,
+        },
+        ensure_ascii=False,
+    )
+
+    for role_name in ("lead_writer", "cross_family_critic"):
+        messages = [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": user_payload},
+        ]
+        for attempt in range(2):
+            try:
+                raw, _ = router.chat_role(
+                    role_name,
+                    messages,
+                    temperature=0.55,
+                    max_tokens=2600,
+                    json_mode=True,
+                )
+                parsed = parse_json_object(raw) or {}
+                headline = re.sub(r"\s+", " ", str(parsed.get("headline") or "")).strip().strip('"')
+                kicker = re.sub(r"\s+", " ", str(parsed.get("kicker") or "Desk Note")).strip()[:40] or "Desk Note"
+                raw_paras = parsed.get("paragraphs") or []
+                segs = parse_editor_note_paragraphs(raw_paras[:4] if isinstance(raw_paras, list) else [], ref_urls)
+                if segs and len(headline) >= 8 and not _EDITOR_NOTE_RETIRED_RE.search(headline):
+                    return {
+                        "id": f"note-{edition_slug.removeprefix('edition-')}",
+                        "edition_slug": edition_slug,
+                        "edition_no": int(edition_no),
+                        "published_at": published_at,
+                        "kicker": kicker,
+                        "headline": headline,
+                        "paragraphs": segs,
+                    }
+                if attempt == 0 and isinstance(raw_paras, list) and raw_paras:
+                    slop_hits = find_editor_note_slop(raw_paras)
+                    has_bare_refs = any(_BARE_REF_RE.search(str(p or "")) for p in raw_paras)
+                    has_stacked = any(_STACKED_LINKS_RE.search(str(p or "")) for p in raw_paras)
+                    if slop_hits:
+                        fb = f"Your draft tripped the anti-slop filter on: {slop_hits}. Rewrite cleanly without clichés."
+                    elif has_bare_refs or has_stacked:
+                        fb = "Weave each [natural phrase](S1) inline inside the sentence; zero bare [S1] tags or stacked links."
+                    else:
+                        fb = "Provide a specific headline (8+ chars) and 2-4 concrete paragraphs with inline [anchor](S#/D#/R#/P#) links."
+                    messages = messages + [
+                        {"role": "assistant", "content": raw},
+                        {"role": "user", "content": fb},
+                    ]
+                    continue
+            except Exception:
+                break
+    return None
+
+
+def append_desk_note(notes_path, note: dict, *, max_notes: int = 120) -> dict:
+    """Prepend (or replace by edition_slug) a Desk Note in `data/site_cache/notes.json` atomically."""
+    from pathlib import Path
+
+    p = Path(notes_path)
+    existing: list[dict] = []
+    if p.exists():
+        try:
+            old = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(old, dict) and isinstance(old.get("notes"), list):
+                existing = [n for n in old["notes"] if isinstance(n, dict)]
+        except Exception:
+            existing = []
+    slug = str(note.get("edition_slug") or "")
+    filtered = [n for n in existing if str(n.get("edition_slug") or "") != slug]
+    notes = [note, *filtered][:max_notes]
+    payload = {
+        "updated_at": str(note.get("published_at") or ""),
+        "notes": notes,
+    }
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(p)
+    return payload
