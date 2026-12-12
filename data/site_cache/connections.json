@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T16:23:23Z",
+  "updated_at": "2026-12-12T02:11:08Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 3,
       "tripwire_alert": true,
-      "weight": 3
+      "weight": 5
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 0,
-      "stream_count": 23,
+      "stream_count": 18,
       "tripwire_alert": true,
-      "weight": 29
+      "weight": 24
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -417,9 +417,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -477,9 +477,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 6
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -677,9 +677,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -1878,19 +1878,80 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7007\u00b7S96",
+      "accession_id": "EN\u00b7007\u00b7S130",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
       "secondary_domains": [
-        "AI",
         "EC"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
+      "region_lens": "global",
+      "primary_class": "EN",
       "secondary_classes": [
-        "AI",
         "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Brent crude falls as much as 7.1% to below $85 a barrel, hitting a four-month low on Iran war de-escalation hopes",
+      "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7007\u00b7S145",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "ERCOT projects Texas peak power demand could double to 184.3 GW by 2032, driven by data centers",
+      "url": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7007\u00b7S155",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "AI models resolve major open questions in analysis, topology, algebraic geometry, and number theory since December",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "source_name": "Quanta Magazine",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7007\u00b7S96",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
       ],
       "themes": [
         "ai-and-power",
@@ -1902,29 +1963,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "tariff-rerouting-vs-real-relocation",
       "secondary_thread_slug": "export-controls-vs-open-weight-diffusion"
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S111",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "OpenAI and Anthropic jointly announced weaknesses in some internet cryptography, prompting government cybersecurity advisories",
-      "url": "https://www.lawfaremedia.org/article/kneecapping-its-own-crypto-research-won't-save-the-usa",
-      "source_name": "Lawfare (National Security & Tech Law)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7007\u00b7S22",
@@ -1971,22 +2009,44 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7007\u00b7S115",
+      "accession_id": "EC\u00b7007\u00b7S143",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
         "HI"
       ],
-      "region_lens": "global",
-      "primary_class": "EN",
+      "region_lens": "india",
+      "primary_class": "EC",
       "secondary_classes": [
         "HI"
       ],
-      "themes": [],
-      "headline": "ClientEarth and Greenpeace Nordic sue Equinor to halt new fossil fuel expansion under international law",
-      "url": "https://verfassungsblog.de/a-new-dawn-for-state-owned-energy-accountability-under-international-law/",
-      "source_name": "Verfassungsblog (Constitutional Matters)",
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Reliance Industries agrees to pay Rs 16,371 crore ($1.77 billion) to settle KG-D6 gas migration dispute with India",
+      "url": "https://scroll.in/latest/1097699/reliance-agrees-to-pay-centre-rs-16371-crore-to-settle-kg-basin-gas-dispute?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7007\u00b7S144",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "RBI issues voluntary AI guidance requiring human review of AI-assisted customer decisions and limits on autonomous agents",
+      "url": "https://www.medianama.com/2026/12/223-rbi-voluntary-ai-guidance-agentic-ai/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2034,24 +2094,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7007\u00b7S119",
+      "accession_id": "GP\u00b7007\u00b7S158",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [],
       "region_lens": "india",
-      "primary_class": "AI",
+      "primary_class": "GP",
       "secondary_classes": [],
       "themes": [
-        "ai-and-power",
+        "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "Grassroots protests in Visakhapatnam and Thane challenge India's AI data center buildout over water, power, and community impact",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-11/india-s-data-center-boom-faces-backlash-video",
-      "source_name": "Bloomberg Markets",
+      "headline": "Modi's Canada visit marks sharp break from Trudeau-era tensions following diplomatic expulsions",
+      "url": "https://www.aljazeera.com/features/2026/12/11/modis-canada-visit-signals-sharp-break-from-trudeau-era-tensions?traffic_source=rss",
+      "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": "trillion-dollar-ai-productivity-gap"
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "EN\u00b7007\u00b7S121",
@@ -2073,71 +2133,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "cheap-panels-slow-grids",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S87",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Anthropic raises its assessment of catastrophic AI risks from unreleased models, citing misalignment and automated research advances",
-      "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7008\u00b7S73",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "Pune-based Exovolt Energy buys majority stake in Austrian my-PV, which has supplied over 250,000 solar water-heating systems",
-      "url": "https://www.thecore.in/opinion/the-plinth/india-clean-energy-firms-european-acquisitions-know-how-not-factories-875403",
-      "source_name": "The Core (Govindraj Ethiraj)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7007\u00b7S47",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Nvidia CEO Jensen Huang tells Congress Nvidia will retain ownership of advanced AI systems to prevent chip smuggling into China",
-      "url": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
-      "source_name": "Wired",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     }
   ],
   "borderline_eic_queue": [
