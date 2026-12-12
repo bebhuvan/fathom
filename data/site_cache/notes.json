@@ -1,6 +1,59 @@
 {
-  "updated_at": "2026-12-11T03:05:03Z",
+  "updated_at": "2026-12-12T15:39:08Z",
   "notes": [
+    {
+      "id": "note-2026-12-12-am",
+      "edition_slug": "edition-2026-12-12-am",
+      "edition_no": 10,
+      "published_at": "2026-12-12T15:39:08Z",
+      "kicker": "AI & Computing",
+      "headline": "The Spy Who Loved Me (and My Chips)",
+      "paragraphs": [
+        [
+          {
+            "text": "Jensen Huang told the House Intelligence Committee he was unsure whether he held a security clearance, a detail that would be comic if the stakes weren't "
+          },
+          {
+            "text": "a $2.5 billion diversion case",
+            "url": "https://www.scmp.com/tech/article/3377612/chinese-ai-champion-deepseek-said-target-us250-billion-valuation-shanghai-ipo"
+          },
+          {
+            "text": " and an SEC subpoena over Taiwanese chip deliveries "
+          },
+          {
+            "text": "to a firm called Megaspeed",
+            "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c?syn-25a6b1a6=1"
+          },
+          {
+            "text": ". The CEO of the world's most strategic hardware company effectively admitted he didn't know his own clearance status while his chips were walking out the front door."
+          }
+        ],
+        [
+          {
+            "text": "The punchline is Nvidia's proposed fix: it will become the landlord of the AI boom. The company plans to "
+          },
+          {
+            "text": "retain ownership of systems",
+            "url": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion"
+          },
+          {
+            "text": " shipped to regional cloud providers and send inspectors to physically verify the hardware hasn't migrated. It is a remarkable admission that the only way to enforce export controls on a $3 trillion asset class is to never actually sell the assets — just rent them out under surveillance."
+          }
+        ],
+        [
+          {
+            "text": "Meanwhile, a Chinese rival is preparing a "
+          },
+          {
+            "text": "Shanghai IPO at a $250 billion valuation",
+            "url": "https://www.scmp.com/tech/article/3377612/chinese-ai-champion-deepseek-said-target-us250-billion-valuation-shanghai-ipo"
+          },
+          {
+            "text": ", nearly triple its worth from months ago. DeepSeek's ascent suggests the market has already priced in a bifurcated compute universe: one where American chips are leased like nuclear material, and another where domestic alternatives scale without permission slips. The landlord model may secure the perimeter, but it also cements the split."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-11-am",
       "edition_slug": "edition-2026-12-11-am",

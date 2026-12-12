@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T06:36:41Z",
+  "updated_at": "2026-12-12T15:40:26Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 0,
-      "stream_count": 23,
+      "stream_count": 24,
       "tripwire_alert": true,
-      "weight": 30
+      "weight": 31
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -413,13 +413,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative. OpenAI's latest disclosure deepens the uncertainty: its per-query metrics mask heavy users, cover only about a quarter of inference capacity, and exclude training and API traffic, so actual AI power demand may be far higher than headline figures imply.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 0,
       "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 8
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -633,13 +633,13 @@
       "catalogue_class": "HI",
       "catalogue_class_name": "History, Law & Institutions",
       "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?",
-      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThis procedural downgrade matters because the substantive guarantee remains intact while the mechanism to enforce it has shrunk. Non-vulnerable asylum-seekers can now be returned without any real assessment of the protection they would actually receive, testing whether legal norms still bind major powers when migration pressure mounts.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThe U.S. Supreme Court has now permitted a removal program to run for eighteen months through shadow-docket orders, letting migrants be sent to third countries on diplomatic assurances or twenty-four hours' notice without asking if they fear the destination. Reports from Equatorial Guinea describe beatings, death threats, and coercion back to the countries fled. This second enforcement failure shows major powers are quietly rewriting the rules that legal norms supposedly enforce.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 0,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -1921,7 +1921,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7009\u00b7S11",
+      "accession_id": "GP\u00b7010\u00b7S20",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world",
+        "chokepoints"
+      ],
+      "headline": "Indian Prime Minister Narendra Modi visits Canada for first time since 2023 Sikh separatist killing to rebuild trade ties",
+      "url": "https://www.ft.com/content/1b60cb27-6dfa-4dc9-91c6-536aa85788b1?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Global Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7010\u00b7S16",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1942,7 +1962,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7009\u00b7S14",
+      "accession_id": "EN\u00b7010\u00b7S13",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -1965,7 +1985,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7009\u00b7S36",
+      "accession_id": "EC\u00b7010\u00b7S38",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -1989,7 +2009,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7009\u00b7S45",
+      "accession_id": "EN\u00b7010\u00b7S48",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2006,6 +2026,26 @@
       "source_name": "Data Center Dynamics",
       "provenance_glyph": "\u25c6",
       "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7010\u00b7S36",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "EU approves 22nd Russia sanctions package banning Russian fighters and restricting athletes, energy, and crypto platforms",
+      "url": "https://www.politico.eu/article/eu-approves-new-sanctions-on-russian-athletes-ex-fighters-crypto/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2072,98 +2112,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "tariff-rerouting-vs-real-relocation",
       "secondary_thread_slug": "export-controls-vs-open-weight-diffusion"
-    },
-    {
-      "accession_id": "AI\u00b7009\u00b7S19",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Restricted Nvidia Blackwell, H100, and H200 chips reached Chinese government-connected firms physically or via remote computing power",
-      "url": "https://www.justsecurity.org/166538/nvidia-chips-china-what-trump-admin-knew/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-chips-china-what-trump-admin-knew",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7009\u00b7S05",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "ICJ finds Myanmar responsible for genocide against Rohingya by 9-6 vote following 2017 clearance operations",
-      "url": "https://www.justsecurity.org/166036/collection-gambia-myanmar-icj/?utm_source=rss&utm_medium=rss&utm_campaign=collection-gambia-myanmar-icj",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7007\u00b7S143",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Reliance Industries agrees to pay Rs 16,371 crore ($1.77 billion) to settle KG-D6 gas migration dispute with India",
-      "url": "https://scroll.in/latest/1097699/reliance-agrees-to-pay-centre-rs-16371-crore-to-settle-kg-basin-gas-dispute?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7009\u00b7S28",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Reliance Industries agrees to pay India Rs 16,371 crore ($1.77 billion) to settle the decade-old KG-D6 gas migration dispute with ONGC",
-      "url": "https://scroll.in/latest/1097699/reliance-agrees-to-pay-centre-rs-16371-crore-to-settle-kg-basin-gas-dispute?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [

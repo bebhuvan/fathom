@@ -1,6 +1,206 @@
 {
-  "updated_at": "2026-12-12T06:36:41Z",
+  "updated_at": "2026-12-12T15:40:26Z",
   "threads": [
+    {
+      "slug": "international-courts-treaties-and-state-conduct",
+      "guide_slug": "institutions-and-state-capacity",
+      "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?",
+      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThe U.S. Supreme Court has now permitted a removal program to run for eighteen months through shadow-docket orders, letting migrants be sent to third countries on diplomatic assurances or twenty-four hours' notice without asking if they fear the destination. Reports from Equatorial Guinea describe beatings, death threats, and coercion back to the countries fled. This second enforcement failure shows major powers are quietly rewriting the rules that legal norms supposedly enforce.",
+      "status": "INFLECTING",
+      "corroborating_count": 0,
+      "started_at": "2026-12-09",
+      "updated_at": "2026-12-12T15:34:26Z",
+      "knot_count": 2,
+      "visual": null,
+      "tripwires": [
+        {
+          "id": "6af5b8e0dc6022",
+          "packet_id": "pkt-1d054303be",
+          "claim_headline": "The Court Lets Congress Define Due Process Away",
+          "condition": "If the Supreme Court upholds third-country removals without requiring individualized risk assessment, the claim that meaningful safeguards are constitutionally required is falsified.",
+          "watching": "D.V.D. opinion release",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-12T15:34:36Z"
+        },
+        {
+          "id": "c33099e14ab6b0",
+          "packet_id": "pkt-8547009e1c",
+          "claim_headline": "Europe's Top Court Keeps the Promise, Lowers the Bar",
+          "condition": "A subsequent Grand Chamber or Grand Chamber-equivalent ruling finds that the narrowed screening standard led to a systemic failure to prevent refoulement of non-vulnerable asylum-seekers to a risk of Article 3 ill-treatment.",
+          "watching": "ECtHR Grand Chamber docket",
+          "status": "HOLDING",
+          "status_reason": "The new evidence concerns U.S. domestic immigration policy and Supreme Court shadow-docket rulings, not a European Grand Chamber or equivalent ruling on a narrowed screening standard causing systemic ",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-12T15:34:35Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "tariff-rerouting-vs-real-relocation",
+          "guide_slug": "chokepoints",
+          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "US Supreme Court invalidation of tariffs forces the administration to use alternative laws, shifting tariff pressure onto South Korea and altering its relocation decisions."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "d93ba9f27ab4f5",
+          "event_date": "2026-12-12",
+          "transition_type": "TWIST",
+          "headline": "US Supreme Court lets executive bypass migrant due process",
+          "body_note": "The shadow docket has allowed third-country removals for eighteen months with minimal process, adding a concrete enforcement gap to the ECHR procedural downgrade.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "6e43baddd242c508",
+            "8f1acf96a35a60c1"
+          ]
+        },
+        {
+          "id": "4035ea0de0bd3d",
+          "event_date": "2026-12-12",
+          "transition_type": "OPENED",
+          "headline": "Europe's top court narrows asylum screening duty",
+          "body_note": "The ECtHR keeps the absolute ban on forced returns but weakens the procedural duty to verify fair asylum access at the border, opening an enforcement gap.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "14588098ae8b1300",
+            "2026617d283ef502"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "datacenter-power-and-grid-allocation",
+      "guide_slug": "grid-and-green-transition",
+      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative. OpenAI's latest disclosure deepens the uncertainty: its per-query metrics mask heavy users, cover only about a quarter of inference capacity, and exclude training and API traffic, so actual AI power demand may be far higher than headline figures imply.",
+      "status": "INFLECTING",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-12T15:31:53Z",
+      "knot_count": 2,
+      "visual": {
+        "indicator_id": "owid-installed-solar",
+        "provider": "OWID",
+        "title": "Installed Solar PV Capacity (GW)",
+        "unit": "GW",
+        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "1.0218 (2010)",
+            "latest": "1202.18 GW (2025)",
+            "delta": 1201.16
+          },
+          {
+            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "3.382 (2010)",
+            "latest": "210.859 GW (2025)",
+            "delta": 207.48
+          },
+          {
+            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "0.0688 (2010)",
+            "latest": "135.501 GW (2025)",
+            "delta": 135.43
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "e8630c963ec768",
+          "packet_id": "pkt-c970dfa040",
+          "claim_headline": "OpenAI's Detailed Water Report Masks Heavy Users",
+          "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
+          "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-12T15:31:56Z"
+        },
+        {
+          "id": "96965f2717d330",
+          "packet_id": "pkt-3f928904e7",
+          "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
+          "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
+          "watching": "State PUC integrated resource plan dockets",
+          "status": "HOLDING",
+          "status_reason": "The new evidence concerns OpenAI's water and electricity reporting metrics and does not address state regulators approving resource plans where LDES or renewables-plus-storage beat new gas peakers on ",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-12T15:31:55Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "crossings_count": 4,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Local political resistance to data center power and water use in India slows grid infrastructure, delaying the compute capacity needed for AI-driven productivity gains."
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
+        },
+        {
+          "slug": "permitting-and-state-delivery",
+          "guide_slug": "institutions-and-state-capacity",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
+        },
+        {
+          "slug": "economics-of-foundation-models",
+          "guide_slug": "ai-and-power",
+          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ada1fc58d14bb7",
+          "event_date": "2026-12-12",
+          "transition_type": "TWIST",
+          "headline": "OpenAI data hides true AI power load",
+          "body_note": "Median-based reporting understates real demand; heavy users and omitted training/API traffic mean grid planners face far larger loads than headline figures suggest.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "05394efe7df949d9",
+            "69fe54e73e976afc",
+            "c599b3efb8e4f8ec"
+          ]
+        },
+        {
+          "id": "47cdf08e2d1542",
+          "event_date": "2026-12-11",
+          "transition_type": "OPENED",
+          "headline": "Regulators choose gas over renewables for AI load",
+          "body_note": "Thread opens: data-center demand could lower rates, but reliability rules are driving a 51 GW gas buildout instead of cheaper clean options.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "7c6ffd7d5238823f",
+            "8857546c76acacac"
+          ]
+        }
+      ]
+    },
     {
       "slug": "ai-agents-and-labor-sorting",
       "guide_slug": "ai-and-power",
@@ -356,56 +556,6 @@
           "source_item_ids": [
             "9f9c1fc31a167cbc",
             "cd8621b9ab6ed2ab"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "international-courts-treaties-and-state-conduct",
-      "guide_slug": "institutions-and-state-capacity",
-      "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?",
-      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThis procedural downgrade matters because the substantive guarantee remains intact while the mechanism to enforce it has shrunk. Non-vulnerable asylum-seekers can now be returned without any real assessment of the protection they would actually receive, testing whether legal norms still bind major powers when migration pressure mounts.",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-12-09",
-      "updated_at": "2026-12-12T06:27:56Z",
-      "knot_count": 1,
-      "visual": null,
-      "tripwires": [
-        {
-          "id": "c33099e14ab6b0",
-          "packet_id": "pkt-8547009e1c",
-          "claim_headline": "Europe's Top Court Keeps the Promise, Lowers the Bar",
-          "condition": "A subsequent Grand Chamber or Grand Chamber-equivalent ruling finds that the narrowed screening standard led to a systemic failure to prevent refoulement of non-vulnerable asylum-seekers to a risk of Article 3 ill-treatment.",
-          "watching": "ECtHR Grand Chamber docket",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-12T06:27:58Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "tariff-rerouting-vs-real-relocation",
-          "guide_slug": "chokepoints",
-          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "US Supreme Court invalidation of tariffs forces the administration to use alternative laws, shifting tariff pressure onto South Korea and altering its relocation decisions."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "4035ea0de0bd3d",
-          "event_date": "2026-12-12",
-          "transition_type": "OPENED",
-          "headline": "Europe's top court narrows asylum screening duty",
-          "body_note": "The ECtHR keeps the absolute ban on forced returns but weakens the procedural duty to verify fair asylum access at the border, opening an enforcement gap.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "14588098ae8b1300",
-            "2026617d283ef502"
           ]
         }
       ]
@@ -968,107 +1118,6 @@
           "source_item_ids": [
             "625604d070a65241",
             "9df9b8621f655ad7"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "datacenter-power-and-grid-allocation",
-      "guide_slug": "grid-and-green-transition",
-      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative.",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-12-11T06:49:47Z",
-      "knot_count": 1,
-      "visual": {
-        "indicator_id": "owid-installed-solar",
-        "provider": "OWID",
-        "title": "Installed Solar PV Capacity (GW)",
-        "unit": "GW",
-        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "1.0218 (2010)",
-            "latest": "1202.18 GW (2025)",
-            "delta": 1201.16
-          },
-          {
-            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "3.382 (2010)",
-            "latest": "210.859 GW (2025)",
-            "delta": 207.48
-          },
-          {
-            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "0.0688 (2010)",
-            "latest": "135.501 GW (2025)",
-            "delta": 135.43
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "96965f2717d330",
-          "packet_id": "pkt-3f928904e7",
-          "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
-          "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
-          "watching": "State PUC integrated resource plan dockets",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-11T06:49:49Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "crossings_count": 4,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Local political resistance to data center power and water use in India slows grid infrastructure, delaying the compute capacity needed for AI-driven productivity gains."
-        },
-        {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
-        },
-        {
-          "slug": "permitting-and-state-delivery",
-          "guide_slug": "institutions-and-state-capacity",
-          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
-        },
-        {
-          "slug": "economics-of-foundation-models",
-          "guide_slug": "ai-and-power",
-          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "47cdf08e2d1542",
-          "event_date": "2026-12-11",
-          "transition_type": "OPENED",
-          "headline": "Regulators choose gas over renewables for AI load",
-          "body_note": "Thread opens: data-center demand could lower rates, but reliability rules are driving a 51 GW gas buildout instead of cheaper clean options.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "7c6ffd7d5238823f",
-            "8857546c76acacac"
           ]
         }
       ]
