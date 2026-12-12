@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:40:26Z",
+  "updated_at": "2026-12-12T17:37:16Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 0,
-      "stream_count": 24,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 32
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -357,9 +357,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "midstream-refining-concentration",
@@ -377,7 +377,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -477,9 +477,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 7
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -1897,6 +1897,46 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7010\u00b7S92",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "AI-linked cyberattacks hit unemployment systems in at least 17 U.S. states, forcing seven to shut online portals",
+      "url": "https://nautil.us/inside-the-new-normal-of-ai-cyberattacks-1287570/",
+      "source_name": "Nautilus",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7010\u00b7S99",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Canada seeks to improve India ties three years after Sikh activist Hardeep Singh Nijjar's killing in Surrey",
+      "url": "https://www.aljazeera.com/economy/2026/12/12/sense-of-betrayal-for-some-sikhs-as-canada-seeks-to-improve-india-ties?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7009\u00b7S67",
       "kind": "stream",
       "domain_code": "GP",
@@ -1918,47 +1958,6 @@
       "source_name": "Financial Times \u2014 Global Economy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7010\u00b7S20",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "Indian Prime Minister Narendra Modi visits Canada for first time since 2023 Sikh separatist killing to rebuild trade ties",
-      "url": "https://www.ft.com/content/1b60cb27-6dfa-4dc9-91c6-536aa85788b1?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Global Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7010\u00b7S16",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Nvidia CEO Jensen Huang apologizes to House Intelligence Committee for poor security judgment amid affair with woman suspected of Chinese spy links",
-      "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     },
     {
@@ -1985,6 +1984,72 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7010\u00b7S86",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "grid-and-green-transition"
+      ],
+      "headline": "US will not finalize Saudi civil nuclear deal unless Riyadh recognizes Israel and joins the Abraham Accords",
+      "url": "https://www.wsj.com/politics/policy/trump-to-hold-up-saudi-nuclear-deal-over-israel-normalization-6bc19027?mod=rss_worldnews",
+      "source_name": "The Wall Street Journal \u2014 World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7010\u00b7S83",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Nvidia CEO Jensen Huang apologized for poor security judgment amid lawmaker anger over his affair with a former executive flagged as a Chinese asset",
+      "url": "https://www.lawfaremedia.org/article/jensen-huang-testifies-before-senate-banking-committee",
+      "source_name": "Lawfare (National Security & Tech Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7010\u00b7S81",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Trump secures Russia-Ukraine holiday ceasefires for Dec 31-Jan 2 and Jan 6-8 after separate calls with Putin and Zelenskyy",
+      "url": "https://meduza.io/en/news/2026/12/11/u-s-president-donald-trump-announces-holiday-ceasefires-in-ukraine-after-a-call-with-russian-president-vladimir-putin",
+      "source_name": "Meduza (English)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7010\u00b7S38",
       "kind": "stream",
       "domain_code": "EC",
@@ -2006,26 +2071,6 @@
       "source_name": "Deutsche Welle (DW) World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7010\u00b7S48",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition"
-      ],
-      "headline": "ERCOT projects Texas peak power demand could double to 184.3 GW by 2032, driven by data centers",
-      "url": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
-      "source_name": "Data Center Dynamics",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
       "secondary_thread_slug": ""
     },
     {
