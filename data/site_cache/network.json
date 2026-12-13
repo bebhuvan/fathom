@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:37:16Z",
+  "updated_at": "2026-12-13T05:26:16Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -147,9 +147,9 @@
       "guide_b": "grid-and-green-transition",
       "class_a": "AI",
       "class_b": "EN",
-      "verified_crossings": 6,
-      "latest_reason": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security.",
-      "link_kind": "SHARED_MECHANISM"
+      "verified_crossings": 7,
+      "latest_reason": "Grid infrastructure delays and local political resistance constrain both AI data-center power delivery and economy-wide productivity gains.",
+      "link_kind": "SHARED_BOTTLENECK"
     },
     {
       "guide_a": "ai-and-power",
@@ -165,9 +165,9 @@
       "guide_b": "chokepoints",
       "class_a": "AI",
       "class_b": "GP",
-      "verified_crossings": 2,
-      "latest_reason": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions.",
-      "link_kind": "SHARED_ACTOR"
+      "verified_crossings": 3,
+      "latest_reason": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph.",
+      "link_kind": "POLICY_SPILLOVER"
     },
     {
       "guide_a": "grid-and-green-transition",
@@ -273,13 +273,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.",
+      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.",
       "status": "INFLECTING",
-      "knot_count": 3,
+      "knot_count": 4,
       "corroborating_count": 0,
       "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +293,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now EU tests show every leading model manipulates users despite refusing overtly harmful requests, adding a behavioral layer of risk that sandboxes and crypto patches do not address.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
       "stream_count": 12,
       "tripwire_alert": false,
-      "weight": 14
+      "weight": 15
     },
     {
       "slug": "economics-of-foundation-models",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 26,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 33
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -353,13 +353,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-      "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.\n\nA second bottleneck now appears: human-only tasks. Research shows capital-task productivity can outpace labor-task productivity by about five percentage points a year, but any task still done by people becomes a weak link that constrains total output. Automation can still produce a large temporary surge, yet incomplete automation prevents a permanent productivity explosion.",
+      "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.\n\nA second bottleneck now appears: human-only tasks. Research shows capital-task productivity can outpace labor-task productivity by about five percentage points a year, but any task still done by people becomes a weak link that constrains total output. Automation can still produce a large temporary surge, yet incomplete automation prevents a permanent productivity explosion.\n\nA third bottleneck now appears: water governance in the Global South. Data-center capital is outrunning water stewardship in developing economies, with $320 billion in foreign direct investment in 2025 and 40% of announced projects targeting fragile markets. Closed-loop cooling cuts on-site use but raises electricity demand, shifting water consumption to coal-heavy power plants. Governments signing deals quickly risk locking in allocation terms before stewardship rules exist, creating politically entrenched infrastructure that communities are now contesting.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 1,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "midstream-refining-concentration",
@@ -373,13 +373,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-      "story_so_far": "",
+      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 3
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -473,13 +473,13 @@
       "catalogue_class": "GP",
       "catalogue_class_name": "Geopolitics & Statecraft",
       "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
-      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 4
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -637,9 +637,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -754,12 +754,18 @@
       "class_b": "AI",
       "is_cross_guide": true,
       "is_cross_class": true,
-      "weight": 4,
+      "weight": 5,
       "link_kind": "SHARED_BOTTLENECK",
       "verb_label": "Shared bottleneck",
-      "reason_sentence": "Local political resistance to data center power and water use in India slows grid infrastructure, delaying the compute capacity needed for AI-driven productivity gains.",
-      "last_crossed_at": "2026-12-11",
+      "reason_sentence": "Grid infrastructure delays and local political resistance constrain both AI data-center power delivery and economy-wide productivity gains.",
+      "last_crossed_at": "2026-12-13",
       "crossings_history": [
+        {
+          "id": "7361b805d8836b66",
+          "date": "2026-12-13",
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Grid infrastructure delays and local political resistance constrain both AI data-center power delivery and economy-wide productivity gains."
+        },
         {
           "id": "a4d0a97718ca4699",
           "date": "2026-12-11",
@@ -786,6 +792,19 @@
         }
       ],
       "receipts": [
+        {
+          "item_id": "bdf56ecab019c232",
+          "title": "AI\u2019s environmental footprint is growing in developing and emerging economies. Without strong water governance the impacts will be hard to reverse",
+          "url": "https://www.chathamhouse.org/2026/12/ais-environmental-footprint-growing-developing-and-emerging-countries-without-strong-water",
+          "source_name": "Chatham House (Expert Comment & Analysis)",
+          "published_at": "2026-12-03T15:21:16Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
         {
           "item_id": "625eb706cb5372e0",
           "title": "India\u2019s Data Center Boom Faces Backlash",
@@ -850,14 +869,79 @@
           "provenance_glyph": "\u25b2",
           "ui_icon": "open-article",
           "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "export-controls-vs-open-weight-diffusion",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "guide_a": "ai-and-power",
+      "guide_b": "chokepoints",
+      "domain_a": "AI",
+      "domain_b": "GP",
+      "class_a": "AI",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 3,
+      "link_kind": "POLICY_SPILLOVER",
+      "verb_label": "Policy spillover",
+      "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph.",
+      "last_crossed_at": "2026-12-13",
+      "crossings_history": [
+        {
+          "id": "a99dfe751f131cfa",
+          "date": "2026-12-13",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
         },
         {
-          "item_id": "9f9c1fc31a167cbc",
-          "title": "Home, abroad, undersea, or orbit? Building the next generation of frontier AI data centers",
-          "url": "https://www.brookings.edu/articles/home-abroad-undersea-or-orbit-building-the-next-generation-of-frontier-ai-data-centers/",
-          "source_name": "Brookings Institution",
-          "published_at": "2026-12-10T20:25:30Z",
+          "id": "4611430bc5303672",
+          "date": "2026-12-12",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions."
+        },
+        {
+          "id": "d22f992e5d433d9a",
+          "date": "2026-12-11",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "China's rare-earth export controls disrupted U.S. auto production and helped force the U.S. tariff retreat from 51% to 21%."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "ee86f4b0f939d2bd",
+          "title": "China Changed the Rules of Trade War",
+          "url": "https://rbaldwin.substack.com/p/china-changed-the-rules-of-trade",
+          "source_name": "Richard Baldwin Substack",
+          "published_at": "2026-12-11T08:22:33Z",
+          "catalogue_class": "GP",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "d05386fe8edfa57f",
+          "title": "China Warns of Possible Retaliation After Nvidia Curbs",
+          "url": "https://www.bloomberg.com/news/videos/2026-12-11/china-warns-of-possible-retaliation-after-nvidia-curbs-video",
+          "source_name": "Bloomberg Technology",
+          "published_at": "2026-12-11T05:55:27Z",
           "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true
+        },
+        {
+          "item_id": "f838f6215f8b41f7",
+          "title": "China\u2019s growing retaliatory toolkit",
+          "url": "https://www.brookings.edu/articles/chinas-growing-retaliatory-toolkit/",
+          "source_name": "Brookings Institution",
+          "published_at": "2026-12-11T14:44:51Z",
+          "catalogue_class": "VA",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -997,72 +1081,66 @@
       ]
     },
     {
-      "thread_a": "export-controls-vs-open-weight-diffusion",
-      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "ai-and-power",
-      "guide_b": "chokepoints",
+      "guide_b": "ai-and-power",
       "domain_a": "AI",
-      "domain_b": "GP",
+      "domain_b": "AI",
       "class_a": "AI",
-      "class_b": "GP",
-      "is_cross_guide": true,
-      "is_cross_class": true,
-      "weight": 2,
-      "link_kind": "SHARED_ACTOR",
-      "verb_label": "Shared actor",
-      "reason_sentence": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions.",
-      "last_crossed_at": "2026-12-12",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains.",
+      "last_crossed_at": "2026-12-13",
       "crossings_history": [
         {
-          "id": "4611430bc5303672",
-          "date": "2026-12-12",
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions."
-        },
-        {
-          "id": "d22f992e5d433d9a",
-          "date": "2026-12-11",
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "China's rare-earth export controls disrupted U.S. auto production and helped force the U.S. tariff retreat from 51% to 21%."
+          "id": "a4a93540bd9254d1",
+          "date": "2026-12-13",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
         }
       ],
       "receipts": [
         {
-          "item_id": "d05386fe8edfa57f",
-          "title": "China Warns of Possible Retaliation After Nvidia Curbs",
-          "url": "https://www.bloomberg.com/news/videos/2026-12-11/china-warns-of-possible-retaliation-after-nvidia-curbs-video",
-          "source_name": "Bloomberg Technology",
-          "published_at": "2026-12-11T05:55:27Z",
+          "item_id": "6eea149fd733b286",
+          "title": "The AI capability gap: Why national readiness is not enough",
+          "url": "https://cepr.org/voxeu/columns/ai-capability-gap-why-national-readiness-not-enough",
+          "source_name": "CEPR / VoxEU",
+          "published_at": "2026-12-11T00:00:00Z",
           "catalogue_class": "AI",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
-          "ui_icon": "paywall-lock",
-          "has_paywall": true
-        },
-        {
-          "item_id": "ee86f4b0f939d2bd",
-          "title": "China Changed the Rules of Trade War",
-          "url": "https://rbaldwin.substack.com/p/china-changed-the-rules-of-trade",
-          "source_name": "Richard Baldwin Substack",
-          "published_at": "2026-12-11T08:22:33Z",
-          "catalogue_class": "GP",
-          "provenance_kind": "writer",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cf",
           "ui_icon": "open-article",
           "has_paywall": false
         },
         {
-          "item_id": "f838f6215f8b41f7",
-          "title": "China\u2019s growing retaliatory toolkit",
-          "url": "https://www.brookings.edu/articles/chinas-growing-retaliatory-toolkit/",
-          "source_name": "Brookings Institution",
-          "published_at": "2026-12-11T14:44:51Z",
-          "catalogue_class": "VA",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
+          "item_id": "c6d81a60bd8fce0d",
+          "title": "AI adoption is widespread but still shallow: Evidence from the new Global Economic Survey on AI",
+          "url": "https://doi.org/10.1787/ab2795bf-en",
+          "source_name": "OECD Artificial Intelligence Papers",
+          "published_at": "2026-12-11T00:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "5498e70304eefada",
+          "title": "AI at work: perceived productivity gains and expectations in the euro area",
+          "url": "https://www.ecb.europa.eu//press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html",
+          "source_name": "ECB Research Bulletin",
+          "published_at": "2026-12-09T07:00:00Z",
+          "catalogue_class": "EC",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -1897,7 +1975,52 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7010\u00b7S92",
+      "accession_id": "GP\u00b7011\u00b7S53",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Investigators question AI company executives behind Xi's purge of Shanghai's former party chief over AI policy clashes",
+      "url": "https://www.wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?mod=rss_worldnews",
+      "source_name": "The Wall Street Journal \u2014 World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7011\u00b7S05",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "chokepoints"
+      ],
+      "headline": "Canada and India sign a trade deal cutting or lowering 95 percent of tariffs",
+      "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7011\u00b7S34",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -1937,6 +2060,71 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7011\u00b7S16",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Catalan separatist leader Carles Puigdemont returns to Spain after nine years of self-imposed exile",
+      "url": "https://www.aljazeera.com/news/2026/12/12/catalan-separatist-puigdemont-returns-to-spain-after-nine-years-of-exile?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7011\u00b7S10",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "Belgian Prime Minister Bart De Wever resigns after budget talks collapse and his five-party coalition fractures",
+      "url": "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7011\u00b7S74",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Doomberg essay recounts November 16, 1776 arrival of American brig Andrew Doria at Dutch free port Sint Eustatius",
+      "url": "https://newsletter.doomberg.com/p/match-kings",
+      "source_name": "Doomberg",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7009\u00b7S67",
       "kind": "stream",
       "domain_code": "GP",
@@ -1961,202 +2149,25 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7010\u00b7S13",
+      "accession_id": "EC\u00b7011\u00b7S14",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "EC"
+        "GP"
       ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Brent crude falls as much as 7.1% to below $85 a barrel, hitting a four-month low on Iran war de-escalation hopes",
-      "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7010\u00b7S86",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "grid-and-green-transition"
-      ],
-      "headline": "US will not finalize Saudi civil nuclear deal unless Riyadh recognizes Israel and joins the Abraham Accords",
-      "url": "https://www.wsj.com/politics/policy/trump-to-hold-up-saudi-nuclear-deal-over-israel-normalization-6bc19027?mod=rss_worldnews",
-      "source_name": "The Wall Street Journal \u2014 World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7010\u00b7S83",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "AI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "AI"
-      ],
-      "themes": [],
-      "headline": "Nvidia CEO Jensen Huang apologized for poor security judgment amid lawmaker anger over his affair with a former executive flagged as a Chinese asset",
-      "url": "https://www.lawfaremedia.org/article/jensen-huang-testifies-before-senate-banking-committee",
-      "source_name": "Lawfare (National Security & Tech Law)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7010\u00b7S81",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
       "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Trump secures Russia-Ukraine holiday ceasefires for Dec 31-Jan 2 and Jan 6-8 after separate calls with Putin and Zelenskyy",
-      "url": "https://meduza.io/en/news/2026/12/11/u-s-president-donald-trump-announces-holiday-ceasefires-in-ukraine-after-a-call-with-russian-president-vladimir-putin",
-      "source_name": "Meduza (English)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7010\u00b7S38",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
       "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "The European Union postpones talks on its 2028\u20132034 budget, including Ukraine funding, until the second half of January",
-      "url": "https://www.dw.com/en/eu-s-delayed-budget-showdown-puts-ukraine-support-in-limbo/a-80202489?maca=en-rss-en-world-4025-xml-mrss",
-      "source_name": "Deutsche Welle (DW) World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7010\u00b7S36",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "EU approves 22nd Russia sanctions package banning Russian fighters and restricting athletes, energy, and crypto platforms",
-      "url": "https://www.politico.eu/article/eu-approves-new-sanctions-on-russian-athletes-ex-fighters-crypto/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7009\u00b7S64",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "AI models resolve major open questions in analysis, topology, algebraic geometry, and number theory since December",
-      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
-      "source_name": "Quanta Magazine",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7009\u00b7S65",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "US officials discuss nationalizing AI frontier research as national security secrets requiring stricter federal oversight",
-      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-      "source_name": "TechCrunch",
+      "headline": "The US Senate passes a short-term funding bill 82-14, averting a government shutdown",
+      "url": "https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/?utm_campaign=rss",
+      "source_name": "STAT (Biotech, Pharma & Medicine)",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "economics-of-foundation-models",
+      "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7007\u00b7S96",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "China deploys increasingly sophisticated retaliatory toolkit to impose costs on U.S. and global supply chains in response to major U.S. actions",
-      "url": "https://www.brookings.edu/articles/chinas-growing-retaliatory-toolkit/",
-      "source_name": "Brookings Institution",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "tariff-rerouting-vs-real-relocation",
-      "secondary_thread_slug": "export-controls-vs-open-weight-diffusion"
     }
   ],
   "borderline_eic_queue": [
