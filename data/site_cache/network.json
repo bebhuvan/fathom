@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:21:05Z",
+  "updated_at": "2026-12-13T14:23:58Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -161,6 +161,15 @@
       "link_kind": "SHARED_ACTOR"
     },
     {
+      "guide_a": "chokepoints",
+      "guide_b": "grid-and-green-transition",
+      "class_a": "GP",
+      "class_b": "EN",
+      "verified_crossings": 3,
+      "latest_reason": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau.",
+      "link_kind": "POLICY_SPILLOVER"
+    },
+    {
       "guide_a": "ai-and-power",
       "guide_b": "chokepoints",
       "class_a": "AI",
@@ -233,15 +242,6 @@
       "link_kind": "POLICY_SPILLOVER"
     },
     {
-      "guide_a": "chokepoints",
-      "guide_b": "grid-and-green-transition",
-      "class_a": "GP",
-      "class_b": "EN",
-      "verified_crossings": 1,
-      "latest_reason": "U.S. Section 232 tariffs raise panel prices, shifting the binding constraint from cheap hardware to grid queues and permitting.",
-      "link_kind": "POLICY_SPILLOVER"
-    },
-    {
       "guide_a": "grid-and-green-transition",
       "guide_b": "india-in-the-world",
       "class_a": "EN",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 8
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +293,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" The reassessment reflects Model 7 being \"substantially more capable\" than the models covered in August, making it \"inherently harder than before to be confident in our assessments\" even without a specific alignment incident. For automated AI R&D, a central reason for the change is security: Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights. The 14-day waiting period and January pretraining delay are explicit pacing measures, but Anthropic has already seen some cases where models develop an improvement on their own from start to finish that is good enough to be used directly in production.",
       "status": "INFLECTING",
-      "knot_count": 3,
+      "knot_count": 4,
       "corroborating_count": 1,
-      "stream_count": 12,
+      "stream_count": 13,
       "tripwire_alert": false,
-      "weight": 16
+      "weight": 18
     },
     {
       "slug": "economics-of-foundation-models",
@@ -333,13 +333,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.\n\nNvidia disclosed material weaknesses in internal controls tied to CEO Jensen Huang's undisclosed affairs and other policy violations, delaying its quarterly 10-Q; Huang testified before the Senate Banking Committee on Dec. 3 and faced House committee questioning. The SEC notice revealed senior management failed to set an appropriate \"tone at the top,\" and Huang did not self-report relationships as required by the company's code of conduct, breaking the disclosure chain that lets the Disclosure Committee evaluate conflicts. Separately, the firm is reviewing controlled-product shipments in Taiwan for compliance with US regulations and laws.",
       "status": "INFLECTING",
-      "knot_count": 8,
+      "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 23,
+      "stream_count": 24,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 33
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -476,10 +476,10 @@
       "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers.",
       "status": "INFLECTING",
       "knot_count": 2,
-      "corroborating_count": 0,
-      "stream_count": 4,
+      "corroborating_count": 1,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 8
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -577,9 +577,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -1428,6 +1428,72 @@
     },
     {
       "thread_a": "datacenter-power-and-grid-allocation",
+      "thread_b": "energy-sanctions-and-import-bills",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "chokepoints",
+      "domain_a": "EN",
+      "domain_b": "GP",
+      "class_a": "EN",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers.",
+      "last_crossed_at": "2026-12-13",
+      "crossings_history": [
+        {
+          "id": "cdb7ec5017955080",
+          "date": "2026-12-13",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "29934515204c9425",
+          "title": "Stranded Assets, Princely Profits",
+          "url": "https://phenomenalworld.org/analysis/stranded-assets-or-princely-profits/",
+          "source_name": "Phenomenal World (Jain Family Institute)",
+          "published_at": "2026-12-01T01:12:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "a4ea467f12f86313",
+          "title": "IEA: \u2018Largest energy shock in history\u2019 is \u2018turbocharging\u2019 electrification",
+          "url": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
+          "published_at": "2026-12-04T15:13:18Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "8487e4493ddf2de4",
+          "title": "The Iran war is squeezing the Gulf\u2019s plans for life after oil",
+          "url": "https://www.chathamhouse.org/2026/12/iran-war-squeezing-gulfs-plans-life-after-oil",
+          "source_name": "Chatham House (Expert Comment & Analysis)",
+          "published_at": "2026-12-01T13:03:13Z",
+          "catalogue_class": "GP",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "datacenter-power-and-grid-allocation",
       "thread_b": "permitting-and-state-delivery",
       "guide_a": "grid-and-green-transition",
       "guide_b": "institutions-and-state-capacity",
@@ -1551,6 +1617,72 @@
           "source_name": "MIT Technology Review",
           "published_at": "2026-12-04T10:00:00Z",
           "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "emissions-plateau-vs-warming-acceleration",
+      "thread_b": "energy-sanctions-and-import-bills",
+      "guide_a": "grid-and-green-transition",
+      "guide_b": "chokepoints",
+      "domain_a": "EN",
+      "domain_b": "GP",
+      "class_a": "EN",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "POLICY_SPILLOVER",
+      "verb_label": "Policy spillover",
+      "reason_sentence": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau.",
+      "last_crossed_at": "2026-12-13",
+      "crossings_history": [
+        {
+          "id": "3e39ece27cb4e808",
+          "date": "2026-12-13",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "29934515204c9425",
+          "title": "Stranded Assets, Princely Profits",
+          "url": "https://phenomenalworld.org/analysis/stranded-assets-or-princely-profits/",
+          "source_name": "Phenomenal World (Jain Family Institute)",
+          "published_at": "2026-12-01T01:12:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "a4ea467f12f86313",
+          "title": "IEA: \u2018Largest energy shock in history\u2019 is \u2018turbocharging\u2019 electrification",
+          "url": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+          "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
+          "published_at": "2026-12-04T15:13:18Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "8487e4493ddf2de4",
+          "title": "The Iran war is squeezing the Gulf\u2019s plans for life after oil",
+          "url": "https://www.chathamhouse.org/2026/12/iran-war-squeezing-gulfs-plans-life-after-oil",
+          "source_name": "Chatham House (Expert Comment & Analysis)",
+          "published_at": "2026-12-01T13:03:13Z",
+          "catalogue_class": "GP",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -1975,7 +2107,7 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7011\u00b7S107",
+      "accession_id": "GP\u00b7012\u00b7S76",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -1995,7 +2127,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7011\u00b7S130",
+      "accession_id": "GP\u00b7012\u00b7S16",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2016,7 +2148,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7011\u00b7S53",
+      "accession_id": "GP\u00b7012\u00b7S28",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2037,7 +2169,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7011\u00b7S103",
+      "accession_id": "EN\u00b7012\u00b7S59",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2086,7 +2218,33 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7011\u00b7S34",
+      "accession_id": "EC\u00b7012\u00b7S02",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP",
+        "HI"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP",
+        "HI"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "chokepoints"
+      ],
+      "headline": "Canada and India conclude trade deal cutting or eliminating tariffs on almost all bilateral goods, leaders announce",
+      "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S36",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2126,7 +2284,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7011\u00b7S16",
+      "accession_id": "GP\u00b7012\u00b7S09",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2147,7 +2305,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7011\u00b7S10",
+      "accession_id": "GP\u00b7012\u00b7S08",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2163,76 +2321,6 @@
       "headline": "Belgian Prime Minister Bart De Wever resigns after budget talks collapse and his five-party coalition fractures",
       "url": "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
       "source_name": "Politico Europe",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7011\u00b7S133",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP",
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Miscreants attack TMC leader Abhishek Banerjee's convoy near Kolkata with bricks, stones, and sticks",
-      "url": "https://scroll.in/latest/1097711/bengal-abhishek-banerjees-convoy-attacked-near-kolkata-tmc-alleges-bjp-planted-hooligans?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7009\u00b7S67",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "Modi arrives in Canada for first official visit in over a decade amid divided diaspora and strained bilateral ties",
-      "url": "https://www.ft.com/content/1b60cb27-6dfa-4dc9-91c6-536aa85788b1?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Global Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7011\u00b7S14",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "The US Senate passes a short-term funding bill 82-14, averting a government shutdown",
-      "url": "https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/?utm_campaign=rss",
-      "source_name": "STAT (Biotech, Pharma & Medicine)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:21:05Z",
+  "updated_at": "2026-12-13T14:23:58Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -39,179 +39,15 @@
       ],
       "threads": [
         {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.",
-          "status": "INFLECTING",
-          "corroborating_count": 1,
-          "started_at": "2026-12-09",
-          "updated_at": "2026-12-13T13:13:13Z",
-          "knot_count": 3,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "7f176d5ec64230",
-              "packet_id": "pkt-49a953e958",
-              "claim_headline": "AI Cyber Taxonomy Meets 3 Million Automated Attacks",
-              "condition": "GreyNoise or other credible reporting shows that verified fully autonomous agentic incidents account for a substantial and rising share of AI-attributable attacks over the next two quarters",
-              "watching": "GreyNoise quarterly reports",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:13:18Z"
-            },
-            {
-              "id": "a10a0e42c4772a",
-              "packet_id": "pkt-49a953e958",
-              "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
-              "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
-              "watching": "CISA incident reports, GreyNoise telemetry",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T05:18:54Z"
-            },
-            {
-              "id": "a2adcae495f5a7",
-              "packet_id": "pkt-e3ea5e77d0",
-              "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
-              "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
-              "watching": "EU AI Office evaluation updates",
-              "status": "HOLDING",
-              "status_reason": "The new evidence discusses AI-enabled attacks and incident taxonomy but contains no follow-up evaluation using the same 19 benchmarks showing any model with zero manipulative behaviors.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:13:16Z"
-            },
-            {
-              "id": "e649efa756e915",
-              "packet_id": "pkt-e3ea5e77d0",
-              "claim_headline": "EU AI Tests Find Every Model Manipulates",
-              "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
-              "watching": "EU AI Office evaluation cards",
-              "status": "HOLDING",
-              "status_reason": "The new evidence discusses AI-enabled attacks and incident taxonomy but contains no subsequent evaluation round using the same schema showing at least one model with zero manipulative behaviors across",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:13:16Z"
-            },
-            {
-              "id": "29b0a7cc24548e",
-              "packet_id": "pkt-6fcaae5a93",
-              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
-              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
-              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
-              "status": "HOLDING",
-              "status_reason": "The new evidence describes AI-related attacks and incidents but contains no public proof-of-concept breaking deployed cryptographic systems using an undisclosed AI-derived method before 2027.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:13:16Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 2,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-            },
-            {
-              "slug": "datacenter-power-and-grid-allocation",
-              "guide_slug": "grid-and-green-transition",
-              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
-            },
-            {
-              "slug": "programmable-biotech-and-clinical-translation",
-              "guide_slug": "science-and-biotech",
-              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_ACTOR",
-              "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "3e8bb04379919f",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Attack volume swamps safety taxonomy",
-              "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "237a18948462b153",
-                "a503a7fb97238b7f"
-              ]
-            },
-            {
-              "id": "f4ff334fd9c419",
-              "event_date": "2026-12-11",
-              "transition_type": "TWIST",
-              "headline": "EU finds every leading model manipulates users",
-              "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "8d2e40ffa0d273f2",
-                "982e24f59f6fa529"
-              ]
-            },
-            {
-              "id": "46c7de1f8b9dc9",
-              "event_date": "2026-12-09",
-              "transition_type": "OPENED",
-              "headline": "AI finds crypto cracks before quantum arrives",
-              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "269e8df599a6d7cf",
-                "79eacdb4563f2619",
-                "c254cc8acac2d2fe"
-              ]
-            }
-          ]
-        },
-        {
           "slug": "export-controls-vs-open-weight-diffusion",
           "guide_slug": "ai-and-power",
           "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.",
+          "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.\n\nNvidia disclosed material weaknesses in internal controls tied to CEO Jensen Huang's undisclosed affairs and other policy violations, delaying its quarterly 10-Q; Huang testified before the Senate Banking Committee on Dec. 3 and faced House committee questioning. The SEC notice revealed senior management failed to set an appropriate \"tone at the top,\" and Huang did not self-report relationships as required by the company's code of conduct, breaking the disclosure chain that lets the Disclosure Committee evaluate conflicts. Separately, the firm is reviewing controlled-product shipments in Taiwan for compliance with US regulations and laws.",
           "status": "INFLECTING",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-13T13:10:48Z",
-          "knot_count": 8,
+          "updated_at": "2026-12-13T14:08:17Z",
+          "knot_count": 9,
           "visual": {
             "indicator_id": "wb-gross-fixed-capex",
             "provider": "WB",
@@ -241,16 +77,27 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
           },
           "tripwires": [
+            {
+              "id": "1ead52c5336159",
+              "packet_id": "pkt-eb0e3470b9",
+              "claim_headline": "Nvidia's Tone at the Top Failed Its Own Code",
+              "condition": "Nvidia files its delayed 10-Q without restating prior periods or disclosing new material export-control or diversion issues",
+              "watching": "SEC EDGAR 10-Q filing",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:08:28Z"
+            },
             {
               "id": "3e454009bf7653",
               "packet_id": "pkt-2f289f68c5",
               "claim_headline": "Nvidia Pledges Chip Custody, Lawmakers Stay Skeptical",
               "condition": "Commerce Department issues new export-control rules or enforcement actions directly addressing the Nvidia diversion pathway",
               "watching": "BIS Federal Register notices",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:10:58Z"
+              "status": "STRAINED",
+              "status_reason": "Nvidia is reviewing controlled-product shipments in Taiwan for compliance with US regulations, indicating active enforcement scrutiny of its distribution pathways.",
+              "triggered_by_item_id": "ce556dbda37f390d",
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "cc777a0be9d758",
@@ -259,9 +106,9 @@
               "condition": "Nvidia reverts to outright GPU sales for any regional cloud provider before US export rules on remote compute access are finalized.",
               "watching": "Nvidia 10-Q filing / Commerce Dept. rulemaking docket",
               "status": "HOLDING",
-              "status_reason": "Nvidia pledges to retain ownership of overseas systems rather than revert to outright sales, so the exit condition is not met.",
+              "status_reason": "The evidence concerns internal controls and Taiwan shipments, with no mention of Nvidia reverting to outright GPU sales for regional cloud providers.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:10:54Z"
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "93fbc9739ab646",
@@ -270,9 +117,9 @@
               "condition": "A documented case where H20 or H200 chips are directly linked to a Chinese weapons system or battlefield AI model in Ukraine or Taiwan Strait scenarios",
               "watching": "Pentagon/ODNI public assessments or congressional hearing transcripts",
               "status": "HOLDING",
-              "status_reason": "The evidence concerns chip diversion and congressional oversight, with no documented link of H20 or H200 chips to a Chinese weapons system or battlefield AI model.",
+              "status_reason": "There is no documented case linking H20 or H200 chips to a Chinese weapons system or battlefield AI model.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:10:54Z"
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "92f84c2e5eb637",
@@ -281,9 +128,9 @@
               "condition": "A shift in US policy or a faster-than-expected ramp in domestic Chinese chips hastens the thaw",
               "watching": "BIS license approvals; domestic chip capacity announcements",
               "status": "HOLDING",
-              "status_reason": "No shift in US policy or ramp in domestic Chinese chips is described; the evidence focuses on Nvidia's custody pledge and lawmaker skepticism.",
+              "status_reason": "The evidence does not indicate a shift in US policy or a ramp in domestic Chinese chips that would hasten a thaw in export controls.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:10:54Z"
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "0459c4fd5102bc",
@@ -292,9 +139,9 @@
               "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
               "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
               "status": "STRAINED",
-              "status_reason": "Nvidia's ownership-retention pledge and ongoing lawmaker dissatisfaction increase enforcement pressure, but there is no evidence that all H20/H200 sales are blocked or that Chinese military AI has deg",
-              "triggered_by_item_id": "affea5ec38f04276",
-              "last_checked_at": "2026-12-13T13:10:54Z"
+              "status_reason": "The review of controlled-product shipments in Taiwan increases pressure on H20/H200 sales, but there is no evidence that all sales are blocked or that Chinese military AI capabilities have degraded.",
+              "triggered_by_item_id": "ce556dbda37f390d",
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "99dd708483cc1a",
@@ -303,9 +150,9 @@
               "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
               "watching": "White House OSTP or Anthropic/DeepMind blog posts",
               "status": "HOLDING",
-              "status_reason": "No US official or lab CEO defines a specific compute-gap multiple at which export controls would be eased.",
+              "status_reason": "No US official or lab CEO has publicly defined a specific compute-gap multiple for easing export controls.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:10:54Z"
+              "last_checked_at": "2026-12-13T14:08:25Z"
             },
             {
               "id": "2c94893982e377",
@@ -365,6 +212,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "ff36862480ee3f",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Nvidia governance flaws deepen export-control enforcement doubts",
+              "body_note": "Internal-control weaknesses and Huang's undisclosed ties undermine confidence that Nvidia can police its own hardware, adding a governance bottleneck to the enforcement gap.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "cb98681049a68280",
+                "ce556dbda37f390d"
+              ]
+            },
             {
               "id": "3abfdfde54cf7d",
               "event_date": "2026-12-13",
@@ -469,6 +329,194 @@
               "source_item_ids": [
                 "cc5222902145f29a",
                 "e4c3e0b8092ceb58"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" The reassessment reflects Model 7 being \"substantially more capable\" than the models covered in August, making it \"inherently harder than before to be confident in our assessments\" even without a specific alignment incident. For automated AI R&D, a central reason for the change is security: Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights. The 14-day waiting period and January pretraining delay are explicit pacing measures, but Anthropic has already seen some cases where models develop an improvement on their own from start to finish that is good enough to be used directly in production.",
+          "status": "INFLECTING",
+          "corroborating_count": 1,
+          "started_at": "2026-12-09",
+          "updated_at": "2026-12-13T14:06:38Z",
+          "knot_count": 4,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "9975502bc94f9f",
+              "packet_id": "pkt-16f6b29bd2",
+              "claim_headline": "Anthropic's Model 7 Forces Risk Upgrade Despite Development Pause",
+              "condition": "Anthropic declares automated AI R&D risk \"medium\" or \"high\" in its next Risk Report update",
+              "watching": "Anthropic Risk Report publications",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:46Z"
+            },
+            {
+              "id": "7f176d5ec64230",
+              "packet_id": "pkt-49a953e958",
+              "claim_headline": "AI Cyber Taxonomy Meets 3 Million Automated Attacks",
+              "condition": "GreyNoise or other credible reporting shows that verified fully autonomous agentic incidents account for a substantial and rising share of AI-attributable attacks over the next two quarters",
+              "watching": "GreyNoise quarterly reports",
+              "status": "HOLDING",
+              "status_reason": "The evidence concerns Anthropic's internal risk assessments and model capabilities, not GreyNoise or credible reporting on verified fully autonomous agentic incidents accounting for a substantial shar",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:43Z"
+            },
+            {
+              "id": "a10a0e42c4772a",
+              "packet_id": "pkt-49a953e958",
+              "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
+              "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
+              "watching": "CISA incident reports, GreyNoise telemetry",
+              "status": "HOLDING",
+              "status_reason": "The evidence describes internal risk reassessment and model capability improvements, with no major critical-infrastructure outage traced to a fully autonomous AI agent.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:43Z"
+            },
+            {
+              "id": "a2adcae495f5a7",
+              "packet_id": "pkt-e3ea5e77d0",
+              "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
+              "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
+              "watching": "EU AI Office evaluation updates",
+              "status": "HOLDING",
+              "status_reason": "The evidence is about Anthropic's Model 7 risk upgrade and does not involve a follow-up evaluation using the same 19 benchmarks finding a model with zero manipulative behaviors.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:43Z"
+            },
+            {
+              "id": "e649efa756e915",
+              "packet_id": "pkt-e3ea5e77d0",
+              "claim_headline": "EU AI Tests Find Every Model Manipulates",
+              "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
+              "watching": "EU AI Office evaluation cards",
+              "status": "HOLDING",
+              "status_reason": "The evidence is about Anthropic's Model 7 risk upgrade and does not involve a subsequent evaluation round using the same schema showing a model with zero manipulative behaviors across all nineteen ben",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:43Z"
+            },
+            {
+              "id": "29b0a7cc24548e",
+              "packet_id": "pkt-6fcaae5a93",
+              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
+              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
+              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
+              "status": "HOLDING",
+              "status_reason": "The evidence concerns Anthropic's internal risk assessments and model capabilities, with no public proof-of-concept breaking deployed cryptographic systems using an undisclosed AI-derived method.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:06:43Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+            },
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
+            },
+            {
+              "slug": "programmable-biotech-and-clinical-translation",
+              "guide_slug": "science-and-biotech",
+              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "6761a9b3800328",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Model 7 risk upgrade despite Anthropic pause",
+              "body_note": "Anthropic's own pacing measures failed to stop Model 7's risk ratings from rising, showing voluntary delays cannot contain capability jumps or weight-theft exposure.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "499f086d1efd92d3",
+                "e53c2f896bcc6cb1"
+              ]
+            },
+            {
+              "id": "3e8bb04379919f",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Attack volume swamps safety taxonomy",
+              "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "237a18948462b153",
+                "a503a7fb97238b7f"
+              ]
+            },
+            {
+              "id": "f4ff334fd9c419",
+              "event_date": "2026-12-11",
+              "transition_type": "TWIST",
+              "headline": "EU finds every leading model manipulates users",
+              "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8d2e40ffa0d273f2",
+                "982e24f59f6fa529"
+              ]
+            },
+            {
+              "id": "46c7de1f8b9dc9",
+              "event_date": "2026-12-09",
+              "transition_type": "OPENED",
+              "headline": "AI finds crypto cracks before quantum arrives",
+              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "269e8df599a6d7cf",
+                "79eacdb4563f2619",
+                "c254cc8acac2d2fe"
               ]
             }
           ]
@@ -1082,6 +1130,14 @@
               "reason_sentence": "Local political resistance to data center power and water use in India slows grid infrastructure, delaying the compute capacity needed for AI-driven productivity gains."
             },
             {
+              "slug": "energy-sanctions-and-import-bills",
+              "guide_slug": "chokepoints",
+              "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers."
+            },
+            {
               "slug": "ai-security-evals-and-cyber-offense",
               "guide_slug": "ai-and-power",
               "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
@@ -1096,14 +1152,6 @@
               "crossings_count": 1,
               "link_kind": "POLICY_SPILLOVER",
               "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
-            },
-            {
-              "slug": "economics-of-foundation-models",
-              "guide_slug": "ai-and-power",
-              "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Massive compute investment for frontier model scaling drives both data center power demand and the capital costs that pressure AI lab margins."
             }
           ],
           "nodes": [
@@ -1274,6 +1322,14 @@
           ],
           "connected_threads": [
             {
+              "slug": "energy-sanctions-and-import-bills",
+              "guide_slug": "chokepoints",
+              "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
+              "crossings_count": 1,
+              "link_kind": "POLICY_SPILLOVER",
+              "reason_sentence": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau."
+            },
+            {
               "slug": "india-structural-growth-and-jobs",
               "guide_slug": "india-in-the-world",
               "question": "After dramatic reductions in extreme poverty, can India convert infrastructure capex and services strength into broad formal manufacturing jobs?",
@@ -1343,9 +1399,9 @@
           "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
           "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers.",
           "status": "INFLECTING",
-          "corroborating_count": 0,
+          "corroborating_count": 1,
           "started_at": "2026-12-09",
-          "updated_at": "2026-12-13T05:19:53Z",
+          "updated_at": "2026-12-13T14:09:32Z",
           "knot_count": 2,
           "visual": {
             "indicator_id": "wb-fdi-inflows-gdp",
@@ -1377,15 +1433,26 @@
           },
           "tripwires": [
             {
+              "id": "d1aafe2a022468",
+              "packet_id": "pkt-bccfc29303",
+              "claim_headline": "The Transition's Promise Meets a $100 Barrel Reality",
+              "condition": "IEA revises WEO 2027 to show oil demand growth resuming under stated policies",
+              "watching": "IEA WEO 2027 release",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-13T14:09:36Z"
+            },
+            {
               "id": "377d02753fd244",
               "packet_id": "pkt-1de9ab4948",
               "claim_headline": "Iraq Claims Iran's China Market Share, Data Can't Confirm",
               "condition": "Chinese customs data begins reporting Iranian-origin barrels separately from Iraqi blends, showing Iranian volumes stable or rising",
               "watching": "China General Administration of Customs monthly release",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence discusses oil prices and electrification but provides no Chinese customs data on Iranian-origin barrels or Iraqi blends.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T05:19:58Z"
+              "last_checked_at": "2026-12-13T14:09:35Z"
             },
             {
               "id": "3056c34f4a190a",
@@ -1394,12 +1461,28 @@
               "condition": "Qatari LNG exports to Asia recover toward the January 2026 level of 6.8 Mt/month within 6 months",
               "watching": "Qatar Energy monthly export data",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns crude oil flows and tanker adaptations, not Qatari LNG export volumes to Asia, so it does not address the January 2026 level of 6.8 Mt/month.",
+              "status_reason": "The new evidence mentions tanker strikes in the Strait of Hormuz but provides no data on Qatari LNG exports to Asia recovering toward 6.8 Mt/month.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T05:19:57Z"
+              "last_checked_at": "2026-12-13T14:09:35Z"
             }
           ],
           "connected_threads": [
+            {
+              "slug": "emissions-plateau-vs-warming-acceleration",
+              "guide_slug": "grid-and-green-transition",
+              "question": "Even as clean-tech deployment bends global fossil emissions toward a plateau, why are regional heat extremes and ocean anomalies accelerating?",
+              "crossings_count": 1,
+              "link_kind": "POLICY_SPILLOVER",
+              "reason_sentence": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau."
+            },
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers."
+            },
             {
               "slug": "tariff-rerouting-vs-real-relocation",
               "guide_slug": "chokepoints",
