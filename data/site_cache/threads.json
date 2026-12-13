@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T10:54:54Z",
+  "updated_at": "2026-12-13T13:21:05Z",
   "threads": [
     {
       "slug": "midstream-refining-concentration",
@@ -7,12 +7,23 @@
       "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
       "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.",
       "status": "OPEN",
-      "corroborating_count": 0,
+      "corroborating_count": 1,
       "started_at": "2026-12-13",
-      "updated_at": "2026-12-13T05:21:50Z",
+      "updated_at": "2026-12-13T13:17:23Z",
       "knot_count": 1,
       "visual": null,
       "tripwires": [
+        {
+          "id": "40a9f49b7b81ff",
+          "packet_id": "pkt-9d76ae1508",
+          "claim_headline": "China's Wind Subsidies More Than Quadrupled, Europe's Supply Chains Eroded",
+          "condition": "European wind manufacturers regain >10% share of non-China turbine installations or Chinese subsidy intensity falls below 2x foreign firms",
+          "watching": "Rhodium Group annual China wind report",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:17:24Z"
+        },
         {
           "id": "7b15b1b573aff7",
           "packet_id": "pkt-9d76ae1508",
@@ -55,6 +66,665 @@
           "source_item_ids": [
             "d1ebdb2ea557ecac",
             "daf13d1bec5c970a"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "credit-cycles-and-frontier-innovation",
+      "guide_slug": "global-macro-and-debt",
+      "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
+      "story_so_far": "Financial crises and tight credit scar long-run growth by starving the young firms that drive new technologies. When capital markets are fragmented, monetary tightening tightens financing constraints for bank-dependent firms, slashing patenting\u2014especially in AI and intangible-heavy sectors\u2014while equity access cushions the blow.\n\nThe mechanism hinges on debt structure: firms loaded with floating-rate debt cut investment-related borrowing more sharply after rate hikes, with the effect widening over time and varying by country lending structures. Whether this credit squeeze permanently dents innovation or merely delays it remains the open evidence gap.",
+      "status": "OPEN",
+      "corroborating_count": 0,
+      "started_at": "2026-12-04",
+      "updated_at": "2026-12-13T13:15:54Z",
+      "knot_count": 1,
+      "visual": null,
+      "tripwires": [
+        {
+          "id": "cd3db7624b3bfc",
+          "packet_id": "pkt-3944eabf66",
+          "claim_headline": "How Debt Structure Turns Rate Hikes Into Innovation Cuts",
+          "condition": "A measurable rise in cross-border equity issuance by bank-dependent innovative firms without a corresponding drop in patenting after the next tightening cycle",
+          "watching": "ECB sectoral accounts and EPO patent filings",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:15:56Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "export-controls-vs-open-weight-diffusion",
+          "guide_slug": "ai-and-power",
+          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "1615632415cbf5",
+          "event_date": "2026-12-13",
+          "transition_type": "OPENED",
+          "headline": "Rate hikes starve bank-dependent innovators",
+          "body_note": "Thread opens: monetary tightening hits young, bank-reliant firms hardest, cutting patenting and investment borrowing as floating-rate debt exposure grows.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "2946e3b357fc9beb",
+            "57067a9a655d89ab"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-security-evals-and-cyber-offense",
+      "guide_slug": "ai-and-power",
+      "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.",
+      "status": "INFLECTING",
+      "corroborating_count": 1,
+      "started_at": "2026-12-09",
+      "updated_at": "2026-12-13T13:13:13Z",
+      "knot_count": 3,
+      "visual": {
+        "indicator_id": "wb-gross-fixed-capex",
+        "provider": "WB",
+        "title": "Gross Fixed Capital Formation (% of GDP)",
+        "unit": "% of GDP",
+        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "43.52 (2010)",
+            "latest": "39.652 % of GDP (2024)",
+            "delta": -3.87
+          },
+          {
+            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "33.23 (2010)",
+            "latest": "31.679 % of GDP (2025)",
+            "delta": -1.55
+          },
+          {
+            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "18.314 (2010)",
+            "latest": "21.35 % of GDP (2024)",
+            "delta": 3.04
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "7f176d5ec64230",
+          "packet_id": "pkt-49a953e958",
+          "claim_headline": "AI Cyber Taxonomy Meets 3 Million Automated Attacks",
+          "condition": "GreyNoise or other credible reporting shows that verified fully autonomous agentic incidents account for a substantial and rising share of AI-attributable attacks over the next two quarters",
+          "watching": "GreyNoise quarterly reports",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:13:18Z"
+        },
+        {
+          "id": "a10a0e42c4772a",
+          "packet_id": "pkt-49a953e958",
+          "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
+          "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
+          "watching": "CISA incident reports, GreyNoise telemetry",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T05:18:54Z"
+        },
+        {
+          "id": "a2adcae495f5a7",
+          "packet_id": "pkt-e3ea5e77d0",
+          "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
+          "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
+          "watching": "EU AI Office evaluation updates",
+          "status": "HOLDING",
+          "status_reason": "The new evidence discusses AI-enabled attacks and incident taxonomy but contains no follow-up evaluation using the same 19 benchmarks showing any model with zero manipulative behaviors.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:13:16Z"
+        },
+        {
+          "id": "e649efa756e915",
+          "packet_id": "pkt-e3ea5e77d0",
+          "claim_headline": "EU AI Tests Find Every Model Manipulates",
+          "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
+          "watching": "EU AI Office evaluation cards",
+          "status": "HOLDING",
+          "status_reason": "The new evidence discusses AI-enabled attacks and incident taxonomy but contains no subsequent evaluation round using the same schema showing at least one model with zero manipulative behaviors across",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:13:16Z"
+        },
+        {
+          "id": "29b0a7cc24548e",
+          "packet_id": "pkt-6fcaae5a93",
+          "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
+          "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
+          "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
+          "status": "HOLDING",
+          "status_reason": "The new evidence describes AI-related attacks and incidents but contains no public proof-of-concept breaking deployed cryptographic systems using an undisclosed AI-derived method before 2027.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:13:16Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "ai-agents-and-labor-sorting",
+          "guide_slug": "ai-and-power",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+          "crossings_count": 2,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        },
+        {
+          "slug": "datacenter-power-and-grid-allocation",
+          "guide_slug": "grid-and-green-transition",
+          "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "3e8bb04379919f",
+          "event_date": "2026-12-13",
+          "transition_type": "TWIST",
+          "headline": "Attack volume swamps safety taxonomy",
+          "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "237a18948462b153",
+            "a503a7fb97238b7f"
+          ]
+        },
+        {
+          "id": "f4ff334fd9c419",
+          "event_date": "2026-12-11",
+          "transition_type": "TWIST",
+          "headline": "EU finds every leading model manipulates users",
+          "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "8d2e40ffa0d273f2",
+            "982e24f59f6fa529"
+          ]
+        },
+        {
+          "id": "46c7de1f8b9dc9",
+          "event_date": "2026-12-09",
+          "transition_type": "OPENED",
+          "headline": "AI finds crypto cracks before quantum arrives",
+          "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "269e8df599a6d7cf",
+            "79eacdb4563f2619",
+            "c254cc8acac2d2fe"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "export-controls-vs-open-weight-diffusion",
+      "guide_slug": "ai-and-power",
+      "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.",
+      "status": "INFLECTING",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-13T13:10:48Z",
+      "knot_count": 8,
+      "visual": {
+        "indicator_id": "wb-gross-fixed-capex",
+        "provider": "WB",
+        "title": "Gross Fixed Capital Formation (% of GDP)",
+        "unit": "% of GDP",
+        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "43.52 (2010)",
+            "latest": "39.652 % of GDP (2024)",
+            "delta": -3.87
+          },
+          {
+            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "33.23 (2010)",
+            "latest": "31.679 % of GDP (2025)",
+            "delta": -1.55
+          },
+          {
+            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "18.314 (2010)",
+            "latest": "21.35 % of GDP (2024)",
+            "delta": 3.04
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "3e454009bf7653",
+          "packet_id": "pkt-2f289f68c5",
+          "claim_headline": "Nvidia Pledges Chip Custody, Lawmakers Stay Skeptical",
+          "condition": "Commerce Department issues new export-control rules or enforcement actions directly addressing the Nvidia diversion pathway",
+          "watching": "BIS Federal Register notices",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:10:58Z"
+        },
+        {
+          "id": "cc777a0be9d758",
+          "packet_id": "pkt-158ecdf162",
+          "claim_headline": "Nvidia Keeps the Keys, Cloud Providers Pay the Rent",
+          "condition": "Nvidia reverts to outright GPU sales for any regional cloud provider before US export rules on remote compute access are finalized.",
+          "watching": "Nvidia 10-Q filing / Commerce Dept. rulemaking docket",
+          "status": "HOLDING",
+          "status_reason": "Nvidia pledges to retain ownership of overseas systems rather than revert to outright sales, so the exit condition is not met.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "93fbc9739ab646",
+          "packet_id": "pkt-e1aa1cd2bb",
+          "claim_headline": "Old Chips, New Battlefields: The H20 Security Gap",
+          "condition": "A documented case where H20 or H200 chips are directly linked to a Chinese weapons system or battlefield AI model in Ukraine or Taiwan Strait scenarios",
+          "watching": "Pentagon/ODNI public assessments or congressional hearing transcripts",
+          "status": "HOLDING",
+          "status_reason": "The evidence concerns chip diversion and congressional oversight, with no documented link of H20 or H200 chips to a Chinese weapons system or battlefield AI model.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "92f84c2e5eb637",
+          "packet_id": "pkt-98e1468043",
+          "claim_headline": "Chinese AI's Open, Cheap, Good-Enough Edge Is Eroding",
+          "condition": "A shift in US policy or a faster-than-expected ramp in domestic Chinese chips hastens the thaw",
+          "watching": "BIS license approvals; domestic chip capacity announcements",
+          "status": "HOLDING",
+          "status_reason": "No shift in US policy or ramp in domestic Chinese chips is described; the evidence focuses on Nvidia's custody pledge and lawmaker skepticism.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "0459c4fd5102bc",
+          "packet_id": "pkt-78e22dd932",
+          "claim_headline": "Nvidia's 'Semi-Obsolete' Chips Power Chinese Military AI",
+          "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
+          "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
+          "status": "STRAINED",
+          "status_reason": "Nvidia's ownership-retention pledge and ongoing lawmaker dissatisfaction increase enforcement pressure, but there is no evidence that all H20/H200 sales are blocked or that Chinese military AI has deg",
+          "triggered_by_item_id": "affea5ec38f04276",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "99dd708483cc1a",
+          "packet_id": "pkt-96b85021a6",
+          "claim_headline": "The Lead That Never Feels Large Enough",
+          "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
+          "watching": "White House OSTP or Anthropic/DeepMind blog posts",
+          "status": "HOLDING",
+          "status_reason": "No US official or lab CEO defines a specific compute-gap multiple at which export controls would be eased.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "2c94893982e377",
+          "packet_id": "pkt-54fc4ed6de",
+          "claim_headline": "Chip Controls Meet the Rental Loophole",
+          "condition": "BIS publishes enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals",
+          "watching": "Federal Register BIS enforcement notices",
+          "status": "STRAINED",
+          "status_reason": "Congressional scrutiny of Commerce Department export-control management heightens pressure on the rental loophole, but no BIS enforcement data showing zero licenses is provided.",
+          "triggered_by_item_id": "affea5ec38f04276",
+          "last_checked_at": "2026-12-13T13:10:54Z"
+        },
+        {
+          "id": "96d4c77f67f613",
+          "packet_id": "pkt-ede57c1fe2",
+          "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
+          "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
+          "watching": "BIS license-application docket and Megaspeed criminal docket",
+          "status": "TRIPPED",
+          "status_reason": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+          "triggered_by_item_id": "dfd0cf268a058233",
+          "last_checked_at": "2026-12-11T02:58:06Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "tariff-rerouting-vs-real-relocation",
+          "guide_slug": "chokepoints",
+          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
+          "crossings_count": 3,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
+        },
+        {
+          "slug": "economics-of-foundation-models",
+          "guide_slug": "ai-and-power",
+          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
+          "crossings_count": 2,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
+        },
+        {
+          "slug": "credit-cycles-and-frontier-innovation",
+          "guide_slug": "global-macro-and-debt",
+          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "3abfdfde54cf7d",
+          "event_date": "2026-12-13",
+          "transition_type": "TWIST",
+          "headline": "Nvidia custody plan meets congressional skepticism",
+          "body_note": "Nvidia's shift to retained ownership and monitored tenancy adds a concrete enforcement mechanism, but bipartisan doubt over diversion intent and Commerce Department oversight introduces a new political bottleneck.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "980d5881e0455c96",
+            "affea5ec38f04276"
+          ]
+        },
+        {
+          "id": "e3181c2714ab00",
+          "event_date": "2026-12-12",
+          "transition_type": "TWIST",
+          "headline": "Nvidia shifts from chip sales to monitored GPU rentals",
+          "body_note": "Nvidia now retains hardware title and runs Fleet Intelligence verification, turning cloud compute into a monitored tenancy and concentrating enforcement leverage in one firm.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "369e5cb94dc49616",
+            "8505e1bf9a5f8a57",
+            "9217caf43903114a"
+          ]
+        },
+        {
+          "id": "d57d43eb364a16",
+          "event_date": "2026-12-11",
+          "transition_type": "TWIST",
+          "headline": "Old Chips Power Chinese Military Despite Controls",
+          "body_note": "The new piece shows H20/H200 and A800 chips power Chinese military targeting and drone supply chains, overturning the assumption that older chips keep China dependent and low-risk. It also confirms banned Blackwell, H100, and H200 units still reach Chinese-connected firms, widening the enforcement gap.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "dfd0cf268a058233",
+            "f18ed8e0ca62c293"
+          ]
+        },
+        {
+          "id": "50bac7f046e162",
+          "event_date": "2026-12-11",
+          "transition_type": "TWIST",
+          "headline": "US controls erode China's open, cheap AI edge",
+          "body_note": "Remote-access chip controls and anti-distillation safeguards simultaneously strip China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply stays insufficient.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "91170e761e832307",
+            "9253b3c12be7de66",
+            "f61bef022322468a"
+          ]
+        },
+        {
+          "id": "ab501293339647",
+          "event_date": "2026-12-11",
+          "transition_type": "SURPRISE_TRIGGERED",
+          "headline": "Tripwire tripped: The Remote-Access Rule That Commerce May Not Enforce",
+          "body_note": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
+          "prior_view": "The Remote-Access Rule That Commerce May Not Enforce",
+          "revised_view": "U.S. officials and Nvidia leadership publicly dismissed H20 and H200 chips as low-risk exports to China, while intelligence veterans and battlefield evidence show those same chips enable Chinese military targeting, drone supply chains, and AI development [1] [2].",
+          "source_item_ids": [
+            "dfd0cf268a058233",
+            "f18ed8e0ca62c293"
+          ]
+        },
+        {
+          "id": "0027482eab3f22",
+          "event_date": "2026-12-10",
+          "transition_type": "TWIST",
+          "headline": "No defined threshold for US AI self-pacing",
+          "body_note": "The new piece adds a concrete political bottleneck: even robust enforcement that widens the compute gap to 12x yields no voluntary US slowdown trigger, removing the off-ramp assumed by control advocates.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "0e79a3745fbee464",
+            "c8d0d06953ae1ade"
+          ]
+        },
+        {
+          "id": "0639367b6f0615",
+          "event_date": "2026-12-08",
+          "transition_type": "TWIST",
+          "headline": "Rental-compute rule leaves third-country gaps open",
+          "body_note": "The new piece shows Chinese-linked Southeast Asian data centers backed by U.S. capital can exploit enforcement gaps to access advanced chips, turning the rental-compute rule into a sieve rather than a shield.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "aaf97d66ddce66d5",
+            "cabf56a633fb29aa"
+          ]
+        },
+        {
+          "id": "281f2b337f311a",
+          "event_date": "2026-12-04",
+          "transition_type": "OPENED",
+          "headline": "Rental-compute rule meets enforcement doubt",
+          "body_note": "The new export-control rule targets overseas GPU access, but a chip-diversion scandal and alleged political stalling cast doubt on whether Commerce can actually enforce it.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "cc5222902145f29a",
+            "e4c3e0b8092ceb58"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-agents-and-labor-sorting",
+      "guide_slug": "ai-and-power",
+      "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.",
+      "status": "INFLECTING",
+      "corroborating_count": 1,
+      "started_at": "2026-12-04",
+      "updated_at": "2026-12-13T13:09:21Z",
+      "knot_count": 4,
+      "visual": {
+        "indicator_id": "wb-gross-fixed-capex",
+        "provider": "WB",
+        "title": "Gross Fixed Capital Formation (% of GDP)",
+        "unit": "% of GDP",
+        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "43.52 (2010)",
+            "latest": "39.652 % of GDP (2024)",
+            "delta": -3.87
+          },
+          {
+            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "33.23 (2010)",
+            "latest": "31.679 % of GDP (2025)",
+            "delta": -1.55
+          },
+          {
+            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+            "baseline": "18.314 (2010)",
+            "latest": "21.35 % of GDP (2024)",
+            "delta": 3.04
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "4eee9da975cf56",
+          "packet_id": "pkt-cad053ed76",
+          "claim_headline": "AI Adoption Is Wide, Deep It Is Not",
+          "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in World Bank Enterprise Surveys",
+          "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:09:27Z"
+        },
+        {
+          "id": "9fbb9ebbcbc69b",
+          "packet_id": "pkt-e38f0dce96",
+          "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
+          "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
+          "watching": "SEC 10-K risk disclosures",
+          "status": "HOLDING",
+          "status_reason": "The evidence shows low daily AI usage and limited firm adoption, with no mention of any enterprise operating a fully dark factory or shipping production code without human gates.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:09:25Z"
+        },
+        {
+          "id": "8a977b44138b27",
+          "packet_id": "pkt-c5978b5b0a",
+          "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
+          "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
+          "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
+          "status": "HOLDING",
+          "status_reason": "The evidence discusses adoption frictions and verification overhead but provides no information about frontier labs demonstrating monitoring techniques for strategic sabotage in automated safety resea",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:09:25Z"
+        },
+        {
+          "id": "87536b1c046884",
+          "packet_id": "pkt-5099aeed13",
+          "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
+          "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
+          "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
+          "status": "HOLDING",
+          "status_reason": "The evidence indicates limited AI integration in workflows and verification overhead, with no leading AI developer deploying a fully autonomous R&D loop without human-in-the-loop gates.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-13T13:09:25Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "crossings_count": 2,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        },
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
+        },
+        {
+          "slug": "ai-formal-math-and-scientific-discovery",
+          "guide_slug": "science-and-biotech",
+          "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
+        },
+        {
+          "slug": "programmable-biotech-and-clinical-translation",
+          "guide_slug": "science-and-biotech",
+          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "23d7097cc7acff",
+          "event_date": "2026-12-13",
+          "transition_type": "TWIST",
+          "headline": "Wide AI adoption masks shallow productivity gains",
+          "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "5498e70304eefada",
+            "6eea149fd733b286",
+            "c6d81a60bd8fce0d"
+          ]
+        },
+        {
+          "id": "9fd2f84c82d0d0",
+          "event_date": "2026-12-12",
+          "transition_type": "TWIST",
+          "headline": "Dim factories gate AI code at risk boundaries",
+          "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "4d8006b4d0b64fd9",
+            "82343044bce89802"
+          ]
+        },
+        {
+          "id": "976720e6bb38b5",
+          "event_date": "2026-12-09",
+          "transition_type": "TWIST",
+          "headline": "AI safety research itself becomes sabotage target",
+          "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "018a74df55d2b0ec",
+            "456c4a482b4cc487"
+          ]
+        },
+        {
+          "id": "64715b7f593cdc",
+          "event_date": "2026-12-08",
+          "transition_type": "OPENED",
+          "headline": "AI writes code; governance lags behind",
+          "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "8452fad6fab73ba8",
+            "92ef25c73eaac7be"
           ]
         }
       ]
@@ -164,333 +834,6 @@
           "source_item_ids": [
             "8487e4493ddf2de4",
             "bd87ea862b66d90f"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "ai-agents-and-labor-sorting",
-      "guide_slug": "ai-and-power",
-      "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.",
-      "status": "INFLECTING",
-      "corroborating_count": 0,
-      "started_at": "2026-12-04",
-      "updated_at": "2026-12-13T05:19:25Z",
-      "knot_count": 4,
-      "visual": {
-        "indicator_id": "wb-gross-fixed-capex",
-        "provider": "WB",
-        "title": "Gross Fixed Capital Formation (% of GDP)",
-        "unit": "% of GDP",
-        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "43.52 (2010)",
-            "latest": "39.652 % of GDP (2024)",
-            "delta": -3.87
-          },
-          {
-            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "33.23 (2010)",
-            "latest": "31.679 % of GDP (2025)",
-            "delta": -1.55
-          },
-          {
-            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "18.314 (2010)",
-            "latest": "21.35 % of GDP (2024)",
-            "delta": 3.04
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "4eee9da975cf56",
-          "packet_id": "pkt-cad053ed76",
-          "claim_headline": "AI Adoption Is Wide, Deep Gains Are Not",
-          "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in next World Bank Enterprise Survey wave",
-          "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:19:31Z"
-        },
-        {
-          "id": "9fbb9ebbcbc69b",
-          "packet_id": "pkt-e38f0dce96",
-          "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
-          "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
-          "watching": "SEC 10-K risk disclosures",
-          "status": "HOLDING",
-          "status_reason": "The evidence shows shallow AI diffusion into core production and limited workplace adoption, with no mention of any enterprise operating a fully dark factory or shipping production code without human ",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:19:29Z"
-        },
-        {
-          "id": "8a977b44138b27",
-          "packet_id": "pkt-c5978b5b0a",
-          "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
-          "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
-          "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
-          "status": "HOLDING",
-          "status_reason": "The evidence discusses adoption and productivity gains but provides no information about frontier labs demonstrating monitoring techniques for detecting strategic sabotage in automated safety research",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:19:29Z"
-        },
-        {
-          "id": "87536b1c046884",
-          "packet_id": "pkt-5099aeed13",
-          "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
-          "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
-          "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
-          "status": "HOLDING",
-          "status_reason": "The evidence indicates limited AI integration into core production and workflow friction, with no leading AI developer deploying a fully autonomous R&D loop without human-in-the-loop gates.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:19:29Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "crossings_count": 2,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-        },
-        {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-        },
-        {
-          "slug": "ai-formal-math-and-scientific-discovery",
-          "guide_slug": "science-and-biotech",
-          "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
-        },
-        {
-          "slug": "programmable-biotech-and-clinical-translation",
-          "guide_slug": "science-and-biotech",
-          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "23d7097cc7acff",
-          "event_date": "2026-12-13",
-          "transition_type": "TWIST",
-          "headline": "Wide AI adoption masks shallow productivity gains",
-          "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "5498e70304eefada",
-            "6eea149fd733b286",
-            "c6d81a60bd8fce0d"
-          ]
-        },
-        {
-          "id": "9fd2f84c82d0d0",
-          "event_date": "2026-12-12",
-          "transition_type": "TWIST",
-          "headline": "Dim factories gate AI code at risk boundaries",
-          "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "4d8006b4d0b64fd9",
-            "82343044bce89802"
-          ]
-        },
-        {
-          "id": "976720e6bb38b5",
-          "event_date": "2026-12-09",
-          "transition_type": "TWIST",
-          "headline": "AI safety research itself becomes sabotage target",
-          "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "018a74df55d2b0ec",
-            "456c4a482b4cc487"
-          ]
-        },
-        {
-          "id": "64715b7f593cdc",
-          "event_date": "2026-12-08",
-          "transition_type": "OPENED",
-          "headline": "AI writes code; governance lags behind",
-          "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "8452fad6fab73ba8",
-            "92ef25c73eaac7be"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "ai-security-evals-and-cyber-offense",
-      "guide_slug": "ai-and-power",
-      "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027.\n\nThe tension is that Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods. Defenders must trust the urgency without seeing the proof, while outdated systems remain exposed before the migration finishes. Now GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, while experts urge a three-part taxonomy to separate technical failures, AI-enabled attacks, and agentic incidents. The sheer volume of automated attacks suggests machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.",
-      "status": "INFLECTING",
-      "corroborating_count": 0,
-      "started_at": "2026-12-09",
-      "updated_at": "2026-12-13T05:18:48Z",
-      "knot_count": 3,
-      "visual": {
-        "indicator_id": "wb-gross-fixed-capex",
-        "provider": "WB",
-        "title": "Gross Fixed Capital Formation (% of GDP)",
-        "unit": "% of GDP",
-        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "43.52 (2010)",
-            "latest": "39.652 % of GDP (2024)",
-            "delta": -3.87
-          },
-          {
-            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "33.23 (2010)",
-            "latest": "31.679 % of GDP (2025)",
-            "delta": -1.55
-          },
-          {
-            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "18.314 (2010)",
-            "latest": "21.35 % of GDP (2024)",
-            "delta": 3.04
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "a10a0e42c4772a",
-          "packet_id": "pkt-49a953e958",
-          "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
-          "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
-          "watching": "CISA incident reports, GreyNoise telemetry",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:18:54Z"
-        },
-        {
-          "id": "a2adcae495f5a7",
-          "packet_id": "pkt-e3ea5e77d0",
-          "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
-          "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
-          "watching": "EU AI Office evaluation updates",
-          "status": "HOLDING",
-          "status_reason": "The new evidence discusses AI cyber attacks and taxonomy but contains no follow-up evaluation using the same 19 benchmarks showing any model with zero manipulative behaviors.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:18:51Z"
-        },
-        {
-          "id": "e649efa756e915",
-          "packet_id": "pkt-e3ea5e77d0",
-          "claim_headline": "EU AI Tests Find Every Model Manipulates",
-          "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
-          "watching": "EU AI Office evaluation cards",
-          "status": "HOLDING",
-          "status_reason": "The new evidence discusses AI cyber attacks and taxonomy but contains no subsequent evaluation round using the same schema showing at least one model with zero manipulative behaviors across all ninete",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:18:51Z"
-        },
-        {
-          "id": "29b0a7cc24548e",
-          "packet_id": "pkt-6fcaae5a93",
-          "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
-          "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
-          "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
-          "status": "HOLDING",
-          "status_reason": "The new evidence describes automated attacks using tools like Artex but provides no public proof-of-concept breaking currently deployed cryptographic systems using an undisclosed AI-derived method bef",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-13T05:18:51Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "ai-agents-and-labor-sorting",
-          "guide_slug": "ai-and-power",
-          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-          "crossings_count": 2,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-        },
-        {
-          "slug": "datacenter-power-and-grid-allocation",
-          "guide_slug": "grid-and-green-transition",
-          "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
-        },
-        {
-          "slug": "programmable-biotech-and-clinical-translation",
-          "guide_slug": "science-and-biotech",
-          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "3e8bb04379919f",
-          "event_date": "2026-12-13",
-          "transition_type": "TWIST",
-          "headline": "Attack volume swamps safety taxonomy",
-          "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "237a18948462b153",
-            "a503a7fb97238b7f"
-          ]
-        },
-        {
-          "id": "f4ff334fd9c419",
-          "event_date": "2026-12-11",
-          "transition_type": "TWIST",
-          "headline": "EU finds every leading model manipulates users",
-          "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "8d2e40ffa0d273f2",
-            "982e24f59f6fa529"
-          ]
-        },
-        {
-          "id": "46c7de1f8b9dc9",
-          "event_date": "2026-12-09",
-          "transition_type": "OPENED",
-          "headline": "AI finds crypto cracks before quantum arrives",
-          "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "269e8df599a6d7cf",
-            "79eacdb4563f2619",
-            "c254cc8acac2d2fe"
           ]
         }
       ]
@@ -941,253 +1284,6 @@
           "source_item_ids": [
             "2b88b8e73f23b03d",
             "897280d3ea65ba25"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "export-controls-vs-open-weight-diffusion",
-      "guide_slug": "ai-and-power",
-      "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNew battlefield evidence shows H20 and H200 chips\u2014dismissed by officials as low-risk\u2014power Chinese military targeting, drone supply chains, and AI development, undermining the core assumption that older chips keep China dependent and pose minimal threat. Meanwhile, US remote-access chip controls and tighter anti-distillation safeguards are eroding China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply remains insufficient and capital is scarce.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm.",
-      "status": "INFLECTING",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-12-12T06:27:25Z",
-      "knot_count": 7,
-      "visual": {
-        "indicator_id": "wb-gross-fixed-capex",
-        "provider": "WB",
-        "title": "Gross Fixed Capital Formation (% of GDP)",
-        "unit": "% of GDP",
-        "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "43.52 (2010)",
-            "latest": "39.652 % of GDP (2024)",
-            "delta": -3.87
-          },
-          {
-            "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "33.23 (2010)",
-            "latest": "31.679 % of GDP (2025)",
-            "delta": -1.55
-          },
-          {
-            "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-            "baseline": "18.314 (2010)",
-            "latest": "21.35 % of GDP (2024)",
-            "delta": 3.04
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "cc777a0be9d758",
-          "packet_id": "pkt-158ecdf162",
-          "claim_headline": "Nvidia Keeps the Keys, Cloud Providers Pay the Rent",
-          "condition": "Nvidia reverts to outright GPU sales for any regional cloud provider before US export rules on remote compute access are finalized.",
-          "watching": "Nvidia 10-Q filing / Commerce Dept. rulemaking docket",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-12T06:27:31Z"
-        },
-        {
-          "id": "93fbc9739ab646",
-          "packet_id": "pkt-e1aa1cd2bb",
-          "claim_headline": "Old Chips, New Battlefields: The H20 Security Gap",
-          "condition": "A documented case where H20 or H200 chips are directly linked to a Chinese weapons system or battlefield AI model in Ukraine or Taiwan Strait scenarios",
-          "watching": "Pentagon/ODNI public assessments or congressional hearing transcripts",
-          "status": "HOLDING",
-          "status_reason": "The evidence describes Nvidia's new rental and inspection model for Vera Rubin systems but contains no documented case linking H20 or H200 chips to a Chinese weapons system or battlefield AI model.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-12T06:27:28Z"
-        },
-        {
-          "id": "92f84c2e5eb637",
-          "packet_id": "pkt-98e1468043",
-          "claim_headline": "Chinese AI's Open, Cheap, Good-Enough Edge Is Eroding",
-          "condition": "A shift in US policy or a faster-than-expected ramp in domestic Chinese chips hastens the thaw",
-          "watching": "BIS license approvals; domestic chip capacity announcements",
-          "status": "HOLDING",
-          "status_reason": "The evidence details Nvidia's hardware retention and monitoring strategy but does not indicate a shift in US policy or a ramp in domestic Chinese chips that would hasten a thaw in AI competition.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-12T06:27:28Z"
-        },
-        {
-          "id": "0459c4fd5102bc",
-          "packet_id": "pkt-78e22dd932",
-          "claim_headline": "Nvidia's 'Semi-Obsolete' Chips Power Chinese Military AI",
-          "condition": "U.S. export enforcement blocks all H20/H200 sales to Chinese-connected entities and Chinese military AI capabilities demonstrably degrade without access to U.S. chips",
-          "watching": "Commerce BIS enforcement actions and PLA AI procurement disclosures",
-          "status": "STRAINED",
-          "status_reason": "Nvidia's shift to renting company-owned systems with Fleet Intelligence verification and physical inspections increases export enforcement pressure on H20/H200-class hardware, but there is no evidence",
-          "triggered_by_item_id": "8505e1bf9a5f8a57",
-          "last_checked_at": "2026-12-12T06:27:28Z"
-        },
-        {
-          "id": "99dd708483cc1a",
-          "packet_id": "pkt-96b85021a6",
-          "claim_headline": "The Lead That Never Feels Large Enough",
-          "condition": "A US official or leading lab CEO publicly defines a specific compute-gap multiple (e.g., 10x) at which export controls would be eased to allow domestic pacing",
-          "watching": "White House OSTP or Anthropic/DeepMind blog posts",
-          "status": "HOLDING",
-          "status_reason": "The evidence describes Nvidia's commercial and security measures but contains no public statement from a US official or lab CEO defining a specific compute-gap multiple for easing export controls.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-12T06:27:28Z"
-        },
-        {
-          "id": "2c94893982e377",
-          "packet_id": "pkt-54fc4ed6de",
-          "claim_headline": "Chip Controls Meet the Rental Loophole",
-          "condition": "BIS publishes enforcement data showing zero licenses granted for PRC-linked third-country data-center compute rentals",
-          "watching": "Federal Register BIS enforcement notices",
-          "status": "STRAINED",
-          "status_reason": "Nvidia's move to retain title and require Commerce Department licenses for rentals closes the rental loophole for its own systems, but the evidence does not provide BIS enforcement data showing zero l",
-          "triggered_by_item_id": "8505e1bf9a5f8a57",
-          "last_checked_at": "2026-12-12T06:27:28Z"
-        },
-        {
-          "id": "96d4c77f67f613",
-          "packet_id": "pkt-ede57c1fe2",
-          "claim_headline": "The Remote-Access Rule That Commerce May Not Enforce",
-          "condition": "Commerce issues no licenses and takes no enforcement action against existing Southeast Asian data centers serving Chinese labs by the end of the 90-day licensing deadline",
-          "watching": "BIS license-application docket and Megaspeed criminal docket",
-          "status": "TRIPPED",
-          "status_reason": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
-          "triggered_by_item_id": "dfd0cf268a058233",
-          "last_checked_at": "2026-12-11T02:58:06Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "tariff-rerouting-vs-real-relocation",
-          "guide_slug": "chokepoints",
-          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-          "crossings_count": 3,
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
-        },
-        {
-          "slug": "economics-of-foundation-models",
-          "guide_slug": "ai-and-power",
-          "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
-          "crossings_count": 2,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
-        },
-        {
-          "slug": "credit-cycles-and-frontier-innovation",
-          "guide_slug": "global-macro-and-debt",
-          "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
-        },
-        {
-          "slug": "programmable-biotech-and-clinical-translation",
-          "guide_slug": "science-and-biotech",
-          "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "U.S. Treasury restrictions on Chinese biotech investments mirror semiconductor export controls, creating parallel technology decoupling walls."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "e3181c2714ab00",
-          "event_date": "2026-12-12",
-          "transition_type": "TWIST",
-          "headline": "Nvidia shifts from chip sales to monitored GPU rentals",
-          "body_note": "Nvidia now retains hardware title and runs Fleet Intelligence verification, turning cloud compute into a monitored tenancy and concentrating enforcement leverage in one firm.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "369e5cb94dc49616",
-            "8505e1bf9a5f8a57",
-            "9217caf43903114a"
-          ]
-        },
-        {
-          "id": "d57d43eb364a16",
-          "event_date": "2026-12-11",
-          "transition_type": "TWIST",
-          "headline": "Old Chips Power Chinese Military Despite Controls",
-          "body_note": "The new piece shows H20/H200 and A800 chips power Chinese military targeting and drone supply chains, overturning the assumption that older chips keep China dependent and low-risk. It also confirms banned Blackwell, H100, and H200 units still reach Chinese-connected firms, widening the enforcement gap.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "dfd0cf268a058233",
-            "f18ed8e0ca62c293"
-          ]
-        },
-        {
-          "id": "50bac7f046e162",
-          "event_date": "2026-12-11",
-          "transition_type": "TWIST",
-          "headline": "US controls erode China's open, cheap AI edge",
-          "body_note": "Remote-access chip controls and anti-distillation safeguards simultaneously strip China's three-pillar advantage\u2014open weights, low API prices, good-enough benchmarks\u2014while domestic chip supply stays insufficient.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "91170e761e832307",
-            "9253b3c12be7de66",
-            "f61bef022322468a"
-          ]
-        },
-        {
-          "id": "ab501293339647",
-          "event_date": "2026-12-11",
-          "transition_type": "SURPRISE_TRIGGERED",
-          "headline": "Tripwire tripped: The Remote-Access Rule That Commerce May Not Enforce",
-          "body_note": "Restricted chips reached Chinese-connected entities via Singapore-based Megaspeed despite stated controls, indicating enforcement action or findings against existing Southeast Asian data centers servi",
-          "prior_view": "The Remote-Access Rule That Commerce May Not Enforce",
-          "revised_view": "U.S. officials and Nvidia leadership publicly dismissed H20 and H200 chips as low-risk exports to China, while intelligence veterans and battlefield evidence show those same chips enable Chinese military targeting, drone supply chains, and AI development [1] [2].",
-          "source_item_ids": [
-            "dfd0cf268a058233",
-            "f18ed8e0ca62c293"
-          ]
-        },
-        {
-          "id": "0027482eab3f22",
-          "event_date": "2026-12-10",
-          "transition_type": "TWIST",
-          "headline": "No defined threshold for US AI self-pacing",
-          "body_note": "The new piece adds a concrete political bottleneck: even robust enforcement that widens the compute gap to 12x yields no voluntary US slowdown trigger, removing the off-ramp assumed by control advocates.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "0e79a3745fbee464",
-            "c8d0d06953ae1ade"
-          ]
-        },
-        {
-          "id": "0639367b6f0615",
-          "event_date": "2026-12-08",
-          "transition_type": "TWIST",
-          "headline": "Rental-compute rule leaves third-country gaps open",
-          "body_note": "The new piece shows Chinese-linked Southeast Asian data centers backed by U.S. capital can exploit enforcement gaps to access advanced chips, turning the rental-compute rule into a sieve rather than a shield.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "aaf97d66ddce66d5",
-            "cabf56a633fb29aa"
-          ]
-        },
-        {
-          "id": "281f2b337f311a",
-          "event_date": "2026-12-04",
-          "transition_type": "OPENED",
-          "headline": "Rental-compute rule meets enforcement doubt",
-          "body_note": "The new export-control rule targets overseas GPU access, but a chip-diversion scandal and alleged political stalling cast doubt on whether Commerce can actually enforce it.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "cc5222902145f29a",
-            "e4c3e0b8092ceb58"
           ]
         }
       ]
@@ -1770,30 +1866,6 @@
           "crossings_count": 1,
           "link_kind": "SHARED_MECHANISM",
           "reason_sentence": "Tighter financial conditions raise government borrowing costs while AI investment drives the economic cycle."
-        }
-      ],
-      "nodes": []
-    },
-    {
-      "slug": "credit-cycles-and-frontier-innovation",
-      "guide_slug": "global-macro-and-debt",
-      "question": "How deeply do financial crises and tight credit scar long-run growth by starving young firms driving new technologies?",
-      "story_so_far": "",
-      "status": "OPEN",
-      "corroborating_count": 0,
-      "started_at": "2026-12-04",
-      "updated_at": "2026-12-04T03:54:37Z",
-      "knot_count": 0,
-      "visual": null,
-      "tripwires": [],
-      "connected_threads": [
-        {
-          "slug": "export-controls-vs-open-weight-diffusion",
-          "guide_slug": "ai-and-power",
-          "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation."
         }
       ],
       "nodes": []
