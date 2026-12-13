@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T05:26:16Z",
+  "updated_at": "2026-12-13T08:01:41Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 12,
+      "stream_count": 11,
       "tripwire_alert": false,
-      "weight": 15
+      "weight": 14
     },
     {
       "slug": "economics-of-foundation-models",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 0,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 1
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -457,7 +457,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -577,9 +577,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -1975,6 +1975,26 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "GP\u00b7011\u00b7S107",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Marshall Islands-flagged tanker carrying 19 Indian sailors struck by unidentified projectile in Strait of Hormuz on Dec 11",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/tanker-hit-in-hormuz-had-19-indian-sailors-aboard-ministry-says",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7011\u00b7S53",
       "kind": "stream",
       "domain_code": "GP",
@@ -1992,6 +2012,29 @@
       "url": "https://www.wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?mod=rss_worldnews",
       "source_name": "The Wall Street Journal \u2014 World",
       "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7011\u00b7S103",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SC",
+        "AI"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SC",
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Risk-aware optimization model reconciles productivity and sustainability in China's wheat systems",
+      "url": "https://www.nature.com/articles/s41467-026-80496-7",
+      "source_name": "Nature Communications (OA)",
+      "provenance_glyph": "\u25b2",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
@@ -2017,26 +2060,6 @@
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7011\u00b7S34",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "AI-linked cyberattacks hit unemployment systems in at least 17 U.S. states, forcing seven to shut online portals",
-      "url": "https://nautil.us/inside-the-new-normal-of-ai-cyberattacks-1287570/",
-      "source_name": "Nautilus",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     },
     {
@@ -2102,29 +2125,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7011\u00b7S74",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Doomberg essay recounts November 16, 1776 arrival of American brig Andrew Doria at Dutch free port Sint Eustatius",
-      "url": "https://newsletter.doomberg.com/p/match-kings",
-      "source_name": "Doomberg",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "GP\u00b7009\u00b7S67",
       "kind": "stream",
       "domain_code": "GP",
@@ -2165,6 +2165,53 @@
       "headline": "The US Senate passes a short-term funding bill 82-14, averting a government shutdown",
       "url": "https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/?utm_campaign=rss",
       "source_name": "STAT (Biotech, Pharma & Medicine)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7011\u00b7S89",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Nvidia CEO Jensen Huang apologises for poor security judgement and extramarital affair before House Intelligence Committee",
+      "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News Business",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7011\u00b7S90",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "Security flaws in six countries\u2019 immigration systems expose passport scans and travel records of world leaders",
+      "url": "https://foreignpolicy.com/2026/12/11/cyberattacks-hacker-zveare-security-immigration-data-breach-nigeria-uk/",
+      "source_name": "Foreign Policy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
