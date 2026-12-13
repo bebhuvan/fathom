@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T08:01:41Z",
+  "updated_at": "2026-12-13T08:55:28Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 0,
-      "stream_count": 26,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 33
+      "weight": 32
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -357,9 +357,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "midstream-refining-concentration",
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -577,9 +577,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -2039,23 +2039,25 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7011\u00b7S05",
+      "accession_id": "EC\u00b7011\u00b7S114",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "GP"
+        "GP",
+        "HI"
       ],
       "region_lens": "india",
       "primary_class": "EC",
       "secondary_classes": [
-        "GP"
+        "GP",
+        "HI"
       ],
       "themes": [
         "india-in-the-world",
         "chokepoints"
       ],
-      "headline": "Canada and India sign a trade deal cutting or lowering 95 percent of tariffs",
+      "headline": "Canada and India sign trade deal cutting or lowering 95% of tariffs, including farm concessions and investment pledges",
       "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
@@ -2170,7 +2172,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7011\u00b7S89",
+      "accession_id": "AI\u00b7011\u00b7S116",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2183,7 +2185,7 @@
         "GP"
       ],
       "themes": [],
-      "headline": "Nvidia CEO Jensen Huang apologises for poor security judgement and extramarital affair before House Intelligence Committee",
+      "headline": "Nvidia cuts CEO Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
       "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
       "source_name": "BBC News Business",
       "provenance_glyph": "\u25c6",
@@ -2191,7 +2193,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7011\u00b7S90",
+      "accession_id": "GP\u00b7011\u00b7S117",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2209,9 +2211,32 @@
         "india-in-the-world",
         "ai-and-power"
       ],
-      "headline": "Security flaws in six countries\u2019 immigration systems expose passport scans and travel records of world leaders",
+      "headline": "Security flaws in six countries' immigration systems exposed passport scans and travel records of world leaders and tech bosses",
       "url": "https://foreignpolicy.com/2026/12/11/cyberattacks-hacker-zveare-security-immigration-data-breach-nigeria-uk/",
       "source_name": "Foreign Policy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7011\u00b7S13",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Brent crude falls as much as 7.1% to below $85 a barrel, hitting a four-month low on Iran war de-escalation hopes",
+      "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
