@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T08:55:28Z",
+  "updated_at": "2026-12-13T10:54:54Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 29
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -357,9 +357,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "midstream-refining-concentration",
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 7
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -577,9 +577,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -1995,6 +1995,27 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7011\u00b7S130",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Chinese leader Xi Jinping warns of risks from an AI investment bust as US-China tech rivalry intensifies",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us",
+      "source_name": "Bloomberg Technology",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7011\u00b7S53",
       "kind": "stream",
       "domain_code": "GP",
@@ -2127,6 +2148,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7011\u00b7S133",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP",
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Miscreants attack TMC leader Abhishek Banerjee's convoy near Kolkata with bricks, stones, and sticks",
+      "url": "https://scroll.in/latest/1097711/bengal-abhishek-banerjees-convoy-attacked-near-kolkata-tmc-alleges-bjp-planted-hooligans?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7009\u00b7S67",
       "kind": "stream",
       "domain_code": "GP",
@@ -2167,76 +2213,6 @@
       "headline": "The US Senate passes a short-term funding bill 82-14, averting a government shutdown",
       "url": "https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/?utm_campaign=rss",
       "source_name": "STAT (Biotech, Pharma & Medicine)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7011\u00b7S116",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Nvidia cuts CEO Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
-      "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7011\u00b7S117",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "Security flaws in six countries' immigration systems exposed passport scans and travel records of world leaders and tech bosses",
-      "url": "https://foreignpolicy.com/2026/12/11/cyberattacks-hacker-zveare-security-immigration-data-breach-nigeria-uk/",
-      "source_name": "Foreign Policy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7011\u00b7S13",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Brent crude falls as much as 7.1% to below $85 a barrel, hitting a four-month low on Iran war de-escalation hopes",
-      "url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
