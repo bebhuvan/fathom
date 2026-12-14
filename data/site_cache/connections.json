@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T19:09:50Z",
+  "updated_at": "2026-12-14T21:00:34Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 15,
+      "stream_count": 14,
       "tripwire_alert": false,
-      "weight": 22
+      "weight": 21
     },
     {
       "slug": "economics-of-foundation-models",
@@ -317,9 +317,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 27,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 36
+      "weight": 34
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -557,7 +557,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2172,7 +2172,53 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7014\u00b7S136",
+      "accession_id": "GP\u00b7014\u00b7S179",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Xi says trade imbalances require cooperation not restrictions, contrasting Trump's defense of tariffs as investment driver at G20 summit",
+      "url": "https://www.al-monitor.com/originals/2026/12/xi-trump-split-tariffs-ahead-trade-talks-g20-summit",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7014\u00b7S174",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "US and China hold first U.S.-China Board of Trade meeting on November 13 ahead of APEC summit",
+      "url": "https://www.lawfaremedia.org/article/the-u.s.-china-board-of-trade--a-legal-explainer",
+      "source_name": "Lawfare (National Security & Tech Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "tariff-rerouting-vs-real-relocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7014\u00b7S167",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2184,55 +2230,10 @@
         "chokepoints",
         "ai-and-power"
       ],
-      "headline": "World leaders arrive in Florida for Trump-hosted G20 summit as Putin joins via Zoom amid trade tensions",
+      "headline": "World leaders arrive in Florida for Trump-hosted G20 summit as Putin joins via video link",
       "url": "https://www.france24.com/en/video/20261214-world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom",
       "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7014\u00b7S161",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Protein-folding expert Mohammed AlQuraishi reflects on AI's impact on structural biology and scientific interpretability",
-      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
-      "source_name": "Quanta Magazine",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7014\u00b7S129",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Epstein, Orak, and Patel model job-ladder features to isolate how recruitment-market duplication alters ETI and marginal deadweight loss",
-      "url": "https://www.federalreserve.gov/econres/ifdp/taxable-income-on-the-job-ladder-on-the-job-search-and-the-welfare-cost-of-labor-taxation.htm",
-      "source_name": "Federal Reserve International Finance Discussion Papers",
-      "provenance_glyph": "\u25b2",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
@@ -2258,31 +2259,6 @@
       "source_name": "Just Security",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SO\u00b7014\u00b7S118",
-      "kind": "stream",
-      "domain_code": "SO",
-      "domain_name": "Society & Demography",
-      "secondary_domains": [
-        "EN",
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "SO",
-      "secondary_classes": [
-        "EN",
-        "SC"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "At least one person dies and around 50 workers are trapped after a coal mine explosion in West Bengal, India",
-      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2353,6 +2329,26 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7014\u00b7S76",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "CBI arrests three across nine states over AI-enabled cyberattack on fintech causing over Rs 26 crore loss",
+      "url": "https://www.medianama.com/2026/12/223-cbi-ai-cyberattack-fintech/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EN\u00b7014\u00b7S121",
       "kind": "stream",
       "domain_code": "EN",
@@ -2376,27 +2372,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7014\u00b7S145",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Trump hosts Xi at G20 dinner as White House dismisses Chinese retaliation over tougher US chip export controls",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-14/nvidia-ai-chip-controls-hang-over-trump-xi-g20-meeting-video",
-      "source_name": "Bloomberg Technology",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "GP\u00b7014\u00b7S01",
       "kind": "stream",
       "domain_code": "GP",
@@ -2417,6 +2392,51 @@
       "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7014\u00b7S74",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Fitch forecasts India GDP growth slowing to 7% in 2027 and 6.7% in 2028 amid AI automation and rising costs",
+      "url": "https://www.livemint.com/economy/indias-gdp-growth-to-slow-to-7-in-2027-flags-risks-from-ai-automation-higher-costs-fitch-hereswhat-report-sa-11797241689502.html",
+      "source_name": "Livemint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7014\u00b7S171",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "White House holds hearing on whether Fed Governor Lisa Cook committed mortgage fraud",
+      "url": "https://www.semafor.com/article/12/14/2026/white-house-proceeds-with-fed-hearing",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
