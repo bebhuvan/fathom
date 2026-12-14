@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T08:54:43Z",
+  "updated_at": "2026-12-14T11:01:22Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 8
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 18,
+      "stream_count": 16,
       "tripwire_alert": false,
-      "weight": 24
+      "weight": 22
     },
     {
       "slug": "economics-of-foundation-models",
@@ -317,9 +317,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 34
+      "weight": 31
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -397,9 +397,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "datacenter-power-and-grid-allocation",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -557,9 +557,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -617,7 +617,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -2107,22 +2107,90 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7013\u00b7S85",
+      "accession_id": "GP\u00b7013\u00b7S98",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "UK blames Russia's FSB Centre 16 for June 2026 cyberattack on British energy infrastructure and announces sanctions",
+      "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Companies",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7013\u00b7S109",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Bipartisan Senate bill would let Commerce Department examine and potentially block closed-source AI model releases",
+      "url": "https://www.semafor.com/article/12/14/2026/bipartisan-proposal-could-block-ai-models",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "economics-of-foundation-models",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7013\u00b7S110",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "French Prime Minister S\u00e9bastien Lecornu survives first of four no-confidence votes as far-right party backs off toppling the government",
+      "url": "https://www.france24.com/en/france/20261214-french-pm-faces-raft-of-new-no-confidence-votes-as-he-desperately-tries-to-force-through-budget",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7013\u00b7S104",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
         "SO"
       ],
       "region_lens": "india",
       "primary_class": "AI",
       "secondary_classes": [
+        "EC",
         "SO"
       ],
       "themes": [
         "india-in-the-world"
       ],
-      "headline": "A Microsoft Azure outage forced IndiGo to cancel 281 flights, about 12% of its scheduled operations, on December 14",
+      "headline": "Microsoft Azure outage forces IndiGo to cancel more than 200 flights, affecting nearly 51,000 passengers across India",
       "url": "https://www.medianama.com/2026/12/223-azure-outage-indigo-meta-kotak-hdfc-disruptions/",
       "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
@@ -2130,43 +2198,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "SC\u00b7013\u00b7S84",
+      "accession_id": "SO\u00b7013\u00b7S105",
       "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
       "secondary_domains": [
-        "EN"
+        "SC"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "SC",
+      "region_lens": "india",
+      "primary_class": "SO",
       "secondary_classes": [
-        "EN"
+        "SC"
       ],
-      "themes": [],
-      "headline": "A magnitude 5.8 earthquake in Gansu province, China, killed at least 61 people and injured 116, state media reports",
-      "url": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Coal mine explosion in West Bengal kills two workers and traps 48 others at Chinakuri No. 3 Colliery",
+      "url": "https://www.bbc.co.uk/news/articles/c32l5875vrpqo?at_medium=RSS&at_campaign=rss",
       "source_name": "BBC News World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7013\u00b7S63",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Pipeline politics weigh on Canadian PM Carney's plans to turbocharge the country's oil sands and fossil fuel industry",
-      "url": "https://www.ft.com/content/4edce59e-7db6-45f3-80a6-0fde6a2d6e68?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Markets",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2210,30 +2259,6 @@
         "india-in-the-world"
       ],
       "headline": "Black Box Ltd. signs $500 million US data center deal with unnamed global firm, its largest contract ever",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-black-box-announces-500-million-us-data-center-deal",
-      "source_name": "Bloomberg Technology",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7013\u00b7S58",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "India's Black Box signs a $500 million US data center infrastructure deal, its largest contract ever",
       "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-black-box-announces-500-million-us-data-center-deal",
       "source_name": "Bloomberg Technology",
       "provenance_glyph": "\u25c6",
@@ -2289,7 +2314,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7013\u00b7S22",
+      "accession_id": "EN\u00b7013\u00b7S101",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2302,7 +2327,7 @@
         "GP"
       ],
       "themes": [],
-      "headline": "BP sells remaining North Sea assets to Serica Energy for $3.6bn, ending over 60 years of UK waters operations",
+      "headline": "BP sells remaining North Sea assets to Serica Energy for $3.6bn, ending over 60 years of UK operations",
       "url": "https://www.ft.com/content/92d091a1-c303-4506-a122-774a6aeb3b4c?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Markets",
       "provenance_glyph": "\u25c6",
@@ -2326,26 +2351,6 @@
       "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
       "source_name": "ASPI The Strategist",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7013\u00b7S39",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "AI-led cyberattacks hit unemployment systems in at least 17 US states in early December 2026, forcing seven to shut online portals",
-      "url": "https://ourworldindata.org/cyberattacks",
-      "source_name": "Our World in Data",
-      "provenance_glyph": "\u25a0",
       "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     }
