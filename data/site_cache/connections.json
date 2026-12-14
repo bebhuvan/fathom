@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:00:20Z",
+  "updated_at": "2026-12-14T19:09:50Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 16,
+      "stream_count": 15,
       "tripwire_alert": false,
-      "weight": 23
+      "weight": 22
     },
     {
       "slug": "economics-of-foundation-models",
@@ -317,9 +317,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 8
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 28,
+      "stream_count": 27,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 36
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 7,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 12
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -557,7 +557,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 7
+      "weight": 9
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2172,7 +2172,7 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7014\u00b7S113",
+      "accession_id": "GP\u00b7014\u00b7S136",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2184,54 +2184,35 @@
         "chokepoints",
         "ai-and-power"
       ],
-      "headline": "World leaders gather at Trump's Miami golf resort for G20 summit focused on AI regulation, cybersecurity, trade tensions, and wars",
-      "url": "https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "headline": "World leaders arrive in Florida for Trump-hosted G20 summit as Putin joins via Zoom amid trade tensions",
+      "url": "https://www.france24.com/en/video/20261214-world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom",
+      "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7014\u00b7S126",
+      "accession_id": "SC\u00b7014\u00b7S161",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "AI"
+      ],
       "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [],
+      "primary_class": "SC",
+      "secondary_classes": [
+        "AI"
+      ],
       "themes": [
         "ai-and-power",
-        "grid-and-green-transition"
+        "science-and-biotech"
       ],
-      "headline": "PUCT approves AWS deal to procure up to 1.2GW from Vistra's 2.4GW Comanche Peak nuclear plant",
-      "url": "https://www.datacenterdynamics.com/en/news/puct-signs-off-on-12gw-aws-power-deal-at-vistras-comanche-peak-nuclear-plant-in-texas/",
-      "source_name": "Data Center Dynamics",
+      "headline": "Protein-folding expert Mohammed AlQuraishi reflects on AI's impact on structural biology and scientific interpretability",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "source_name": "Quanta Magazine",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7014\u00b7S131",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Dutch government opposes proposed U.S. chip export curbs on ASML ahead of Trump G20 meeting",
-      "url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
-      "source_name": "CNBC World News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
       "secondary_thread_slug": ""
     },
     {
@@ -2252,26 +2233,6 @@
       "url": "https://www.federalreserve.gov/econres/ifdp/taxable-income-on-the-job-ladder-on-the-job-search-and-the-welfare-cost-of-labor-taxation.htm",
       "source_name": "Federal Reserve International Finance Discussion Papers",
       "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7014\u00b7S93",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "EU adopts 22nd Russia sanctions package banning Russian soldiers and restricting athletes, but excludes Russian tourist ban",
-      "url": "https://www.politico.eu/article/italy-and-others-resist-danish-push-to-ban-russian-tourists/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
-      "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
@@ -2305,13 +2266,13 @@
       "domain_code": "SO",
       "domain_name": "Society & Demography",
       "secondary_domains": [
-        "GP",
+        "EN",
         "SC"
       ],
       "region_lens": "india",
       "primary_class": "SO",
       "secondary_classes": [
-        "GP",
+        "EN",
         "SC"
       ],
       "themes": [
@@ -2322,6 +2283,27 @@
       "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7014\u00b7S157",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [],
+      "headline": "Andy Masley reflects on AI safety beliefs and humanist obligations amid superintelligence takeover risks",
+      "url": "https://blog.andymasley.com/p/what-beliefs-do-we-owe-humanism",
+      "source_name": "Andy Masley",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "ai-agents-and-labor-sorting",
       "secondary_thread_slug": ""
     },
     {
@@ -2371,26 +2353,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7014\u00b7S76",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "CBI arrested three people across nine states in an AI-enabled cyberattack on a fintech causing over Rs 26 crore loss",
-      "url": "https://www.medianama.com/2026/12/223-cbi-ai-cyberattack-fintech/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7014\u00b7S121",
       "kind": "stream",
       "domain_code": "EN",
@@ -2414,52 +2376,47 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7014\u00b7S74",
+      "accession_id": "AI\u00b7014\u00b7S145",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
       "secondary_domains": [
-        "AI"
+        "GP"
       ],
-      "region_lens": "india",
-      "primary_class": "EC",
+      "region_lens": "china-asia",
+      "primary_class": "AI",
       "secondary_classes": [
-        "AI"
+        "GP"
       ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Fitch forecasts India's GDP growth will slow to 7% in 2027 and 6.7% in 2028",
-      "url": "https://www.livemint.com/economy/indias-gdp-growth-to-slow-to-7-in-2027-flags-risks-from-ai-automation-higher-costs-fitch-hereswhat-report-sa-11797241689502.html",
-      "source_name": "Livemint Economy",
+      "themes": [],
+      "headline": "Trump hosts Xi at G20 dinner as White House dismisses Chinese retaliation over tougher US chip export controls",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-14/nvidia-ai-chip-controls-hang-over-trump-xi-g20-meeting-video",
+      "source_name": "Bloomberg Technology",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7014\u00b7S112",
+      "accession_id": "GP\u00b7014\u00b7S01",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "AI"
+        "EN"
       ],
-      "region_lens": "india",
-      "primary_class": "EN",
+      "region_lens": "global",
+      "primary_class": "GP",
       "secondary_classes": [
-        "AI"
+        "EN"
       ],
       "themes": [
-        "chokepoints",
-        "grid-and-green-transition",
-        "india-in-the-world"
+        "chokepoints"
       ],
-      "headline": "Zerodha introduces Numocity to address EV charging network operations beyond vehicle hardware",
-      "url": "https://zerodha.com/z-connect/rainmatter/introducing-numocity",
-      "source_name": "Z-Connect (Nithin Kamath & Zerodha)",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "",
+      "headline": "Iran says five tankers struck naval mines and caught fire in the Strait of Hormuz since Sunday, while the US denies any ships were hit",
+      "url": "https://www.france24.com/en/video/20261214-iran-says-oil-tankers-hit-naval-mines-in-strait-of-hormuz",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
