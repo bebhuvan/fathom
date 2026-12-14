@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T15:28:47Z",
+  "updated_at": "2026-12-14T17:00:20Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 17,
+      "stream_count": 16,
       "tripwire_alert": false,
-      "weight": 24
+      "weight": 23
     },
     {
       "slug": "economics-of-foundation-models",
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -557,7 +557,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -617,9 +617,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": true,
-      "weight": 8
+      "weight": 7
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2172,27 +2172,86 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EC\u00b7014\u00b7S109",
+      "accession_id": "GP\u00b7014\u00b7S113",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "ai-and-power"
+      ],
+      "headline": "World leaders gather at Trump's Miami golf resort for G20 summit focused on AI regulation, cybersecurity, trade tensions, and wars",
+      "url": "https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7014\u00b7S126",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "PUCT approves AWS deal to procure up to 1.2GW from Vistra's 2.4GW Comanche Peak nuclear plant",
+      "url": "https://www.datacenterdynamics.com/en/news/puct-signs-off-on-12gw-aws-power-deal-at-vistras-comanche-peak-nuclear-plant-in-texas/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7014\u00b7S131",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Dutch government opposes proposed U.S. chip export curbs on ASML ahead of Trump G20 meeting",
+      "url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7014\u00b7S129",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "HI",
         "SO"
       ],
-      "region_lens": "india",
+      "region_lens": "global",
       "primary_class": "EC",
       "secondary_classes": [
-        "HI",
         "SO"
       ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Retail inflation hits 25-month high of 6.2% in November 2026, continuing its upward trend",
-      "url": "https://www.thehindu.com/business/Economy/retail-inflation-rises-to-617-in-november/article71813746.ece",
-      "source_name": "The Hindu National",
-      "provenance_glyph": "\u25c6",
+      "themes": [],
+      "headline": "Epstein, Orak, and Patel model job-ladder features to isolate how recruitment-market duplication alters ETI and marginal deadweight loss",
+      "url": "https://www.federalreserve.gov/econres/ifdp/taxable-income-on-the-job-ladder-on-the-job-search-and-the-welfare-cost-of-labor-taxation.htm",
+      "source_name": "Federal Reserve International Finance Discussion Papers",
+      "provenance_glyph": "\u25b2",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
@@ -2241,6 +2300,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "SO\u00b7014\u00b7S118",
+      "kind": "stream",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [
+        "GP",
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "SO",
+      "secondary_classes": [
+        "GP",
+        "SC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "At least one person dies and around 50 workers are trapped after a coal mine explosion in West Bengal, India",
+      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7014\u00b7S88",
       "kind": "stream",
       "domain_code": "EC",
@@ -2264,6 +2348,29 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "HI\u00b7014\u00b7S135",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Supreme Court orders immediate closure of 198 tanneries polluting the Palar river and slams the Tamil Nadu pollution board",
+      "url": "https://www.thehindu.com/news/national/sc-slams-tamil-nadu-pollution-board-orders-immediate-closure-of-198-tanneries-polluting-palar-river/article71813836.ece",
+      "source_name": "The Hindu Sci-Tech",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7014\u00b7S76",
       "kind": "stream",
       "domain_code": "AI",
@@ -2281,6 +2388,29 @@
       "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7014\u00b7S121",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "QatarEnergy cuts LNG supplies to Petronet by a third in 2027 under a long-term contract",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/qatarenergy-cuts-2027-lng-supply-to-top-indian-buyer-by-a-third",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
@@ -2352,140 +2482,6 @@
       "headline": "UK blames Russia's FSB Centre 16 for June 2026 cyberattack on British energy infrastructure and announces sanctions",
       "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7014\u00b7S05",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EN"
-      ],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition"
-      ],
-      "headline": "Britain says Russia's FSB Centre 16 conducted a June 2026 cyberattack on UK energy infrastructure with limited aftermath",
-      "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7014\u00b7S110",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Rajasthan Assembly passes Uniform Civil Code bill banning polygamy and mandating marriage, live-in, and divorce registration within 60 days",
-      "url": "https://scroll.in/latest/1097740/rajasthan-passes-uniform-civil-code-bill?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7014\u00b7S33",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Bipartisan Senate bill would let Commerce Department examine and potentially block closed-source AI model releases",
-      "url": "https://www.semafor.com/article/12/14/2026/bipartisan-proposal-could-block-ai-models",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "economics-of-foundation-models",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7014\u00b7S87",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Magnitude 5.8 earthquake strikes rural Gansu province, killing at least 61 people and injuring more than 100 others",
-      "url": "https://www.aljazeera.com/news/2026/12/14/china-earthquake-kills-at-least-61-why-gansu-region-is-so-vulnerable?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7014\u00b7S81",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Trump hosts G20 leaders in Florida Monday as Saudi Crown Prince skips, Putin joins virtually, and Ramaphosa is barred",
-      "url": "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
-      "source_name": "NPR World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7013\u00b7S104",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Microsoft Azure outage forces IndiGo to cancel more than 200 flights, affecting nearly 51,000 passengers across India",
-      "url": "https://www.medianama.com/2026/12/223-azure-outage-indigo-meta-kotak-hdfc-disruptions/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
