@@ -33,6 +33,7 @@ from fathom.db import unpack_vector_f32
 from fathom.desk.composer import extract_clean_opening_line
 from fathom.desk.editor_persona import (
     compose_stream_editor_note,
+    load_item_excerpts,
     select_stream_clusters_with_editor,
 )
 from fathom.desk.text_hygiene import (
@@ -1025,26 +1026,31 @@ def build_and_export_stream_wire(
         )
     conn.commit()
 
-    # Compose or reuse 2-paragraph Editor's Note across top What's New entries + Our stories bridges
+    # Compose or reuse Editor's Note across top What's New entries + Our stories bridges
     target = config.site_cache_dir / "stream.json"
     editor_note: list[list[dict[str, str]]] = []
+    prior_editor_note: list[list[dict[str, str]]] = []
     top_sig = [str(e.get("cluster_id") or "") for e in entries_out[:12]]
     if target.exists() and top_sig:
         try:
             prev_payload = json.loads(target.read_text(encoding="utf-8"))
             prev_sig = [str(e.get("cluster_id") or "") for e in (prev_payload.get("entries") or [])[:12]]
             prev_note = prev_payload.get("editor_note")
-            if (
-                prev_payload.get("edition_slug") == edition_slug
-                and prev_sig == top_sig
-                and isinstance(prev_note, list)
-                and len(prev_note) >= 2
-            ):
-                editor_note = prev_note
+            if isinstance(prev_note, list) and len(prev_note) >= 2:
+                prior_editor_note = prev_note
+                if prev_payload.get("edition_slug") == edition_slug and prev_sig == top_sig:
+                    editor_note = prev_note
         except Exception:
             editor_note = []
     if not editor_note and entries_out:
-        editor_note = compose_stream_editor_note(router, entries_out, soundings=soundings)
+        excerpts = load_item_excerpts(conn, entries_out, limit=16, max_chars=700)
+        editor_note = compose_stream_editor_note(
+            router,
+            entries_out,
+            soundings=soundings,
+            item_excerpts=excerpts,
+            prev_editor_note=prior_editor_note,
+        )
 
     domain_breakdown = {k: sum(1 for e in entries_out if e["domain_code"] == k) for k in CATALOGUE_CLASSES}
     region_breakdown = {

@@ -23,6 +23,7 @@ from fathom.desk.composer import ALLOWED_TWO_SIDED_PAIRS, compose_opening_line, 
 from fathom.desk.editor_persona import (
     append_desk_note,
     compose_desk_note,
+    load_item_excerpts,
     rank_final_soundings_with_editor,
     select_opening_lines_with_editor,
     select_sounding_packets_with_editor,
@@ -562,19 +563,33 @@ def build_and_export_edition(
             recent_notes: list[dict] = []
             if notes_path.exists():
                 recent_notes = (json.loads(notes_path.read_text(encoding="utf-8")).get("notes") or [])[:5]
+            stream_entries = stream_bundle.get("entries") or []
+            desk_excerpts = load_item_excerpts(conn, stream_entries, limit=28, max_chars=700)
             desk_note = compose_desk_note(
                 router,
                 edition_slug=edition_slug,
                 edition_no=int(catalogue_meta["drawer_no"]),
                 published_at=now_iso,
-                stream_entries=stream_bundle.get("entries") or [],
+                stream_entries=stream_entries,
                 soundings=ready_soundings,
                 opening_lines=opening_lines,
                 unheard=unheard_list,
                 recent_notes=recent_notes,
+                item_excerpts=desk_excerpts,
             )
             if desk_note:
                 append_desk_note(notes_path, desk_note)
+                print(
+                    f"[compose] desk_note published: {desk_note.get('headline')!r} ({len(desk_note.get('paragraphs') or [])} paras)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            else:
+                print(
+                    f"[compose] desk_note returned None for {edition_slug}",
+                    file=sys.stderr,
+                    flush=True,
+                )
         except Exception as exc:
             print(f"[compose] desk_note skipped: {exc}", file=sys.stderr, flush=True)
     elif not (config.site_cache_dir / "latest_edition.json").exists():

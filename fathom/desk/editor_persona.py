@@ -553,7 +553,7 @@ _EDITOR_NOTE_SLOP_RE = re.compile(
     r"\bcould\s+revolutionize\b|"
     r"\ba\s+milestone\s+that\s+could\b|"
     r"\bintense\s+scrutiny\b|"
-    r"\b(?:a\s+)?(?:stark|sobering)\s+reminder\b|"
+    r"\b(?:a\s+|two\s+|three\s+)?(?:stark|sobering|timely|vivid)?\s*reminders?\s+that\b|"
     r"\btestament\s+to\b|"
     r"\bdouble-edged\s+sword\b|"
     r"\bwatershed\s+moment\b|"
@@ -561,15 +561,158 @@ _EDITOR_NOTE_SLOP_RE = re.compile(
     r"\bat\s+a\s+crossroads\b|"
     r"\breshaping\s+the\s+landscape\b|"
     r"\bremains\s+to\s+be\s+seen\b|"
-    r"\bshare\s+a\s+common\s+signature\b|"
+    r"\bshare\s+a\s+common\s+(?:signature|root|thread|origin|denominator)\b|"
     r"\bform\s+a\s+single\s+(?:empirical\s+)?pattern\b|"
-    r"\bare\s+not\s+separate\s+stories\s+but\b"
+    r"\bare\s+not\s+separate\s+stories\s+but\b|"
+    r"\btells?\s+a\s+different\s+story\b|"
+    r"\bcaptures?\s+this\s+(?:contradiction|tension|paradox|dynamic)\b|"
+    r"\bthe\s+real\s+admission\s+is\b|"
+    r"\bis\s+not\s+(?:just|merely|only)\s+[^.!?\n]{2,45}[—–-]\s*it\s+is\b"
     r")",
     re.I,
 )
 _MD_LINK_RE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
-_BARE_REF_RE = re.compile(r"\[(?:S|D)\d+\](?!\()")
+_BARE_REF_RE = re.compile(r"\[(?:S|D|R|P)\d+\](?!\()")
 _STACKED_LINKS_RE = re.compile(r"\]\([^()\s]+\)\s*\[")
+_ANCHOR_FIGURE_RE = re.compile(
+    r"(?:[$€£₹]\s*\d+(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand|[tbmkn]))?|"
+    r"\b\d+(?:\.\d+)?\s*(?:trillion|billion|million|%|percent|mb/d|gw|mw|tb|gb|pages?|years?|months?)\b)",
+    re.I,
+)
+_ENTITY_STOPWORDS = frozenset(
+    {
+        "The", "This", "That", "These", "Those", "What", "When", "Where", "Why", "How",
+        "Who", "Which", "Meanwhile", "Inside", "After", "Before", "Under", "Over", "From",
+        "Into", "With", "Without", "Against", "Between", "Through", "About", "Beyond",
+        "New", "Old", "Big", "Small", "First", "Second", "Third", "Last", "Next", "Global",
+        "World", "Market", "Markets", "Policy", "Trade", "Economy", "Tech", "Energy",
+        "Desk", "Note", "Notes", "Issue", "Edition", "Report", "Study", "Paper", "Court",
+        "House", "Senate", "Billion", "Million", "Trillion", "Percent", "Foreign",
+    }
+)
+
+
+def _norm_num_token(tok: str) -> str:
+    return re.sub(r"\s+", "", tok.lower().replace("percent", "%"))
+
+
+def find_anchor_mismatches(
+    raw_paragraphs: list[str],
+    ref_context: dict[str, str],
+) -> list[str]:
+    """
+    Detect obvious link-ref mismatches where an inline link anchor cites a specific
+    dollar/numeric figure (e.g. `$2.5 billion`) that does not appear anywhere in the
+    target ref's source text. Prevents ref-key mixups like linking `$2.5B diversion`
+    to a `$250B DeepSeek IPO` article.
+    """
+    if not ref_context:
+        return []
+    mismatches: list[str] = []
+    for raw_p in raw_paragraphs:
+        for m in _MD_LINK_RE.finditer(str(raw_p or "")):
+            anchor = m.group(1).strip()
+            ref_key = m.group(2).strip()
+            ctx = ref_context.get(ref_key)
+            if not ctx:
+                continue
+            ctx_norm = re.sub(r"\s+", "", ctx.lower().replace("percent", "%"))
+            for fm in _ANCHOR_FIGURE_RE.finditer(anchor):
+                fig = fm.group(0).strip()
+                fig_norm = _norm_num_token(fig)
+                # Also accept bare digits + unit prefix (e.g. "$2.5b" vs "2.5 billion")
+                num_only = re.search(r"\d+(?:\.\d+)?", fig_norm)
+                num_str = num_only.group(0) if num_only else ""
+                if fig_norm not in ctx_norm and (not num_str or num_str not in ctx_norm):
+                    mismatches.append(f"[{anchor}]({ref_key}) cites '{fig}' not found in {ref_key}")
+    return mismatches
+
+
+def _extract_note_history(recent_notes: list[dict] | None) -> tuple[set[str], set[str], list[dict]]:
+    """
+    Extract already-linked URLs (from last 5 notes), cooled-down headline entities
+    (from last 2 notes), and compact multi-paragraph summaries for deduplication.
+    """
+    used_urls: set[str] = set()
+    cooldown_entities: set[str] = set()
+    summaries: list[dict] = []
+    for idx, n in enumerate((recent_notes or [])[:5]):
+        if not isinstance(n, dict) or not n.get("headline"):
+            continue
+        paras = n.get("paragraphs") or []
+        para_texts: list[str] = []
+        for p in paras:
+            if not isinstance(p, list):
+                continue
+            buf: list[str] = []
+            for seg in p:
+                if not isinstance(seg, dict):
+                    continue
+                buf.append(str(seg.get("text") or ""))
+                url = str(seg.get("url") or "").strip()
+                if url:
+                    used_urls.add(url)
+            if buf:
+                para_texts.append("".join(buf).strip())
+        headline = _clean_text(n.get("headline"), 140)
+        kicker = _clean_text(n.get("kicker"), 40)
+        if idx < 2:
+            # Capture distinctive proper nouns from headline + first sentence of the last 2 notes
+            first_sent = (para_texts[0].split(".")[0] if para_texts else "")
+            for tok in re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", f"{headline} {first_sent}"):
+                if tok not in _ENTITY_STOPWORDS:
+                    cooldown_entities.add(tok.lower())
+        summaries.append(
+            {
+                "edition_slug": str(n.get("edition_slug") or ""),
+                "kicker": kicker,
+                "headline": headline,
+                "summary": _clean_text(" ".join(para_texts), 420),
+            }
+        )
+    return used_urls, cooldown_entities, summaries
+
+
+def load_item_excerpts(conn, entries: list[dict], *, limit: int = 28, max_chars: int = 700) -> dict[str, str]:
+    """Batch-fetch `clean_text` excerpts for lead items of stream entries from SQLite."""
+    item_ids: list[str] = []
+    seen: set[str] = set()
+    for entry in (entries or [])[:limit]:
+        lead = entry.get("lead_link") or {}
+        iid = str(lead.get("item_id") or "").strip()
+        if iid and iid not in seen:
+            seen.add(iid)
+            item_ids.append(iid)
+    if not item_ids or conn is None:
+        return {}
+    placeholders = ",".join("?" for _ in item_ids)
+    try:
+        rows = conn.execute(
+            f"SELECT id, clean_text FROM items WHERE id IN ({placeholders})",
+            item_ids,
+        ).fetchall()
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for r in rows:
+        iid = str(r["id"] if isinstance(r, dict) or hasattr(r, "keys") else r[0])
+        txt = r["clean_text"] if isinstance(r, dict) or hasattr(r, "keys") else r[1]
+        cleaned = _clean_text(txt, max_chars)
+        if cleaned:
+            out[iid] = cleaned
+    return out
+
+
+def _note_segments_to_text(note_paras: list[list[dict[str, str]]] | None) -> str:
+    if not isinstance(note_paras, list):
+        return ""
+    out: list[str] = []
+    for p in note_paras:
+        if isinstance(p, list):
+            txt = "".join(str(seg.get("text") or "") for seg in p if isinstance(seg, dict)).strip()
+            if txt:
+                out.append(txt)
+    return "\n\n".join(out)
 
 
 def find_editor_note_slop(raw_paragraphs: list[str]) -> list[str]:
@@ -591,20 +734,30 @@ def find_editor_note_slop(raw_paragraphs: list[str]) -> list[str]:
 def parse_editor_note_paragraphs(
     raw_paragraphs: list[str],
     ref_urls: dict[str, str],
+    *,
+    max_paragraphs: int = 3,
+    ref_context: dict[str, str] | None = None,
+    require_deep_ref: bool = False,
 ) -> list[list[dict[str, str]]]:
     """
     Validate and convert Editor's Note markdown paragraphs `[anchor](S1)` into
     `[[{"text": "..."}, {"text": "anchor", "url": "https://..."}], ...]` segments.
     Returns `[]` if fewer than 2 strong paragraphs or fewer than 2 resolved links exist,
-    or if greeting clichés, AI-slop platitudes, or retired internal vocabulary appear.
+    or if greeting clichés, AI-slop platitudes, retired jargon, or mismatched numeric
+    link anchors appear.
     """
     if not isinstance(raw_paragraphs, list) or len(raw_paragraphs) < 2 or not ref_urls:
         return []
 
+    candidate_paras = raw_paragraphs[:max_paragraphs]
+    if ref_context and find_anchor_mismatches(candidate_paras, ref_context):
+        return []
+
     parsed_paras: list[list[dict[str, str]]] = []
     total_links = 0
+    has_deep_ref = False
 
-    for raw_p in raw_paragraphs[:3]:
+    for raw_p in candidate_paras:
         p_txt = re.sub(r"\s+", " ", str(raw_p or "")).strip()
         p_txt = re.sub(r"\*{1,2}([^*\n]+)\*{1,2}", r"\1", p_txt)
         if (
@@ -630,6 +783,8 @@ def parse_editor_note_paragraphs(
                 segs.append({"text": anchor, "url": resolved_url})
                 para_links += 1
                 total_links += 1
+                if ref_key[:1] in ("D", "R", "P"):
+                    has_deep_ref = True
             elif anchor:
                 segs.append({"text": anchor})
             pos = m.end()
@@ -653,7 +808,9 @@ def parse_editor_note_paragraphs(
 
     if len(parsed_paras) < 2 or total_links < 2:
         return []
-    return parsed_paras[:3]
+    if require_deep_ref and not has_deep_ref:
+        return []
+    return parsed_paras[:max_paragraphs]
 
 
 def compose_stream_editor_note(
@@ -661,30 +818,39 @@ def compose_stream_editor_note(
     selected_entries: list[dict],
     *,
     soundings: list[dict] | None = None,
+    item_excerpts: dict[str, str] | None = None,
+    prev_editor_note: list[list[dict[str, str]]] | None = None,
 ) -> list[list[dict[str, str]]]:
     """
-    Have Nemotron Ultra (`lead_writer`) compose a contextual, link-grounded 2-to-3 paragraph
-    editor's note at the top of `What's new`, bridging fast-feed items, ongoing questions,
-    and Pry's own deep stories without LLM throat-clearing or wrap-up clichés.
+    Have Nemotron Ultra (`lead_writer`) compose a rich, deeply contextual 2-to-3 paragraph
+    editor's note at the top of `What's new`, grounded in primary excerpts, ongoing
+    questions, and Pry's deep stories, with memory of the previous note so it advances
+    the analysis rather than repeating yesterday's lead.
     """
     if router is None or not router.config.nvidia_api_key or len(selected_entries) < 5:
         return []
 
+    excerpts_map = item_excerpts or {}
     ref_urls: dict[str, str] = {}
+    ref_context: dict[str, str] = {}
     stream_briefs: list[dict] = []
-    for idx, entry in enumerate(selected_entries[:18], 1):
+    for idx, entry in enumerate(selected_entries[:14], 1):
         ref_key = f"S{idx}"
         lead = entry.get("lead_link") or {}
         url = str(lead.get("url") or lead.get("article_url") or "").strip()
         if not url.startswith(("http://", "https://")):
             continue
         ref_urls[ref_key] = url
-        related_sources = [
-            str(r.get("source_name") or "").strip()
-            for r in (entry.get("related_links") or [])[:4]
-            if str(r.get("source_name") or "").strip()
+        lead_id = str(lead.get("item_id") or "").strip()
+        excerpt = _clean_text(excerpts_map.get(lead_id), 620) if lead_id else ""
+        related_angles = [
+            f"{str(r.get('source_name') or '').strip()}: {_clean_text(r.get('title'), 110)}"
+            for r in (entry.get("related_links") or [])[:3]
+            if str(r.get("source_name") or "").strip() and str(r.get("title") or "").strip()
         ]
         hook = entry.get("thread_hook") or {}
+        title = _clean_text(lead.get("title"), 160)
+        delta = _clean_text(entry.get("delta_line"), 320)
         brief_item: dict = {
             "ref": ref_key,
             "domain": str(entry.get("domain_name") or entry.get("catalogue_class") or entry.get("domain_code") or ""),
@@ -692,14 +858,17 @@ def compose_stream_editor_note(
             "badge": str(entry.get("cluster_badge") or ""),
             "source_count": int(entry.get("source_count") or 1),
             "source": str(lead.get("source_name") or ""),
-            "title": _clean_text(lead.get("title"), 160),
-            "delta": _clean_text(entry.get("delta_line"), 280),
+            "title": title,
+            "delta": delta,
         }
-        if related_sources:
-            brief_item["also_covered_by"] = related_sources
+        if excerpt:
+            brief_item["excerpt"] = excerpt
+        if related_angles:
+            brief_item["related_coverage"] = related_angles
         if isinstance(hook, dict) and hook.get("question"):
             brief_item["ongoing_question"] = _clean_text(hook.get("question"), 180)
         stream_briefs.append(brief_item)
+        ref_context[ref_key] = " ".join([title, delta, excerpt, " ".join(related_angles)])
 
     sounding_briefs: list[dict] = []
     for idx, s in enumerate((soundings or [])[:6], 1):
@@ -710,44 +879,64 @@ def compose_stream_editor_note(
         ref_key = f"D{idx}"
         ref_urls[ref_key] = f"/stories/{story_id}/"
         rt = s.get("running_thread") or {}
+        headline = _clean_text(s.get("headline"), 140)
+        claim = _clean_text(s.get("claim"), 300)
+        mechanism = _clean_text(s.get("mechanism"), 360)
+        origin = _clean_text(s.get("origin_context"), 260)
+        contrast = _clean_text(s.get("contrast_pair"), 220)
+        what_changes = _clean_text(s.get("what_changes_the_story"), 220)
+        figures = [
+            _clean_text(f"{f.get('label', '')}: {f.get('value', '')}", 90)
+            for f in (s.get("figures") or [])[:4]
+            if isinstance(f, dict) and (f.get("label") or f.get("value"))
+        ]
         s_brief: dict = {
             "ref": ref_key,
             "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
-            "headline": _clean_text(s.get("headline"), 140),
-            "claim": _clean_text(s.get("claim"), 260),
-            "mechanism": _clean_text(s.get("mechanism"), 260),
+            "headline": headline,
+            "claim": claim,
+            "mechanism": mechanism,
         }
+        if origin:
+            s_brief["structural_context"] = origin
+        if contrast:
+            s_brief["tension"] = contrast
+        if figures:
+            s_brief["key_figures"] = figures
+        if what_changes:
+            s_brief["falsifiable_test"] = what_changes
         if isinstance(rt, dict) and rt.get("question"):
             s_brief["ongoing_question"] = _clean_text(rt.get("question"), 180)
         sounding_briefs.append(s_brief)
+        ref_context[ref_key] = " ".join([headline, claim, mechanism, origin, contrast, " ".join(figures)])
 
     if len(stream_briefs) < 5:
         return []
 
+    prev_note_txt = _clean_text(_note_segments_to_text(prev_editor_note), 1200)
+
     sys_prompt = (
         f"You are the Editor-in-Chief of Pry.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
-        "TASK: Write a contextual, stylish 2-to-3 paragraph editor's note to sit at the top of `What's new`.\n"
-        "Voice & craft:\n"
-        "- Write like an FT Lex column or The Economist's Buttonwood/Bagehot at its sharpest: dry, concrete, historically and structurally aware, trusting an intelligent reader.\n"
-        "- Start cold on a concrete actor, number, ruling, or contradiction. NEVER open with throat-clearing ('The day's most consequential developments...', 'Today in...', 'Good morning', 'Welcome to', 'In a rapidly changing world').\n"
-        "- Give real context, not a paraphrase of headlines: explain the incentive, bottleneck, policy contradiction, or second-order consequence that makes two or three items illuminate each other.\n"
-        "- Write 2 or 3 substantial paragraphs (roughly 70 to 115 words each; 180 to 300 words total). Vary sentence length and paragraph structure; let concrete details carry the weight instead of adjectives.\n"
-        "- LINKING FORMAT (CRITICAL): Every link anchor MUST be a natural grammatical phrase woven INSIDE the sentence—never tacked onto the end of a sentence as a footnote or stacked back-to-back.\n"
+        "TASK: Write a rich, deeply contextual 2-to-3 paragraph editor's note to sit at the top of `What's new`.\n"
+        "Benchmark: FT Lex, The Economist's Buttonwood/Bagehot, or an institutional research desk memo at its sharpest.\n"
+        "Depth & craft rules:\n"
+        "- ONE coherent causal thread, incentive conflict, or structural contradiction per paragraph. NEVER staple 3 or 4 unrelated world-news headlines into a 'meanwhile around the world' paragraph.\n"
+        "- Seep every paragraph in real context: use the concrete numbers, institutional mechanics, historical/structural background (`excerpt`, `structural_context`, `key_figures`, `ongoing_question`) to explain WHY this happened, WHO bears the cost or holds the leverage, and WHAT constraint actually binds.\n"
+        "- DELTA DISCIPLINE: Check `PREVIOUS_NOTE` (if provided). Do NOT re-open with the same actor or thesis you already led with unless a genuinely new filing, number, ruling, or reversal changed the picture — and if you revisit it, advance the analysis rather than rehashing the setup.\n"
+        "- Start cold on a concrete actor, number, ruling, or contradiction. NEVER open with throat-clearing ('The day's most consequential developments...', 'Today in...', 'Good morning', 'Welcome to').\n"
+        "- Write 2 or 3 substantial paragraphs (roughly 80 to 120 words each; 200 to 340 words total). Every single sentence must add a fact, mechanism, incentive, or falsifiable implication — zero filler transitions or puffery.\n"
+        "- LINKING FORMAT (CRITICAL): Every paragraph MUST include 2 to 3 natural inline markdown links using ONLY exact ref keys from `ITEMS` / `STORIES`, woven grammatically INSIDE sentences (never bare `[S1]` tags or stacked links). Double-check that every figure or claim inside `[anchor](REF)` actually belongs to THAT exact `REF` — never cross-wire ref keys.\n"
         "  GOOD: \"House committees released [a 253-page transcript of Jensen Huang's testimony](S1) the same week prosecutors [charged three men with smuggling Nvidia GPUs](S10).\"\n"
-        "  BAD (NEVER DO THIS): \"House committees released a 253-page transcript... [Huang's testimony](S1)[US charges three men](S10).\" or \"...in China [S1][S10].\"\n"
-        "- Keep attribution strictly accurate: never merge two separate items into one clause so that one source appears to report another source's facts.\n"
-        "- NEVER use the repetitive 'X, Y, and Z share a common signature / form a single pattern / are not separate stories' wrap-up formula, and NEVER force unrelated items under a fake umbrella thesis.\n"
-        "- When shifting to a different beat in paragraph 2 or 3, pivot directly on the subject itself. NEVER write 'On the scientific front...', 'Meanwhile, in the realm of...', 'Meanwhile, the physical substrate...', or 'In a quieter but equally significant move...'.\n"
-        "- NEVER end with a moralizing or airy wrap-up sentence ('These advances highlight the dual nature...', 'push the boundaries of what is possible', 'underscore the high stakes', 'remains to be seen', 'could revolutionize', 'a stark reminder'). End on a concrete fact, ironic contrast, or open empirical question.\n"
-        "- EVERY paragraph MUST include 2 to 4 natural inline markdown links using ONLY exact ref keys from `ITEMS` / `STORIES`. When `STORIES` is non-empty, weave in at least one `D#` story where it genuinely deepens the context. NEVER write raw URLs or invent ref keys.\n"
-        "- State ONLY facts, names, and numbers present in `ITEMS` / `STORIES` (plus plain structural context). NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
+        "- When `STORIES` is non-empty, weave in at least one `D#` story where it genuinely deepens the structural context.\n"
+        "- ANTI-FORMULA RULES: NEVER write 'share a common root/signature', 'tells a different story', 'captures this contradiction', 'two reminders that', 'the real admission is', or the repetitive 'is not just X — it is Y' / 'A is a speed bump; B is a highway' aphorism crutch. End on a concrete fact, binding constraint, or open empirical question.\n"
+        "- State ONLY facts, names, and numbers present in `ITEMS` / `STORIES` (plus plain structural reasoning). NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
         'Return ONLY valid JSON: {"paragraphs": ["First paragraph with [inline link](S1)...", "Second paragraph with [inline link](S4) and [our story](D1)..."]}'
     )
 
-    user_payload = json.dumps(
-        {"ITEMS": stream_briefs, "STORIES": sounding_briefs},
-        ensure_ascii=False,
-    )
+    payload_obj: dict = {"ITEMS": stream_briefs, "STORIES": sounding_briefs}
+    if prev_note_txt:
+        payload_obj["PREVIOUS_NOTE"] = prev_note_txt
+    user_payload = json.dumps(payload_obj, ensure_ascii=False)
 
     for role_name in ("lead_writer", "cross_family_critic"):
         messages = [
@@ -759,32 +948,43 @@ def compose_stream_editor_note(
                 raw, _ = router.chat_role(
                     role_name,
                     messages,
-                    temperature=0.45,
-                    max_tokens=2400,
+                    temperature=0.4,
+                    max_tokens=2600,
                     json_mode=True,
                 )
                 parsed = parse_json_object(raw) or {}
                 raw_paras = parsed.get("paragraphs") or []
-                segs = parse_editor_note_paragraphs(raw_paras, ref_urls)
+                segs = parse_editor_note_paragraphs(
+                    raw_paras,
+                    ref_urls,
+                    max_paragraphs=3,
+                    ref_context=ref_context,
+                )
                 if segs:
                     return segs
                 if attempt == 0 and isinstance(raw_paras, list) and raw_paras:
                     slop_hits = find_editor_note_slop(raw_paras)
+                    anchor_errs = find_anchor_mismatches(raw_paras[:3], ref_context)
                     has_bare_refs = any(_BARE_REF_RE.search(str(p or "")) for p in raw_paras)
                     has_stacked_links = any(_STACKED_LINKS_RE.search(str(p or "")) for p in raw_paras)
-                    if slop_hits:
+                    if anchor_errs:
+                        feedback = (
+                            f"Your draft cross-wired link refs: {anchor_errs[:3]}. "
+                            "Fix the ref keys so every figure/fact in `[anchor](REF)` comes from that exact `REF`."
+                        )
+                    elif slop_hits:
                         feedback = (
                             f"Your draft tripped the anti-slop filter on: {slop_hits}. "
-                            "Rewrite without those clichés, throat-clearing, or wrap-up platitudes; "
-                            "keep 2-3 concrete paragraphs with 2-4 exact markdown links [anchor](S#/D#) per paragraph."
+                            "Rewrite without those clichés, throat-clearing, or formulaic epigrams; "
+                            "keep 2-3 deeply contextual paragraphs with 2-3 exact markdown links [anchor](S#/D#) per paragraph."
                         )
                     elif has_bare_refs or has_stacked_links:
                         feedback = (
                             "Your draft used bare [S1] tags or stacked links back-to-back at the end of a sentence. "
-                            "Weave each [natural grammatical phrase](S1) directly INSIDE the sentence (never stacked together or tacked on at the end)."
+                            "Weave each [natural grammatical phrase](S1) directly INSIDE the sentence."
                         )
                     else:
-                        feedback = "Your draft had fewer than 2 valid linked paragraphs. Return 2-3 substantial paragraphs, each with at least 2 exact markdown links [anchor](S#/D#) from ITEMS/STORIES."
+                        feedback = "Your draft had fewer than 2 valid linked paragraphs. Return 2-3 substantial paragraphs, each focused on one coherent tension with 2-3 exact markdown links [anchor](S#/D#)."
                     messages = messages + [
                         {"role": "assistant", "content": raw},
                         {"role": "user", "content": feedback},
@@ -806,126 +1006,205 @@ def compose_desk_note(
     opening_lines: list[dict] | None = None,
     unheard: list[dict] | None = None,
     recent_notes: list[dict] | None = None,
+    item_excerpts: dict[str, str] | None = None,
 ) -> dict | None:
     """
-    Have Nemotron Ultra (`lead_writer`) write a dated mini-essay / desk note with a genuine
-    point of view, unexpected connection, or overlooked detail for `/notes/`.
+    Have Nemotron Ultra (`lead_writer`) write a dated, deeply contextual analytical essay
+    for `/notes/` anchored in research papers, long reads, and Pry's deep stories — with
+    code-enforced deduplication against recent notes and anchor-to-source verification.
     Returns a validated note dict ready for `data/site_cache/notes.json`, or `None`.
     """
     if router is None or not router.config.nvidia_api_key:
         return None
 
+    excerpts_map = item_excerpts or {}
+    used_urls, cooldown_entities, prior_brief = _extract_note_history(recent_notes)
+
+    def _is_cooled_down(text: str) -> bool:
+        if not cooldown_entities:
+            return False
+        low = text.lower()
+        return any(re.search(rf"\b{re.escape(ent)}\b", low) for ent in cooldown_entities)
+
     ref_urls: dict[str, str] = {}
-    items_brief: list[dict] = []
-    for idx, entry in enumerate(stream_entries[:20], 1):
-        lead = entry.get("lead_link") or {}
-        url = str(lead.get("url") or lead.get("article_url") or "").strip()
-        if not url.startswith(("http://", "https://")):
+    ref_context: dict[str, str] = {}
+
+    # 1. Deep material FIRST: Research papers (P#), Long Reads (R#), Pry Stories (D#)
+    papers_brief: list[dict] = []
+    for p in (unheard or [])[:8]:
+        url = str(p.get("url") or p.get("pdf_url") or "").strip()
+        if not url.startswith(("http://", "https://")) or url in used_urls:
             continue
-        ref_key = f"S{idx}"
+        ref_key = f"P{len(papers_brief) + 1}"
         ref_urls[ref_key] = url
-        items_brief.append(
-            {
-                "ref": ref_key,
-                "region": str(entry.get("region_lens") or "global"),
-                "domain": str(entry.get("domain_name") or entry.get("catalogue_class") or ""),
-                "source": str(lead.get("source_name") or ""),
-                "title": _clean_text(lead.get("title"), 150),
-                "delta": _clean_text(entry.get("delta_line"), 260),
-            }
-        )
+        title = _clean_text(p.get("title"), 160)
+        question = _clean_text(p.get("question"), 220)
+        finding = _clean_text(p.get("finding"), 340)
+        why = _clean_text(p.get("why_it_matters"), 300)
+        quote = _clean_text(p.get("verbatim_quote") or p.get("verbatim_excerpt"), 360)
+        p_brief: dict = {
+            "ref": ref_key,
+            "domain": str(p.get("domain_name") or p.get("catalogue_class") or ""),
+            "source": str(p.get("source_name") or ""),
+            "title": title,
+            "finding": finding or why,
+        }
+        if question:
+            p_brief["research_question"] = question
+        if why and why != p_brief["finding"]:
+            p_brief["why_it_matters"] = why
+        if quote:
+            p_brief["verbatim_quote"] = quote
+        papers_brief.append(p_brief)
+        ref_context[ref_key] = " ".join([title, question, finding, why, quote])
+        if len(papers_brief) >= 5:
+            break
+
+    reads_brief: list[dict] = []
+    for r in (opening_lines or [])[:8]:
+        url = str(r.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")) or url in used_urls:
+            continue
+        ref_key = f"R{len(reads_brief) + 1}"
+        ref_urls[ref_key] = url
+        title = _clean_text(r.get("title"), 160)
+        opening = _clean_text(r.get("opening_line"), 260)
+        quote = _clean_text(r.get("verbatim_quote"), 320)
+        hook = _clean_text(r.get("hook"), 240)
+        r_brief: dict = {
+            "ref": ref_key,
+            "domain": str(r.get("domain_name") or r.get("catalogue_class") or ""),
+            "source": str(r.get("source_name") or ""),
+            "title": title,
+            "opening": opening,
+        }
+        if quote:
+            r_brief["verbatim_quote"] = quote
+        if hook:
+            r_brief["hook"] = hook
+        reads_brief.append(r_brief)
+        ref_context[ref_key] = " ".join([title, opening, quote, hook])
+        if len(reads_brief) >= 5:
+            break
 
     stories_brief: list[dict] = []
-    for idx, s in enumerate((soundings or [])[:6], 1):
+    # Prefer stories not repeating the last 2 notes' lead actors; fall back if all match
+    candidate_soundings = list(soundings or [])
+    fresh_soundings = [
+        s for s in candidate_soundings
+        if f"/stories/{str(s.get('accession_id') or '').strip().lower().replace('·', '-')}/" not in used_urls
+        and not _is_cooled_down(f"{s.get('headline', '')} {s.get('claim', '')}")
+    ]
+    ordered_soundings = fresh_soundings + [s for s in candidate_soundings if s not in fresh_soundings]
+    for s in ordered_soundings[:6]:
         acc = str(s.get("accession_id") or "").strip()
         if not acc:
             continue
-        ref_key = f"D{idx}"
-        ref_urls[ref_key] = f"/stories/{acc.lower().replace('·', '-')}/"
-        stories_brief.append(
-            {
-                "ref": ref_key,
-                "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
-                "headline": _clean_text(s.get("headline"), 140),
-                "claim": _clean_text(s.get("claim"), 260),
-                "mechanism": _clean_text(s.get("mechanism"), 260),
-            }
-        )
-
-    reads_brief: list[dict] = []
-    for idx, r in enumerate((opening_lines or [])[:5], 1):
-        url = str(r.get("url") or "").strip()
-        if not url.startswith(("http://", "https://")):
+        url = f"/stories/{acc.lower().replace('·', '-')}/"
+        if url in used_urls:
             continue
-        ref_key = f"R{idx}"
+        ref_key = f"D{len(stories_brief) + 1}"
         ref_urls[ref_key] = url
-        reads_brief.append(
-            {
-                "ref": ref_key,
-                "source": str(r.get("source_name") or ""),
-                "title": _clean_text(r.get("title"), 140),
-                "opening": _clean_text(r.get("opening_line"), 200),
-            }
-        )
+        headline = _clean_text(s.get("headline"), 150)
+        claim = _clean_text(s.get("claim"), 320)
+        mechanism = _clean_text(s.get("mechanism"), 380)
+        origin = _clean_text(s.get("origin_context"), 280)
+        contrast = _clean_text(s.get("contrast_pair"), 240)
+        what_changes = _clean_text(s.get("what_changes_the_story"), 220)
+        figures = [
+            _clean_text(f"{f.get('label', '')}: {f.get('value', '')}", 90)
+            for f in (s.get("figures") or [])[:4]
+            if isinstance(f, dict) and (f.get("label") or f.get("value"))
+        ]
+        s_brief: dict = {
+            "ref": ref_key,
+            "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
+            "headline": headline,
+            "claim": claim,
+            "mechanism": mechanism,
+        }
+        if origin:
+            s_brief["structural_context"] = origin
+        if contrast:
+            s_brief["tension"] = contrast
+        if figures:
+            s_brief["key_figures"] = figures
+        if what_changes:
+            s_brief["falsifiable_test"] = what_changes
+        stories_brief.append(s_brief)
+        ref_context[ref_key] = " ".join([headline, claim, mechanism, origin, contrast, " ".join(figures)])
 
-    papers_brief: list[dict] = []
-    for idx, p in enumerate((unheard or [])[:5], 1):
-        url = str(p.get("url") or p.get("pdf_url") or "").strip()
-        if not url.startswith(("http://", "https://")):
+    # 2. Fresh stream items (S#): exclude already-used URLs AND cooled-down headline actors
+    items_brief: list[dict] = []
+    fallback_items: list[dict] = []
+    for entry in stream_entries[:28]:
+        lead = entry.get("lead_link") or {}
+        url = str(lead.get("url") or lead.get("article_url") or "").strip()
+        if not url.startswith(("http://", "https://")) or url in used_urls:
             continue
-        ref_key = f"P{idx}"
-        ref_urls[ref_key] = url
-        papers_brief.append(
-            {
-                "ref": ref_key,
-                "source": str(p.get("source_name") or ""),
-                "title": _clean_text(p.get("title"), 140),
-                "finding": _clean_text(p.get("finding") or p.get("why_it_matters"), 220),
-            }
-        )
+        title = _clean_text(lead.get("title"), 160)
+        delta = _clean_text(entry.get("delta_line"), 300)
+        lead_id = str(lead.get("item_id") or "").strip()
+        excerpt = _clean_text(excerpts_map.get(lead_id), 620) if lead_id else ""
+        item_obj = {
+            "url": url,
+            "region": str(entry.get("region_lens") or "global"),
+            "domain": str(entry.get("domain_name") or entry.get("catalogue_class") or ""),
+            "source": str(lead.get("source_name") or ""),
+            "title": title,
+            "delta": delta,
+            "excerpt": excerpt,
+        }
+        if _is_cooled_down(f"{title} {delta}"):
+            fallback_items.append(item_obj)
+        else:
+            items_brief.append(item_obj)
+        if len(items_brief) >= 10:
+            break
+    if len(items_brief) < 4:
+        items_brief.extend(fallback_items[: max(0, 6 - len(items_brief))])
 
-    if len(items_brief) + len(stories_brief) < 3:
+    numbered_items: list[dict] = []
+    for idx, it in enumerate(items_brief[:10], 1):
+        ref_key = f"S{idx}"
+        ref_urls[ref_key] = it["url"]
+        clean_it = {k: v for k, v in it.items() if k != "url" and v}
+        clean_it["ref"] = ref_key
+        numbered_items.append(clean_it)
+        ref_context[ref_key] = " ".join([it["title"], it["delta"], it["excerpt"]])
+
+    has_deep_pool = bool(papers_brief or reads_brief or stories_brief)
+    if len(numbered_items) + len(stories_brief) + len(papers_brief) + len(reads_brief) < 3:
         return None
 
-    prior_brief = [
-        {
-            "edition_slug": str(n.get("edition_slug") or ""),
-            "headline": _clean_text(n.get("headline"), 120),
-            "opening": _clean_text(
-                "".join(seg.get("text", "") for seg in (n.get("paragraphs") or [[]])[0]),
-                180,
-            ),
-        }
-        for n in (recent_notes or [])[:5]
-        if isinstance(n, dict) and n.get("headline")
-    ]
-
     sys_prompt = (
-        f"You are the lead writer of Pry's Desk Notes — a running editorial notebook.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
-        "TASK: Write ONE short, memorable mini-essay (180 to 320 words, 2 to 4 paragraphs) with a real point of view, "
-        "an unexpected cross-domain connection, or an overlooked structural detail from this issue.\n"
+        f"You are the lead essayist of Pry's Desk Notes — a running editorial notebook.\n{FATHOM_EDITORIAL_CHARTER}\n\n"
+        "TASK: Write ONE rich, deeply insightful analytical essay (280 to 440 words, 3 to 4 paragraphs) that develops "
+        "a genuine structural argument, uncovers a non-obvious mechanism, or connects a primary research finding/long read "
+        "to a live shift in markets, policy, science, or geopolitics.\n"
+        "Benchmark: Matt Levine when dissecting a filing, Adam Tooze on macro-structural plumbing, or FT Lex at its deepest — "
+        "zero fluff, zero generic takes, zero formulaic aphorisms.\n"
         "Craft rules:\n"
-        "- This is NOT a news roundup. Pick ONE sharp angle, contradiction, or rhyme (2 to 5 linked pieces that illuminate each other) and actually argue a point.\n"
-        "- Voice: think Matt Levine, Marginal Revolution, or FT Lex — dry, concrete, curious, slightly wry, zero pomp.\n"
-        "- Headline: 4 to 11 words, specific and intriguing (never 'Today in Tech' or 'Weekly Roundup').\n"
-        "- Kicker: 1 to 3 plain words naming the beat or theme (e.g. 'Export Controls', 'India Macro', 'AI & Proof', 'Courts & Markets').\n"
-        "- Start cold on a concrete fact, number, or irony. NEVER open with throat-clearing or close with a moralizing platitude.\n"
-        "- Check RECENT_NOTES so you NEVER repeat the same angle or headline; if an earlier note set up today's development, a brief callback is welcome.\n"
-        "- LINKING FORMAT (CRITICAL): Embed 2 to 4 inline markdown links per essay using exact ref keys (`S#`, `D#`, `R#`, `P#`) as natural grammatical phrases INSIDE sentences—NEVER bare `[S1]` tags or stacked links at the end of a sentence.\n"
-        "  GOOD: \"House committees released [a 253-page transcript](S1) the same week prosecutors [charged three men](S10).\"\n"
-        "- Use ONLY facts, names, and numbers present in the input JSON. Plain prose only (no markdown italics/bold).\n"
-        "- NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
-        'Return ONLY valid JSON: {"headline": "...", "kicker": "...", "paragraphs": ["First paragraph with [inline link](S1)...", "Second paragraph..."]}'
+        "- THIS IS NOT A NEWS ROUNDUP. Pick ONE substantive thesis and actually work through the mechanism, incentives, numbers, and second-order consequences across 3 to 4 tightly linked paragraphs.\n"
+        "- DEEP ANCHORING: When `RESEARCH` (`P#`), `LONG_READS` (`R#`), or `STORIES` (`D#`) are provided, you MUST anchor your essay on at least one `P#`, `R#`, or `D#` piece (not just breaking-news `S#` items). Use their `finding`, `mechanism`, `structural_context`, `key_figures`, and `verbatim_quote` so the essay is genuinely seeped in context.\n"
+        "- TOPIC FRESHNESS: Check `RECENT_NOTES` carefully. NEVER revisit the same lead actor, metaphor, or thesis from recent notes — pick a genuinely different beat or angle.\n"
+        "- Headline: 4 to 11 words, concrete and specific (never 'Today in Tech' or punny movie-title clichés).\n"
+        "- Kicker: 1 to 3 plain words naming the beat or structural theme (e.g. 'Grid & Capital', 'India Macro', 'Shipping & Law', 'AI & Proof').\n"
+        "- Start cold on a concrete number, institutional constraint, empirical finding, or contradiction. NEVER open with throat-clearing or close with a moralizing platitude.\n"
+        "- ANTI-FORMULA RULES: NEVER end paragraphs with repetitive antithetical epigrams ('X is a speed bump; Y is a highway', 'is not just X — it is Y', 'the real admission is', 'share a common root', 'tells a different story', 'captures this contradiction'). Let the empirical evidence and structural logic carry the punch.\n"
+        "- LINKING FORMAT (CRITICAL): Embed 3 to 6 inline markdown links across the essay (at least 1 per paragraph) using exact ref keys (`P#`, `R#`, `D#`, `S#`) as natural grammatical phrases INSIDE sentences — NEVER bare `[S1]` tags or stacked links. Verify every figure or fact inside `[anchor](REF)` comes from THAT exact `REF`.\n"
+        "- State ONLY facts, names, and numbers present in the input JSON (plus plain structural reasoning). Plain prose only (no markdown italics/bold). NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
+        'Return ONLY valid JSON: {"headline": "...", "kicker": "...", "paragraphs": ["First paragraph with [inline link](P1)...", "Second paragraph...", "Third paragraph..."]}'
     )
 
     user_payload = json.dumps(
         {
             "EDITION": {"slug": edition_slug, "number": edition_no},
             "RECENT_NOTES": prior_brief,
-            "ITEMS": items_brief,
-            "STORIES": stories_brief,
-            "LONG_READS": reads_brief,
             "RESEARCH": papers_brief,
+            "LONG_READS": reads_brief,
+            "STORIES": stories_brief,
+            "ITEMS": numbered_items,
         },
         ensure_ascii=False,
     )
@@ -940,15 +1219,21 @@ def compose_desk_note(
                 raw, _ = router.chat_role(
                     role_name,
                     messages,
-                    temperature=0.55,
-                    max_tokens=2600,
+                    temperature=0.5,
+                    max_tokens=3000,
                     json_mode=True,
                 )
                 parsed = parse_json_object(raw) or {}
                 headline = re.sub(r"\s+", " ", str(parsed.get("headline") or "")).strip().strip('"')
                 kicker = re.sub(r"\s+", " ", str(parsed.get("kicker") or "Desk Note")).strip()[:40] or "Desk Note"
                 raw_paras = parsed.get("paragraphs") or []
-                segs = parse_editor_note_paragraphs(raw_paras[:4] if isinstance(raw_paras, list) else [], ref_urls)
+                segs = parse_editor_note_paragraphs(
+                    raw_paras if isinstance(raw_paras, list) else [],
+                    ref_urls,
+                    max_paragraphs=4,
+                    ref_context=ref_context,
+                    require_deep_ref=has_deep_pool,
+                )
                 if segs and len(headline) >= 8 and not _EDITOR_NOTE_RETIRED_RE.search(headline):
                     return {
                         "id": f"note-{edition_slug.removeprefix('edition-')}",
@@ -961,14 +1246,27 @@ def compose_desk_note(
                     }
                 if attempt == 0 and isinstance(raw_paras, list) and raw_paras:
                     slop_hits = find_editor_note_slop(raw_paras)
+                    anchor_errs = find_anchor_mismatches(raw_paras[:4], ref_context)
                     has_bare_refs = any(_BARE_REF_RE.search(str(p or "")) for p in raw_paras)
                     has_stacked = any(_STACKED_LINKS_RE.search(str(p or "")) for p in raw_paras)
-                    if slop_hits:
-                        fb = f"Your draft tripped the anti-slop filter on: {slop_hits}. Rewrite cleanly without clichés."
+                    has_deep = any(
+                        m.group(2).strip()[:1] in ("P", "R", "D")
+                        for p in raw_paras[:4]
+                        for m in _MD_LINK_RE.finditer(str(p or ""))
+                    )
+                    if anchor_errs:
+                        fb = (
+                            f"Your draft cross-wired link refs: {anchor_errs[:3]}. "
+                            "Fix the ref keys so every figure/fact in `[anchor](REF)` comes from that exact `REF`."
+                        )
+                    elif slop_hits:
+                        fb = f"Your draft tripped the anti-slop filter on: {slop_hits}. Rewrite cleanly without clichés or formulaic aphorisms."
+                    elif has_deep_pool and not has_deep:
+                        fb = "Anchor the essay on at least one `RESEARCH` (P#), `LONG_READS` (R#), or `STORIES` (D#) ref rather than only breaking-news S# items."
                     elif has_bare_refs or has_stacked:
-                        fb = "Weave each [natural phrase](S1) inline inside the sentence; zero bare [S1] tags or stacked links."
+                        fb = "Weave each [natural phrase](P1) inline inside the sentence; zero bare [S1] tags or stacked links."
                     else:
-                        fb = "Provide a specific headline (8+ chars) and 2-4 concrete paragraphs with inline [anchor](S#/D#/R#/P#) links."
+                        fb = "Provide a specific headline (8+ chars) and 3-4 deeply contextual paragraphs with inline [anchor](P#/R#/D#/S#) links."
                     messages = messages + [
                         {"role": "assistant", "content": raw},
                         {"role": "user", "content": fb},
