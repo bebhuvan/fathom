@@ -1,273 +1,21 @@
 {
-  "updated_at": "2026-12-14T08:29:11Z",
+  "updated_at": "2026-12-14T13:34:32Z",
   "held_soundings": [
     {
-      "packet_id": "pkt-0e0edeffba",
+      "packet_id": "pkt-46b6f1c360",
       "editorial_status": "NEEDS_EYE",
-      "headline": "NSA Urges Faster Shift to Post-Quantum Cryptography After AI-Disclosed Weaknesses",
-      "claim": "The NSA urged immediate migration to post-quantum cryptography after frontier AI labs privately disclosed weaknesses in some cryptographic systems currently in use, though officials stressed the findings do not present an immediate and widespread threat [1][2].",
-      "mechanism": "OpenAI and Anthropic separately discovered mathematical vulnerabilities in widely deployed cryptography while testing unreleased models and reported them to the US government; the weaknesses are in the underlying mathematics and have always existed, and the companies are not publishing their methods or exact discovery timelines [4]. The NSA advisory cites these AI-disclosed discoveries as impacting security of some cryptographic systems in use today [2], while cryptographer Filippo Valsorda assesses that 256-bit elliptic curves such as P-256 and Curve25519 are likely broken or significantly weaker than previously thought [3].",
-      "body_markdown": "The NSA urged immediate migration to post-quantum cryptography after frontier AI labs privately disclosed weaknesses in some cryptographic systems currently in use, though officials stressed the findings do not present an immediate and widespread threat [1][2].\n\nOpenAI and Anthropic separately discovered mathematical vulnerabilities in widely deployed cryptography while testing unreleased models and reported them to the US government; the weaknesses are in the underlying mathematics and have always existed, and the companies are not publishing their methods or exact discovery timelines [4]. The NSA advisory cites these AI-disclosed discoveries as impacting security of some cryptographic systems in use today [2], while cryptographer Filippo Valsorda assesses that 256-bit elliptic curves such as P-256 and Curve25519 are likely broken or significantly weaker than previously thought [3].",
+      "headline": "Kindergarten MMR Gaps Piled Up While Death Counts Fell Apart",
+      "claim": "U.S. kindergarten MMR coverage dropped from 95.2% to 92.4% between 2019 and 2026, leaving 111,512 documented vaccinations short of the 95% benchmark across 49 jurisdictions and coinciding with the loss of measles elimination status in November 2026 [1].",
+      "mechanism": "The deficit accumulated across seven school-entry cohorts, totaling roughly 570,849 missing vaccinations, while the distribution of shortfalls became less concentrated \u2014 the top-five jurisdiction share fell from 53.4% to 38.2% \u2014 meaning the problem became less concentrated but more pervasive [1]. In September, after the health secretary questioned state-reported deaths, the CDC switched to death-certificate-based counting, causing federal tallies to lag state counts by weeks until the CDC revised its count to align with state totals after CSTE adopted the definition and the CDC adopted it [2].",
+      "body_markdown": "U.S. kindergarten MMR coverage dropped from 95.2% to 92.4% between 2019 and 2026, leaving 111,512 documented vaccinations short of the 95% benchmark across 49 jurisdictions and coinciding with the loss of measles elimination status in November 2026 [1].\n\nThe deficit accumulated across seven school-entry cohorts, totaling roughly 570,849 missing vaccinations, while the distribution of shortfalls became less concentrated \u2014 the top-five jurisdiction share fell from 53.4% to 38.2% \u2014 meaning the problem became less concentrated but more pervasive [1]. In September, after the health secretary questioned state-reported deaths, the CDC switched to death-certificate-based counting, causing federal tallies to lag state counts by weeks until the CDC revised its count to align with state totals after CSTE adopted the definition and the CDC adopted it [2].",
       "contrast_pair": {
         "labels": [
           "Promise",
           null
         ],
         "left_points": [
-          "OpenAI and Anthropic discovered weaknesses in the underlying mathematics of current cryptography; findings are not published and attack methods withheld [4]",
-          "NSA advisory cites these AI-disclosed discoveries as impacting security of some cryptographic systems in use today [2]"
-        ],
-        "right_points": [],
-        "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
-      },
-      "figures": {
-        "left": null,
-        "right": null
-      },
-      "tripwire": {
-        "condition": "Public disclosure of practical attack code against P-256 or Curve25519 before OpenAI and Anthropic's first-half-2027 migration target",
-        "watching": "CVE database, IACR ePrint, vendor advisories",
-        "status": "HOLDING"
-      },
-      "what_changes_the_story": "Public disclosure of practical attack code against P-256 or Curve25519 before OpenAI and Anthropic's first-half-2027 migration target",
-      "beat": "indo-pacific",
-      "india_linked": false,
-      "receipts": [
-        {
-          "idx": 1,
-          "quote": "frontier AI companies have privately reported 'recent discoveries that impact the security of some cryptographic systems currently in use'",
-          "source_name": "ASPI The Strategist",
-          "pedigree": "THINK_TANK",
-          "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        },
-        {
-          "idx": 2,
-          "quote": "leading artificial intelligence companies had privately alerted the government to discoveries affecting some cryptographic systems in use today",
-          "source_name": "Defense One",
-          "pedigree": "NEWS_WIRE",
-          "url": "https://www.defenseone.com/threats/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption/417520/",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        },
-        {
-          "idx": 3,
-          "quote": "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought",
-          "source_name": "Filippo Valsorda (Cryptography)",
-          "pedigree": "INDIE_BLOG",
-          "url": "https://words.filippo.io/nsa-advisory/",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        },
-        {
-          "idx": 4,
-          "quote": "researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed.",
-          "source_name": "OpenAI News",
-          "pedigree": "ANALYST_DESK",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        }
-      ],
-      "origin_context": [
-        {
-          "title": "Post-quantum cryptography",
-          "extract": "Post-quantum cryptography (PQC), sometimes referred to as post-quantum encryption, quantum-proof, quantum-safe, or quantum-resistant, is the development of cryptographic algorithms that are currently thought, but not proven, to be secure against a cryptanalytic attack by a quantum computer.",
-          "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
-          "primary_doc_url": "",
-          "primary_doc_title": ""
-        }
-      ],
-      "literature_trail": [],
-      "sources": [
-        {
-          "idx": 1,
-          "item_id": "3bf18f731e1e3fdf",
-          "source_id": "aspi-strategist",
-          "source_name": "ASPI The Strategist",
-          "tier": 2,
-          "pedigree": "THINK_TANK",
-          "region": "china-asia",
-          "beat": "indo-pacific",
-          "title": "What the NSA\u2019s advisory means for encryption",
-          "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
-          "doi": "",
-          "published_at": "2026-12-14T00:00:26Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 6124,
-          "full_char_len": 6124,
-          "word_count": 921,
-          "format_kind": "think_tank_brief",
-          "primary_speed": "slow_research",
-          "eligible_speeds": [
-            "fast",
-            "slow_research",
-            "deep"
-          ],
-          "catalogue_class": "AI",
-          "domain_confidence": 0.9,
-          "region_lens": "china-asia",
-          "clean_text": "SHARE \n\n Share to Facebook \n\n Share to Twitter \n\n Share to LinkedIn \n\n Share to Email \n\n Print This Post \n With Images Without Images \n\n On 2 December 2026, the US National Security Agency (NSA) released an advisory urging owners, operators and vendors of national security systems to \u2018immediately accelerate the transition to post-quantum cryptography\u2019. The advisory said that frontier AI companies have privately reported \u2018recent discoveries that impact the security of some cryptographic systems currently in use\u2019.\n\n This underlines that the threat to current encryption methods, the bedrock of critical infrastructure security, now comes from two separate directions. First is the eventual arrival of quantum computers capable of cracking current encryption. But second is a new threat \u00a0from frontier AI models that are already finding ways to weaken existing encryption and could one day do the same to even post-quantum encryption. For example, separately from the NSA\u2019s advisory, US AI company Anthropic last week announced that it had found a theoretical way for a future quantum computer to \u00a0attack the mathematics behind the lattice-based post-quantum encryption standards.\n\n In a joint statement, the NSA, the US Cybersecurity and Infrastructure Security Agency and the Office of the National Cyber Director (the White House\u2019s cyber policy adviser) stressed that the findings \u2018do not present an immediate and widespread threat\u2019. Even so, nine US tech giants \u2013 Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle \u2013 have urged organisations to shift to post-quantum cryptography \u2018as soon as possible\u2019. On 3 December, Google announced that from 15 March 2027, its Chrome browser will stop trusting websites whose security certificates rely on P-256, a widely used elliptic-curve secret key, and will warn users instead\n\n The digital locks that keep the internet secure \n\n From a payment on India\u2019s UPI system in Mumbai, a card purchase in Sydney, a bank transfer in Tokyo, or a trading platform in New York, to intelligence-sharing mechanisms between partner countries, daily digital life as well as diplomatic cables are protected by encryption. This encryption rests on mathematical riddles that are easy to set but have long been believed to be practically impossible to break by present-day systems. Two families of locks have been responsible for securing most of today\u2019s internet: RSA and elliptic-curve cryptography. RSA encryption rests on the difficulty of finding the prime factors of very large numbers, while elliptic-curve cryptography offers comparable protection with smaller secret keys that need less computing power, making it suitable for mobile phones, bank cards and messaging apps.\n\n The first threat: quantum computing \n\n Advances in quantum computing could eventually break both RSA and elliptic-curve cryptography . The quantum computers that exist today are not yet powerful enough to threaten this encryption. If such a machine is developed, it would be able to break it in hours or days, rather than the countless millennia it would take today\u2019s computers. Intelligence agencies are collecting encrypted data, a strategy known as \u2018harvest now, decrypt later\u2019, in the hope of decrypting it once powerful quantum computers become available.\n\n With these threats in mind, the US National Institute of Standards and Technology finalised its first post-quantum cryptography standards in 2024, and many countries are now making this shift. The Australian Signals Directorate recommends completing the switch to post-quantum cryptography by 2030. India\u2019s Department of Science and Technology, meanwhile, currently targets 2029 for critical infrastructure and 2033 for \u2018other enterprises\u2019. In 2022 the US set a target of 2035 , but in June 2026 President Trump, through an executive order , set deadlines for federal agencies to switch \u2018high-value assets\u2019 and \u2018high-impact systems\u2019 to post-quantum cryptography by 2030. Japan has set a target of 2035 for its government agencies.\n\n The second threat: frontier AI \n\n Two recent developments in frontier AI research show why government agencies are worried. In the first, AI tools helped researchers break a public code-breaking record that had stood since 2020. In this instance no new mathematical technique was involved; instead, AI made existing software work much faster. This made record-scale code-breaking far cheaper and quicker, although the researcher behind the latest record said that it poses no new threat to the stronger keys that protect most systems today. However, some older systems that use weaker keys are now in reach of organisations that have large computing resources. In the second, Anthropic reported that its AI model had found a way, theoretically, for a powerful future quantum computer to attack lattice mathematics, the basis of the main post-quantum cryptography standards.\n\n Experts in the field have found the attack infeasible in practice, since it needs a powerful quantum computer that does not yet exist. But it points to the possibility that advances in AI could weaken post-quantum cryptography. AI is now challenging both present and future encryption standards and, unlike the quantum threat, which depends on hardware, it comes from advances in software. The pace of AI progress is remarkable and unpredictable: in 2026 alone it has dented trust in encryption standards, which is why governments want to move quickly.\n\n Author \n\n Gaurav Tyagi is an a",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        },
-        {
-          "idx": 2,
-          "item_id": "fca5aa08c858f6ad",
-          "source_id": "defenseone",
-          "source_name": "Defense One",
-          "tier": 2,
-          "pedigree": "NEWS_WIRE",
-          "region": "global",
-          "beat": "geopolitics-conflict",
-          "title": "NSA urges faster shift to quantum-resistant encryption",
-          "url": "https://www.defenseone.com/threats/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption/417520/",
-          "doi": "",
-          "published_at": "2026-12-02T20:00:00Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.05,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 2148,
-          "full_char_len": 2148,
-          "word_count": 314,
-          "format_kind": "beat_news",
-          "primary_speed": "fast",
-          "eligible_speeds": [
-            "fast"
-          ],
-          "catalogue_class": "AI",
-          "domain_confidence": 0.9,
-          "region_lens": "global",
-          "clean_text": "Federal agencies and the companies that supply national security systems should switch more quickly\u00a0to quantum-resistant cryptography, National Security Agency officials said on Wednesday, warning that adversaries are already collecting encrypted information in hopes of one day being able to read it.\n\n In a notice to system owners, operators and vendors\u2060, NSA said leading artificial intelligence companies had privately alerted the government to discoveries affecting some cryptographic systems in use today.\n\n The agency did not name the companies, but its warning comes two days after Anthropic\u00a0 disclosed \u00a0that an unreleased version of its AI model Claude\u2060 had found a theoretical weakness in the math behind standards designed to withstand a quantum attack.\u00a0\n\n NSA plays a major role in helping to secure the government\u2019s national security systems, including networks that carry classified information or support military and intelligence operations. The National Institute of Standards and Technology is also a key voice on setting standards for a variety of technology practices, such as federal cryptography.\u00a0\n\n The signals intelligence agency also urged federal buyers to check whether new equipment can support quantum-resistant security protections before they purchase it, encouraging them to write the agency\u2019s approved set of quantum-resistant algorithms\u00a0\u2014\u00a0known as CNSA 2.0\u00a0\u2014\u00a0into contracts and verify that vendors can meet those requirements.\n\n Under an earlier policy NSA outlined in October, new commercial systems for national security use must be capable of supporting quantum-resistant algorithms starting in 2027. Agencies are due to phase out older systems that can\u2019t support them by 2030.\u00a0\n\n \u201cThis is yet another wake-up call that organizations can no longer treat cryptography as something they deploy once and leave in place,\u201d said Chris Hickman, the chief security officer at Keyfactor, a cybersecurity firm specializing in digital certificate and identity management. \u201cThe technologies and assumptions we\u2019ve traditionally relied on will continue to be challenged, whether by AI, quantum or the next breakthrough.\u201d\n\n]]>",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        },
-        {
-          "idx": 3,
-          "item_id": "3b7ad3739aebf1b1",
-          "source_id": "filippovalsorda",
-          "source_name": "Filippo Valsorda (Cryptography)",
-          "tier": 3,
-          "pedigree": "INDIE_BLOG",
-          "region": "global",
-          "beat": "chokepoints-net",
-          "title": "What to Make of the NSA Advisory",
-          "url": "https://words.filippo.io/nsa-advisory/",
-          "doi": "",
-          "published_at": "2026-12-02T19:03:44Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 7507,
-          "full_char_len": 7507,
-          "word_count": 1189,
-          "format_kind": "long_essay",
-          "primary_speed": "slow_read",
-          "eligible_speeds": [
-            "fast",
-            "slow_read",
-            "deep"
-          ],
-          "catalogue_class": "AI",
-          "domain_confidence": 0.82,
-          "region_lens": "global",
-          "clean_text": "The NSA has just published an advisory recommending an \u201cimmediate transition to post-quantum cryptography.\u201d \n\n Frustratingly, the implications are somewhat hard to interpret, especially without background on what the NSA\u2019s standing recommendations are.\n\n In this (hastily drafted, sorry) post I will try to help decipher them, because the message is pretty clear reading between the lines, and it is important and urgent. The audience is mostly other cryptography engineers or security practitioners. For everyone else: as usual, make sure you can update things.\n\n The summary is:\n\n 256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought;\n\n RSA and P-384 might be fine as an interim solution, but attacks only get better and quantum computers are still coming, so they can only be a stopgap;\n\n ML-DSA and ML-KEM are doing fine and it\u2019s what we need to move to ASAP, much quicker than we had planned.\n\n Below, I will quote from the NSA press release , the ONCD, NSA, and CISA joint statement , and the NSA advisory .\n\n NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).\n\n Organizations must prioritize the transition to PQC before outdated systems can be exploited.\n\n This is the top-level bit: move to PQC, now, much faster than you planned.\n\n When the NSA says PQC, they mean ML-DSA and ML-KEM. Their CNSA 2.0 guidelines allow only ML-KEM and ML-DSA as general-purpose algorithms.\n\n CNSA 2.0 specifically requires the largest parameters, ML-DSA-87 and ML-KEM-1024, but that\u2019s because it uniformly targets the 256-bit security level. I notice that their top-level message is \u201cPQC,\u201d not \u201cCNSA 2.0.\u201d In fact, they relegate\n\n When noting PQC throughout, CNSA 2.0 is the guidance specific for NSS.\n\n to a footnote. I take this to suggest there is no new concern about either ML-DSA or ML-KEM.\n\n (It is unfortunate that just yesterday we got a result about lattices, but that result is completely theoretical and should not have gotten as much attention as it did. If anything, it should give us confidence that the labs are looking at ML-DSA and ML-KEM, and this is the best they found.)\n\n Adversaries are already collecting encrypted information to decrypt once the capabilities become available.\n\n This is a good warning about harvest-now-decrypt-later. Your priority should be getting to PQ confidentiality, but PQ auth also went from a later thing to a now thing.\n\n Again, you should already be on post-quantum key exchange (ML-KEM) everywhere, but if you aren\u2019t, start there. Non-PQ connections (by and large secured by P-256 and X25519) might be retroactively compromised much sooner than anticipated.\n\n Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.\n\n The news is specifically something disclosed by AI companies. This, to me, says this is a classical attack, because no quantum algorithm would \u201cpresent a significant threat to cryptographic systems\u201d without also a big progress in CRQC development, which is not mentioned anywhere.\n\n Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography).\n\n This is the most telling bit. It\u2019s a list of bad things you need to inventory across key exchange and authentication.\n\n They are explicitly calling out the P-256 elliptic curve (by exclusion), and Ed25519 (which is the only EdDSA in the NIST specifications). This implicates X25519/Curve25519/Ed25519 along with P-256.\n\n They are not calling out RSA. \n\n \u201cDSA\u201d and \u201cdeprecated Diffie-Hellman groups\u201d mean finite field DSA and DH, which you already should not be doing and that are essentially gone from the TLS, WebPKI, and SSH ecosystems.\n\n \u201cPairing-based cryptography\u201d is preponderantly done over curves with ~256-bit prime subgroup order, so it\u2019s another hint we lost 256-bit ECC specifically. (Don\u2019t be confused by BLS12-381\u2019s name, its group order is 255 bits.)\n\n If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications.\n\n The NSA wants you to move to PQC in such a rush that it\u2019s saying explicitly, against all its previous recommendations, that you can use the X25519MLKEM768 hybrid key exchange since it\u2019s the most widely available solution.\n\n (I think this is commendable policy, it lends credence to their previous anti-hybrid position being a simplicity expedient, and should probably lead to some retrospective about a lot of FUD from certain parties, but we don\u2019t have time for that today.)\n\n Verify the use of RSA 3K\u00b3 or P-384 as the base size for roots when updating\ninfrastructure. \n\n \u00b3 2K may be required for legacy support in certain instances.\n\n The NSA knows updating PKIs to ML-DSA will not always be possible in a couple of weeks. (We\u2019re working on it, but it\u2019s nowhere near as available as X25519MLKEM768.) So it\u2019s telling us what the stopgaps are: P-384 and RSA.\n\n You should not delay the rollout of PQC, and if you can go to ML-DSA you sho",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        },
-        {
-          "idx": 4,
-          "item_id": "eb8bf79a4516a380",
-          "source_id": "openai-news",
-          "source_name": "OpenAI News",
-          "tier": 2,
-          "pedigree": "ANALYST_DESK",
-          "region": "global",
-          "beat": "ai-research",
-          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-          "doi": "",
-          "published_at": "2026-12-05T09:00:00Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 4109,
-          "full_char_len": 4109,
-          "word_count": 430,
-          "format_kind": "analyst_dispatch",
-          "primary_speed": "fast",
-          "eligible_speeds": [
-            "fast",
-            "deep"
-          ],
-          "catalogue_class": "AI",
-          "domain_confidence": 0.95,
-          "region_lens": "global",
-          "clean_text": "OpenAI December 5, 2026\n Security \n Joint statement from OpenAI and Anthropic on recent advances in cryptography\n\n Share \n\n In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public. \n\n We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in its December 2 announcement \u2060 (opens in a new window) . \n\n We strongly support the government\u2019s call \u2060 (opens in a new window) to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic\u2019s recent papers on lattice cryptography \u2060 (opens in a new window) . \n\n AI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier. \n\n We test our models\u2019 cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week \u2060 (opens in a new window) , slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography. \n\n Cybersecurity \n 2026 \n Author\n OpenAI\n\n Keep reading\n\n View all \n\n cover\" data-nosnippet=\"true\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover object-center\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent\" sizes=\"(min-width: 1728px) 1728px, 100vw\" srcSet=\"https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=640&q=90&fm=webp 640w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=750&q=90&fm=webp 750w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=828&q=90&fm=webp 828w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=1080&q=90&fm=webp 1080w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=1200&q=90&fm=webp 1200w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=1920&q=90&fm=webp 1920w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=2048&q=90&fm=webp 2048w, https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=3840&q=90&fm=webp 3840w\" src=\"https://images.ctfassets.net/kftzwdyauwt9/5wDtbOaMHJ2NEE0g0RzKDz/e84ec68c58680cf5003d755ba417a421/cover.png?w=3840&q=90&fm=webp\"/>\n\n Joint statement on transition to post-quantum cryptography\n Security Dec 2, 2026 \n\n Democratic governance of frontier AI, part II: Empowering cyber defenders\n Global Affairs Oct 21, 2026 \n\n Strengthening NATO and allied cyber defenses with AI\n Global Affairs Nov 17, 2026",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        }
-      ],
-      "audit": {
-        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "critic_model": "minimaxai/minimax-m3.1-flash",
-        "critic_verdict": "REVISE",
-        "critic_note": "The contrast_pair is forced: 'Promise' vs 'Practice' does not contrast two sides of the same issue, since the left points describe AI-disclosed classical weaknesses and the right points describe the separate quantum-computing threat and harvest-now-decrypt-later. Relabel the pair to the two distinct threat vectors (e.g., 'AI-disclosed classical weaknesses' vs 'Quantum-computing threat') or remove the contrast_pair. Also qualify the mechanism's attribution of the 256-bit elliptic-curve assessment: Valsorda's statement is his own analysis, not an NSA or official finding, and the source says 'likely broken or significantly weaker than we thought,' not 'likely broken or significantly weaker than previously thought' (minor wording). The tripwire's 'first-half-2027 migration target' refers to OpenAI and Anthropic's own internal systems migration, not a general public deadline; state this explicitly.",
-        "pair_forced_downgraded": true,
-        "revised": true,
-        "coherence_kept_count": 4,
-        "coherence_dropped_count": 1,
-        "epistemic_violations": []
-      },
-      "running_thread": null,
-      "accession_id": "AI\u00b7013\u00b7X1",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "region_lens": "global",
-      "catalogue_class": "AI",
-      "secondary_classes": []
-    },
-    {
-      "packet_id": "pkt-ef049c6035",
-      "editorial_status": "NEEDS_EYE",
-      "headline": "Trump-Linked Startups Get Waivers and Giant Loans",
-      "claim": "The Commerce Department waived the requirement to spend $50 million on specified equipment to pay Vulcan Elements its full $35 million CHIPS tranche after the firm spent only about $42 million, while the Pentagon weighs a $15 billion loan to Hadrian Automation \u2014 almost twice the company's value based on estimates from a financing round this summer.",
-      "mechanism": "Vulcan missed its equipment-spending target but received a waiver from the Commerce Department; an official involved in many CHIPS grants said they had never seen a company paid in full after missing a spending requirement [1]. Simultaneously, the Pentagon is considering a loan to Hadrian that would be 10 times the size of the largest deal in a recent lending spree and almost twice the company's value based on estimates from a financing round this summer; former Defense Department officials said the structure would form an interdependence where the government funds a contractor it then presumably awards contracts to [2].",
-      "body_markdown": "The Commerce Department waived the requirement to spend $50 million on specified equipment to pay Vulcan Elements its full $35 million CHIPS tranche after the firm spent only about $42 million, while the Pentagon weighs a $15 billion loan to Hadrian Automation \u2014 almost twice the company's value based on estimates from a financing round this summer.\n\nVulcan missed its equipment-spending target but received a waiver from the Commerce Department; an official involved in many CHIPS grants said they had never seen a company paid in full after missing a spending requirement [1]. Simultaneously, the Pentagon is considering a loan to Hadrian that would be 10 times the size of the largest deal in a recent lending spree and almost twice the company's value based on estimates from a financing round this summer; former Defense Department officials said the structure would form an interdependence where the government funds a contractor it then presumably awards contracts to [2].",
-      "contrast_pair": {
-        "labels": [
-          "Promise",
-          null
-        ],
-        "left_points": [
-          "CHIPS grants pay in tranches only after milestones are met; Pentagon loans are sized to project risk and company valuation [1][2]"
+          "National MMR coverage held at 95.2% in 2019\u20132020, meeting the 95% benchmark used in the study [1].",
+          "Only 28 of 48 jurisdictions (58%) fell below 95% that year [1]."
         ],
         "right_points": [],
         "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
@@ -276,75 +24,218 @@
         "left": {
           "side": "left",
           "kind": "bar_compare",
-          "title": "Vulcan CHIPS milestone vs. actual spend",
-          "unit": "$M",
+          "title": "National kindergarten MMR coverage vs. 95% benchmark",
+          "unit": "%",
           "points": [
             {
-              "label": "Required spend",
-              "value": 50.0,
+              "label": "2019\u20132020",
+              "value": 95.2,
               "high": null
             },
             {
-              "label": "Actual spend (approx.)",
-              "value": 42.0,
+              "label": "2025\u20132026",
+              "value": 92.4,
               "high": null
             }
           ],
-          "unknown_note": "Actual spend described as 'about $42 million' in source; shortfa",
-          "svg": "<svg viewBox=\"0 0 290 92\" role=\"img\" aria-label=\"Vulcan CHIPS milestone vs. actual spend: Required spend $50M; Actual spend (approx.) $42M\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Required spend</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">$50M</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">Actual spend (approx.)</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"165.2\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"171.2\" y=\"24.5\">$42M</text></g></svg>",
-          "caption": "Vulcan CHIPS milestone vs. actual spend \u00b7 ProPublica [1]",
+          "unknown_note": "",
+          "svg": "<svg viewBox=\"0 0 290 92\" role=\"img\" aria-label=\"National kindergarten MMR coverage vs. 95% benchmark: 2019\u20132020 95.2%; 2025\u20132026 92.4%\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">2019\u20132020</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">95.2%</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">2025\u20132026</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"190.8\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"196.8\" y=\"24.5\">92.4%</text></g></svg>",
+          "caption": "National kindergarten MMR coverage vs. 95% benchmark \u00b7 medRxiv Epidemiology & Public Health [1]",
           "source_idx": 1
         },
         "right": null
       },
       "tripwire": {
-        "condition": "Commerce Department records show the waiver was authorized under CHIPS requirements, or the Pentagon declines/announces a Hadrian loan materially below the reported $15 billion proposal.",
-        "watching": "Commerce OIG report; Pentagon loan announcements",
+        "condition": "Kindergarten MMR coverage rebounds to \u226595% nationally for two consecutive school years while measles incidence drops below 1 case per million population",
+        "watching": "CDC SchoolVaxView annual release",
         "status": "HOLDING"
       },
-      "what_changes_the_story": "Commerce Department records show the waiver was authorized under CHIPS requirements, or the Pentagon declines/announces a Hadrian loan materially below the reported $15 billion proposal.",
-      "beat": "governance",
+      "what_changes_the_story": "Kindergarten MMR coverage rebounds to \u226595% nationally for two consecutive school years while measles incidence drops below 1 case per million population",
+      "beat": "science-bio",
       "india_linked": false,
       "receipts": [
         {
           "idx": 1,
-          "quote": "To unlock the first tranche of $35 million, Vulcan needed to spend $50 million to buy specific equipment.",
-          "source_name": "ProPublica",
-          "pedigree": "ANALYST_DESK",
-          "url": "https://www.propublica.org/article/vulcan-elements-donald-trump-jr-government-payment",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
+          "quote": "In 2025-2026, 39 of 49 jurisdictions (79.6%) were below the benchmark, corresponding to approximately 111,512 additional documented vaccinations required to reach the benchmark.",
+          "source_name": "medRxiv Epidemiology & Public Health",
+          "pedigree": "WORKING_PAPER",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369526v1?rss=1",
+          "access_state": "OPEN_FULL_PDF",
+          "ui_icon": "pdf-verified",
           "has_paywall": false,
           "verified": true
         },
         {
           "idx": 2,
-          "quote": "If approved, the loan would be almost twice the value of the entire company, based on estimates from a round of financing this summer.",
-          "source_name": "Defense One",
+          "quote": "This week, the Council of State and Territorial Epidemiologists (CSTE) adopted a formal definition of a measles-associated death.",
+          "source_name": "Wired",
           "pedigree": "NEWS_WIRE",
-          "url": "https://www.defenseone.com/business/2026/11/startup-trump-loan-pentagon/417466/",
+          "url": "https://www.wired.com/story/what-counts-as-a-measles-death/",
           "access_state": "OPEN_FULL_TEXT",
           "ui_icon": "open-article",
           "has_paywall": false,
           "verified": true
         }
       ],
-      "origin_context": [],
+      "origin_context": [
+        {
+          "title": "Measles resurgence in the United States",
+          "extract": "Measles was declared eliminated from the United States in 2000 by the World Health Organization (WHO) due to the success of vaccination efforts.. The elimination status was formally withdrawn in 2026, when the Pan American Health Organization announced that endemic measles transmission had restarted.",
+          "url": "https://en.wikipedia.org/wiki/Measles_resurgence_in_the_United_States",
+          "primary_doc_url": "",
+          "primary_doc_title": ""
+        }
+      ],
       "literature_trail": [],
       "sources": [
         {
           "idx": 1,
-          "item_id": "c64a96b5e3a418b9",
-          "source_id": "propublica",
-          "source_name": "ProPublica",
+          "item_id": "df591f5d8487d073",
+          "source_id": "medrxiv-epi",
+          "source_name": "medRxiv Epidemiology & Public Health",
+          "tier": 1,
+          "pedigree": "WORKING_PAPER",
+          "region": "global",
+          "beat": "science-bio",
+          "title": "The Illusion of Protection: Accumulating Kindergarten MMR Vaccination Deficits Across U.S. States and the Loss of Measles Elimination, 2019-2026",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369526v1?rss=1",
+          "doi": "10.64898/2026.12.03.26369526v1",
+          "published_at": "2026-12-05T00:00:00Z",
+          "access_state": "OPEN_FULL_PDF",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "pdf-verified",
+          "pdf_url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369526v1.full.pdf",
+          "pdf_page_count": 16,
+          "char_len": 24000,
+          "full_char_len": 0,
+          "word_count": 0,
+          "format_kind": "preprint",
+          "primary_speed": "slow_research",
+          "eligible_speeds": [
+            "slow_research",
+            "deep"
+          ],
+          "catalogue_class": "SC",
+          "domain_confidence": 0.9,
+          "region_lens": "global",
+          "clean_text": "Background: The loss of U.S. measles elimination status in November 2026 underscores the limitations of national vaccination averages for identifying geographic prevention gaps. We quantified kindergarten measles, mumps, and rubella (MMR) coverage shortfalls relative to a 95% benchmark, their accumulation across successive school-entry cohorts, and their ecological association with reported measles burden. Methods: We linked publicly available Centers for Disease Control and Prevention kindergarten vaccination data and jurisdiction-level measles surveillance with U.S. Census population estimates. The primary descriptive period was 2019-2020 through 2025-2026. Estimated vaccination deficits were calculated as kindergarten enrollment multiplied by the positive difference between the 95% benchmark and documented MMR coverage, expressed as proportions. A balanced panel included 44 jurisdictions with seven complete school-year records. Potentially achievable coverage (PAC) was used to estimate gaps beyond reported exemptions. Exploratory year-specific negative binomial regression models related prior school-year coverage to reported measles counts during 2024-2026, using population offsets. Results: National MMR coverage declined from 95.2% to 92.4%. In 2025-2026, 39 of 49 jurisdictions (79.6%) were below the benchmark, corresponding to approximately 111,512 additional documented vaccinations required to reach the benchmark. In the balanced panel, annual shortfalls increased from 32,193 to 108,054 (235.6%), yielding an estimated seven-cohort deficit of 570,849. The deficit per 100 kindergartners rose from 0.85 to 3.07. PAC-based gaps accounted for an estimated 47.3% of incomplete documented coverage in 2025-2026. Through November 24, 2026, each additional percentage-point shortfall in prior kindergarten MMR coverage was associated with higher reported measles incidence (incidence rate ratio [IRR], 1.16; 95% confidence interval [CI], 1.04-1.30). Conclusions: National coverage averages conceal substantial and increasingly widespread historical immunization shortfalls. Monitoring enrollment-weighted vaccination deficits alongside coverage and exemption indicators may support more targeted school-entry immunization and catch-up efforts. Historical shortfalls do not measure current biological susceptibility, and ecological associations cannot establish causation.\n\nmedRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                      It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   The Illusion of Protection: Accumulating Kindergarten MMR Vaccination Deficits Across U.S. States and the\n                                    Loss of Measles Elimination, 2019-2026\n                                  Caroline Andrew\u00b9*, Tahidu Alhassana\u00b2, Oluwaseyi Owaseye\u00b3\n         \u00b9 Jiann-Ping Hsu College of Public Health, Georgia Southern University, Statesboro, Georgia, USA.\n    \u00b2 Department of Mathematical Sciences, College of Science and Mathematics, Georgia Southern University,\n                                           Statesboro, Georgia, USA.\n     \u00b3 Division of Public Health, Sport and Wellbeing, School of Health, Nutrition and Sport, Faculty of Health,\n                      Medicine and Society, University of Chester, Chester, United Kingdom.\n                         *Corresponding author: Caroline Andrew, carolineandrew447@gmail.com.\n\n\n   Abstract\n   Background: The loss of U.S. measles elimination status in November 2026 underscores the limitations of\n   national vaccination averages for identifying geographic prevention gaps. We quantified kindergarten measles,\n   mumps, and rubella (MMR) coverage shortfalls relative to a 95% benchmark, their accumulation across\n   successive school-entry cohorts, and their ecological association with reported measles burden.\n   Methods: We linked publicly available Centers for Disease Control and Prevention kindergarten vaccination\n   data and jurisdiction-level measles surveillance with U.S. Census population estimates. The primary\n   descriptive period was 2019-2020 through 2025-2026. Estimated vaccination deficits were calculated as\n   kindergarten enrollment multiplied by the positive difference between the 95% benchmark and documented\n   MMR coverage, expressed as proportions. A balanced panel included 44 jurisdictions with seven complete\n   school-year records. Potentially achievable coverage (PAC) was used to estimate gaps beyond reported\n   exemptions. Exploratory year-specific negative binomial regression models related prior school-year coverage\n   to reported measles counts during 2024-2026, using population offsets. Profile-likelihood confidence intervals\n   and likelihood-ratio tests were used; missing exemption values were examined in sensitivity analyses.\n   Results: National MMR coverage declined from 95.2% to 92.4%. In 2025-2026, 39 of 49 jurisdictions\n   (79.6%) were below the benchmark, corresponding to approximately 111,512 additional documented\n   vaccinations required to reach the benchmark. In the balanced panel, annual shortfalls increased from 32,193\n   to 108,054 (235.6%), yielding an estimated seven-cohort deficit of 570,849. The deficit per 100 kindergartners\n   rose from 0.85 to 3.07. P",
+          "chunks": [
+            {
+              "chunk_index": 0,
+              "section_kind": "abstract",
+              "page_start": 1,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                      It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   The Illusion of Protection: Accumulating Kindergarten MMR Vaccination Deficits Across U.S. States and the\n                                    Loss of Measles Elimination, 2019-2026\n                                  Caroline Andrew\u00b9*, Tahidu Alhassana\u00b2, Oluwaseyi Owaseye\u00b3\n         \u00b9 Jiann-Ping Hsu College of Public Health, Georgia Southern University, Statesboro, Georgia, USA.\n    \u00b2 Department of Mathematical Sciences, College of Science and Mathematics, Georgia Southern University,\n                                           Statesboro, Georgia, USA.\n     \u00b3 Division of Public Health, Sport and Wellbeing, School of Health, Nutrition and Sport, Faculty of Health,\n                      Medicine and Society, University of Chester, Chester, United Kingdom.\n                         *Corresponding author: Caroline Andrew, carolineandrew447@gmail.com.\n\n\n   Abstract\n   Background: The loss of U.S. measles elimination status in November 2026 underscores the limitations of\n   national vaccination averages for identifying geographic prevention gaps. We quantified kindergarten measles,\n   mumps, and rubella (MMR) coverage shortfalls relative to a 95% benchmark, their accumulation across\n   successive school-entry cohorts, and their ecological association with reported measles burden.\n   Methods: We linked publicly available Centers for Disease Control and Prevention kindergarten vaccination\n   data and jurisdiction-level measles surveillance with U.S. Census population estimates. The primary\n   descriptive period was 2019-2020 through 2025-2026. Estimated vaccination deficits were calculated as\n   kindergarten enrollment multiplied by the positive difference between the 95% benchmark and documented\n   MMR coverage, expressed as proportions. A balanced panel included 44 jurisdictions with seven complete\n   school-year records. Potentially achievable coverage (PAC) was used to estimate gaps beyond reported\n   exemptions. Exploratory year-specific negative binomial regression models related prior school-year coverage\n   to reported measles counts during 2024-2026, using population offsets. Profile-likelihood confidence intervals\n   and likelihood-ratio tests were used; missing exemption values were examined in sensitivity analyses.\n   Results: National MMR coverage declined from 95.2% to 92.4%. In 2025-2026, 39 of 49 jurisdictions\n   (79.6%) were below the benchmark, corresponding to approximately 111,512 additional documented\n   vaccinations required to reach the benchmark. In the balanced panel, annual shortfalls increased from 32,193\n   to 108,054 (235.6%), yielding an estimated seven-cohort deficit of 570,849. The deficit per 100 kindergartners\n   rose from 0.85 to 3.07. PAC-based gaps accounted for an estimated 47.3% of incomplete documented\n   coverage in 2025-2026. Through November 24, 2026, each percentage-point reduction in prior kindergarten\n   MMR coverage was associated with higher reported measles incidence (incidence rate ratio [IRR], 1.16; 95%\n   confidence interval [CI], 1.01-1.34). In the exploratory mutually adjusted complete-case model (46\n   jurisdictions), nonmedical exemptions were positively associated with reported incidence (IRR, 1.27; 95% CI,\n   1.03-1.61), whereas the PAC-based gap was not clearly associated (IRR, 1.08; 95% CI, 0.91-1.30).\n   Conclusions: National coverage averages conceal substantial and increasingly widespread historical\n   immunization shortfalls. Monitoring enrollment-weighted vaccination deficits alongside coverage and\n   exemption indicators may support more targeted school-entry immunization and catch-up efforts. Historical\n   shortfalls do not measure current biological susceptibility, and ecological associations cannot establish\n   causation.\n   Keywords: measles; MMR vaccination; immunization gaps; vaccine exemptions; ecological epidemiology;\n   surveillance; health disparities; United States\n\n\n                                                                                                                                             Page 1\n         NOTE: This preprint reports new research that has not been certified by peer review and should not be used to guide clinical practice."
+            },
+            {
+              "chunk_index": 1,
+              "section_kind": "intro",
+              "page_start": 2,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   Introduction\n   National immunization coverage is indispensable for evaluating vaccination programs, but it does not describe\n   the spatial distribution of protection. Measles illustrates this distinction particularly clearly: localized clusters\n   of undervaccinated children can sustain transmission despite high coverage elsewhere [1]. The U.S. outbreaks\n   of 2019 and early 2025 demonstrated the consequences of underimmunization in close-knit communities [2,\n   3]. On 17 November 2026, the Pan American Health Organization (PAHO) announced the loss of U.S.\n   measles elimination status following evidence of continuous transmission for at least 12 months [4]. By 24\n   November 2026, the Centers for Disease Control and Prevention (CDC) had reported 6,039 confirmed cases,\n   including 18 among international visitors, compared with 2,289 in 2025 [5]. The resurgence underscores the\n   need to assess not only average coverage but also the magnitude and distribution of prevention gaps.\n   The World Health Organization recommends two doses of measles-containing vaccine [6]. U.S. kindergarten\n   vaccination surveillance provides an established measure of documented school-entry immunization. National\n   MMR coverage declined from 95.2% in 2019\u20132020 to 92.4% in 2025\u20132026 [7]. The prepandemic assessment\n   documented coverage near 95% [8], whereas the following two assessments showed further deterioration [9,\n   10]. Coverage remained near 93% in 2022\u20132023 and fell again in 2023\u20132024 [11, 12]. The 2023\u20132024 report\n   was subsequently corrected [13]. Independently, immunization information system data from 10 U.S.\n   jurisdictions documented disruption of routine vaccine delivery in 2020 and insufficient subsequent catch-up\n   [14]. The percentage of children vaccinated and the absolute number of additional vaccinations needed to\n   reach a benchmark answer different planning questions. A populous jurisdiction with a modest percentage-\n   point shortfall may require more vaccinations than a smaller jurisdiction with lower coverage. Coverage above\n   a benchmark in one jurisdiction cannot directly compensate for a shortfall in another.\n   Vaccine refusal and exemptions have long been associated with vaccine-preventable disease risk [15, 16].\n   However, exemptions do not explain all incomplete school-entry vaccination. CDC distinguishes documented\n   MMR coverage from potentially achievable coverage (PAC), which estimates coverage if nonexempt children\n   not up to date were vaccinated [11, 12]. This distinction permits an administrative assessment of opportunities\n   beyond reported exemptions. Neither measure identifies individual biological susceptibility or establishes the\n   reason vaccination is incomplete.\n   Recent research has quantified geographic variation in MMR coverage and nonmedical exemptions [17].\n   Simulation research has evaluated the potential reemergence of vaccine-eliminated diseases under declining\n   coverage [18]. A November 2026 preprint specifically examines state-level MMR coverage, exemptions and\n   measles incidence during 2024\u20132026, including models of contextual factors and outbreak concentration [19].\n   The present analysis addresses a complementary question by examining enrollment-weighted benchmark-\n   relative deficits across successive kindergarten cohorts and their distribution among a fixed panel of states.\n   PAC-based gaps and exploratory incidence models complement this assessment.\n   The objectives were to (1) quantify the magnitude and geographic distribution of state-level MMR shortfalls\n   relative to a 95% coverage benchmark; (2) estimate the accumulated shortfall across seven consecutive\n   kindergarten cohorts using a balanced jurisdiction panel; (3) characterize the portion of incomplete coverage\n   represented by PAC-based gaps; and (4) explore associations between preceding school-year coverage and\n   subsequent jurisdiction-reported measles incidence.\n\n\n\n\n                                                                                                                                    Page 2"
+            },
+            {
+              "chunk_index": 2,
+              "section_kind": "intro",
+              "page_start": 3,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   Materials and methods\n\n   Study design and data sources\n   We conducted a longitudinal ecological analysis of the 50 U.S. states and the District of Columbia using three\n   aggregate data sources: CDC SchoolVaxView vaccination coverage and exemption data, CDC measles cases\n   by reporting jurisdiction, and Vintage 2025 U.S. Census Bureau population estimates [5, 7, 20]. The\n   vaccination and measles CSV snapshots were obtained on December 2, 2026. The vaccination file contained\n   8,753 records and 11 fields; the measles file contained 52 reporting jurisdictions and three calendar-year case-\n   count columns. The historical vaccination series extended from 2009\u20132010 to 2025\u20132026, but the primary\n   longitudinal analysis was restricted to seven cohorts from 2019\u20132020 through 2025\u20132026. The 2026 case-\n   count observation ended November 24, 2026; totals were not annualized.\n\n   Data preparation and eligibility\n   We extracted records labeled MMR, representing 902 records before geographic restriction, and checked\n   uniqueness of geography\u2013school-year keys. We restricted analysis to the 50 states and District of Columbia,\n   excluding separate city vaccination records to avoid possible overlap with state records. Missing or\n   nonnumeric coverage values were retained as missing; valid estimates had to fall between 0% and 100%, and\n   enrollment denominators had to be positive. All observed jurisdiction\u2013year combinations were retained in an\n   explicit grid. Annual descriptive analyses included jurisdictions with available values for the relevant\n   measures. The balanced analysis included only jurisdictions with valid coverage and enrollment in all seven\n   school years. No missing vaccination estimates were imputed.\n   For case counts, New York City and the remainder of New York State were combined into a single state\n   record, consistent with the separate reporting jurisdictions described by CDC [5]. Cases among international\n   visitors reported separately in national totals were not included in the state-level dataset. The final case grid\n   contained 153 state\u2013calendar-year records. We linked the state-level outcomes to vaccination data from the\n   school year ending in the preceding calendar year (2022\u20132023 for 2024; 2023\u20132024 for 2025; 2024\u20132025 for\n   2026). This alignment provides temporal ordering of aggregate measures but does not establish individual\n   exposure history.\n\n   Vaccination coverage shortfalls and geographic inequality\n   Let p(s,t) be documented MMR coverage expressed as a proportion and N(s,t) be kindergarten enrollment in\n   jurisdiction s and school year t. The positive shortfall was G(s,t) = max[0, 0.95 \u2212 p(s,t)]. We estimated the\n   absolute deficit as D(s,t) = N(s,t) \u00d7 G(s,t). A jurisdiction at or above the benchmark contributed zero, not a\n   negative value. Deficits were summed across eligible jurisdictions; standardized deficits per 100\n   kindergartners were calculated as 100 \u00d7 \u03a3D(s,t)/\u03a3N(s,t). Estimates were derived from published rounded\n   percentages, with rounding applied only when presenting results. The 95% benchmark is a programmatic\n   coverage target, not a guarantee of measles elimination or an estimate of effective population immunity. The\n   95% school-entry target is consistent with the benchmark used in CDC reporting [11].\n   The seven-cohort historical deficit was the sum of annual deficits among the same 44 jurisdictions with\n   complete records. This quantity describes missed coverage relative to a benchmark at successive school-entry\n   assessments; it does not track individuals, account for later catch-up vaccination, or estimate the current\n   susceptible population. To characterize concentration, we calculated the Gini coefficient of absolute\n   jurisdiction deficits and the share contributed by the five largest deficits. The Gini coefficient ranges from zero\n   (equal absolute deficits) toward one (greater concentration), and reflects both population size and coverage\n\n\n\n                                                                                                                                    Page 3"
+            },
+            {
+              "chunk_index": 3,
+              "section_kind": "findings",
+              "page_start": 5,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   Results\n\n   Coverage trends and annual deficits\n   The official national MMR coverage estimate declined by 2.8 percentage points, from 95.2% in 2019\u20132020 to\n   92.4% in 2025\u20132026. In the latest school year, coverage and enrollment were available for 49 jurisdictions;\n   Kansas and Montana did not contribute valid coverage estimates. Of these 49 jurisdictions, 39 (79.6%) fell\n   below 95%, compared with 28 of 48 (58.3%) in 2019\u20132020. Latest coverage ranged from 75.2% in Idaho to\n   98.9% in West Virginia. Across 3,692,432 kindergartners in eligible jurisdictions, the estimated shortfall was\n   111,512 vaccinations, or 3.02 per 100 kindergartners. Figure 1 shows the longer national coverage series, and\n   Figure 2 displays the latest jurisdiction-level distribution.\n   Table 1. National coverage and jurisdiction-level shortfalls, 2019\u20132026\n\n    School year            National coverage      Below 95%, n/N         Enrollment             Deficit, n             Deficit /100\n                           (%)\n    2019-20                95.2                   28/48                  4,015,193              34,262                 0.85\n    2020-21                93.9                   32/48                  3,510,744              55,324                 1.58\n    2021-22                93.0                   36/50                  3,835,130              94,270                 2.46\n    2022-23                93.1                   37/50                  3,832,381              92,823                 2.42\n    2023-24                92.7                   39/50                  3,823,506              106,152                2.78\n    2024-25                92.5                   39/49                  3,785,644              114,396                3.02\n    2025-26                92.4                   39/49                  3,692,432              111,512                3.02\n   National coverage is the published CDC estimate. Deficit estimates use the available jurisdictions for each\n   year; counts are approximate because coverage is rounded.\n\n\n\n\n                                                                                                                                      Page 5"
+            },
+            {
+              "chunk_index": 4,
+              "section_kind": "findings",
+              "page_start": 7,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n\n   Figure 2. Documented kindergarten MMR coverage across 49 eligible U.S. jurisdictions, 2025\u20132026. Red bars\n   indicate coverage below 95%; blue bars indicate coverage at or above the benchmark. Kansas and Montana\n   lack valid estimates.\n\n   Accumulation and geographic concentration\n   In the balanced 44-jurisdiction panel, annual deficits increased from 32,193 in 2019\u20132020 to 108,054 in 2025\u2013\n   2026, a 235.6% increase. The standardized shortfall increased from 0.85 to 3.07 per 100 kindergartners,\n   indicating that changing enrollment alone did not account for the increase. Summing all seven cohort-specific\n   deficits yielded approximately 570,849 additional documented vaccinations that would have been needed at\n   the respective assessments. The Gini coefficient for absolute deficits declined from 0.717 to 0.575 in the\n   balanced panel, and the top-five jurisdiction share decreased from 53.4% to 38.2%. Thus, the increase in\n   historical shortfalls was accompanied by a less concentrated distribution across the same jurisdictions.\n\n\n\n\n                                                                                                                                    Page 7"
+            },
+            {
+              "chunk_index": 5,
+              "section_kind": "findings",
+              "page_start": 8,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   Table 2. Balanced-panel vaccination deficits and concentration across 44 jurisdictions\n    School year            Enrollment             Deficit, n             Deficit /100           Gini                     Top-five share\n                                                                                                                         (%)\n    2019-20                3,801,822              32,193                 0.85                   0.717                    53.4\n    2020-21                3,445,929              52,924                 1.54                   0.696                    48.7\n    2021-22                3,612,905              85,987                 2.38                   0.681                    51.1\n    2022-23                3,613,943              85,444                 2.36                   0.614                    43.3\n    2023-24                3,609,928              98,745                 2.74                   0.609                    44.7\n    2024-25                3,593,255              107,502                2.99                   0.603                    41.8\n    2025-26                3,521,536              108,054                3.07                   0.575                    38.2\n   The same 44 jurisdictions contribute to every row. Gini coefficients are from the revised R output; top-five\n   shares were calculated from the exported state-year data. Cumulative historical deficit: 570,849 (unrounded\n   values summed).\n\n   In 2025\u20132026, Florida had the largest estimated absolute deficit, followed by Ohio, Georgia, Texas and\n   Minnesota. These five jurisdictions accounted for 37.0% of the all-available-jurisdiction deficit. Idaho had the\n   lowest documented coverage but ranked ninth by absolute deficit, illustrating the difference between the\n   relative severity of a coverage gap and the number of vaccinations required to address it. Figure 3 illustrates\n   the concentration of absolute deficits across all 49 eligible jurisdictions in 2025\u20132026.\n   Table 3. Ten largest estimated state vaccination deficits, 2025\u20132026\n    State                              MMR (%)                           Enrollment                         Deficit, n\n    Florida                            88.9                              213,535                            13,026\n    Ohio                               88.1                              129,087                            8,907\n    Georgia                            89.1                              118,864                            7,013\n    Texas                              93.2                              358,586                            6,455\n    Minnesota                          85.7                              63,451                             5,901\n    Wisconsin                          85.1                              59,360                             5,877\n    Arizona                            87.4                              73,907                             5,617\n    Colorado                           87.7                              60,049                             4,384\n    Idaho                              75.2                              21,728                             4,302\n    Michigan                           90.9                              104,614                            4,289\n   Deficit is the estimated additional documented vaccinations needed for 95% coverage, not the number of\n   currently susceptible children.\n\n\n\n\n                                                                                                                                    Page 8"
+            },
+            {
+              "chunk_index": 6,
+              "section_kind": "findings",
+              "page_start": 9,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n\n   Figure 3. Lorenz curve of absolute jurisdiction-level MMR vaccination deficits, 2025\u20132026. The dashed\n   diagonal represents equal distribution across jurisdictions. Gini coefficient = 0.597 (49 eligible jurisdictions).\n   Absolute shortfalls reflect both enrollment and coverage.\n\n   Gaps beyond documented exemptions\n   Among 49 jurisdictions with matched PAC and MMR denominators in 2024\u20132025, an estimated 153,792 of\n   285,636 children without up-to-date documented MMR coverage were represented by the PAC-based gap\n   (53.8%). In 2025\u20132026, the corresponding estimates were 133,125 of 281,252 (47.3%). These findings\n   indicate a sizeable opportunity to improve coverage beyond addressing reported exemptions, while\n   acknowledging that exemption reporting definitions vary.\n   Table 4. PAC-based gaps and incomplete documented MMR coverage\n    School year            Jurisdictions          Enrollment             Not up to date, n      PAC gap, n             Share (%)\n    2024\u20132025              49                     3,785,644              285,636                153,792                53.8\n    2025\u20132026              49                     3,692,432              281,252                133,125                47.3\n   PAC, potentially achievable coverage. The share equals the PAC-based gap count divided by the estimated\n   number not up to date, using matched denominators.\n\n   Measles burden and exploratory ecological associations\n   The jurisdiction-level dataset contained 269 reported cases in 2024, 2,263 in 2025, and 6,021 through\n   November 24, 2026. Spearman correlations between preceding kindergarten coverage and reported case rates\n\n\n                                                                                                                                    Page 9"
+            },
+            {
+              "chunk_index": 7,
+              "section_kind": "findings",
+              "page_start": 10,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   were \u22120.061 (p=0.675), \u22120.454 (p<0.001), and \u22120.259 (p=0.072), respectively. Poisson dispersion statistics of\n   20.3, 168.1 and 415.7 indicated substantial overdispersion. The linked regression samples included 269, 2,227\n   and 6,011 cases in 2024, 2025 and 2026, respectively. In negative binomial models, each percentage-point\n   reduction in prior coverage was associated with an IRR of 1.18 (95% CI, 1.01\u20131.38) in 2024, 1.11 (0.94\u20131.33)\n   in 2025 and 1.16 (1.01\u20131.34) in 2026. The difference in significance across years is not evidence that the\n   association itself changed; no formal between-year interaction was tested. Figure 4 illustrates the unadjusted\n   relationship between preceding kindergarten coverage and 2026 reported case rates. Figure 5 presents the\n   likelihood-based estimates and intervals.\n   Table 5. Year-specific negative binomial models of reported measles cases\n\n    Case year              Prior school year      N                      Cases                  IRR (95% CI)           p\n    2024                   2022\u201323                50                     269                    1.179 (1.013\u2013          0.0339\n                                                                                                1.376)\n    2025                   2023\u201324                50                     2,227                  1.112 (0.943\u2013          0.2145\n                                                                                                1.333)\n    2026                   2024\u201325                49                     6,011                  1.162 (1.009\u2013          0.0376\n                                                                                                1.340)\n   Unadjusted ecological associations per percentage-point lower MMR coverage; population offset. Profile-\n   likelihood confidence intervals and likelihood-ratio p-values. 2026 is a partial year.\n\n\n\n\n   Figure 4. Preceding school-year kindergarten MMR coverage and reported measles cases per million residents,\n   2026 through November 24. Each point represents an eligible jurisdiction with linked data (n=49); the plot is\n   descriptive and does not establish a causal relationship.\n\n                                                                                                                                   Page 10"
+            },
+            {
+              "chunk_index": 8,
+              "section_kind": "findings",
+              "page_start": 11,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n\n   Figure 5. Year-specific negative binomial incidence rate ratios per percentage-point lower prior kindergarten\n   MMR coverage, with 95% profile-likelihood confidence intervals. Models are exploratory and unadjusted;\n   2026 is a partial surveillance year.\n   In secondary 2026 analyses of 46 jurisdictions (5,670 cases), the mutually adjusted IRR for nonmedical\n   exemptions was 1.272 (95% CI, 1.026\u20131.613; likelihood-ratio p=0.0283), whereas the PAC-based gap was not\n   clearly associated with reported case rates (IRR, 1.078; 95% CI, 0.915\u20131.296; p=0.3742). Neither predictor\n   was adjusted for other contextual confounders. The imprecise PAC estimate should not be interpreted as\n   evidence that nonexempt undervaccination is harmless. Table 6 presents the corresponding sensitivity\n   estimates.\n   Table 6. Mutually adjusted 2026 exemption and PAC-based gap models by missing-value assumption\n   Scenario               N                      Cases                  Predictor              IRR (95% CI)           LRT p\n   Reported values        46                     5,670                  Nonmedical             1.272 (1.026\u2013          0.0283\n                                                                        exemptions             1.613)\n   Reported values        46                     5,670                  PAC gap                1.078 (0.915\u2013          0.3742\n                                                                                               1.296)\n   CA, NY zero            48                     6,005                  Nonmedical             1.247 (1.032\u2013          0.0225\n   assumption                                                           exemptions             1.520)\n   CA, NY zero            48                     6,005                  PAC gap                1.065 (0.912\u2013          0.4325\n   assumption                                                                                  1.270)\n   CA, ME, NY zero        49                     6,011                  Nonmedical             1.251 (1.044\u2013          0.0160\n   assumption                                                           exemptions             1.513)\n   CA, ME, NY zero        49                     6,011                  PAC gap                1.066 (0.917\u2013          0.4098\n   assumption                                                                                  1.267)\n   Each IRR is per percentage-point increase, mutually adjusted for the other listed predictor; population offset.\n   Profile-likelihood CIs; likelihood-ratio tests. Zero assignments are sensitivity assumptions, not observed\n   values.\n\n   Sensitivity analyses and model diagnostics\n   Alternative benchmarks of 90% and 97% yielded 21,736 and 172,843 estimated vaccinations, respectively,\n   compared with 111,512 at 95%. Restricting the latest cohort to jurisdictions surveying at least 90% or 95% of\n\n                                                                                                                                   Page 11"
+            },
+            {
+              "chunk_index": 9,
+              "section_kind": "conclusion",
+              "page_start": 12,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   enrollment yielded standardized deficits of 2.99 and 2.92 per 100 kindergartners, respectively, versus 3.02 in\n   the unrestricted analysis. In 2026, excluding the largest case-contributing state yielded an IRR of 1.180 (95%\n   CI, 1.038\u20131.339), while excluding New York and Texas yielded 1.181 (1.009\u20131.389). Leave-one-jurisdiction-\n   out 2026 IRRs ranged from 1.126 to 1.193; all exceeded one, but nine of 49 exclusions yielded likelihood-ratio\n   p-values at or above 0.05. Nevertheless, the exported model residuals showed marked underprediction of cases\n   in Pennsylvania (1,656 observed versus 191 fitted; Pearson residual 4.85) and South Carolina (670 versus 97;\n   residual 3.71), indicating considerable unexplained heterogeneity. These results support cautious interpretation\n   rather than a claim of reliable outbreak prediction. Exploratory Moran\u2019s I was \u22120.112 (p=0.186), 0.187\n   (p=0.020), and \u22120.003 (p=0.819) in 2024, 2025 and 2026, respectively. The 2025 residual pattern suggests\n   potential spatial dependence; these diagnostics do not establish spatial independence in other years.\n\n\n   Discussion\n   Our analysis documents three related but distinct dimensions of U.S. measles prevention gaps during the\n   period surrounding the loss of elimination status. First, the magnitude of benchmark-relative vaccination\n   shortfalls increased substantially across successive kindergarten cohorts. Second, absolute deficits became less\n   geographically concentrated within a fixed panel of jurisdictions, indicating that the rising shortfall was not\n   restricted to a small group of states. Third, the PAC-based analysis identified a substantial component of\n   incomplete documented coverage beyond reported exemptions. Together, these findings highlight the need to\n   monitor the number and distribution of missing documented vaccinations, rather than relying exclusively on\n   national coverage percentages.\n   The estimated historical deficit of approximately 571,000 vaccinations is a cumulative program-planning\n   indicator, not the size of the susceptible population in 2026. Children may have received catch-up vaccination,\n   moved between states, or lacked documentation despite previous vaccination. The annual CDC reports\n   describe coverage changes [8, 10, 11]; our approach complements them by applying a consistent benchmark\n   and aggregating enrollment-weighted shortfalls across comparable school-entry cohorts. The increase in\n   standardized shortfalls indicates that changes in kindergarten enrollment alone do not explain the rising\n   absolute deficit. Evidence of pandemic-era disruption to routine vaccination delivery [14] provides a plausible\n   historical context, although this ecological analysis cannot identify the causes of the observed trend.\n   Geographic concentration adds a separate dimension to immunization planning. States with large kindergarten\n   populations can account for substantial absolute deficits even when their percentage coverage is closer to the\n   benchmark. Conversely, lower coverage in smaller states may indicate local vulnerability while requiring\n   fewer vaccinations in absolute terms. The decline in the Gini coefficient among the same 44 jurisdictions\n   denotes a less concentrated distribution of a growing deficit, not improved equity or lower outbreak risk.\n   Previous simulation work showed that clustering of exemptions within schools can produce larger outbreaks\n   than a geographically dispersed distribution [1]. In the initial West Texas outbreak response, county-level\n   MMR coverage varied substantially around the statewide estimate [21]. These findings reinforce the need to\n   distinguish state-level resource planning from the finer-scale identification of transmission-prone\n   communities. Our Gini analysis concerns the distribution of absolute shortfalls, not spatial autocorrelation or\n   individual-level inequity.\n   The PAC results support separating incomplete documented coverage from reported exemptions when\n   planning interventions. In the latest cohort, the PAC-based gap represented 47.3% of estimated incomplete\n   coverage. This indirect estimate does not identify why individual children were not up to date. Access barriers,\n   delayed doses, provisional enrollment and missing records may contribute [10, 11]. Evidence from policy\n   evaluation suggests that repeal of nonmedical exemptions is associated with improved kindergarten\n\n                                                                                                                                   Page 12"
+            },
+            {
+              "chunk_index": 10,
+              "section_kind": "conclusion",
+              "page_start": 13,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   vaccination coverage [22], and state-level research documents the association between exemptions and MMR\n   coverage [17]. Our results suggest that efforts focused solely on exemption policy may overlook other\n   opportunities for improvement. Record reconciliation, reminder systems and accessible catch-up services are\n   complementary strategies; PAC is not a forecast of actual uptake.\n   Lower prior kindergarten coverage was associated with higher reported measles incidence in the exploratory\n   2024 and 2026 models. These findings are directionally consistent with prior modeling research [18] and the\n   recent state-level preprint [19], although differences in exposure timing, analytic samples, observation\n   windows and covariate adjustment prevent direct comparisons of effect sizes. Our regression results are\n   unadjusted for contextual confounders. The considerable residual underprediction in Pennsylvania and South\n   Carolina illustrates the limitations of using one statewide coverage indicator to explain outbreak magnitude.\n   Travel-associated spread [23], geographically localized susceptibility [1] and heterogeneous outbreak response\n   [21] offer plausible explanations for residual variation. The imprecise PAC association in the mutually\n   adjusted model does not demonstrate that nonexempt undervaccination is epidemiologically unimportant. The\n   analyses support hypothesis generation, not causal inference or reliable prediction of outbreak size. The 2026\n   coverage association was sensitive to single-jurisdiction exclusions, and evidence for the nonmedical\n   exemption association persisted under both missing-value assumptions. Positive estimates should be\n   interpreted in light of the exploratory nature of the analyses, multiple comparisons and potential spatial\n   dependence.\n   The loss of U.S. elimination status provides the public health context for this analysis. It was determined by\n   evidence of continuous transmission, not by crossing a particular kindergarten coverage threshold [4]. Our data\n   cannot identify the transmission chains responsible for the loss of status or quantify the contribution of specific\n   jurisdictions to that decision. Rather, they document changes in prevention indicators during the years\n   preceding and accompanying the resurgence. Restoration of elimination requires interruption of transmission,\n   rapid case detection and outbreak response, and sustained high vaccination coverage; the deficit measures\n   proposed here can complement, but not substitute for, these activities. Earlier outbreaks had also threatened\n   U.S. elimination status [2].\n\n   Public health implications\n   Routine surveillance dashboards could report both percentage coverage and estimated absolute shortfalls,\n   alongside PAC and exemptions. Jurisdictions with large absolute shortfalls may require greater vaccination\n   delivery capacity, while jurisdictions with large relative gaps may benefit from targeted investigation and\n   outreach. School-level follow-up can help distinguish missing records from missed doses and identify\n   opportunities for catch-up vaccination. Future analyses should link repeated coverage assessments with\n   longitudinal vaccine registries, age-specific surveillance, and more granular geographic indicators to assess\n   how much of the historical shortfall persists and how it relates to subsequent transmission. The utility of such\n   targeted approaches is consistent with the community-engagement and vaccination recommendations\n   described in recent outbreak reports [3, 21].\n\n   Strengths and limitations\n   Strengths include the use of publicly accessible national surveillance sources, explicit enrollment\n   denominators, a fixed seven-cohort panel, transparent benchmark calculations and multiple sensitivity\n   analyses. The approach separates administrative coverage gaps from biological susceptibility and distinguishes\n   national visitor-inclusive totals from state-reported case counts. The reproducible R workflow retained missing\n   values and used consistent samples in all likelihood-ratio comparisons.\n\n\n\n                                                                                                                                   Page 13"
+            },
+            {
+              "chunk_index": 11,
+              "section_kind": "conclusion",
+              "page_start": 14,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   Several limitations are important. The ecological design prevents individual-level or causal inference.\n   Kindergarten coverage measures one age cohort, whereas measles counts include all ages. Published coverage\n   estimates are rounded and derived from heterogeneous assessment methods; extrapolation to enrollment totals\n   introduces uncertainty that is not represented by the descriptive point estimates. Seven-cohort sums cannot\n   account for later vaccination or migration. Missing jurisdictions can affect national reconstructions, and the\n   balanced panel may not represent excluded jurisdictions. State-level measures mask within-state variation, and\n   geographic comparisons of absolute deficits partly reflect population size. PAC and exemption measures may\n   be based on all-vaccine rather than MMR-specific reporting, and the PAC-based gap is an indirect estimate.\n   Surveillance counts may be revised and affected by case ascertainment. The partial 2026 period was not\n   annualized, and 2025 population was used as a proxy denominator. The primary regression models were\n   unadjusted, with substantial residual heterogeneity, evidence of residual spatial dependence in 2025 and\n   sensitivity of 2026 inference to individual jurisdictions and multiple exploratory comparisons. The study does\n   not measure transmission chains, vaccine effectiveness, or causal determinants of elimination loss. Because of\n   differences in reporting practices, these results should be interpreted in conjunction with the CDC school-\n   vaccination documentation and published corrections [11, 13].\n\n\n   Conclusions\n   The decline in national kindergarten MMR coverage during 2019\u20132026 was accompanied by a marked\n   increase in estimated benchmark-relative vaccination deficits across successive cohorts. The balanced-panel\n   analysis suggests that these gaps became more geographically widespread, while PAC-based estimates\n   indicate meaningful opportunities beyond reported exemptions. Monitoring absolute and relative shortfalls\n   together may strengthen immunization planning in the context of measles resurgence. Future work should\n   determine whether historical school-entry deficits persist after catch-up vaccination and evaluate their\n   relationship with localized transmission using finer-scale data.\n\n\n   Declarations\n   Ethics and consent: This study used only publicly available aggregate surveillance and population data that\n   were openly accessible before study initiation. No individual identifiers were accessed, no participants were\n   recruited or contacted, and no primary data were collected. No formal institutional ethics determination has\n   been documented; no IRB approval or exemption is claimed.\n   Data availability: All source data were publicly accessible before study initiation: CDC SchoolVaxView\n   (https://data.cdc.gov/d/ijqb-a7ye); CDC Measles Cases and Outbreaks (https://www.cdc.gov/measles/data-\n   research/); and U.S. Census Bureau population estimates (https://www.census.gov/programs-\n   surveys/popest.html). The CDC CSV snapshots were downloaded on 2 December 2026. The principal\n   analytical findings are presented in the manuscript, including its tables and figures.\n\n\n\n\n                                                                                                                                   Page 14"
+            },
+            {
+              "chunk_index": 12,
+              "section_kind": "conclusion",
+              "page_start": 15,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n\n   References\n   [1] Gromis A, Liu KY. Spatial clustering of vaccine exemptions on the risk of a measles outbreak. Pediatrics\n        2022;149(1):e2021050971. https://doi.org/10.1542/peds.2021-050971.\n   [2] Patel M, Lee AD, Clemmons NS, Redd SB, Poser S, Blog D, et al. National update on measles cases and outbreaks \u2014\n         United States, January 1\u2013October 1, 2019. MMWR Morb Mortal Wkly Rep 2019;68:893\u20136.\n         https://doi.org/10.15585/mmwr.mm6840e2.\n   [3] Mathis AD, Raines K, Filardo TD, Wiley N, Leung J, Rota PA, et al. Measles update \u2014 United States, January 1\u2013\n        April 17, 2025. MMWR Morb Mortal Wkly Rep 2025;74:232\u20138. https://doi.org/10.15585/mmwr.mm7414a1.\n   [4] Pan American Health Organization. Measles in the Americas: questions and answers \u2013 technical reference for\n         journalists and the public. 17 November 2026. https://www.paho.org/en/news/17-11-2026-measles-americas-\n         questions-and-answers-technical-reference-journalists-and-public (accessed 2 December 2026).\n   [5] Centers for Disease Control and Prevention. Measles cases and outbreaks. Surveillance data through 24 November\n        2026. https://www.cdc.gov/measles/data-research/ (accessed 2 December 2026).\n   [6] World Health Organization. Measles vaccines: WHO position paper \u2013 April 2017. Wkly Epidemiol Rec 2017;92:205\u2013\n        27. https://www.who.int/publications/i/item/who-wer9217-205-227.\n   [7] Centers for Disease Control and Prevention. Vaccination coverage and exemptions among kindergartners.\n        SchoolVaxView; 2026. https://www.cdc.gov/schoolvaxview/data/index.html (accessed 2 December 2026). Data:\n        https://data.cdc.gov/d/ijqb-a7ye.\n   [8] Seither R, McGill MT, Kriss JL, Mellerson JL, Loretan C, Driver K, et al. Vaccination coverage with selected\n         vaccines and exemption rates among children in kindergarten \u2014 United States, 2019\u201320 school year. MMWR Morb\n         Mortal Wkly Rep 2021;70:75\u201382. https://doi.org/10.15585/mmwr.mm7003a2.\n   [9] Seither R, Laury J, Mugerwa-Kasujja A, Knighton CL, Black CL. Vaccination coverage with selected vaccines and\n         exemption rates among children in kindergarten \u2014 United States, 2020\u201321 school year. MMWR Morb Mortal\n         Wkly Rep 2022;71:561\u20138. https://doi.org/10.15585/mmwr.mm7116a1.\n   [10] Seither R, Calhoun K, Yusuf OB, Dramann D, Mugerwa-Kasujja A, Knighton CL, et al. Vaccination coverage with\n         selected vaccines and exemption rates among children in kindergarten \u2014 United States, 2021\u201322 school year.\n         MMWR Morb Mortal Wkly Rep 2023;72:26\u201332. https://doi.org/10.15585/mmwr.mm7202a2.\n   [11] Seither R, Yusuf OB, Dramann D, Calhoun K, Mugerwa-Kasujja A, Knighton CL. Coverage with selected vaccines\n         and exemption from school vaccine requirements among children in kindergarten \u2014 United States, 2022\u201323 school\n         year. MMWR Morb Mortal Wkly Rep 2023;72:1217\u201324. https://doi.org/10.15585/mmwr.mm7245a2.\n   [12] Seither R, Yusuf OB, Dramann D, Calhoun K, Mugerwa-Kasujja A, Knighton CL, et al. Coverage with selected\n         vaccines and exemption rates among children in kindergarten \u2014 United States, 2023\u201324 school year. MMWR Morb\n         Mortal Wkly Rep 2024;73:925\u201332. https://doi.org/10.15585/mmwr.mm7341a3.\n   [13] Erratum: Vol. 73, No. 41. MMWR Morb Mortal Wkly Rep 2025;74:422.\n         https://www.cdc.gov/mmwr/volumes/74/wr/mm7425a3.htm.\n   [14] Patel Murthy B, Zell E, Kirtland K, Jones-Jack N, Harris L, Sprague C, et al. Impact of the COVID-19 pandemic on\n         administration of selected routine childhood and adolescent vaccinations \u2014 10 U.S. jurisdictions, March\u2013\n         September 2020. MMWR Morb Mortal Wkly Rep 2021;70:840\u20135. https://doi.org/10.15585/mmwr.mm7023a2.\n   [15] Phadke VK, Bednarczyk RA, Salmon DA, Omer SB. Association between vaccine refusal and vaccine-preventable\n         diseases in the United States: a review of measles and pertussis. JAMA 2016;315:1149\u201358.\n         https://doi.org/10.1001/jama.2016.1353.\n   [16] Omer SB, Salmon DA, Orenstein WA, deHart MP, Halsey N. Vaccine refusal, mandatory immunization, and the\n         risks of vaccine-preventable diseases. N Engl J Med 2009;360:1981\u20138. https://doi.org/10.1056/NEJMsa0806477.\n\n\n                                                                                                                                   Page 15"
+            },
+            {
+              "chunk_index": 13,
+              "section_kind": "conclusion",
+              "page_start": 16,
+              "extraction_method": "pdftotext",
+              "text": "medRxiv preprint doi: https://doi.org/10.64898/2026.12.03.26369526; this version posted December 5, 2026. The copyright holder for this\npreprint (which was not certified by peer review) is the author/funder, who has granted medRxiv a license to display the preprint in perpetuity.\n\n                                     It is made available under a CC-BY-NC-ND 4.0 International license .\n\n\n\n   [17] Hijano DR. Non-medical exemptions and state-level variation in kindergarten MMR vaccination coverage, United\n         States, 2016\u20132024. Front Public Health 2026;14:1795927. https://doi.org/10.3389/fpubh.2026.1795927.\n   [18] Kiang MV, Bubar KM, Maldonado Y, Hotez PJ, Lo NC. Modeling reemergence of vaccine-eliminated infectious\n         diseases under declining vaccination in the US. JAMA 2025;333:2176\u201387. https://doi.org/10.1001/jama.2025.6495.\n   [19] Ghosh S, Sunil TS, Chowdhury S, Hasan MN, Islam MK, Ronoh JK, et al. Kindergarten MMR coverage,\n         vaccination exemptions, and state-level measles incidence in the United States, 2024\u20132026. medRxiv [preprint]; 19\n         November 2026. https://doi.org/10.64898/2026.11.17.26368302. Available at:\n         https://www.medrxiv.org/content/10.64898/2026.11.17.26368302v1.\n   [20] US Census Bureau. Vintage 2025 national and state population estimates. 27 January 2026.\n         https://www.census.gov/newsroom/press-kits/2026/national-state-population-estimates.html (accessed 2 December\n         2026).\n   [21] Crisp CA, Milton S, Lutz CS, Northcott K, McClaran K, Hernandez C, et al. Notes from the field: initial public\n         health response to a measles outbreak in a close-knit West Texas community \u2014 January\u2013February 2025. MMWR\n         Morb Mortal Wkly Rep 2026;75:300\u20132. https://doi.org/10.15585/mmwr.mm7523a2.\n   [22] Bald A, Gold S, Yang YT. State repeal of nonmedical vaccine exemptions and kindergarten vaccination rates. JAMA\n         Pediatr 2026;180:56\u201363. https://doi.org/10.1001/jamapediatrics.2025.4185.\n   [23] Metz AR, Barnes M, Andresen K, Stringer G, Comstock N, Burakoff A, et al. Measles outbreak associated with an\n        infectious traveler \u2014 Colorado, May\u2013June 2025. MMWR Morb Mortal Wkly Rep 2026;75:48\u201354.\n        https://doi.org/10.15585/mmwr.mm7504a1.\n\n\n\n\n                                                                                                                                   Page 16"
+            }
+          ],
+          "epistemic_modality": "PRIMARY_EMPIRICAL"
+        },
+        {
+          "idx": 2,
+          "item_id": "d220ddf857302992",
+          "source_id": "wired",
+          "source_name": "Wired",
           "tier": 2,
-          "pedigree": "ANALYST_DESK",
-          "region": "us-eu",
-          "beat": "governance",
-          "title": "A Donald Trump Jr.-Linked Company Didn\u2019t Meet Requirements for Government Money. It Got Paid Anyway.",
-          "url": "https://www.propublica.org/article/vulcan-elements-donald-trump-jr-government-payment",
+          "pedigree": "NEWS_WIRE",
+          "region": "global",
+          "beat": "tech",
+          "title": "What Counts As a Measles Death?",
+          "url": "https://www.wired.com/story/what-counts-as-a-measles-death/",
           "doi": "",
-          "published_at": "2026-12-04T11:00:00Z",
+          "published_at": "2026-12-11T17:23:37Z",
           "access_state": "OPEN_FULL_TEXT",
           "evidence_depth": "FULL_DOCUMENT",
           "has_paywall": false,
@@ -352,55 +243,18 @@
           "ui_icon": "open-article",
           "pdf_url": "",
           "pdf_page_count": 0,
-          "char_len": 8837,
-          "full_char_len": 8837,
-          "word_count": 1399,
-          "format_kind": "analyst_dispatch",
-          "primary_speed": "fast",
-          "eligible_speeds": [
-            "fast",
-            "slow_read",
-            "deep"
-          ],
-          "catalogue_class": "GP",
-          "domain_confidence": 0.85,
-          "region_lens": "global",
-          "clean_text": "Donald Trump Jr. and President Donald Trump in 2021 Douglas P. DeFelice/Getty Images \n The Commerce Department recently gave $35 million to a startup linked to the president\u2019s eldest son even though the company didn\u2019t meet requirements tied to the money, according to interviews and documents reviewed by ProPublica.\u00a0\n\n The payment went to Vulcan Elements, a rare earth magnet company that has drawn congressional scrutiny for landing lucrative government awards soon after Donald Trump Jr.\u2019s venture capital firm invested in it.\u00a0\n\n Last year, the department granted Vulcan $50 million in exchange for giving the government a stake in the company. The deal was made through the Biden-era CHIPS and Science Act \u2014 a semiconductor program the Trump administration expanded to include firms that help supply rare earth minerals, which are essential to munitions and other military products. Like other CHIPS deals, the money was to be paid in tranches as Vulcan met certain milestones.\u00a0\n\n To unlock the first tranche of $35 million, Vulcan needed to spend $50 million to buy specific equipment. The company spent only about $42 million on the new equipment but received a waiver from the Commerce Department allowing it to get the full payout in September, according to the records and interviews.\u00a0\n\n An official involved in the deal, with knowledge of many other CHIPS grants, said they had never seen a company get paid in full after missing a spending requirement.\u00a0\n\n \u201cThis was one of a kind,\u201d said the official, who asked for anonymity because they were not authorized to speak to the media. They said the accommodation created concerns among some agency staff that the company was again getting special treatment.\n\n In May, ProPublica reported that a close adviser to the president intervened to secure a $620 million Pentagon loan to Vulcan. Of the dozens of firms the Pentagon was considering funding at the time, Vulcan\u2019s was the only deal brought forward by a top presidential aide, a defense official told ProPublica. After defense officials got the White House request, another person involved said, they asked Pentagon staff to move at an unusually rapid pace, and staff members worked late nights and with little sleep to get the loan through in a matter of weeks.\n\n Current and former government officials told ProPublica the recent grant payment potentially represents a departure from normal practice. Without a pressing reason to waive the requirement, the agency would typically delay payment until the milestone was met or give less money, they said. In some cases, the department may even \u201crequire partial or full repayment of funds previously disbursed,\u201d according to a 2025 report from the Government Accountability Office .\u00a0\n\n A lawyer for 1789 Capital, Trump Jr.\u2019s venture firm, said in a statement that it is a \u201cpassive, minority investor\u201d in Vulcan and that it \u201cdoes not control Vulcan, does not manage its operations, and plays no part in its applications, negotiations, or compliance under federal awards.\u201d\n\n \u201c1789 Capital has had no interaction with Vulcan or with any federal official concerning the CHIPS award, its milestones, the reported waiver, or the timing or amount of any disbursement.\u00a0 It did not advocate for the waiver, and it had no knowledge of it,\u201d the lawyer, Thomas A. Clare, said. \u201cThe same is true of Donald Trump Jr.\u201d\n\n A spokesperson for Vulcan denied there was any impropriety and said it did not ask its investors to get involved with the government grant. The request for reimbursement was submitted by the company\u2019s program manager through the Commerce Department\u2019s portal \u201cafter regular coordination with career civil servants,\u201d the spokesperson said.\n\n Vulcan was doing important work to help the U.S. by building a commercial-scale rare earth magnet manufacturing plant in the country, the spokesperson said, and has spent hundreds of millions of dollars on manufacturing equipment and infrastructure.\n\n \u201cThe reality is that we have delivered on our agreement with the Department of Commerce under budget while securing twice the production capacity originally contemplated by the CHIPS Act award,\u201d the spokesperson said. \u201cWe are building a capability that is absolutely critical to the United States and our allies.\u201d\n\n A Commerce Department spokesperson said in a statement that \u201cCHIPS is executing strictly in accordance with the contract terms and funds will only be distributed upon proof of eligible expenses per the contract.\u201d\n\n Asked to elaborate, the spokesperson did not respond.\n\n Richard Painter, the chief White House ethics lawyer during the George W. Bush administration, said the president\u2019s son having ties to a company seeking federal awards is problematic, even if he or his investment firm don\u2019t interact with federal officials.\u00a0\n\n \u201cThey might just give you special treatment even if you don\u2019t ask for it. People don\u2019t want to upset the president\u2019s kids,\u201d Painter said. \u201cThey fear retaliation.\u201d\n\n Diane Sidebottom, a former federal official and expert in the type of contract the Commerce Department used to fund Vulcan, said that she has seen waivers in other parts of the government. But those are generally reserved for urgent situations, like a cash crunch or supply chain delays outside a company\u2019s control.\u00a0\n\n The documents reviewed by ProPublica about the waiver for Vulcan did not state any pressing needs or factors outside the company\u2019s control \u2014 only that the firm came up short on its required spending because it b",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        },
-        {
-          "idx": 2,
-          "item_id": "7c37e6f5d7545a86",
-          "source_id": "defenseone",
-          "source_name": "Defense One",
-          "tier": 2,
-          "pedigree": "NEWS_WIRE",
-          "region": "global",
-          "beat": "geopolitics-conflict",
-          "title": "Startup tied to Donald Trump Jr. could get historic $15B Pentagon loan",
-          "url": "https://www.defenseone.com/business/2026/11/startup-trump-loan-pentagon/417466/",
-          "doi": "",
-          "published_at": "2026-11-30T21:30:25Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.05,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 13929,
-          "full_char_len": 13929,
-          "word_count": 2207,
+          "char_len": 7924,
+          "full_char_len": 7924,
+          "word_count": 1244,
           "format_kind": "beat_news",
           "primary_speed": "fast",
           "eligible_speeds": [
             "fast"
           ],
-          "catalogue_class": "GP",
+          "catalogue_class": "SC",
           "domain_confidence": 0.85,
-          "region_lens": "us-eu",
-          "clean_text": "This story was originally published by ProPublica . \n\n In what would rank among the largest government loans in U.S. history, the Pentagon is considering extending $15 billion to a California-based startup with financial ties to Donald Trump Jr., according to interviews and records reviewed by ProPublica.\n\n The award would be one of the biggest the federal government has given to a firm connected to the Trump family and would go to a defense contractor with a largely untested track record.\n\n The startup, Hadrian Automation, has attracted over a billion dollars in private investment in recent months on the promise that it can build factories that use AI and robots to more efficiently produce precision components for defense, aerospace and other industries.\n\n If approved, the loan would be almost twice the value of the entire company, based on estimates from a round of financing this summer. Hadrian announced that round of investment included \u201cmajor participation by 1789 Capital,\u201d the venture capital firm that Trump Jr. joined as a partner after his father was elected in November 2024. 1789 also invested in the company in 2025.\n\n A spokesperson for 1789 Capital said it holds a \u201cminority stake\u201d in Hadrian, but the total size of its share has not been disclosed.\n\n The potential loan is 10 times the size of the largest deal the Pentagon has made in a recent lending spree.\u00a0\n\n According to Pentagon documents, a loan to Hadrian would be used to build a dozen \u201cautomated factories\u201d in a partnership with other defense companies and potentially commercial ones to expand production of munitions, drones and other equipment.\u00a0\n\n The U.S. military has been dealing with a severe shortage of some types of munitions because of the wars in Ukraine and Iran, though it\u2019s unclear if the factories are an attempt to address those particular shortages.\u00a0\n\n The size and structure of the deal would form an interdependence between the company and the federal government that could run afoul of long-standing guidance on how to protect taxpayer money, former Defense Department officials said. The government would use taxpayer money to vastly expand a fledgling defense contractor, which it would then presumably award contracts to, essentially paying the company money that it could use to repay the loan.\n\n Pentagon staff have also raised several concerns about Hadrian, including its ability to expand and hire fast enough, the documents show.\n\n The loan is under consideration weeks before Democrats take control of both chambers of Congress. The party\u2019s leaders have vowed to use their new oversight powers to scrutinize the raft of contracts and other actions by the Trump administration that have financially benefited the Trump family and others who work in the administration or have ties to it.\u00a0\u00a0\n\n Since the start of President Donald Trump\u2019s second term, firms in which his elder sons hold stakes have won billions of dollars in federal backing. ProPublica recently reported on the Trump administration awarding\u00a0 nearly $40 million to one company to screen for Ebola \u00a0and other infectious diseases. We also revealed how\u00a0 a White House aide intervened \u00a0to secure a Pentagon loan of $620 million to Vulcan Elements, a rare earth magnet startup, a few months after 1789 Capital invested in it.\n\n Responding to a question about whether the White House, Trump Jr. or 1789 lobbied for the loan, the Pentagon said in a statement that no company receives preferential treatment. \u201cOutside affiliations, investors, or political connections play absolutely no role in the Department\u2019s funding decisions.\u201d\u00a0\n\n A Pentagon spokesperson also cast the loan discussions with Hadrian as being in \u201cearly stages\u201d and disputed that the potential deal was for $15 billion. The spokesperson characterized the size of the Hadrian loan that is under discussion as not extraordinary, saying multibillion-dollar deals with other companies had been agreed to but not yet announced.\u00a0\n\n In a statement, 1789 Capital said it does not get involved in government contracts sought by the companies it invests in but is excited about Hadrian. \u201cOur thesis is to invest in American companies that are rebuilding domestic industrial capacity and reducing dependence on China for critical supply chains that underpin our economy. Hadrian embodies the opportunity we see to strengthen America\u2019s productive capabilities while pursuing compelling returns for our investors.\u201d\u00a0\u00a0\n\n Trump Jr.\u2019s lawyer, Alan Garten, said his client played no role in Hadrian being considered for any contract and has no involvement with the company\u2019s operations. \u201cDon is a private citizen who has been building businesses and investing in companies since long before his father first ran for public office. He holds no government position and has never sought to influence government policies, regulations or decisions to advance or benefit his personal business interests,\u201d his lawyer said.\n\n In the past, Trump Jr. and Eric Trump have described themselves as passive investors who aren\u2019t involved in federal award decisions and said it is not a conflict for companies they hold an interest in to win government contracts.\u00a0\n\n 1789 Capital\u2019s first investment in Hadrian was announced in July of last year. That round of investments was co-led by conservative billionaire investor Peter Thiel\u2019s Founders Fund. Hadrian said it would use that money to expand its shipbuilding and naval defense capabilities, and build a sprawling new factory in Arizona.",
+          "region_lens": "global",
+          "clean_text": "Save this story \n\n Save this story \n\n After the US attained measles elimination status in 2000 , deaths related to the highly transmissible disease plummeted. There were just three in the quarter-century that followed.\n But as vaccination began to decline, measles made a return. There were three measles-associated deaths last year, and so far in 2026, states have reported a total of 17 deaths. Following a reporting change in September, though, the official tally by the Centers for Disease Control and Prevention stood at 13 until December 11. The discrepancy led state disease experts to urge the CDC to accept states\u2019 totals and attempt to set the record straight on what counts as a measles death. That effort has now paid off, as the CDC has revised the case count to fall in line with that of the states.\n\n This week, the Council of State and Territorial Epidemiologists (CSTE) adopted a formal definition of a measles-associated death. The definition is part of a position statement the organization sent to the CDC as an official recommendation to standardize data reporting. According to the definition, a person must first be found to have measles, which means either testing positive for the virus or experiencing symptoms after having contact with someone with measles. Secondly, the death must occur within 30 days of an acute illness with no recovery in between, or result from a documented measles complication. Death from an external cause or a nonnatural manner of death would not count as measles-associated. The case definition passed without any dissenting votes, and in a statement Friday, CDC director Erica Schwartz said the agency has adopted it.\n\n \u201cData about measles infections are used to inform a public health response,\u201d said Ruth Lynfield, a CSTE executive board member who currently serves as Minnesota\u2019s state epidemiologist and medical director, on a call with reporters. \u201cHaving a common definition helps health officials work together to address outbreaks.\u201d The council says the definition will also help communicate the risk of measles to the public.\n The council\u2019s definition aligns closely with how the World Health Organization counts a measles-associated death, which is any death in an individual with confirmed measles that occurs within 30 days of rash onset and is not due to other, unrelated causes.\n\n Historically, the CDC has accepted the designation of a measles-associated death from state health departments or local health departments. That changed in August, when US health secretary Robert F. Kennedy Jr. challenged two measles-associated deaths reported by the Pennsylvania Department of Health amid a growing outbreak in the state. On social media, Kennedy suggested the deaths may have been \u201caltogether fabricated.\u201d\n\n One of the deaths involved a newborn in Lancaster County, Pennsylvania, who contracted measles in the womb and died shortly after birth. The baby\u2019s mother also had measles. The county coroner, Stephen Diamantoni, determined the baby died from a ruptured or lacerated spleen, not measles.\n\n The dispute led the CDC to change how it reports measles deaths. In September, the agency shifted from relying on state health department reports to using death certificates reviewed by the National Center for Health Statistics. Because death certificates take weeks to process and often list measles complications, such as pneumonia, as the immediate cause of death rather than the underlying viral infection, federal numbers have lagged behind state counts.\n\n \u201cThe change to utilizing death certificates to classify rare infections of a highly infectious disease was unexpected,\u201d said Janet Hamilton, executive director of the CSTE, in a call this week with reporters.\n Death certificates are just one component in establishing a measles-associated death, Hamilton said. Epidemiologic investigations by state or local health departments provide additional evidence to determine that measles was involved.\n CSTE started working on a formal definition of a measles-associated death over the summer, even before the debate broke out between Kennedy and officials in Pennsylvania, when it became clear that the US was at risk of losing its measles elimination status because of multiple large outbreaks.\n The organization has had a decades-long relationship with the CDC, advising it on nationally notifiable diseases \u2014those that need to be reported to state or local health officials so that the CDC can monitor case trends and track outbreaks. The list of around 120 conditions includes measles, Covid-19, HIV, whooping cough, and foodborne illnesses. The CDC almost always adopts recommendations made by the CSTE.\n William Moss, a pediatrician and infectious disease epidemiologist at the Johns Hopkins Bloomberg School of Public Health, says the jump in deaths this year makes it important for the US to have a standard definition. \u201cI think we've seen a pattern from Robert F. Kennedy Jr. to undermine the severity of measles and make claims that this is something that we don't need to worry about much,\u201d he says.\n\n This year\u2019s rising measles fatalities have also given rise to conspiracy theories on social media that these individuals died \u201cwith measles\u201d but not \u201cfrom measles,\u201d mirroring rhetoric seen during the Covid-19 pandemic. Moss says Covid was a much different situation because that virus was circulating at such high levels throughout the population, often causing minimal or no symptoms.\n \u201cWhen you have a highly pre",
           "chunks": [],
           "epistemic_modality": "ANALYST_SYNTHESIS"
         }
@@ -409,157 +263,7 @@
         "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
         "critic_model": "minimaxai/minimax-m3.1-flash",
         "critic_verdict": "REVISE",
-        "critic_note": "The contrast_pair's left side invents unsupported claims: sources do not state that 'Pentagon loans are sized to project risk and company valuation,' and [1] does not support the generalized framing that 'CHIPS grants pay in tranches only after milestones are met' as a contrast to the waiver (it says Vulcan's money was to be paid in tranches as milestones were met, but the waiver is the exception). Replace the left_points with a supported baseline, e.g., 'Vulcan's $35 million first tranche required $50 million in specified equipment spending, and the Pentagon's Hadrian proposal was described as among the largest government loans in U.S. history [1][2].' Also revise the tripwire: 'Commerce Department records show the waiver was authorized under CHIPS requirements' is not a falsifier of the claim that a waiver was granted, and the source already documents the waiver; use a future condition such as a Commerce OIG finding that no waiver was granted or that the payment violated program requirements. The figures are supported, but the 'shortfall is derived' note should be removed because no shortfall figure is shown.",
-        "pair_forced_downgraded": true,
-        "revised": true,
-        "coherence_kept_count": 2,
-        "coherence_dropped_count": 1,
-        "epistemic_violations": []
-      },
-      "running_thread": null,
-      "accession_id": "GP\u00b7013\u00b7X2",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "region_lens": "us-eu",
-      "catalogue_class": "GP",
-      "secondary_classes": []
-    },
-    {
-      "packet_id": "pkt-4d7e88208e",
-      "editorial_status": "NEEDS_EYE",
-      "headline": "Permitting Reform Speeds Clean Energy and Fossil Fuels Alike",
-      "claim": "The Bipartisan Affordability and American Jobs Act adds statutory protections for offshore wind and could cut major transmission timelines from a decade to five or six years, while the same streamlining provisions also make it easier to build fossil-fuel infrastructure [1][2].",
-      "mechanism": "BAAJA includes a technical tweak to offshore leasing law that limits the regulatory tools grassroots groups used to challenge wind projects, a change activists say will greatly reduce their ability to fight development [1]. In parallel, the law compresses permitting reviews for high-voltage transmission, with the Natural Resources Defense Council estimating build times could fall from upwards of a decade to five or six years [2]. The law also simplifies permitting for dirty energy, so the reforms may not reduce planet-warming pollution and could raise it, especially if the Trump administration continues its attacks on renewables [2].",
-      "body_markdown": "The Bipartisan Affordability and American Jobs Act adds statutory protections for offshore wind and could cut major transmission timelines from a decade to five or six years, while the same streamlining provisions also make it easier to build fossil-fuel infrastructure [1][2].\n\nBAAJA includes a technical tweak to offshore leasing law that limits the regulatory tools grassroots groups used to challenge wind projects, a change activists say will greatly reduce their ability to fight development [1]. In parallel, the law compresses permitting reviews for high-voltage transmission, with the Natural Resources Defense Council estimating build times could fall from upwards of a decade to five or six years [2]. The law also simplifies permitting for dirty energy, so the reforms may not reduce planet-warming pollution and could raise it, especially if the Trump administration continues its attacks on renewables [2].",
-      "contrast_pair": {
-        "labels": [
-          "Headline",
-          null
-        ],
-        "left_points": [
-          "Offshore wind gains new statutory protections that limit procedural challenges [1]",
-          "Transmission build-out could shrink from a decade to five or six years per NRDC [2]"
-        ],
-        "right_points": [],
-        "open_note": "Nothing yet sets this in a wider counter-frame; we leave the other side open rather than invent one."
-      },
-      "figures": {
-        "left": null,
-        "right": null
-      },
-      "tripwire": {
-        "condition": "A fossil-fuel or dirty-energy project is permitted under the new reforms without the same transmission-related acceleration applying to clean-energy projects, or the reforms produce no measurable increase in fossil-fuel permitting approvals.",
-        "watching": "Project-specific permitting dockets for gas pipeline approvals",
-        "status": "HOLDING"
-      },
-      "what_changes_the_story": "A fossil-fuel or dirty-energy project is permitted under the new reforms without the same transmission-related acceleration applying to clean-energy projects, or the reforms produce no measurable increase in fossil-fuel permitting approvals.",
-      "beat": "energy",
-      "india_linked": false,
-      "receipts": [
-        {
-          "idx": 1,
-          "quote": "Did Donald Trump just make it harder for his own administration to fight offshore wind?",
-          "source_name": "Heatmap News",
-          "pedigree": "NEWS_WIRE",
-          "url": "https://heatmap.news/energy/baaja-offshore-wind",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        },
-        {
-          "idx": 2,
-          "quote": "The package, signed into law yesterday, could cut the time to build a major new transmission line from upwards of a decade to five or six years, according to the Natural Resources Defense Council.",
-          "source_name": "Canary Media",
-          "pedigree": "NEWS_WIRE",
-          "url": "https://www.canarymedia.com/articles/transmission/us-bad-building-power-lines-permitting-reforms-baaja",
-          "access_state": "OPEN_FULL_TEXT",
-          "ui_icon": "open-article",
-          "has_paywall": false,
-          "verified": true
-        }
-      ],
-      "origin_context": [],
-      "literature_trail": [],
-      "sources": [
-        {
-          "idx": 1,
-          "item_id": "db30efad269e30f1",
-          "source_id": "heatmap",
-          "source_name": "Heatmap News",
-          "tier": 2,
-          "pedigree": "NEWS_WIRE",
-          "region": "global",
-          "beat": "energy",
-          "title": "Did Trump Just Sign Away His War on Offshore Wind?",
-          "url": "https://heatmap.news/energy/baaja-offshore-wind",
-          "doi": "",
-          "published_at": "2026-12-07T20:24:39Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.0,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 8828,
-          "full_char_len": 8828,
-          "word_count": 1398,
-          "format_kind": "beat_news",
-          "primary_speed": "fast",
-          "eligible_speeds": [
-            "fast",
-            "deep"
-          ],
-          "catalogue_class": "EN",
-          "domain_confidence": 0.95,
-          "region_lens": "global",
-          "clean_text": "Did Donald Trump just make it harder for his own administration to fight offshore wind? To some, it\u2019s beginning to look like yes. \n As Heatmap readers are well aware, over the past two years, no form of energy has struggled more at the federal level than electricity generated by offshore wind turbines. Projects such as Atlantic Shores off the coast of New Jersey collapsed under an onslaught of executive actions from the Trump administration; others, including Empire Wind and Coastal Virginia, are plodding along with construction, hoping the federal government won\u2019t introduce more costly delays. \n In at least five separate cases brought by opponents of offshore wind projects, Trump\u2019s Justice Department has filed motions to voluntarily remand \u2014 a.k.a. reconsider \u2014 previously approved construction and operations plans for offshore wind projects. So far, the administration has been able to get these motions approved by judges who have been granted deference to agency discretion, as in the cases of SouthCoast Wind and Atlantic Shores . DOJ remand motions are also pending for Revolution Wind in Rhode Island, the New England 1 and 2 wind proposals in Massachusetts, and MarWin , an offshore project in Maryland. \n The Bipartisan Affordability and American Jobs Act, which became law on Thursday with Trump\u2019s signature, may change things. While BAAJA is not a panacea for the wind industry, there are enough new protections for this sector to make the law a big deal \u2014 and to frustrate some of the technology\u2019s biggest critics. \n Robin Shaffer, a N.J.-based activist with the anti-offshore wind group Protect Our Coast New Jersey, told me that BAAJA will \u201cgreatly reduce the protections under federal regulatory regimes that would have allowed grassroots environmental organizations like ours to fight offshore wind projects.\u201d \n \u201cIt\u2019s frustrating that the president and his team felt they needed to cave on the issue of offshore wind to get it passed,\u201d Shaffer said. \u201cWe think this is coming at the cost to the environment and it\u2019ll be problematic for groups like ours, and other environmental groups, because they might fight against different projects we fight against \u2014 but we\u2019re fighting the same battle for the environment.\u201d \n First let\u2019s look at an aspect of the bill I\u2019ve not seen discussed much elsewhere \u2014 a small, highly technical tweak to the nation\u2019s offshore energy leasing law with profound implications for offshore wind.\n One of the Trump administration\u2019s most important actions against offshore wind to date is a legal opinion issued by the Interior Department interpreting a particular phrase in the Outer Continental Shelf Lands Act, the primary federal law addressing how energy industries can use the roughly 200 nautical miles of ocean real estate off the U.S. coasts. OSCLA controls how the government leases waters for resource extraction, as well as offshore wind development, and this prevention language is intended to require Interior balance energy project needs with competing commercial interests operating at sea, like fishing and shipping vessel traffic. \n Under the first Trump administration, an Interior Department legal opinion interpreted a phrase in the law on \u201cprevention of interference with reasonable uses\u201d to mean that the agency should \u201cerr on the side of ensuring less interference with reasonable uses while neither minimizing nor aggrandizing the relative importance of that particular criteria.\u201d This was perceived at the time as a way to justify slow-walking offshore wind projects. The department revoked the opinion under Biden, only for Trump to re-enter office at the beginning of last year and reinstate it. A federal court ruled in May that this formal opinion reinstatement was illegal and issued a preliminary injunction on its usage, but Trump\u2019s DOJ has appealed the ruling and the underlying legal analysis remains present in fights over individual offshore wind projects . \n A few lines of text in BAAJA\u2019s offshore energy title change this part of OSCLA. Instead of \u201cprevention of interference with reasonable uses,\u201d the law will now require the \u201cprevention of unreasonable interference with other uses .\u201d According to a \u201c BAAJA Blast \u201d published last week by Troutman Pepper Locke, a law firm that\u2019s been involved in litigation over anti-renewables actions by the Trump administration, this provision of the law can be viewed as \u201coverriding recent agency opinions and litigation positions that offshore wind must avoid any interference with fishing, navigation, and other ocean uses.\u201d \n Institute for Progress\u2019 Ben Schifman, a former Justice Department attorney who worked on defending the federal government\u2019s permitting of Cape Wind, told me that the other potential benefit to offshore wind from BAAJA is that the law raises the bar of proof federal agencies face when they\u2019re requesting remands in court. \n This is where the law\u2019s permitting certainty provision comes in. Prior to BAAJA, longstanding judicial precedent granted significant deference to agencies when they ask for these remands. As my colleague Emily Pontecorvo explained , however, the permitting certainty provision makes it more challenging for federal agencies to reconsider permitting decisions for projects of all sorts. For this reason, permitting certainty remains one of the most controversial parts of the law, as many argue it\u2019ll make reconsidering previously-approved pipelines, mines or data centers more challenging. Donald Trump is already bra",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        },
-        {
-          "idx": 2,
-          "item_id": "7c08a312b383750b",
-          "source_id": "canary-media",
-          "source_name": "Canary Media",
-          "tier": 2,
-          "pedigree": "NEWS_WIRE",
-          "region": "global",
-          "beat": "clean-energy",
-          "title": "The US is bad at building big power lines. That might change.",
-          "url": "https://www.canarymedia.com/articles/transmission/us-bad-building-power-lines-permitting-reforms-baaja",
-          "doi": "",
-          "published_at": "2026-12-04T08:30:00Z",
-          "access_state": "OPEN_FULL_TEXT",
-          "evidence_depth": "FULL_DOCUMENT",
-          "has_paywall": false,
-          "paywall_prob": 0.05,
-          "ui_icon": "open-article",
-          "pdf_url": "",
-          "pdf_page_count": 0,
-          "char_len": 3067,
-          "full_char_len": 3067,
-          "word_count": 413,
-          "format_kind": "beat_news",
-          "primary_speed": "fast",
-          "eligible_speeds": [
-            "fast",
-            "deep"
-          ],
-          "catalogue_class": "EN",
-          "domain_confidence": 0.85,
-          "region_lens": "global",
-          "clean_text": "The US is bad at building big power lines. That might change.\n\n America\u2019s new energy permitting reforms promise to cut years off developing transmission, which is essential to adding more clean energy to the\u00a0grid.\n\n By Ysabelle Kempe \n 4 December 2026 \n\n Link copied to clipboard\n\n https://public.flourish.studio/visualisation/31127966/visualisation.json?ref=embed-script \n\n https://public.flourish.studio/visualisation/31127966/visualisation.json?ref=embed-script \n\n See more from Canary Media\u2019s \u200b \u201c Chart of the Week\u201d column . \n The U.S. has a\u00a0transmission problem: It\u2019s not building high-voltage power lines fast enough to keep up with soaring electricity demand and make the grid cleaner.\u00a0\n\n For the past decade, construction of high-capacity transmission lines has been sluggish, even as concerns about grid affordability, reliability, and emissions mount, per data from a\u00a0 recent Grid Strategies report . Speeding that up is essential to making room on the system for new clean energy and transitioning off fossil fuels.\u00a0\n\n This problem is why the\u00a0 transmission provisions in the new federal permitting reform package were broadly popular among a\u00a0climate and energy world\u00a0 otherwise divided over the sweeping legislation. The package, signed into law yesterday, could\u00a0 cut the time to build a\u00a0major new transmission line from upwards of a\u00a0decade to five or six years, according to the Natural Resources Defense Council.\u00a0\n\n The big concern around the reforms is that they make it easier to build not just transmission and clean energy; they simplify building dirty energy, too. In other words, the legislation won\u2019t necessarily bring down planet-warming pollution and in fact could raise it, especially if the Trump administration keeps up its ruthless attacks on renewables.\u00a0\n\n But for lots of climate-minded folks, hastening the construction of new transmission is so critical to the energy transition that the bet was worth making. Most of the projects\u00a0 waiting to connect to the grid are wind, solar, and battery storage. To unleash them, we\u2019ll need a\u00a0bigger, better transmission system \u2014 so it\u2019s time to get building.\n\n Thanks for reading. Canary Media is a\u00a0nonprofit newsroom \u2014 if our reporting is valuable to you, would you consider supporting it with a\u00a0tax-deductible donation ? \n\n hbspt.forms.create({\n region: \"na1\",\n portalId: \"19545844\",\n formId: \"946db2f1-440c-4022-b1c9-e536ddc75b54\",\n target: \"#hubspot-form-574223228\",\n formInstanceId: \"8c5497b8-05bb-4fcc-bbb1-b181023918a3\",\n onFormReady: function ($form) {\n $form.querySelector('.hs-input[type=\"email\"]').setAttribute('placeholder', 'Your email address'); let externals = [{\"name\":\"california wire\",\"selector\":\".hs-western_energy_digest\",\"html\":\" California Wire \n\n read next \n\n Geothermal\n\n New permitting reform law could boost geothermal power plants\n\n Solar\n\n How America\u2019s solar industry is reacting as big new tariffs set in\n\n Utilities\n\n Why are California regulators rubber-stamping utility rate hikes?\n\n Heat pumps\n\n Washington will push homeowners to install heat pumps when ACs break",
-          "chunks": [],
-          "epistemic_modality": "ANALYST_SYNTHESIS"
-        }
-      ],
-      "audit": {
-        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "critic_model": "minimaxai/minimax-m3.1-flash",
-        "critic_verdict": "REVISE",
-        "critic_note": "The contrast_pair is forced: the right_points do not describe fossil-fuel acceleration. 'Grassroots groups lose procedural leverage to challenge offshore wind projects' is an effect of offshore-wind protections, not fossil-fuel acceleration, and the sources do not establish that the same transmission acceleration applies differently to clean- and fossil-energy projects. Replace the right_points with the source-supported point that the reforms simplify permitting for dirty energy and could raise planet-warming pollution [2], and remove the unsupported clean-vs-fossil differential from the tripwire condition. The tripwire should instead state a forward-looking falsifier such as: 'If project-level data show the reforms do not increase permitting approvals or shorten timelines for fossil-fuel infrastructure, the claim that the reforms also accelerate fossil-fuel development is wrong.' Also change 'watching' from 'gas pipeline approvals' to a broader measure such as 'permitting approvals and timelines for fossil-fuel and other dirty-energy projects,' since the sources do not specifically support gas pipelines.",
+        "critic_note": "The contrast_pair is forced: it juxtaposes vaccination coverage with an unrelated death-counting methodology change, and the 'Promise' side misstates 95.2% as 'meeting' the 95% benchmark (it exceeded it). Replace the contrast with a supported within-topic comparison (2019\u20132020 vs. 2025\u20132026 coverage and jurisdiction counts), or remove the death-counting material from the contrast. Also change 'between 2019 and 2026' to 'between 2019\u20132020 and 2025\u20132026' for precision. The mechanism's statement that the CDC revised its count 'after CSTE adopted the definition and the CDC adopted it' is supported by [2], but the draft omits that the CDC's official tally stood at 13 until December 11 while states reported 17; add this only if the death-counting thread is retained. The tripwire is forward-looking and does not misstate baseline facts, so it need not be changed.",
         "pair_forced_downgraded": true,
         "revised": true,
         "coherence_kept_count": 2,
@@ -567,14 +271,410 @@
         "epistemic_violations": []
       },
       "running_thread": null,
-      "accession_id": "EN\u00b7013\u00b7X3",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "accession_id": "SC\u00b7014\u00b7X1",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
       "region_lens": "global",
-      "catalogue_class": "EN",
+      "catalogue_class": "SC",
+      "secondary_classes": []
+    },
+    {
+      "packet_id": "pkt-b294ebdaf7",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "Nvidia's China Chip Leak Was an Inside Job",
+      "claim": "Nvidia CEO Jensen Huang admitted during Senate testimony that advanced AI chips were smuggled to China while Commerce Secretary Howard Lutnick, according to Krugman, actively impeded attempts to investigate and limit the chip smuggling, contradicting years of public denials [1][2][3].",
+      "mechanism": "Huang reversed years of assurances during Senate testimony, conceding that Nvidia's chips reached Chinese buyers via intermediaries like Megaspeed, a customer whose executive, Alice Huang, U.S. officials say had contact with a Chinese spy agency [3]. Wired notes that the Trump administration inherited Biden's 'small yard, high fence' export controls [2], while Krugman reports that Lutnick actively impeded attempts to investigate and limit the chip smuggling [1]. Senators from both parties described Huang's posture as 'willful blindness' and demanded Lutnick testify on what the administration knew and when [3].",
+      "body_markdown": "Nvidia CEO Jensen Huang admitted during Senate testimony that advanced AI chips were smuggled to China while Commerce Secretary Howard Lutnick, according to Krugman, actively impeded attempts to investigate and limit the chip smuggling, contradicting years of public denials [1][2][3].\n\nHuang reversed years of assurances during Senate testimony, conceding that Nvidia's chips reached Chinese buyers via intermediaries like Megaspeed, a customer whose executive, Alice Huang, U.S. officials say had contact with a Chinese spy agency [3]. Wired notes that the Trump administration inherited Biden's 'small yard, high fence' export controls [2], while Krugman reports that Lutnick actively impeded attempts to investigate and limit the chip smuggling [1]. Senators from both parties described Huang's posture as 'willful blindness' and demanded Lutnick testify on what the administration knew and when [3].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          "Practice"
+        ],
+        "left_points": [
+          "Huang repeatedly told lawmakers and investors that Nvidia's most advanced chips were not being diverted to China [3]",
+          "Biden-era export controls ('small yard, high fence') were designed to keep H20/H200/Blackwell GPUs out of Chinese hands [2]"
+        ],
+        "right_points": [
+          "Huang testified: 'Regretfully, I do believe that computers are being smuggled with our chips in it' \u2014 first public admission of diversion [3]",
+          "Krugman reports Lutnick's Commerce Department 'actively impeded attempts to investigate and limit the chip smuggling' [1]"
+        ],
+        "open_note": ""
+      },
+      "figures": {
+        "left": {
+          "side": "left",
+          "kind": "bar_compare",
+          "title": "Nvidia market cap peak vs. at publication",
+          "unit": "$ trillion",
+          "points": [
+            {
+              "label": "Peak (late October 2026)",
+              "value": 5.7,
+              "high": null
+            },
+            {
+              "label": "About $3.1 trillion at the",
+              "value": 3.1,
+              "high": null
+            }
+          ],
+          "unknown_note": "",
+          "svg": "<svg viewBox=\"0 0 290 92\" role=\"img\" aria-label=\"Nvidia market cap peak vs. at publication: Peak (late October 2026) $5.7 trillion; About $3.1 trillion at the $3.1 trillion\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Peak (late October 2026)</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">$5.7 trillion</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">About $3.1 trillion at the</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"106.9\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"112.9\" y=\"24.5\">$3.1 trillion</text></g></svg>",
+          "caption": "Nvidia market cap peak vs. at publication \u00b7 Wired [2]",
+          "source_idx": 2
+        },
+        "right": null
+      },
+      "tripwire": {
+        "condition": "Commerce Department IG report confirms Lutnick personally directed staff to halt or slow Megaspeed diversion investigation",
+        "watching": "Commerce OIG report release",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "Commerce Department IG report confirms Lutnick personally directed staff to halt or slow Megaspeed diversion investigation",
+      "beat": "economics",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Howard Lutnick, the Commerce secretary, actively impeded attempts to investigate and limit the chip smuggling.",
+          "source_name": "Paul Krugman",
+          "pedigree": "INDIE_BLOG",
+          "url": "https://paulkrugman.substack.com/p/corruption-and-the-fall-of-the-american",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "Nvidia, as Jensen Huang repeatedly reminded lawmakers in his hearings last week, originally started as a lowly video game company. But by 2023 it had become only the seventh company in history to reach a trillion-dollar market cap",
+          "source_name": "Wired",
+          "pedigree": "NEWS_WIRE",
+          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 3,
+          "quote": "\"Regretfully, I do believe that computers are being smuggled with our chips in it,\" he told senators.",
+          "source_name": "NPR Business",
+          "pedigree": "NEWS_WIRE",
+          "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "0a4b4cf7729d9d44",
+          "source_id": "sw-paulkrugman",
+          "source_name": "Paul Krugman",
+          "tier": 3,
+          "pedigree": "INDIE_BLOG",
+          "region": "global",
+          "beat": "economics",
+          "title": "Corruption and the Fall of the American Empire",
+          "url": "https://paulkrugman.substack.com/p/corruption-and-the-fall-of-the-american",
+          "doi": "",
+          "published_at": "2026-12-04T11:26:19Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 4573,
+          "full_char_len": 4573,
+          "word_count": 756,
+          "format_kind": "long_essay",
+          "primary_speed": "slow_read",
+          "eligible_speeds": [
+            "fast",
+            "slow_read",
+            "deep"
+          ],
+          "catalogue_class": "GP",
+          "domain_confidence": 0.9,
+          "region_lens": "us-eu",
+          "clean_text": "Three days after Donald Trump was inaugurated for the second time, he gave a video speech to the World Economic Forum in Davos boasting about how powerful America would become under his leadership. \u201cOur country will soon be stronger, wealthier and more united than ever before,\u201d he declared.\n Some of us knew better. Just a couple of weeks later I published a post titled \u201cSabotaging the Pax Americana.\u201d In that post, I noted that American influence depended crucially on the support of allies \u2014 in effect, on our position not simply as a major power but as the leader of the free world. And I noted that the policies Trump had already undertaken \u2014 allowing Elon Musk to destroy USAID, threatening Canada and Mexico with tariffs, cutting off aid to Ukraine \u2014 were quickly destroying U.S. credibility, making us \u201cdistrusted, friendless and weak.\u201d I concluded that\n what we\u2019re seeing is what you\u2019d expect if China and Russia had somehow managed to install people who wanted to sabotage America\u2019s international position at the highest levels of the U.S. government.\n\n Even so, I had no idea how bad it would get. Trump\u2019s Liberation Day tariffs, which betrayed every trade agreement America ever made, still lay ahead. So did Trump\u2019s increasingly overt efforts to undermine Ukraine and help Vladimir Putin win his war of aggression.\n Nor did I anticipate how badly Pete \u201ctestosterone\u201d Hegseth\u2019s military would perform against Iran.\n But what I truly failed to anticipate \u2014 and I berate myself for this \u2014 was the extent to which American power would be undermined by sheer corruption.\n I\u2019ll leave it to others to go through the details of what we learned from Jensen Huang\u2019s disastrous testimony yesterday. But five things are already clear:\n This is only the beginning of discovery. Huang\u2019s evasiveness made it clear that there is much more scandal yet to be revealed. If we\u2019re learning all of this now, how much more will come out once Democrats have investigative and subpoena power?\n\n Nvidia was clearly making billions of dollars selling advanced chips that made their way into Chinese hands. And it\u2019s simply not plausible that Huang and others at the company were unaware of what was happening.\n\n High-level officials within the Trump administration were also aware of what was going on. Yet they did nothing to stop it. Indeed, it\u2019s clear that Howard Lutnick, the Commerce secretary, actively impeded attempts to investigate and limit the chip smuggling. And of course Trump personally intervened to reinstall Huang as Nvidia\u2019s CEO after his role in undermining national security was revealed.\n\n Lutnick, Trump and others may have tried to put a lid on the scandal because they wanted to boost the stock market. But they also clearly had personal financial stakes in Huang\u2019s tenure \u2014 with Trump de facto receiving bribes in the form of donations to his ballroom , Lutnick in the form of deals with his sons\u2019 company .\n\n This all amounted to a major national security breach. One of the few remaining pillars of U.S. power is our leadership in some advanced technologies. Yet the Trump administration was facilitating the transfer of these technologies to our most important geopolitical rival \u2014 and was willing to do so because of personal financial payoffs.\n\n Many other people will be making these same points. There is, however, a further point that relates to my discussion of how America has lost crucial credibility. America\u2019s influence in the world has long depended on having strong alliances with other nations that shared our basic democratic values. Even before the Nvidia scandal broke, our erstwhile allies had learned that Trump\u2019s America can\u2019t be trusted to honor its promises, and that it is led by people who don\u2019t share their democratic values \u2014 who are in fact more sympathetic to brutal autocrats than they are to democratically elected leaders.\n Now add to this the revelation that top U.S. officials are apparently willing to directly endanger their own nation\u2019s security in return for personal gain.\n Who would accept leadership from such a nation? As I said, we are now \u201cdistrusted, friendless and weak\u201d; but we must now add \u201ccorrupt,\u201d even when the corruption verges on taking bribes to commit treason, to the list.\n And what all of this means going forward is that enforcing real accountability \u2014 the kind of accountability that involves impeaching senior officials and, in some cases, sending both businessmen and politicians to jail \u2014 has become a patriotic duty. Without such accountability, nobody in the world will ever trust America again.",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 2,
+          "item_id": "be300fb2890866f4",
+          "source_id": "wired",
+          "source_name": "Wired",
+          "tier": 2,
+          "pedigree": "NEWS_WIRE",
+          "region": "global",
+          "beat": "tech",
+          "title": "The Jensen Huang Scandal Was Years in the Making\u2014and Couldn\u2019t Have Happened Without Trump",
+          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
+          "doi": "",
+          "published_at": "2026-12-14T11:00:00Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 14182,
+          "full_char_len": 14182,
+          "word_count": 2257,
+          "format_kind": "beat_news",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast"
+          ],
+          "catalogue_class": "AI",
+          "domain_confidence": 0.9,
+          "region_lens": "china-asia",
+          "clean_text": "Save this story \n\n Save this story \n\n It\u2019s clear from recent days that the political blast radius of the Nvidia \u201cChips for China\u201d scandal extends well beyond reinstalled CEO Jensen Huang himself. Apart from the potential criminal and civil liability faced by both the CEO and the company, there is a series of increasingly sprawling questions about the Trump administration\u2019s behavior over the last two years regarding Huang, his mistress, Nvidia, and Megaspeed.\n But the saga of Huang, AI, chips, Nvidia, spies, possible US regulatory crimes, and a good swath of Trump\u2019s cabinet is also deeply confusing. So many players, so many overlapping events. Even someone as smart and well informed as a WIRED reader might wonder: What am I looking at, exactly?\n\n Some in the US national security establishment have been worried for a long time about what could, charitably, be called Nvidia\u2019s lax focus on export controls. Many political pundits in recent days have described the still-growing and unfolding scandal as \u201cTrump\u2019s Watergate,\u201d with some asking a version of the classic Watergate query\u2014\u201cWhat did the president know, and when did he know it?\u201d Trump allies told Axios it was possible he could even face impeachment and removal from office if an investigation finds that China used its access to Nvidia chips to harm Americans, walking \u201c through the math for a vote to remove the president, senator by senator. \u201d\n\n A better comparison, though, might be \u201cTrump\u2019s Iran-Contra,\u201d a multifaceted international scandal involving shady deals by the US government that collectively undermined US national security. Just how far into the administration the scandal might reach is unclear, but nearly every boldface name of Trumpworld factors into the story, none more so than Commerce Secretary Howard Lutnick, who is set to testify Thursday before the Senate Banking Committee, which famously grilled Huang earlier in the month.\n To understand the intersection of the Nvidia \u201cChips for China\u201d scandal and the US government, it\u2019s helpful to split the action into three stages.\n Stage I: The Ballroom Pay-to-Play \n When Donald Trump came to office, he inherited a series of tight export control restrictions from the Biden administration targeting Nvidia\u2019s most prized and groundbreaking computer chips\u2014part of what former Biden national security adviser Jake Sullivan had long discussed as the \u201c small yard, high fence \u201d policy. It was meant to sharply restrict foreign sales of a small set of cutting-edge technologies that could be used by China in the race to advance artificial intelligence.\n Nvidia, as Jensen Huang repeatedly reminded lawmakers in his hearings last week, originally started as a lowly video game company. But by 2023 it had become only the seventh company in history to reach a trillion-dollar market cap, as its chips, known as GPUs, became central to the AI race. (It hit its market cap peak, $5.7 trillion, barely six weeks ago, in late October, and has now sunk to about $3.1 trillion.)\n\n As the AI race heated up geopolitically, the US and the West enjoyed a major strategic and technological advantage over China. Building the world\u2019s most advanced computer chips takes place in six stages\u2014software, components, chemicals, equipment, design, and manufacturing\u2014that are almost entirely controlled by companies headquartered in the United States, Netherlands, and Japan. China, despite billions in investment, has struggled to crack the necessary technologies and still can\u2019t do so without Western imports. Nvidia is the best in the world at the design stage, and its H20, H200, and Blackwell chips \u2014the current gold standards overseas\u2014are precisely the kind of technology the Biden administration had hoped to keep out of Chinese hands.\n\n Huang, as one might expect, was never on board with that variety of technological patriotism. In a June 2025 quarterly filing , Nvidia lamented that the implementation of Biden-era restrictions on the sale of H20 chips to Chinese companies cost it a $4.5 billion quarterly charge associated with excess inventory and reduced demand. If Nvidia doesn\u2019t find a way to get government approval for chip sales to China, the company wrote, \u201cwe would effectively be foreclosed from competing in China's data center computing/compute market, with a material and adverse impact on our business, operating results, and financial condition.\u201d The business realities are a bit murkier: Nvidia may want to compete in the Chinese market, but it doesn\u2019t need to strictly for business purposes\u2014it already faces a long multiyear backlog of orders from Western companies.\n\n Almost immediately after Donald Trump arrived in the White House on January 20, 2025, Jensen Huang began aggressively courting him. Nvidia, like many tech companies, contributed $1 million to Trump\u2019s inauguration, and the two men began a friendship that Huang once celebrated by taking a phone call from Trump live onstage .\n\n On October 7, 2025, the company plowed $5 million into a fund earmarked for Donald Trump\u2019s White House ballroom \u2014only to almost immediately up the ante to a total of $25 million just three weeks later.\n The timing itself is suspicious.\n In fact, the first pledge appeared just two days before an October 2025 New York Times investigation of Megaspeed and its relationship with Nvidia raised questions specifically about Jensen Huang\u2019s relationship with Alice Huang and the company\u2019s ties to Chinese tech firms. In June 2025, officials from the US Commerce Dep",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 3,
+          "item_id": "cbb8ff347b5eb4fc",
+          "source_id": "npr-business",
+          "source_name": "NPR Business",
+          "tier": 2,
+          "pedigree": "NEWS_WIRE",
+          "region": "global",
+          "beat": "macro-econ",
+          "title": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+          "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+          "doi": "",
+          "published_at": "2026-12-03T19:17:02Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 11913,
+          "full_char_len": 0,
+          "word_count": 0,
+          "format_kind": "beat_news",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast"
+          ],
+          "catalogue_class": "GP",
+          "domain_confidence": 0.9,
+          "region_lens": "china-asia",
+          "clean_text": "Four takeaways from Nvidia CEO Jensen Huang\u2019s Senate testimony Huang acknowledged for the first time that Nvidia's advanced AI chips were smuggled to China. His testimony shed new light on his affair with a woman who is allegedly tied to Chinese intelligence. \n\n Technology \n\n What we learned from Nvidia CEO Jensen Huang's Senate testimony\n\n December 3, 2026 2:17 PM ET \n\n By\u00a0\n\n Shannon Bond\n\n ,\u00a0\n\n Maham Javaid\n\n Nvidia CEO Jensen Huang testifies during a Senate Banking, Housing and Urban Affairs Committee hearing in the Dirksen Senate Office Building on Capitol Hill on December 3, 2026 in Washington, DC. Huang was removed and then reinstated as CEO of Nvidia following reports of multiple extramarital affairs, including one with a women alleged to have ties to a Chinese spy agency.\n\n Anna Moneymaker/Getty Images\n\n hide caption \n\n toggle caption \n i \n\n Anna Moneymaker/Getty Images\n\n Nvidia CEO Jensen Huang publicly acknowledged for the first time that his company's chips have been smuggled into China, something he long denied, during a contentious hearing with the Senate Banking Committee on Thursday.\n Huang faced extensive questions about how Nvidia's most advanced artificial intelligence chips are reaching China, as well as his relationship with Alice Huang , an executive at an Nvidia customer whom U.S. officials say had contact with a Chinese spy agency and whose company is under investigation for smuggling chips to China.\n\n Technology \n\n Lawmakers describe 'willful blindness' by Nvidia's Huang about national security \n\n Over roughly three hours, lawmakers from both parties lit into Huang, questioning his judgement and fitness to lead the world's largest chipmaker, and expressing deep skepticism of his claims that he didn't understand Nvidia's geopolitical significance and the national security risks it faces.\n \"Your judgment, your trustworthiness, your truthfulness, is coming into serious doubt today,\" said Democratic Sen. Catherine Cortez Masto of Nevada. \"And I don't know honestly whether it is willful blindness or just plain incompetence, as you sit here today, that you do not know what's going on in your company.\"\n Republican Sen. Tim Scott of South Carolina, the committee chairman, told Huang he had a choice: \"If national security was jeopardized, wittingly or unwittingly, you can be part of the cleanup crew or the cover-up crew.\"\n\n The Indicator from Planet Money \n\n Is NVIDIA's Jensen Huang too big to fail? \n\n Unsatisfied with Huang's answers, senators made calls to subpoena Nvidia's board of directors and Commerce Secretary Howard Lutnick to testify about what they knew, and when, about Huang's affair and how Nvidia's chips wound up in China.\n Here are four takeaways from the hearing:\n Top Nvidia chips went to China, in violation of U.S. export laws\n Huang and Nvidia long maintained the company's most advanced chips, which are used to train and run cutting-edge AI models and are seen as a powerful asset in the U.S.-China AI race, were not being smuggled into or otherwise diverted to China.\n\n But on Thursday Huang reversed course. \"Regretfully, I do believe that computers are being smuggled with our chips in it,\" he told senators.\n He also said publicly for the first time that Nvidia had concerns about Megaspeed, the company where Alice Huang worked. He said he first became aware of a U.S. government investigation into whether Megaspeed was diverting chips to China in 2024. He said sometime after that, Nvidia became aware that Megaspeed did not want Nvidia to look into some of the chips at its data centers. Nvidia placed Megaspeed on a \"no-sell\" list in June 2025. Megaspeed has denied wrongdoing.\n Huang repeatedly told senators that Nvidia follows U.S. export rules, but cannot control how its chips move through the supply chain. He said the company is learning about \"affiliates\" that Megaspeed may have worked with \"through media reports, just as you are,\" and vowed that Nvidia would \"get to the bottom of this.\"\n Sen. Elizabeth Warren of Massachusetts, the committee's top Democrat, leapt on the contradiction with Huang's earlier assurances that Nvidia chips were not being diverted to China.\n\n Chairman Sen. Tim Scott, R-SC, left, speaks to Ranking Member Sen. Elizabeth Warren, D-Mass. during Huang's testimony to the Senate Banking Committee.\n\n Chip Somodevilla/Getty Images\n\n hide caption \n\n toggle caption \n i \n\n Chip Somodevilla/Getty Images\n\n \"Are you the only CEO in the world who doesn't read front-page stories about your own business?\" she asked incredulously. \"Because when you made those statements, those rock solid, absolute, no evidence of any chip diversion, it was already front-page news that Nvidia's advanced chips were being funneled into China.\"\n At various points during the hearing, senators pressed Huang about when he learned about Megaspeed being put on Nvidia's no-sell list and when, if ever, he discussed this with Alice Huang. Huang maintained throughout the hearing that he could not recall.\n His testimony made clear that he continued his affair with Alice Huang even after he learned that Nvidia had put her company on a no-sell list.\n Asked by Sen. Mark Warner (D-Va) if he was aware of ongoing Justice Department investigations into Megaspeed and Alice Huang, the CEO said: \"Not to my knowledge, sir. I understand that there are overall investigations into Megaspeed. I am not privy to the details.\"\n\n The Justice Department has sent Nvidia subpoenas as part of its investigations i",
+          "chunks": [],
+          "epistemic_modality": "PRIMARY_EMPIRICAL"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "REVISE",
+        "critic_note": "In the claim, remove \"contradicting years of public denials\" or narrow it to the supported point that Huang and Nvidia had long maintained the chips were not being smuggled or diverted to China [3]; the sources do not establish a specific duration of 'years' of personal public denials by Huang. In the mechanism, change 'conceding that Nvidia's chips reached Chinese buyers via intermediaries like Megaspeed' to the supported formulation that Huang conceded computers containing Nvidia chips were being smuggled and said Nvidia had concerns about Megaspeed, whose data centers Nvidia was told did not want scrutiny [3]; the sources do not establish Megaspeed as the actual intermediary route. In the figures, relabel 'Peak (late October 2026)' as 'Peak (late October)' and 'About $3.1 trillion at the time of writing' as 'About $3.1 trillion at publication' [2]; the source says 'late October' and 'barely six weeks ago' without explicitly dating the peak to 2026. Also change the figure title to 'Nvidia market cap peak vs. at publication' (already accurate) and note that the $3.1 trillion figure is approximate, as the source states 'about $3.1 trillion.'",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 3,
+        "coherence_dropped_count": 2,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "AI\u00b7014\u00b7X2",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "region_lens": "china-asia",
+      "catalogue_class": "AI",
       "secondary_classes": [
         "HI"
       ]
+    },
+    {
+      "packet_id": "pkt-b5bac29023",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "Europe's Ammo Dreams Meet a Serbian Crater",
+      "claim": "The Bari\u010d explosion killed 14 and injured over 1,700, leaving only one other factory of its kind in the EU and exposing the gap between rearmament rhetoric and a fragile industrial base [1][2].",
+      "mechanism": "Serbia's Prva Iskra plant was a critical node for basic munitions supply just as the Ukraine war forced Europe to confront its dependence on legacy industrial capacity [1]. The blast left only one other factory of its kind in the EU, while the incoming Serbian government \u2014 elected in October and led by student politicians \u2014 inherits an investigation and a Western partnership it cannot afford to lose [1][2].",
+      "body_markdown": "The Bari\u010d explosion killed 14 and injured over 1,700, leaving only one other factory of its kind in the EU and exposing the gap between rearmament rhetoric and a fragile industrial base [1][2].\n\nSerbia's Prva Iskra plant was a critical node for basic munitions supply just as the Ukraine war forced Europe to confront its dependence on legacy industrial capacity [1]. The blast left only one other factory of its kind in the EU, while the incoming Serbian government \u2014 elected in October and led by student politicians \u2014 inherits an investigation and a Western partnership it cannot afford to lose [1][2].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          null
+        ],
+        "left_points": [
+          "Europe acknowledges reliance on basic defence supplies for Ukraine war effort [1]",
+          "Incoming Serbian government faces task of evaluating defence sector and reassuring Western partners [1]"
+        ],
+        "right_points": [],
+        "open_note": "Only one side is backed by hard primary evidence so far; we leave the counter-frame open rather than force one."
+      },
+      "figures": {
+        "left": {
+          "side": "left",
+          "kind": "bar_compare",
+          "title": "Bari\u010d casualties vs. remaining EU capacity",
+          "unit": "count",
+          "points": [
+            {
+              "label": "Dead",
+              "value": 14.0,
+              "high": null
+            },
+            {
+              "label": "Injured",
+              "value": 1700.0,
+              "high": null
+            },
+            {
+              "label": "Factories of this kind lef",
+              "value": 1.0,
+              "high": null
+            }
+          ],
+          "unknown_note": "",
+          "svg": "<svg viewBox=\"0 0 290 138\" role=\"img\" aria-label=\"Bari\u010d casualties vs. remaining EU capacity: Dead 14 count; Injured 1700 count; Factories of this kind lef 1 count\"><g transform=\"translate(0,0)\"><text class=\"lab\" x=\"0\" y=\"11\">Dead</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"2.5\" height=\"7\" fill=\"var(--c, #c45a35)\"/><text class=\"val\" x=\"8.5\" y=\"24.5\">14 count</text></g><g transform=\"translate(0,46)\"><text class=\"lab\" x=\"0\" y=\"11\">Injured</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"196.6\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"202.6\" y=\"24.5\">1700 count</text></g><g transform=\"translate(0,92)\"><text class=\"lab\" x=\"0\" y=\"11\">Factories of this kind lef</text><rect x=\"0\" y=\"18\" width=\"232\" height=\"7\" fill=\"var(--rule, #e4e6ef)\"/><rect x=\"0\" y=\"18\" width=\"2.5\" height=\"7\" fill=\"var(--ink, #161a30)\"/><text class=\"val\" x=\"8.5\" y=\"24.5\">1 count</text></g></svg>",
+          "caption": "Bari\u010d casualties vs. remaining EU capacity \u00b7 RUSI (Royal United Services Institute) [1]",
+          "source_idx": 1
+        },
+        "right": null
+      },
+      "tripwire": {
+        "condition": "An official investigation attributes the Bari\u010d blast to sabotage or negligence, or Serbia's incoming government fails to cooperate with international experts, undermining the claim that the disaster can support closer Western\u2013Serbian cooperation.",
+        "watching": "Serbian inquiry report / EU defence agency briefing",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "An official investigation attributes the Bari\u010d blast to sabotage or negligence, or Serbia's incoming government fails to cooperate with international experts, undermining the claim that the disaster can support closer Western\u2013Serbian cooperation.",
+      "beat": "security-defense",
+      "india_linked": false,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "At least 14 people died and over 1,700 were injured .",
+          "source_name": "RUSI (Royal United Services Institute)",
+          "pedigree": "THINK_TANK",
+          "url": "https://www.rusi.org/explore-our-research/publications/commentary/serbian-defence-industry-disaster-new-governments-extraordinary-challenge",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "A catastrophic explosion at a Serbian munitions factory Saturday killed 14 and injured 1,700, raising the alert level",
+          "source_name": "Semafor",
+          "pedigree": "NEWS_WIRE",
+          "url": "https://www.semafor.com/article/12/13/2026/serbia-blast-highlights-defense-dilemma",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "a2d9251f739a47e6",
+          "source_id": "rusi-commentary",
+          "source_name": "RUSI (Royal United Services Institute)",
+          "tier": 1,
+          "pedigree": "THINK_TANK",
+          "region": "global",
+          "beat": "security-defense",
+          "title": "Serbian Defence Industry Disaster: New Government's Extraordinary Challenge",
+          "url": "https://www.rusi.org/explore-our-research/publications/commentary/serbian-defence-industry-disaster-new-governments-extraordinary-challenge",
+          "doi": "",
+          "published_at": "2026-12-14T00:00:00Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.01,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 12400,
+          "full_char_len": 12400,
+          "word_count": 1823,
+          "format_kind": "think_tank_brief",
+          "primary_speed": "slow_research",
+          "eligible_speeds": [
+            "fast",
+            "slow_research",
+            "deep"
+          ],
+          "catalogue_class": "GP",
+          "domain_confidence": 0.8,
+          "region_lens": "global",
+          "clean_text": "Commentary Guest Commentary \n Serbian Defence Industry Disaster: New Government's Extraordinary Challenge\n Authored by Vladimir Krulj Published 14 December 2026 8 Minute Read \n\n Share \n\n Unattributed destruction: An aerial photo of the destroyed explosives factory and damaged residential houses in Baric, Serbia. Image: Associated Press / Alamy Stock \n The Bari\u010d catastrophe presents Serbia\u2019s incoming leadership with a formidable strategic and institutional challenge, underscoring the importance of closer cooperation with Western partners.\n\n On 12 December, disaster struck Serbia\u2019s Prva Iskra defence company in Bari\u010d.\u00a0 At least 14 people died and over 1,700 were injured . Many homes in the local area were also severely damaged. Alongside providing aid to victims and supporting the community, the new government faces multiple challenges in responding to the disaster. \n Beyond the immediacy of responding practically to the disaster, Bari\u010d raises deeper issues for Serbia \u2013 and indeed for countries beyond its borders. At a highly sensitive time in Serbia\u2019s political development and its evolving role in European security, the new government now faces an added challenge. For Western countries, the disaster provides an opportunity to show that close collaboration with Serbia can yield real advantages for both Serbia and the West. \n A Daunting Political Inheritance \n Few governments in Europe have faced such complex issues prior to entering office. Having\u00a0 won elections in October (led by student politicians) , Serbia\u2019s incoming government is now facing a difficult period as it prepares for this political transition. High hopes exist for enhanced political openness and strengthened rule of law, together with further progress on political and economic reform. Adding to this complex set of issues, the Bari\u010d disaster introduces another urgent task to be addressed by the new government: to evaluate the state of Serbia\u2019s defence sector and reassure Western countries of Serbia\u2019s reliability. All of this needs to occur as the new government develops its own administrative structures and identifies its foreign and security policy priorities. \n While it would be unrealistic to expect the new government to provide immediate answers to all queries relating to the Bari\u010d disaster, Western countries should recognise the extent of the new government\u2019s challenging inheritance and assist the new leaders to effectively manage these issues. \n Evidence Before Attribution \n While the current security climate in Europe undoubtedly creates a suspicious environment in which the cause of the Bari\u010d disaster is bound to be questioned, at present,\u00a0 the true cause of the disaster remains unknown . T herefore, any suggestions about its cause should be treated as provisional. Attributing responsibility prematurely for the disaster risks not only compromising the investigation process but also further polarising opinion within Serbia. It may also create difficulties for Serbia\u2019s relations with other countries. \n\n The war in Ukraine has highlighted just how reliant European states are on not just advanced defence equipment, but also on basic supplies for defence production\n\n Rather than speculating about causes, Serbia should focus on conducting a thorough investigation, ideally led by competent Serbian authorities (with possible additional support from international experts), to determine why the disaster occurred. While not implying that Serbian authorities are unable to perform this function competently, the new government should be encouraged to work in partnership with Western countries on the investigation, as doing so would allow access to specialist knowledge and further boost both international collaboration and confidence in Serbia. \n A Challenge to Europe\u2019s Defence Industry \n As well as being important to Serbia\u2019s economy,\u00a0 Prva Iskra was part of a small group of European companies involved in manufacturing key defence-related products . Currently, European states are recognising the need to address weaknesses in defence supply chains and are seeking to boost their defence production capabilities and replenish defence stockpiles. The war in Ukraine has highlighted just how reliant European states are on not just advanced defence equipment, but also on basic supplies for defence production. In response, the European Commission has developed legislation (the\u00a0 Act in Support of Ammunition Production ) to address issues relating to defence sector supply chains. \n Although Serbia is not a member of NATO and maintains a policy of military neutrality, its defence sector could play a crucial role in helping to address some of these issues. The Bari\u010d disaster should prompt an evaluation of the ways in which Serbia\u2019s defence sector could contribute to, and make more open and accountable, European defence supply chains. \n To realise such cooperation, Serbia would need to put in place robust systems to control exports, along with effective governance processes. Rather than being viewed as externally imposed requirements, they should be seen as important features required for a modern defence sector \u2013 one that is attractive to investors and able to maintain confidence among international partners. \n Western Partnership as a Strategic Priority \n The new Serbian government now has an opportunity to re-evaluate Serbia\u2019s defence sector cooperation with a range of international partners as part of its wider European integration efforts. Enhanced ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 2,
+          "item_id": "d3e74adb27c2b423",
+          "source_id": "semafor",
+          "source_name": "Semafor",
+          "tier": 2,
+          "pedigree": "NEWS_WIRE",
+          "region": "global",
+          "beat": "geopolitics",
+          "title": "Serbian explosion highlights Europe's defense dilemma",
+          "url": "https://www.semafor.com/article/12/13/2026/serbia-blast-highlights-defense-dilemma",
+          "doi": "",
+          "published_at": "2026-12-13T22:30:26Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 808,
+          "full_char_len": 808,
+          "word_count": 130,
+          "format_kind": "news_wire",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast"
+          ],
+          "catalogue_class": "GP",
+          "domain_confidence": 0.85,
+          "region_lens": "global",
+          "clean_text": "A catastrophic explosion at a Serbian munitions factory Saturday killed 14 and injured 1,700, raising the alert level across Europe and underscoring the continent\u2019s defense challenges. \n Belgrade declined to rule out sabotage, pointing to a separate incident at a different facility Saturday that follows a string of Russia-linked attacks across Europe. \n The explosion \u2014 leaving only one other factory of its kind in the EU \u2014 is the \u201c biggest disaster to hit Europe\u2019s armaments industry \u201d since 2022, a Wall Street Journal correspondent noted. \n Governments are also reckoning with a lack of public will for raising defense expenditures and boosting enlistment: \u201cIt is no longer a question of whether a war is feasible, but whether we will be prepared to meet the challenge ,\u201d Rand wrote.\n \u2014 Brendan Ruberry",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "minimaxai/minimax-m3.1-flash",
+        "critic_verdict": "REVISE",
+        "critic_note": "Figures: remove the fabricated 'Factories of this kind left in EU: 1' point (source [2] says only one other factory of its kind remained, i.e. two in total, and that figure is not sourced to [1]); either drop the figure or cite [2] and label it 'Other factories of this kind in the EU' with value 1. Also change 'injured over 1,700' in the figure to 'at least 1,700' or 'over 1,700' consistent with [1]. Contrast pair is forced: 'Promise' vs 'Practice' invents an opposition not present in the sources; replace with a supported contrast (e.g., 'European rearmament dependence on basic defence supplies' vs 'Serbia's industrial/institutional vulnerability and unresolved cause'), or remove the contrast_pair. Tripwire: 'fails to cooperate with international experts' is not a falsifier of the claim and misstates [1], which only recommends possible international expert support; revise to a forward-looking condition tied to the investigation's findings and Western cooperation.",
+        "pair_forced_downgraded": true,
+        "revised": true,
+        "coherence_kept_count": 2,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "GP\u00b7014\u00b7X3",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "region_lens": "global",
+      "catalogue_class": "GP",
+      "secondary_classes": []
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:01:22Z",
+  "updated_at": "2026-12-14T13:42:32Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -39,14 +39,14 @@
       ],
       "threads": [
         {
-          "slug": "ai-security-evals-and-cyber-offense",
+          "slug": "ai-agents-and-labor-sorting",
           "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors.",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+          "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.",
           "status": "INFLECTING",
           "corroborating_count": 1,
-          "started_at": "2026-12-09",
-          "updated_at": "2026-12-14T08:17:54Z",
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-14T13:27:21Z",
           "knot_count": 5,
           "visual": {
             "indicator_id": "wb-gross-fixed-capex",
@@ -77,6 +77,215 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
           },
           "tripwires": [
+            {
+              "id": "ef9b6644a4d1e2",
+              "packet_id": "pkt-91fdad79a7",
+              "claim_headline": "AI's Growth Engine Hits the Weak-Link Ceiling",
+              "condition": "AI systems autonomously complete the hardest research task (e.g., research taste/judgment) at human-expert level",
+              "watching": "Anthropic Epoch Capabilities Index (AECI) updates",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:27:27Z"
+            },
+            {
+              "id": "4eee9da975cf56",
+              "packet_id": "pkt-cad053ed76",
+              "claim_headline": "AI Adoption Is Wide, Deep It Is Not",
+              "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in World Bank Enterprise Surveys",
+              "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
+              "status": "HOLDING",
+              "status_reason": "The new evidence discusses task-based growth models and AI's impact on R&D progress but provides no OECD daily workplace AI usage statistics or World Bank Enterprise Survey data on firms innovating wi",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:27:24Z"
+            },
+            {
+              "id": "9fbb9ebbcbc69b",
+              "packet_id": "pkt-e38f0dce96",
+              "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
+              "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
+              "watching": "SEC 10-K risk disclosures",
+              "status": "HOLDING",
+              "status_reason": "The evidence concerns economic growth models and AI R&D acceleration, not the operation of fully dark factories or production code deployment without human gates.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:27:24Z"
+            },
+            {
+              "id": "8a977b44138b27",
+              "packet_id": "pkt-c5978b5b0a",
+              "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
+              "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
+              "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
+              "status": "HOLDING",
+              "status_reason": "The evidence discusses limitations in AI-driven research progress but does not describe a frontier lab demonstrating a monitoring technique for detecting strategic sabotage in automated safety researc",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:27:24Z"
+            },
+            {
+              "id": "87536b1c046884",
+              "packet_id": "pkt-5099aeed13",
+              "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
+              "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
+              "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
+              "status": "HOLDING",
+              "status_reason": "The evidence notes that AI may double capabilities progress but is dampened by weak-link bottlenecks, with no mention of a leading AI developer deploying a fully autonomous R&D loop without human-in-t",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:27:24Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-security-evals-and-cyber-offense",
+              "guide_slug": "ai-and-power",
+              "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+              "crossings_count": 3,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
+            },
+            {
+              "slug": "trillion-dollar-ai-productivity-gap",
+              "guide_slug": "ai-and-power",
+              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
+            },
+            {
+              "slug": "ai-formal-math-and-scientific-discovery",
+              "guide_slug": "science-and-biotech",
+              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
+            },
+            {
+              "slug": "programmable-biotech-and-clinical-translation",
+              "guide_slug": "science-and-biotech",
+              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "6f2d738f79a663",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "Weak-link bottlenecks may stall AI growth loop",
+              "body_note": "The new piece adds a concrete ceiling: even as AI doubles capabilities progress, non-automatable tasks like research taste can bind before the loop becomes self-sustaining.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "5b4424c1ac4410f5",
+                "9ce1417090d3c118"
+              ]
+            },
+            {
+              "id": "23d7097cc7acff",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Wide AI adoption masks shallow productivity gains",
+              "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "5498e70304eefada",
+                "6eea149fd733b286",
+                "c6d81a60bd8fce0d"
+              ]
+            },
+            {
+              "id": "9fd2f84c82d0d0",
+              "event_date": "2026-12-12",
+              "transition_type": "TWIST",
+              "headline": "Dim factories gate AI code at risk boundaries",
+              "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "4d8006b4d0b64fd9",
+                "82343044bce89802"
+              ]
+            },
+            {
+              "id": "976720e6bb38b5",
+              "event_date": "2026-12-09",
+              "transition_type": "TWIST",
+              "headline": "AI safety research itself becomes sabotage target",
+              "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "018a74df55d2b0ec",
+                "456c4a482b4cc487"
+              ]
+            },
+            {
+              "id": "64715b7f593cdc",
+              "event_date": "2026-12-08",
+              "transition_type": "OPENED",
+              "headline": "AI writes code; governance lags behind",
+              "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8452fad6fab73ba8",
+                "92ef25c73eaac7be"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.",
+          "status": "INFLECTING",
+          "corroborating_count": 1,
+          "started_at": "2026-12-09",
+          "updated_at": "2026-12-14T13:15:49Z",
+          "knot_count": 6,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "780f1d27ac161b",
+              "packet_id": "pkt-225b009dad",
+              "claim_headline": "AI Found Cracks in Encryption; US Wants to Classify the Fix",
+              "condition": "NSA formalizes security-clearance requirement for AI cryptographic research before US labs complete PQC migration of critical systems in H1 2027",
+              "watching": "Federal Register notice or NSA directive publication",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:15:53Z"
+            },
             {
               "id": "a247b1c7550bf8",
               "packet_id": "pkt-6f9037be07",
@@ -160,9 +369,9 @@
               "slug": "ai-agents-and-labor-sorting",
               "guide_slug": "ai-and-power",
               "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 2,
+              "crossings_count": 3,
               "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
             },
             {
               "slug": "datacenter-power-and-grid-allocation",
@@ -182,6 +391,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "1c6c6f77c0c1c4",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "NSA moves to classify AI crypto fixes",
+              "body_note": "The US may restrict AI crypto research just as Chinese models close to within six months of the frontier, risking a secrecy gap while breaks spread.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "3e1731a900ba154e",
+                "eb8bf79a4516a380"
+              ]
+            },
             {
               "id": "2e6bb883a7c5c0",
               "event_date": "2026-12-14",
@@ -546,180 +768,6 @@
           ]
         },
         {
-          "slug": "ai-agents-and-labor-sorting",
-          "guide_slug": "ai-and-power",
-          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-          "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.",
-          "status": "INFLECTING",
-          "corroborating_count": 1,
-          "started_at": "2026-12-04",
-          "updated_at": "2026-12-13T13:09:21Z",
-          "knot_count": 4,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "4eee9da975cf56",
-              "packet_id": "pkt-cad053ed76",
-              "claim_headline": "AI Adoption Is Wide, Deep It Is Not",
-              "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in World Bank Enterprise Surveys",
-              "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:09:27Z"
-            },
-            {
-              "id": "9fbb9ebbcbc69b",
-              "packet_id": "pkt-e38f0dce96",
-              "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
-              "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
-              "watching": "SEC 10-K risk disclosures",
-              "status": "HOLDING",
-              "status_reason": "The evidence shows low daily AI usage and limited firm adoption, with no mention of any enterprise operating a fully dark factory or shipping production code without human gates.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:09:25Z"
-            },
-            {
-              "id": "8a977b44138b27",
-              "packet_id": "pkt-c5978b5b0a",
-              "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
-              "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
-              "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
-              "status": "HOLDING",
-              "status_reason": "The evidence discusses adoption frictions and verification overhead but provides no information about frontier labs demonstrating monitoring techniques for strategic sabotage in automated safety resea",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:09:25Z"
-            },
-            {
-              "id": "87536b1c046884",
-              "packet_id": "pkt-5099aeed13",
-              "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
-              "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
-              "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
-              "status": "HOLDING",
-              "status_reason": "The evidence indicates limited AI integration in workflows and verification overhead, with no leading AI developer deploying a fully autonomous R&D loop without human-in-the-loop gates.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-13T13:09:25Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-security-evals-and-cyber-offense",
-              "guide_slug": "ai-and-power",
-              "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-              "crossings_count": 2,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
-            },
-            {
-              "slug": "trillion-dollar-ai-productivity-gap",
-              "guide_slug": "ai-and-power",
-              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-            },
-            {
-              "slug": "ai-formal-math-and-scientific-discovery",
-              "guide_slug": "science-and-biotech",
-              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
-            },
-            {
-              "slug": "programmable-biotech-and-clinical-translation",
-              "guide_slug": "science-and-biotech",
-              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_ACTOR",
-              "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "23d7097cc7acff",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Wide AI adoption masks shallow productivity gains",
-              "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "5498e70304eefada",
-                "6eea149fd733b286",
-                "c6d81a60bd8fce0d"
-              ]
-            },
-            {
-              "id": "9fd2f84c82d0d0",
-              "event_date": "2026-12-12",
-              "transition_type": "TWIST",
-              "headline": "Dim factories gate AI code at risk boundaries",
-              "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "4d8006b4d0b64fd9",
-                "82343044bce89802"
-              ]
-            },
-            {
-              "id": "976720e6bb38b5",
-              "event_date": "2026-12-09",
-              "transition_type": "TWIST",
-              "headline": "AI safety research itself becomes sabotage target",
-              "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "018a74df55d2b0ec",
-                "456c4a482b4cc487"
-              ]
-            },
-            {
-              "id": "64715b7f593cdc",
-              "event_date": "2026-12-08",
-              "transition_type": "OPENED",
-              "headline": "AI writes code; governance lags behind",
-              "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "8452fad6fab73ba8",
-                "92ef25c73eaac7be"
-              ]
-            }
-          ]
-        },
-        {
           "slug": "trillion-dollar-ai-productivity-gap",
           "guide_slug": "ai-and-power",
           "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
@@ -816,7 +864,7 @@
               "slug": "ai-agents-and-labor-sorting",
               "guide_slug": "ai-and-power",
               "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 1,
+              "crossings_count": 2,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
             },
@@ -2209,6 +2257,92 @@
       "visuals": [],
       "threads": [
         {
+          "slug": "ai-formal-math-and-scientific-discovery",
+          "guide_slug": "science-and-biotech",
+          "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+          "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. The breadth of a single method resolving multiple famous conjectures, plus unrefereed AI-generated papers, deepens the tension between mechanical verification and human understanding.",
+          "status": "INFLECTING",
+          "corroborating_count": 1,
+          "started_at": "2026-11-28",
+          "updated_at": "2026-12-14T13:30:43Z",
+          "knot_count": 2,
+          "visual": null,
+          "tripwires": [
+            {
+              "id": "4a3aae46bb5337",
+              "packet_id": "pkt-231fe143db",
+              "claim_headline": "OpenAI Claims Proofs of Schanuel, abc, and Extended Riemann Hypothesis",
+              "condition": "A major mathematics journal accepts one of the OpenAI papers after standard peer review, or the published Lean verifications are found to contain errors.",
+              "watching": "Peer-review decisions and Lean community audit of verifications",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T13:30:48Z"
+            },
+            {
+              "id": "49fe61a1543659",
+              "packet_id": "pkt-14697ed8fa",
+              "claim_headline": "The Proof No One Can Read",
+              "condition": "A human-readable proof or summary emerges that mathematicians can teach and extend.",
+              "watching": "Lean community repositories, Alp\u00f6ge's follow-up publications",
+              "status": "STRAINED",
+              "status_reason": "AI-generated papers and Lean verification exist, but no human-readable exposition for teaching or extension has emerged yet.",
+              "triggered_by_item_id": "04c9c9fc005dfe1d",
+              "last_checked_at": "2026-12-14T13:30:47Z"
+            },
+            {
+              "id": "d2692478ab8c32",
+              "packet_id": "pkt-0c1be8cec2",
+              "claim_headline": "The Proof No One Can Read",
+              "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
+              "watching": "MathOverflow or arXiv survey papers",
+              "status": "STRAINED",
+              "status_reason": "Unrefereed AI-generated papers and Lean verification are published, but no expert-accepted human-readable exposition of the core strategy exists.",
+              "triggered_by_item_id": "04c9c9fc005dfe1d",
+              "last_checked_at": "2026-12-14T13:30:47Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "54aa89900f5711",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "OpenAI claims broad number-theory proofs via new geometry",
+              "body_note": "A single AI method now claims several major conjectures, shifting the plot from one unreadable proof to a pattern of machine-verified results humans cannot yet read.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "04c9c9fc005dfe1d",
+                "99af54cb03e73815"
+              ]
+            },
+            {
+              "id": "5aeac91bd61445",
+              "event_date": "2026-12-04",
+              "transition_type": "OPENED",
+              "headline": "AI proves Riemann Hypothesis in unreadable Lean",
+              "body_note": "A machine-verified proof of the Riemann Hypothesis compiles cleanly, yet no human understands the argument. This shifts the governing question from whether AI can prove theorems to whether verification without comprehension counts as progress.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "a2ae384694ef12cc",
+                "de3c6da76e148597",
+                "ff1ca86cc219f01d"
+              ]
+            }
+          ]
+        },
+        {
           "slug": "programmable-biotech-and-clinical-translation",
           "guide_slug": "science-and-biotech",
           "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
@@ -2278,68 +2412,6 @@
               "source_item_ids": [
                 "0b4be62e19b72942",
                 "647ba0e2e9455adc"
-              ]
-            }
-          ]
-        },
-        {
-          "slug": "ai-formal-math-and-scientific-discovery",
-          "guide_slug": "science-and-biotech",
-          "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-          "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics. This raises the core question: does machine-verified theorem proving matter if no human can read it?",
-          "status": "OPEN",
-          "corroborating_count": 1,
-          "started_at": "2026-11-28",
-          "updated_at": "2026-12-10T04:02:30Z",
-          "knot_count": 1,
-          "visual": null,
-          "tripwires": [
-            {
-              "id": "49fe61a1543659",
-              "packet_id": "pkt-14697ed8fa",
-              "claim_headline": "The Proof No One Can Read",
-              "condition": "A human-readable proof or summary emerges that mathematicians can teach and extend.",
-              "watching": "Lean community repositories, Alp\u00f6ge's follow-up publications",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-10T04:02:33Z"
-            },
-            {
-              "id": "d2692478ab8c32",
-              "packet_id": "pkt-0c1be8cec2",
-              "claim_headline": "The Proof No One Can Read",
-              "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
-              "watching": "MathOverflow or arXiv survey papers",
-              "status": "HOLDING",
-              "status_reason": "The new evidence confirms the proof remains unreadable by humans, with no human-readable exposition published or accepted by experts.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-10T04:02:32Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "5aeac91bd61445",
-              "event_date": "2026-12-04",
-              "transition_type": "OPENED",
-              "headline": "AI proves Riemann Hypothesis in unreadable Lean",
-              "body_note": "A machine-verified proof of the Riemann Hypothesis compiles cleanly, yet no human understands the argument. This shifts the governing question from whether AI can prove theorems to whether verification without comprehension counts as progress.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "a2ae384694ef12cc",
-                "de3c6da76e148597",
-                "ff1ca86cc219f01d"
               ]
             }
           ]

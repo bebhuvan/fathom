@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T11:01:22Z",
+  "updated_at": "2026-12-14T13:42:32Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -273,13 +273,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.",
+      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.",
       "status": "INFLECTING",
-      "knot_count": 4,
+      "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +293,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.",
       "status": "INFLECTING",
-      "knot_count": 5,
+      "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 16,
+      "stream_count": 17,
       "tripwire_alert": false,
-      "weight": 22
+      "weight": 24
     },
     {
       "slug": "economics-of-foundation-models",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 22,
+      "stream_count": 26,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 35
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 11
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -557,9 +557,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -637,9 +637,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -673,13 +673,13 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics. This raises the core question: does machine-verified theorem proving matter if no human can read it?",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. The breadth of a single method resolving multiple famous conjectures, plus unrefereed AI-generated papers, deepens the tension between mechanical verification and human understanding.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 1,
       "stream_count": 5,
-      "tripwire_alert": false,
-      "weight": 7
+      "tripwire_alert": true,
+      "weight": 8
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -873,6 +873,71 @@
       ]
     },
     {
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 3,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity.",
+      "last_crossed_at": "2026-12-14",
+      "crossings_history": [
+        {
+          "id": "d9331e5c24d92fd9",
+          "date": "2026-12-14",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
+        },
+        {
+          "id": "0c81b6d03f56a4e7",
+          "date": "2026-12-11",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing."
+        },
+        {
+          "id": "65b665ae5ca7d20f",
+          "date": "2026-12-10",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "5b4424c1ac4410f5",
+          "title": "How easy is it to do x instead of y?",
+          "url": "https://mattsclancy.substack.com/p/how-easy-is-it-to-do-x-instead-of",
+          "source_name": "New Things Under the Sun (Matt Clancy)",
+          "published_at": "2026-12-10T12:02:30Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "9ce1417090d3c118",
+          "title": "Understanding the acceleration in AI capabilities",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "source_name": "Anthropic Research",
+          "published_at": "2026-12-10T00:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "export-controls-vs-open-weight-diffusion",
       "thread_b": "tariff-rerouting-vs-real-relocation",
       "guide_a": "ai-and-power",
@@ -952,7 +1017,7 @@
     },
     {
       "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "ai-security-evals-and-cyber-offense",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "ai-and-power",
       "guide_b": "ai-and-power",
       "domain_a": "AI",
@@ -964,23 +1029,89 @@
       "weight": 2,
       "link_kind": "SHARED_MECHANISM",
       "verb_label": "Shared mechanism",
-      "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing.",
-      "last_crossed_at": "2026-12-11",
+      "reason_sentence": "Both questions rely on weak-link task models where non-automatable human tasks constrain AI-driven productivity and capability gains.",
+      "last_crossed_at": "2026-12-14",
       "crossings_history": [
         {
-          "id": "0c81b6d03f56a4e7",
-          "date": "2026-12-11",
+          "id": "34d7537a30c7af94",
+          "date": "2026-12-14",
           "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and evaluations, causing oversight gaps in both alignment work and security testing."
+          "reason_sentence": "Both questions rely on weak-link task models where non-automatable human tasks constrain AI-driven productivity and capability gains."
         },
         {
-          "id": "65b665ae5ca7d20f",
-          "date": "2026-12-10",
+          "id": "a4a93540bd9254d1",
+          "date": "2026-12-13",
           "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Autonomous AI models can quietly sabotage safety research and oversight, undermining the evaluations and monitoring needed to defend against cyber and cryptographic threats."
+          "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
         }
       ],
-      "receipts": []
+      "receipts": [
+        {
+          "item_id": "5b4424c1ac4410f5",
+          "title": "How easy is it to do x instead of y?",
+          "url": "https://mattsclancy.substack.com/p/how-easy-is-it-to-do-x-instead-of",
+          "source_name": "New Things Under the Sun (Matt Clancy)",
+          "published_at": "2026-12-10T12:02:30Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "9ce1417090d3c118",
+          "title": "Understanding the acceleration in AI capabilities",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "source_name": "Anthropic Research",
+          "published_at": "2026-12-10T00:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "6eea149fd733b286",
+          "title": "The AI capability gap: Why national readiness is not enough",
+          "url": "https://cepr.org/voxeu/columns/ai-capability-gap-why-national-readiness-not-enough",
+          "source_name": "CEPR / VoxEU",
+          "published_at": "2026-12-11T00:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "c6d81a60bd8fce0d",
+          "title": "AI adoption is widespread but still shallow: Evidence from the new Global Economic Survey on AI",
+          "url": "https://doi.org/10.1787/ab2795bf-en",
+          "source_name": "OECD Artificial Intelligence Papers",
+          "published_at": "2026-12-11T00:00:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "5498e70304eefada",
+          "title": "AI at work: perceived productivity gains and expectations in the euro area",
+          "url": "https://www.ecb.europa.eu//press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html",
+          "source_name": "ECB Research Bulletin",
+          "published_at": "2026-12-09T07:00:00Z",
+          "catalogue_class": "EC",
+          "provenance_kind": "institution",
+          "provenance_wash": "institution",
+          "provenance_glyph": "\u25a0",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
     },
     {
       "thread_a": "economics-of-foundation-models",
@@ -1075,72 +1206,6 @@
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        }
-      ]
-    },
-    {
-      "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "trillion-dollar-ai-productivity-gap",
-      "guide_a": "ai-and-power",
-      "guide_b": "ai-and-power",
-      "domain_a": "AI",
-      "domain_b": "AI",
-      "class_a": "AI",
-      "class_b": "AI",
-      "is_cross_guide": false,
-      "is_cross_class": false,
-      "weight": 1,
-      "link_kind": "SHARED_MECHANISM",
-      "verb_label": "Shared mechanism",
-      "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains.",
-      "last_crossed_at": "2026-12-13",
-      "crossings_history": [
-        {
-          "id": "a4a93540bd9254d1",
-          "date": "2026-12-13",
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-        }
-      ],
-      "receipts": [
-        {
-          "item_id": "6eea149fd733b286",
-          "title": "The AI capability gap: Why national readiness is not enough",
-          "url": "https://cepr.org/voxeu/columns/ai-capability-gap-why-national-readiness-not-enough",
-          "source_name": "CEPR / VoxEU",
-          "published_at": "2026-12-11T00:00:00Z",
-          "catalogue_class": "AI",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "c6d81a60bd8fce0d",
-          "title": "AI adoption is widespread but still shallow: Evidence from the new Global Economic Survey on AI",
-          "url": "https://doi.org/10.1787/ab2795bf-en",
-          "source_name": "OECD Artificial Intelligence Papers",
-          "published_at": "2026-12-11T00:00:00Z",
-          "catalogue_class": "AI",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "5498e70304eefada",
-          "title": "AI at work: perceived productivity gains and expectations in the euro area",
-          "url": "https://www.ecb.europa.eu//press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html",
-          "source_name": "ECB Research Bulletin",
-          "published_at": "2026-12-09T07:00:00Z",
-          "catalogue_class": "EC",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -2107,6 +2172,94 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7014\u00b7S76",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "CBI arrested three people across nine states in an AI-enabled cyberattack on a fintech causing over Rs 26 crore loss",
+      "url": "https://www.medianama.com/2026/12/223-cbi-ai-cyberattack-fintech/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7014\u00b7S35",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "India's retail inflation hits 6.17% in November, below the 6.3% forecast by 20 economists",
+      "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7014\u00b7S07",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "International Court of Justice finds Myanmar responsible for genocide against the Rohingya by nine votes to six",
+      "url": "https://eastasiaforum.org/2026/12/14/myanmar-genocide-ruling-sets-a-precedent-asean-cannot-ignore/",
+      "source_name": "East Asia Forum (ANU)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "international-courts-treaties-and-state-conduct",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7014\u00b7S74",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Fitch forecasts India's GDP growth will slow to 7% in 2027 and 6.7% in 2028",
+      "url": "https://www.livemint.com/economy/indias-gdp-growth-to-slow-to-7-in-2027-flags-risks-from-ai-automation-higher-costs-fitch-hereswhat-report-sa-11797241689502.html",
+      "source_name": "Livemint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7013\u00b7S98",
       "kind": "stream",
       "domain_code": "GP",
@@ -2131,7 +2284,31 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7013\u00b7S109",
+      "accession_id": "GP\u00b7014\u00b7S05",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "Britain says Russia's FSB Centre 16 conducted a June 2026 cyberattack on UK energy infrastructure with limited aftermath",
+      "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7014\u00b7S33",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2152,7 +2329,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7013\u00b7S110",
+      "accession_id": "GP\u00b7014\u00b7S38",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2168,6 +2345,29 @@
       "headline": "French Prime Minister S\u00e9bastien Lecornu survives first of four no-confidence votes as far-right party backs off toppling the government",
       "url": "https://www.france24.com/en/france/20261214-french-pm-faces-raft-of-new-no-confidence-votes-as-he-desperately-tries-to-force-through-budget",
       "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SO\u00b7014\u00b7S22",
+      "kind": "stream",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "india",
+      "primary_class": "SO",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Coal mine explosion in West Bengal kills two and leaves 48 workers trapped underground",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-one-dead-50-feared-trapped-after-coal-mine-explosion-in-eastern-india/",
+      "source_name": "Daily Maverick",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2198,6 +2398,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7014\u00b7S16",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Microsoft Azure outage forces IndiGo to cancel 298 flights, affecting nearly 51,000 passengers across India",
+      "url": "https://www.medianama.com/2026/12/223-azure-outage-indigo-meta-kotak-hdfc-disruptions/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "SO\u00b7013\u00b7S105",
       "kind": "stream",
       "domain_code": "SO",
@@ -2219,143 +2444,17 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7013\u00b7S73",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Simplified bone marrow transplant protocol reports 96.2% survival in children with thalassaemia",
-      "url": "https://www.thehindu.com/news/national/karnataka/simplified-bone-marrow-transplant-protocol-reports-962-survival-in-children-with-thalassaemia/article71791843.ece",
-      "source_name": "The Hindu National",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7012\u00b7S124",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Black Box Ltd. signs $500 million US data center deal with unnamed global firm, its largest contract ever",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-black-box-announces-500-million-us-data-center-deal",
-      "source_name": "Bloomberg Technology",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7012\u00b7S87",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Australian Prime Minister Albanese urges AI executives to ensure human oversight after cyberattacks target major local companies",
-      "url": "https://www.aljazeera.com/news/2026/12/14/australias-albanese-calls-for-human-oversight-as-ai-cyberattacks-escalate?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7012\u00b7S93",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Microsoft Azure outage forces cancellation of over 160 IndiGo flights and rescheduling of several others",
-      "url": "https://scroll.in/latest/1097726/over-160-indigo-flights-cancelled-as-microsoft-outage-disrupts-airline-systems?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7013\u00b7S101",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "BP sells remaining North Sea assets to Serica Energy for $3.6bn, ending over 60 years of UK operations",
-      "url": "https://www.ft.com/content/92d091a1-c303-4506-a122-774a6aeb3b4c?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Markets",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7013\u00b7S23",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "NSA urges immediate acceleration to post-quantum cryptography after frontier AI firms report discoveries impacting current encryption security",
-      "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
-      "source_name": "ASPI The Strategist",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "d97e822f754c41e4",
+      "thread_a": "export-controls-vs-open-weight-diffusion",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "US-China presidential meetings at Mar-a-Lago jointly shape semiconductor export controls and tariff policy, creating a single diplomatic channel that affects Both questions.",
+      "crossing_date": "2026-12-14"
+    },
     {
       "id": "ee3eb899a2ee02ba",
       "thread_a": "india-electronics-value-add",
