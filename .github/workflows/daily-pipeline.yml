@@ -88,9 +88,7 @@ jobs:
             echo "CLOUDFLARE_API_TOKEN is not set; cannot restore fathom.db from R2" >&2
             exit 1
           fi
-          npx wrangler@4.171.0 r2 object get "${R2_BUCKET}/fathom.db.zst" --file data/fathom.db.zst --remote
-          zstd -d -f data/fathom.db.zst -o data/fathom.db
-          rm -f data/fathom.db.zst
+          python scripts/r2_db_sync.py restore --bucket "${R2_BUCKET}" --db data/fathom.db
 
       - name: Execute refresh (${{ needs.resolve-mode.outputs.mode }})
         env:
@@ -114,15 +112,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          sqlite3 data/fathom.db "PRAGMA wal_checkpoint(TRUNCATE);"
-          zstd -T0 -3 -f data/fathom.db -o data/fathom.db.zst
-          npx wrangler@4.171.0 r2 object put "${R2_BUCKET}/fathom.db.zst" --file data/fathom.db.zst --remote
           MODE="${{ needs.resolve-mode.outputs.mode }}"
+          BACKUP_ARGS=()
           if [ "${MODE}" = "full-am" ] || [ "${MODE}" = "full-pm" ]; then
             DAY="$(date -u +%Y-%m-%d)"
-            npx wrangler@4.171.0 r2 object put "${R2_BUCKET}/backups/fathom-${DAY}.db.zst" --file data/fathom.db.zst --remote
+            BACKUP_ARGS=(--backup-prefix "backups/fathom-${DAY}")
           fi
-          rm -f data/fathom.db.zst
+          python scripts/r2_db_sync.py persist --bucket "${R2_BUCKET}" --db data/fathom.db "${BACKUP_ARGS[@]}"
 
       - name: Commit verified site_cache snapshots
         run: |
