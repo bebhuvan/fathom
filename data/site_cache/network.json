@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:23:58Z",
+  "updated_at": "2026-12-14T05:57:15Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 7
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 17,
       "tripwire_alert": false,
-      "weight": 18
+      "weight": 22
     },
     {
       "slug": "economics-of-foundation-models",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -457,7 +457,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -497,9 +497,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 8
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -577,9 +577,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -597,9 +597,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -677,9 +677,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -1894,7 +1894,7 @@
           "title": "Can India's rare earth industry challenge China's dominance?",
           "url": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-world-4025-xml-mrss",
           "source_name": "Deutsche Welle (DW) World",
-          "published_at": "2026-12-10T14:10:00Z",
+          "published_at": "2026-12-13T14:33:00Z",
           "catalogue_class": "EN",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
@@ -2014,7 +2014,7 @@
           "title": "Can India's rare earth industry challenge China's dominance?",
           "url": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-world-4025-xml-mrss",
           "source_name": "Deutsche Welle (DW) World",
-          "published_at": "2026-12-10T14:10:00Z",
+          "published_at": "2026-12-13T14:33:00Z",
           "catalogue_class": "EN",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
@@ -2107,220 +2107,314 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7012\u00b7S76",
+      "accession_id": "SC\u00b7012\u00b7S118",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "HI",
+        "SO"
+      ],
       "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
+      "primary_class": "SC",
+      "secondary_classes": [
+        "HI",
+        "SO"
+      ],
       "themes": [
-        "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "Marshall Islands-flagged tanker carrying 19 Indian sailors struck by unidentified projectile in Strait of Hormuz on Dec 11",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-13/tanker-hit-in-hormuz-had-19-indian-sailors-aboard-ministry-says",
-      "source_name": "Bloomberg Markets",
+      "headline": "Simplified bone marrow transplant protocol reports 96.2% survival in children with thalassaemia",
+      "url": "https://www.thehindu.com/news/national/karnataka/simplified-bone-marrow-transplant-protocol-reports-962-survival-in-children-with-thalassaemia/article71791843.ece",
+      "source_name": "The Hindu National",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7012\u00b7S16",
+      "accession_id": "AI\u00b7012\u00b7S124",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI"
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
+      "headline": "Black Box Ltd. signs $500 million US data center deal with unnamed global firm, its largest contract ever",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-black-box-announces-500-million-us-data-center-deal",
+      "source_name": "Bloomberg Technology",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S87",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
       "secondary_classes": [
-        "AI"
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Australian Prime Minister Albanese urges AI executives to ensure human oversight after cyberattacks target major local companies",
+      "url": "https://www.aljazeera.com/news/2026/12/14/australias-albanese-calls-for-human-oversight-as-ai-cyberattacks-escalate?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S93",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Microsoft Azure outage forces cancellation of over 160 IndiGo flights and rescheduling of several others",
+      "url": "https://scroll.in/latest/1097726/over-160-indigo-flights-cancelled-as-microsoft-outage-disrupts-airline-systems?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S90",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "NSA urges immediate acceleration to post-quantum cryptography after frontier AI firms report discoveries impacting current encryption security",
+      "url": "https://www.aspistrategist.org.au/what-the-nsas-advisory-means-for-encryption/",
+      "source_name": "ASPI The Strategist",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7012\u00b7S110",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SC"
       ],
       "themes": [],
-      "headline": "Chinese leader Xi Jinping warns of risks from an AI investment bust as US-China tech rivalry intensifies",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us",
-      "source_name": "Bloomberg Technology",
+      "headline": "Arctic report card finds record greening and worsening ocean acidification in 2026, including the first extensively corrosive ocean basin",
+      "url": "https://phys.org/news/2026-12-arctic-greening-worsening-ocean-acidification.html",
+      "source_name": "Phys.org",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "emissions-plateau-vs-warming-acceleration",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SO\u00b7012\u00b7S112",
+      "kind": "stream",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "SO",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "About 40 miners are trapped following an explosion at a coal mine near Asansol in West Bengal, India",
+      "url": "https://www.france24.com/en/asia-pacific/20261213-about-40-indian-miners-trapped-after-explosion-in-coal-mine",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S96",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Washington DC-based global security organization supported research behind reporting on Nvidia's ties to Singapore-based Megaspeed chip-diversion scandal",
+      "url": "https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/",
+      "source_name": "TechCrunch",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7012\u00b7S28",
+      "accession_id": "SC\u00b7012\u00b7S83",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "OpenAI claims to have proved Schanuel\u2019s conjecture and the transcendence of e plus pi on December 11",
+      "url": "https://johncarlosbaez.wordpress.com/2026/12/13/new-number-theory-results/",
+      "source_name": "Azimuth (John Baez)",
+      "provenance_glyph": "\u25cf",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7012\u00b7S85",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "AI"
+        "EN"
       ],
-      "region_lens": "china-asia",
+      "region_lens": "global",
       "primary_class": "GP",
       "secondary_classes": [
-        "AI"
+        "EN"
       ],
-      "themes": [],
-      "headline": "Investigators question AI company executives behind Xi's purge of Shanghai's former party chief over AI policy clashes",
-      "url": "https://www.wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?mod=rss_worldnews",
-      "source_name": "The Wall Street Journal \u2014 World",
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Iran says five tankers struck naval mines and caught fire in the Strait of Hormuz, while the US denies any ships were hit",
+      "url": "https://gcaptain.com/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7012\u00b7S59",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SC",
-        "AI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SC",
-        "AI"
-      ],
-      "themes": [],
-      "headline": "Risk-aware optimization model reconciles productivity and sustainability in China's wheat systems",
-      "url": "https://www.nature.com/articles/s41467-026-80496-7",
-      "source_name": "Nature Communications (OA)",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7011\u00b7S138",
+      "accession_id": "EC\u00b7012\u00b7S89",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "GP",
-        "HI"
+        "GP"
       ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP",
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "Canada and India conclude trade deal cutting or eliminating tariffs on almost all bilateral goods, leaders announce",
-      "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7012\u00b7S02",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP",
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP",
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "Canada and India conclude trade deal cutting or eliminating tariffs on almost all bilateral goods, leaders announce",
-      "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7012\u00b7S36",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
       "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
       "themes": [
         "ai-and-power",
         "chokepoints"
       ],
-      "headline": "AI-linked cyberattacks hit unemployment systems in at least 17 U.S. states, forcing seven portals offline",
-      "url": "https://nautil.us/inside-the-new-normal-of-ai-cyberattacks-1287570/",
-      "source_name": "Nautilus",
-      "provenance_glyph": "\u25cb",
+      "headline": "Suez Canal container traffic nears pre-Houthi-attack levels as global merchandise trade smashes 2026 records amid AI demand",
+      "url": "https://gcaptain.com/global-trade-chases-ai-demand-with-suez-transits-nearing-normal/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7012\u00b7S103",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Trump administration asked Grenada in August 2025 to install temporary radar equipment at its main international airport",
+      "url": "https://www.lawfaremedia.org/article/how-to-lose-friends-and-influence-nobody",
+      "source_name": "Lawfare (National Security & Tech Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7012\u00b7S84",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Anthropic\u2019s internal Model 7 raises high-stakes misalignment and automated AI R&D risk concerns",
+      "url": "https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7",
+      "source_name": "Don't Worry About the Vase",
+      "provenance_glyph": "\u25cf",
       "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7010\u00b7S99",
+      "accession_id": "EC\u00b7012\u00b7S97",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Canada seeks to improve India ties three years after Sikh activist Hardeep Singh Nijjar's killing in Surrey",
-      "url": "https://www.aljazeera.com/economy/2026/12/12/sense-of-betrayal-for-some-sikhs-as-canada-seeks-to-improve-india-ties?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7012\u00b7S09",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "HI"
+        "GP"
       ],
-      "region_lens": "global",
-      "primary_class": "GP",
+      "region_lens": "china-asia",
+      "primary_class": "EC",
       "secondary_classes": [
-        "HI"
+        "GP"
       ],
       "themes": [],
-      "headline": "Catalan separatist leader Carles Puigdemont returns to Spain after nine years of self-imposed exile",
-      "url": "https://www.aljazeera.com/news/2026/12/12/catalan-separatist-puigdemont-returns-to-spain-after-nine-years-of-exile?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7012\u00b7S08",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "Belgian Prime Minister Bart De Wever resigns after budget talks collapse and his five-party coalition fractures",
-      "url": "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
+      "headline": "China summons GM and other US automakers over the Connected Vehicle Security Act of 2026 banning Chinese-linked cars",
+      "url": "https://www.scmp.com/economy/article/3377895/beijing-summons-us-carmakers-support-bill-ban-chinese-cars-tech",
+      "source_name": "South China Morning Post \u2014 Business",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
