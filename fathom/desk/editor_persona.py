@@ -703,6 +703,32 @@ def load_item_excerpts(conn, entries: list[dict], *, limit: int = 28, max_chars:
     return out
 
 
+def _summarize_sounding_figures(figures: Any) -> list[str]:
+    """Safely extract concise human-readable figure summaries from a sounding's `figures` dict or list."""
+    out: list[str] = []
+    if isinstance(figures, dict):
+        for side in ("left", "right"):
+            fig = figures.get(side)
+            if not isinstance(fig, dict):
+                continue
+            title = _clean_text(fig.get("title"), 70)
+            unit = str(fig.get("unit") or "").strip()
+            pts = [
+                f"{p.get('label', '')}={p.get('value', '')}{unit}"
+                for p in (fig.get("points") or [])[:4]
+                if isinstance(p, dict) and p.get("label") is not None and p.get("value") is not None
+            ]
+            if title and pts:
+                out.append(_clean_text(f"{title} ({', '.join(pts)})", 140))
+            elif title:
+                out.append(title)
+    elif isinstance(figures, list):
+        for f in figures[:4]:
+            if isinstance(f, dict) and (f.get("label") or f.get("value")):
+                out.append(_clean_text(f"{f.get('label', '')}: {f.get('value', '')}", 90))
+    return out[:4]
+
+
 def _note_segments_to_text(note_paras: list[list[dict[str, str]]] | None) -> str:
     if not isinstance(note_paras, list):
         return ""
@@ -885,11 +911,7 @@ def compose_stream_editor_note(
         origin = _clean_text(s.get("origin_context"), 260)
         contrast = _clean_text(s.get("contrast_pair"), 220)
         what_changes = _clean_text(s.get("what_changes_the_story"), 220)
-        figures = [
-            _clean_text(f"{f.get('label', '')}: {f.get('value', '')}", 90)
-            for f in (s.get("figures") or [])[:4]
-            if isinstance(f, dict) and (f.get("label") or f.get("value"))
-        ]
+        figures = _summarize_sounding_figures(s.get("figures"))
         s_brief: dict = {
             "ref": ref_key,
             "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
@@ -1111,11 +1133,7 @@ def compose_desk_note(
         origin = _clean_text(s.get("origin_context"), 280)
         contrast = _clean_text(s.get("contrast_pair"), 240)
         what_changes = _clean_text(s.get("what_changes_the_story"), 220)
-        figures = [
-            _clean_text(f"{f.get('label', '')}: {f.get('value', '')}", 90)
-            for f in (s.get("figures") or [])[:4]
-            if isinstance(f, dict) and (f.get("label") or f.get("value"))
-        ]
+        figures = _summarize_sounding_figures(s.get("figures"))
         s_brief: dict = {
             "ref": ref_key,
             "domain": str(s.get("domain_name") or s.get("catalogue_class") or ""),
