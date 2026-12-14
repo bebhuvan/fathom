@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T08:32:19Z",
+  "updated_at": "2026-12-14T08:54:43Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 24,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 33
+      "weight": 34
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -437,9 +437,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 8
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2107,7 +2107,7 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7013\u00b7S16",
+      "accession_id": "AI\u00b7013\u00b7S85",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2122,34 +2122,32 @@
       "themes": [
         "india-in-the-world"
       ],
-      "headline": "Microsoft Azure storage outage grounds over 12 percent of IndiGo flights, cancelling 281 flights and affecting 51,000 passengers",
-      "url": "https://scroll.in/latest/1097726/over-160-indigo-flights-cancelled-as-microsoft-outage-disrupts-airline-systems?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
+      "headline": "A Microsoft Azure outage forced IndiGo to cancel 281 flights, about 12% of its scheduled operations, on December 14",
+      "url": "https://www.medianama.com/2026/12/223-azure-outage-indigo-meta-kotak-hdfc-disruptions/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7013\u00b7S10",
+      "accession_id": "SC\u00b7013\u00b7S84",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
       "secondary_domains": [
-        "GP"
+        "EN"
       ],
-      "region_lens": "global",
-      "primary_class": "AI",
+      "region_lens": "china-asia",
+      "primary_class": "SC",
       "secondary_classes": [
-        "GP"
+        "EN"
       ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Australian PM Albanese urges AI executives to ensure human oversight after cyberattacks hit supermarkets, banks, healthcare and government",
-      "url": "https://www.medianama.com/2026/12/223-australia-cyberattacks-list-incidents/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "themes": [],
+      "headline": "A magnitude 5.8 earthquake in Gansu province, China, killed at least 61 people and injured 116, state media reports",
+      "url": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
