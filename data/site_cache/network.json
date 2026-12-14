@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:00:34Z",
+  "updated_at": "2026-12-14T22:52:50Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 14,
+      "stream_count": 16,
       "tripwire_alert": false,
-      "weight": 21
+      "weight": 23
     },
     {
       "slug": "economics-of-foundation-models",
@@ -317,9 +317,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 8
     },
     {
       "slug": "export-controls-vs-open-weight-diffusion",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -517,9 +517,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -557,7 +557,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -2172,24 +2172,22 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7014\u00b7S179",
+      "accession_id": "EC\u00b7014\u00b7S182",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
       "themes": [
-        "chokepoints"
+        "ai-and-power",
+        "chokepoints",
+        "india-in-the-world"
       ],
-      "headline": "Xi says trade imbalances require cooperation not restrictions, contrasting Trump's defense of tariffs as investment driver at G20 summit",
-      "url": "https://www.al-monitor.com/originals/2026/12/xi-trump-split-tariffs-ahead-trade-talks-g20-summit",
-      "source_name": "Al-Monitor (Middle East)",
+      "headline": "US and India sign a trade deal worth more than $500 billion at the G20 summit in Doral, Florida",
+      "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
+      "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2262,24 +2260,28 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7014\u00b7S157",
+      "accession_id": "SO\u00b7014\u00b7S118",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
       "secondary_domains": [
+        "EN",
         "SC"
       ],
-      "region_lens": "global",
-      "primary_class": "AI",
+      "region_lens": "india",
+      "primary_class": "SO",
       "secondary_classes": [
+        "EN",
         "SC"
       ],
-      "themes": [],
-      "headline": "Andy Masley reflects on AI safety beliefs and humanist obligations amid superintelligence takeover risks",
-      "url": "https://blog.andymasley.com/p/what-beliefs-do-we-owe-humanism",
-      "source_name": "Andy Masley",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "ai-agents-and-labor-sorting",
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Coal mine explosion at Chinakuri No. 3 Colliery in West Bengal kills one and traps around 50 workers",
+      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2329,26 +2331,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7014\u00b7S76",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "CBI arrests three across nine states over AI-enabled cyberattack on fintech causing over Rs 26 crore loss",
-      "url": "https://www.medianama.com/2026/12/223-cbi-ai-cyberattack-fintech/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7014\u00b7S121",
       "kind": "stream",
       "domain_code": "EN",
@@ -2369,98 +2351,6 @@
       "source_name": "Bloomberg Markets",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7014\u00b7S01",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EN"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Iran says five tankers struck naval mines and caught fire in the Strait of Hormuz since Sunday, while the US denies any ships were hit",
-      "url": "https://www.france24.com/en/video/20261214-iran-says-oil-tankers-hit-naval-mines-in-strait-of-hormuz",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7014\u00b7S74",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Fitch forecasts India GDP growth slowing to 7% in 2027 and 6.7% in 2028 amid AI automation and rising costs",
-      "url": "https://www.livemint.com/economy/indias-gdp-growth-to-slow-to-7-in-2027-flags-risks-from-ai-automation-higher-costs-fitch-hereswhat-report-sa-11797241689502.html",
-      "source_name": "Livemint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7014\u00b7S171",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "White House holds hearing on whether Fed Governor Lisa Cook committed mortgage fraud",
-      "url": "https://www.semafor.com/article/12/14/2026/white-house-proceeds-with-fed-hearing",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7013\u00b7S98",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EN"
-      ],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition"
-      ],
-      "headline": "UK blames Russia's FSB Centre 16 for June 2026 cyberattack on British energy infrastructure and announces sanctions",
-      "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Companies",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],
