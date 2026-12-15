@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:57:47Z",
+  "updated_at": "2026-12-15T05:01:34Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 27,
+      "stream_count": 24,
       "tripwire_alert": true,
-      "weight": 36
+      "weight": 33
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": true,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -517,9 +517,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2251,22 +2251,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7015\u00b7S89",
+      "accession_id": "EC\u00b7015\u00b7S95",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "GP"
+        "GP",
+        "SO"
       ],
-      "region_lens": "global",
-      "primary_class": "HI",
+      "region_lens": "india",
+      "primary_class": "EC",
       "secondary_classes": [
-        "GP"
+        "GP",
+        "SO"
       ],
-      "themes": [],
-      "headline": "US judge dismisses criminal case against James Comey citing missed 10-year legal deadline",
-      "url": "https://www.ft.com/content/5d04c8ae-5ebe-4433-8257-1c1e774503b2?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India and the United States signed an interim trade deal targeting $500 billion in bilateral trade by 2030 at the G20 summit in Miami",
+      "url": "https://scroll.in/latest/1097749/india-united-states-sign-trade-deal?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2286,30 +2291,6 @@
         "india-in-the-world"
       ],
       "headline": "US and India sign a trade deal worth more than $500 billion at the G20 summit in Doral, Florida",
-      "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7015\u00b7S82",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "US and India sign $500 billion interim trade deal at G20 summit in Doral, Florida",
       "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
       "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
@@ -2337,6 +2318,29 @@
       "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "tariff-rerouting-vs-real-relocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7015\u00b7S102",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "EU plans to ban employers from firing workers using AI alone under forthcoming Quality Jobs Act",
+      "url": "https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-agents-and-labor-sorting",
       "secondary_thread_slug": ""
     }
   ],
