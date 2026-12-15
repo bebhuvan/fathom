@@ -184,6 +184,19 @@ const utility: Array<[Current, string, string]> = [
       </ul>
     </nav>
   </div>
+  {home && (
+    <nav class="mast-mobile-nav" aria-label="Sections">
+      <ul>
+        {[...sections, ...utility].map(([key, href, label]) => (
+          <li>
+            <a href={href} aria-current={key === current ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
   <div class="mast-main mg">
     <a class="mast-name" href="/" aria-current={home ? "page" : undefined}>
       {site.name}
@@ -248,8 +261,9 @@ const utility: Array<[Current, string, string]> = [
     </span>
   </a>
   <ul>
-    {home
-      ? contents.map((c) => (
+    {home ? (
+      <>
+        {contents.map((c) => (
           <li>
             <a href={c.href} data-sec={c.href.slice(1)}>
               <span class="sb-mark" aria-hidden="true">
@@ -258,14 +272,26 @@ const utility: Array<[Current, string, string]> = [
               <span class="sb-word">{c.title}</span>
             </a>
           </li>
-        ))
-      : [...sections, ...utility].map(([key, href, label]) => (
-          <li>
-            <a href={href} aria-current={key === current ? "page" : undefined}>
-              {label}
-            </a>
-          </li>
         ))}
+        {[...sections.filter(([k]) => k !== "new" && k !== "questions"), ...utility].map(
+          ([key, href, label], idx) => (
+            <li class={idx === 0 ? "sb-sep" : undefined}>
+              <a class="sb-link" href={href} aria-current={key === current ? "page" : undefined}>
+                {label}
+              </a>
+            </li>
+          ),
+        )}
+      </>
+    ) : (
+      [...sections, ...utility].map(([key, href, label]) => (
+        <li>
+          <a href={href} aria-current={key === current ? "page" : undefined}>
+            {label}
+          </a>
+        </li>
+      ))
+    )}
   </ul>
   <a class="sb-search" href="/search/" aria-label="Search">
     <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
