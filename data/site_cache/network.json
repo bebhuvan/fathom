@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T05:01:34Z",
+  "updated_at": "2026-12-15T07:12:14Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 24,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 33
+      "weight": 34
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 11,
       "tripwire_alert": false,
-      "weight": 13
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2251,7 +2251,53 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7015\u00b7S95",
+      "accession_id": "GP\u00b7015\u00b7S114",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Vietnam signed a US trade deal eliminating nearly all tariffs on American goods and agreed to buy 20 Boeing jets",
+      "url": "https://www.scmp.com/week-asia/economics/article/3378128/what-vietnams-us-trade-deal-leaves-unresolved-after-g20-signing",
+      "source_name": "South China Morning Post \u2014 Asia",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7015\u00b7S127",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "ixigo acquires up to 81.59% controlling stake in Yatra in an all-cash deal valued at up to Rs 1,408.33 crore",
+      "url": "https://www.medianama.com/2026/12/223-ixigo-acquire-majority-stake-yatra/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7015\u00b7S111",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2272,6 +2318,50 @@
       "headline": "India and the United States signed an interim trade deal targeting $500 billion in bilateral trade by 2030 at the G20 summit in Miami",
       "url": "https://scroll.in/latest/1097749/india-united-states-sign-trade-deal?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7015\u00b7S124",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Oracle cloud infrastructure revenue jumps to $10 billion in fiscal Q2 ended Nov. 30, more than doubling on AI demand",
+      "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7015\u00b7S120",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "US federal judge dismisses criminal case against James Comey for leaking classified information after prosecutors miss 10-year legal deadline",
+      "url": "https://www.ft.com/content/5d04c8ae-5ebe-4433-8257-1c1e774503b2?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2318,29 +2408,6 @@
       "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "tariff-rerouting-vs-real-relocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7015\u00b7S102",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "EU plans to ban employers from firing workers using AI alone under forthcoming Quality Jobs Act",
-      "url": "https://www.politico.eu/article/eu-seeks-limits-ai-running-workplace/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-agents-and-labor-sorting",
       "secondary_thread_slug": ""
     }
   ],
