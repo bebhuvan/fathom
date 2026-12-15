@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T07:12:14Z",
+  "updated_at": "2026-12-15T09:12:31Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 16,
+      "stream_count": 18,
       "tripwire_alert": true,
-      "weight": 24
+      "weight": 26
     },
     {
       "slug": "economics-of-foundation-models",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 27,
       "tripwire_alert": true,
-      "weight": 34
+      "weight": 36
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 14
+      "weight": 12
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -517,9 +517,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -617,9 +617,9 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2251,24 +2251,45 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7015\u00b7S114",
+      "accession_id": "HI\u00b7015\u00b7S130",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
-        "EC"
+        "GP"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
+      "region_lens": "global",
+      "primary_class": "HI",
       "secondary_classes": [
-        "EC"
+        "GP"
+      ],
+      "themes": [],
+      "headline": "The International Court of Justice ruled Myanmar committed genocide against the Rohingya by nine votes to six",
+      "url": "https://www.ejiltalk.org/no-citizenship-order-but-no-nvc-either-reading-the-restitution-measures-in-gambia-v-myanmar/",
+      "source_name": "EJIL: Talk! (International Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7015\u00b7S145",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "SO"
       ],
       "themes": [
-        "chokepoints"
+        "india-in-the-world"
       ],
-      "headline": "Vietnam signed a US trade deal eliminating nearly all tariffs on American goods and agreed to buy 20 Boeing jets",
-      "url": "https://www.scmp.com/week-asia/economics/article/3378128/what-vietnams-us-trade-deal-leaves-unresolved-after-g20-signing",
-      "source_name": "South China Morning Post \u2014 Asia",
+      "headline": "India-U.S. trade deal moves forward without set tariffs and will not be signed during the Modi-Trump G20 meet",
+      "url": "https://www.thehindu.com/business/Economy/india-us-deal-moves-forward-but-tariffs-not-set-and-other-terms-largely-the-same-as-in-february/article71816993.ece",
+      "source_name": "The Hindu Business",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2297,7 +2318,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7015\u00b7S111",
+      "accession_id": "EC\u00b7015\u00b7S143",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Congress says the interim India-U.S. trade deal is opaque in content and heavily favors the US",
+      "url": "https://scroll.in/latest/1097751/trade-deal-opaque-in-content-heavily-in-favour-of-us-says-congress?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7015\u00b7S128",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2341,27 +2382,6 @@
       "headline": "Oracle cloud infrastructure revenue jumps to $10 billion in fiscal Q2 ended Nov. 30, more than doubling on AI demand",
       "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
       "source_name": "CNBC World News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7015\u00b7S120",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "US federal judge dismisses criminal case against James Comey for leaking classified information after prosecutors miss 10-year legal deadline",
-      "url": "https://www.ft.com/content/5d04c8ae-5ebe-4433-8257-1c1e774503b2?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
