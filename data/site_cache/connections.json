@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T13:47:04Z",
+  "updated_at": "2026-12-15T15:03:41Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 8,
       "corroborating_count": 1,
-      "stream_count": 19,
+      "stream_count": 17,
       "tripwire_alert": true,
-      "weight": 28
+      "weight": 26
     },
     {
       "slug": "economics-of-foundation-models",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 28,
+      "stream_count": 27,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 37
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 12,
+      "stream_count": 13,
       "tripwire_alert": false,
-      "weight": 15
+      "weight": 16
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2284,23 +2284,101 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "SC\u00b7016\u00b7S55",
+      "accession_id": "SC\u00b7016\u00b7S90",
       "kind": "stream",
       "domain_code": "SC",
       "domain_name": "Science & Biology",
-      "secondary_domains": [],
-      "region_lens": "global",
+      "secondary_domains": [
+        "SO",
+        "GP"
+      ],
+      "region_lens": "india",
       "primary_class": "SC",
-      "secondary_classes": [],
+      "secondary_classes": [
+        "SO",
+        "GP"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Coal mine explosion in West Bengal's Chinakuri No. 3 Colliery killed two workers and left 48 feared trapped underground",
+      "url": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+      "source_name": "NPR World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7016\u00b7S104",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "India inaugurates first commercial-scale rare-earth permanent magnet plant at IDA Bollaram near Hyderabad on December 14, 2026",
+      "url": "https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "midstream-refining-concentration",
+      "secondary_thread_slug": "india-electronics-value-add"
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S83",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC",
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC",
+        "GP"
+      ],
       "themes": [
         "ai-and-power",
-        "science-and-biotech"
+        "chokepoints"
       ],
-      "headline": "AlphaFold predicts protein shapes but does not explain why proteins fold, Aeon essay argues",
-      "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
-      "source_name": "Aeon Essays",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "headline": "Billions in restricted Nvidia Blackwell, H100, and H200 AI chips reached Chinese-government-connected firms despite US export bans",
+      "url": "https://www.justsecurity.org/166538/nvidia-chips-china-what-trump-admin-knew/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-chips-china-what-trump-admin-knew",
+      "source_name": "Just Security",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "HI\u00b7016\u00b7S86",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "ICJ rules 9-6 that Myanmar committed genocide against the Rohingya during 2017 clearance operations, ordering restitution and compensation",
+      "url": "https://www.justsecurity.org/166036/collection-gambia-myanmar-icj/?utm_source=rss&utm_medium=rss&utm_campaign=collection-gambia-myanmar-icj",
+      "source_name": "Just Security",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2368,28 +2446,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7016\u00b7S12",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "The International Court of Justice ruled Myanmar committed genocide against the Rohingya by nine votes to six",
-      "url": "https://www.ejiltalk.org/no-citizenship-order-but-no-nvc-either-reading-the-restitution-measures-in-gambia-v-myanmar/",
-      "source_name": "EJIL: Talk! (International Law)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7016\u00b7S11",
+      "accession_id": "GP\u00b7016\u00b7S87",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2402,7 +2459,7 @@
         "EN"
       ],
       "themes": [],
-      "headline": "Serbian munitions factory explosion kills 14, injures 1,700, leaving only one other TNT-producing facility in the EU",
+      "headline": "Blast at Serbian arms factory near Belgrade killed 14 people and threatened Europe's already tight TNT supply for artillery and drones",
       "url": "https://www.ft.com/content/95e9dc76-f8d5-45ae-92b4-8e3656eda078?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
       "provenance_glyph": "\u25c6",
@@ -2431,29 +2488,6 @@
       "headline": "India and the United States signed an interim trade deal targeting $500 billion in bilateral trade by 2030 at the G20 summit in Miami",
       "url": "https://scroll.in/latest/1097749/india-united-states-sign-trade-deal?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7016\u00b7S63",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Oracle cloud infrastructure revenue jumps to $10 billion in fiscal Q2 ended Nov. 30, more than doubling on AI demand",
-      "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
-      "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
