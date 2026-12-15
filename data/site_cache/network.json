@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:03:41Z",
+  "updated_at": "2026-12-15T17:12:14Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 8,
       "corroborating_count": 1,
-      "stream_count": 17,
+      "stream_count": 18,
       "tripwire_alert": true,
-      "weight": 26
+      "weight": 27
     },
     {
       "slug": "economics-of-foundation-models",
@@ -357,9 +357,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "midstream-refining-concentration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 12,
       "tripwire_alert": false,
-      "weight": 16
+      "weight": 15
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -637,9 +637,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -2284,6 +2284,29 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "GP\u00b7016\u00b7S116",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Trump administration uses Europe\u2019s dependence on American technology to pressure the EU to weaken its digital rules across three coercion fronts",
+      "url": "https://ecfr.eu/publication/mightier-than-the-sword-the-eus-legal-armoury-against-us-tech-coercion/",
+      "source_name": "European Council on Foreign Relations (ECFR)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "SC\u00b7016\u00b7S90",
       "kind": "stream",
       "domain_code": "SC",
@@ -2333,22 +2356,19 @@
       "secondary_thread_slug": "india-electronics-value-add"
     },
     {
-      "accession_id": "AI\u00b7016\u00b7S83",
+      "accession_id": "AI\u00b7016\u00b7S111",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "EC",
         "GP"
       ],
       "region_lens": "china-asia",
       "primary_class": "AI",
       "secondary_classes": [
-        "EC",
         "GP"
       ],
       "themes": [
-        "ai-and-power",
         "chokepoints"
       ],
       "headline": "Billions in restricted Nvidia Blackwell, H100, and H200 AI chips reached Chinese-government-connected firms despite US export bans",
@@ -2356,7 +2376,28 @@
       "source_name": "Just Security",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S110",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [],
+      "headline": "Tesla wins EU approval for hands-off assisted driving software after countries covering two-thirds of the EU population vote in favor",
+      "url": "https://www.ft.com/content/d260038e-c603-47e5-bbc9-25c2d569dbb2?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Companies",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "HI\u00b7016\u00b7S86",
@@ -2446,51 +2487,54 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7016\u00b7S87",
+      "accession_id": "GP\u00b7016\u00b7S108",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EN"
-      ],
-      "themes": [],
-      "headline": "Blast at Serbian arms factory near Belgrade killed 14 people and threatened Europe's already tight TNT supply for artillery and drones",
-      "url": "https://www.ft.com/content/95e9dc76-f8d5-45ae-92b4-8e3656eda078?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Companies",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7016\u00b7S01",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP",
+        "EC",
         "SO"
       ],
-      "region_lens": "india",
-      "primary_class": "EC",
+      "region_lens": "china-asia",
+      "primary_class": "GP",
       "secondary_classes": [
-        "GP",
+        "EC",
         "SO"
       ],
       "themes": [
         "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "India and the United States signed an interim trade deal targeting $500 billion in bilateral trade by 2030 at the G20 summit in Miami",
-      "url": "https://scroll.in/latest/1097749/india-united-states-sign-trade-deal?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
+      "headline": "Vietnam signs a US trade deal eliminating tariffs on nearly all US imports and committing to billions in US aircraft and agricultural purchases",
+      "url": "https://www.scmp.com/week-asia/economics/article/3378128/what-vietnams-us-trade-deal-leaves-unresolved-after-g20-signing",
+      "source_name": "South China Morning Post \u2014 Asia",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S109",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "ai-and-power"
+      ],
+      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
+      "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     }
   ],
   "borderline_eic_queue": [
