@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T19:16:13Z",
+  "updated_at": "2026-12-15T21:02:30Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 27,
       "tripwire_alert": true,
-      "weight": 35
+      "weight": 37
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -417,9 +417,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": true,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 11,
       "tripwire_alert": false,
-      "weight": 13
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -497,9 +497,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -557,7 +557,7 @@
       "status": "OPEN",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
       "weight": 1
     },
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2284,7 +2284,7 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7016\u00b7S130",
+      "accession_id": "GP\u00b7016\u00b7S157",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2299,9 +2299,74 @@
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Trump rejects any 'globalist regime' for AI regulation at G20 summit in Miami while defending war on Iran and debating Ukraine",
-      "url": "https://www.al-monitor.com/originals/2026/12/trump-rejects-ai-guardrails-ukraine-returns-haunt-g20",
-      "source_name": "Al-Monitor (Middle East)",
+      "headline": "Britain\u2019s military drew up Arculus and Brasspipe war plans for a possible Russian attack on the UK and NATO",
+      "url": "https://meduza.io/en/news/2026/12/15/british-military-has-drawn-up-two-plans-in-event-of-russian-attack",
+      "source_name": "Meduza (English)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S158",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "critical-minerals",
+        "ai-and-power"
+      ],
+      "headline": "China dominates global LiDAR markets and leverages controls on inputs, components, and critical minerals to constrain competing technologies",
+      "url": "https://jamestown.org/lidar-exposes-spillover-of-beijings-export-controls/",
+      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S156",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Twenty-four US states sued to block a CFTC rule allowing prediction markets to offer sports gambling nationwide",
+      "url": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/",
+      "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7016\u00b7S159",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "EU member states backed adding two Indian shipbreaking yards at Alang-Sosiya to the bloc\u2019s approved recycling list despite opposition",
+      "url": "https://gcaptain.com/eu-states-back-indian-shipbreaking-yards-after-months-of-opposition/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2370,6 +2435,29 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S149",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Google, DeepMind, and MIT FutureTech analyzed over 1 million scientific AI interactions and surveyed more than 1,600 scientists",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "source_name": "Google AI Blog",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": "ai-agents-and-labor-sorting"
     },
     {
       "accession_id": "GP\u00b7016\u00b7S116",
@@ -2467,7 +2555,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7016\u00b7S123",
+      "accession_id": "AI\u00b7016\u00b7S142",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2480,7 +2568,7 @@
         "EN"
       ],
       "themes": [],
-      "headline": "European Union governments approved Tesla's assisted driving software for rollout across the entire bloc after countries representing two-thirds of the EU population voted in favor",
+      "headline": "Tesla wins EU approval for hands-off assisted driving software after countries covering two-thirds of EU population vote in favour",
       "url": "https://www.ft.com/content/d260038e-c603-47e5-bbc9-25c2d569dbb2?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
       "provenance_glyph": "\u25c6",
@@ -2529,49 +2617,6 @@
       "source_name": "Just Security",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7016\u00b7S40",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Qatar restarts nearly all undamaged LNG production units at Ras Laffan export facility, Bloomberg satellite analysis shows",
-      "url": "https://gcaptain.com/qatar-appears-to-resume-nearly-all-operable-lng-production-units/",
-      "source_name": "gCaptain (Maritime & Chokepoints)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7016\u00b7S69",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "critical-minerals",
-        "india-in-the-world"
-      ],
-      "headline": "Only 6 percent of India's 2.7 million tonnes of select critical-mineral imports came from Australia in FY2025",
-      "url": "https://ieefa.org/articles/only-6-indias-27mt-select-critical-mineral-imports-were-australia-fy2025-despite",
-      "source_name": "IEEFA (Energy Economics & Financial Analysis)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": ""
     }
   ],
