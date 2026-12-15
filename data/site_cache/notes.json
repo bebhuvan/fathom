@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-12T15:39:08Z",
+  "updated_at": "2026-12-15T02:29:35Z",
   "notes": [
+    {
+      "id": "note-2026-12-15-am",
+      "edition_slug": "edition-2026-12-15-am",
+      "edition_no": 15,
+      "published_at": "2026-12-15T02:29:35Z",
+      "kicker": "Disaster & Development",
+      "headline": "The Typhoon Tax on Philippine Housing",
+      "paragraphs": [
+        [
+          {
+            "text": "A 10% increase in typhoon gusts raises damage by 0.66 points for houses with strong walls, but by 2.26 points for houses with strong roofs. That gap, reported in "
+          },
+          {
+            "text": "two decades of Philippine housing and typhoon data",
+            "url": "https://openknowledge.worldbank.org/entities/publication/2391d0e4-2fb0-4c9d-a418-d4f592a5222a"
+          },
+          {
+            "text": ", is not merely about engineering. It is about which materials households can afford to replace, and when "
+          },
+          {
+            "text": "the World Bank working paper",
+            "url": "https://openknowledge.worldbank.org/entities/publication/2391d0e4-2fb0-4c9d-a418-d4f592a5222a"
+          },
+          {
+            "text": " finds that typhoon exposure leads to stronger housing, especially roofs, the aggregate improvement conceals a distributional problem: poorer municipalities benefit less because they cannot finance the upgrades that turn repeated exposure into resilience."
+          }
+        ],
+        [
+          {
+            "text": "The mechanism is straightforward but politically inconvenient. Roofs are upgraded relatively quickly and across municipalities; wall improvements take longer and appear three years later. A household facing another storm can patch the most exposed surface, but replacing walls requires more labor, more cash, and often proof that the household will still be there when the next typhoon arrives. Disaster aid that arrives after the storm and leaves once the roof is fixed therefore buys adaptation in the cheapest form, while the more expensive adaptation remains the household's own problem."
+          }
+        ],
+        [
+          {
+            "text": "This turns resilience into a distributional institution. Repeated disasters do not simply punish poor households; they sort them into those able to convert exposure into capital and those forced to keep rebuilding the same vulnerable asset. The World Bank's finding that gains are weaker in poor municipalities is therefore a warning about the design of recovery spending, not a footnote. If public money subsidizes construction quality rather than merely repairing damage, it can change the slope of that sorting process."
+          }
+        ],
+        [
+          {
+            "text": "The policy implication is that the timing and composition of aid matter more than its headline volume. A roof-first program may be the fastest way to reduce immediate losses, but it can leave the poorest municipalities trapped in a cycle of repeated wall replacement. The better test is not whether post-typhoon housing looks stronger on average; it is whether the strength gain reaches households that could not have financed it alone. On that measure, exposure alone is a poor proxy for resilience."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-12-am",
       "edition_slug": "edition-2026-12-12-am",

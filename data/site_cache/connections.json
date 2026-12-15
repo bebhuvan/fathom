@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:52:50Z",
+  "updated_at": "2026-12-15T02:33:50Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -156,9 +156,18 @@
       "guide_b": "science-and-biotech",
       "class_a": "AI",
       "class_b": "SC",
-      "verified_crossings": 4,
-      "latest_reason": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development.",
+      "verified_crossings": 5,
+      "latest_reason": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration.",
       "link_kind": "SHARED_ACTOR"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "chokepoints",
+      "class_a": "AI",
+      "class_b": "GP",
+      "verified_crossings": 4,
+      "latest_reason": "Both questions show US pressure on China leaking through third-country intermediaries rather than achieving clean decoupling.",
+      "link_kind": "SHARED_MECHANISM"
     },
     {
       "guide_a": "chokepoints",
@@ -167,15 +176,6 @@
       "class_b": "EN",
       "verified_crossings": 3,
       "latest_reason": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau.",
-      "link_kind": "POLICY_SPILLOVER"
-    },
-    {
-      "guide_a": "ai-and-power",
-      "guide_b": "chokepoints",
-      "class_a": "AI",
-      "class_b": "GP",
-      "verified_crossings": 3,
-      "latest_reason": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph.",
       "link_kind": "POLICY_SPILLOVER"
     },
     {
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +293,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.",
       "status": "INFLECTING",
-      "knot_count": 6,
+      "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 16,
-      "tripwire_alert": false,
-      "weight": 23
+      "stream_count": 18,
+      "tripwire_alert": true,
+      "weight": 26
     },
     {
       "slug": "economics-of-foundation-models",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 9,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 27,
       "tripwire_alert": true,
-      "weight": 34
+      "weight": 36
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -413,13 +413,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative. OpenAI's latest disclosure deepens the uncertainty: its per-query metrics mask heavy users, cover only about a quarter of inference capacity, and exclude training and API traffic, so actual AI power demand may be far higher than headline figures imply.",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 3,
-      "tripwire_alert": false,
-      "weight": 5
+      "stream_count": 4,
+      "tripwire_alert": true,
+      "weight": 7
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 7,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 12
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -493,13 +493,13 @@
       "catalogue_class": "GP",
       "catalogue_class_name": "Geopolitics & Statecraft",
       "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-      "story_so_far": "U.S. tariffs on China peaked at 51% in May 2025 before falling to 21% by September 2026. China's share of U.S. imports fell seven points, yet its share of value added in those imports dropped only two points between 2017 and 2024, suggesting tariffs shifted routing more than they rebuilt domestic capacity.\n\nBeijing's April 2025 licensing rules on seven rare earths and magnets cut magnet exports 74% year over year by May 2025, halting Ford auto lines. The tariff decline followed the Geneva truce, the Busan summit, and a Supreme Court ruling striking down emergency-powers tariffs, with over half the drop occurring before the Court acted. Meanwhile, an IMF-staffed NBER model shows a hypothetical coalition of eight middle powers could raise welfare by up to 2.112% for the UK through deep integration, but Bruegel finds the EU-CPTPP axis stuck on non-binding pledges because of CPTPP's diverse membership, weak institutional structure, and insufficient EU political commitment.",
+      "story_so_far": "U.S. tariffs on China peaked at 51% in May 2025 before falling to 21% by September 2026. China's share of U.S. imports fell seven points, yet its share of value added in those imports dropped only two points between 2017 and 2024, suggesting tariffs shifted routing more than they rebuilt domestic capacity.\n\nBeijing's April 2025 rare-earth licensing rules cut magnet exports 74% year over year by May 2025, halting Ford auto lines. The tariff decline followed the Geneva truce, the Busan summit, and a Supreme Court ruling striking down emergency-powers tariffs, with over half the drop occurring before the Court acted. Eyck Freymann's research now adds a second layer: distant blockades fail because neutral arbitrage, stockpiles, and diplomatic friction undermine enforcement and can strengthen Beijing, implying that tariff pressure may similarly leak through third countries rather than force genuine reshoring.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
       "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -517,9 +517,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -653,13 +653,13 @@
       "catalogue_class": "HI",
       "catalogue_class_name": "History, Law & Institutions",
       "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-      "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability. The law delegates at least eight major FERC rulemakings and requires every federal agency to revise NEPA procedures by June, yet implementation falls to a Trump administration with a depleted workforce. Scholars warn early results could fast-track harmful projects while shielding allies from accountability, with benefits like transmission support taking years to materialize.",
+      "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability. New evidence from New Mexico's RETA study shows the state still requires $2.6 billion for three 'least-regret' projects to address seasonal congestion that permitting speed alone cannot fix, revealing a physical topology problem no shortcut can rewire.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
       "stream_count": 0,
-      "tripwire_alert": false,
-      "weight": 2
+      "tripwire_alert": true,
+      "weight": 3
     },
     {
       "slug": "ai-formal-math-and-scientific-discovery",
@@ -676,10 +676,10 @@
       "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. The breadth of a single method resolving multiple famous conjectures, plus unrefereed AI-generated papers, deepens the tension between mechanical verification and human understanding.",
       "status": "INFLECTING",
       "knot_count": 2,
-      "corroborating_count": 1,
+      "corroborating_count": 2,
       "stream_count": 6,
-      "tripwire_alert": true,
-      "weight": 9
+      "tripwire_alert": false,
+      "weight": 10
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -873,6 +873,103 @@
       ]
     },
     {
+      "thread_a": "export-controls-vs-open-weight-diffusion",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "guide_a": "ai-and-power",
+      "guide_b": "chokepoints",
+      "domain_a": "AI",
+      "domain_b": "GP",
+      "class_a": "AI",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 4,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions show US pressure on China leaking through third-country intermediaries rather than achieving clean decoupling.",
+      "last_crossed_at": "2026-12-15",
+      "crossings_history": [
+        {
+          "id": "b9d84d1b01f525b7",
+          "date": "2026-12-15",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions show US pressure on China leaking through third-country intermediaries rather than achieving clean decoupling."
+        },
+        {
+          "id": "a99dfe751f131cfa",
+          "date": "2026-12-13",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
+        },
+        {
+          "id": "4611430bc5303672",
+          "date": "2026-12-12",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions."
+        },
+        {
+          "id": "d22f992e5d433d9a",
+          "date": "2026-12-11",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "China's rare-earth export controls disrupted U.S. auto production and helped force the U.S. tariff retreat from 51% to 21%."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "17d7c0a09b4b855e",
+          "title": "US and China leaders set to meet fresh talks",
+          "url": "https://www.semafor.com/article/12/14/2026/us-and-china-leaders-set-to-meet-fresh-talks",
+          "source_name": "Semafor",
+          "published_at": "2026-12-14T11:47:41Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "ee86f4b0f939d2bd",
+          "title": "China Changed the Rules of Trade War",
+          "url": "https://rbaldwin.substack.com/p/china-changed-the-rules-of-trade",
+          "source_name": "Richard Baldwin Substack",
+          "published_at": "2026-12-11T08:22:33Z",
+          "catalogue_class": "GP",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "d05386fe8edfa57f",
+          "title": "China Warns of Possible Retaliation After Nvidia Curbs",
+          "url": "https://www.bloomberg.com/news/videos/2026-12-11/china-warns-of-possible-retaliation-after-nvidia-curbs-video",
+          "source_name": "Bloomberg Technology",
+          "published_at": "2026-12-11T05:55:27Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true
+        },
+        {
+          "item_id": "f838f6215f8b41f7",
+          "title": "China\u2019s growing retaliatory toolkit",
+          "url": "https://www.brookings.edu/articles/chinas-growing-retaliatory-toolkit/",
+          "source_name": "Brookings Institution",
+          "published_at": "2026-12-11T14:44:51Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "ai-agents-and-labor-sorting",
       "thread_b": "ai-security-evals-and-cyber-offense",
       "guide_a": "ai-and-power",
@@ -929,84 +1026,6 @@
           "source_name": "Anthropic Research",
           "published_at": "2026-12-10T00:00:00Z",
           "catalogue_class": "AI",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        }
-      ]
-    },
-    {
-      "thread_a": "export-controls-vs-open-weight-diffusion",
-      "thread_b": "tariff-rerouting-vs-real-relocation",
-      "guide_a": "ai-and-power",
-      "guide_b": "chokepoints",
-      "domain_a": "AI",
-      "domain_b": "GP",
-      "class_a": "AI",
-      "class_b": "GP",
-      "is_cross_guide": true,
-      "is_cross_class": true,
-      "weight": 3,
-      "link_kind": "POLICY_SPILLOVER",
-      "verb_label": "Policy spillover",
-      "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph.",
-      "last_crossed_at": "2026-12-13",
-      "crossings_history": [
-        {
-          "id": "a99dfe751f131cfa",
-          "date": "2026-12-13",
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
-        },
-        {
-          "id": "4611430bc5303672",
-          "date": "2026-12-12",
-          "link_kind": "SHARED_ACTOR",
-          "reason_sentence": "China's threat to retaliate against U.S. chip export curbs links semiconductor controls to broader tariff and trade tensions."
-        },
-        {
-          "id": "d22f992e5d433d9a",
-          "date": "2026-12-11",
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "China's rare-earth export controls disrupted U.S. auto production and helped force the U.S. tariff retreat from 51% to 21%."
-        }
-      ],
-      "receipts": [
-        {
-          "item_id": "ee86f4b0f939d2bd",
-          "title": "China Changed the Rules of Trade War",
-          "url": "https://rbaldwin.substack.com/p/china-changed-the-rules-of-trade",
-          "source_name": "Richard Baldwin Substack",
-          "published_at": "2026-12-11T08:22:33Z",
-          "catalogue_class": "GP",
-          "provenance_kind": "writer",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25cf",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "d05386fe8edfa57f",
-          "title": "China Warns of Possible Retaliation After Nvidia Curbs",
-          "url": "https://www.bloomberg.com/news/videos/2026-12-11/china-warns-of-possible-retaliation-after-nvidia-curbs-video",
-          "source_name": "Bloomberg Technology",
-          "published_at": "2026-12-11T05:55:27Z",
-          "catalogue_class": "AI",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "paywall-lock",
-          "has_paywall": true
-        },
-        {
-          "item_id": "f838f6215f8b41f7",
-          "title": "China\u2019s growing retaliatory toolkit",
-          "url": "https://www.brookings.edu/articles/chinas-growing-retaliatory-toolkit/",
-          "source_name": "Brookings Institution",
-          "published_at": "2026-12-11T14:44:51Z",
-          "catalogue_class": "VA",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -1288,6 +1307,46 @@
           "provenance_glyph": "\u25c6",
           "ui_icon": "open-article",
           "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "ai-formal-math-and-scientific-discovery",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "guide_a": "science-and-biotech",
+      "guide_b": "ai-and-power",
+      "domain_a": "SC",
+      "domain_b": "AI",
+      "class_a": "SC",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration.",
+      "last_crossed_at": "2026-12-15",
+      "crossings_history": [
+        {
+          "id": "13f1e7b682114aab",
+          "date": "2026-12-15",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "86bf228cc05e0285",
+          "title": "Is mathematics solved? How AI took over a field in four years",
+          "url": "https://www.nature.com/articles/d41586-026-04090-z",
+          "source_name": "Nature",
+          "published_at": "2026-12-14T00:00:00Z",
+          "catalogue_class": "SC",
+          "provenance_kind": "research",
+          "provenance_wash": "research",
+          "provenance_glyph": "\u25b2",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true
         }
       ]
     },
@@ -2193,7 +2252,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7014\u00b7S174",
+      "accession_id": "GP\u00b7015\u00b7S33",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2216,141 +2275,26 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7014\u00b7S167",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "ai-and-power"
-      ],
-      "headline": "World leaders arrive in Florida for Trump-hosted G20 summit as Putin joins via video link",
-      "url": "https://www.france24.com/en/video/20261214-world-leaders-arrive-for-trump-hosted-g20-putin-to-join-on-zoom",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7014\u00b7S91",
+      "accession_id": "AI\u00b7015\u00b7S65",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "US Commerce Department's remote-access rule, in force since Nov 19, blocks Chinese-parented firms from renting AI compute in third countries",
-      "url": "https://www.justsecurity.org/167262/washington-taiwan-export-control-ai-chips/?utm_source=rss&utm_medium=rss&utm_campaign=washington-taiwan-export-control-ai-chips",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SO\u00b7014\u00b7S118",
-      "kind": "stream",
-      "domain_code": "SO",
-      "domain_name": "Society & Demography",
-      "secondary_domains": [
-        "EN",
-        "SC"
-      ],
-      "region_lens": "india",
-      "primary_class": "SO",
-      "secondary_classes": [
-        "EN",
-        "SC"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Coal mine explosion at Chinakuri No. 3 Colliery in West Bengal kills one and traps around 50 workers",
-      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7014\u00b7S88",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
+        "HI"
       ],
       "region_lens": "global",
-      "primary_class": "EC",
+      "primary_class": "AI",
       "secondary_classes": [
-        "GP"
+        "HI"
       ],
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Russian sanctions-evasion network A7 moved more than $10 billion in Tether USDT over six months in 2025, FT finds",
-      "url": "https://meduza.io/en/news/2026/12/14/russian-payment-network-built-to-evade-sanctions-moved-more-than-10-billion-in-tether-s-stablecoin-in-just-six-months-ft-investigation-finds",
-      "source_name": "Meduza (English)",
+      "headline": "OpenAI and Hyperdimensional debate whether independent third-party technical assessment can anchor frontier AI governance",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "source_name": "OpenAI News",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "dollar-hegemony-and-sanctions-plumbing",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7014\u00b7S135",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Supreme Court orders immediate closure of 198 tanneries polluting the Palar river and slams the Tamil Nadu pollution board",
-      "url": "https://www.thehindu.com/news/national/sc-slams-tamil-nadu-pollution-board-orders-immediate-closure-of-198-tanneries-polluting-palar-river/article71813836.ece",
-      "source_name": "The Hindu Sci-Tech",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7014\u00b7S121",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "QatarEnergy cuts LNG supplies to Petronet by a third in 2027 under a long-term contract",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/qatarenergy-cuts-2027-lng-supply-to-top-indian-buyer-by-a-third",
-      "source_name": "Bloomberg Markets",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     }
   ],

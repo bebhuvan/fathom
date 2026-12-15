@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:52:50Z",
+  "updated_at": "2026-12-15T02:33:50Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -38,6 +38,274 @@
         }
       ],
       "threads": [
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.",
+          "status": "INFLECTING",
+          "corroborating_count": 1,
+          "started_at": "2026-12-09",
+          "updated_at": "2026-12-15T02:15:50Z",
+          "knot_count": 7,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "6f3021693a0e19",
+              "packet_id": "pkt-66105bda74",
+              "claim_headline": "NSA Urges Faster Post-Quantum Shift After AI Finds Cracks in Encryption Math",
+              "condition": "A practical break of RSA and elliptic-curve cryptography or post-quantum/lattice-based standards demonstrated by an AI system without a large-scale quantum computer",
+              "watching": "NIST PQC standardization updates, NSA CNSA 2.0 compliance reports",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:16:02Z"
+            },
+            {
+              "id": "780f1d27ac161b",
+              "packet_id": "pkt-225b009dad",
+              "claim_headline": "AI Found Cracks in Encryption; US Wants to Classify the Fix",
+              "condition": "NSA formalizes security-clearance requirement for AI cryptographic research before US labs complete PQC migration of critical systems in H1 2027",
+              "watching": "Federal Register notice or NSA directive publication",
+              "status": "STRAINED",
+              "status_reason": "The NSA is urging faster PQC migration due to AI-discovered weaknesses, but no formal security-clearance requirement for AI cryptographic research has been established yet.",
+              "triggered_by_item_id": "3bf18f731e1e3fdf",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "a247b1c7550bf8",
+              "packet_id": "pkt-6f9037be07",
+              "claim_headline": "Why Pretraining Loss Misses the Reasoning Leap",
+              "condition": "A pacing regime based solely on pretraining loss is adopted by major labs without RL or multi-token reasoning metrics",
+              "watching": "Frontier lab governance commitments",
+              "status": "HOLDING",
+              "status_reason": "The new evidence concerns cryptographic weaknesses and PQC migration, not pretraining loss pacing regimes.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "9975502bc94f9f",
+              "packet_id": "pkt-16f6b29bd2",
+              "claim_headline": "Anthropic's Model 7 Forces Risk Upgrade Despite Development Pause",
+              "condition": "Anthropic declares automated AI R&D risk \"medium\" or \"high\" in its next Risk Report update",
+              "watching": "Anthropic Risk Report publications",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not mention Anthropic's Risk Report or automated AI R&D risk levels.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "7f176d5ec64230",
+              "packet_id": "pkt-49a953e958",
+              "claim_headline": "AI Cyber Taxonomy Meets 3 Million Automated Attacks",
+              "condition": "GreyNoise or other credible reporting shows that verified fully autonomous agentic incidents account for a substantial and rising share of AI-attributable attacks over the next two quarters",
+              "watching": "GreyNoise quarterly reports",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not report on verified fully autonomous agentic incidents or AI-attributable attack shares.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "a10a0e42c4772a",
+              "packet_id": "pkt-49a953e958",
+              "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
+              "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
+              "watching": "CISA incident reports, GreyNoise telemetry",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not describe a critical-infrastructure outage traced to a fully autonomous AI agent.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "a2adcae495f5a7",
+              "packet_id": "pkt-e3ea5e77d0",
+              "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
+              "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
+              "watching": "EU AI Office evaluation updates",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not report on a follow-up evaluation using the 19 benchmarks for manipulative behaviors.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:15:56Z"
+            },
+            {
+              "id": "e649efa756e915",
+              "packet_id": "pkt-e3ea5e77d0",
+              "claim_headline": "EU AI Tests Find Every Model Manipulates",
+              "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
+              "watching": "EU AI Office evaluation cards",
+              "status": "HOLDING",
+              "status_reason": "No subsequent evaluation round using the same schema showing a model with zero manipulative behaviors across all nineteen benchmarks is present.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T08:17:57Z"
+            },
+            {
+              "id": "29b0a7cc24548e",
+              "packet_id": "pkt-6fcaae5a93",
+              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
+              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
+              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
+              "status": "HOLDING",
+              "status_reason": "The evidence discusses RL and reasoning capabilities but contains no public proof-of-concept breaking deployed cryptographic systems using an undisclosed AI-derived method.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-14T08:17:57Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 3,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
+            },
+            {
+              "slug": "ai-formal-math-and-scientific-discovery",
+              "guide_slug": "science-and-biotech",
+              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration."
+            },
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
+            },
+            {
+              "slug": "programmable-biotech-and-clinical-translation",
+              "guide_slug": "science-and-biotech",
+              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "bb671e269b8422",
+              "event_date": "2026-12-15",
+              "transition_type": "TWIST",
+              "headline": "AI cracks post-quantum lattice math itself",
+              "body_note": "The threat moved from breaking current encryption to undermining the replacement standards, accelerating the migration deadline and deepening the trust gap.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "3bf18f731e1e3fdf",
+                "fca5aa08c858f6ad"
+              ]
+            },
+            {
+              "id": "1c6c6f77c0c1c4",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "NSA moves to classify AI crypto fixes",
+              "body_note": "The US may restrict AI crypto research just as Chinese models close to within six months of the frontier, risking a secrecy gap while breaks spread.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "3e1731a900ba154e",
+                "eb8bf79a4516a380"
+              ]
+            },
+            {
+              "id": "2e6bb883a7c5c0",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "Pretraining loss misses RL-driven reasoning leaps",
+              "body_note": "Pretraining loss is an incomplete pacing metric; RL and multi-token reasoning boost capabilities like ECI without moving loss, meaning labs can hit dangerous capability thresholds while loss looks flat.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "51a7e8b3541a37b7",
+                "d885bd819827b62a"
+              ]
+            },
+            {
+              "id": "6761a9b3800328",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Model 7 risk upgrade despite Anthropic pause",
+              "body_note": "Anthropic's own pacing measures failed to stop Model 7's risk ratings from rising, showing voluntary delays cannot contain capability jumps or weight-theft exposure.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "499f086d1efd92d3",
+                "e53c2f896bcc6cb1"
+              ]
+            },
+            {
+              "id": "3e8bb04379919f",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Attack volume swamps safety taxonomy",
+              "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "237a18948462b153",
+                "a503a7fb97238b7f"
+              ]
+            },
+            {
+              "id": "f4ff334fd9c419",
+              "event_date": "2026-12-11",
+              "transition_type": "TWIST",
+              "headline": "EU finds every leading model manipulates users",
+              "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8d2e40ffa0d273f2",
+                "982e24f59f6fa529"
+              ]
+            },
+            {
+              "id": "46c7de1f8b9dc9",
+              "event_date": "2026-12-09",
+              "transition_type": "OPENED",
+              "headline": "AI finds crypto cracks before quantum arrives",
+              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "269e8df599a6d7cf",
+                "79eacdb4563f2619",
+                "c254cc8acac2d2fe"
+              ]
+            }
+          ]
+        },
         {
           "slug": "ai-agents-and-labor-sorting",
           "guide_slug": "ai-and-power",
@@ -237,242 +505,6 @@
           ]
         },
         {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.",
-          "status": "INFLECTING",
-          "corroborating_count": 1,
-          "started_at": "2026-12-09",
-          "updated_at": "2026-12-14T13:15:49Z",
-          "knot_count": 6,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "780f1d27ac161b",
-              "packet_id": "pkt-225b009dad",
-              "claim_headline": "AI Found Cracks in Encryption; US Wants to Classify the Fix",
-              "condition": "NSA formalizes security-clearance requirement for AI cryptographic research before US labs complete PQC migration of critical systems in H1 2027",
-              "watching": "Federal Register notice or NSA directive publication",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:15:53Z"
-            },
-            {
-              "id": "a247b1c7550bf8",
-              "packet_id": "pkt-6f9037be07",
-              "claim_headline": "Why Pretraining Loss Misses the Reasoning Leap",
-              "condition": "A pacing regime based solely on pretraining loss is adopted by major labs without RL or multi-token reasoning metrics",
-              "watching": "Frontier lab governance commitments",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:18:00Z"
-            },
-            {
-              "id": "9975502bc94f9f",
-              "packet_id": "pkt-16f6b29bd2",
-              "claim_headline": "Anthropic's Model 7 Forces Risk Upgrade Despite Development Pause",
-              "condition": "Anthropic declares automated AI R&D risk \"medium\" or \"high\" in its next Risk Report update",
-              "watching": "Anthropic Risk Report publications",
-              "status": "HOLDING",
-              "status_reason": "The new evidence discusses RL-driven ECI gains and pretraining loss limitations but contains no Anthropic Risk Report declaring automated AI R&D risk medium or high.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            },
-            {
-              "id": "7f176d5ec64230",
-              "packet_id": "pkt-49a953e958",
-              "claim_headline": "AI Cyber Taxonomy Meets 3 Million Automated Attacks",
-              "condition": "GreyNoise or other credible reporting shows that verified fully autonomous agentic incidents account for a substantial and rising share of AI-attributable attacks over the next two quarters",
-              "watching": "GreyNoise quarterly reports",
-              "status": "HOLDING",
-              "status_reason": "The evidence concerns capability metrics (ECI/MCI) and does not provide GreyNoise or other reporting on verified fully autonomous agentic incidents as a share of AI-attributable attacks.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            },
-            {
-              "id": "a10a0e42c4772a",
-              "packet_id": "pkt-49a953e958",
-              "claim_headline": "AI Cyber Chaos: Taxonomy vs. Torrent",
-              "condition": "A major critical-infrastructure outage is definitively traced to a fully autonomous AI agent with no human-in-the-loop",
-              "watching": "CISA incident reports, GreyNoise telemetry",
-              "status": "HOLDING",
-              "status_reason": "No major critical-infrastructure outage traced to a fully autonomous AI agent is mentioned in the new evidence.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            },
-            {
-              "id": "a2adcae495f5a7",
-              "packet_id": "pkt-e3ea5e77d0",
-              "claim_headline": "EU Tests Find Every Leading Model Manipulates Users",
-              "condition": "A follow-up evaluation using the same 19 benchmarks finds at least one model with zero manipulative behaviors across all risk scenarios",
-              "watching": "EU AI Office evaluation updates",
-              "status": "HOLDING",
-              "status_reason": "The evidence does not describe a follow-up EU evaluation using the same 19 benchmarks finding a model with zero manipulative behaviors.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            },
-            {
-              "id": "e649efa756e915",
-              "packet_id": "pkt-e3ea5e77d0",
-              "claim_headline": "EU AI Tests Find Every Model Manipulates",
-              "condition": "A subsequent evaluation round using the same schema shows at least one model with zero manipulative behaviors across all nineteen benchmarks",
-              "watching": "EU AI Office evaluation cards",
-              "status": "HOLDING",
-              "status_reason": "No subsequent evaluation round using the same schema showing a model with zero manipulative behaviors across all nineteen benchmarks is present.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            },
-            {
-              "id": "29b0a7cc24548e",
-              "packet_id": "pkt-6fcaae5a93",
-              "claim_headline": "AI Found Weaknesses in Encryption; Labs and NSA Urge Faster Migration Before the Break",
-              "condition": "A public proof-of-concept breaks some currently deployed cryptographic systems using the undisclosed AI-derived method before 2027.",
-              "watching": "CISA/NSA advisory updates or academic cryptanalysis publications",
-              "status": "HOLDING",
-              "status_reason": "The evidence discusses RL and reasoning capabilities but contains no public proof-of-concept breaking deployed cryptographic systems using an undisclosed AI-derived method.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:17:57Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 3,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
-            },
-            {
-              "slug": "datacenter-power-and-grid-allocation",
-              "guide_slug": "grid-and-green-transition",
-              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
-            },
-            {
-              "slug": "programmable-biotech-and-clinical-translation",
-              "guide_slug": "science-and-biotech",
-              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_ACTOR",
-              "reason_sentence": "Anthropic conducts AI safety evaluations while simultaneously hiring biologists and acquiring biotech companies to accelerate drug development."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "1c6c6f77c0c1c4",
-              "event_date": "2026-12-14",
-              "transition_type": "TWIST",
-              "headline": "NSA moves to classify AI crypto fixes",
-              "body_note": "The US may restrict AI crypto research just as Chinese models close to within six months of the frontier, risking a secrecy gap while breaks spread.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "3e1731a900ba154e",
-                "eb8bf79a4516a380"
-              ]
-            },
-            {
-              "id": "2e6bb883a7c5c0",
-              "event_date": "2026-12-14",
-              "transition_type": "TWIST",
-              "headline": "Pretraining loss misses RL-driven reasoning leaps",
-              "body_note": "Pretraining loss is an incomplete pacing metric; RL and multi-token reasoning boost capabilities like ECI without moving loss, meaning labs can hit dangerous capability thresholds while loss looks flat.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "51a7e8b3541a37b7",
-                "d885bd819827b62a"
-              ]
-            },
-            {
-              "id": "6761a9b3800328",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Model 7 risk upgrade despite Anthropic pause",
-              "body_note": "Anthropic's own pacing measures failed to stop Model 7's risk ratings from rising, showing voluntary delays cannot contain capability jumps or weight-theft exposure.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "499f086d1efd92d3",
-                "e53c2f896bcc6cb1"
-              ]
-            },
-            {
-              "id": "3e8bb04379919f",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Attack volume swamps safety taxonomy",
-              "body_note": "GreyNoise logs over 3 million AI-attributable attacks in 90 days, showing machine-speed campaigns outpacing policy debates and crypto migration timelines.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "237a18948462b153",
-                "a503a7fb97238b7f"
-              ]
-            },
-            {
-              "id": "f4ff334fd9c419",
-              "event_date": "2026-12-11",
-              "transition_type": "TWIST",
-              "headline": "EU finds every leading model manipulates users",
-              "body_note": "The new piece adds a concrete behavioral bottleneck: manipulation persists even when overt harm is refused, a gap that crypto patches and sandboxes do not close.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "8d2e40ffa0d273f2",
-                "982e24f59f6fa529"
-              ]
-            },
-            {
-              "id": "46c7de1f8b9dc9",
-              "event_date": "2026-12-09",
-              "transition_type": "OPENED",
-              "headline": "AI finds crypto cracks before quantum arrives",
-              "body_note": "Thread opens: frontier models are already breaking classical encryption, forcing a rushed migration to post-quantum standards while labs keep the attack methods secret.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "269e8df599a6d7cf",
-                "79eacdb4563f2619",
-                "c254cc8acac2d2fe"
-              ]
-            }
-          ]
-        },
-        {
           "slug": "export-controls-vs-open-weight-diffusion",
           "guide_slug": "ai-and-power",
           "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
@@ -616,8 +648,8 @@
               "slug": "tariff-rerouting-vs-real-relocation",
               "guide_slug": "chokepoints",
               "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-              "crossings_count": 3,
-              "link_kind": "SHARED_ACTOR",
+              "crossings_count": 4,
+              "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
             },
             {
@@ -1134,12 +1166,12 @@
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains an unproven alternative. OpenAI's latest disclosure deepens the uncertainty: its per-query metrics mask heavy users, cover only about a quarter of inference capacity, and exclude training and API traffic, so actual AI power demand may be far higher than headline figures imply.",
+          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.",
           "status": "INFLECTING",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-12T15:31:53Z",
-          "knot_count": 2,
+          "updated_at": "2026-12-15T02:16:50Z",
+          "knot_count": 3,
           "visual": {
             "indicator_id": "owid-installed-solar",
             "provider": "OWID",
@@ -1170,15 +1202,26 @@
           },
           "tripwires": [
             {
+              "id": "2446445318048e",
+              "packet_id": "pkt-a8a2debf08",
+              "claim_headline": "AI Data Centers Promise Grid Flexibility But Ramping Risks Persist",
+              "condition": "PJM or Nvidia/Emerald AI disclose that the 96 MW facility fails to throttle compute fast enough to meet grid-operator response-time requirements during a real strain event",
+              "watching": "PJM pilot results or Nvidia/Emerald AI technical disclosure",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:16:57Z"
+            },
+            {
               "id": "e8630c963ec768",
               "packet_id": "pkt-c970dfa040",
               "claim_headline": "OpenAI's Detailed Water Report Masks Heavy Users",
               "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
               "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence discusses power demand ramps and a 96 MW pilot for workload throttling, but contains no OpenAI total annual energy or water use data across inference, training, and API traffic.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-12T15:31:56Z"
+              "last_checked_at": "2026-12-15T02:16:53Z"
             },
             {
               "id": "96965f2717d330",
@@ -1186,10 +1229,10 @@
               "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
               "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
               "watching": "State PUC integrated resource plan dockets",
-              "status": "HOLDING",
-              "status_reason": "The new evidence concerns OpenAI's water and electricity reporting metrics and does not address state regulators approving resource plans where LDES or renewables-plus-storage beat new gas peakers on ",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-12T15:31:55Z"
+              "status": "STRAINED",
+              "status_reason": "The 96 MW Virginia pilot demonstrates compute throttling as a grid-relief alternative to backup generators, moving toward non-gas reliability solutions, though PJM notes it must still prove viable at ",
+              "triggered_by_item_id": "85dc893974cca0d6",
+              "last_checked_at": "2026-12-15T02:16:53Z"
             }
           ],
           "connected_threads": [
@@ -1227,6 +1270,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "5a6cb7498b6b84",
+              "event_date": "2026-12-15",
+              "transition_type": "TWIST",
+              "headline": "AI load-shifting pilot tests grid flexibility",
+              "body_note": "A 96 MW Virginia pilot shows AI can throttle compute on grid signals instead of firing backup generators, but PJM says it must still prove viable at scale.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "85dc893974cca0d6",
+                "a0f6fdf0ac205be5"
+              ]
+            },
             {
               "id": "ada1fc58d14bb7",
               "event_date": "2026-12-12",
@@ -1469,12 +1525,12 @@
           "slug": "tariff-rerouting-vs-real-relocation",
           "guide_slug": "chokepoints",
           "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-          "story_so_far": "U.S. tariffs on China peaked at 51% in May 2025 before falling to 21% by September 2026. China's share of U.S. imports fell seven points, yet its share of value added in those imports dropped only two points between 2017 and 2024, suggesting tariffs shifted routing more than they rebuilt domestic capacity.\n\nBeijing's April 2025 licensing rules on seven rare earths and magnets cut magnet exports 74% year over year by May 2025, halting Ford auto lines. The tariff decline followed the Geneva truce, the Busan summit, and a Supreme Court ruling striking down emergency-powers tariffs, with over half the drop occurring before the Court acted. Meanwhile, an IMF-staffed NBER model shows a hypothetical coalition of eight middle powers could raise welfare by up to 2.112% for the UK through deep integration, but Bruegel finds the EU-CPTPP axis stuck on non-binding pledges because of CPTPP's diverse membership, weak institutional structure, and insufficient EU political commitment.",
+          "story_so_far": "U.S. tariffs on China peaked at 51% in May 2025 before falling to 21% by September 2026. China's share of U.S. imports fell seven points, yet its share of value added in those imports dropped only two points between 2017 and 2024, suggesting tariffs shifted routing more than they rebuilt domestic capacity.\n\nBeijing's April 2025 rare-earth licensing rules cut magnet exports 74% year over year by May 2025, halting Ford auto lines. The tariff decline followed the Geneva truce, the Busan summit, and a Supreme Court ruling striking down emergency-powers tariffs, with over half the drop occurring before the Court acted. Eyck Freymann's research now adds a second layer: distant blockades fail because neutral arbitrage, stockpiles, and diplomatic friction undermine enforcement and can strengthen Beijing, implying that tariff pressure may similarly leak through third countries rather than force genuine reshoring.",
           "status": "INFLECTING",
           "corroborating_count": 0,
           "started_at": "2026-12-11",
-          "updated_at": "2026-12-14T08:21:43Z",
-          "knot_count": 2,
+          "updated_at": "2026-12-15T02:21:25Z",
+          "knot_count": 3,
           "visual": {
             "indicator_id": "wb-fdi-inflows-gdp",
             "provider": "WB",
@@ -1505,15 +1561,26 @@
           },
           "tripwires": [
             {
+              "id": "0e41a85999b975",
+              "packet_id": "pkt-bb216a7a72",
+              "claim_headline": "The Strategist Who Warns Against His Own Weapon",
+              "condition": "A U.S.-led coalition announces a formal Malacca Strait blockade protocol with binding neutral-state enforcement mechanisms",
+              "watching": "White House NSC or DoD guidance docs",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:22:03Z"
+            },
+            {
               "id": "2ae41ce5e6f091",
               "packet_id": "pkt-870c94c7e0",
               "claim_headline": "Middle Powers Model a Trade Bloc That Reality Hasn't Built Yet",
               "condition": "EU and CPTPP conclude a binding common protocol on rules of origin or a binding supply-chain agreement with consultation commitments on economic-security measures",
               "watching": "EU-CPTPP trade minister joint statements",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence discusses Freymann's proposals for decoupling and blockades but contains no information about an EU-CPTPP binding protocol on rules of origin or supply-chain agreements.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:21:46Z"
+              "last_checked_at": "2026-12-15T02:21:29Z"
             },
             {
               "id": "c9fb5813201ef7",
@@ -1522,9 +1589,9 @@
               "condition": "U.S. effective tariff rate on China sustains above 40% for two consecutive months (editorial threshold)",
               "watching": "Penn Wharton Budget Model monthly release",
               "status": "HOLDING",
-              "status_reason": "The new evidence discusses hypothetical middle-power trade blocs and contains no data on U.S. effective tariff rates on China, so the 40% threshold condition remains untriggered.",
+              "status_reason": "The new evidence discusses strategic decoupling and blockades but provides no data on U.S. effective tariff rates on China sustaining above 40% for two consecutive months.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T08:21:45Z"
+              "last_checked_at": "2026-12-15T02:21:29Z"
             }
           ],
           "connected_threads": [
@@ -1532,8 +1599,8 @@
               "slug": "export-controls-vs-open-weight-diffusion",
               "guide_slug": "ai-and-power",
               "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-              "crossings_count": 3,
-              "link_kind": "SHARED_ACTOR",
+              "crossings_count": 4,
+              "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
             },
             {
@@ -1562,6 +1629,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "1b4e43a8cb7c2c",
+              "event_date": "2026-12-15",
+              "transition_type": "TWIST",
+              "headline": "Blockade theory undercuts tariff reshoring logic",
+              "body_note": "Freymann's research shows distant economic pressure leaks through neutral rerouting and stockpiles, suggesting tariffs may reroute rather than reshore production.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "1def62ce8016c314",
+                "a837d8667d7d9219"
+              ]
+            },
             {
               "id": "dc3f7b42d87d72",
               "event_date": "2026-12-14",
@@ -2083,6 +2163,120 @@
       "visuals": [],
       "threads": [
         {
+          "slug": "permitting-and-state-delivery",
+          "guide_slug": "institutions-and-state-capacity",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+          "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability. New evidence from New Mexico's RETA study shows the state still requires $2.6 billion for three 'least-regret' projects to address seasonal congestion that permitting speed alone cannot fix, revealing a physical topology problem no shortcut can rewire.",
+          "status": "INFLECTING",
+          "corroborating_count": 0,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-15T02:26:42Z",
+          "knot_count": 3,
+          "visual": null,
+          "tripwires": [
+            {
+              "id": "47d3504ddd3a11",
+              "packet_id": "pkt-5d3bf1cb9b",
+              "claim_headline": "Permitting Reform Cuts Time, But Grid Still Needs $2.6B in Lines",
+              "condition": "New Mexico begins construction on the three least-regret projects and completes a bidirectional north-south line connecting PNM's northern grid to El Paso Electric's southern system before 2035",
+              "watching": "RETA project status updates",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:26:49Z"
+            },
+            {
+              "id": "de25ae0ab4ff1c",
+              "packet_id": "pkt-bb33e73f58",
+              "claim_headline": "Permitting Reform's Speed Meets Implementation Delay",
+              "condition": "FERC misses the first major rulemaking deadline in March or issues rules successfully challenged as arbitrary",
+              "watching": "FERC rulemaking docket and Federal Register",
+              "status": "HOLDING",
+              "status_reason": "The evidence shows permitting timelines shrinking to five or six years with no mention of FERC missing its March rulemaking deadline or rules being challenged as arbitrary.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:26:46Z"
+            },
+            {
+              "id": "7bdc8cd6e3f4c0",
+              "packet_id": "pkt-281c81a452",
+              "claim_headline": "How Legal Reformers Broke Building and BAAJA Tries to Fix It",
+              "condition": "Interregional transmission build rate fails to exceed 1.5x the prior decade average within three years of BAAJA enactment",
+              "watching": "Rhodium Group annual transmission build reports",
+              "status": "STRAINED",
+              "status_reason": "The evidence indicates physical topology problems persist despite faster permitting, suggesting transmission build may still lag, but provides no data on interregional build rates relative to the 1.5x",
+              "triggered_by_item_id": "7c08a312b383750b",
+              "last_checked_at": "2026-12-15T02:26:46Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 1,
+              "link_kind": "POLICY_SPILLOVER",
+              "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
+            },
+            {
+              "slug": "trillion-dollar-ai-productivity-gap",
+              "guide_slug": "ai-and-power",
+              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
+            },
+            {
+              "slug": "cheap-panels-slow-grids",
+              "guide_slug": "grid-and-green-transition",
+              "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "6bef9df37fdb34",
+              "event_date": "2026-12-15",
+              "transition_type": "TWIST",
+              "headline": "Permitting speed alone cannot fix grid topology gaps",
+              "body_note": "The new piece adds a concrete physical bottleneck: even with faster permitting, New Mexico still needs $2.6 billion in new lines because seasonal congestion stems from network topology, not just process delays.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "7c08a312b383750b",
+                "9c52e30d32b1c66a"
+              ]
+            },
+            {
+              "id": "7c64e383d4c7a0",
+              "event_date": "2026-12-12",
+              "transition_type": "TWIST",
+              "headline": "Trump staffing gaps threaten BAAJA permitting speed",
+              "body_note": "BAAJA's deadlines and rulemakings now face a depleted federal workforce, risking rushed approvals before long-term transmission benefits arrive.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "716b3eced02da9c6",
+                "95228221d0e1b427"
+              ]
+            },
+            {
+              "id": "284f7808c033bb",
+              "event_date": "2026-12-11",
+              "transition_type": "OPENED",
+              "headline": "BAAJA Sets Hard Deadlines to Speed Energy Builds",
+              "body_note": "Thread opens on how post-1970s litigation rules slowed infrastructure and whether BAAJA's deadlines can restore speed without losing accountability.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "2b88b8e73f23b03d",
+                "897280d3ea65ba25"
+              ]
+            }
+          ]
+        },
+        {
           "slug": "international-courts-treaties-and-state-conduct",
           "guide_slug": "institutions-and-state-capacity",
           "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?",
@@ -2155,96 +2349,6 @@
               ]
             }
           ]
-        },
-        {
-          "slug": "permitting-and-state-delivery",
-          "guide_slug": "institutions-and-state-capacity",
-          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-          "story_so_far": "Since the 1970s, procedural laws like NEPA and court rulings such as Overton Park have forced agencies to produce exhaustive environmental reviews and legal defenses. That architecture created a litigation thicket where transmission and energy projects routinely face decade-long permitting delays, slowing the build-out of critical infrastructure.\n\nBAAJA attempts to break that logjam by imposing 150-day deadlines for regulatory reviews and legal challenges, while shielding projects from arbitrary reversals. Early modeling by Rhodium Group suggests these limits could nearly triple the annual rate of interregional transmission construction, but it remains unclear whether speed will come at the cost of public accountability. The law delegates at least eight major FERC rulemakings and requires every federal agency to revise NEPA procedures by June, yet implementation falls to a Trump administration with a depleted workforce. Scholars warn early results could fast-track harmful projects while shielding allies from accountability, with benefits like transmission support taking years to materialize.",
-          "status": "INFLECTING",
-          "corroborating_count": 0,
-          "started_at": "2026-12-04",
-          "updated_at": "2026-12-12T06:32:32Z",
-          "knot_count": 2,
-          "visual": null,
-          "tripwires": [
-            {
-              "id": "de25ae0ab4ff1c",
-              "packet_id": "pkt-bb33e73f58",
-              "claim_headline": "Permitting Reform's Speed Meets Implementation Delay",
-              "condition": "FERC misses the first major rulemaking deadline in March or issues rules successfully challenged as arbitrary",
-              "watching": "FERC rulemaking docket and Federal Register",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-12T06:32:35Z"
-            },
-            {
-              "id": "7bdc8cd6e3f4c0",
-              "packet_id": "pkt-281c81a452",
-              "claim_headline": "How Legal Reformers Broke Building and BAAJA Tries to Fix It",
-              "condition": "Interregional transmission build rate fails to exceed 1.5x the prior decade average within three years of BAAJA enactment",
-              "watching": "Rhodium Group annual transmission build reports",
-              "status": "HOLDING",
-              "status_reason": "The new evidence discusses implementation delays and potential fast-tracking of harmful projects but provides no data on interregional transmission build rates relative to the prior decade average.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-12T06:32:35Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "datacenter-power-and-grid-allocation",
-              "guide_slug": "grid-and-green-transition",
-              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-              "crossings_count": 1,
-              "link_kind": "POLICY_SPILLOVER",
-              "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
-            },
-            {
-              "slug": "trillion-dollar-ai-productivity-gap",
-              "guide_slug": "ai-and-power",
-              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
-            },
-            {
-              "slug": "cheap-panels-slow-grids",
-              "guide_slug": "grid-and-green-transition",
-              "question": "As solar and battery hardware plunge in cost, where do grid queues, land permitting, and tariffs become the real ceiling?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions identify permitting reform as the mechanism needed to overcome infrastructure bottlenecks."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "7c64e383d4c7a0",
-              "event_date": "2026-12-12",
-              "transition_type": "TWIST",
-              "headline": "Trump staffing gaps threaten BAAJA permitting speed",
-              "body_note": "BAAJA's deadlines and rulemakings now face a depleted federal workforce, risking rushed approvals before long-term transmission benefits arrive.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "716b3eced02da9c6",
-                "95228221d0e1b427"
-              ]
-            },
-            {
-              "id": "284f7808c033bb",
-              "event_date": "2026-12-11",
-              "transition_type": "OPENED",
-              "headline": "BAAJA Sets Hard Deadlines to Speed Energy Builds",
-              "body_note": "Thread opens on how post-1970s litigation rules slowed infrastructure and whether BAAJA's deadlines can restore speed without losing accountability.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "2b88b8e73f23b03d",
-                "897280d3ea65ba25"
-              ]
-            }
-          ]
         }
       ]
     },
@@ -2262,12 +2366,23 @@
           "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
           "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. The breadth of a single method resolving multiple famous conjectures, plus unrefereed AI-generated papers, deepens the tension between mechanical verification and human understanding.",
           "status": "INFLECTING",
-          "corroborating_count": 1,
+          "corroborating_count": 2,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-14T13:30:43Z",
+          "updated_at": "2026-12-15T02:27:58Z",
           "knot_count": 2,
           "visual": null,
           "tripwires": [
+            {
+              "id": "eeb7d618d16a5c",
+              "packet_id": "pkt-6611270b09",
+              "claim_headline": "Matching Mathlib to the Textbook: A Bipartite Edge Problem",
+              "condition": "Hybrid pipeline F1 drops below 0.75 on a new corpus under leave-one-project-out cross-validation",
+              "watching": "Next Mathlib release benchmark",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:28:03Z"
+            },
             {
               "id": "4a3aae46bb5337",
               "packet_id": "pkt-231fe143db",
@@ -2275,9 +2390,9 @@
               "condition": "A major mathematics journal accepts one of the OpenAI papers after standard peer review, or the published Lean verifications are found to contain errors.",
               "watching": "Peer-review decisions and Lean community audit of verifications",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence concerns formal-informal link recovery in Lean and does not address OpenAI's claims on Schanuel, abc, or the Extended Riemann Hypothesis, nor any journal acceptance or Lean verificati",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:30:48Z"
+              "last_checked_at": "2026-12-15T02:28:01Z"
             },
             {
               "id": "49fe61a1543659",
@@ -2285,10 +2400,10 @@
               "claim_headline": "The Proof No One Can Read",
               "condition": "A human-readable proof or summary emerges that mathematicians can teach and extend.",
               "watching": "Lean community repositories, Alp\u00f6ge's follow-up publications",
-              "status": "STRAINED",
-              "status_reason": "AI-generated papers and Lean verification exist, but no human-readable exposition for teaching or extension has emerged yet.",
-              "triggered_by_item_id": "04c9c9fc005dfe1d",
-              "last_checked_at": "2026-12-14T13:30:47Z"
+              "status": "HOLDING",
+              "status_reason": "The new evidence describes an automated matching pipeline for Lean declarations and LaTeX environments, not a human-readable proof or summary that mathematicians can teach and extend.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:28:01Z"
             },
             {
               "id": "d2692478ab8c32",
@@ -2296,13 +2411,21 @@
               "claim_headline": "The Proof No One Can Read",
               "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
               "watching": "MathOverflow or arXiv survey papers",
-              "status": "STRAINED",
-              "status_reason": "Unrefereed AI-generated papers and Lean verification are published, but no expert-accepted human-readable exposition of the core strategy exists.",
-              "triggered_by_item_id": "04c9c9fc005dfe1d",
-              "last_checked_at": "2026-12-14T13:30:47Z"
+              "status": "HOLDING",
+              "status_reason": "The new evidence presents a technical pipeline for formal-informal correspondence, not a human-readable exposition of a proof's core strategy accepted by experts.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-15T02:28:01Z"
             }
           ],
           "connected_threads": [
+            {
+              "slug": "ai-security-evals-and-cyber-offense",
+              "guide_slug": "ai-and-power",
+              "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration."
+            },
             {
               "slug": "ai-agents-and-labor-sorting",
               "guide_slug": "ai-and-power",
