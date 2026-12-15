@@ -764,6 +764,7 @@ def parse_editor_note_paragraphs(
     max_paragraphs: int = 3,
     ref_context: dict[str, str] | None = None,
     require_deep_ref: bool = False,
+    min_links_per_para: int = 1,
 ) -> list[list[dict[str, str]]]:
     """
     Validate and convert Editor's Note markdown paragraphs `[anchor](S1)` into
@@ -817,7 +818,7 @@ def parse_editor_note_paragraphs(
         if pos < len(p_txt):
             segs.append({"text": p_txt[pos:]})
 
-        if para_links < 1:
+        if para_links < min_links_per_para:
             continue
 
         # Collapse adjacent plain-text segments
@@ -1210,7 +1211,10 @@ def compose_desk_note(
         "- Kicker: 1 to 3 plain words naming the beat or structural theme (e.g. 'Grid & Capital', 'India Macro', 'Shipping & Law', 'AI & Proof').\n"
         "- Start cold on a concrete number, institutional constraint, empirical finding, or contradiction. NEVER open with throat-clearing or close with a moralizing platitude.\n"
         "- ANTI-FORMULA RULES: NEVER end paragraphs with repetitive antithetical epigrams ('X is a speed bump; Y is a highway', 'is not just X — it is Y', 'the real admission is', 'share a common root', 'tells a different story', 'captures this contradiction'). Let the empirical evidence and structural logic carry the punch.\n"
-        "- LINKING FORMAT (CRITICAL): Embed 3 to 6 inline markdown links across the essay (at least 1 per paragraph) using exact ref keys (`P#`, `R#`, `D#`, `S#`) as natural grammatical phrases INSIDE sentences — NEVER bare `[S1]` tags or stacked links. Verify every figure or fact inside `[anchor](REF)` comes from THAT exact `REF`.\n"
+        "- LINKING FORMAT (CRITICAL — READ CAREFULLY): Embed 3 to 6 inline markdown links across the essay using exact ref keys (`P#`, `R#`, `D#`, `S#`) as natural grammatical phrases INSIDE sentences. NEVER use bare `[P1]`/`[S1]` tags and NEVER omit links.\n"
+        "  GOOD: \"A new working paper [mapping 420 GW of delayed grid interconnects](P1) explains why producers are [shifting capital toward Gulf complexes](D1).\"\n"
+        "  BAD (REJECTED): \"A new working paper [P1] explains why producers are shifting capital [D1].\"\n"
+        "  Verify every figure or fact inside `[anchor](REF)` comes from THAT exact `REF`.\n"
         "- State ONLY facts, names, and numbers present in the input JSON (plus plain structural reasoning). Plain prose only (no markdown italics/bold). NEVER use retired internal jargon ('drawer', 'accession', 'tripwire', 'sounding', 'colophon', 'unheard paper', 'opening line').\n\n"
         'Return ONLY valid JSON: {"headline": "...", "kicker": "...", "paragraphs": ["First paragraph with [inline link](P1)...", "Second paragraph...", "Third paragraph..."]}'
     )
@@ -1251,6 +1255,7 @@ def compose_desk_note(
                     max_paragraphs=4,
                     ref_context=ref_context,
                     require_deep_ref=has_deep_pool,
+                    min_links_per_para=0,
                 )
                 if segs and len(headline) >= 8 and not _EDITOR_NOTE_RETIRED_RE.search(headline):
                     return {
@@ -1282,9 +1287,15 @@ def compose_desk_note(
                     elif has_deep_pool and not has_deep:
                         fb = "Anchor the essay on at least one `RESEARCH` (P#), `LONG_READS` (R#), or `STORIES` (D#) ref rather than only breaking-news S# items."
                     elif has_bare_refs or has_stacked:
-                        fb = "Weave each [natural phrase](P1) inline inside the sentence; zero bare [S1] tags or stacked links."
+                        fb = (
+                            "You used bare `[P1]`/`[S1]` tags or stacked links. "
+                            "Convert EVERY citation into a natural inline markdown link like `[the working paper's queue model](P1)` — NEVER bare `[P1]`."
+                        )
                     else:
-                        fb = "Provide a specific headline (8+ chars) and 3-4 deeply contextual paragraphs with inline [anchor](P#/R#/D#/S#) links."
+                        fb = (
+                            "Your draft had fewer than 2 valid inline markdown links. "
+                            "Embed 3 to 5 links using exact `[natural phrase](P1)` / `[our story](D1)` / `[report](S1)` syntax (parentheses around the ref key, NEVER bare `[P1]`)."
+                        )
                     messages = messages + [
                         {"role": "assistant", "content": raw},
                         {"role": "user", "content": fb},

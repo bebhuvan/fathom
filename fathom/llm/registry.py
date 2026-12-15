@@ -97,6 +97,15 @@ VERIFIED_MODELS: dict[str, ModelSpec] = {
         extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         default_timeout_sec=65,
     ),
+    # Fourth independent family critic/backup (Thinking Machines, 0.41s-1.64s with reasoning_effort="low"; needs max_tokens >= 1200 to leave room after ~250 reasoning tokens)
+    "inkling_critic": ModelSpec(
+        model_id="thinkingmachines/inkling-2-mini",
+        family="thinkingmachines",
+        endpoint_url=INTEGRATE_CHAT_URL,
+        role="cross_family_critic",
+        extra_body={"reasoning_effort": "low"},
+        default_timeout_sec=35,
+    ),
     # Lightning 30B backup extractor (0.49s)
     "lightning": ModelSpec(
         model_id="nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -140,7 +149,7 @@ ROLE_FALLBACK_CHAINS: dict[str, list[str]] = {
     "uncertainty_calibration": ["ising_calibrator", "minimax_critic", "bolt"],
     "extractor": ["super_vl", "lightning", "minimax_critic"],
     "lead_writer": ["ultra_writer", "minimax_critic", "poolside_backup", "super_vl"],
-    "cross_family_critic": ["minimax_critic", "poolside_backup", "ising_calibrator"],
+    "cross_family_critic": ["minimax_critic", "poolside_backup", "inkling_critic", "ising_calibrator"],
     "fast_vision": ["nano_omni_vl", "super_vl"],
     "table_vision": ["super_vl", "nano_omni_vl"],
 }

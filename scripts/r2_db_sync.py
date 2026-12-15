@@ -23,6 +23,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -39,6 +40,37 @@ Runner = Callable[[list[str], bool], subprocess.CompletedProcess[str]]
 
 def _default_runner(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, check=check, text=True)
+
+
+def _run_with_retry(
+    runner: Runner,
+    cmd: list[str],
+    *,
+    check: bool = True,
+    retries: int = 3,
+    backoff_sec: float = 3.0,
+) -> subprocess.CompletedProcess[str]:
+    """Retry transient Wrangler R2 network/termination errors with backoff."""
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            proc = runner(cmd, check)
+            if proc.returncode == 0 or not check:
+                return proc
+        except subprocess.CalledProcessError as exc:
+            last_exc = exc
+            if attempt == retries - 1:
+                raise
+            wait = backoff_sec * (attempt + 1)
+            print(
+                f"Transient command error (attempt {attempt + 1}/{retries}); retrying in {wait:.0f}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(wait)
+    if last_exc is not None:
+        raise last_exc
+    return runner(cmd, check)
 
 
 def _wrangler_cmd(wrangler: str, *args: str) -> list[str]:
@@ -161,7 +193,8 @@ def restore_db(
             part_files: list[Path] = []
             for idx, key in enumerate(parts_keys):
                 part_file = tmp_dir / f"part.{idx:03d}"
-                runner(
+                _run_with_retry(
+                    runner,
                     _wrangler_cmd(
                         wrangler,
                         "r2",
@@ -172,7 +205,7 @@ def restore_db(
                         str(part_file),
                         "--remote",
                     ),
-                    True,
+                    check=True,
                 )
                 part_files.append(part_file)
 
@@ -195,7 +228,8 @@ def restore_db(
                 f"Manifest {manifest_key} not found; falling back to legacy {legacy_key}",
                 file=sys.stderr,
             )
-            runner(
+            _run_with_retry(
+                runner,
                 _wrangler_cmd(
                     wrangler,
                     "r2",
@@ -206,7 +240,7 @@ def restore_db(
                     str(zst_path),
                     "--remote",
                 ),
-                True,
+                check=True,
             )
             mode = f"legacy ({zst_path.stat().st_size / (1024 * 1024):.1f} MiB)"
 
@@ -259,7 +293,8 @@ def persist_db(
         new_parts: list[str] = []
         for idx, part_file in enumerate(part_files):
             key = f"{SNAPSHOT_PREFIX}{tag}/fathom.db.zst.part.{idx:03d}"
-            runner(
+            _run_with_retry(
+                runner,
                 _wrangler_cmd(
                     wrangler,
                     "r2",
@@ -270,7 +305,7 @@ def persist_db(
                     str(part_file),
                     "--remote",
                 ),
-                True,
+                check=True,
             )
             new_parts.append(key)
 
@@ -285,7 +320,8 @@ def persist_db(
         }
         manifest_file = tmp_dir / "new-manifest.json"
         manifest_file.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        runner(
+        _run_with_retry(
+            runner,
             _wrangler_cmd(
                 wrangler,
                 "r2",
@@ -296,7 +332,7 @@ def persist_db(
                 str(manifest_file),
                 "--remote",
             ),
-            True,
+            check=True,
         )
 
         if backup_prefix:
@@ -304,7 +340,8 @@ def persist_db(
             backup_parts: list[str] = []
             for idx, part_file in enumerate(part_files):
                 bkey = f"{clean_prefix}/fathom.db.zst.part.{idx:03d}"
-                runner(
+                _run_with_retry(
+                    runner,
                     _wrangler_cmd(
                         wrangler,
                         "r2",
@@ -315,7 +352,7 @@ def persist_db(
                         str(part_file),
                         "--remote",
                     ),
-                    True,
+                    check=True,
                 )
                 backup_parts.append(bkey)
             backup_manifest = {**manifest, "parts": backup_parts}
@@ -323,7 +360,8 @@ def persist_db(
             backup_manifest_file.write_text(
                 json.dumps(backup_manifest, indent=2) + "\n", encoding="utf-8"
             )
-            runner(
+            _run_with_retry(
+                runner,
                 _wrangler_cmd(
                     wrangler,
                     "r2",
@@ -334,7 +372,7 @@ def persist_db(
                     str(backup_manifest_file),
                     "--remote",
                 ),
-                True,
+                check=True,
             )
 
         # Best-effort cleanup of superseded snapshot parts so R2 storage stays bounded.
