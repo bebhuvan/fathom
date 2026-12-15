@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T02:33:50Z",
+  "updated_at": "2026-12-15T02:57:47Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -297,9 +297,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 18,
+      "stream_count": 16,
       "tripwire_alert": true,
-      "weight": 26
+      "weight": 24
     },
     {
       "slug": "economics-of-foundation-models",
@@ -377,9 +377,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 9,
+      "stream_count": 10,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2231,6 +2231,47 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EN\u00b7015\u00b7S92",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "Only 6 percent of India's 2.7 million tonnes of select critical-mineral imports came from Australia in FY2025",
+      "url": "https://ieefa.org/articles/only-6-indias-27mt-select-critical-mineral-imports-were-australia-fy2025-despite",
+      "source_name": "IEEFA (Energy Economics & Financial Analysis)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7015\u00b7S89",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "US judge dismisses criminal case against James Comey citing missed 10-year legal deadline",
+      "url": "https://www.ft.com/content/5d04c8ae-5ebe-4433-8257-1c1e774503b2?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7014\u00b7S182",
       "kind": "stream",
       "domain_code": "EC",
@@ -2245,6 +2286,30 @@
         "india-in-the-world"
       ],
       "headline": "US and India sign a trade deal worth more than $500 billion at the G20 summit in Doral, Florida",
+      "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7015\u00b7S82",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "US and India sign $500 billion interim trade deal at G20 summit in Doral, Florida",
       "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
       "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
@@ -2272,29 +2337,6 @@
       "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "tariff-rerouting-vs-real-relocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7015\u00b7S65",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "OpenAI and Hyperdimensional debate whether independent third-party technical assessment can anchor frontier AI governance",
-      "url": "https://openai.com/index/is-insurance-the-answer",
-      "source_name": "OpenAI News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     }
   ],
