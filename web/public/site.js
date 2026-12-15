@@ -42,6 +42,64 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const currentTheme = () =>
+      root.dataset["theme"] === "dark" || root.dataset["theme"] === "light"
+        ? root.dataset["theme"]
+        : prefersDark.matches
+          ? "dark"
+          : "light";
+    const themeButtons = /** @type {NodeListOf<HTMLButtonElement>} */ (
+      document.querySelectorAll(".theme-toggle")
+    );
+    const syncThemeButtons = () => {
+      const dark = currentTheme() === "dark";
+      for (const b of themeButtons) {
+        b.setAttribute("aria-pressed", String(dark));
+        b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+    };
+    syncThemeButtons();
+    for (const b of themeButtons) {
+      b.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        root.dataset["theme"] = next;
+        try {
+          localStorage.setItem("pry-theme", next);
+        } catch {
+          // Storage blocked; preference still applies for this session.
+        }
+        syncThemeButtons();
+      });
+    }
+    prefersDark.addEventListener("change", () => {
+      if (!root.dataset["theme"]) syncThemeButtons();
+    });
+
+    const drawer = document.getElementById("mobile-menu");
+    const menuButtons = /** @type {NodeListOf<HTMLButtonElement>} */ (
+      document.querySelectorAll(".menu-toggle")
+    );
+    if (drawer && menuButtons.length > 0) {
+      const setMenuOpen = (/** @type {boolean} */ open) => {
+        drawer.hidden = !open;
+        root.classList.toggle("menu-open", open);
+        for (const b of menuButtons) {
+          b.setAttribute("aria-expanded", String(open));
+          b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+      };
+      for (const b of menuButtons) {
+        b.addEventListener("click", () => setMenuOpen(Boolean(drawer.hidden)));
+      }
+      for (const a of drawer.querySelectorAll("a")) {
+        a.addEventListener("click", () => setMenuOpen(false));
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !drawer.hidden) setMenuOpen(false);
+      });
+    }
+
     const bar = document.querySelector(".speedbar");
     const mast = document.querySelector(".mast");
     if (bar && mast && "IntersectionObserver" in window) {

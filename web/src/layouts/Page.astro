@@ -119,6 +119,7 @@ const builtAt = new Date().toISOString();
     {jsonLd.map((block) => (
       <script type="application/ld+json" set:html={JSON.stringify(block).replaceAll("<", "\\u003c")} />
     ))}
+    <script is:inline src="/theme.js"></script>
     <script src="/site.js" defer></script>
     {scripts.map((src) => (
       <script is:inline type="module" src={src} />
