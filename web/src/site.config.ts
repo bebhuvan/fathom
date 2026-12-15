@@ -15,7 +15,7 @@ export const site = {
   owner: { name: "Bhuvan", url: "https://bebhuvan.com", email: "bhuvan@bebhuvan.com" },
   /** Open-source repository for the pipeline and site (MIT licensed). */
   repo: {
-    url: "https://github.com/bebhuvan/fathom",
+    url: "https://github.com/bebhuvan/pry",
     label: "GitHub",
     licence: "MIT",
   },
