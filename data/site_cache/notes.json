@@ -1,6 +1,57 @@
 {
-  "updated_at": "2026-12-15T02:29:35Z",
+  "updated_at": "2026-12-15T13:43:47Z",
   "notes": [
+    {
+      "id": "note-2026-12-15-pm",
+      "edition_slug": "edition-2026-12-15-pm",
+      "edition_no": 16,
+      "published_at": "2026-12-15T13:43:47Z",
+      "kicker": "Macro & Markets",
+      "headline": "AI Circular Financing Hits $2.4 Trillion, Obscuring Leverage and Loss Allocation",
+      "paragraphs": [
+        [
+          {
+            "text": "Financial and commercial links among large US AI firms have surged from below USD 100 billion in 2022 to around USD 2.4 trillion in 2026 Q3, a 24-fold expansion documented in an OECD ECOSCOPE working paper "
+          },
+          {
+            "text": "mapping the circular financing structure",
+            "url": "https://oecdecoscope.blog/2026/12/15/circular-financing-in-ai-implications-for-financial-stability/"
+          },
+          {
+            "text": ". This is not ordinary inter-company trade; it is a dense web of equity stakes, compute credits, cloud commitments, and revenue-sharing agreements that lets firms fund each other's growth while booking the resulting spend as top-line revenue. The paper's verbatim finding — that links have risen \"from below USD 100 billion in 2022 to around USD 2.4 trillion in 2026 Q3\" — captures a feedback loop where capital intensity and accounting intensity reinforce each other."
+          }
+        ],
+        [
+          {
+            "text": "The mechanism mirrors classic circular financing but at unprecedented speed and opacity. When Firm A invests in Firm B, which then purchases compute from Firm A's cloud division, both record revenue and asset growth without fresh external capital entering the system. Conventional leverage ratios become unreliable because debt-equity distinctions blur across the cluster, and reported demand for chips and data-center capacity is inflated by internal recycling. The OECD analysis warns this \"inflates reported demand, makes conventional leverage ratios unreliable and obscures where losses will ultimately fall if AI valuations drop\" "
+          },
+          {
+            "text": "echoing the stability warning",
+            "url": "https://oecdecoscope.blog/2026/12/15/circular-financing-in-ai-implications-for-financial-stability/"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "A parallel NY Fed Liberty Street study "
+          },
+          {
+            "text": "proposing a novel equity term-structure recovery method",
+            "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/a-novel-way-to-recover-the-equity-term-structure/"
+          },
+          {
+            "text": " underscers why this matters for price discovery. By projecting expected cash flows and estimating discount rates that bring model prices close to observed market values, the authors show how sensitive long-horizon equity risk premia are to assumptions about terminal growth and reinvestment rates — precisely the variables circular financing distorts. If the USD 2.4 trillion web unwinds, the loss allocation will not follow clean seniority lines; it will cascade through cloud contracts, compute credits, and cross-holdings that lack legal precedent for resolution."
+          }
+        ],
+        [
+          {
+            "text": "The structural lesson is that the AI boom has built its own shadow banking layer, complete with maturity transformation (long-lived GPU assets funded by short-cycle revenue recognition) and interconnected balance sheets that regulators cannot yet see through. Enhanced monitoring and prudential tools are called for, but the first step is disclosure: forcing firms to report inter-company compute, credit, and equity flows on a gross basis so the market can distinguish external demand from internal churn."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-15-am",
       "edition_slug": "edition-2026-12-15-am",

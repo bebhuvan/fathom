@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T10:57:24Z",
+  "updated_at": "2026-12-15T13:47:04Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -277,9 +277,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +293,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.",
       "status": "INFLECTING",
-      "knot_count": 7,
+      "knot_count": 8,
       "corroborating_count": 1,
-      "stream_count": 17,
+      "stream_count": 19,
       "tripwire_alert": true,
-      "weight": 25
+      "weight": 28
     },
     {
       "slug": "economics-of-foundation-models",
@@ -333,13 +333,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and CRS/Times reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.\n\nNvidia disclosed material weaknesses in internal controls tied to CEO Jensen Huang's undisclosed affairs and other policy violations, delaying its quarterly 10-Q; Huang testified before the Senate Banking Committee on Dec. 3 and faced House committee questioning. The SEC notice revealed senior management failed to set an appropriate \"tone at the top,\" and Huang did not self-report relationships as required by the company's code of conduct, breaking the disclosure chain that lets the Disclosure Committee evaluate conflicts. Separately, the firm is reviewing controlled-product shipments in Taiwan for compliance with US regulations and laws.",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNvidia will stop selling GPUs to regional cloud providers and instead rent them complete, company-owned Vera Rubin systems subject to Fleet Intelligence verification and physical inspections to prevent diversion to China. By retaining title to the hardware for its entire useful life, Nvidia converts a one-time sale into a monitored tenancy: customers must disclose end users, secure Commerce Department licenses, and submit to periodic physical inspections, while Nvidia shares location intelligence with the US government. The shift also moves Nvidia from component supplier to infrastructure overseer, concentrating geopolitical and pricing leverage in a single firm. Yet lawmakers from both parties remain deeply unsatisfied, questioning whether diversion reflected criminal activity or negligence, and are launching a broader investigation into how the Commerce Department has managed export controls.\n\nNvidia disclosed material weaknesses in internal controls tied to CEO Jensen Huang's undisclosed affairs and other policy violations, delaying its quarterly 10-Q; Huang testified before the Senate Banking Committee on Dec. 3 and faced House committee questioning. The SEC notice revealed senior management failed to set an appropriate \"tone at the top,\" and Huang did not self-report relationships as required by the company's code of conduct, breaking the disclosure chain that lets the Disclosure Committee evaluate conflicts. Separately, the firm is reviewing controlled-product shipments in Taiwan for compliance with US regulations and laws.\n\nNew analysis reframes the contest as asymmetric bipolarity rather than a winner-take-all race: the U.S. leads frontier AI services while China dominates cheaper open-weight models and industrial AI diffusion. This split across frontier models, compute, diffusion, and embodied AI means export controls alone cannot secure lasting advantage, since geopolitical power now rests on two distinct centers of gravity instead of a single technological finish line.",
       "status": "INFLECTING",
-      "knot_count": 9,
+      "knot_count": 10,
       "corroborating_count": 0,
       "stream_count": 28,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 38
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -373,13 +373,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.",
-      "status": "OPEN",
-      "knot_count": 1,
+      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.\n\nYet the India-Australia mineral pact illustrates the execution gap: despite ECTA, a Critical Minerals Investment Partnership, and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Bilateral frameworks created a diplomatic scaffold, but commercial execution stalled on processing capacity, offtake terms, and pricing. OECD analysis confirms production, processing, and trade remain exceptionally concentrated, so policy alignment alone cannot diversify supply.",
+      "status": "INFLECTING",
+      "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -453,13 +453,13 @@
       "catalogue_class": "GP",
       "catalogue_class_name": "Geopolitics & Statecraft",
       "question": "Do financial sanctions and reserve freezes fracture dollar settlement, or entrench dollar liquidity via offshore workarounds?",
-      "story_so_far": "",
+      "story_so_far": "China is building a closed, China-centric RMB circuit for trade settlement and cross-border credit to bypass dollar coercion. Instead of liberalizing its capital account to create reserve assets foreigners want to hold, Beijing pushes RMB outward through state-bank loans and trade invoicing, clearing those flows through domestic sovereign infrastructure. This creates a parallel payments layer, but it does not replace the vertical dollar tether.\n\nThe key tension is that China's banking sector remains structurally dependent on dollar funding to intermediate the very RMB liquidity it exports. Whether sanctions fracture dollar settlement or entrench dollar liquidity via offshore workarounds hinges on whether this parallel circuit can ever truly sever its dollar funding base.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "energy-sanctions-and-import-bills",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 12,
       "tripwire_alert": false,
-      "weight": 13
+      "weight": 15
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -677,9 +677,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -1950,6 +1950,59 @@
     },
     {
       "thread_a": "export-controls-vs-open-weight-diffusion",
+      "thread_b": "trillion-dollar-ai-productivity-gap",
+      "guide_a": "ai-and-power",
+      "guide_b": "ai-and-power",
+      "domain_a": "AI",
+      "domain_b": "AI",
+      "class_a": "AI",
+      "class_b": "AI",
+      "is_cross_guide": false,
+      "is_cross_class": false,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions depend on whether physical compute infrastructure can actually be delivered and used to generate real-world power or productivity gains.",
+      "last_crossed_at": "2026-12-15",
+      "crossings_history": [
+        {
+          "id": "21fa650a2e994f18",
+          "date": "2026-12-15",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions depend on whether physical compute infrastructure can actually be delivered and used to generate real-world power or productivity gains."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "3dc467273c518cf2",
+          "title": "The Dangerous Mirage of AI Dominance",
+          "url": "https://foreignpolicy.com/2026/12/09/artificial-intelligence-ai-mirage-danger-united-states-china/",
+          "source_name": "Foreign Policy",
+          "published_at": "2026-12-09T14:06:00Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "a803228bd11babb0",
+          "title": "America Could Still Lose a Race It's Winning",
+          "url": "https://www.persuasion.community/p/america-could-still-lose-a-race-its",
+          "source_name": "Persuasion",
+          "published_at": "2026-12-12T15:02:04Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "essayist",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cb",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true
+        }
+      ]
+    },
+    {
+      "thread_a": "export-controls-vs-open-weight-diffusion",
       "thread_b": "programmable-biotech-and-clinical-translation",
       "guide_a": "ai-and-power",
       "guide_b": "science-and-biotech",
@@ -2231,7 +2284,50 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EC\u00b7015\u00b7S157",
+      "accession_id": "SC\u00b7016\u00b7S55",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "AlphaFold predicts protein shapes but does not explain why proteins fold, Aeon essay argues",
+      "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+      "source_name": "Aeon Essays",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7016\u00b7S40",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Qatar restarts nearly all undamaged LNG production units at Ras Laffan export facility, Bloomberg satellite analysis shows",
+      "url": "https://gcaptain.com/qatar-appears-to-resume-nearly-all-operable-lng-production-units/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S60",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2252,7 +2348,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7015\u00b7S92",
+      "accession_id": "EN\u00b7016\u00b7S69",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2268,11 +2364,11 @@
       "url": "https://ieefa.org/articles/only-6-indias-27mt-select-critical-mineral-imports-were-australia-fy2025-despite",
       "source_name": "IEEFA (Energy Economics & Financial Analysis)",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7015\u00b7S130",
+      "accession_id": "HI\u00b7016\u00b7S12",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2293,7 +2389,28 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7015\u00b7S128",
+      "accession_id": "GP\u00b7016\u00b7S11",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN"
+      ],
+      "themes": [],
+      "headline": "Serbian munitions factory explosion kills 14, injures 1,700, leaving only one other TNT-producing facility in the EU",
+      "url": "https://www.ft.com/content/95e9dc76-f8d5-45ae-92b4-8e3656eda078?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Companies",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S01",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2319,7 +2436,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7015\u00b7S124",
+      "accession_id": "EC\u00b7016\u00b7S63",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2340,30 +2457,25 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7014\u00b7S182",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "US and India sign a trade deal worth more than $500 billion at the G20 summit in Doral, Florida",
-      "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "51759e414ff29552",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-formal-math-and-scientific-discovery",
+      "link_kind": "SHARED_MECHANISM",
+      "reason_sentence": "AI agent teams exploring many paths simultaneously drive both automated coding labor sorting and machine-verified theorem proving in scientific discovery.",
+      "crossing_date": "2026-12-15"
+    },
+    {
+      "id": "d201964404b1ff60",
+      "thread_a": "economics-of-foundation-models",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "link_kind": "SHARED_MECHANISM",
+      "reason_sentence": "Both questions depend on whether U.S. frontier labs can maintain a capability lead over cheaper open-weight rivals while facing regulatory and export-control constraints.",
+      "crossing_date": "2026-12-15"
+    },
     {
       "id": "d97e822f754c41e4",
       "thread_a": "export-controls-vs-open-weight-diffusion",
