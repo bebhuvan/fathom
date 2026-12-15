@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:12:14Z",
+  "updated_at": "2026-12-15T19:16:13Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 27,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 35
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -377,9 +377,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 12,
+      "stream_count": 10,
       "tripwire_alert": false,
-      "weight": 15
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2284,6 +2284,94 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "GP\u00b7016\u00b7S130",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Trump rejects any 'globalist regime' for AI regulation at G20 summit in Miami while defending war on Iran and debating Ukraine",
+      "url": "https://www.al-monitor.com/originals/2026/12/trump-rejects-ai-guardrails-ukraine-returns-haunt-g20",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S138",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "India and EU to formally sign free trade agreement in Brussels on 16 December",
+      "url": "https://www.livemint.com/economy/india-eu-formally-sign-fta-brussels-16-december-11797347646733.html",
+      "source_name": "Livemint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S131",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India and the EU will sign their largest-ever free trade agreement tomorrow after nearly two decades of negotiations to counter Trump tariffs",
+      "url": "https://ecfr.eu/article/licence-to-trade-why-bureaucracy-could-hobble-the-eu-india-agreement/",
+      "source_name": "European Council on Foreign Relations (ECFR)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7016\u00b7S109",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "ai-and-power"
+      ],
+      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
       "accession_id": "GP\u00b7016\u00b7S116",
       "kind": "stream",
       "domain_code": "GP",
@@ -2332,7 +2420,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7016\u00b7S104",
+      "accession_id": "EN\u00b7016\u00b7S135",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2348,12 +2436,12 @@
         "critical-minerals",
         "india-in-the-world"
       ],
-      "headline": "India inaugurates first commercial-scale rare-earth permanent magnet plant at IDA Bollaram near Hyderabad on December 14, 2026",
+      "headline": "India inaugurates its first commercial-scale rare-earth permanent magnet plant in Hyderabad with Rs 250 crore investment",
       "url": "https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters?traffic_source=rss",
       "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "midstream-refining-concentration",
-      "secondary_thread_slug": "india-electronics-value-add"
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7016\u00b7S111",
@@ -2379,7 +2467,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7016\u00b7S110",
+      "accession_id": "AI\u00b7016\u00b7S123",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2392,9 +2480,30 @@
         "EN"
       ],
       "themes": [],
-      "headline": "Tesla wins EU approval for hands-off assisted driving software after countries covering two-thirds of the EU population vote in favor",
+      "headline": "European Union governments approved Tesla's assisted driving software for rollout across the entire bloc after countries representing two-thirds of the EU population voted in favor",
       "url": "https://www.ft.com/content/d260038e-c603-47e5-bbc9-25c2d569dbb2?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7016\u00b7S129",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Saxony-Anhalt's far-right premier Ulrich Siegmund pledges immediate 'remigration' coordination office to deport migrants and bring back German skilled workers",
+      "url": "https://www.france24.com/en/europe/20261215-germany-s-first-far-right-premier-since-nazi-era-to-set-up-remigration-office",
+      "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2446,27 +2555,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7016\u00b7S60",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "Bank of England publishes final policy statement and Code of Practice for sterling-denominated systemic stablecoins",
-      "url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice",
-      "source_name": "Bank of England Staff Working & Technical Papers",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7016\u00b7S69",
       "kind": "stream",
       "domain_code": "EN",
@@ -2485,56 +2573,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7016\u00b7S108",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC",
-        "SO"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC",
-        "SO"
-      ],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Vietnam signs a US trade deal eliminating tariffs on nearly all US imports and committing to billions in US aircraft and agricultural purchases",
-      "url": "https://www.scmp.com/week-asia/economics/article/3378128/what-vietnams-us-trade-deal-leaves-unresolved-after-g20-signing",
-      "source_name": "South China Morning Post \u2014 Asia",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7016\u00b7S109",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints",
-        "ai-and-power"
-      ],
-      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
-      "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
-      "source_name": "CNBC World News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     }
   ],
   "borderline_eic_queue": [
