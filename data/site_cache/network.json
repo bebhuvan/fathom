@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:02:30Z",
+  "updated_at": "2026-12-15T22:59:32Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -337,9 +337,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 27,
+      "stream_count": 25,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 35
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -357,9 +357,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "midstream-refining-concentration",
@@ -477,9 +477,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 10,
       "tripwire_alert": false,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -517,9 +517,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -637,9 +637,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -2284,6 +2284,26 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7016\u00b7S163",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "Eight major tech companies urge governments to migrate immediately to NIST post-quantum cryptography standards",
+      "url": "https://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
+      "source_name": "Communications of the ACM",
+      "provenance_glyph": "\u25b2",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": "ai-formal-math-and-scientific-discovery"
+    },
+    {
       "accession_id": "GP\u00b7016\u00b7S157",
       "kind": "stream",
       "domain_code": "GP",
@@ -2329,6 +2349,27 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "EC\u00b7016\u00b7S167",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Beijing\u2019s Central Economic Work Conference drops growth as a stability pillar, prioritizing employment while pressing industrial consolidation and local deleveraging",
+      "url": "https://jamestown.org/beijing-no-longer-counts-on-growth-for-stability/",
+      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "EC\u00b7016\u00b7S156",
@@ -2413,30 +2454,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7016\u00b7S109",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints",
-        "ai-and-power"
-      ],
-      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
-      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
       "accession_id": "AI\u00b7016\u00b7S149",
       "kind": "stream",
       "domain_code": "AI",
@@ -2478,31 +2495,6 @@
       "headline": "Trump administration uses Europe\u2019s dependence on American technology to pressure the EU to weaken its digital rules across three coercion fronts",
       "url": "https://ecfr.eu/publication/mightier-than-the-sword-the-eus-legal-armoury-against-us-tech-coercion/",
       "source_name": "European Council on Foreign Relations (ECFR)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7016\u00b7S90",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "SO",
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "SO",
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Coal mine explosion in West Bengal's Chinakuri No. 3 Colliery killed two workers and left 48 feared trapped underground",
-      "url": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
-      "source_name": "NPR World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2615,6 +2607,31 @@
       "headline": "ICJ rules 9-6 that Myanmar committed genocide against the Rohingya during 2017 clearance operations, ordering restitution and compensation",
       "url": "https://www.justsecurity.org/166036/collection-gambia-myanmar-icj/?utm_source=rss&utm_medium=rss&utm_campaign=collection-gambia-myanmar-icj",
       "source_name": "Just Security",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7016\u00b7S162",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "A coal mine explosion in West Bengal's Kulti area traps dozens of workers underground",
+      "url": "https://indianexpress.com/article/explained/bengal-coal-mine-explosion-methane-blast-57-workers-trapped-11006874/",
+      "source_name": "The Indian Express Explained",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
