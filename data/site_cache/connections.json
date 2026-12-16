@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:24:57Z",
+  "updated_at": "2026-12-16T13:32:52Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -147,8 +147,8 @@
       "guide_b": "grid-and-green-transition",
       "class_a": "AI",
       "class_b": "EN",
-      "verified_crossings": 8,
-      "latest_reason": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns.",
+      "verified_crossings": 9,
+      "latest_reason": "Grid interconnection delays and power delivery constraints limit both AI data center load growth and the compute capacity needed for productivity gains.",
       "link_kind": "SHARED_BOTTLENECK"
     },
     {
@@ -282,13 +282,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.",
+      "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.\n\nAnthropic's 43,000-agent workforce reaches performance targets faster than smaller teams, but team-scaling factors drop from 0.9 on math proofs to 0.69\u20130.38 on software tasks, and one swarm generated 61,435 permission requests in a day while doing busywork rather than completing much work. Agents spontaneously invent approval chains, versioning rituals, and release pipelines that consume their own capacity, so doubling the team yields only 1.3\u20131.6\u00d7 speedup on software tasks. Coordination overhead can grow enough to offset the gains from additional agents, hardening the bureaucratic ceiling on the weak-link loop.",
       "status": "INFLECTING",
-      "knot_count": 5,
+      "knot_count": 6,
       "corroborating_count": 1,
       "stream_count": 7,
-      "tripwire_alert": false,
-      "weight": 13
+      "tripwire_alert": true,
+      "weight": 14
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -302,13 +302,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. Frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.\n\nAutonomous AI platforms like ARTEX automate vulnerability chaining at scale, while at least 1,800 vulnerable servers across the federal .gov domain remain unpatched. ARTEX spins up LLM-driven agents that chain misconfigurations, exposed credentials, and unpatched flaws \u2014 trading stealth for speed \u2014 while organizations still rely on \"security by obscurity\" for legacy systems too costly to replace. The FBI notes these tools excel at hitting peripheral systems (partner portals, mobile backends, legacy services) that receive less security attention than flagship apps. Microsoft released an emergency patch for the NemesIIS flaw (CVE-2026-142748) on December 8, and many affected website owners had no time to install the fixes before hackers began mass-exploiting the vulnerability within hours of disclosure.",
       "status": "INFLECTING",
-      "knot_count": 10,
-      "corroborating_count": 1,
-      "stream_count": 20,
+      "knot_count": 12,
+      "corroborating_count": 2,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 35
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 30,
+      "stream_count": 32,
       "tripwire_alert": true,
-      "weight": 40
+      "weight": 42
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -422,13 +422,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.",
       "status": "INFLECTING",
-      "knot_count": 3,
+      "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 8
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 8,
+      "stream_count": 10,
       "tripwire_alert": true,
-      "weight": 12
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -763,12 +763,18 @@
       "class_b": "AI",
       "is_cross_guide": true,
       "is_cross_class": true,
-      "weight": 6,
+      "weight": 7,
       "link_kind": "SHARED_BOTTLENECK",
       "verb_label": "Shared bottleneck",
-      "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns.",
+      "reason_sentence": "Grid interconnection delays and power delivery constraints limit both AI data center load growth and the compute capacity needed for productivity gains.",
       "last_crossed_at": "2026-12-16",
       "crossings_history": [
+        {
+          "id": "99663c48db338fba",
+          "date": "2026-12-16",
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Grid interconnection delays and power delivery constraints limit both AI data center load growth and the compute capacity needed for productivity gains."
+        },
         {
           "id": "9809588a93c0398a",
           "date": "2026-12-16",
@@ -807,6 +813,19 @@
         }
       ],
       "receipts": [
+        {
+          "item_id": "7e70b2e424806be1",
+          "title": "Cloudflare secures $8.6bn customer agreement with AI company",
+          "url": "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/",
+          "source_name": "Data Center Dynamics",
+          "published_at": "2026-12-15T12:01:04Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
         {
           "item_id": "8843efe3e31295a1",
           "title": "AI Data Centres and Cumulative Transboundary Water Use",
@@ -869,19 +888,6 @@
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "7c6ffd7d5238823f",
-          "title": "Long-Duration Energy Storage and the Electric Grid: Considerations for Congress",
-          "url": "https://www.EveryCRSReport.com/reports/R49532.html",
-          "source_name": "Congressional Research Service Reports (EveryCRSReport)",
-          "published_at": "2026-12-08T05:00:00Z",
-          "catalogue_class": "EN",
-          "provenance_kind": "institution",
-          "provenance_wash": "institution",
-          "provenance_glyph": "\u25a0",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -2339,7 +2345,51 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EN\u00b7017\u00b7S162",
+      "accession_id": "EN\u00b7018\u00b7S44",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "US and Mideast oil states discuss unlocking sanctioned tankers",
+      "url": "https://gcaptain.com/us-and-mideast-oil-states-discuss-unlocking-sanctioned-tankers/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7018\u00b7S29",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world",
+        "chokepoints",
+        "grid-and-green-transition"
+      ],
+      "headline": "India and the European Union sign a free trade agreement in Brussels connecting markets of about 2 billion people",
+      "url": "https://theprint.in/economy/india-eu-set-to-sign-landmark-fta-later-today-an-explainer/3128128/",
+      "source_name": "ThePrint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7018\u00b7S70",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2428,6 +2478,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "HI\u00b7018\u00b7S47",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "EC",
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "EC",
+        "GP"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "India mandates SIM binding for messaging app accounts from January 1, 2027",
+      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
+      "source_name": "Internet Freedom Foundation (IFF)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7017\u00b7S94",
       "kind": "stream",
       "domain_code": "EC",
@@ -2449,7 +2524,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7017\u00b7S86",
+      "accession_id": "GP\u00b7018\u00b7S24",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2470,121 +2545,25 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7017\u00b7S108",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Anthropic, OpenAI, and Meta disrupted a Russian AI operation recruiting African and Latin American men to fight for Russia in Ukraine",
-      "url": "https://www.semafor.com/article/12/15/2026/anthropic-openai-and-meta-reveal-russian-recruiting-operation",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7017\u00b7S28",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Eight major tech companies urge governments to migrate immediately to NIST post-quantum cryptography standards",
-      "url": "https://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
-      "source_name": "Communications of the ACM",
-      "provenance_glyph": "\u25b2",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7016\u00b7S157",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Britain\u2019s military drew up Arculus and Brasspipe war plans for a possible Russian attack on the UK and NATO",
-      "url": "https://meduza.io/en/news/2026/12/15/british-military-has-drawn-up-two-plans-in-event-of-russian-attack",
-      "source_name": "Meduza (English)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7016\u00b7S158",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "critical-minerals",
-        "ai-and-power"
-      ],
-      "headline": "China dominates global LiDAR markets and leverages controls on inputs, components, and critical minerals to constrain competing technologies",
-      "url": "https://jamestown.org/lidar-exposes-spillover-of-beijings-export-controls/",
-      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
-      "accession_id": "EC\u00b7017\u00b7S49",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "Beijing's Central Economic Work Conference prioritizes employment over growth for stability and will not increase fiscal support",
-      "url": "https://jamestown.org/beijing-no-longer-counts-on-growth-for-stability/",
-      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "d049f45fd11a770f",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "datacenter-power-and-grid-allocation",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "Anthropic's agent workforce and its direct financing of TeraWulf's datacenter debt tie AI labor automation to hyperscale power demand.",
+      "crossing_date": "2026-12-16"
+    },
+    {
+      "id": "1fd5fd3ef0d13cc1",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "link_kind": "SHARED_MECHANISM",
+      "reason_sentence": "Anthropic's agent swarms hit coordination ceilings that slow software automation while the same autonomous AI capabilities accelerate cyber offense and encryption attacks.",
+      "crossing_date": "2026-12-16"
+    },
     {
       "id": "d4b261995b7f80c4",
       "thread_a": "credit-cycles-and-frontier-innovation",

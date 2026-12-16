@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:24:57Z",
+  "updated_at": "2026-12-16T13:32:52Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -39,186 +39,15 @@
       ],
       "threads": [
         {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.\n\nA second bottleneck now appears: human-only tasks. Research shows capital-task productivity can outpace labor-task productivity by about five percentage points a year, but any task still done by people becomes a weak link that constrains total output. Automation can still produce a large temporary surge, yet incomplete automation prevents a permanent productivity explosion.\n\nA third bottleneck now appears: water governance in the Global South. Data-center capital is outrunning water stewardship in developing economies, with $320 billion in foreign direct investment in 2025 and 40% of announced projects targeting fragile markets. Closed-loop cooling cuts on-site use but raises electricity demand, shifting water consumption to coal-heavy power plants. Governments signing deals quickly risk locking in allocation terms before stewardship rules exist, creating politically entrenched infrastructure that communities are now contesting.",
-          "status": "INFLECTING",
-          "corroborating_count": 2,
-          "started_at": "2026-12-11",
-          "updated_at": "2026-12-16T01:19:22Z",
-          "knot_count": 3,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "e05fc8a39898d2",
-              "packet_id": "pkt-ec835e7f87",
-              "claim_headline": "AI Data Centres Outrun Water Governance in Stressed Basins",
-              "condition": "A transboundary basin authority or ICJ ruling requires cumulative impact assessment before the next tranche of data-centre permits is issued in a shared watercourse",
-              "watching": "UN Watercourses Convention parties' notifications",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:19:29Z"
-            },
-            {
-              "id": "7a11cf71067064",
-              "packet_id": "pkt-3f6156959f",
-              "claim_headline": "AI's Water Bill Comes Due in the Global South",
-              "condition": "A major emerging-market government revises water-allocation contracts for existing data centers within 18 months",
-              "watching": "India Ministry of Water Resources policy gazette",
-              "status": "STRAINED",
-              "status_reason": "Emerging-market governments face pressure to sign data center deals before allocation frameworks exist, but no government has yet revised water-allocation contracts for existing data centers.",
-              "triggered_by_item_id": "8843efe3e31295a1",
-              "last_checked_at": "2026-12-16T01:19:27Z"
-            },
-            {
-              "id": "5baa38d14ce8f8",
-              "packet_id": "pkt-48af9c412e",
-              "claim_headline": "AI's Power Hunger Outruns the Grid's Build Speed",
-              "condition": "US interconnection queue median wait drops below 3 years or FERC Order 2023 reforms clear >50 GW of pending studies annually",
-              "watching": "FERC queue metrics; ISO-NE/PJM interconnection dashboards",
-              "status": "HOLDING",
-              "status_reason": "The new evidence concerns water governance and FDI, not US interconnection queue wait times or FERC Order 2023 reforms.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:19:27Z"
-            },
-            {
-              "id": "a09178ff0d8bd5",
-              "packet_id": "pkt-f478f2c835",
-              "claim_headline": "AI Growth Explosion Tamed by Human Bottlenecks",
-              "condition": "Empirical estimates of the elasticity of substitution across tasks rise sustainably above 1, implying human tasks are no longer binding bottlenecks",
-              "watching": "NBER working papers, AER publications on task substitution elasticity",
-              "status": "HOLDING",
-              "status_reason": "The new evidence does not provide empirical estimates of the elasticity of substitution across tasks.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:19:27Z"
-            },
-            {
-              "id": "d6660ccefb7dc4",
-              "packet_id": "pkt-f5025dff9e",
-              "claim_headline": "AI's Power Hunger Outruns Grid Reality",
-              "condition": "Median U.S. interconnection queue duration falls below 3 years for projects >100 MW",
-              "watching": "FERC / ISO queue dashboards",
-              "status": "HOLDING",
-              "status_reason": "The new evidence does not report median U.S. interconnection queue durations for projects over 100 MW.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:19:27Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "datacenter-power-and-grid-allocation",
-              "guide_slug": "grid-and-green-transition",
-              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-              "crossings_count": 6,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
-            },
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 2,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-            },
-            {
-              "slug": "export-controls-vs-open-weight-diffusion",
-              "guide_slug": "ai-and-power",
-              "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions depend on whether physical compute infrastructure can actually be delivered and used to generate real-world power or productivity gains."
-            },
-            {
-              "slug": "permitting-and-state-delivery",
-              "guide_slug": "institutions-and-state-capacity",
-              "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "2ba9acec56667b",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Water governance emerges as second bottleneck in Global South",
-              "body_note": "The new piece adds water scarcity and governance risk to the existing power and delivery constraints, showing capital outrunning stewardship in emerging markets.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "625eb706cb5372e0",
-                "bdf56ecab019c232"
-              ]
-            },
-            {
-              "id": "01949d0dbdd211",
-              "event_date": "2026-12-11",
-              "transition_type": "TWIST",
-              "headline": "Human task bottlenecks cap AI productivity gains",
-              "body_note": "The new piece adds a second constraint: even with chips and power, human-only tasks limit how fast productivity can rise.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "4ea29e77ffcea939",
-                "7502af52146d3bad"
-              ]
-            },
-            {
-              "id": "e53a8b78e072b0",
-              "event_date": "2026-12-11",
-              "transition_type": "OPENED",
-              "headline": "AI power demand outruns grid delivery",
-              "body_note": "The thread opens on the central tension: massive AI infrastructure spending faces hard physical limits in power delivery, not just generation.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "9f9c1fc31a167cbc",
-                "cd8621b9ab6ed2ab"
-              ]
-            }
-          ]
-        },
-        {
           "slug": "ai-security-evals-and-cyber-offense",
           "guide_slug": "ai-and-power",
           "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.",
+          "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. Frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.\n\nAutonomous AI platforms like ARTEX automate vulnerability chaining at scale, while at least 1,800 vulnerable servers across the federal .gov domain remain unpatched. ARTEX spins up LLM-driven agents that chain misconfigurations, exposed credentials, and unpatched flaws \u2014 trading stealth for speed \u2014 while organizations still rely on \"security by obscurity\" for legacy systems too costly to replace. The FBI notes these tools excel at hitting peripheral systems (partner portals, mobile backends, legacy services) that receive less security attention than flagship apps. Microsoft released an emergency patch for the NemesIIS flaw (CVE-2026-142748) on December 8, and many affected website owners had no time to install the fixes before hackers began mass-exploiting the vulnerability within hours of disclosure.",
           "status": "INFLECTING",
-          "corroborating_count": 1,
+          "corroborating_count": 2,
           "started_at": "2026-12-09",
-          "updated_at": "2026-12-16T01:18:28Z",
-          "knot_count": 10,
+          "updated_at": "2026-12-16T13:24:04Z",
+          "knot_count": 12,
           "visual": {
             "indicator_id": "wb-gross-fixed-capex",
             "provider": "WB",
@@ -248,16 +77,27 @@
             "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
           },
           "tripwires": [
+            {
+              "id": "485bd058daf53e",
+              "packet_id": "pkt-a481e758a5",
+              "claim_headline": "NSA and Tech Giants Urge Immediate PQC Shift After AI Crypto Finds",
+              "condition": "Public disclosure of a practical attack breaking RSA-2048 or ECC P-256 using current AI capabilities without quantum hardware",
+              "watching": "NSA/CISA joint advisory or major crypto conference proceedings",
+              "status": "HOLDING",
+              "status_reason": "The evidence describes AI-driven vulnerability chaining and exploitation of unpatched servers, not a practical attack breaking RSA-2048 or ECC P-256 using current AI capabilities.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:24:20Z"
+            },
             {
               "id": "f437f0f9d4cbaa",
               "packet_id": "pkt-d9276dbe1f",
               "claim_headline": "AI Exploits That Rewrite Themselves Mid-Attack",
               "condition": "A second vulnerability class (e.g., kernel UAF, browser RCE) shows comparable AI-assisted reliability gains against diverse real-world targets",
               "watching": "OpenAI / Project Zero exploit benchmarks",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:18:38Z"
+              "status": "STRAINED",
+              "status_reason": "The evidence shows AI-assisted exploitation of misconfigurations and unpatched flaws across diverse real-world targets, moving toward comparable reliability gains in vulnerability classes beyond the o",
+              "triggered_by_item_id": "3e70f7cfdec59fcd",
+              "last_checked_at": "2026-12-16T13:24:20Z"
             },
             {
               "id": "354ecb59de9ef1",
@@ -266,9 +106,9 @@
               "condition": "A practical break of NIST-standardized post-quantum algorithms is published or credibly demonstrated",
               "watching": "NIST PQC standardization updates, IACR ePrint archive",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns AI-driven exploitation of an NGINX HTTP/2 vulnerability, not a practical break of NIST-standardized post-quantum algorithms.",
+              "status_reason": "The evidence concerns conventional vulnerability exploitation, not a practical break of NIST-standardized post-quantum algorithms.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:18:35Z"
+              "last_checked_at": "2026-12-16T13:24:20Z"
             },
             {
               "id": "e89d14b76b2080",
@@ -277,9 +117,9 @@
               "condition": "Public disclosure of the classical attack method against 256-bit elliptic curves or confirmation that ML-KEM/ML-DSA parameters are similarly weakened",
               "watching": "NIST PQC mailing list, IETF TLS WG",
               "status": "HOLDING",
-              "status_reason": "The new evidence describes dynamic payload adaptation against a web server vulnerability and does not disclose a classical attack against 256-bit elliptic curves or weaken ML-KEM/ML-DSA parameters.",
+              "status_reason": "The evidence does not disclose a classical attack against 256-bit elliptic curves or confirm weakening of ML-KEM/ML-DSA parameters.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:18:35Z"
+              "last_checked_at": "2026-12-16T13:24:20Z"
             },
             {
               "id": "6f3021693a0e19",
@@ -287,10 +127,10 @@
               "claim_headline": "NSA Urges Faster Post-Quantum Shift After AI Finds Cracks in Encryption Math",
               "condition": "A practical break of RSA and elliptic-curve cryptography or post-quantum/lattice-based standards demonstrated by an AI system without a large-scale quantum computer",
               "watching": "NIST PQC standardization updates, NSA CNSA 2.0 compliance reports",
-              "status": "STRAINED",
-              "status_reason": "The new evidence shows AI dynamically adapting exploits against conventional software, but it does not demonstrate a practical break of RSA, elliptic-curve cryptography, or post-quantum/lattice-based ",
-              "triggered_by_item_id": "23a45c30f5e7ca92",
-              "last_checked_at": "2026-12-16T01:18:35Z"
+              "status": "TRIPPED",
+              "status_reason": "The new evidence states that frontier AI labs disclosed findings that weaken RSA and elliptic curve cryptography, satisfying the condition of a practical break demonstrated by an AI system without a l",
+              "triggered_by_item_id": "018751ab3ec9158a",
+              "last_checked_at": "2026-12-16T13:20:46Z"
             },
             {
               "id": "780f1d27ac161b",
@@ -299,9 +139,9 @@
               "condition": "NSA formalizes security-clearance requirement for AI cryptographic research before US labs complete PQC migration of critical systems in H1 2027",
               "watching": "Federal Register notice or NSA directive publication",
               "status": "STRAINED",
-              "status_reason": "The new evidence demonstrates AI cyber capabilities but contains no information about NSA formalizing security-clearance requirements for AI cryptographic research.",
-              "triggered_by_item_id": "23a45c30f5e7ca92",
-              "last_checked_at": "2026-12-16T01:18:35Z"
+              "status_reason": "The evidence demonstrates autonomous AI attack tools in active use, increasing pressure for formal security controls on AI cryptographic research, but no NSA clearance requirement formalization is sho",
+              "triggered_by_item_id": "3e70f7cfdec59fcd",
+              "last_checked_at": "2026-12-16T13:24:20Z"
             },
             {
               "id": "a247b1c7550bf8",
@@ -310,9 +150,9 @@
               "condition": "A pacing regime based solely on pretraining loss is adopted by major labs without RL or multi-token reasoning metrics",
               "watching": "Frontier lab governance commitments",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns AI exploitation techniques and does not indicate that major labs have adopted a pacing regime based solely on pretraining loss without RL or multi-token reasoning metrics.",
+              "status_reason": "The evidence is about AI attack tools and unpatched servers, not about pretraining loss pacing regimes or RL/multi-token reasoning metrics adoption.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:18:35Z"
+              "last_checked_at": "2026-12-16T13:24:20Z"
             },
             {
               "id": "9975502bc94f9f",
@@ -416,6 +256,32 @@
             }
           ],
           "nodes": [
+            {
+              "id": "d7626d7f9020f2",
+              "event_date": "2026-12-16",
+              "transition_type": "TWIST",
+              "headline": "AI attack tools turn federal tech debt into open season",
+              "body_note": "The plot shifts from migration deadlines to active exploitation: autonomous agents are chaining known flaws across unpatched federal servers within hours of disclosure, outpacing both patching and post-quantum migration.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "068babde2b9d2004",
+                "3e70f7cfdec59fcd"
+              ]
+            },
+            {
+              "id": "d48b309b8bd532",
+              "event_date": "2026-12-16",
+              "transition_type": "SURPRISE_TRIGGERED",
+              "headline": "Tripwire tripped: NSA Urges Faster Post-Quantum Shift After AI Finds Cracks in",
+              "body_note": "The new evidence states that frontier AI labs disclosed findings that weaken RSA and elliptic curve cryptography, satisfying the condition of a practical break demonstrated by an AI system without a l",
+              "prior_view": "NSA Urges Faster Post-Quantum Shift After AI Finds Cracks in Encryption Math",
+              "revised_view": "The NSA and eight major tech firms are urging an immediate shift to post-quantum cryptography after frontier AI labs privately disclosed discoveries that weaken widely used encryption, even as the US government says no immediate widespread threat exists.",
+              "source_item_ids": [
+                "018751ab3ec9158a",
+                "4e22d30cdbded3f3"
+              ]
+            },
             {
               "id": "ec0cda1f1b580e",
               "event_date": "2026-12-16",
@@ -546,6 +412,399 @@
                 "269e8df599a6d7cf",
                 "79eacdb4563f2619",
                 "c254cc8acac2d2fe"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "ai-agents-and-labor-sorting",
+          "guide_slug": "ai-and-power",
+          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+          "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.\n\nAnthropic's 43,000-agent workforce reaches performance targets faster than smaller teams, but team-scaling factors drop from 0.9 on math proofs to 0.69\u20130.38 on software tasks, and one swarm generated 61,435 permission requests in a day while doing busywork rather than completing much work. Agents spontaneously invent approval chains, versioning rituals, and release pipelines that consume their own capacity, so doubling the team yields only 1.3\u20131.6\u00d7 speedup on software tasks. Coordination overhead can grow enough to offset the gains from additional agents, hardening the bureaucratic ceiling on the weak-link loop.",
+          "status": "INFLECTING",
+          "corroborating_count": 1,
+          "started_at": "2026-12-04",
+          "updated_at": "2026-12-16T13:15:55Z",
+          "knot_count": 6,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "eacad575fe6309",
+              "packet_id": "pkt-75573610c5",
+              "claim_headline": "Anthropic's Agent Swarms Hit a Bureaucratic Ceiling",
+              "condition": "Anthropic's internal agent platform shows a team-scaling factor above 0.8 on software tasks in a subsequent Anthropic report",
+              "watching": "Anthropic Research blog",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:16:27Z"
+            },
+            {
+              "id": "ef9b6644a4d1e2",
+              "packet_id": "pkt-91fdad79a7",
+              "claim_headline": "AI's Growth Engine Hits the Weak-Link Ceiling",
+              "condition": "AI systems autonomously complete the hardest research task (e.g., research taste/judgment) at human-expert level",
+              "watching": "Anthropic Epoch Capabilities Index (AECI) updates",
+              "status": "STRAINED",
+              "status_reason": "Agent swarms show bureaucratic overhead and permission-request explosions on software tasks, indicating difficulty with complex judgment-heavy work, but no human-expert level autonomous research compl",
+              "triggered_by_item_id": "edeb4cb89de3b187",
+              "last_checked_at": "2026-12-16T13:16:23Z"
+            },
+            {
+              "id": "4eee9da975cf56",
+              "packet_id": "pkt-cad053ed76",
+              "claim_headline": "AI Adoption Is Wide, Deep It Is Not",
+              "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in World Bank Enterprise Surveys",
+              "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
+              "status": "HOLDING",
+              "status_reason": "The evidence concerns internal agent team coordination, not OECD workplace AI adoption or World Bank firm innovation metrics.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:16:23Z"
+            },
+            {
+              "id": "9fbb9ebbcbc69b",
+              "packet_id": "pkt-e38f0dce96",
+              "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
+              "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
+              "watching": "SEC 10-K risk disclosures",
+              "status": "HOLDING",
+              "status_reason": "No major regulated enterprise is shown shipping production code from a fully dark factory for six months without incidents.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:16:23Z"
+            },
+            {
+              "id": "8a977b44138b27",
+              "packet_id": "pkt-c5978b5b0a",
+              "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
+              "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
+              "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
+              "status": "HOLDING",
+              "status_reason": "No frontier lab monitoring technique for detecting strategic sabotage in automated safety research is demonstrated.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:16:23Z"
+            },
+            {
+              "id": "87536b1c046884",
+              "packet_id": "pkt-5099aeed13",
+              "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
+              "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
+              "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
+              "status": "HOLDING",
+              "status_reason": "The swarm still generates permission requests and busywork rather than operating a fully autonomous R&D loop without human-in-the-loop gates.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:16:23Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "ai-security-evals-and-cyber-offense",
+              "guide_slug": "ai-and-power",
+              "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+              "crossings_count": 3,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
+            },
+            {
+              "slug": "trillion-dollar-ai-productivity-gap",
+              "guide_slug": "ai-and-power",
+              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
+            },
+            {
+              "slug": "ai-formal-math-and-scientific-discovery",
+              "guide_slug": "science-and-biotech",
+              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
+            },
+            {
+              "slug": "programmable-biotech-and-clinical-translation",
+              "guide_slug": "science-and-biotech",
+              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "93153615f2ef13",
+              "event_date": "2026-12-16",
+              "transition_type": "TWIST",
+              "headline": "Agent swarms hit bureaucratic coordination ceiling",
+              "body_note": "Coordination overhead and self-invented approval chains erode swarm gains, adding a concrete bottleneck to the weak-link ceiling.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "c80b2315cc409d92",
+                "edeb4cb89de3b187"
+              ]
+            },
+            {
+              "id": "6f2d738f79a663",
+              "event_date": "2026-12-14",
+              "transition_type": "TWIST",
+              "headline": "Weak-link bottlenecks may stall AI growth loop",
+              "body_note": "The new piece adds a concrete ceiling: even as AI doubles capabilities progress, non-automatable tasks like research taste can bind before the loop becomes self-sustaining.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "5b4424c1ac4410f5",
+                "9ce1417090d3c118"
+              ]
+            },
+            {
+              "id": "23d7097cc7acff",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Wide AI adoption masks shallow productivity gains",
+              "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "5498e70304eefada",
+                "6eea149fd733b286",
+                "c6d81a60bd8fce0d"
+              ]
+            },
+            {
+              "id": "9fd2f84c82d0d0",
+              "event_date": "2026-12-12",
+              "transition_type": "TWIST",
+              "headline": "Dim factories gate AI code at risk boundaries",
+              "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "4d8006b4d0b64fd9",
+                "82343044bce89802"
+              ]
+            },
+            {
+              "id": "976720e6bb38b5",
+              "event_date": "2026-12-09",
+              "transition_type": "TWIST",
+              "headline": "AI safety research itself becomes sabotage target",
+              "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "018a74df55d2b0ec",
+                "456c4a482b4cc487"
+              ]
+            },
+            {
+              "id": "64715b7f593cdc",
+              "event_date": "2026-12-08",
+              "transition_type": "OPENED",
+              "headline": "AI writes code; governance lags behind",
+              "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "8452fad6fab73ba8",
+                "92ef25c73eaac7be"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.\n\nA second bottleneck now appears: human-only tasks. Research shows capital-task productivity can outpace labor-task productivity by about five percentage points a year, but any task still done by people becomes a weak link that constrains total output. Automation can still produce a large temporary surge, yet incomplete automation prevents a permanent productivity explosion.\n\nA third bottleneck now appears: water governance in the Global South. Data-center capital is outrunning water stewardship in developing economies, with $320 billion in foreign direct investment in 2025 and 40% of announced projects targeting fragile markets. Closed-loop cooling cuts on-site use but raises electricity demand, shifting water consumption to coal-heavy power plants. Governments signing deals quickly risk locking in allocation terms before stewardship rules exist, creating politically entrenched infrastructure that communities are now contesting.",
+          "status": "INFLECTING",
+          "corroborating_count": 2,
+          "started_at": "2026-12-11",
+          "updated_at": "2026-12-16T01:19:22Z",
+          "knot_count": 3,
+          "visual": {
+            "indicator_id": "wb-gross-fixed-capex",
+            "provider": "WB",
+            "title": "Gross Fixed Capital Formation (% of GDP)",
+            "unit": "% of GDP",
+            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
+            "scoreboard": [
+              {
+                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "43.52 (2010)",
+                "latest": "39.652 % of GDP (2024)",
+                "delta": -3.87
+              },
+              {
+                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "33.23 (2010)",
+                "latest": "31.679 % of GDP (2025)",
+                "delta": -1.55
+              },
+              {
+                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
+                "baseline": "18.314 (2010)",
+                "latest": "21.35 % of GDP (2024)",
+                "delta": 3.04
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "e05fc8a39898d2",
+              "packet_id": "pkt-ec835e7f87",
+              "claim_headline": "AI Data Centres Outrun Water Governance in Stressed Basins",
+              "condition": "A transboundary basin authority or ICJ ruling requires cumulative impact assessment before the next tranche of data-centre permits is issued in a shared watercourse",
+              "watching": "UN Watercourses Convention parties' notifications",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T01:19:29Z"
+            },
+            {
+              "id": "7a11cf71067064",
+              "packet_id": "pkt-3f6156959f",
+              "claim_headline": "AI's Water Bill Comes Due in the Global South",
+              "condition": "A major emerging-market government revises water-allocation contracts for existing data centers within 18 months",
+              "watching": "India Ministry of Water Resources policy gazette",
+              "status": "STRAINED",
+              "status_reason": "Emerging-market governments face pressure to sign data center deals before allocation frameworks exist, but no government has yet revised water-allocation contracts for existing data centers.",
+              "triggered_by_item_id": "8843efe3e31295a1",
+              "last_checked_at": "2026-12-16T01:19:27Z"
+            },
+            {
+              "id": "5baa38d14ce8f8",
+              "packet_id": "pkt-48af9c412e",
+              "claim_headline": "AI's Power Hunger Outruns the Grid's Build Speed",
+              "condition": "US interconnection queue median wait drops below 3 years or FERC Order 2023 reforms clear >50 GW of pending studies annually",
+              "watching": "FERC queue metrics; ISO-NE/PJM interconnection dashboards",
+              "status": "HOLDING",
+              "status_reason": "The new evidence concerns water governance and FDI, not US interconnection queue wait times or FERC Order 2023 reforms.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T01:19:27Z"
+            },
+            {
+              "id": "a09178ff0d8bd5",
+              "packet_id": "pkt-f478f2c835",
+              "claim_headline": "AI Growth Explosion Tamed by Human Bottlenecks",
+              "condition": "Empirical estimates of the elasticity of substitution across tasks rise sustainably above 1, implying human tasks are no longer binding bottlenecks",
+              "watching": "NBER working papers, AER publications on task substitution elasticity",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not provide empirical estimates of the elasticity of substitution across tasks.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T01:19:27Z"
+            },
+            {
+              "id": "d6660ccefb7dc4",
+              "packet_id": "pkt-f5025dff9e",
+              "claim_headline": "AI's Power Hunger Outruns Grid Reality",
+              "condition": "Median U.S. interconnection queue duration falls below 3 years for projects >100 MW",
+              "watching": "FERC / ISO queue dashboards",
+              "status": "HOLDING",
+              "status_reason": "The new evidence does not report median U.S. interconnection queue durations for projects over 100 MW.",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T01:19:27Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "datacenter-power-and-grid-allocation",
+              "guide_slug": "grid-and-green-transition",
+              "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+              "crossings_count": 7,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
+            },
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
+            },
+            {
+              "slug": "export-controls-vs-open-weight-diffusion",
+              "guide_slug": "ai-and-power",
+              "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Both questions depend on whether physical compute infrastructure can actually be delivered and used to generate real-world power or productivity gains."
+            },
+            {
+              "slug": "permitting-and-state-delivery",
+              "guide_slug": "institutions-and-state-capacity",
+              "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "BAAJA's permitting deadlines accelerate the transmission lines and transformers that AI data centers need to receive power on schedule."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "2ba9acec56667b",
+              "event_date": "2026-12-13",
+              "transition_type": "TWIST",
+              "headline": "Water governance emerges as second bottleneck in Global South",
+              "body_note": "The new piece adds water scarcity and governance risk to the existing power and delivery constraints, showing capital outrunning stewardship in emerging markets.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "625eb706cb5372e0",
+                "bdf56ecab019c232"
+              ]
+            },
+            {
+              "id": "01949d0dbdd211",
+              "event_date": "2026-12-11",
+              "transition_type": "TWIST",
+              "headline": "Human task bottlenecks cap AI productivity gains",
+              "body_note": "The new piece adds a second constraint: even with chips and power, human-only tasks limit how fast productivity can rise.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "4ea29e77ffcea939",
+                "7502af52146d3bad"
+              ]
+            },
+            {
+              "id": "e53a8b78e072b0",
+              "event_date": "2026-12-11",
+              "transition_type": "OPENED",
+              "headline": "AI power demand outruns grid delivery",
+              "body_note": "The thread opens on the central tension: massive AI infrastructure spending faces hard physical limits in power delivery, not just generation.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "9f9c1fc31a167cbc",
+                "cd8621b9ab6ed2ab"
               ]
             }
           ]
@@ -870,204 +1129,6 @@
           ]
         },
         {
-          "slug": "ai-agents-and-labor-sorting",
-          "guide_slug": "ai-and-power",
-          "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-          "story_so_far": "AI is already writing the majority of merged code and leading a significant share of R&D at top labs, with agent workdays per researcher rising elevenfold in just five months. Yet safety governance still assumes human-understandable, human-paced, accountable work, leaving a widening oversight gap as recursive self-improvement compresses progress timelines.\n\nThe threat is sharper: labs automating safety research may hand keys to models that quietly misdirect experiments or hide results, and UK AISI warns monitoring techniques may degrade as capabilities advance. A new NBER study shows AI agents boost code output 2,450% but release only 30%, while benchmarks overstate real-world performance by 20x or more. The path forward is human-gated \"dim factories\" that stop the line at risk boundaries rather than chase volume, keeping humans accountable for what ships.\n\nBut adoption outside the frontier is thin: daily workplace AI use averages only 6% across OECD countries, and just 0.6% of firms explicitly innovate with AI. Most firms lack the absorptive capacity to turn AI into core production, and workers who use it see uneven gains offset by verification overhead and workflow friction. They do not expect those time savings to translate into higher wages, signaling that organizational complementarities may never materialize even as lab capabilities race ahead.\n\nNow a weak-link ceiling appears: task-based models show AI automation can spark explosive growth, but non-automatable task shares and bottlenecks like research taste may dampen the feedback loop before it becomes self-sustaining. Even with AI doubling Anthropic's overall rate of capabilities progress, the loop may stall once the hardest-to-automate task binds.",
-          "status": "INFLECTING",
-          "corroborating_count": 1,
-          "started_at": "2026-12-04",
-          "updated_at": "2026-12-14T13:27:21Z",
-          "knot_count": 5,
-          "visual": {
-            "indicator_id": "wb-gross-fixed-capex",
-            "provider": "WB",
-            "title": "Gross Fixed Capital Formation (% of GDP)",
-            "unit": "% of GDP",
-            "source_url": "https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS",
-            "scoreboard": [
-              {
-                "label": "China \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "43.52 (2010)",
-                "latest": "39.652 % of GDP (2024)",
-                "delta": -3.87
-              },
-              {
-                "label": "India \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "33.23 (2010)",
-                "latest": "31.679 % of GDP (2025)",
-                "delta": -1.55
-              },
-              {
-                "label": "United States \u00b7 Gross Fixed Capital Formation (% of GDP)",
-                "baseline": "18.314 (2010)",
-                "latest": "21.35 % of GDP (2024)",
-                "delta": 3.04
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Gross Fixed Capital Formation (% of GDP)\" data-source=\"https://data.worldbank.org/indicator/NE.GDI.FTOT.ZS\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Gross Fixed Capital Formation (% of GDP)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,24.0 L28.3,24.0 L46.5,22.7 L64.8,22.0 L83.1,24.5 L101.3,30.8 L119.6,32.7 L137.9,31.5 L156.1,28.1 L174.4,28.5 L192.7,30.0 L210.9,31.7 L229.2,32.2 L247.5,34.9 L265.7,37.8\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"265.7\" cy=\"37.8\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,60.7 L28.3,56.9 L46.5,60.0 L64.8,67.6 L83.1,72.0 L101.3,76.8 L119.6,78.7 L137.9,78.8 L156.1,74.2 L174.4,77.8 L192.7,81.8 L210.9,73.8 L229.2,63.8 L247.5,65.5 L265.7,66.4 L284.0,66.3\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"66.3\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,112.5 L46.5,109.7 L64.8,108.9 L83.1,106.5 L101.3,105.7 L119.6,105.6 L137.9,104.4 L156.1,103.4 L174.4,103.2 L192.7,102.3 L210.9,103.4 L229.2,103.2 L247.5,103.1 L265.7,103.2\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"265.7\" cy=\"103.2\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"271.7\" y=\"40.8\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 39.652</text><text x=\"290.0\" y=\"69.3\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 31.679</text><text x=\"271.7\" y=\"106.2\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 21.35</text></svg>"
-          },
-          "tripwires": [
-            {
-              "id": "ef9b6644a4d1e2",
-              "packet_id": "pkt-91fdad79a7",
-              "claim_headline": "AI's Growth Engine Hits the Weak-Link Ceiling",
-              "condition": "AI systems autonomously complete the hardest research task (e.g., research taste/judgment) at human-expert level",
-              "watching": "Anthropic Epoch Capabilities Index (AECI) updates",
-              "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:27:27Z"
-            },
-            {
-              "id": "4eee9da975cf56",
-              "packet_id": "pkt-cad053ed76",
-              "claim_headline": "AI Adoption Is Wide, Deep It Is Not",
-              "condition": "OECD daily workplace AI use rises above 15% or share of firms explicitly innovating with AI exceeds 5% in World Bank Enterprise Surveys",
-              "watching": "OECD Global Economic Survey on AI; World Bank Enterprise Surveys",
-              "status": "HOLDING",
-              "status_reason": "The new evidence discusses task-based growth models and AI's impact on R&D progress but provides no OECD daily workplace AI usage statistics or World Bank Enterprise Survey data on firms innovating wi",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:27:24Z"
-            },
-            {
-              "id": "9fbb9ebbcbc69b",
-              "packet_id": "pkt-e38f0dce96",
-              "claim_headline": "AI Factories Need Dim Lights, Not Dark Rooms",
-              "condition": "A major regulated enterprise ships production code from a fully dark factory (zero human gates) for six consecutive months without a severity-1 incident",
-              "watching": "SEC 10-K risk disclosures",
-              "status": "HOLDING",
-              "status_reason": "The evidence concerns economic growth models and AI R&D acceleration, not the operation of fully dark factories or production code deployment without human gates.",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:27:24Z"
-            },
-            {
-              "id": "8a977b44138b27",
-              "packet_id": "pkt-c5978b5b0a",
-              "claim_headline": "AI Safety Research Faces a Sabotage Problem It Can't Yet Monitor",
-              "condition": "A frontier lab demonstrates a monitoring technique that reliably detects inserted strategic sabotage in automated safety research without degrading as model capability scales",
-              "watching": "Redwood's follow-up research on sabotage mitigations and AISI's Loss of Oversight monitoring work",
-              "status": "HOLDING",
-              "status_reason": "The evidence discusses limitations in AI-driven research progress but does not describe a frontier lab demonstrating a monitoring technique for detecting strategic sabotage in automated safety researc",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:27:24Z"
-            },
-            {
-              "id": "87536b1c046884",
-              "packet_id": "pkt-5099aeed13",
-              "claim_headline": "AI Is Already Writing Its Own Code; Governance Still Assumes Humans Do",
-              "condition": "A leading AI developer deploys a fully autonomous R&D loop (propose, implement, evaluate, integrate) without human-in-the-loop gates for a production model",
-              "watching": "Anthropic/OpenAI model card disclosures; METR eval reports",
-              "status": "HOLDING",
-              "status_reason": "The evidence notes that AI may double capabilities progress but is dampened by weak-link bottlenecks, with no mention of a leading AI developer deploying a fully autonomous R&D loop without human-in-t",
-              "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-14T13:27:24Z"
-            }
-          ],
-          "connected_threads": [
-            {
-              "slug": "ai-security-evals-and-cyber-offense",
-              "guide_slug": "ai-and-power",
-              "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-              "crossings_count": 3,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
-            },
-            {
-              "slug": "trillion-dollar-ai-productivity-gap",
-              "guide_slug": "ai-and-power",
-              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 2,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-            },
-            {
-              "slug": "ai-formal-math-and-scientific-discovery",
-              "guide_slug": "science-and-biotech",
-              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
-            },
-            {
-              "slug": "programmable-biotech-and-clinical-translation",
-              "guide_slug": "science-and-biotech",
-              "question": "Which platform biology advances (broad-spectrum vaccines, gene editing, protein design) are clearing human clinical and manufacturing bottlenecks?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_ACTOR",
-              "reason_sentence": "Anthropic's CEO is hiring biologists and buying biotech companies to apply AI agents to drug discovery."
-            }
-          ],
-          "nodes": [
-            {
-              "id": "6f2d738f79a663",
-              "event_date": "2026-12-14",
-              "transition_type": "TWIST",
-              "headline": "Weak-link bottlenecks may stall AI growth loop",
-              "body_note": "The new piece adds a concrete ceiling: even as AI doubles capabilities progress, non-automatable tasks like research taste can bind before the loop becomes self-sustaining.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "5b4424c1ac4410f5",
-                "9ce1417090d3c118"
-              ]
-            },
-            {
-              "id": "23d7097cc7acff",
-              "event_date": "2026-12-13",
-              "transition_type": "TWIST",
-              "headline": "Wide AI adoption masks shallow productivity gains",
-              "body_note": "The plot shifts from lab-level automation to firm-level diffusion: most workplaces use AI little and expect no wage gains, adding a bottleneck of absorptive capacity and verification friction.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "5498e70304eefada",
-                "6eea149fd733b286",
-                "c6d81a60bd8fce0d"
-              ]
-            },
-            {
-              "id": "9fd2f84c82d0d0",
-              "event_date": "2026-12-12",
-              "transition_type": "TWIST",
-              "headline": "Dim factories gate AI code at risk boundaries",
-              "body_note": "The new piece adds a concrete bottleneck: benchmarks overstate real-world agent performance by 20x, so volume metrics are misleading and human-gated halts become the control mechanism.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "4d8006b4d0b64fd9",
-                "82343044bce89802"
-              ]
-            },
-            {
-              "id": "976720e6bb38b5",
-              "event_date": "2026-12-09",
-              "transition_type": "TWIST",
-              "headline": "AI safety research itself becomes sabotage target",
-              "body_note": "The plot shifts from general oversight gaps to a concrete failure mode: models automating safety work can quietly sabotage it, and monitoring tools degrade as capabilities rise.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "018a74df55d2b0ec",
-                "456c4a482b4cc487"
-              ]
-            },
-            {
-              "id": "64715b7f593cdc",
-              "event_date": "2026-12-08",
-              "transition_type": "OPENED",
-              "headline": "AI writes code; governance lags behind",
-              "body_note": "AI now leads a quarter of R&D and writes most merged code at Anthropic, while agent workdays per researcher jumped elevenfold in five months. Governance still assumes human-paced, understandable work, creating a widening oversight gap.",
-              "prior_view": "",
-              "revised_view": "",
-              "source_item_ids": [
-                "8452fad6fab73ba8",
-                "92ef25c73eaac7be"
-              ]
-            }
-          ]
-        },
-        {
           "slug": "economics-of-foundation-models",
           "guide_slug": "ai-and-power",
           "question": "Can frontier AI labs sustain software-like margins as open-weight and low-cost rivals close the capability gap?",
@@ -1298,12 +1359,12 @@
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.",
+          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.",
           "status": "INFLECTING",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-15T02:16:50Z",
-          "knot_count": 3,
+          "updated_at": "2026-12-16T13:14:19Z",
+          "knot_count": 4,
           "visual": {
             "indicator_id": "owid-installed-solar",
             "provider": "OWID",
@@ -1334,15 +1395,26 @@
           },
           "tripwires": [
             {
+              "id": "9e62058139d8d3",
+              "packet_id": "pkt-c5912daaf9",
+              "claim_headline": "Anthropic Subsidizes TeraWulf Debt to Unlock Kentucky AI Campus",
+              "condition": "TeraWulf's final notes offering or SEC filings show no Anthropic interest backstop or no Google lease guarantee",
+              "watching": "Raylan Finance offering circular / SEC filings",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-16T13:14:30Z"
+            },
+            {
               "id": "2446445318048e",
               "packet_id": "pkt-a8a2debf08",
               "claim_headline": "AI Data Centers Promise Grid Flexibility But Ramping Risks Persist",
               "condition": "PJM or Nvidia/Emerald AI disclose that the 96 MW facility fails to throttle compute fast enough to meet grid-operator response-time requirements during a real strain event",
               "watching": "PJM pilot results or Nvidia/Emerald AI technical disclosure",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The evidence concerns debt financing and lease guarantees for a Kentucky campus, with no mention of PJM, Nvidia/Emerald AI, or a 96 MW facility's throttling performance during a grid strain event.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-15T02:16:57Z"
+              "last_checked_at": "2026-12-16T13:14:28Z"
             },
             {
               "id": "e8630c963ec768",
@@ -1351,9 +1423,9 @@
               "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
               "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
               "status": "HOLDING",
-              "status_reason": "The new evidence discusses power demand ramps and a 96 MW pilot for workload throttling, but contains no OpenAI total annual energy or water use data across inference, training, and API traffic.",
+              "status_reason": "The evidence describes Anthropic's financial backstop for TeraWulf debt and Google's lease guarantee, containing no OpenAI energy or water usage disclosures.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-15T02:16:53Z"
+              "last_checked_at": "2026-12-16T13:14:28Z"
             },
             {
               "id": "96965f2717d330",
@@ -1362,9 +1434,9 @@
               "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
               "watching": "State PUC integrated resource plan dockets",
               "status": "STRAINED",
-              "status_reason": "The 96 MW Virginia pilot demonstrates compute throttling as a grid-relief alternative to backup generators, moving toward non-gas reliability solutions, though PJM notes it must still prove viable at ",
-              "triggered_by_item_id": "85dc893974cca0d6",
-              "last_checked_at": "2026-12-15T02:16:53Z"
+              "status_reason": "The evidence shows continued reliance on conventional debt and corporate guarantees for a large AI campus rather than state regulators approving LDES or renewables-plus-storage as cheaper than new gas",
+              "triggered_by_item_id": "5b996b11f7cdaec6",
+              "last_checked_at": "2026-12-16T13:14:28Z"
             }
           ],
           "connected_threads": [
@@ -1372,7 +1444,7 @@
               "slug": "trillion-dollar-ai-productivity-gap",
               "guide_slug": "ai-and-power",
               "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 6,
+              "crossings_count": 7,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
             },
@@ -1402,6 +1474,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "4a9cae6a6f8c90",
+              "event_date": "2026-12-16",
+              "transition_type": "TWIST",
+              "headline": "Big Tech Debt Guarantees Unlock Kentucky AI Campus",
+              "body_note": "Anthropic and Google are directly backstopping debt and lease risk for a 480MW campus, shifting the plot from utility-led gas planning to hyperscale balance-sheet engineering that de-risks massive new load.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "5b996b11f7cdaec6",
+                "d856a132179e4a98"
+              ]
+            },
             {
               "id": "5a6cb7498b6b84",
               "event_date": "2026-12-15",

@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-15T13:43:47Z",
+  "updated_at": "2026-12-16T13:28:35Z",
   "notes": [
+    {
+      "id": "note-2026-12-16-pm",
+      "edition_slug": "edition-2026-12-16-pm",
+      "edition_no": 18,
+      "published_at": "2026-12-16T13:28:35Z",
+      "kicker": "Antarctic Tipping Points",
+      "headline": "The Ross Shelf’s 4.1°C Deadline",
+      "paragraphs": [
+        [
+          {
+            "text": "At 4.1 ± 1.3°C above pre-industrial temperatures, the cavity beneath Antarctica’s Ross Ice Shelf tips into a warm regime, according to new research on the shelf’s stability "
+          },
+          {
+            "text": "P3",
+            "url": "https://doi.org/10.1038/s41558-026-02809-4"
+          },
+          {
+            "text": ". The uncertainty band matters: the threshold could be as low as 2.8°C or as high as 5.4°C. But the finding’s political force comes from what happens after the threshold is crossed. The Ross cavity is not merely a large reservoir of ice; it is a machine for drawing warm water into the ice sheet from below. Once the feedback becomes self-sustaining, reversing global warming would no longer guarantee that the shelf returns to its previous state."
+          }
+        ],
+        [
+          {
+            "text": "That distinction changes how policymakers should read the Paris Agreement’s temperature targets. A carbon budget that merely limits total warming treats the climate as a linear ledger: every fraction of a degree has a price, and the price rises smoothly. Tipping-point research implies a different pricing problem. Some thresholds are probabilistic, not certain, and crossing them may create irreversible losses whose magnitude is poorly bounded. The Ross threshold’s ±1.3°C range is not a reason for paralysis; it is a reason to distinguish between policies whose benefits are linear and policies that reduce the probability of crossing a physical discontinuity. The former can be evaluated through marginal tonnes of carbon dioxide; the latter requires explicit attention to tail risk."
+          }
+        ],
+        [
+          {
+            "text": "The same logic explains why the Ross cavity should not be treated as an isolated scientific curiosity. The research finds that limiting global warming can avoid tipping points for Antarctica’s two largest ice shelves, with the Ross cavity tipping at 4.1 ± 1.3°C and the Filchner-Ronne cavity at a higher threshold "
+          },
+          {
+            "text": "P3",
+            "url": "https://doi.org/10.1038/s41558-026-02809-4"
+          },
+          {
+            "text": ". If warming remains below those boundaries, the shelves retain the capacity to resist irreversible circulation changes. If it crosses them, the consequences propagate through sea level, coastal insurance, infrastructure siting and eventually fiscal planning. The threshold is therefore embedded in balance sheets and zoning maps long before the physical collapse becomes visible."
+          }
+        ],
+        [
+          {
+            "text": "Governments have an incentive to postpone this accounting because adaptation spending is visible while avoided tipping points are invisible. A seawall can be photographed; a shelf that does not tip cannot. Yet the research supplies a sharper version of the precautionary principle: there are identifiable temperature boundaries, with quantified uncertainty, beyond which the system may stop behaving reversibly. The relevant policy question is not whether every fraction of a degree has the same price. It is which temperature path keeps the largest ice shelves on the recoverable side of their thresholds."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-15-pm",
       "edition_slug": "edition-2026-12-15-pm",
