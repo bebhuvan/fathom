@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:57:43Z",
+  "updated_at": "2026-12-16T05:04:56Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 1,
-      "stream_count": 21,
+      "stream_count": 20,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 31
     },
     {
       "slug": "economics-of-foundation-models",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": true,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 11,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 15
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2339,21 +2339,25 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7017\u00b7S34",
+      "accession_id": "AI\u00b7017\u00b7S108",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
       "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
       "themes": [
-        "chokepoints",
+        "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "G20 declaration omits Ukraine by name for first time since Russia's full-scale invasion began in February 2022",
-      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
+      "headline": "Anthropic, OpenAI, and Meta disrupted a Russian AI operation recruiting African and Latin American men to fight for Russia in Ukraine",
+      "url": "https://www.semafor.com/article/12/15/2026/anthropic-openai-and-meta-reveal-russian-recruiting-operation",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2451,42 +2455,22 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
-      "accession_id": "AI\u00b7017\u00b7S88",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "science-and-biotech"
-      ],
-      "headline": "Anthropic co-founder Jack Clark said the AI singularity began this summer, citing recent AI-enabled mathematical breakthroughs as evidence",
-      "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": "ai-formal-math-and-scientific-discovery"
-    },
-    {
-      "accession_id": "EC\u00b7017\u00b7S66",
+      "accession_id": "EC\u00b7017\u00b7S49",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
       "secondary_domains": [
         "HI"
       ],
-      "region_lens": "global",
+      "region_lens": "china-asia",
       "primary_class": "EC",
       "secondary_classes": [
         "HI"
       ],
       "themes": [],
-      "headline": "Twenty-four US states sued to block a CFTC rule allowing prediction markets to offer sports gambling nationwide",
-      "url": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/",
-      "source_name": "Ars Technica",
+      "headline": "Beijing's Central Economic Work Conference shifts to an employment-first stability strategy and rules out new fiscal support",
+      "url": "https://jamestown.org/beijing-no-longer-counts-on-growth-for-stability/",
+      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2512,22 +2496,22 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7017\u00b7S94",
+      "accession_id": "EC\u00b7017\u00b7S79",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "grid-and-green-transition",
+        "india-in-the-world"
       ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "Brazil, Canada, and Mexico formed a partnership to curb U.S. President Donald Trump's influence over trade and organized crime in the Americas",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/brazil-canada-and-mexico-launch-group-to-curb-trump-s-influence",
-      "source_name": "Bloomberg Markets",
+      "headline": "India and the EU will formally sign a free trade agreement in Brussels on December 16 connecting markets of about 2 billion people",
+      "url": "https://www.livemint.com/economy/india-eu-formally-sign-fta-brussels-16-december-11797347646733.html",
+      "source_name": "Livemint Economy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2551,30 +2535,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7017\u00b7S07",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints",
-        "ai-and-power"
-      ],
-      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
-      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
       "accession_id": "AI\u00b7017\u00b7S41",
@@ -2645,6 +2605,30 @@
       "source_name": "NPR World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7017\u00b7S67",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "India inaugurates its first commercial-scale rare-earth permanent magnet plant in Hyderabad with Rs 250 crore investment",
+      "url": "https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": ""
     }
   ],
