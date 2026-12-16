@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T21:09:17Z",
+  "updated_at": "2026-12-16T23:03:32Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 2,
-      "stream_count": 18,
+      "stream_count": 19,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 33
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 34,
+      "stream_count": 32,
       "tripwire_alert": true,
-      "weight": 44
+      "weight": 42
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": true,
-      "weight": 12
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -2345,6 +2345,78 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EC\u00b7018\u00b7S169",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "European Union leaders appointed Pablo Hernandez de Cos as next European Central Bank president succeeding Christine Lagarde",
+      "url": "https://www.irishtimes.com/world/europe/2026/12/16/spains-pablo-hernandez-de-cos-appointed-next-european-central-bank-president/",
+      "source_name": "The Irish Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S165",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "chokepoints"
+      ],
+      "headline": "US President Donald Trump and India's Prime Minister Narendra Modi announced substantial conclusion of negotiations toward interim Bilateral Trade Agreement",
+      "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
+      "source_name": "Foreign Policy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7018\u00b7S171",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints",
+        "grid-and-green-transition"
+      ],
+      "headline": "The U.S. Department of Energy conditionally committed up to $4.8 billion to Fervo Energy for geothermal power expansion in Utah",
+      "url": "https://www.latitudemedia.com/news/the-trump-administrations-4-8-billion-bet-on-fervo/",
+      "source_name": "Latitude Media",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7018\u00b7S155",
       "kind": "stream",
       "domain_code": "EC",
@@ -2477,48 +2549,29 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7018\u00b7S123",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "Senegal\u2019s president enacts 2027 budget by decree, bypassing parliament to secure a $2.2 billion IMF loan",
-      "url": "https://www.semafor.com/article/12/16/2026/senegals-president-bassirou-diomaye-faye-passes-budget-by-decree",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7018\u00b7S141",
+      "accession_id": "AI\u00b7018\u00b7S168",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "EC"
+        "EC",
+        "GP"
       ],
       "region_lens": "global",
       "primary_class": "AI",
       "secondary_classes": [
-        "EC"
+        "EC",
+        "GP"
       ],
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Four US states sue OpenAI, Anthropic, Google, Meta, and SpaceX to block development of ultrahazardous AI models",
+      "headline": "Four US states sued OpenAI, Anthropic, Google, Meta, and SpaceX seeking moratorium on ultrahazardous AI development",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
       "source_name": "The Verge",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": "ai-security-evals-and-cyber-offense"
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
     },
     {
       "accession_id": "EN\u00b7018\u00b7S44",
@@ -2674,31 +2727,6 @@
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7018\u00b7S47",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "EC",
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "EC",
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "India mandates SIM binding for new WhatsApp, Telegram, and Signal accounts starting January 1, 2027",
-      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
-      "source_name": "Internet Freedom Foundation (IFF)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],
