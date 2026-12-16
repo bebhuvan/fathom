@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T13:32:52Z",
+  "updated_at": "2026-12-16T15:52:40Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 19,
       "tripwire_alert": true,
-      "weight": 35
+      "weight": 33
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 32,
+      "stream_count": 31,
       "tripwire_alert": true,
-      "weight": 42
+      "weight": 41
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 11,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 15
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2345,26 +2345,47 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EN\u00b7018\u00b7S44",
+      "accession_id": "HI\u00b7018\u00b7S88",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "The International Court of Justice rules Myanmar committed genocide against the Rohingya by nine votes to six",
+      "url": "https://www.justsecurity.org/167212/myanmar-judgment-changes-law-genocide/?utm_source=rss&utm_medium=rss&utm_campaign=myanmar-judgment-changes-law-genocide",
+      "source_name": "Just Security",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7018\u00b7S85",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
       "secondary_domains": [
         "EC"
       ],
       "region_lens": "global",
-      "primary_class": "EN",
+      "primary_class": "AI",
       "secondary_classes": [
         "EC"
       ],
       "themes": [
-        "chokepoints"
+        "ai-and-power"
       ],
-      "headline": "US and Mideast oil states discuss unlocking sanctioned tankers",
-      "url": "https://gcaptain.com/us-and-mideast-oil-states-discuss-unlocking-sanctioned-tankers/",
-      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "headline": "Nvidia shares tumble 50.2 percent from their record high, wiping out about US$2.9 trillion in market value",
+      "url": "https://www.semafor.com/article/12/16/2026/huang-admits-to-more-affairs-as-pressure-piles-on-nvidia",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     },
     {
@@ -2389,29 +2410,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7018\u00b7S70",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "CEEW brief examines integrating India's power sector into the Carbon Credit Trading Scheme",
-      "url": "https://www.ceew.in/publications/power-sector-inclusion-india-ccts",
-      "source_name": "CEEW (Council on Energy, Environment and Water)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "AI\u00b7017\u00b7S163",
       "kind": "stream",
       "domain_code": "AI",
@@ -2427,6 +2425,27 @@
       "headline": "Articul8's Bivia AI model abstains when lacking sufficient information, unlike LLMs that always answer",
       "url": "https://www.medianama.com/2026/12/223-articul8-bivia-ai-decision-model/",
       "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S82",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Zelenskyy says he will step down and forgo reelection if Russia ends the war and provides security guarantees",
+      "url": "https://www.politico.eu/article/volodymyr-zelenskyy-step-down-vladimir-putin-ends-ukraine-war/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2478,32 +2497,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7018\u00b7S47",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "EC",
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "EC",
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "India mandates SIM binding for messaging app accounts from January 1, 2027",
-      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
-      "source_name": "Internet Freedom Foundation (IFF)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7017\u00b7S94",
+      "accession_id": "EC\u00b7018\u00b7S108",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2542,6 +2536,27 @@
       "headline": "Trump rejected international AI regulation and said Washington and Beijing should lead on setting safeguards, putting him at odds with other G20 leaders",
       "url": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
       "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S83",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "G20 leaders adopt the Doral Declaration omitting any mention of Ukraine for the first time since Russia's full-scale invasion began",
+      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
