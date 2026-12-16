@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:59:32Z",
+  "updated_at": "2026-12-16T01:28:58Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -147,8 +147,8 @@
       "guide_b": "grid-and-green-transition",
       "class_a": "AI",
       "class_b": "EN",
-      "verified_crossings": 7,
-      "latest_reason": "Grid infrastructure delays and local political resistance constrain both AI data-center power delivery and economy-wide productivity gains.",
+      "verified_crossings": 8,
+      "latest_reason": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns.",
       "link_kind": "SHARED_BOTTLENECK"
     },
     {
@@ -194,6 +194,15 @@
       "class_b": "EC",
       "verified_crossings": 2,
       "latest_reason": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation.",
+      "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "global-macro-and-debt",
+      "guide_b": "india-in-the-world",
+      "class_a": "EC",
+      "class_b": "EC",
+      "verified_crossings": 1,
+      "latest_reason": "RBI's repo rate hikes to curb inflation raise government borrowing costs, straining fiscal sustainability amid high public debt.",
       "link_kind": "SHARED_MECHANISM"
     },
     {
@@ -277,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -293,13 +302,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. The core mechanism is simple: frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.",
       "status": "INFLECTING",
-      "knot_count": 8,
+      "knot_count": 10,
       "corroborating_count": 1,
-      "stream_count": 18,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 27
+      "weight": 32
     },
     {
       "slug": "economics-of-foundation-models",
@@ -356,10 +365,10 @@
       "story_so_far": "The $1T+ annual AI infrastructure buildout hinges on whether compute capacity can translate into economy-wide productivity before depreciation and power costs erode returns. The core mechanism is simple: more chips and data centers should drive broader efficiency gains, but only if power and hardware arrive on schedule.\n\nThe first evidence gap is physical delivery. AI compute demand could reach roughly 410 GW by 2036, yet grid infrastructure takes five to fifteen years to plan and build. New high-voltage lines need seven-plus years, and transformers, substations, and interconnection agreements\u2014not generation alone\u2014determine whether electrons reach a specific site on a specific date. Local political resistance is hardening, with new officials and ballot initiatives poised to slow data-center development.\n\nA second bottleneck now appears: human-only tasks. Research shows capital-task productivity can outpace labor-task productivity by about five percentage points a year, but any task still done by people becomes a weak link that constrains total output. Automation can still produce a large temporary surge, yet incomplete automation prevents a permanent productivity explosion.\n\nA third bottleneck now appears: water governance in the Global South. Data-center capital is outrunning water stewardship in developing economies, with $320 billion in foreign direct investment in 2025 and 40% of announced projects targeting fragile markets. Closed-loop cooling cuts on-site use but raises electricity demand, shifting water consumption to coal-heavy power plants. Governments signing deals quickly risk locking in allocation terms before stewardship rules exist, creating politically entrenched infrastructure that communities are now contesting.",
       "status": "INFLECTING",
       "knot_count": 3,
-      "corroborating_count": 1,
-      "stream_count": 1,
-      "tripwire_alert": false,
-      "weight": 5
+      "corroborating_count": 2,
+      "stream_count": 2,
+      "tripwire_alert": true,
+      "weight": 7
     },
     {
       "slug": "midstream-refining-concentration",
@@ -473,13 +482,13 @@
       "catalogue_class": "GP",
       "catalogue_class_name": "Geopolitics & Statecraft",
       "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
-      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers.",
+      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers.\n\nWashington reimposed a naval blockade on Iranian ports in July after the agreement stalled and hostilities resumed, but the cordon has not prevented projectile strikes and mine hits on merchant shipping transiting the strait despite US military escorts. Iran's Revolutionary Guards now say forces have orders to target US vessels that approach within an unspecified interception range, raising the prospect of direct naval clashes that could further choke Hormuz traffic and deepen the supply shortfall.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 10,
-      "tripwire_alert": false,
-      "weight": 13
+      "stream_count": 11,
+      "tripwire_alert": true,
+      "weight": 15
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -517,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -613,13 +622,13 @@
       "catalogue_class": "EC",
       "catalogue_class_name": "Macro & Markets",
       "question": "How long can the RBI lean against rupee depreciation while managing domestic liquidity and domestic inflation simultaneously?",
-      "story_so_far": "",
+      "story_so_far": "The RBI is trying to lean against rupee depreciation while keeping domestic liquidity and inflation in check. Its main tool is the repo rate, which it adjusts to influence borrowing costs, money supply, and the currency\u2019s value.\n\nYet policy is straining. The RBI raised the repo rate to 6%, but November CPI printed 6.17%, above the 6% ceiling for a second month, with food inflation at 9.04% and core pressures broadening. The MPC front-loaded a 50 bps hike in December after a 25 bps move in October, and inflation is projected at 6.1% for January\u2013March 2027.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
       "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -673,13 +682,13 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. The breadth of a single method resolving multiple famous conjectures, plus unrefereed AI-generated papers, deepens the tension between mechanical verification and human understanding.",
+      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 2,
       "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -754,12 +763,18 @@
       "class_b": "AI",
       "is_cross_guide": true,
       "is_cross_class": true,
-      "weight": 5,
+      "weight": 6,
       "link_kind": "SHARED_BOTTLENECK",
       "verb_label": "Shared bottleneck",
-      "reason_sentence": "Grid infrastructure delays and local political resistance constrain both AI data-center power delivery and economy-wide productivity gains.",
-      "last_crossed_at": "2026-12-13",
+      "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns.",
+      "last_crossed_at": "2026-12-16",
       "crossings_history": [
+        {
+          "id": "9809588a93c0398a",
+          "date": "2026-12-16",
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
+        },
         {
           "id": "7361b805d8836b66",
           "date": "2026-12-13",
@@ -792,6 +807,19 @@
         }
       ],
       "receipts": [
+        {
+          "item_id": "8843efe3e31295a1",
+          "title": "AI Data Centres and Cumulative Transboundary Water Use",
+          "url": "https://www.ejiltalk.org/ai-data-centres-and-cumulative-transboundary-water-use/",
+          "source_name": "EJIL: Talk! (International Law)",
+          "published_at": "2026-12-15T14:00:52Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
         {
           "item_id": "bdf56ecab019c232",
           "title": "AI\u2019s environmental footprint is growing in developing and emerging economies. Without strong water governance the impacts will be hard to reverse",
@@ -854,19 +882,6 @@
           "provenance_kind": "institution",
           "provenance_wash": "institution",
           "provenance_glyph": "\u25a0",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "cd8621b9ab6ed2ab",
-          "title": "What Happens When AI Can\u2019t Get The Power It Needs?",
-          "url": "https://cacm.acm.org/blogcacm/what-happens-when-ai-cant-get-the-power-it-needs/",
-          "source_name": "Communications of the ACM",
-          "published_at": "2026-12-08T20:32:08Z",
-          "catalogue_class": "AI",
-          "provenance_kind": "research",
-          "provenance_wash": "research",
-          "provenance_glyph": "\u25b2",
           "ui_icon": "open-article",
           "has_paywall": false
         }
@@ -2242,6 +2257,46 @@
       ]
     },
     {
+      "thread_a": "rbi-impossible-trinity",
+      "thread_b": "sovereign-debt-and-bond-vigilantes",
+      "guide_a": "india-in-the-world",
+      "guide_b": "global-macro-and-debt",
+      "domain_a": "EC",
+      "domain_b": "EC",
+      "class_a": "EC",
+      "class_b": "EC",
+      "is_cross_guide": true,
+      "is_cross_class": false,
+      "weight": 1,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "RBI's repo rate hikes to curb inflation raise government borrowing costs, straining fiscal sustainability amid high public debt.",
+      "last_crossed_at": "2026-12-16",
+      "crossings_history": [
+        {
+          "id": "f6655a033bf57743",
+          "date": "2026-12-16",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "RBI's repo rate hikes to curb inflation raise government borrowing costs, straining fiscal sustainability amid high public debt."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "3c5be1e7a9548a65",
+          "title": "Central bank independence from fiscal pressures",
+          "url": "https://www.grumpy-economist.com/p/central-bank-independence-from-fiscal",
+          "source_name": "The Grumpy Economist",
+          "published_at": "2026-12-03T16:25:18Z",
+          "catalogue_class": "EC",
+          "provenance_kind": "writer",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25cf",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "sovereign-debt-and-bond-vigilantes",
       "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "global-macro-and-debt",
@@ -2284,7 +2339,27 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7016\u00b7S163",
+      "accession_id": "GP\u00b7017\u00b7S34",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "G20 declaration omits Ukraine by name for first time since Russia's full-scale invasion began in February 2022",
+      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S28",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2301,7 +2376,32 @@
       "source_name": "Communications of the ACM",
       "provenance_glyph": "\u25b2",
       "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": "ai-formal-math-and-scientific-discovery"
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7017\u00b7S62",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "EN"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "EN"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Xi and Lula signal deeper cooperation on critical minerals and AI during G20 summit talks in Miami",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-15/lula-seeks-deeper-ties-with-xi-in-critical-minerals-ai-at-g20",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "GP\u00b7016\u00b7S157",
@@ -2351,7 +2451,7 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
-      "accession_id": "EC\u00b7016\u00b7S167",
+      "accession_id": "EC\u00b7017\u00b7S49",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2372,7 +2472,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7016\u00b7S156",
+      "accession_id": "EC\u00b7017\u00b7S66",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2413,7 +2513,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7016\u00b7S138",
+      "accession_id": "EC\u00b7017\u00b7S79",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2434,7 +2534,28 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7016\u00b7S131",
+      "accession_id": "GP\u00b7017\u00b7S44",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Saxony-Anhalt's far-right premier Ulrich Siegmund pledges immediate 'remigration' coordination office to deport migrants and bring back German skilled workers",
+      "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7017\u00b7S51",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2454,7 +2575,31 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7016\u00b7S149",
+      "accession_id": "AI\u00b7017\u00b7S07",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "ai-and-power"
+      ],
+      "headline": "Nvidia halts China shipments of AI chips permitted under current US export rules amid investigations into CEO Jensen Huang",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S41",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2475,169 +2620,25 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "ai-formal-math-and-scientific-discovery",
       "secondary_thread_slug": "ai-agents-and-labor-sorting"
-    },
-    {
-      "accession_id": "GP\u00b7016\u00b7S116",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Trump administration uses Europe\u2019s dependence on American technology to pressure the EU to weaken its digital rules across three coercion fronts",
-      "url": "https://ecfr.eu/publication/mightier-than-the-sword-the-eus-legal-armoury-against-us-tech-coercion/",
-      "source_name": "European Council on Foreign Relations (ECFR)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7016\u00b7S135",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "critical-minerals",
-        "india-in-the-world"
-      ],
-      "headline": "India inaugurates its first commercial-scale rare-earth permanent magnet plant in Hyderabad with Rs 250 crore investment",
-      "url": "https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "midstream-refining-concentration",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7016\u00b7S111",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Billions in restricted Nvidia Blackwell, H100, and H200 AI chips reached Chinese-government-connected firms despite US export bans",
-      "url": "https://www.justsecurity.org/166538/nvidia-chips-china-what-trump-admin-knew/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-chips-china-what-trump-admin-knew",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7016\u00b7S142",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EN"
-      ],
-      "themes": [],
-      "headline": "Tesla wins EU approval for hands-off assisted driving software after countries covering two-thirds of EU population vote in favour",
-      "url": "https://www.ft.com/content/d260038e-c603-47e5-bbc9-25c2d569dbb2?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Companies",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7016\u00b7S129",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Saxony-Anhalt's far-right premier Ulrich Siegmund pledges immediate 'remigration' coordination office to deport migrants and bring back German skilled workers",
-      "url": "https://www.france24.com/en/europe/20261215-germany-s-first-far-right-premier-since-nazi-era-to-set-up-remigration-office",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7016\u00b7S86",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "ICJ rules 9-6 that Myanmar committed genocide against the Rohingya during 2017 clearance operations, ordering restitution and compensation",
-      "url": "https://www.justsecurity.org/166036/collection-gambia-myanmar-icj/?utm_source=rss&utm_medium=rss&utm_campaign=collection-gambia-myanmar-icj",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7016\u00b7S162",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SC",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SC",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "A coal mine explosion in West Bengal's Kulti area traps dozens of workers underground",
-      "url": "https://indianexpress.com/article/explained/bengal-coal-mine-explosion-methane-blast-57-workers-trapped-11006874/",
-      "source_name": "The Indian Express Explained",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "d4b261995b7f80c4",
+      "thread_a": "credit-cycles-and-frontier-innovation",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "Nvidia's AI chip sales and debt-financed data center expansion tie credit conditions to U.S. export-control enforcement.",
+      "crossing_date": "2026-12-16"
+    },
+    {
+      "id": "eced52fd96cd0363",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-formal-math-and-scientific-discovery",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "Anthropic deploys AI agents internally while also advancing formal theorem proving, tying labor automation to machine-verified discovery through one firm.",
+      "crossing_date": "2026-12-16"
+    },
     {
       "id": "51759e414ff29552",
       "thread_a": "ai-agents-and-labor-sorting",
