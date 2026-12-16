@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T17:43:57Z",
+  "updated_at": "2026-12-16T19:05:16Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 2,
-      "stream_count": 19,
+      "stream_count": 17,
       "tripwire_alert": true,
-      "weight": 33
+      "weight": 31
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 34,
+      "stream_count": 33,
       "tripwire_alert": true,
-      "weight": 44
+      "weight": 43
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2345,6 +2345,54 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7018\u00b7S143",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Billions of dollars in export-controlled Nvidia Blackwell, H100, and H200 AI chips reached Chinese government-connected firms physically or via remote compute",
+      "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
+      "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "EN\u00b7018\u00b7S142",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "US Department of Energy announces up to $4.8 billion loan to expand Fervo Energy's Cape Station geothermal plant in Utah",
+      "url": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7018\u00b7S120",
       "kind": "stream",
       "domain_code": "AI",
@@ -2364,30 +2412,6 @@
       "headline": "TSMC will invest $22.6 billion to build a semiconductor manufacturing campus in Brazos County, Texas",
       "url": "https://www.datacenterdynamics.com/en/news/tsmc-to-invest-226bn-in-chip-manufacturing-hub-in-brazos-county-texas/",
       "source_name": "Data Center Dynamics",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7018\u00b7S118",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "The European Union and India signed a landmark trade agreement in Brussels after nearly two decades of negotiations",
-      "url": "https://www.politico.eu/article/eu-india-sign-landmark-trade-deal/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2477,28 +2501,70 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7018\u00b7S119",
+      "accession_id": "AI\u00b7018\u00b7S141",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Four US states sue OpenAI, Anthropic, Google, Meta, and SpaceX to block development of ultrahazardous AI models",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+      "source_name": "The Verge",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": "ai-security-evals-and-cyber-offense"
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S44",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "AI",
-        "EN"
+        "EC"
       ],
-      "region_lens": "us-eu",
+      "region_lens": "global",
       "primary_class": "GP",
       "secondary_classes": [
-        "AI",
-        "EN"
+        "EC"
       ],
       "themes": [
         "chokepoints"
       ],
-      "headline": "Iran's armed forces began measures to break the U.S. naval blockade of Iranian ports, driving oil prices higher",
-      "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia",
-      "source_name": "Al-Monitor (Middle East)",
+      "headline": "US holds talks with Middle East oil producers on overcoming legal hurdles to sell sanctioned tankers",
+      "url": "https://gcaptain.com/us-and-mideast-oil-states-discuss-unlocking-sanctioned-tankers/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7018\u00b7S138",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world",
+        "grid-and-green-transition"
+      ],
+      "headline": "India and the European Union sign a free trade agreement in Brussels connecting markets of about 2 billion people",
+      "url": "https://theprint.in/economy/india-eu-set-to-sign-landmark-fta-later-today-an-explainer/3128128/",
+      "source_name": "ThePrint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2678,6 +2744,27 @@
       "headline": "Trump rejected international AI regulation and said Washington and Beijing should lead on setting safeguards, putting him at odds with other G20 leaders",
       "url": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
       "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S83",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "G20 leaders adopt Doral Declaration omitting any mention of Ukraine or Russia's invasion for the first time since February 2022",
+      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
