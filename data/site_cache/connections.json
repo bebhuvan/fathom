@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T15:52:40Z",
+  "updated_at": "2026-12-16T17:43:57Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 31,
+      "stream_count": 34,
       "tripwire_alert": true,
-      "weight": 41
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -466,9 +466,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "energy-sanctions-and-import-bills",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 8,
       "tripwire_alert": true,
-      "weight": 15
+      "weight": 12
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2345,6 +2345,96 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7018\u00b7S120",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "TSMC will invest $22.6 billion to build a semiconductor manufacturing campus in Brazos County, Texas",
+      "url": "https://www.datacenterdynamics.com/en/news/tsmc-to-invest-226bn-in-chip-manufacturing-hub-in-brazos-county-texas/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7018\u00b7S118",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "The European Union and India signed a landmark trade agreement in Brussels after nearly two decades of negotiations",
+      "url": "https://www.politico.eu/article/eu-india-sign-landmark-trade-deal/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7018\u00b7S134",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Indian companies may spend up to $40 billion yearly on Nvidia and other US-made AI chips under the proposed $500 billion India-US trade deal",
+      "url": "https://www.livemint.com/economy/indiaus-trade-deal-chip-math-indian-companies-could-spend-up-to-40-billion-a-year-on-nvidia-ai-chips-and-gear-11797432213350.html",
+      "source_name": "Livemint Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7018\u00b7S124",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "Apple and Micron sign $8.5 billion deal to develop memory for Apple\u2019s 5G cellular modems",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-16/micon-apple-enter-8-5b-memory-product-partnership-video",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "HI\u00b7018\u00b7S88",
       "kind": "stream",
       "domain_code": "HI",
@@ -2366,45 +2456,70 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7018\u00b7S85",
+      "accession_id": "GP\u00b7018\u00b7S123",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
         "EC"
       ],
       "region_lens": "global",
-      "primary_class": "AI",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "Senegal\u2019s president enacts 2027 budget by decree, bypassing parliament to secure a $2.2 billion IMF loan",
+      "url": "https://www.semafor.com/article/12/16/2026/senegals-president-bassirou-diomaye-faye-passes-budget-by-decree",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7018\u00b7S119",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "EN"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "EN"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Iran's armed forces began measures to break the U.S. naval blockade of Iranian ports, driving oil prices higher",
+      "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7018\u00b7S70",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
       "secondary_classes": [
         "EC"
       ],
       "themes": [
-        "ai-and-power"
+        "india-in-the-world"
       ],
-      "headline": "Nvidia shares tumble 50.2 percent from their record high, wiping out about US$2.9 trillion in market value",
-      "url": "https://www.semafor.com/article/12/16/2026/huang-admits-to-more-affairs-as-pressure-piles-on-nvidia",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7018\u00b7S29",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints",
-        "grid-and-green-transition"
-      ],
-      "headline": "India and the European Union sign a free trade agreement in Brussels connecting markets of about 2 billion people",
-      "url": "https://theprint.in/economy/india-eu-set-to-sign-landmark-fta-later-today-an-explainer/3128128/",
-      "source_name": "ThePrint Economy",
+      "headline": "CEEW issue brief examines integrating India's power sector into the Carbon Credit Trading Scheme, drawing lessons from existing carbon markets and sector views",
+      "url": "https://www.ceew.in/publications/power-sector-inclusion-india-ccts",
+      "source_name": "CEEW (Council on Energy, Environment and Water)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2497,22 +2612,49 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7018\u00b7S108",
+      "accession_id": "AI\u00b7018\u00b7S117",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
       "secondary_domains": [
         "GP"
       ],
       "region_lens": "china-asia",
-      "primary_class": "EC",
+      "primary_class": "AI",
       "secondary_classes": [
         "GP"
       ],
-      "themes": [],
-      "headline": "Canada, Brazil and Mexico formed a trade and organized-crime partnership to counter U.S. President Donald Trump's influence over the Americas",
-      "url": "https://www.japantimes.co.jp/news/2026/12/16/world/politics/canada-brazil-mexico-ties-g20/",
-      "source_name": "The Japan Times",
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Trump told Xi the U.S. is willing to export more chips to China during a private G20 dinner in Miami",
+      "url": "https://www.ft.com/content/4dde5305-3c91-4275-b672-f2de32cfc536?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7018\u00b7S47",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "EC",
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "EC",
+        "GP"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "India mandates SIM binding for new WhatsApp, Telegram, and Signal accounts starting January 1, 2027",
+      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
+      "source_name": "Internet Freedom Foundation (IFF)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2536,27 +2678,6 @@
       "headline": "Trump rejected international AI regulation and said Washington and Beijing should lead on setting safeguards, putting him at odds with other G20 leaders",
       "url": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
       "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7018\u00b7S83",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "G20 leaders adopt the Doral Declaration omitting any mention of Ukraine for the first time since Russia's full-scale invasion began",
-      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
