@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:28:58Z",
+  "updated_at": "2026-12-16T02:57:43Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 25,
+      "stream_count": 26,
       "tripwire_alert": true,
-      "weight": 35
+      "weight": 36
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 10,
       "tripwire_alert": true,
-      "weight": 15
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -2359,6 +2359,31 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7017\u00b7S86",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "AI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Donald Trump rejected international AI regulation at the G20 summit, favoring direct US-China guardrails over a global regulatory body",
+      "url": "https://www.semafor.com/article/12/15/2026/trump-rejects-calls-for-global-ai-regulatory-body",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7017\u00b7S28",
       "kind": "stream",
       "domain_code": "AI",
@@ -2376,31 +2401,6 @@
       "source_name": "Communications of the ACM",
       "provenance_glyph": "\u25b2",
       "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7017\u00b7S62",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "EN"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "EN"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Xi and Lula signal deeper cooperation on critical minerals and AI during G20 summit talks in Miami",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/lula-seeks-deeper-ties-with-xi-in-critical-minerals-ai-at-g20",
-      "source_name": "Bloomberg Markets",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2451,25 +2451,24 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
-      "accession_id": "EC\u00b7017\u00b7S49",
+      "accession_id": "AI\u00b7017\u00b7S88",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "Beijing\u2019s Central Economic Work Conference drops growth as a stability pillar, prioritizing employment while pressing industrial consolidation and local deleveraging",
-      "url": "https://jamestown.org/beijing-no-longer-counts-on-growth-for-stability/",
-      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
+      "headline": "Anthropic co-founder Jack Clark said the AI singularity began this summer, citing recent AI-enabled mathematical breakthroughs as evidence",
+      "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": "ai-formal-math-and-scientific-discovery"
     },
     {
       "accession_id": "EC\u00b7017\u00b7S66",
@@ -2513,43 +2512,22 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7017\u00b7S79",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "India and EU to formally sign free trade agreement in Brussels on 16 December",
-      "url": "https://www.livemint.com/economy/india-eu-formally-sign-fta-brussels-16-december-11797347646733.html",
-      "source_name": "Livemint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7017\u00b7S44",
+      "accession_id": "GP\u00b7017\u00b7S94",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "SO"
+        "EC"
       ],
-      "region_lens": "us-eu",
+      "region_lens": "global",
       "primary_class": "GP",
       "secondary_classes": [
-        "SO"
+        "EC"
       ],
       "themes": [],
-      "headline": "Saxony-Anhalt's far-right premier Ulrich Siegmund pledges immediate 'remigration' coordination office to deport migrants and bring back German skilled workers",
-      "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News World",
+      "headline": "Brazil, Canada, and Mexico formed a partnership to curb U.S. President Donald Trump's influence over trade and organized crime in the Americas",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-15/brazil-canada-and-mexico-launch-group-to-curb-trump-s-influence",
+      "source_name": "Bloomberg Markets",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2620,6 +2598,54 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "ai-formal-math-and-scientific-discovery",
       "secondary_thread_slug": "ai-agents-and-labor-sorting"
+    },
+    {
+      "accession_id": "GP\u00b7017\u00b7S55",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "Trump administration uses Europe\u2019s dependence on American technology to pressure the EU to weaken its digital rules across three coercion fronts",
+      "url": "https://ecfr.eu/publication/mightier-than-the-sword-the-eus-legal-armoury-against-us-tech-coercion/",
+      "source_name": "European Council on Foreign Relations (ECFR)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7017\u00b7S89",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "SO",
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "SO",
+        "GP"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "A coal mine explosion at Chinakuri No. 3 Colliery in West Bengal killed two workers and left 48 others trapped underground",
+      "url": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+      "source_name": "NPR World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
