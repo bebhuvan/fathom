@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T05:04:56Z",
+  "updated_at": "2026-12-16T07:09:02Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 1,
-      "stream_count": 20,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 32
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 26,
+      "stream_count": 29,
       "tripwire_alert": true,
-      "weight": 36
+      "weight": 39
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": true,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 10,
       "tripwire_alert": true,
-      "weight": 15
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -2339,52 +2339,70 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7017\u00b7S108",
+      "accession_id": "HI\u00b7017\u00b7S118",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
+        "EC",
         "GP"
       ],
-      "region_lens": "us-eu",
-      "primary_class": "AI",
+      "region_lens": "india",
+      "primary_class": "HI",
       "secondary_classes": [
+        "EC",
         "GP"
       ],
       "themes": [
-        "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "Anthropic, OpenAI, and Meta disrupted a Russian AI operation recruiting African and Latin American men to fight for Russia in Ukraine",
-      "url": "https://www.semafor.com/article/12/15/2026/anthropic-openai-and-meta-reveal-russian-recruiting-operation",
-      "source_name": "Semafor",
+      "headline": "India mandates SIM binding for new WhatsApp, Telegram and Signal accounts starting 1 January 2027",
+      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
+      "source_name": "Internet Freedom Foundation (IFF)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7017\u00b7S86",
+      "accession_id": "EC\u00b7017\u00b7S94",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "HI",
-        "AI"
+        "GP"
       ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
+      "region_lens": "china-asia",
+      "primary_class": "EC",
       "secondary_classes": [
-        "HI",
-        "AI"
+        "GP"
       ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Donald Trump rejected international AI regulation at the G20 summit, favoring direct US-China guardrails over a global regulatory body",
-      "url": "https://www.semafor.com/article/12/15/2026/trump-rejects-calls-for-global-ai-regulatory-body",
-      "source_name": "Semafor",
+      "themes": [],
+      "headline": "Canada, Brazil and Mexico form partnership to curb Trump's influence and deepen trade ties",
+      "url": "https://www.japantimes.co.jp/news/2026/12/16/world/politics/canada-brazil-mexico-ties-g20/",
+      "source_name": "The Japan Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S123",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "Goodfire raises $200 million Series C led by NEA at $2.1 billion valuation to interpret AI model behavior",
+      "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     },
     {
@@ -2496,27 +2514,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7017\u00b7S79",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "India and the EU will formally sign a free trade agreement in Brussels on December 16 connecting markets of about 2 billion people",
-      "url": "https://www.livemint.com/economy/india-eu-formally-sign-fta-brussels-16-december-11797347646733.html",
-      "source_name": "Livemint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EC\u00b7017\u00b7S51",
       "kind": "stream",
       "domain_code": "EC",
@@ -2535,6 +2532,26 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S112",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Nvidia pauses shipments of some U.S.-permitted AI chips to China following investigations into CEO Jensen Huang over alleged chip diversion",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
       "accession_id": "AI\u00b7017\u00b7S41",
@@ -2580,55 +2597,6 @@
       "source_name": "European Council on Foreign Relations (ECFR)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SC\u00b7017\u00b7S89",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "SO",
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "SO",
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "A coal mine explosion at Chinakuri No. 3 Colliery in West Bengal killed two workers and left 48 others trapped underground",
-      "url": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
-      "source_name": "NPR World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7017\u00b7S67",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "critical-minerals",
-        "india-in-the-world"
-      ],
-      "headline": "India inaugurates its first commercial-scale rare-earth permanent magnet plant in Hyderabad with Rs 250 crore investment",
-      "url": "https://www.aljazeera.com/news/2026/12/15/india-opens-rare-earth-magnet-facility-why-that-matters?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": ""
     }
   ],
