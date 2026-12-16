@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T07:09:02Z",
+  "updated_at": "2026-12-16T09:11:49Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 1,
-      "stream_count": 21,
+      "stream_count": 19,
       "tripwire_alert": true,
-      "weight": 32
+      "weight": 30
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 29,
+      "stream_count": 30,
       "tripwire_alert": true,
-      "weight": 39
+      "weight": 40
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": true,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -466,9 +466,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "energy-sanctions-and-import-bills",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 9,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2339,70 +2339,139 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "HI\u00b7017\u00b7S118",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "EC",
-        "GP"
-      ],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "EC",
-        "GP"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "India mandates SIM binding for new WhatsApp, Telegram and Signal accounts starting 1 January 2027",
-      "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
-      "source_name": "Internet Freedom Foundation (IFF)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7017\u00b7S94",
+      "accession_id": "EC\u00b7017\u00b7S148",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "GP"
+        "AI",
+        "SO"
       ],
       "region_lens": "china-asia",
       "primary_class": "EC",
       "secondary_classes": [
-        "GP"
+        "AI",
+        "SO"
       ],
-      "themes": [],
-      "headline": "Canada, Brazil and Mexico form partnership to curb Trump's influence and deepen trade ties",
-      "url": "https://www.japantimes.co.jp/news/2026/12/16/world/politics/canada-brazil-mexico-ties-g20/",
-      "source_name": "The Japan Times",
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Nvidia shares tumble 50.2 percent from their October record, wiping out about US$2.9 trillion in market value",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3378294/investors-reassess-nvidia-valuation-after-shares-tumble-50-all-time-high",
+      "source_name": "South China Morning Post \u2014 Business",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S145",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "critical-minerals",
+        "india-in-the-world"
+      ],
+      "headline": "AI data firms in Karur, India employ textile workers to record factory tasks via head-mounted RGB cameras for motion-capture data labeling",
+      "url": "https://www.aljazeera.com/opinions/2026/12/16/ai-is-opening-a-new-frontier-of-exploitation-in-the-global-south?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-agents-and-labor-sorting",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S146",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Meta launches AI agent Muse in India on WhatsApp, its largest market with over 500 million users, after blocking rival agents",
+      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "source_name": "TechCrunch",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7017\u00b7S123",
+      "accession_id": "GP\u00b7017\u00b7S86",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Trump rejected international AI regulation and said Washington and Beijing should lead on setting safeguards, putting him at odds with other G20 leaders",
+      "url": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7017\u00b7S129",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "A Russian missile strike on Kyiv killed seven people, including four at a bus stop, and wounded 10 others on December 15",
+      "url": "https://www.france24.com/en/europe/20261215-live-russian-missile-attack-kills-7-in-ukraine-as-trump-encourages-zelensky-to-step-down",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7017\u00b7S108",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
       "primary_class": "AI",
-      "secondary_classes": [],
+      "secondary_classes": [
+        "GP"
+      ],
       "themes": [
         "ai-and-power",
-        "grid-and-green-transition",
         "india-in-the-world"
       ],
-      "headline": "Goodfire raises $200 million Series C led by NEA at $2.1 billion valuation to interpret AI model behavior",
-      "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-      "source_name": "TechCrunch",
+      "headline": "Anthropic, OpenAI, and Meta disrupted a Russian AI operation recruiting African and Latin American men to fight for Russia in Ukraine",
+      "url": "https://www.semafor.com/article/12/15/2026/anthropic-openai-and-meta-reveal-russian-recruiting-operation",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2473,27 +2542,6 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
-      "accession_id": "EC\u00b7017\u00b7S49",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "Beijing's Central Economic Work Conference shifts to an employment-first stability strategy and rules out new fiscal support",
-      "url": "https://jamestown.org/beijing-no-longer-counts-on-growth-for-stability/",
-      "source_name": "Jamestown Foundation (China Brief & Eurasia Daily Monitor)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7016\u00b7S159",
       "kind": "stream",
       "domain_code": "EN",
@@ -2509,92 +2557,6 @@
       "headline": "EU member states backed adding two Indian shipbreaking yards at Alang-Sosiya to the bloc\u2019s approved recycling list despite opposition",
       "url": "https://gcaptain.com/eu-states-back-indian-shipbreaking-yards-after-months-of-opposition/",
       "source_name": "gCaptain (Maritime & Chokepoints)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7017\u00b7S51",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India and the EU will sign their largest-ever free trade agreement tomorrow after nearly two decades of negotiations to counter Trump tariffs",
-      "url": "https://ecfr.eu/article/licence-to-trade-why-bureaucracy-could-hobble-the-eu-india-agreement/",
-      "source_name": "European Council on Foreign Relations (ECFR)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7017\u00b7S112",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Nvidia pauses shipments of some U.S.-permitted AI chips to China following investigations into CEO Jensen Huang over alleged chip diversion",
-      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
-      "accession_id": "AI\u00b7017\u00b7S41",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Google, DeepMind, and MIT FutureTech analyzed over 1 million scientific AI interactions and surveyed more than 1,600 scientists",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "source_name": "Google AI Blog",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": "ai-agents-and-labor-sorting"
-    },
-    {
-      "accession_id": "GP\u00b7017\u00b7S55",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "Trump administration uses Europe\u2019s dependence on American technology to pressure the EU to weaken its digital rules across three coercion fronts",
-      "url": "https://ecfr.eu/publication/mightier-than-the-sword-the-eus-legal-armoury-against-us-tech-coercion/",
-      "source_name": "European Council on Foreign Relations (ECFR)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
