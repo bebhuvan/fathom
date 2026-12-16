@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:05:16Z",
+  "updated_at": "2026-12-16T21:09:17Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 2,
-      "stream_count": 17,
+      "stream_count": 18,
       "tripwire_alert": true,
-      "weight": 31
+      "weight": 32
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 10,
       "corroborating_count": 0,
-      "stream_count": 33,
+      "stream_count": 34,
       "tripwire_alert": true,
-      "weight": 43
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2345,6 +2345,27 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EC\u00b7018\u00b7S155",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "critical-minerals",
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India and European Union sign trade pact to diversify ties amid Trump tariffs and China mineral curbs",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-16/india-eu-sign-trade-pact-in-shift-away-from-trump-video",
+      "source_name": "Bloomberg Economics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "midstream-refining-concentration",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
       "accession_id": "AI\u00b7018\u00b7S143",
       "kind": "stream",
       "domain_code": "AI",
@@ -2367,30 +2388,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
-      "accession_id": "EN\u00b7018\u00b7S142",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition"
-      ],
-      "headline": "US Department of Energy announces up to $4.8 billion loan to expand Fervo Energy's Cape Station geothermal plant in Utah",
-      "url": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7018\u00b7S120",
@@ -2524,15 +2521,15 @@
       "secondary_thread_slug": "ai-security-evals-and-cyber-offense"
     },
     {
-      "accession_id": "GP\u00b7018\u00b7S44",
+      "accession_id": "EN\u00b7018\u00b7S44",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
       "secondary_domains": [
         "EC"
       ],
       "region_lens": "global",
-      "primary_class": "GP",
+      "primary_class": "EN",
       "secondary_classes": [
         "EC"
       ],
@@ -2544,27 +2541,6 @@
       "source_name": "gCaptain (Maritime & Chokepoints)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7018\u00b7S138",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world",
-        "grid-and-green-transition"
-      ],
-      "headline": "India and the European Union sign a free trade agreement in Brussels connecting markets of about 2 billion people",
-      "url": "https://theprint.in/economy/india-eu-set-to-sign-landmark-fta-later-today-an-explainer/3128128/",
-      "source_name": "ThePrint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2721,50 +2697,6 @@
       "headline": "India mandates SIM binding for new WhatsApp, Telegram, and Signal accounts starting January 1, 2027",
       "url": "https://internetfreedom.in/sim-binding-starts-on-1-january-2027-dot-has-not-published-the-directions-that-require-it/",
       "source_name": "Internet Freedom Foundation (IFF)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7018\u00b7S24",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Trump rejected international AI regulation and said Washington and Beijing should lead on setting safeguards, putting him at odds with other G20 leaders",
-      "url": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7018\u00b7S83",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "G20 leaders adopt Doral Declaration omitting any mention of Ukraine or Russia's invasion for the first time since February 2022",
-      "url": "https://www.politico.eu/article/g20-declaration-fails-mention-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
