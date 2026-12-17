@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-16T13:28:35Z",
+  "updated_at": "2026-12-17T01:41:54Z",
   "notes": [
+    {
+      "id": "note-2026-12-17-am",
+      "edition_slug": "edition-2026-12-17-am",
+      "edition_no": 19,
+      "published_at": "2026-12-17T01:41:54Z",
+      "kicker": "Grid & Capital",
+      "headline": "The PTC Wind Subsidy Turns Wholesale Power Negative 3.4% of the Time",
+      "paragraphs": [
+        [
+          {
+            "text": "A new working paper "
+          },
+          {
+            "text": "mapping the U.S. federal production tax credit's impact on wholesale power markets",
+            "url": "https://d.repec.org/n?u=RePEc:arx:papers:2611.11112&r=&r=pbe"
+          },
+          {
+            "text": " finds that a 1% increase in PTC-eligible wind generation raises the probability of a negative energy price by 3.4 percentage points on average. The mechanism is straightforward: the $27.50/MWh credit lets wind operators bid negative prices and still profit, crowding out inflexible baseload and forcing thermal plants to cycle or shut down. PTC explains only 10% of total variation in negative-price hours, but the marginal effect is large enough to rewrite investment logic for firm capacity."
+          }
+        ],
+        [
+          {
+            "text": "The distortion ripples into capacity markets and resource adequacy. When negative prices become routine, the net revenue for combined-cycle gas and nuclear drops below the level needed to cover fixed costs, accelerating retirements without a corresponding firm replacement. Grid operators in ERCOT and PJM have already flagged the loss of synchronous inertia as a reliability risk; the PTC-induced price suppression is a hidden subsidy to intermittency that the capacity market does not fully price."
+          }
+        ],
+        [
+          {
+            "text": "Meanwhile, the same subsidy architecture that depresses wholesale prices also inflates the value of behind-the-meter storage and hybrid projects that can arbitrage negative hours. Developers are "
+          },
+          {
+            "text": "shifting capital toward Gulf Coast industrial complexes",
+            "url": "/stories/ai-019-01/"
+          },
+          {
+            "text": " where co-located solar, wind, and battery can capture the spread, while merchant gas peakers struggle to clear capacity auctions. The result is a generation fleet increasingly optimized for tax arbitrage rather than system reliability."
+          }
+        ],
+        [
+          {
+            "text": "If the credit phases down as scheduled, the negative-price probability falls mechanically, but the installed base of PTC-dependent wind remains. The structural overhang — gigawatts of capacity built to chase a subsidy signal rather than a scarcity signal — will persist in the dispatch stack for two decades, making the next capacity crunch a policy choice, not a market surprise."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-16-pm",
       "edition_slug": "edition-2026-12-16-pm",
