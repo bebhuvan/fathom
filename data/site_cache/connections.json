@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:19:30Z",
+  "updated_at": "2026-12-17T07:24:30Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 13,
       "corroborating_count": 2,
-      "stream_count": 20,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 35
+      "weight": 37
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 30,
+      "stream_count": 29,
       "tripwire_alert": true,
-      "weight": 41
+      "weight": 40
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -2396,7 +2396,31 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7019\u00b7S118",
+      "accession_id": "EC\u00b7019\u00b7S120",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India and EU sign free trade deal liberalising over 99% of Indian exports and cutting tariffs on 97% of EU goods",
+      "url": "https://scroll.in/latest/1097801/india-european-union-sign-trade-deal?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7019\u00b7S127",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2411,26 +2435,6 @@
       "themes": [],
       "headline": "California police recover over $200 million in stolen Nvidia chips from two cargo heists in Fontana and Palmdale",
       "url": "https://scroll.in/latest/1097802/us-two-indians-arrested-with-stolen-nvidia-chips-worth-over-200-million?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7019\u00b7S105",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India and EU sign free trade deal covering 97% of European exports and nearly two billion people after 20 years",
-      "url": "https://scroll.in/latest/1097801/india-european-union-sign-trade-deal?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
@@ -2453,32 +2457,6 @@
       "headline": "European Union leaders appointed Pablo Hernandez de Cos as next European Central Bank president succeeding Christine Lagarde",
       "url": "https://www.irishtimes.com/world/europe/2026/12/16/spains-pablo-hernandez-de-cos-appointed-next-european-central-bank-president/",
       "source_name": "The Irish Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7019\u00b7S83",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EC",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EC",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "chokepoints"
-      ],
-      "headline": "India and US sign interim bilateral trade deal at G20 summit in Doral, Florida after over a year of negotiations",
-      "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
-      "source_name": "Foreign Policy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2509,7 +2487,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7019\u00b7S104",
+      "accession_id": "AI\u00b7019\u00b7S121",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2525,7 +2503,7 @@
         "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "Google pays $1 billion FTC settlement and lets schools disable Gemini AI features without parental consent",
+      "headline": "Google pays record $1bn FTC settlement for letting children use Gemini AI without parental consent",
       "url": "https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
       "provenance_glyph": "\u25c6",
@@ -2533,27 +2511,25 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7019\u00b7S103",
+      "accession_id": "EC\u00b7019\u00b7S43",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SO"
-      ],
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
       "themes": [
+        "critical-minerals",
+        "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "Israeli artillery strike kills four Nepalese UN peacekeepers at southern Syria facility, UN peacekeeping chief confirms",
-      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-kills-least-four-nepalese-peacekeepers-un-facility-syria",
-      "source_name": "Al-Monitor (Middle East)",
+      "headline": "India and EU sign trade pact to diversify ties amid Trump tariff war and China critical mineral export curbs",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-16/india-eu-sign-trade-pact-in-shift-away-from-trump-video",
+      "source_name": "Bloomberg Economics",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
+      "thread_slug": "midstream-refining-concentration",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
       "accession_id": "AI\u00b7019\u00b7S21",
@@ -2578,6 +2554,29 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "HI\u00b7019\u00b7S25",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "science-and-biotech"
+      ],
+      "headline": "US lawmakers introduce bipartisan bill to ban betting on clinical trials and FDA drug approvals",
+      "url": "https://www.statnews.com/pharmalot/2026/12/16/lawmakers-introduce-bill-aimed-at-blocking-betting-on-clinical-trials-fda-approvals/?utm_campaign=rss",
+      "source_name": "STAT (Biotech, Pharma & Medicine)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7018\u00b7S120",
