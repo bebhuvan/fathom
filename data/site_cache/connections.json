@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:24:07Z",
+  "updated_at": "2026-12-17T11:25:45Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 13,
       "corroborating_count": 2,
-      "stream_count": 22,
+      "stream_count": 20,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 35
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 31,
+      "stream_count": 33,
       "tripwire_alert": true,
-      "weight": 42
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 2,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": true,
-      "weight": 8
+      "weight": 7
     },
     {
       "slug": "midstream-refining-concentration",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": true,
-      "weight": 12
+      "weight": 13
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 5
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2416,7 +2416,7 @@
       "url": "https://scroll.in/latest/1097801/india-european-union-sign-trade-deal?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "india-structural-growth-and-jobs",
       "secondary_thread_slug": ""
     },
     {
@@ -2438,6 +2438,29 @@
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7019\u00b7S155",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Climate Risk Lab forecasts mass coral bleaching across 77% of Indian Ocean, Great Barrier Reef and Coral Triangle reefs over next six months",
+      "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
+      "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "emissions-plateau-vs-warming-acceleration",
       "secondary_thread_slug": ""
     },
     {
@@ -2513,6 +2536,27 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7019\u00b7S153",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Nvidia shares fall 50% from record high as CEO Jensen Huang faces scrutiny amid reports of affairs with foreign nationals",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-16/bloomberg-tech-12-16-2026-video",
+      "source_name": "Bloomberg Technology",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
       "accession_id": "EC\u00b7019\u00b7S43",
       "kind": "stream",
       "domain_code": "EC",
@@ -2534,51 +2578,27 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
-      "accession_id": "GP\u00b7019\u00b7S132",
+      "accession_id": "HI\u00b7019\u00b7S25",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
-        "SO"
+        "SC"
       ],
       "region_lens": "global",
-      "primary_class": "GP",
+      "primary_class": "HI",
       "secondary_classes": [
-        "SO"
+        "SC"
       ],
       "themes": [
-        "india-in-the-world"
+        "science-and-biotech"
       ],
-      "headline": "Israeli artillery strike in southern Syria kills four Nepalese UN peacekeepers, drawing condemnation from Damascus",
-      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-syria-kills-2-un-peacekeepers-pm-voices-regret",
-      "source_name": "Al-Monitor (Middle East)",
+      "headline": "US lawmakers introduce bipartisan bill to prohibit prediction markets like Kalshi and Polymarket from betting on clinical trials and FDA drug approvals",
+      "url": "https://www.statnews.com/pharmalot/2026/12/16/lawmakers-introduce-bill-aimed-at-blocking-betting-on-clinical-trials-fda-approvals/?utm_campaign=rss",
+      "source_name": "STAT (Biotech, Pharma & Medicine)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7019\u00b7S21",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Billions of dollars in export-controlled Nvidia Blackwell, H100, and H200 AI chips reached Chinese government-connected firms physically or via remote compute",
-      "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
-      "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
       "accession_id": "AI\u00b7018\u00b7S120",
@@ -2628,27 +2648,6 @@
       "source_name": "Data Center Dynamics",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7019\u00b7S74",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Indian companies may spend up to $40 billion yearly on Nvidia and other US-made AI chips under proposed $500 billion India-US trade deal",
-      "url": "https://www.livemint.com/economy/indiaus-trade-deal-chip-math-indian-companies-could-spend-up-to-40-billion-a-year-on-nvidia-ai-chips-and-gear-11797432213350.html",
-      "source_name": "Livemint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     }
   ],
