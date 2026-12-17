@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:24:30Z",
+  "updated_at": "2026-12-17T09:24:07Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 29,
+      "stream_count": 31,
       "tripwire_alert": true,
-      "weight": 40
+      "weight": 42
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -2487,23 +2487,25 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7019\u00b7S121",
+      "accession_id": "AI\u00b7019\u00b7S104",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
+        "EC",
         "SO"
       ],
       "region_lens": "global",
       "primary_class": "AI",
       "secondary_classes": [
+        "EC",
         "SO"
       ],
       "themes": [
         "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "Google pays record $1bn FTC settlement for letting children use Gemini AI without parental consent",
+      "headline": "Google agrees to $1 billion FTC settlement allowing schools to turn off AI features without parental consent",
       "url": "https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1",
       "source_name": "Financial Times \u2014 Companies",
       "provenance_glyph": "\u25c6",
@@ -2532,6 +2534,29 @@
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
     },
     {
+      "accession_id": "GP\u00b7019\u00b7S132",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Israeli artillery strike in southern Syria kills four Nepalese UN peacekeepers, drawing condemnation from Damascus",
+      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-syria-kills-2-un-peacekeepers-pm-voices-regret",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7019\u00b7S21",
       "kind": "stream",
       "domain_code": "AI",
@@ -2554,29 +2579,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
-      "accession_id": "HI\u00b7019\u00b7S25",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "science-and-biotech"
-      ],
-      "headline": "US lawmakers introduce bipartisan bill to ban betting on clinical trials and FDA drug approvals",
-      "url": "https://www.statnews.com/pharmalot/2026/12/16/lawmakers-introduce-bill-aimed-at-blocking-betting-on-clinical-trials-fda-approvals/?utm_campaign=rss",
-      "source_name": "STAT (Biotech, Pharma & Medicine)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7018\u00b7S120",
@@ -2629,24 +2631,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7019\u00b7S32",
+      "accession_id": "EC\u00b7019\u00b7S74",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints",
+        "india-in-the-world"
       ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "Apple and Micron sign $8.5 billion deal to develop memory for Apple\u2019s 5G cellular modems",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-16/micon-apple-enter-8-5b-memory-product-partnership-video",
-      "source_name": "Bloomberg Markets",
+      "headline": "Indian companies may spend up to $40 billion yearly on Nvidia and other US-made AI chips under proposed $500 billion India-US trade deal",
+      "url": "https://www.livemint.com/economy/indiaus-trade-deal-chip-math-indian-companies-could-spend-up-to-40-billion-a-year-on-nvidia-ai-chips-and-gear-11797432213350.html",
+      "source_name": "Livemint Economy",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     }
   ],
