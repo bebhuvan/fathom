@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T15:22:36Z",
+  "updated_at": "2026-12-17T17:43:04Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 36,
+      "stream_count": 35,
       "tripwire_alert": true,
-      "weight": 47
+      "weight": 46
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 4
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2402,21 +2402,88 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7020\u00b7S90",
+      "accession_id": "EC\u00b7020\u00b7S110",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
       "themes": [
-        "ai-and-power",
         "chokepoints"
       ],
-      "headline": "Samsung raises Texas investment from $37 billion to $133 billion and will add three chip fabs making 2nm or better semiconductors",
-      "url": "https://www.datacenterdynamics.com/en/news/samsung-to-increase-texas-investment-to-133bn-add-three-more-chip-fabs-to-taylor-campus/",
-      "source_name": "Data Center Dynamics",
+      "headline": "ECB raises deposit rate to 2.75% for third time in 2026 as Iran war keeps inflation above target",
+      "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-xml-mrss",
+      "source_name": "Deutsche Welle (DW) World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "rbi-impossible-trinity",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7020\u00b7S120",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India\u2019s energy security faces a major test as the 2026 Iran war disrupts oil and gas supplies through the Strait of Hormuz",
+      "url": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-world-4025-xml-mrss",
+      "source_name": "Deutsche Welle (DW) World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7020\u00b7S128",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "India concludes three major trade agreements in six days, Commerce Minister Piyush Goyal says",
+      "url": "https://www.thehindu.com/news/national/india-concludes-three-major-trade-agreements-in-6-days-says-goyal/article71826045.ece",
+      "source_name": "The Hindu National",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "india-household-savings-and-market-depth",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7020\u00b7S119",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Senate passes bill banning Chinese automakers from selling cars in the U.S. until at least 2042",
+      "url": "https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html",
+      "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2445,46 +2512,22 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7020\u00b7S94",
+      "accession_id": "EC\u00b7020\u00b7S108",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "A tanker sank after an attack off Djibouti, leaving four crew members missing while 19 of 23 were rescued",
-      "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7020\u00b7S106",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "SC",
-        "EN"
+        "AI"
       ],
-      "region_lens": "india",
-      "primary_class": "GP",
+      "region_lens": "global",
+      "primary_class": "EC",
       "secondary_classes": [
-        "SC",
-        "EN"
+        "AI"
       ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "West Bengal underground coal mine blast kills 33, leaves 29 trapped among 82 workers on duty at Chinakuri No 3 colliery",
-      "url": "https://scroll.in/latest/1097811/bengal-mine-blast-33-dead-search-for-29-continues?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
+      "themes": [],
+      "headline": "EU fines TikTok \u20ac1.91bn under Digital Services Act for addictive infinite scroll and autoplay design",
+      "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2507,27 +2550,6 @@
       "source_name": "East Asia Forum (ANU)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7020\u00b7S97",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "The European Central Bank raised its deposit rate to 2.75% for the third time this year as inflation remains above target",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-17/ecb-expected-to-hike-for-third-time-this-year-video",
-      "source_name": "Bloomberg Markets",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2576,29 +2598,6 @@
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "india-household-savings-and-market-depth",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7020\u00b7S103",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Microsoft and Amazon join Trump's voluntary AI safety pact alongside OpenAI, Anthropic, Nvidia, SpaceX, Meta and Google",
-      "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
       "secondary_thread_slug": ""
     },
     {
