@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:19:13Z",
+  "updated_at": "2026-12-17T23:03:15Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 23,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 40
+      "weight": 38
     },
     {
       "slug": "economics-of-foundation-models",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 8,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 12,
       "tripwire_alert": true,
-      "weight": 19
+      "weight": 18
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2402,6 +2402,29 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7020\u00b7S168",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Citizen Lab finds spyware vendor Candiru used AI tools to develop a zero-click WeChat exploit targeting Android users",
+      "url": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501",
+      "source_name": "The Register",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "GP\u00b7020\u00b7S151",
       "kind": "stream",
       "domain_code": "GP",
@@ -2449,27 +2472,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "SC\u00b7020\u00b7S163",
-      "kind": "stream",
-      "domain_code": "SC",
-      "domain_name": "Science & Biology",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "SC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [],
-      "headline": "Astronomers discover UMP-DLA-1, the most pristine galaxy ever observed, just 1.1 billion years after the Big Bang",
-      "url": "https://nautil.us/weve-never-seen-a-galaxy-as-chemically-pristine-as-this-one-before-1287703/",
-      "source_name": "Nautilus",
-      "provenance_glyph": "\u25cb",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7020\u00b7S158",
       "kind": "stream",
       "domain_code": "EN",
@@ -2487,29 +2489,6 @@
       "source_name": "The Register",
       "provenance_glyph": "\u25c6",
       "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7020\u00b7S136",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "US senators summoned Nvidia\u2019s board chairman, general counsel, and national security committee members to testify publicly about alleged advanced AI chip smuggling into China",
-      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2614,6 +2593,27 @@
       "headline": "A tanker sank off Djibouti after an unidentified projectile strike, leaving four crew missing and 19 rescued",
       "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7020\u00b7S166",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [],
+      "headline": "EU fines TikTok a record \u20ac1.91 billion under the Digital Services Act for addictive design features like infinite scroll and autoplay",
+      "url": "https://www.irishtimes.com/business/2026/12/17/tiktok-fined-record-19-billion-for-addictive-design/",
+      "source_name": "The Irish Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
