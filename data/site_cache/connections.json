@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:05:32Z",
+  "updated_at": "2026-12-17T05:19:30Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 13,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 20,
       "tripwire_alert": true,
-      "weight": 36
+      "weight": 35
     },
     {
       "slug": "economics-of-foundation-models",
@@ -386,9 +386,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 10,
+      "stream_count": 8,
       "tripwire_alert": true,
-      "weight": 14
+      "weight": 12
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2396,6 +2396,47 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7019\u00b7S118",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "india",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "California police recover over $200 million in stolen Nvidia chips from two cargo heists in Fontana and Palmdale",
+      "url": "https://scroll.in/latest/1097802/us-two-indians-arrested-with-stolen-nvidia-chips-worth-over-200-million?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7019\u00b7S105",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "India and EU sign free trade deal covering 97% of European exports and nearly two billion people after 20 years",
+      "url": "https://scroll.in/latest/1097801/india-european-union-sign-trade-deal?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7019\u00b7S20",
       "kind": "stream",
       "domain_code": "EC",
@@ -2468,28 +2509,31 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7019\u00b7S43",
+      "accession_id": "AI\u00b7019\u00b7S104",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SO"
+      ],
       "themes": [
-        "critical-minerals",
-        "chokepoints",
+        "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "India and European Union sign trade pact to diversify ties amid Trump tariffs and China mineral curbs",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-16/india-eu-sign-trade-pact-in-shift-away-from-trump-video",
-      "source_name": "Bloomberg Economics",
+      "headline": "Google pays $1 billion FTC settlement and lets schools disable Gemini AI features without parental consent",
+      "url": "https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Companies",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "midstream-refining-concentration",
-      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7019\u00b7S84",
+      "accession_id": "GP\u00b7019\u00b7S103",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2504,7 +2548,7 @@
       "themes": [
         "india-in-the-world"
       ],
-      "headline": "Israeli artillery strike kills four Nepalese UN peacekeepers at Golan Heights facility in southern Syria",
+      "headline": "Israeli artillery strike kills four Nepalese UN peacekeepers at southern Syria facility, UN peacekeeping chief confirms",
       "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-kills-least-four-nepalese-peacekeepers-un-facility-syria",
       "source_name": "Al-Monitor (Middle East)",
       "provenance_glyph": "\u25c6",
@@ -2534,29 +2578,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
-    },
-    {
-      "accession_id": "HI\u00b7019\u00b7S25",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "science-and-biotech"
-      ],
-      "headline": "Bipartisan bill would ban Kalshi and Polymarket from offering bets on clinical trials and FDA drug approvals",
-      "url": "https://www.statnews.com/pharmalot/2026/12/16/lawmakers-introduce-bill-aimed-at-blocking-betting-on-clinical-trials-fda-approvals/?utm_campaign=rss",
-      "source_name": "STAT (Biotech, Pharma & Medicine)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7018\u00b7S120",
@@ -2609,27 +2630,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7019\u00b7S74",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Indian companies may spend up to $40 billion yearly on Nvidia and other US-made AI chips under the proposed $500 billion India-US trade deal",
-      "url": "https://www.livemint.com/economy/indiaus-trade-deal-chip-math-indian-companies-could-spend-up-to-40-billion-a-year-on-nvidia-ai-chips-and-gear-11797432213350.html",
-      "source_name": "Livemint Economy",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "AI\u00b7019\u00b7S32",
       "kind": "stream",
       "domain_code": "AI",
@@ -2649,50 +2649,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7019\u00b7S22",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "The International Court of Justice rules Myanmar committed genocide against the Rohingya by nine votes to six",
-      "url": "https://www.justsecurity.org/167212/myanmar-judgment-changes-law-genocide/?utm_source=rss&utm_medium=rss&utm_campaign=myanmar-judgment-changes-law-genocide",
-      "source_name": "Just Security",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7019\u00b7S16",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Four US states sued OpenAI, Anthropic, Google, Meta, and SpaceX seeking moratorium on ultrahazardous AI development",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
-      "source_name": "The Verge",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": "datacenter-power-and-grid-allocation"
     }
   ],
   "borderline_eic_queue": [
