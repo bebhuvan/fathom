@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:20:30Z",
+  "updated_at": "2026-12-17T21:19:13Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 23,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 40
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 36,
+      "stream_count": 33,
       "tripwire_alert": true,
-      "weight": 47
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "midstream-refining-concentration",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 14,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 20
+      "weight": 19
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 3
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2402,6 +2402,94 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "GP\u00b7020\u00b7S151",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "EN"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "EN"
+      ],
+      "themes": [
+        "grid-and-green-transition",
+        "chokepoints"
+      ],
+      "headline": "US House passes bill banning vehicle sales from China, Russia, Iran, and North Korea until at least 2042",
+      "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "tariff-rerouting-vs-real-relocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7020\u00b7S157",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "Apple and Micron sign an $8.5 billion deal to produce LPDDR5X memory in Virginia starting in 2028",
+      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+      "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "SC\u00b7020\u00b7S163",
+      "kind": "stream",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "SC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [],
+      "headline": "Astronomers discover UMP-DLA-1, the most pristine galaxy ever observed, just 1.1 billion years after the Big Bang",
+      "url": "https://nautil.us/weve-never-seen-a-galaxy-as-chemically-pristine-as-this-one-before-1287703/",
+      "source_name": "Nautilus",
+      "provenance_glyph": "\u25cb",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7020\u00b7S158",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "grid-and-green-transition"
+      ],
+      "headline": "PJM Interconnection warns of rolling blackouts as early as summer 2027 due to datacenter electricity demand",
+      "url": "https://www.theregister.com/on-prem/2026/12/17/us-power-grid-operator-warns-of-rolling-blackouts-next-summer-due-to-datacenter-electricity-demand/5317437",
+      "source_name": "The Register",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7020\u00b7S136",
       "kind": "stream",
       "domain_code": "AI",
@@ -2425,13 +2513,36 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7020\u00b7S120",
+      "accession_id": "EC\u00b7020\u00b7S154",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "ECB raises key deposit rate by a quarter point to 2.75%, the third hike in six months",
+      "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-xml-mrss",
+      "source_name": "Deutsche Welle (DW) World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "rbi-impossible-trinity",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7020\u00b7S120",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
       "secondary_domains": [],
       "region_lens": "india",
-      "primary_class": "EC",
+      "primary_class": "EN",
       "secondary_classes": [],
       "themes": [
         "chokepoints",
@@ -2442,27 +2553,6 @@
       "source_name": "Deutsche Welle (DW) World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7020\u00b7S143",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "UK Prime Minister Andy Burnham plans to abolish House of Lords and replace it with elected senate",
-      "url": "https://www.aljazeera.com/news/2026/12/17/uks-burnham-announces-plan-to-replace-house-of-lords-with-elected-senate?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2509,7 +2599,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7020\u00b7S147",
+      "accession_id": "GP\u00b7020\u00b7S94",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2521,7 +2611,7 @@
         "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "A Dominica-flagged tanker sank off Djibouti after a projectile strike, leaving four crew missing and 19 rescued",
+      "headline": "A tanker sank off Djibouti after an unidentified projectile strike, leaving four crew missing and 19 rescued",
       "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
@@ -2549,48 +2639,6 @@
       "headline": "An underground coal mine blast in West Bengal killed 33 workers and left 29 trapped",
       "url": "https://scroll.in/latest/1097811/bengal-mine-blast-33-dead-search-for-29-continues?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7020\u00b7S108",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [],
-      "headline": "EU fines TikTok \u20ac1.91bn under Digital Services Act for addictive infinite scroll and autoplay design",
-      "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7020\u00b7S139",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [],
-      "headline": "A senior House Democrat probes the FBI and DOJ over alleged mishandling of national security risks tied to Nvidia CEO Jensen Huang's relationship with a suspected Chinese asset",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-fallout-prompts-probe-of-fbi-doj-by-key-house-democrat",
-      "source_name": "Bloomberg Technology",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
