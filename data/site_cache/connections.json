@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:58:03Z",
+  "updated_at": "2026-12-17T03:05:32Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 32,
+      "stream_count": 30,
       "tripwire_alert": true,
-      "weight": 43
+      "weight": 41
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 1,
-      "stream_count": 11,
+      "stream_count": 10,
       "tripwire_alert": true,
-      "weight": 15
+      "weight": 14
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -2417,7 +2417,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7019\u00b7S03",
+      "accession_id": "GP\u00b7019\u00b7S83",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2435,7 +2435,7 @@
         "india-in-the-world",
         "chokepoints"
       ],
-      "headline": "US President Donald Trump and India's Prime Minister Narendra Modi announced substantial conclusion of negotiations toward interim Bilateral Trade Agreement",
+      "headline": "India and US sign interim bilateral trade deal at G20 summit in Doral, Florida after over a year of negotiations",
       "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
       "source_name": "Foreign Policy",
       "provenance_glyph": "\u25c6",
@@ -2487,6 +2487,29 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "midstream-refining-concentration",
       "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "GP\u00b7019\u00b7S84",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Israeli artillery strike kills four Nepalese UN peacekeepers at Golan Heights facility in southern Syria",
+      "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-kills-least-four-nepalese-peacekeepers-un-facility-syria",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7019\u00b7S21",
@@ -2586,32 +2609,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7019\u00b7S76",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "SO",
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "SO",
-        "HI"
-      ],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India secures protection against future policy and tariff changes in both EU and U.S. trade deals",
-      "url": "https://www.thehindu.com/business/Economy/india-has-protected-itself-from-future-policy-tariff-changes-in-both-eu-and-us-deals/article71823497.ece",
-      "source_name": "The Hindu Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EC\u00b7019\u00b7S74",
       "kind": "stream",
       "domain_code": "EC",
@@ -2680,13 +2677,11 @@
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "EC",
         "GP"
       ],
       "region_lens": "global",
       "primary_class": "AI",
       "secondary_classes": [
-        "EC",
         "GP"
       ],
       "themes": [
