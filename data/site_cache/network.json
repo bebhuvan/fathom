@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T13:46:25Z",
+  "updated_at": "2026-12-17T15:22:36Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 39
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 37,
+      "stream_count": 36,
       "tripwire_alert": true,
-      "weight": 48
+      "weight": 47
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -2402,14 +2402,34 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7020\u00b7S66",
+      "accession_id": "AI\u00b7020\u00b7S90",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Samsung raises Texas investment from $37 billion to $133 billion and will add three chip fabs making 2nm or better semiconductors",
+      "url": "https://www.datacenterdynamics.com/en/news/samsung-to-increase-texas-investment-to-133bn-add-three-more-chip-fabs-to-taylor-campus/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7020\u00b7S86",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
         "EC"
       ],
-      "region_lens": "global",
+      "region_lens": "india",
       "primary_class": "AI",
       "secondary_classes": [
         "EC"
@@ -2417,30 +2437,54 @@
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Citizen Lab researchers find Candiru developed an AI-aided exploit targeting WeChat users via weaponized friend requests enabling zero-click spyware infection on Android",
-      "url": "https://cyberscoop.com/citizen-lab-candiru-vibecoding-ai-wechat-zero-click-exploit/",
-      "source_name": "CyberScoop",
+      "headline": "Google settles with FTC for $1 billion, letting schools and parents disable AI Overviews, AI Mode, and AI-powered Lens in Search",
+      "url": "https://www.medianama.com/2026/12/223-google-schools-parents-ai-search-ftc-settlement/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7020\u00b7S05",
+      "accession_id": "GP\u00b7020\u00b7S94",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "A tanker sank after an attack off Djibouti, leaving four crew members missing while 19 of 23 were rescued",
+      "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7020\u00b7S106",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "AI"
+        "SC",
+        "EN"
       ],
-      "region_lens": "global",
-      "primary_class": "EC",
+      "region_lens": "india",
+      "primary_class": "GP",
       "secondary_classes": [
-        "AI"
+        "SC",
+        "EN"
       ],
-      "themes": [],
-      "headline": "European Commission fines TikTok \u20ac1.91 billion for addictive design features including infinite scroll and autoplay",
-      "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "West Bengal underground coal mine blast kills 33, leaves 29 trapped among 82 workers on duty at Chinakuri No 3 colliery",
+      "url": "https://scroll.in/latest/1097811/bengal-mine-blast-33-dead-search-for-29-continues?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2463,6 +2507,27 @@
       "source_name": "East Asia Forum (ANU)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7020\u00b7S97",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "The European Central Bank raised its deposit rate to 2.75% for the third time this year as inflation remains above target",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-17/ecb-expected-to-hike-for-third-time-this-year-video",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2514,6 +2579,29 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "AI\u00b7020\u00b7S103",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Microsoft and Amazon join Trump's voluntary AI safety pact alongside OpenAI, Anthropic, Nvidia, SpaceX, Meta and Google",
+      "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News Business",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7020\u00b7S59",
       "kind": "stream",
       "domain_code": "AI",
@@ -2530,50 +2618,6 @@
       "headline": "California police recover over $200 million in stolen Nvidia chips from two cargo heists in Fontana and Palmdale",
       "url": "https://scroll.in/latest/1097802/us-two-indians-arrested-with-stolen-nvidia-chips-worth-over-200-million?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7020\u00b7S38",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Climate Risk Lab forecasts mass coral bleaching across 77% of Indian Ocean, Great Barrier Reef and Coral Triangle reefs over next six months",
-      "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
-      "source_name": "Carbon Brief (Global Energy, Grid & Climate Data)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "emissions-plateau-vs-warming-acceleration",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7020\u00b7S20",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "European Union leaders appointed Pablo Hernandez de Cos as next European Central Bank president succeeding Christine Lagarde",
-      "url": "https://www.irishtimes.com/world/europe/2026/12/16/spains-pablo-hernandez-de-cos-appointed-next-european-central-bank-president/",
-      "source_name": "The Irish Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
