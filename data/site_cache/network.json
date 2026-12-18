@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T17:07:47Z",
+  "updated_at": "2026-12-18T19:16:19Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 20,
+      "stream_count": 19,
       "tripwire_alert": true,
-      "weight": 37
+      "weight": 36
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 32,
+      "stream_count": 33,
       "tripwire_alert": true,
-      "weight": 43
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 8
     },
     {
       "slug": "midstream-refining-concentration",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 14,
+      "stream_count": 15,
       "tripwire_alert": true,
-      "weight": 20
+      "weight": 21
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -2402,6 +2402,49 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7022\u00b7S127",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Washington treats China as a monolithic actor in AI race narratives",
+      "url": "https://www.lawfaremedia.org/article/there-is-no-such-thing-as--china--in-the-ai-race",
+      "source_name": "Lawfare (National Security & Tech Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7022\u00b7S131",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Iranian attacks on Gulf merchant shipping hit wartime high with 14 vessels struck over four days",
+      "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7022\u00b7S106",
       "kind": "stream",
       "domain_code": "AI",
@@ -2426,7 +2469,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7022\u00b7S108",
+      "accession_id": "EC\u00b7022\u00b7S126",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2441,7 +2484,7 @@
       "themes": [
         "ai-and-power"
       ],
-      "headline": "New York Fed President Williams says AI-driven inflation likely requires higher interest rates to keep the US economy in balance",
+      "headline": "New York Fed President Williams says AI-driven inflation likely requires higher interest rates",
       "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
       "source_name": "CNBC Finance",
       "provenance_glyph": "\u25c6",
@@ -2495,24 +2538,48 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7022\u00b7S111",
+      "accession_id": "EN\u00b7022\u00b7S132",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
       "secondary_domains": [
         "GP"
       ],
-      "region_lens": "global",
-      "primary_class": "EC",
+      "region_lens": "china-asia",
+      "primary_class": "EN",
       "secondary_classes": [
         "GP"
       ],
-      "themes": [],
-      "headline": "Iran's economy contracted more than 10% in six months to September amid war and US blockades",
-      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
-      "source_name": "Semafor",
+      "themes": [
+        "chokepoints",
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "Japan's crude oil imports fell 33% year-on-year between April and July 2026 after the Strait of Hormuz closure on 28 February 2026",
+      "url": "https://eastasiaforum.org/2026/12/18/global-supply-shocks-offer-japan-a-winning-strategy/",
+      "source_name": "East Asia Forum (ANU)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7022\u00b7S125",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Ukraine attacks Russia's Kerch Bridge to Crimea, halting train traffic",
+      "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2533,6 +2600,29 @@
       "source_name": "CEEW (Council on Energy, Environment and Water)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "cheap-panels-slow-grids",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7022\u00b7S33",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Australia's royal commission finds no intelligence failure could have prevented the Bondi Beach attack that killed 15 people",
+      "url": "https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2630,48 +2720,6 @@
       "headline": "US Congress votes to ban Chinese vehicle sales in America until at least 2042 under the Connected Vehicle Security Act",
       "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
       "source_name": "CNBC World News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7022\u00b7S31",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [],
-      "headline": "Apple and Micron sign $8.5 billion deal to produce LPDDR5X memory in Virginia for Apple's 5G modems starting 2028",
-      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
-      "source_name": "Ars Technica",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7022\u00b7S103",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Republican-controlled Congress overrides Trump's veto of Epstein Files Transparency Act II, forcing Justice Department to release more files",
-      "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
