@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T19:16:19Z",
+  "updated_at": "2026-12-18T21:22:20Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 12
+      "weight": 13
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 19,
+      "stream_count": 23,
       "tripwire_alert": true,
-      "weight": 36
+      "weight": 40
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 33,
+      "stream_count": 34,
       "tripwire_alert": true,
-      "weight": 44
+      "weight": 45
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 15,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 21
+      "weight": 19
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 4
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 7
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 6
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2402,6 +2402,27 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EC\u00b7022\u00b7S147",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "France passes 2027 budget with \u20ac47 billion in savings, projecting deficit to fall to 5% of GDP next year",
+      "url": "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+      "source_name": "Politico Europe",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7022\u00b7S127",
       "kind": "stream",
       "domain_code": "AI",
@@ -2422,26 +2443,6 @@
       "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S131",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Iranian attacks on Gulf merchant shipping hit wartime high with 14 vessels struck over four days",
-      "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/",
-      "source_name": "gCaptain (Maritime & Chokepoints)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
@@ -2466,29 +2467,6 @@
       "source_name": "Phys.org",
       "provenance_glyph": "\u25c6",
       "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7022\u00b7S126",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "New York Fed President Williams says AI-driven inflation likely requires higher interest rates",
-      "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
-      "source_name": "CNBC Finance",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2538,46 +2516,43 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7022\u00b7S132",
+      "accession_id": "EC\u00b7022\u00b7S111",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
         "GP"
       ],
-      "region_lens": "china-asia",
-      "primary_class": "EN",
+      "region_lens": "global",
+      "primary_class": "EC",
       "secondary_classes": [
         "GP"
       ],
-      "themes": [
-        "chokepoints",
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "Japan's crude oil imports fell 33% year-on-year between April and July 2026 after the Strait of Hormuz closure on 28 February 2026",
-      "url": "https://eastasiaforum.org/2026/12/18/global-supply-shocks-offer-japan-a-winning-strategy/",
-      "source_name": "East Asia Forum (ANU)",
+      "themes": [],
+      "headline": "Iran's economy contracts more than 10% in six months to September as war and US blockades hit exports",
+      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7022\u00b7S125",
+      "accession_id": "HI\u00b7022\u00b7S135",
       "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
       ],
-      "headline": "Ukraine attacks Russia's Kerch Bridge to Crimea, halting train traffic",
-      "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss",
-      "source_name": "Al Jazeera English",
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "UK Prime Minister Andy Burnham proposes abolishing 700-year-old House of Lords and replacing it with elected Senate",
+      "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2603,71 +2578,21 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7022\u00b7S33",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Australia's royal commission finds no intelligence failure could have prevented the Bondi Beach attack that killed 15 people",
-      "url": "https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7022\u00b7S30",
+      "accession_id": "AI\u00b7022\u00b7S145",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
+      "secondary_domains": [],
       "region_lens": "global",
       "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Citizen Lab finds spyware vendor Candiru used AI tools to develop a zero-click WeChat exploit targeting Android users",
-      "url": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501",
-      "source_name": "The Register",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S46",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI"
-      ],
+      "secondary_classes": [],
       "themes": [
         "ai-and-power",
         "india-in-the-world"
       ],
-      "headline": "OpenAI, Anthropic, and Meta disrupted a Russian AI-powered recruiting campaign using over 60 AI models to lure foreign fighters for Ukraine war",
-      "url": "https://www.defenseone.com/threats/2026/12/inside-deceptive-global-ai-powered-russian-recruiting-campaign/417874/",
-      "source_name": "Defense One",
+      "headline": "OpenAI launches GPT-Live-1.2 voice model with native full-duplex video for real-time audio-visual interaction",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source_name": "OpenAI News",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2692,32 +2617,6 @@
         "india-in-the-world"
       ],
       "headline": "US lawmakers vote to ban Chinese vehicle sales until at least 2042 over national security and job concerns",
-      "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
-      "source_name": "CNBC World News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S86",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EN",
-        "EC"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "EN",
-        "EC"
-      ],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "US Congress votes to ban Chinese vehicle sales in America until at least 2042 under the Connected Vehicle Security Act",
       "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
       "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
