@@ -1,6 +1,52 @@
 {
-  "updated_at": "2026-12-18T01:26:00Z",
+  "updated_at": "2026-12-18T13:47:30Z",
   "notes": [
+    {
+      "id": "note-2026-12-18-pm",
+      "edition_slug": "edition-2026-12-18-pm",
+      "edition_no": 22,
+      "published_at": "2026-12-18T13:47:30Z",
+      "kicker": "Macro & Markets",
+      "headline": "The Wealth Model That Proves Its Own Impossibility",
+      "paragraphs": [
+        [
+          {
+            "text": "A new proof "
+          },
+          {
+            "text": "showing the estimated Benhabib-Bisin-Luo model has no stationary wealth distribution",
+            "url": "https://arxiv.org/abs/2612.29086"
+          },
+          {
+            "text": " does more than invalidate a calibration target; it exposes a mechanical contradiction at the heart of how modern macro models wealth concentration. The paper demonstrates that at the authors' own baseline estimates, the rich consume a vanishing share of their wealth, causing sufficiently wealthy dynasties to grow without bound until almost every dynasty becomes that wealthy and the top wealth share converges to 100 percent. This is not a numerical instability but a structural feature: the very parameters that match observed inequality moments imply those moments cannot persist in equilibrium."
+          }
+        ],
+        [
+          {
+            "text": "The mechanism operates through the consumption-saving rule embedded in the estimation. When the marginal propensity to consume out of wealth declines fast enough — as the estimates require to fit the data — the return on wealth persistently exceeds the effective consumption rate for the richest agents. Their wealth then compounds faster than the economy grows, and no stationary distribution can anchor the tail. The finding echoes a deeper tension in "
+          },
+          {
+            "text": "ECB research on whether growth can stabilize debt when rates exceed growth",
+            "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3319~e4e06be8d3.en.pdf"
+          },
+          {
+            "text": ", where unfunded fiscal expansions are shown to stimulate demand and innovation, creating fiscal capacity that attenuates fiscal inflation. Both papers trace how a gap between returns and growth — whether on private wealth or public debt — rewrites the long-run distribution of resources."
+          }
+        ],
+        [
+          {
+            "text": "The practical stakes extend beyond model diagnostics. If the workhorse framework for wealth inequality cannot generate a stationary distribution at its own estimates, then policy simulations built on its steady state — optimal taxation, social mobility interventions, macroprudential buffers — inherit a silent bias. They assume a long-run anchor that the mathematics says does not exist. The "
+          },
+          {
+            "text": "OECD evidence that workforce ageing lowers productivity growth by 0.6 percentage points in high-skill industries",
+            "url": "https://oecdecoscope.blog/2026/12/18/does-workforce-ageing-matter-for-productivity-evidence-from-industry-level-data/"
+          },
+          {
+            "text": " compounds this: the sectors where wealth concentrates are precisely those where demographic drag is strongest, suggesting the divergence mechanism may accelerate in ways stationary models cannot capture."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-18-am",
       "edition_slug": "edition-2026-12-18-am",

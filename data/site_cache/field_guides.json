@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:11:01Z",
+  "updated_at": "2026-12-18T13:51:46Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -1362,14 +1362,25 @@
           "slug": "midstream-refining-concentration",
           "guide_slug": "critical-minerals",
           "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-          "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.\n\nYet the India-Australia mineral pact illustrates the execution gap: despite ECTA, a Critical Minerals Investment Partnership, and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Bilateral frameworks created a diplomatic scaffold, but commercial execution stalled on processing capacity, offtake terms, and pricing. OECD analysis confirms production, processing, and trade remain exceptionally concentrated, so policy alignment alone cannot diversify supply.",
+          "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight.",
           "status": "INFLECTING",
           "corroborating_count": 1,
           "started_at": "2026-12-13",
-          "updated_at": "2026-12-15T13:25:52Z",
-          "knot_count": 2,
+          "updated_at": "2026-12-18T13:35:15Z",
+          "knot_count": 3,
           "visual": null,
           "tripwires": [
+            {
+              "id": "b37a37b40eb25e",
+              "packet_id": "pkt-609dd41f10",
+              "claim_headline": "Rio Tinto Can Wait on Jadar; China Won't Wait on Exports",
+              "condition": "A non-Chinese critical-mineral supply chain reaches commercial production within months rather than years",
+              "watching": "ASPI/IEA critical-mineral project trackers",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-18T13:35:30Z"
+            },
             {
               "id": "fba65eaf2550aa",
               "packet_id": "pkt-208a5b5224",
@@ -1377,9 +1388,9 @@
               "condition": "Australia's share of India's select critical-mineral imports rises above 15% in a single fiscal year",
               "watching": "India Ministry of Commerce annual import data",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence discusses lithium portfolio flexibility and China's gallium/germanium/antimony export suspensions, but contains no data on Australia's share of India's critical-mineral imports.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-15T13:25:57Z"
+              "last_checked_at": "2026-12-18T13:35:21Z"
             },
             {
               "id": "40a9f49b7b81ff",
@@ -1388,9 +1399,9 @@
               "condition": "European wind manufacturers regain >10% share of non-China turbine installations or Chinese subsidy intensity falls below 2x foreign firms",
               "watching": "Rhodium Group annual China wind report",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns India-Australia critical minerals trade and does not address European wind turbine market share or Chinese wind subsidy intensity.",
+              "status_reason": "The new evidence concerns China's export suspensions of gallium, germanium, and antimony, with no data on European wind manufacturers' market share or Chinese wind subsidy intensity.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-15T13:25:55Z"
+              "last_checked_at": "2026-12-18T13:35:21Z"
             },
             {
               "id": "7b15b1b573aff7",
@@ -1399,9 +1410,9 @@
               "condition": "Chinese wind turbine manufacturers' global market share stops growing or declines for two consecutive years while European domestic production capacity stabilizes",
               "watching": "GWEC annual market statistics",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns India-Australia critical minerals trade and does not address Chinese wind turbine market share trends or European production capacity.",
+              "status_reason": "The new evidence provides no information on Chinese wind turbine manufacturers' global market share trends or European domestic production capacity.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-15T13:25:55Z"
+              "last_checked_at": "2026-12-18T13:35:21Z"
             }
           ],
           "connected_threads": [
@@ -1423,6 +1434,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "daf5f195eb897b",
+              "event_date": "2026-12-18",
+              "transition_type": "TWIST",
+              "headline": "China's export speed outpaces Western mine timelines",
+              "body_note": "Rio Tinto can defer Jadar for years, but Beijing can flip export suspensions in days, turning subsidy-led capacity into a race against policy whiplash rather than pure cost math.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "306ed0d44466e413",
+                "3ca44f7bf17623e0"
+              ]
+            },
             {
               "id": "f0d35804f160fb",
               "event_date": "2026-12-15",
@@ -1494,12 +1518,12 @@
           "slug": "datacenter-power-and-grid-allocation",
           "guide_slug": "grid-and-green-transition",
           "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.",
+          "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.\n\nMeta's Louisiana Hyperion campus adds a concrete policy test: Entergy Louisiana won approval for seven gas plants to serve up to 5 GW of load, claiming over $2 billion in ratepayer savings over 20 years with Meta covering all construction costs. Critics warn the project tests new federal rules aimed at preventing data centers from raising residents' utility bills, making cost-shifting risk the next frontier in AI-driven utility planning.",
           "status": "INFLECTING",
           "corroborating_count": 0,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-16T13:14:19Z",
-          "knot_count": 4,
+          "updated_at": "2026-12-18T13:27:51Z",
+          "knot_count": 5,
           "visual": {
             "indicator_id": "owid-installed-solar",
             "provider": "OWID",
@@ -1530,15 +1554,26 @@
           },
           "tripwires": [
             {
+              "id": "57792b157b20ed",
+              "packet_id": "pkt-66bf26a3a5",
+              "claim_headline": "Meta's Louisiana Gas Plants Promise Savings, Critics See Cost Shifting Risk",
+              "condition": "LPSC finds Entergy's cost-allocation methodology shifts gas-plant capital recovery or fuel-risk onto residential rate classes within the first rate case after Hyperion energizes",
+              "watching": "LPSC rate-case filings",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-18T13:28:00Z"
+            },
+            {
               "id": "9e62058139d8d3",
               "packet_id": "pkt-c5912daaf9",
               "claim_headline": "Anthropic Subsidizes TeraWulf Debt to Unlock Kentucky AI Campus",
               "condition": "TeraWulf's final notes offering or SEC filings show no Anthropic interest backstop or no Google lease guarantee",
               "watching": "Raylan Finance offering circular / SEC filings",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence concerns Meta and Entergy Louisiana gas plants, with no mention of TeraWulf, Anthropic, or Kentucky filings.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T13:14:30Z"
+              "last_checked_at": "2026-12-18T13:27:57Z"
             },
             {
               "id": "2446445318048e",
@@ -1547,9 +1582,9 @@
               "condition": "PJM or Nvidia/Emerald AI disclose that the 96 MW facility fails to throttle compute fast enough to meet grid-operator response-time requirements during a real strain event",
               "watching": "PJM pilot results or Nvidia/Emerald AI technical disclosure",
               "status": "HOLDING",
-              "status_reason": "The evidence concerns debt financing and lease guarantees for a Kentucky campus, with no mention of PJM, Nvidia/Emerald AI, or a 96 MW facility's throttling performance during a grid strain event.",
+              "status_reason": "The new evidence does not address PJM, Nvidia/Emerald AI, or the 96 MW facility's grid response-time performance.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T13:14:28Z"
+              "last_checked_at": "2026-12-18T13:27:57Z"
             },
             {
               "id": "e8630c963ec768",
@@ -1558,9 +1593,9 @@
               "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
               "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
               "status": "HOLDING",
-              "status_reason": "The evidence describes Anthropic's financial backstop for TeraWulf debt and Google's lease guarantee, containing no OpenAI energy or water usage disclosures.",
+              "status_reason": "The new evidence does not contain OpenAI energy or water usage disclosures.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T13:14:28Z"
+              "last_checked_at": "2026-12-18T13:27:57Z"
             },
             {
               "id": "96965f2717d330",
@@ -1569,9 +1604,9 @@
               "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
               "watching": "State PUC integrated resource plan dockets",
               "status": "STRAINED",
-              "status_reason": "The evidence shows continued reliance on conventional debt and corporate guarantees for a large AI campus rather than state regulators approving LDES or renewables-plus-storage as cheaper than new gas",
-              "triggered_by_item_id": "5b996b11f7cdaec6",
-              "last_checked_at": "2026-12-16T13:14:28Z"
+              "status_reason": "Regulators approved new gas peakers for Meta rather than lower-cost LDES or renewables-plus-storage, reinforcing the prior claim rather than satisfying the exit condition.",
+              "triggered_by_item_id": "ccc9b6a6b6962f77",
+              "last_checked_at": "2026-12-18T13:27:57Z"
             }
           ],
           "connected_threads": [
@@ -1609,6 +1644,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "0334ce280de10e",
+              "event_date": "2026-12-18",
+              "transition_type": "TWIST",
+              "headline": "Meta Louisiana gas plants test cost-shifting rules",
+              "body_note": "The new piece adds a concrete policy test: whether Meta-funded gas plants can deliver promised ratepayer savings without socializing AI infrastructure costs onto households.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "6b3e3acf3a9dcadb",
+                "ccc9b6a6b6962f77"
+              ]
+            },
             {
               "id": "4a9cae6a6f8c90",
               "event_date": "2026-12-16",
@@ -2419,9 +2467,9 @@
           "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
           "story_so_far": "India's electronics export surge is under scrutiny: is it deepening local component ecosystems or plateauing at final-stage assembly? The core mechanism is that export volume alone does not prove supply-chain depth; value must shift from imported parts to domestic inputs.\n\nThe first evidence layer is a US tariff deal granting India a 17% reciprocal rate versus 20% for China and Vietnam. Yet nearly half of Indian exports already enter duty-free under pre-existing exemptions, and detailed schedules remain undisclosed, so the incremental price edge is narrower than it appears.",
           "status": "OPEN",
-          "corroborating_count": 0,
+          "corroborating_count": 1,
           "started_at": "2026-12-18",
-          "updated_at": "2026-12-18T01:21:44Z",
+          "updated_at": "2026-12-18T13:31:46Z",
           "knot_count": 1,
           "visual": {
             "indicator_id": "wb-hightech-exports",
@@ -2447,15 +2495,26 @@
           },
           "tripwires": [
             {
+              "id": "9ac30e6b06cbfc",
+              "packet_id": "pkt-ef07b5053b",
+              "claim_headline": "India's $500 Billion US Trade Deal Hinges on Unwritten Rules",
+              "condition": "Final BTA text either resolves Section 301 exposure and fixes the applicable tariff rate or leaves Section 301 triggers and the 17% rate unresolved",
+              "watching": "USTR Section 301 docket and Federal Register notices",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-18T13:31:51Z"
+            },
+            {
               "id": "9abcd8425a1a44",
               "packet_id": "pkt-fef3ec9083",
               "claim_headline": "India's US Tariff Edge Is Real, But Half Its Exports Already Enter Free",
               "condition": "Final tariff schedules reveal carve-outs that raise effective rates on textiles, gems & jewellery, or leather above rival levels",
               "watching": "India Commerce Ministry tariff schedule release",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence concerns tariffs on US goods imported by India and exemptions for Indian marine, basmati, and spices, but provides no final tariff schedules raising effective rates on Indian textiles",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:47Z"
+              "last_checked_at": "2026-12-18T13:31:49Z"
             }
           ],
           "connected_threads": [

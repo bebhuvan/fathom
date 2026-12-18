@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:11:01Z",
+  "updated_at": "2026-12-18T13:51:46Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -382,13 +382,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.\n\nYet the India-Australia mineral pact illustrates the execution gap: despite ECTA, a Critical Minerals Investment Partnership, and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Bilateral frameworks created a diplomatic scaffold, but commercial execution stalled on processing capacity, offtake terms, and pricing. OECD analysis confirms production, processing, and trade remain exceptionally concentrated, so policy alignment alone cannot diversify supply.",
+      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 1,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -422,13 +422,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.\n\nMeta's Louisiana Hyperion campus adds a concrete policy test: Entergy Louisiana won approval for seven gas plants to serve up to 5 GW of load, claiming over $2 billion in ratepayer savings over 20 years with Meta covering all construction costs. Critics warn the project tests new federal rules aimed at preventing data centers from raising residents' utility bills, making cost-shifting risk the next frontier in AI-driven utility planning.",
       "status": "INFLECTING",
-      "knot_count": 4,
+      "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 9
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -565,10 +565,10 @@
       "story_so_far": "India's electronics export surge is under scrutiny: is it deepening local component ecosystems or plateauing at final-stage assembly? The core mechanism is that export volume alone does not prove supply-chain depth; value must shift from imported parts to domestic inputs.\n\nThe first evidence layer is a US tariff deal granting India a 17% reciprocal rate versus 20% for China and Vietnam. Yet nearly half of Indian exports already enter duty-free under pre-existing exemptions, and detailed schedules remain undisclosed, so the incremental price edge is narrower than it appears.",
       "status": "OPEN",
       "knot_count": 1,
-      "corroborating_count": 0,
+      "corroborating_count": 1,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 3
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2402,7 +2402,57 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EN\u00b7021\u00b7S145",
+      "accession_id": "EC\u00b7022\u00b7S58",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "HI",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "HI",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Canada pledges $250 billion in foreign direct investment to India over 15 years under a new trade deal",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-18/canada-has-pledged-250-billion-investment-in-india-goyal-says",
+      "source_name": "Bloomberg Markets",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7022\u00b7S69",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Supreme Court asks West Bengal to reconsider denying welfare benefits to voters deleted during special intensive revision",
+      "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7022\u00b7S68",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2422,7 +2472,30 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7021\u00b7S31",
+      "accession_id": "GP\u00b7022\u00b7S33",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "SO"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "SO"
+      ],
+      "themes": [],
+      "headline": "Australia's Bondi Beach massacre inquiry finds no intelligence failure but flags flawed gun licensing after 15 people were killed",
+      "url": "https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7022\u00b7S30",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2445,7 +2518,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7021\u00b7S96",
+      "accession_id": "GP\u00b7022\u00b7S46",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2495,7 +2568,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7021\u00b7S91",
+      "accession_id": "AI\u00b7022\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2537,7 +2610,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7021\u00b7S36",
+      "accession_id": "EN\u00b7022\u00b7S38",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2555,75 +2628,17 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "datacenter-power-and-grid-allocation",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7021\u00b7S11",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "ECB raises key deposit rate by a quarter point to 2.75%, the third hike in six months",
-      "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-xml-mrss",
-      "source_name": "Deutsche Welle (DW) World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "rbi-impossible-trinity",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7021\u00b7S76",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India\u2019s energy security faces a major test as the 2026 Iran war disrupts oil and gas supplies through the Strait of Hormuz",
-      "url": "https://www.dw.com/en/india-s-energy-security-faces-major-test-amid-middle-east-conflict/a-80254853?maca=en-rss-en-world-4025-xml-mrss",
-      "source_name": "Deutsche Welle (DW) World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7021\u00b7S14",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "india",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Google settles with FTC for $1 billion, letting schools and parents disable AI Overviews, AI Mode, and AI-powered Lens in Search",
-      "url": "https://www.medianama.com/2026/12/223-google-schools-parents-ai-search-ftc-settlement/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "d7481678c83f8892",
+      "thread_a": "india-household-savings-and-market-depth",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "link_kind": "POLICY_SPILLOVER",
+      "reason_sentence": "The India-EU trade deal aims to reduce dependence on China and the US, directly connecting tariff-driven trade rerouting to India's domestic market depth.",
+      "crossing_date": "2026-12-18"
+    },
     {
       "id": "6ac5dcf206486b7c",
       "thread_a": "ai-agents-and-labor-sorting",
@@ -2774,14 +2789,6 @@
       "thread_b": "export-controls-vs-open-weight-diffusion",
       "link_kind": "SHARED_ACTOR",
       "reason_sentence": "Nvidia's financial instability from the China-linked spy investigation threatens funding for both AI data center power infrastructure and export-controlled chip supply chains.",
-      "crossing_date": "2026-12-08"
-    },
-    {
-      "id": "ac848d25e55e5389",
-      "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "datacenter-power-and-grid-allocation",
-      "link_kind": "SHARED_BOTTLENECK",
-      "reason_sentence": "Self-sustaining AI agents buying their own compute will compete directly with hyperscale data centers for finite electricity and grid capacity.",
       "crossing_date": "2026-12-08"
     }
   ]

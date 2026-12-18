@@ -1,15 +1,132 @@
 {
-  "updated_at": "2026-12-18T11:11:01Z",
+  "updated_at": "2026-12-18T13:51:46Z",
   "threads": [
+    {
+      "slug": "midstream-refining-concentration",
+      "guide_slug": "critical-minerals",
+      "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
+      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight.",
+      "status": "INFLECTING",
+      "corroborating_count": 1,
+      "started_at": "2026-12-13",
+      "updated_at": "2026-12-18T13:35:15Z",
+      "knot_count": 3,
+      "visual": null,
+      "tripwires": [
+        {
+          "id": "b37a37b40eb25e",
+          "packet_id": "pkt-609dd41f10",
+          "claim_headline": "Rio Tinto Can Wait on Jadar; China Won't Wait on Exports",
+          "condition": "A non-Chinese critical-mineral supply chain reaches commercial production within months rather than years",
+          "watching": "ASPI/IEA critical-mineral project trackers",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:35:30Z"
+        },
+        {
+          "id": "fba65eaf2550aa",
+          "packet_id": "pkt-208a5b5224",
+          "claim_headline": "India-Australia Mineral Pact Yields 6% of Imports",
+          "condition": "Australia's share of India's select critical-mineral imports rises above 15% in a single fiscal year",
+          "watching": "India Ministry of Commerce annual import data",
+          "status": "HOLDING",
+          "status_reason": "The new evidence discusses lithium portfolio flexibility and China's gallium/germanium/antimony export suspensions, but contains no data on Australia's share of India's critical-mineral imports.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:35:21Z"
+        },
+        {
+          "id": "40a9f49b7b81ff",
+          "packet_id": "pkt-9d76ae1508",
+          "claim_headline": "China's Wind Subsidies More Than Quadrupled, Europe's Supply Chains Eroded",
+          "condition": "European wind manufacturers regain >10% share of non-China turbine installations or Chinese subsidy intensity falls below 2x foreign firms",
+          "watching": "Rhodium Group annual China wind report",
+          "status": "HOLDING",
+          "status_reason": "The new evidence concerns China's export suspensions of gallium, germanium, and antimony, with no data on European wind manufacturers' market share or Chinese wind subsidy intensity.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:35:21Z"
+        },
+        {
+          "id": "7b15b1b573aff7",
+          "packet_id": "pkt-9d76ae1508",
+          "claim_headline": "China's Wind Subsidies Quadrupled, Europe's Supply Chains Eroded",
+          "condition": "Chinese wind turbine manufacturers' global market share stops growing or declines for two consecutive years while European domestic production capacity stabilizes",
+          "watching": "GWEC annual market statistics",
+          "status": "HOLDING",
+          "status_reason": "The new evidence provides no information on Chinese wind turbine manufacturers' global market share trends or European domestic production capacity.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:35:21Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "tariff-rerouting-vs-real-relocation",
+          "guide_slug": "chokepoints",
+          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
+          "crossings_count": 2,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "China's rare-earth export curbs and U.S. tariffs jointly push India and the EU toward a trade pact to diversify away from both."
+        },
+        {
+          "slug": "india-electronics-value-add",
+          "guide_slug": "india-in-the-world",
+          "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_BOTTLENECK",
+          "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "daf5f195eb897b",
+          "event_date": "2026-12-18",
+          "transition_type": "TWIST",
+          "headline": "China's export speed outpaces Western mine timelines",
+          "body_note": "Rio Tinto can defer Jadar for years, but Beijing can flip export suspensions in days, turning subsidy-led capacity into a race against policy whiplash rather than pure cost math.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "306ed0d44466e413",
+            "3ca44f7bf17623e0"
+          ]
+        },
+        {
+          "id": "f0d35804f160fb",
+          "event_date": "2026-12-15",
+          "transition_type": "TWIST",
+          "headline": "India-Australia pact yields just 6% of imports",
+          "body_note": "Diplomatic alignment exists, but commercial execution stalls on processing, offtake, and pricing\u2014showing policy scaffolds alone cannot close the cost gap.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "95588afd54806333",
+            "bc08da06b433e0ae"
+          ]
+        },
+        {
+          "id": "6947e01f57adf4",
+          "event_date": "2026-12-13",
+          "transition_type": "OPENED",
+          "headline": "China's Wind Subsidies Quadrupled, Europe's Supply Chains Eroded",
+          "body_note": "Thread opens with evidence that China's state-backed wind subsidies created cost and scale advantages that displaced European suppliers, setting the benchmark for what Western and Indian mineral refining must overcome.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "d1ebdb2ea557ecac",
+            "daf13d1bec5c970a"
+          ]
+        }
+      ]
+    },
     {
       "slug": "india-electronics-value-add",
       "guide_slug": "india-in-the-world",
       "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
       "story_so_far": "India's electronics export surge is under scrutiny: is it deepening local component ecosystems or plateauing at final-stage assembly? The core mechanism is that export volume alone does not prove supply-chain depth; value must shift from imported parts to domestic inputs.\n\nThe first evidence layer is a US tariff deal granting India a 17% reciprocal rate versus 20% for China and Vietnam. Yet nearly half of Indian exports already enter duty-free under pre-existing exemptions, and detailed schedules remain undisclosed, so the incremental price edge is narrower than it appears.",
       "status": "OPEN",
-      "corroborating_count": 0,
+      "corroborating_count": 1,
       "started_at": "2026-12-18",
-      "updated_at": "2026-12-18T01:21:44Z",
+      "updated_at": "2026-12-18T13:31:46Z",
       "knot_count": 1,
       "visual": {
         "indicator_id": "wb-hightech-exports",
@@ -35,15 +152,26 @@
       },
       "tripwires": [
         {
+          "id": "9ac30e6b06cbfc",
+          "packet_id": "pkt-ef07b5053b",
+          "claim_headline": "India's $500 Billion US Trade Deal Hinges on Unwritten Rules",
+          "condition": "Final BTA text either resolves Section 301 exposure and fixes the applicable tariff rate or leaves Section 301 triggers and the 17% rate unresolved",
+          "watching": "USTR Section 301 docket and Federal Register notices",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:31:51Z"
+        },
+        {
           "id": "9abcd8425a1a44",
           "packet_id": "pkt-fef3ec9083",
           "claim_headline": "India's US Tariff Edge Is Real, But Half Its Exports Already Enter Free",
           "condition": "Final tariff schedules reveal carve-outs that raise effective rates on textiles, gems & jewellery, or leather above rival levels",
           "watching": "India Commerce Ministry tariff schedule release",
           "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
+          "status_reason": "The new evidence concerns tariffs on US goods imported by India and exemptions for Indian marine, basmati, and spices, but provides no final tariff schedules raising effective rates on Indian textiles",
           "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-18T01:21:47Z"
+          "last_checked_at": "2026-12-18T13:31:49Z"
         }
       ],
       "connected_threads": [
@@ -69,6 +197,204 @@
             "016b8b44be90fe83",
             "18d4a8f0ca7190fd",
             "40b26c82fbbe378e"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "datacenter-power-and-grid-allocation",
+      "guide_slug": "grid-and-green-transition",
+      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
+      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.\n\nMeta's Louisiana Hyperion campus adds a concrete policy test: Entergy Louisiana won approval for seven gas plants to serve up to 5 GW of load, claiming over $2 billion in ratepayer savings over 20 years with Meta covering all construction costs. Critics warn the project tests new federal rules aimed at preventing data centers from raising residents' utility bills, making cost-shifting risk the next frontier in AI-driven utility planning.",
+      "status": "INFLECTING",
+      "corroborating_count": 0,
+      "started_at": "2026-11-28",
+      "updated_at": "2026-12-18T13:27:51Z",
+      "knot_count": 5,
+      "visual": {
+        "indicator_id": "owid-installed-solar",
+        "provider": "OWID",
+        "title": "Installed Solar PV Capacity (GW)",
+        "unit": "GW",
+        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
+        "scoreboard": [
+          {
+            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "1.0218 (2010)",
+            "latest": "1202.18 GW (2025)",
+            "delta": 1201.16
+          },
+          {
+            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "3.382 (2010)",
+            "latest": "210.859 GW (2025)",
+            "delta": 207.48
+          },
+          {
+            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
+            "baseline": "0.0688 (2010)",
+            "latest": "135.501 GW (2025)",
+            "delta": 135.43
+          }
+        ],
+        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
+      },
+      "tripwires": [
+        {
+          "id": "57792b157b20ed",
+          "packet_id": "pkt-66bf26a3a5",
+          "claim_headline": "Meta's Louisiana Gas Plants Promise Savings, Critics See Cost Shifting Risk",
+          "condition": "LPSC finds Entergy's cost-allocation methodology shifts gas-plant capital recovery or fuel-risk onto residential rate classes within the first rate case after Hyperion energizes",
+          "watching": "LPSC rate-case filings",
+          "status": "HOLDING",
+          "status_reason": "Holding \u00b7 set today",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:28:00Z"
+        },
+        {
+          "id": "9e62058139d8d3",
+          "packet_id": "pkt-c5912daaf9",
+          "claim_headline": "Anthropic Subsidizes TeraWulf Debt to Unlock Kentucky AI Campus",
+          "condition": "TeraWulf's final notes offering or SEC filings show no Anthropic interest backstop or no Google lease guarantee",
+          "watching": "Raylan Finance offering circular / SEC filings",
+          "status": "HOLDING",
+          "status_reason": "The new evidence concerns Meta and Entergy Louisiana gas plants, with no mention of TeraWulf, Anthropic, or Kentucky filings.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:27:57Z"
+        },
+        {
+          "id": "2446445318048e",
+          "packet_id": "pkt-a8a2debf08",
+          "claim_headline": "AI Data Centers Promise Grid Flexibility But Ramping Risks Persist",
+          "condition": "PJM or Nvidia/Emerald AI disclose that the 96 MW facility fails to throttle compute fast enough to meet grid-operator response-time requirements during a real strain event",
+          "watching": "PJM pilot results or Nvidia/Emerald AI technical disclosure",
+          "status": "HOLDING",
+          "status_reason": "The new evidence does not address PJM, Nvidia/Emerald AI, or the 96 MW facility's grid response-time performance.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:27:57Z"
+        },
+        {
+          "id": "e8630c963ec768",
+          "packet_id": "pkt-c970dfa040",
+          "claim_headline": "OpenAI's Detailed Water Report Masks Heavy Users",
+          "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
+          "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
+          "status": "HOLDING",
+          "status_reason": "The new evidence does not contain OpenAI energy or water usage disclosures.",
+          "triggered_by_item_id": "",
+          "last_checked_at": "2026-12-18T13:27:57Z"
+        },
+        {
+          "id": "96965f2717d330",
+          "packet_id": "pkt-3f928904e7",
+          "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
+          "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
+          "watching": "State PUC integrated resource plan dockets",
+          "status": "STRAINED",
+          "status_reason": "Regulators approved new gas peakers for Meta rather than lower-cost LDES or renewables-plus-storage, reinforcing the prior claim rather than satisfying the exit condition.",
+          "triggered_by_item_id": "ccc9b6a6b6962f77",
+          "last_checked_at": "2026-12-18T13:27:57Z"
+        }
+      ],
+      "connected_threads": [
+        {
+          "slug": "trillion-dollar-ai-productivity-gap",
+          "guide_slug": "ai-and-power",
+          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
+          "crossings_count": 7,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
+        },
+        {
+          "slug": "energy-sanctions-and-import-bills",
+          "guide_slug": "chokepoints",
+          "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers."
+        },
+        {
+          "slug": "ai-security-evals-and-cyber-offense",
+          "guide_slug": "ai-and-power",
+          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
+          "crossings_count": 1,
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
+        },
+        {
+          "slug": "permitting-and-state-delivery",
+          "guide_slug": "institutions-and-state-capacity",
+          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
+          "crossings_count": 1,
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "0334ce280de10e",
+          "event_date": "2026-12-18",
+          "transition_type": "TWIST",
+          "headline": "Meta Louisiana gas plants test cost-shifting rules",
+          "body_note": "The new piece adds a concrete policy test: whether Meta-funded gas plants can deliver promised ratepayer savings without socializing AI infrastructure costs onto households.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "6b3e3acf3a9dcadb",
+            "ccc9b6a6b6962f77"
+          ]
+        },
+        {
+          "id": "4a9cae6a6f8c90",
+          "event_date": "2026-12-16",
+          "transition_type": "TWIST",
+          "headline": "Big Tech Debt Guarantees Unlock Kentucky AI Campus",
+          "body_note": "Anthropic and Google are directly backstopping debt and lease risk for a 480MW campus, shifting the plot from utility-led gas planning to hyperscale balance-sheet engineering that de-risks massive new load.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "5b996b11f7cdaec6",
+            "d856a132179e4a98"
+          ]
+        },
+        {
+          "id": "5a6cb7498b6b84",
+          "event_date": "2026-12-15",
+          "transition_type": "TWIST",
+          "headline": "AI load-shifting pilot tests grid flexibility",
+          "body_note": "A 96 MW Virginia pilot shows AI can throttle compute on grid signals instead of firing backup generators, but PJM says it must still prove viable at scale.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "85dc893974cca0d6",
+            "a0f6fdf0ac205be5"
+          ]
+        },
+        {
+          "id": "ada1fc58d14bb7",
+          "event_date": "2026-12-12",
+          "transition_type": "TWIST",
+          "headline": "OpenAI data hides true AI power load",
+          "body_note": "Median-based reporting understates real demand; heavy users and omitted training/API traffic mean grid planners face far larger loads than headline figures suggest.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "05394efe7df949d9",
+            "69fe54e73e976afc",
+            "c599b3efb8e4f8ec"
+          ]
+        },
+        {
+          "id": "47cdf08e2d1542",
+          "event_date": "2026-12-11",
+          "transition_type": "OPENED",
+          "headline": "Regulators choose gas over renewables for AI load",
+          "body_note": "Thread opens: data-center demand could lower rates, but reliability rules are driving a 51 GW gas buildout instead of cheaper clean options.",
+          "prior_view": "",
+          "revised_view": "",
+          "source_item_ids": [
+            "7c6ffd7d5238823f",
+            "8857546c76acacac"
           ]
         }
       ]
@@ -1726,180 +2052,6 @@
       ]
     },
     {
-      "slug": "datacenter-power-and-grid-allocation",
-      "guide_slug": "grid-and-green-transition",
-      "question": "How are hyperscale AI power demands reshaping utility capex, household electricity rates, and generation retirement timelines?",
-      "story_so_far": "Hyperscale AI data centers are adding enormous new load to the grid, which in theory could spread fixed costs and lower household electricity rates. The core mechanism is that new demand from tech campuses changes utility capital planning and generation retirement timelines across regions.\n\nThe tension is that regulators prioritize reliability for unexpected demand spikes, favoring natural gas over cheaper renewables-plus-storage. Gas turbine orders are surging to 51 GW for 2025 versus a two-decade average under 10 GW annually, locking in fossil capacity while long-duration storage remains unproven. A new 96 MW Virginia pilot by Nvidia and Emerald AI aims to throttle, pause, or delay AI workloads on grid signals rather than switch to backup power, offering a first-of-kind flexibility tool that PJM says must still prove technically viable at scale.\n\nNow Anthropic is covering interest above 8.6% on TeraWulf's $5.25bn senior secured notes while Google guarantees the $19bn lease backing the 480MW Kentucky campus. This direct hyperscale subsidy absorbs rate risk that would scare institutional buyers, accelerating campus construction and adding concentrated load before grid flexibility tools are proven at scale.",
-      "status": "INFLECTING",
-      "corroborating_count": 0,
-      "started_at": "2026-11-28",
-      "updated_at": "2026-12-16T13:14:19Z",
-      "knot_count": 4,
-      "visual": {
-        "indicator_id": "owid-installed-solar",
-        "provider": "OWID",
-        "title": "Installed Solar PV Capacity (GW)",
-        "unit": "GW",
-        "source_url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity",
-        "scoreboard": [
-          {
-            "label": "China \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "1.0218 (2010)",
-            "latest": "1202.18 GW (2025)",
-            "delta": 1201.16
-          },
-          {
-            "label": "United States \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "3.382 (2010)",
-            "latest": "210.859 GW (2025)",
-            "delta": 207.48
-          },
-          {
-            "label": "India \u00b7 Installed Solar PV Capacity (GW)",
-            "baseline": "0.0688 (2010)",
-            "latest": "135.501 GW (2025)",
-            "delta": 135.43
-          }
-        ],
-        "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"Installed Solar PV Capacity (GW)\" data-source=\"https://ourworldindata.org/grapher/installed-solar-pv-capacity\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Installed Solar PV Capacity (GW)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2010</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,113.9 L28.3,113.8 L46.5,113.5 L64.8,112.6 L83.1,111.8 L101.3,110.7 L119.6,108.0 L137.9,104.0 L156.1,100.6 L174.4,98.3 L192.7,94.6 L210.9,90.5 L229.2,83.9 L247.5,67.3 L265.7,46.1 L284.0,22.0\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"22.0\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,113.7 L28.3,113.6 L46.5,113.3 L64.8,113.0 L83.1,112.7 L101.3,112.2 L119.6,111.3 L137.9,110.7 L156.1,110.1 L174.4,109.4 L192.7,108.2 L210.9,106.8 L229.2,105.4 L247.5,103.3 L265.7,100.5 L284.0,97.9\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"97.9\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><path d=\"M10.0,114.0 L28.3,114.0 L46.5,113.9 L64.8,113.9 L83.1,113.7 L101.3,113.6 L119.6,113.2 L137.9,112.6 L156.1,111.9 L174.4,111.3 L192.7,111.0 L210.9,110.2 L229.2,109.1 L247.5,108.4 L265.7,106.5 L284.0,103.6\" fill=\"none\" stroke=\"var(--ink-faint, #9E978F)\" stroke-width=\"1.4\" /><circle cx=\"284.0\" cy=\"103.6\" r=\"2.5\" fill=\"var(--ink-faint, #9E978F)\" /><text x=\"290.0\" y=\"25.0\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">China 1202.18</text><text x=\"290.0\" y=\"100.9\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">United Sta 210.859</text><text x=\"290.0\" y=\"106.6\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 135.501</text></svg>"
-      },
-      "tripwires": [
-        {
-          "id": "9e62058139d8d3",
-          "packet_id": "pkt-c5912daaf9",
-          "claim_headline": "Anthropic Subsidizes TeraWulf Debt to Unlock Kentucky AI Campus",
-          "condition": "TeraWulf's final notes offering or SEC filings show no Anthropic interest backstop or no Google lease guarantee",
-          "watching": "Raylan Finance offering circular / SEC filings",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-16T13:14:30Z"
-        },
-        {
-          "id": "2446445318048e",
-          "packet_id": "pkt-a8a2debf08",
-          "claim_headline": "AI Data Centers Promise Grid Flexibility But Ramping Risks Persist",
-          "condition": "PJM or Nvidia/Emerald AI disclose that the 96 MW facility fails to throttle compute fast enough to meet grid-operator response-time requirements during a real strain event",
-          "watching": "PJM pilot results or Nvidia/Emerald AI technical disclosure",
-          "status": "HOLDING",
-          "status_reason": "The evidence concerns debt financing and lease guarantees for a Kentucky campus, with no mention of PJM, Nvidia/Emerald AI, or a 96 MW facility's throttling performance during a grid strain event.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-16T13:14:28Z"
-        },
-        {
-          "id": "e8630c963ec768",
-          "packet_id": "pkt-c970dfa040",
-          "claim_headline": "OpenAI's Detailed Water Report Masks Heavy Users",
-          "condition": "OpenAI publishes total annual energy/water use across all inference, training, and API traffic \u2014 not just per-query intensities from a 0.1% query sample covering about a quarter of inference capacity.",
-          "watching": "OpenAI sustainability report or EIA mandatory data-center survey",
-          "status": "HOLDING",
-          "status_reason": "The evidence describes Anthropic's financial backstop for TeraWulf debt and Google's lease guarantee, containing no OpenAI energy or water usage disclosures.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-16T13:14:28Z"
-        },
-        {
-          "id": "96965f2717d330",
-          "packet_id": "pkt-3f928904e7",
-          "claim_headline": "Data Centers Promised Cheaper Power, Regulators Built Gas Plants Instead",
-          "condition": "State regulators approve resource plans where LDES or renewables-plus-storage meet reliability criteria at lower cost than new gas peakers",
-          "watching": "State PUC integrated resource plan dockets",
-          "status": "STRAINED",
-          "status_reason": "The evidence shows continued reliance on conventional debt and corporate guarantees for a large AI campus rather than state regulators approving LDES or renewables-plus-storage as cheaper than new gas",
-          "triggered_by_item_id": "5b996b11f7cdaec6",
-          "last_checked_at": "2026-12-16T13:14:28Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "trillion-dollar-ai-productivity-gap",
-          "guide_slug": "ai-and-power",
-          "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-          "crossings_count": 7,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "Physical grid and water infrastructure constraints limit where and when AI data centers can draw power and water, directly shaping both utility capex and the $1T AI buildout's productivity returns."
-        },
-        {
-          "slug": "energy-sanctions-and-import-bills",
-          "guide_slug": "chokepoints",
-          "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "The Strait of Hormuz crisis drives electrification policies that increase electricity demand, intensifying the grid strain and utility capex pressures caused by hyperscale AI data centers."
-        },
-        {
-          "slug": "ai-security-evals-and-cyber-offense",
-          "guide_slug": "ai-and-power",
-          "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "AI-driven cyber vulnerabilities threaten both encryption systems and the utility grid's operational security."
-        },
-        {
-          "slug": "permitting-and-state-delivery",
-          "guide_slug": "institutions-and-state-capacity",
-          "question": "Can democracies reform procedural litigation vetoes and procurement rules to build infrastructure at speed without gutting accountability?",
-          "crossings_count": 1,
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "BAAJA's permitting deadlines accelerate transmission construction needed to connect hyperscale AI data centers to the grid."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "4a9cae6a6f8c90",
-          "event_date": "2026-12-16",
-          "transition_type": "TWIST",
-          "headline": "Big Tech Debt Guarantees Unlock Kentucky AI Campus",
-          "body_note": "Anthropic and Google are directly backstopping debt and lease risk for a 480MW campus, shifting the plot from utility-led gas planning to hyperscale balance-sheet engineering that de-risks massive new load.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "5b996b11f7cdaec6",
-            "d856a132179e4a98"
-          ]
-        },
-        {
-          "id": "5a6cb7498b6b84",
-          "event_date": "2026-12-15",
-          "transition_type": "TWIST",
-          "headline": "AI load-shifting pilot tests grid flexibility",
-          "body_note": "A 96 MW Virginia pilot shows AI can throttle compute on grid signals instead of firing backup generators, but PJM says it must still prove viable at scale.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "85dc893974cca0d6",
-            "a0f6fdf0ac205be5"
-          ]
-        },
-        {
-          "id": "ada1fc58d14bb7",
-          "event_date": "2026-12-12",
-          "transition_type": "TWIST",
-          "headline": "OpenAI data hides true AI power load",
-          "body_note": "Median-based reporting understates real demand; heavy users and omitted training/API traffic mean grid planners face far larger loads than headline figures suggest.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "05394efe7df949d9",
-            "69fe54e73e976afc",
-            "c599b3efb8e4f8ec"
-          ]
-        },
-        {
-          "id": "47cdf08e2d1542",
-          "event_date": "2026-12-11",
-          "transition_type": "OPENED",
-          "headline": "Regulators choose gas over renewables for AI load",
-          "body_note": "Thread opens: data-center demand could lower rates, but reliability rules are driving a 51 GW gas buildout instead of cheaper clean options.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "7c6ffd7d5238823f",
-            "8857546c76acacac"
-          ]
-        }
-      ]
-    },
-    {
       "slug": "rbi-impossible-trinity",
       "guide_slug": "india-in-the-world",
       "question": "How long can the RBI lean against rupee depreciation while managing domestic liquidity and domestic inflation simultaneously?",
@@ -2037,99 +2189,6 @@
           "source_item_ids": [
             "345f27af79cc1e48",
             "c2991fb12d1f944c"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "midstream-refining-concentration",
-      "guide_slug": "critical-minerals",
-      "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing.\n\nNew OECD and Rhodium evidence shows China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue. Protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and push into overseas markets\u2014capturing 20% of non-China installations while displacing European suppliers in critical components.\n\nYet the India-Australia mineral pact illustrates the execution gap: despite ECTA, a Critical Minerals Investment Partnership, and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Bilateral frameworks created a diplomatic scaffold, but commercial execution stalled on processing capacity, offtake terms, and pricing. OECD analysis confirms production, processing, and trade remain exceptionally concentrated, so policy alignment alone cannot diversify supply.",
-      "status": "INFLECTING",
-      "corroborating_count": 1,
-      "started_at": "2026-12-13",
-      "updated_at": "2026-12-15T13:25:52Z",
-      "knot_count": 2,
-      "visual": null,
-      "tripwires": [
-        {
-          "id": "fba65eaf2550aa",
-          "packet_id": "pkt-208a5b5224",
-          "claim_headline": "India-Australia Mineral Pact Yields 6% of Imports",
-          "condition": "Australia's share of India's select critical-mineral imports rises above 15% in a single fiscal year",
-          "watching": "India Ministry of Commerce annual import data",
-          "status": "HOLDING",
-          "status_reason": "Holding \u00b7 set today",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-15T13:25:57Z"
-        },
-        {
-          "id": "40a9f49b7b81ff",
-          "packet_id": "pkt-9d76ae1508",
-          "claim_headline": "China's Wind Subsidies More Than Quadrupled, Europe's Supply Chains Eroded",
-          "condition": "European wind manufacturers regain >10% share of non-China turbine installations or Chinese subsidy intensity falls below 2x foreign firms",
-          "watching": "Rhodium Group annual China wind report",
-          "status": "HOLDING",
-          "status_reason": "The new evidence concerns India-Australia critical minerals trade and does not address European wind turbine market share or Chinese wind subsidy intensity.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-15T13:25:55Z"
-        },
-        {
-          "id": "7b15b1b573aff7",
-          "packet_id": "pkt-9d76ae1508",
-          "claim_headline": "China's Wind Subsidies Quadrupled, Europe's Supply Chains Eroded",
-          "condition": "Chinese wind turbine manufacturers' global market share stops growing or declines for two consecutive years while European domestic production capacity stabilizes",
-          "watching": "GWEC annual market statistics",
-          "status": "HOLDING",
-          "status_reason": "The new evidence concerns India-Australia critical minerals trade and does not address Chinese wind turbine market share trends or European production capacity.",
-          "triggered_by_item_id": "",
-          "last_checked_at": "2026-12-15T13:25:55Z"
-        }
-      ],
-      "connected_threads": [
-        {
-          "slug": "tariff-rerouting-vs-real-relocation",
-          "guide_slug": "chokepoints",
-          "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-          "crossings_count": 2,
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "China's rare-earth export curbs and U.S. tariffs jointly push India and the EU toward a trade pact to diversify away from both."
-        },
-        {
-          "slug": "india-electronics-value-add",
-          "guide_slug": "india-in-the-world",
-          "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
-          "crossings_count": 1,
-          "link_kind": "SHARED_BOTTLENECK",
-          "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "f0d35804f160fb",
-          "event_date": "2026-12-15",
-          "transition_type": "TWIST",
-          "headline": "India-Australia pact yields just 6% of imports",
-          "body_note": "Diplomatic alignment exists, but commercial execution stalls on processing, offtake, and pricing\u2014showing policy scaffolds alone cannot close the cost gap.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "95588afd54806333",
-            "bc08da06b433e0ae"
-          ]
-        },
-        {
-          "id": "6947e01f57adf4",
-          "event_date": "2026-12-13",
-          "transition_type": "OPENED",
-          "headline": "China's Wind Subsidies Quadrupled, Europe's Supply Chains Eroded",
-          "body_note": "Thread opens with evidence that China's state-backed wind subsidies created cost and scale advantages that displaced European suppliers, setting the benchmark for what Western and Indian mineral refining must overcome.",
-          "prior_view": "",
-          "revised_view": "",
-          "source_item_ids": [
-            "d1ebdb2ea557ecac",
-            "daf13d1bec5c970a"
           ]
         }
       ]
