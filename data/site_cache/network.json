@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:29:05Z",
+  "updated_at": "2026-12-18T03:13:04Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 39
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 35,
+      "stream_count": 36,
       "tripwire_alert": true,
-      "weight": 46
+      "weight": 47
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 2
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2449,7 +2449,31 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7021\u00b7S06",
+      "accession_id": "GP\u00b7021\u00b7S96",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Anthropic, OpenAI, and Meta disrupt Russian AI-powered recruiting operation that used over 60 AI models to lure fighters for Ukraine war",
+      "url": "https://www.defenseone.com/threats/2026/12/inside-deceptive-global-ai-powered-russian-recruiting-campaign/417874/",
+      "source_name": "Defense One",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7021\u00b7S85",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2467,15 +2491,15 @@
         "grid-and-green-transition",
         "chokepoints"
       ],
-      "headline": "US House passes bill banning vehicle sales from China, Russia, Iran, and North Korea until at least 2042",
+      "headline": "US Congress passes bill banning Chinese vehicle sales until at least 2042, sending it to President Trump",
       "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
       "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "tariff-rerouting-vs-real-relocation",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7020\u00b7S157",
+      "accession_id": "AI\u00b7021\u00b7S91",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2491,6 +2515,27 @@
       "headline": "Apple and Micron sign an $8.5 billion deal to produce LPDDR5X memory in Virginia starting in 2028",
       "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
       "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7021\u00b7S81",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Congress overrides Trump\u2019s veto on Epstein files bill, forcing release of more documents in first override of his second term",
+      "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2513,6 +2558,29 @@
       "source_name": "The Register",
       "provenance_glyph": "\u25c6",
       "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7021\u00b7S88",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "chokepoints"
+      ],
+      "headline": "US senators summon Nvidia board members and general counsel to testify publicly on advanced AI chip smuggling into China",
+      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+      "source_name": "TechCrunch",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2539,6 +2607,29 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "EN\u00b7021\u00b7S90",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Louisiana Public Service Commission approves seven natural gas plants with combined 5.2GW capacity to power Meta's 5GW Hyperion data center campus",
+      "url": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/",
+      "source_name": "Data Center Dynamics",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "datacenter-power-and-grid-allocation",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EN\u00b7021\u00b7S76",
       "kind": "stream",
       "domain_code": "EN",
@@ -2559,23 +2650,26 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7021\u00b7S46",
+      "accession_id": "AI\u00b7021\u00b7S86",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
-      "secondary_domains": [],
+      "secondary_domains": [
+        "GP"
+      ],
       "region_lens": "global",
       "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
+      "secondary_classes": [
+        "GP"
       ],
-      "headline": "Samsung raises its Texas investment to $133 billion and adds three chip fabs at its Taylor campus to manufacture 2nm or better semiconductors",
-      "url": "https://www.datacenterdynamics.com/en/news/samsung-to-increase-texas-investment-to-133bn-add-three-more-chip-fabs-to-taylor-campus/",
-      "source_name": "Data Center Dynamics",
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "US Commerce Secretary Howard Lutnick rejects blame for Nvidia AI chip smuggling into China during fiery Senate hearing",
+      "url": "https://www.ft.com/content/4a7b60ce-8637-4c85-abb7-44bde0c1fb9f?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Global Economy",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
       "secondary_thread_slug": ""
     },
     {
