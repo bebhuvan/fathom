@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:22:20Z",
+  "updated_at": "2026-12-18T23:15:33Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 23,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 40
+      "weight": 39
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 34,
+      "stream_count": 33,
       "tripwire_alert": true,
-      "weight": 45
+      "weight": 44
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 9
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2402,27 +2402,6 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EC\u00b7022\u00b7S147",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "HI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "HI"
-      ],
-      "themes": [],
-      "headline": "France passes 2027 budget with \u20ac47 billion in savings, projecting deficit to fall to 5% of GDP next year",
-      "url": "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-      "source_name": "Politico Europe",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "AI\u00b7022\u00b7S127",
       "kind": "stream",
       "domain_code": "AI",
@@ -2537,6 +2516,26 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7022\u00b7S125",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting traffic and suspending train services, Russian officials report",
+      "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss",
+      "source_name": "Al Jazeera English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "HI\u00b7022\u00b7S135",
       "kind": "stream",
       "domain_code": "HI",
@@ -2555,6 +2554,32 @@
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7022\u00b7S158",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "EN"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "EN"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Trump closes G20 summit in Miami saying Putin wants a deal while Zelensky does not",
+      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
+      "source_name": "Bruegel",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
@@ -2578,47 +2603,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7022\u00b7S145",
+      "accession_id": "AI\u00b7022\u00b7S30",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
-      "secondary_domains": [],
+      "secondary_domains": [
+        "EC"
+      ],
       "region_lens": "global",
       "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "OpenAI launches GPT-Live-1.2 voice model with native full-duplex video for real-time audio-visual interaction",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "source_name": "OpenAI News",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7021\u00b7S149",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "EN",
-        "EC"
-      ],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
       "secondary_classes": [
-        "EN",
         "EC"
       ],
       "themes": [
-        "chokepoints",
-        "india-in-the-world"
+        "ai-and-power"
       ],
-      "headline": "US lawmakers vote to ban Chinese vehicle sales until at least 2042 over national security and job concerns",
-      "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
-      "source_name": "CNBC World News",
+      "headline": "Citizen Lab finds spyware vendor Candiru used AI to develop zero-click WeChat exploit targeting Android users",
+      "url": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501",
+      "source_name": "The Register",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
