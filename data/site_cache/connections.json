@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T05:21:12Z",
+  "updated_at": "2026-12-18T07:10:27Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 39
     },
     {
       "slug": "economics-of-foundation-models",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "midstream-refining-concentration",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 7,
       "tripwire_alert": true,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 2
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -2402,50 +2402,6 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7021\u00b7S111",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "North Korean hackers stole a record $7.4 billion in cryptocurrency in 2026, TRM Labs reports",
-      "url": "https://www.scmp.com/week-asia/economics/article/3378540/north-korean-hackers-take-record-us8-billion-crypto-ai-fuels-huge-heists",
-      "source_name": "South China Morning Post \u2014 Asia",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-security-evals-and-cyber-offense",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7021\u00b7S117",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Commerce Secretary Howard Lutnick testified before the Senate Banking Committee on export controls and expects Alice Huang's indictment soon",
-      "url": "https://www.bloomberg.com/news/videos/2026-12-17/lutnick-defends-his-record-amid-cabinet-rifts-over-china-video",
-      "source_name": "Bloomberg Technology",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "AI\u00b7021\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
@@ -2493,22 +2449,49 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7021\u00b7S91",
+      "accession_id": "GP\u00b7021\u00b7S122",
       "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "EC"
+        "HI",
+        "EN"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "EN"
+      ],
+      "themes": [
+        "grid-and-green-transition",
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "US House passes bill banning Chinese vehicle sales until at least 2042, sending it to President Trump",
+      "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7021\u00b7S121",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
       ],
       "region_lens": "global",
-      "primary_class": "AI",
+      "primary_class": "HI",
       "secondary_classes": [
-        "EC"
+        "GP"
       ],
       "themes": [],
-      "headline": "Apple and Micron sign an $8.5 billion deal to produce LPDDR5X memory in Virginia starting in 2028",
-      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
-      "source_name": "Ars Technica",
+      "headline": "Republican-controlled Congress overrides Trump\u2019s veto to force release of more Jeffrey Epstein files",
+      "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
