@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:09:20Z",
+  "updated_at": "2026-12-18T17:07:47Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 20,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 37
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 31,
+      "stream_count": 32,
       "tripwire_alert": true,
-      "weight": 42
+      "weight": 43
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 2,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "midstream-refining-concentration",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 14,
       "tripwire_alert": true,
-      "weight": 19
+      "weight": 20
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 3
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2402,6 +2402,74 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "AI\u00b7022\u00b7S106",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power",
+        "science-and-biotech"
+      ],
+      "headline": "Anthropic's Claude AI proposes proof of Valiant's 47-year-old unsolved mathematics conjecture in a 70-page paper",
+      "url": "https://phys.org/news/2026-12-ai-proof-valiant-year-conjecture.html",
+      "source_name": "Phys.org",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7022\u00b7S108",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "New York Fed President Williams says AI-driven inflation likely requires higher interest rates to keep the US economy in balance",
+      "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+      "source_name": "CNBC Finance",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7022\u00b7S107",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "European Union ban on Russian LNG imports takes effect January 1, cutting off Europe's second-largest gas supplier mid-winter",
+      "url": "https://gcaptain.com/europe-to-cut-off-no-2-lng-supplier-russia-in-middle-of-winter/",
+      "source_name": "gCaptain (Maritime & Chokepoints)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7022\u00b7S58",
       "kind": "stream",
       "domain_code": "EC",
@@ -2427,28 +2495,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7022\u00b7S69",
+      "accession_id": "EC\u00b7022\u00b7S111",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
-        "EC",
-        "SO"
+        "GP"
       ],
-      "region_lens": "india",
-      "primary_class": "HI",
+      "region_lens": "global",
+      "primary_class": "EC",
       "secondary_classes": [
-        "EC",
-        "SO"
+        "GP"
       ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Supreme Court asks West Bengal to reconsider denying welfare benefits to voters deleted during special intensive revision",
-      "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
+      "themes": [],
+      "headline": "Iran's economy contracted more than 10% in six months to September amid war and US blockades",
+      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     },
     {
@@ -2469,29 +2533,6 @@
       "source_name": "CEEW (Council on Energy, Environment and Water)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "cheap-panels-slow-grids",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S33",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [],
-      "headline": "Australia's Bondi Beach massacre inquiry finds no intelligence failure but flags flawed gun licensing after 15 people were killed",
-      "url": "https://www.france24.com/en/australia/20261218-australia-inquiry-finds-no-intelligence-failure-before-bondi-attack",
-      "source_name": "France 24 English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2615,7 +2656,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7022\u00b7S81",
+      "accession_id": "HI\u00b7022\u00b7S103",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
