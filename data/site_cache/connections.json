@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:17:35Z",
+  "updated_at": "2026-12-18T11:11:01Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 38
+      "weight": 39
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 32,
+      "stream_count": 31,
       "tripwire_alert": true,
-      "weight": 43
+      "weight": 42
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 12,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 18
+      "weight": 19
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 5
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 6
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2422,26 +2422,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7021\u00b7S146",
-      "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Telangana High Court set aside nearly 30 Jangaon Collector land-record orders over alleged AI drafting and ordered fresh hearings",
-      "url": "https://www.medianama.com/2026/12/223-telangana-hc-set-aside-collector-ai-generated-land-orders/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "AI\u00b7021\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
@@ -2465,7 +2445,31 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7021\u00b7S134",
+      "accession_id": "GP\u00b7021\u00b7S96",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "OpenAI, Anthropic, and Meta disrupted a Russian AI-powered recruiting campaign using over 60 AI models to lure foreign fighters for Ukraine war",
+      "url": "https://www.defenseone.com/threats/2026/12/inside-deceptive-global-ai-powered-russian-recruiting-campaign/417874/",
+      "source_name": "Defense One",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7021\u00b7S149",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2483,7 +2487,7 @@
         "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "US House passes Connected Vehicle Security Act banning Chinese vehicle sales until at least 2042",
+      "headline": "US lawmakers vote to ban Chinese vehicle sales until at least 2042 over national security and job concerns",
       "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
       "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
@@ -2512,7 +2516,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7021\u00b7S132",
+      "accession_id": "HI\u00b7021\u00b7S147",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2525,7 +2529,7 @@
         "GP"
       ],
       "themes": [],
-      "headline": "Republican-controlled Congress overrides Trump\u2019s Epstein veto, forcing release of more files related to Jeffrey Epstein",
+      "headline": "Republican-controlled Congress overrides Trump's veto of Epstein Files Transparency Act II, forcing Justice Department to release more files",
       "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
@@ -2550,29 +2554,6 @@
       "source_name": "The Register",
       "provenance_glyph": "\u25c6",
       "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7021\u00b7S88",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "chokepoints"
-      ],
-      "headline": "US senators summon Nvidia board members and general counsel to testify publicly on advanced AI chip smuggling into China",
-      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
-      "source_name": "TechCrunch",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2616,26 +2597,6 @@
       "source_name": "Deutsche Welle (DW) World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7021\u00b7S46",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Samsung raised its Texas investment to $133 billion and will add three chip fabs making 2nm or better chips",
-      "url": "https://www.datacenterdynamics.com/en/news/samsung-to-increase-texas-investment-to-133bn-add-three-more-chip-fabs-to-taylor-campus/",
-      "source_name": "Data Center Dynamics",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
