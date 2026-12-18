@@ -1,6 +1,57 @@
 {
-  "updated_at": "2026-12-17T01:41:54Z",
+  "updated_at": "2026-12-18T01:26:00Z",
   "notes": [
+    {
+      "id": "note-2026-12-18-am",
+      "edition_slug": "edition-2026-12-18-am",
+      "edition_no": 21,
+      "published_at": "2026-12-18T01:26:00Z",
+      "kicker": "Macro Plumbing",
+      "headline": "The Fed’s Missing Shock Is a Price Shock",
+      "paragraphs": [
+        [
+          {
+            "text": "The Federal Reserve’s new Main Monetary Policy shock explains 8.6% of industrial-production variance and 17.5% of CPI variance over four years, according to a "
+          },
+          {
+            "text": "Federal Reserve working paper",
+            "url": "https://www.federalreserve.gov/econres/feds/the-main-monetary-policy-shock.htm"
+          },
+          {
+            "text": ". That is a striking reversal for an institution long associated with the claim that monetary policy is largely irrelevant to the business cycle. The paper’s more useful finding, however, is not the variance decomposition but the shock’s anatomy: a contractionary MMP shock leaves interest rates mostly unchanged while persistently lowering headline prices and appreciating the dollar. The instrument is not measuring the policy rate as markets normally understand it; it is capturing a price-and-financial-conditions channel that orthodox narratives have left out."
+          }
+        ],
+        [
+          {
+            "text": "That distinction matters because the ECB has just raised its deposit rate by 25 basis points to 2.75%, its third increase in six months, citing persistent inflation amplified by the Iran war’s energy shock ("
+          },
+          {
+            "text": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ecb-raises-interest-rates-again-amid-iran-war-energy-inflation/a-80254905?maca=en-rss-en-world-4025-xml-mrss"
+          },
+          {
+            "text": "). Yet if the MMP shock says that the economically consequential tightening can occur without much movement in rates, then rate-hike counts are a poor guide to whether policy is working. The ECB can deliver a quarter-point increase and still be transmitting a shock whose main signature is lower prices, a stronger currency, and temporarily tighter financial conditions. The paper’s description of a contractionary shock as “persistently lowers headline prices” also complicates the standard distinction between demand destruction and supply relief: a policy move can look contractionary in output while easing the price level."
+          }
+        ],
+        [
+          {
+            "text": "The paper also supplies a mechanism for reading the current energy shock through the lens of the dollar. Iran’s attacks on at least eight tankers in a record single-day wave around the Strait of Hormuz are tightening the physical oil market ("
+          },
+          {
+            "text": "Financial Times",
+            "url": "https://www.ft.com/content/4cd7dc53-ae26-4334-bc1f-3c11f7c075c6?syn-25a6b1a6=1"
+          },
+          {
+            "text": "). For an importer such as the eurozone, that is a terms-of-trade loss that can appreciate the currency and suppress imported inflation. For the United States, the same oil shock can tighten financial conditions through dollar strength while leaving the policy rate largely unchanged. The measured shock may therefore look like a disinflationary monetary event even as households face more expensive energy and the Fed faces less room to respond."
+          }
+        ],
+        [
+          {
+            "text": "The practical implication is that markets should stop treating the policy rate as the sufficient statistic for monetary stance. If the MMP shock explains 17.5% of CPI variance, the instrument is identifying a large part of the inflation process that conventional rate narratives cannot see. The next question is empirical: whether the same shock decomposition remains stable when energy prices are being moved by war rather than by ordinary demand cycles. If it does, the Fed’s communication problem is not merely explaining why it held rates steady; it is explaining which prices its policy is actually moving."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-17-am",
       "edition_slug": "edition-2026-12-17-am",

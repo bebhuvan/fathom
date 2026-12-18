@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T23:03:15Z",
+  "updated_at": "2026-12-18T01:29:05Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -2414,6 +2414,78 @@
       ],
       "threads": [
         {
+          "slug": "india-electronics-value-add",
+          "guide_slug": "india-in-the-world",
+          "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
+          "story_so_far": "India's electronics export surge is under scrutiny: is it deepening local component ecosystems or plateauing at final-stage assembly? The core mechanism is that export volume alone does not prove supply-chain depth; value must shift from imported parts to domestic inputs.\n\nThe first evidence layer is a US tariff deal granting India a 17% reciprocal rate versus 20% for China and Vietnam. Yet nearly half of Indian exports already enter duty-free under pre-existing exemptions, and detailed schedules remain undisclosed, so the incremental price edge is narrower than it appears.",
+          "status": "OPEN",
+          "corroborating_count": 0,
+          "started_at": "2026-12-18",
+          "updated_at": "2026-12-18T01:21:44Z",
+          "knot_count": 1,
+          "visual": {
+            "indicator_id": "wb-hightech-exports",
+            "provider": "WB",
+            "title": "High-Technology Exports",
+            "unit": "USD Billions",
+            "source_url": "https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN",
+            "scoreboard": [
+              {
+                "label": "India \u00b7 High-Technology Exports",
+                "baseline": "17.946 (2013)",
+                "latest": "63.799 USD Billions (2025)",
+                "delta": 45.85
+              },
+              {
+                "label": "Viet Nam \u00b7 High-Technology Exports",
+                "baseline": "32.759 (2013)",
+                "latest": "132.777 USD Billions (2023)",
+                "delta": 100.02
+              }
+            ],
+            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"High-Technology Exports (USD Billions)\" data-source=\"https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">High-Technology Exports (USD Billions)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2013</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,111.2 L32.8,110.9 L55.7,113.8 L78.5,114.0 L101.3,113.4 L124.2,109.5 L147.0,107.0 L169.8,108.5 L192.7,104.0 L215.5,97.7 L238.3,93.8 L261.2,83.8 L284.0,76.5\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"76.5\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,100.0 L32.8,97.3 L55.7,88.8 L78.5,83.0 L101.3,68.7 L124.2,62.3 L147.0,56.4 L169.8,48.0 L192.7,33.7 L215.5,22.0 L238.3,24.4\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"238.3\" cy=\"24.4\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"79.5\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 63.799</text><text x=\"244.3\" y=\"27.4\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Viet Nam 132.777</text></svg>"
+          },
+          "tripwires": [
+            {
+              "id": "9abcd8425a1a44",
+              "packet_id": "pkt-fef3ec9083",
+              "claim_headline": "India's US Tariff Edge Is Real, But Half Its Exports Already Enter Free",
+              "condition": "Final tariff schedules reveal carve-outs that raise effective rates on textiles, gems & jewellery, or leather above rival levels",
+              "watching": "India Commerce Ministry tariff schedule release",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-18T01:21:47Z"
+            }
+          ],
+          "connected_threads": [
+            {
+              "slug": "midstream-refining-concentration",
+              "guide_slug": "critical-minerals",
+              "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_BOTTLENECK",
+              "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
+            }
+          ],
+          "nodes": [
+            {
+              "id": "8f3b213e523032",
+              "event_date": "2026-12-18",
+              "transition_type": "OPENED",
+              "headline": "India's tariff edge is real but half exports already enter free",
+              "body_note": "The thread opens on India's electronics export question, using the US tariff deal as the first evidence layer: a marginal 17% advantage exists, but nearly half of exports already enter duty-free, so the incremental boost is narrower than headlines suggest.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "016b8b44be90fe83",
+                "18d4a8f0ca7190fd",
+                "40b26c82fbbe378e"
+              ]
+            }
+          ]
+        },
+        {
           "slug": "india-household-savings-and-market-depth",
           "guide_slug": "india-in-the-world",
           "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?",
@@ -2612,51 +2684,6 @@
               "crossings_count": 1,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "India's shrinking youth population and rising dependency ratio threaten the labor supply needed for formal manufacturing job growth."
-            }
-          ],
-          "nodes": []
-        },
-        {
-          "slug": "india-electronics-value-add",
-          "guide_slug": "india-in-the-world",
-          "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
-          "story_so_far": "",
-          "status": "OPEN",
-          "corroborating_count": 0,
-          "started_at": "2026-11-28",
-          "updated_at": "2026-11-28T07:41:02Z",
-          "knot_count": 0,
-          "visual": {
-            "indicator_id": "wb-hightech-exports",
-            "provider": "WB",
-            "title": "High-Technology Exports",
-            "unit": "USD Billions",
-            "source_url": "https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN",
-            "scoreboard": [
-              {
-                "label": "India \u00b7 High-Technology Exports",
-                "baseline": "17.946 (2013)",
-                "latest": "63.799 USD Billions (2025)",
-                "delta": 45.85
-              },
-              {
-                "label": "Viet Nam \u00b7 High-Technology Exports",
-                "baseline": "32.759 (2013)",
-                "latest": "132.777 USD Billions (2023)",
-                "delta": 100.02
-              }
-            ],
-            "svg": "<svg viewBox=\"0 0 380 136\" width=\"100%\" role=\"img\" aria-label=\"High-Technology Exports (USD Billions)\" data-source=\"https://data.worldbank.org/indicator/TX.VAL.TECH.CD?locations=IN-VN\"><text x=\"10\" y=\"13\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">High-Technology Exports (USD Billions)</text><line x1=\"10\" y1=\"114\" x2=\"284\" y2=\"114\" stroke=\"var(--rule, #E2DCD3)\" stroke-width=\"1\" /><text x=\"10\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2013</text><text x=\"260\" y=\"131\" fill=\"var(--ink-faint, #9E978F)\" font-family=\"var(--mono, monospace)\" font-size=\"9.5\">2025</text><path d=\"M10.0,111.2 L32.8,110.9 L55.7,113.8 L78.5,114.0 L101.3,113.4 L124.2,109.5 L147.0,107.0 L169.8,108.5 L192.7,104.0 L215.5,97.7 L238.3,93.8 L261.2,83.8 L284.0,76.5\" fill=\"none\" stroke=\"var(--accent, #C45A35)\" stroke-width=\"2.0\" /><circle cx=\"284.0\" cy=\"76.5\" r=\"2.5\" fill=\"var(--accent, #C45A35)\" /><path d=\"M10.0,100.0 L32.8,97.3 L55.7,88.8 L78.5,83.0 L101.3,68.7 L124.2,62.3 L147.0,56.4 L169.8,48.0 L192.7,33.7 L215.5,22.0 L238.3,24.4\" fill=\"none\" stroke=\"var(--ink-muted, #6B645C)\" stroke-width=\"1.4\" /><circle cx=\"238.3\" cy=\"24.4\" r=\"2.5\" fill=\"var(--ink-muted, #6B645C)\" /><text x=\"290.0\" y=\"79.5\" fill=\"var(--accent, #C45A35)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">India 63.799</text><text x=\"244.3\" y=\"27.4\" fill=\"var(--ink-muted, #6B645C)\" font-family=\"var(--mono, monospace)\" font-size=\"10\">Viet Nam 132.777</text></svg>"
-          },
-          "tripwires": [],
-          "connected_threads": [
-            {
-              "slug": "midstream-refining-concentration",
-              "guide_slug": "critical-minerals",
-              "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_BOTTLENECK",
-              "reason_sentence": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining."
             }
           ],
           "nodes": []
@@ -2873,14 +2900,25 @@
           "slug": "ai-formal-math-and-scientific-discovery",
           "guide_slug": "science-and-biotech",
           "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-          "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.",
+          "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.\n\nAnthropic has generated tens of thousands of AI-driven biological conjectures backed by computational analysis and preliminary biochemical tests, yet none has been validated in a living organism. Claude agents trawled genomic and protein-structure databases to surface patterns that human scientists curated into several hundred conjectures defined as computationally supported but experimentally unconfirmed claims. Anthropic reports preliminary lab evidence for four candidates, including new RNA-guided DNA-cutting enzymes and self-splicing proteins, but explicitly notes these are biochemical assays, not in vivo validation.",
           "status": "INFLECTING",
           "corroborating_count": 2,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-16T01:17:45Z",
-          "knot_count": 3,
+          "updated_at": "2026-12-18T01:20:55Z",
+          "knot_count": 4,
           "visual": null,
           "tripwires": [
+            {
+              "id": "de4180042da8e6",
+              "packet_id": "pkt-d020504a02",
+              "claim_headline": "Anthropic's AI Finds Biology's Next Questions, Not Answers",
+              "condition": "Any Claude Conjecture is functionally validated in a living organism (in vivo) and published in a peer-reviewed journal",
+              "watching": "Anthropic catalog updates, PubMed",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-18T01:21:07Z"
+            },
             {
               "id": "88c07bfc715b24",
               "packet_id": "pkt-aa834394a6",
@@ -2888,9 +2926,9 @@
               "condition": "A major journal accepts an AI-generated result \u2014 proof, structure, or design \u2014 without formal verification or wet-lab replication",
               "watching": "Nature/Science editorial policy updates",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The evidence describes preliminary biochemical assays and computational conjectures without in vivo validation or journal acceptance of an AI-generated result without verification.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:17:49Z"
+              "last_checked_at": "2026-12-18T01:21:00Z"
             },
             {
               "id": "eeb7d618d16a5c",
@@ -2899,9 +2937,9 @@
               "condition": "Hybrid pipeline F1 drops below 0.75 on a new corpus under leave-one-project-out cross-validation",
               "watching": "Next Mathlib release benchmark",
               "status": "HOLDING",
-              "status_reason": "The new evidence discusses general AI usage in science and formal verification but provides no F1 scores or leave-one-project-out cross-validation results for a Mathlib-textbook hybrid pipeline.",
+              "status_reason": "The evidence concerns biological conjectures and does not provide any F1 scores or cross-validation results for a Mathlib bipartite edge pipeline.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:17:47Z"
+              "last_checked_at": "2026-12-18T01:21:00Z"
             },
             {
               "id": "4a3aae46bb5337",
@@ -2910,9 +2948,9 @@
               "condition": "A major mathematics journal accepts one of the OpenAI papers after standard peer review, or the published Lean verifications are found to contain errors.",
               "watching": "Peer-review decisions and Lean community audit of verifications",
               "status": "HOLDING",
-              "status_reason": "The new evidence mentions Lean 4 verification of a quantum memory proof but contains no information about OpenAI papers on Schanuel, abc, or the Extended Riemann Hypothesis being accepted by a journal",
+              "status_reason": "The evidence is about biological conjectures and does not mention OpenAI, Schanuel, abc, the Extended Riemann Hypothesis, or Lean verifications.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:17:47Z"
+              "last_checked_at": "2026-12-18T01:21:00Z"
             },
             {
               "id": "49fe61a1543659",
@@ -2921,9 +2959,9 @@
               "condition": "A human-readable proof or summary emerges that mathematicians can teach and extend.",
               "watching": "Lean community repositories, Alp\u00f6ge's follow-up publications",
               "status": "HOLDING",
-              "status_reason": "The new evidence does not present a human-readable proof or summary of an unreadable proof that mathematicians can teach and extend.",
+              "status_reason": "The evidence presents computationally supported but experimentally unconfirmed biological conjectures, not a human-readable mathematical proof or summary.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:17:47Z"
+              "last_checked_at": "2026-12-18T01:21:00Z"
             },
             {
               "id": "d2692478ab8c32",
@@ -2932,9 +2970,9 @@
               "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
               "watching": "MathOverflow or arXiv survey papers",
               "status": "HOLDING",
-              "status_reason": "The new evidence does not include a published, expert-accepted human-readable exposition of a proof's core strategy.",
+              "status_reason": "The evidence describes AI-generated biological conjectures with preliminary lab evidence, not a published human-readable exposition of a mathematical proof's core strategy accepted by experts.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-16T01:17:47Z"
+              "last_checked_at": "2026-12-18T01:21:00Z"
             }
           ],
           "connected_threads": [
@@ -2956,6 +2994,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "5461ac8968b804",
+              "event_date": "2026-12-18",
+              "transition_type": "TWIST",
+              "headline": "AI generates biology questions, not verified answers",
+              "body_note": "The plot shifts from formal math to empirical science, where AI conjectures remain unvalidated in living organisms despite computational support.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "3da48d9c8a74a433",
+                "aedb19bbd7c34b92"
+              ]
+            },
             {
               "id": "3e5b89aee29a32",
               "event_date": "2026-12-16",

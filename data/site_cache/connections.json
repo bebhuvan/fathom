@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T23:03:15Z",
+  "updated_at": "2026-12-18T01:29:05Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 11,
       "corroborating_count": 0,
-      "stream_count": 33,
+      "stream_count": 35,
       "tripwire_alert": true,
-      "weight": 44
+      "weight": 46
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 1,
-      "stream_count": 12,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 18
+      "weight": 19
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -562,13 +562,13 @@
       "catalogue_class": "EC",
       "catalogue_class_name": "Macro & Markets",
       "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
-      "story_so_far": "",
+      "story_so_far": "India's electronics export surge is under scrutiny: is it deepening local component ecosystems or plateauing at final-stage assembly? The core mechanism is that export volume alone does not prove supply-chain depth; value must shift from imported parts to domestic inputs.\n\nThe first evidence layer is a US tariff deal granting India a 17% reciprocal rate versus 20% for China and Vietnam. Yet nearly half of Indian exports already enter duty-free under pre-existing exemptions, and detailed schedules remain undisclosed, so the incremental price edge is narrower than it appears.",
       "status": "OPEN",
-      "knot_count": 0,
+      "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 3
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 2,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -682,13 +682,13 @@
       "catalogue_class": "SC",
       "catalogue_class_name": "Science & Biology",
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.",
+      "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.\n\nAnthropic has generated tens of thousands of AI-driven biological conjectures backed by computational analysis and preliminary biochemical tests, yet none has been validated in a living organism. Claude agents trawled genomic and protein-structure databases to surface patterns that human scientists curated into several hundred conjectures defined as computationally supported but experimentally unconfirmed claims. Anthropic reports preliminary lab evidence for four candidates, including new RNA-guided DNA-cutting enzymes and self-splicing proteins, but explicitly notes these are biochemical assays, not in vivo validation.",
       "status": "INFLECTING",
-      "knot_count": 3,
+      "knot_count": 4,
       "corroborating_count": 2,
       "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -1005,7 +1005,7 @@
           "title": "How China Obtained Export-Controlled AI Chips\u2014and How to Stop It",
           "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
           "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
-          "published_at": "2026-12-16T18:00:58Z",
+          "published_at": "2026-12-17T22:58:06Z",
           "catalogue_class": "AI",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
@@ -2402,7 +2402,31 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7020\u00b7S168",
+      "accession_id": "GP\u00b7021\u00b7S28",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Billions of dollars in restricted Nvidia Blackwell, H100, and H200 AI chips reached Chinese government-linked firms despite U.S. export controls",
+      "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
+      "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "tariff-rerouting-vs-real-relocation"
+    },
+    {
+      "accession_id": "AI\u00b7021\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2425,7 +2449,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7020\u00b7S151",
+      "accession_id": "GP\u00b7021\u00b7S06",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2472,7 +2496,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7020\u00b7S158",
+      "accession_id": "EN\u00b7021\u00b7S36",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2492,7 +2516,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7020\u00b7S154",
+      "accession_id": "EC\u00b7021\u00b7S11",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2515,7 +2539,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7020\u00b7S120",
+      "accession_id": "EN\u00b7021\u00b7S76",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2535,7 +2559,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7020\u00b7S90",
+      "accession_id": "AI\u00b7021\u00b7S46",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2555,7 +2579,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7020\u00b7S86",
+      "accession_id": "AI\u00b7021\u00b7S14",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2598,7 +2622,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7020\u00b7S166",
+      "accession_id": "GP\u00b7021\u00b7S44",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "Two Indian nationals went missing after the Dominica-flagged tanker Lilac sank following an attack off Djibouti's coast",
+      "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EC\u00b7021\u00b7S02",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2619,7 +2663,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7020\u00b7S148",
+      "accession_id": "GP\u00b7021\u00b7S70",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2642,29 +2686,17 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7020\u00b7S26",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "china-asia",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "The 2026 US-Israel intervention in Iran cut approximately 20% of global oil and natural gas supply via the Strait of Hormuz",
-      "url": "https://eastasiaforum.org/2026/12/17/asias-pragmatic-approach-to-energy-transition-post-hormuz/",
-      "source_name": "East Asia Forum (ANU)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
     }
   ],
   "borderline_eic_queue": [
+    {
+      "id": "6ac5dcf206486b7c",
+      "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-security-evals-and-cyber-offense",
+      "link_kind": "SHARED_ACTOR",
+      "reason_sentence": "Anthropic's autonomous agents both drive labor productivity gains in AI-exposed industries and discover encryption weaknesses that force urgent post-quantum migration.",
+      "crossing_date": "2026-12-18"
+    },
     {
       "id": "4082593d4333219a",
       "thread_a": "ai-agents-and-labor-sorting",
@@ -2815,14 +2847,6 @@
       "thread_b": "datacenter-power-and-grid-allocation",
       "link_kind": "SHARED_BOTTLENECK",
       "reason_sentence": "Self-sustaining AI agents buying their own compute will compete directly with hyperscale data centers for finite electricity and grid capacity.",
-      "crossing_date": "2026-12-08"
-    },
-    {
-      "id": "56e2e2db0180783c",
-      "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "ai-formal-math-and-scientific-discovery",
-      "link_kind": "SHARED_MECHANISM",
-      "reason_sentence": "AI-driven R&D automation accelerates both labor displacement and the creation of machine-verified proofs that humans cannot understand.",
       "crossing_date": "2026-12-08"
     }
   ]
