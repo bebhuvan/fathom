@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:10:27Z",
+  "updated_at": "2026-12-18T09:17:35Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 22,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 39
+      "weight": 38
     },
     {
       "slug": "economics-of-foundation-models",
@@ -406,9 +406,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 0,
+      "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 1
+      "weight": 2
     },
     {
       "slug": "datacenter-power-and-grid-allocation",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -446,9 +446,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "dollar-hegemony-and-sanctions-plumbing",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2402,6 +2402,46 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EN\u00b7021\u00b7S145",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "CEEW report assesses performance of India's grid-connected distributed solar plants in rural Madhya Pradesh grids",
+      "url": "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india",
+      "source_name": "CEEW (Council on Energy, Environment and Water)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "cheap-panels-slow-grids",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7021\u00b7S146",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Telangana High Court set aside nearly 30 Jangaon Collector land-record orders over alleged AI drafting and ordered fresh hearings",
+      "url": "https://www.medianama.com/2026/12/223-telangana-hc-set-aside-collector-ai-generated-land-orders/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7021\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
@@ -2425,50 +2465,25 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7021\u00b7S96",
+      "accession_id": "GP\u00b7021\u00b7S134",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "india-in-the-world"
-      ],
-      "headline": "Anthropic, OpenAI, and Meta disrupt Russian AI-powered recruiting operation that used over 60 AI models to lure fighters for Ukraine war",
-      "url": "https://www.defenseone.com/threats/2026/12/inside-deceptive-global-ai-powered-russian-recruiting-campaign/417874/",
-      "source_name": "Defense One",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7021\u00b7S122",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "EN"
+        "EN",
+        "EC"
       ],
       "region_lens": "us-eu",
       "primary_class": "GP",
       "secondary_classes": [
-        "HI",
-        "EN"
+        "EN",
+        "EC"
       ],
       "themes": [
-        "grid-and-green-transition",
         "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "US House passes bill banning Chinese vehicle sales until at least 2042, sending it to President Trump",
+      "headline": "US House passes Connected Vehicle Security Act banning Chinese vehicle sales until at least 2042",
       "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
       "source_name": "CNBC World News",
       "provenance_glyph": "\u25c6",
@@ -2476,7 +2491,28 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7021\u00b7S121",
+      "accession_id": "AI\u00b7021\u00b7S91",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "EC"
+      ],
+      "themes": [],
+      "headline": "Apple and Micron sign $8.5 billion deal to produce LPDDR5X memory in Virginia for Apple's 5G modems starting 2028",
+      "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+      "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7021\u00b7S132",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2489,7 +2525,7 @@
         "GP"
       ],
       "themes": [],
-      "headline": "Republican-controlled Congress overrides Trump\u2019s veto to force release of more Jeffrey Epstein files",
+      "headline": "Republican-controlled Congress overrides Trump\u2019s Epstein veto, forcing release of more files related to Jeffrey Epstein",
       "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
@@ -2563,29 +2599,6 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7021\u00b7S90",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Louisiana Public Service Commission approves seven natural gas plants with combined 5.2GW capacity to power Meta's 5GW Hyperion data center campus",
-      "url": "https://www.datacenterdynamics.com/en/news/entergy-louisiana-secures-approval-for-seven-natural-gas-plants-to-power-metas-5gw-hyperion-data-center-campus-in-richland-parish/",
-      "source_name": "Data Center Dynamics",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EN\u00b7021\u00b7S76",
       "kind": "stream",
       "domain_code": "EN",
@@ -2644,92 +2657,6 @@
       "headline": "Google settles with FTC for $1 billion, letting schools and parents disable AI Overviews, AI Mode, and AI-powered Lens in Search",
       "url": "https://www.medianama.com/2026/12/223-google-schools-parents-ai-search-ftc-settlement/",
       "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7020\u00b7S94",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "A tanker sank off Djibouti after an unidentified projectile strike, leaving four crew missing and 19 rescued",
-      "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7021\u00b7S44",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "Two Indian nationals went missing after the Dominica-flagged tanker Lilac sank following an attack off Djibouti's coast",
-      "url": "https://scroll.in/latest/1097820/two-indians-missing-as-tanker-sinks-after-attack-off-djibouti-coast?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7021\u00b7S02",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [],
-      "headline": "EU fines TikTok a record \u20ac1.91 billion under the Digital Services Act for addictive design features like infinite scroll and autoplay",
-      "url": "https://www.irishtimes.com/business/2026/12/17/tiktok-fined-record-19-billion-for-addictive-design/",
-      "source_name": "The Irish Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7021\u00b7S70",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "SC",
-        "EN"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "SC",
-        "EN"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "An underground coal mine blast in West Bengal killed 33 workers and left 29 trapped",
-      "url": "https://scroll.in/latest/1097811/bengal-mine-blast-33-dead-search-for-29-continues?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
