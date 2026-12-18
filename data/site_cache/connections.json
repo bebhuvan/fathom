@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T13:51:46Z",
+  "updated_at": "2026-12-18T15:09:20Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 15,
       "corroborating_count": 2,
-      "stream_count": 22,
+      "stream_count": 21,
       "tripwire_alert": true,
-      "weight": 39
+      "weight": 38
     },
     {
       "slug": "economics-of-foundation-models",
@@ -366,9 +366,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 8
     },
     {
       "slug": "midstream-refining-concentration",
@@ -526,9 +526,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "sovereign-debt-and-bond-vigilantes",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 2,
       "corroborating_count": 0,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -606,9 +606,9 @@
       "status": "DORMANT",
       "knot_count": 0,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "rbi-impossible-trinity",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 9
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2568,6 +2568,32 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "GP\u00b7022\u00b7S86",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "EN",
+        "EC"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "EN",
+        "EC"
+      ],
+      "themes": [
+        "chokepoints",
+        "india-in-the-world"
+      ],
+      "headline": "US Congress votes to ban Chinese vehicle sales in America until at least 2042 under the Connected Vehicle Security Act",
+      "url": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+      "source_name": "CNBC World News",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "AI\u00b7022\u00b7S31",
       "kind": "stream",
       "domain_code": "AI",
@@ -2589,7 +2615,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7021\u00b7S147",
+      "accession_id": "HI\u00b7022\u00b7S81",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2607,26 +2633,6 @@
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7022\u00b7S38",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "global",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "grid-and-green-transition"
-      ],
-      "headline": "PJM Interconnection warns of rolling blackouts as early as summer 2027 due to datacenter electricity demand",
-      "url": "https://www.theregister.com/on-prem/2026/12/17/us-power-grid-operator-warns-of-rolling-blackouts-next-summer-due-to-datacenter-electricity-demand/5317437",
-      "source_name": "The Register",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "datacenter-power-and-grid-allocation",
       "secondary_thread_slug": ""
     }
   ],
