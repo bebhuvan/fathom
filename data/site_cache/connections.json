@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:13:31Z",
+  "updated_at": "2026-12-19T18:17:29Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -355,9 +355,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 43,
+      "stream_count": 40,
       "tripwire_alert": true,
-      "weight": 55
+      "weight": 52
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -435,9 +435,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -575,9 +575,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 2,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 4
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -635,9 +635,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -1436,7 +1436,7 @@
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
-          "ui_icon": "none",
+          "ui_icon": "open-article",
           "has_paywall": false
         },
         {
@@ -2620,6 +2620,73 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "EC\u00b7024\u00b7S121",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "US soldier convicted of wire fraud after earning over $400,000 from Polymarket bets on Maduro's ouster",
+      "url": "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7024\u00b7S120",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SC",
+        "EC"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SC",
+        "EC"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "DNA from a woman buried in France 23,000 years ago matches Siberian ancestry, proving ice-age long-distance contacts",
+      "url": "https://phys.org/news/2026-12-woman-france-years-siberian-dna.html",
+      "source_name": "Phys.org",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7024\u00b7S118",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI"
+      ],
+      "themes": [],
+      "headline": "Senate Foreign Relations Committee chair Chris Coons plans probe into how Trump took the US to war with Iran",
+      "url": "https://www.al-monitor.com/originals/2026/12/exclusive-us-senate-will-probe-how-trump-took-us-war-iran-senior-lawmaker-says",
+      "source_name": "Al-Monitor (Middle East)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "SO\u00b7024\u00b7S100",
       "kind": "stream",
       "domain_code": "SO",
@@ -2671,7 +2738,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7023\u00b7S70",
+      "accession_id": "EC\u00b7024\u00b7S111",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2686,29 +2753,6 @@
       "headline": "Global funds shift 2027 allocations toward Japanese stocks, favoring them over Asian peers as returns broaden beyond AI",
       "url": "https://www.bloomberg.com/news/articles/2026-12-19/global-funds-bet-on-new-india-in-search-of-growth-beyond-ai",
       "source_name": "Bloomberg Technology",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7024\u00b7S93",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Trump meets feuding cabinet members Lutnick and Bessent amid Nvidia chip scandal rift",
-      "url": "https://www.ft.com/content/e7b56fbc-fd69-45ad-8f92-1772ee2c8e9b?syn-25a6b1a6=1",
-      "source_name": "Financial Times \u2014 Global Economy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2735,32 +2779,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7024\u00b7S91",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "FTC and DOJ require antitrust review and mandatory notification for reverse acquihires of startup talent and technology",
-      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "source_name": "The Verge",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7023\u00b7S133",
+      "accession_id": "HI\u00b7024\u00b7S124",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2778,6 +2797,29 @@
       "headline": "Luigi Mangione sentenced to more than 35 years in prison for stalking and killing UnitedHealthcare CEO Brian Thompson",
       "url": "https://www.statnews.com/2026/12/18/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-brian-thompson/?utm_campaign=rss",
       "source_name": "STAT (Biotech, Pharma & Medicine)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7024\u00b7S110",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Death toll from India coal mine explosion rises to 42 after rescuers recover six more bodies",
+      "url": "https://www.france24.com/en/asia-pacific/20261218-the-human-cost-of-india-s-growing-coal-industry",
+      "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2850,7 +2892,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7023\u00b7S105",
+      "accession_id": "EN\u00b7024\u00b7S117",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2897,24 +2939,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7024\u00b7S09",
+      "accession_id": "EC\u00b7024\u00b7S38",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
         "GP"
       ],
       "region_lens": "global",
-      "primary_class": "HI",
+      "primary_class": "EC",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "UK Prime Minister Andy Burnham proposes abolishing the 700-year-old unelected House of Lords and replacing it with an elected Senate",
-      "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "headline": "Iran's economy contracted more than 10% in six months to September amid war, US blockades, and gas shortages",
+      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
+      "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     }
   ],
