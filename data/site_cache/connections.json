@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T01:56:10Z",
+  "updated_at": "2026-12-19T03:24:28Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -306,9 +306,9 @@
       "status": "INFLECTING",
       "knot_count": 16,
       "corroborating_count": 2,
-      "stream_count": 23,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 41
+      "weight": 40
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 40,
+      "stream_count": 38,
       "tripwire_alert": true,
-      "weight": 52
+      "weight": 50
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 15,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 22
+      "weight": 20
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 8
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 7
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 13
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2533,6 +2533,31 @@
   ],
   "story_bridges": [
     {
+      "accession_id": "GP\u00b7023\u00b7S97",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "U.S. imposes Iran-related sanctions on two Indian companies and three officials",
+      "url": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+      "source_name": "The Hindu National",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "EC\u00b7023\u00b7S70",
       "kind": "stream",
       "domain_code": "EC",
@@ -2548,6 +2573,27 @@
       "headline": "Global funds shift Asian portfolios toward Japanese stocks for 2027 as tech-led rally fades and investors look beyond AI",
       "url": "https://www.bloomberg.com/news/articles/2026-12-19/global-funds-bet-on-new-india-in-search-of-growth-beyond-ai",
       "source_name": "Bloomberg Technology",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7023\u00b7S83",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "us-eu",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "UK PM Andy Burnham plans to abolish the House of Lords and replace it with an elected Senate within ten years",
+      "url": "https://www.france24.com/en/tv-shows/spotlight/20261218-uk-pm-wants-to-replace-the-unelected-chamber-with-an-elected-senate",
+      "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2598,27 +2644,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7023\u00b7S28",
+      "accession_id": "AI\u00b7023\u00b7S93",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "GP"
+        "SC"
       ],
-      "region_lens": "china-asia",
+      "region_lens": "global",
       "primary_class": "AI",
       "secondary_classes": [
-        "GP"
+        "SC"
       ],
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Washington treats China as a monolithic actor in AI race narratives",
-      "url": "https://www.lawfaremedia.org/article/there-is-no-such-thing-as--china--in-the-ai-race",
-      "source_name": "Lawfare (National Security & Tech Law)",
+      "headline": "Anthropic released hundreds of Claude-generated biology conjectures and offers up to $100 million for scientists to research them",
+      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+      "source_name": "Ars Technica",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": ""
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": "ai-agents-and-labor-sorting"
     },
     {
       "accession_id": "AI\u00b7023\u00b7S13",
@@ -2645,7 +2691,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7022\u00b7S107",
+      "accession_id": "EN\u00b7023\u00b7S105",
       "kind": "stream",
       "domain_code": "EN",
       "domain_name": "Energy, Grid & Minerals",
@@ -2691,7 +2737,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7022\u00b7S111",
+      "accession_id": "EC\u00b7023\u00b7S85",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2712,7 +2758,32 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7023\u00b7S10",
+      "accession_id": "HI\u00b7023\u00b7S96",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Supreme Court asks West Bengal to reconsider denying welfare benefits to voters deleted during special intensive revision",
+      "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7023\u00b7S101",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2725,7 +2796,7 @@
         "GP"
       ],
       "themes": [],
-      "headline": "UK Prime Minister Andy Burnham proposes abolishing 700-year-old House of Lords and replacing it with elected Senate",
+      "headline": "UK Prime Minister Andy Burnham proposes abolishing the 700-year-old House of Lords for an elected Senate",
       "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
       "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
