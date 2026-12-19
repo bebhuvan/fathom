@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:24:28Z",
+  "updated_at": "2026-12-19T05:13:46Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 38,
+      "stream_count": 40,
       "tripwire_alert": true,
-      "weight": 50
+      "weight": 52
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 14,
       "tripwire_alert": true,
-      "weight": 20
+      "weight": 21
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 3,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 7,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 13
+      "weight": 11
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2533,31 +2533,6 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7023\u00b7S97",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "U.S. imposes Iran-related sanctions on two Indian companies and three officials",
-      "url": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
-      "source_name": "The Hindu National",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EC\u00b7023\u00b7S70",
       "kind": "stream",
       "domain_code": "EC",
@@ -2624,47 +2599,27 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7023\u00b7S06",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting traffic and suspending train services, Russian officials report",
-      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7023\u00b7S93",
+      "accession_id": "AI\u00b7023\u00b7S28",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
       "secondary_domains": [
-        "SC"
+        "GP"
       ],
-      "region_lens": "global",
+      "region_lens": "china-asia",
       "primary_class": "AI",
       "secondary_classes": [
-        "SC"
+        "GP"
       ],
       "themes": [
         "ai-and-power"
       ],
-      "headline": "Anthropic released hundreds of Claude-generated biology conjectures and offers up to $100 million for scientists to research them",
-      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-      "source_name": "Ars Technica",
+      "headline": "Lawfare analysis argues Washington wrongly treats China as a monolithic actor in the AI race",
+      "url": "https://www.lawfaremedia.org/article/there-is-no-such-thing-as--china--in-the-ai-race",
+      "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": "ai-agents-and-labor-sorting"
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
     },
     {
       "accession_id": "AI\u00b7023\u00b7S13",
@@ -2758,49 +2713,69 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7023\u00b7S96",
+      "accession_id": "EC\u00b7023\u00b7S121",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
-      "secondary_domains": [
-        "EC",
-        "SO"
-      ],
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
       "region_lens": "india",
-      "primary_class": "HI",
-      "secondary_classes": [
-        "EC",
-        "SO"
-      ],
+      "primary_class": "EC",
+      "secondary_classes": [],
       "themes": [
+        "chokepoints",
         "india-in-the-world"
       ],
-      "headline": "Supreme Court asks West Bengal to reconsider denying welfare benefits to voters deleted during special intensive revision",
-      "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
-      "source_name": "Scroll.in",
+      "headline": "India accepted 17% U.S. tariffs in its trade deal while Canada pledged $250 billion in U.S. purchases, Commerce Minister Piyush Goyal said",
+      "url": "https://indianexpress.com/article/business/piyush-goyal-india-us-trade-deal-17-percent-tariffs-canada-investment-11011593/",
+      "source_name": "The Indian Express Business",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "india-electronics-value-add",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7023\u00b7S101",
+      "accession_id": "GP\u00b7022\u00b7S158",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [
-        "GP"
+        "AI",
+        "EN"
       ],
-      "region_lens": "global",
-      "primary_class": "HI",
+      "region_lens": "china-asia",
+      "primary_class": "GP",
       "secondary_classes": [
-        "GP"
+        "AI",
+        "EN"
       ],
-      "themes": [],
-      "headline": "UK Prime Minister Andy Burnham proposes abolishing the 700-year-old House of Lords for an elected Senate",
-      "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Trump closes G20 summit in Miami saying Putin wants a deal while Zelensky does not",
+      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
+      "source_name": "Bruegel",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "EN\u00b7023\u00b7S68",
+      "kind": "stream",
+      "domain_code": "EN",
+      "domain_name": "Energy, Grid & Minerals",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EN",
+      "secondary_classes": [],
+      "themes": [
+        "grid-and-green-transition",
+        "india-in-the-world"
+      ],
+      "headline": "CEEW report assesses performance of India's grid-connected distributed solar plants in rural Madhya Pradesh grids",
+      "url": "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india",
+      "source_name": "CEEW (Council on Energy, Environment and Water)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "cheap-panels-slow-grids",
       "secondary_thread_slug": ""
     }
   ],
