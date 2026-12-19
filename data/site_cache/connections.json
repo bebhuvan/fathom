@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T14:14:17Z",
+  "updated_at": "2026-12-19T15:13:31Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -355,9 +355,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 44,
+      "stream_count": 43,
       "tripwire_alert": true,
-      "weight": 56
+      "weight": 55
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -435,9 +435,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -495,9 +495,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 15,
+      "stream_count": 14,
       "tripwire_alert": true,
-      "weight": 22
+      "weight": 21
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -515,9 +515,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -575,9 +575,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -595,9 +595,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 5,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 8
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -635,9 +635,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 10
+      "weight": 9
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -695,9 +695,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 2,
-      "stream_count": 7,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 14
+      "weight": 13
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2620,7 +2620,33 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7023\u00b7S97",
+      "accession_id": "SO\u00b7024\u00b7S100",
+      "kind": "stream",
+      "domain_code": "SO",
+      "domain_name": "Society & Demography",
+      "secondary_domains": [
+        "GP",
+        "HI"
+      ],
+      "region_lens": "india",
+      "primary_class": "SO",
+      "secondary_classes": [
+        "GP",
+        "HI"
+      ],
+      "themes": [
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "India's NCPCR draft guidelines mandate default child-safety protections for under-18 users on social media and gaming platforms",
+      "url": "https://www.medianama.com/2026/12/223-ncpcr-social-media-guidelines-children/",
+      "source_name": "MediaNama (India Tech & Digital Policy)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7024\u00b7S102",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2665,6 +2691,29 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "EC\u00b7024\u00b7S93",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Trump meets feuding cabinet members Lutnick and Bessent amid Nvidia chip scandal rift",
+      "url": "https://www.ft.com/content/e7b56fbc-fd69-45ad-8f92-1772ee2c8e9b?syn-25a6b1a6=1",
+      "source_name": "Financial Times \u2014 Global Economy",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "HI\u00b7024\u00b7S35",
       "kind": "stream",
       "domain_code": "HI",
@@ -2686,7 +2735,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7023\u00b7S38",
+      "accession_id": "GP\u00b7024\u00b7S91",
       "kind": "stream",
       "domain_code": "GP",
       "domain_name": "Geopolitics & Statecraft",
@@ -2732,29 +2781,6 @@
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7024\u00b7S57",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "SC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "SC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Anthropic released hundreds of Claude-generated biological discoveries and offers scientists up to $100 million to research them",
-      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-      "source_name": "Ars Technica",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "ai-formal-math-and-scientific-discovery",
-      "secondary_thread_slug": "ai-agents-and-labor-sorting"
     },
     {
       "accession_id": "AI\u00b7024\u00b7S32",
@@ -2871,24 +2897,24 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7024\u00b7S38",
+      "accession_id": "HI\u00b7024\u00b7S09",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
         "GP"
       ],
       "region_lens": "global",
-      "primary_class": "EC",
+      "primary_class": "HI",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "Iran\u2019s economy contracted by more than 10% in the six months to September from a year ago as war and US blockades hit exports",
-      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
-      "source_name": "Semafor",
+      "headline": "UK Prime Minister Andy Burnham proposes abolishing the 700-year-old unelected House of Lords and replacing it with an elected Senate",
+      "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     }
   ],
