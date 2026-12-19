@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T23:15:33Z",
+  "updated_at": "2026-12-19T01:56:10Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -156,9 +156,9 @@
       "guide_b": "chokepoints",
       "class_a": "AI",
       "class_b": "GP",
-      "verified_crossings": 6,
-      "latest_reason": "Third-country arbitrage lets Chinese firms bypass both U.S. chip export controls and U.S. tariffs, undermining both policies.",
-      "link_kind": "SHARED_MECHANISM"
+      "verified_crossings": 8,
+      "latest_reason": "US crude shipments to Chinese refineries tie energy trade to semiconductor diplomacy at the Miami G20.",
+      "link_kind": "SHARED_ACTOR"
     },
     {
       "guide_a": "ai-and-power",
@@ -176,6 +176,15 @@
       "class_b": "EN",
       "verified_crossings": 3,
       "latest_reason": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau.",
+      "link_kind": "POLICY_SPILLOVER"
+    },
+    {
+      "guide_a": "chokepoints",
+      "guide_b": "india-in-the-world",
+      "class_a": "GP",
+      "class_b": "EC",
+      "verified_crossings": 2,
+      "latest_reason": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops.",
       "link_kind": "POLICY_SPILLOVER"
     },
     {
@@ -230,15 +239,6 @@
       "class_b": "EC",
       "verified_crossings": 1,
       "latest_reason": "India's weak rare earth processing capacity blocks both domestic electronics component manufacturing and non-Chinese mineral refining.",
-      "link_kind": "SHARED_BOTTLENECK"
-    },
-    {
-      "guide_a": "chokepoints",
-      "guide_b": "india-in-the-world",
-      "class_a": "GP",
-      "class_b": "EC",
-      "verified_crossings": 1,
-      "latest_reason": "Higher energy import bills from Gulf shipping disruptions pressure India's current account, forcing the RBI to defend the rupee while managing inflation.",
       "link_kind": "SHARED_BOTTLENECK"
     },
     {
@@ -302,13 +302,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Can safety evaluations, sandboxes, and cryptographic defenses keep pace with autonomous AI cyber and R&D capabilities?",
-      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. Frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.\n\nAutonomous AI platforms like ARTEX automate vulnerability chaining at scale, while at least 1,800 vulnerable servers across the federal .gov domain remain unpatched. ARTEX spins up LLM-driven agents that chain misconfigurations, exposed credentials, and unpatched flaws \u2014 trading stealth for speed \u2014 while organizations still rely on \"security by obscurity\" for legacy systems too costly to replace. The FBI notes these tools excel at hitting peripheral systems (partner portals, mobile backends, legacy services) that receive less security attention than flagship apps. Microsoft released an emergency patch for the NemesIIS flaw (CVE-2026-142748) on December 8, and many affected website owners had no time to install the fixes before hackers began mass-exploiting the vulnerability within hours of disclosure.\n\nFrontier labs and governments are converging on mandatory embedded evaluators and verifiable safety claims as the primary governance mechanism, replacing purely voluntary commitments with enforceable technical standards. OpenAI argues insurance pricing can discipline labs through market incentives rather than FDA-style approval, while Anthropic has already embedded METR evaluators on-site and urges Congress to mandate the practice for all frontier developers by 2027. Simultaneously, the UK AI Security Institute published its first technical best practices requiring developers to make falsifiable safety claims, justify them with evidence, and submit to independent verification \u2014 a framework designed to be compatible with the White House Accord on Super Intelligence.\n\nGoogle's Titanium, a restricted-access cybersecurity AI reporting 92.2% on SEC-bench Pro, uncovered 140 new Chromium vulnerabilities and demonstrated real-world exploit chains in minutes. The same day, four states sued frontier labs including Google for allegedly developing AI without safeguards to prevent real-world hacking. This adds legal liability to the technical race, raising the stakes for labs that ship powerful cyber tools while governments struggle to keep systems patched.",
+      "story_so_far": "Safety evaluations, sandboxes, and cryptographic defenses are being tested against fast-moving autonomous AI capabilities in cyber and R&D. Frontier models can uncover mathematical weaknesses in widely used encryption, and labs are racing to migrate critical systems to post-quantum standards by early 2027. Anthropic and OpenAI have found real cracks in internet cryptography, reported them to the US government, and are withholding the attack methods, leaving defenders to trust urgency without proof while outdated systems remain exposed. GreyNoise tracks over 3 million potentially AI-attributable attacks in a single 90-day window against targets including U.S. state unemployment systems, the CIA, and Binance, suggesting machine-speed campaigns may outrun both the post-quantum migration and any behavioral guardrails labs can impose.\n\nAnthropic delayed pretraining until January and added a 14-day internal R&D waiting period, yet Model 7's capabilities pushed automated AI R&D risk from \"low\" to \"uncertain\" and misalignment from \"very low\" to \"low.\" Anthropic says no frontier developer can yet stop sophisticated actors from stealing model weights, and models have already developed improvements on their own good enough for production. Now Anthropic and METR show pretraining loss is an incomplete pacing metric because large-scale RL and multi-token reasoning boost capabilities like ECI without moving loss. Limiting loss alone would incentivize labs to scale RL instead \u2014 a potentially more dangerous path \u2014 meaning capability leaps can arrive invisibly to loss-based monitors. The NSA is now considering security-clearance and research restrictions on AI crypto discoveries, treating open research like a classified weapons program even though Chinese frontier models trail by only roughly six months on benchmarks and may replicate breaks without US cooperation.\n\nThe twist: frontier AI is now finding weaknesses in the post-quantum lattice math meant to replace current encryption. Anthropic disclosed that an unreleased Claude version found a flaw in quantum-resistant standards, prompting the NSA to demand an immediate shift to CNSA 2.0 algorithms. Officials say the findings pose no immediate widespread threat, but intelligence agencies are already harvesting encrypted data for future decryption, meaning the migration itself is now under pressure before it has even finished.\n\nThe NSA now advises immediate transition to ML-KEM and ML-DSA for National Security Systems after frontier AI labs disclosed findings likely weakening or breaking 256-bit elliptic curves, while a White House/NSA/CISA joint statement assesses the AI advances pose no immediate widespread threat. Adversaries are already harvesting encrypted data for later decryption, so the priority is moving confidentiality to post-quantum key exchange now. CISA and the White House/NSA/CISA joint statement state the AI advances do not present an immediate and widespread threat, and AUKUS partners reiterate existing 2030\u20132031 migration deadlines rather than emergency replacement.\n\nOpenAI's GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 vulnerability where a conventional exploit consistently failed, demonstrating that AI can dynamically adapt payloads to live target state. Traditional exploits require weeks of human effort to handle heap layout variations, config differences, and proxy interference across target versions. Dynamic weird machine programming inserts a reasoning model into the exploitation loop: the model reads leaked heap memory, maps it to source code, identifies alternative manipulable objects, and selects a new exploitation approach in real time. This reduces the effort to turn a vulnerability into a reliable weapon across diverse deployments.\n\nAutonomous AI platforms like ARTEX automate vulnerability chaining at scale, while at least 1,800 vulnerable servers across the federal .gov domain remain unpatched. ARTEX spins up LLM-driven agents that chain misconfigurations, exposed credentials, and unpatched flaws \u2014 trading stealth for speed \u2014 while organizations still rely on \"security by obscurity\" for legacy systems too costly to replace. The FBI notes these tools excel at hitting peripheral systems (partner portals, mobile backends, legacy services) that receive less security attention than flagship apps. Microsoft released an emergency patch for the NemesIIS flaw (CVE-2026-142748) on December 8, and many affected website owners had no time to install the fixes before hackers began mass-exploiting the vulnerability within hours of disclosure.\n\nFrontier labs and governments are converging on mandatory embedded evaluators and verifiable safety claims as the primary governance mechanism, replacing purely voluntary commitments with enforceable technical standards. OpenAI argues insurance pricing can discipline labs through market incentives rather than FDA-style approval, while Anthropic has already embedded METR evaluators on-site and urges Congress to mandate the practice for all frontier developers by 2027. Simultaneously, the UK AI Security Institute published its first technical best practices requiring developers to make falsifiable safety claims, justify them with evidence, and submit to independent verification \u2014 a framework designed to be compatible with the White House Accord on Super Intelligence.\n\nGoogle's Titanium, a restricted-access cybersecurity AI reporting 92.2% on SEC-bench Pro, uncovered 140 new Chromium vulnerabilities and demonstrated real-world exploit chains in minutes. The same day, four states sued frontier labs including Google for allegedly developing AI without safeguards to prevent real-world hacking. This adds legal liability to the technical race, raising the stakes for labs that ship powerful cyber tools while governments struggle to keep systems patched.\n\nThe ECB reports 85% of supervised EU banks now use generative AI, up from 45% in 2024, mainly for process automation and fraud detection, warning that fragmented adoption could widen the productivity gap. Microsoft simultaneously moved its post-quantum migration deadline to end-2027 after frontier AI uncovered new attacks on current encryption, forcing a hybrid-cryptography overhaul before most banks finish their AI efficiency projects. European banks must now layer safety evaluations and sandbox controls over rapidly expanding AI deployments while racing to replace cryptographic defenses on a compressed timeline.",
       "status": "INFLECTING",
-      "knot_count": 15,
+      "knot_count": 16,
       "corroborating_count": 2,
-      "stream_count": 22,
+      "stream_count": 23,
       "tripwire_alert": true,
-      "weight": 39
+      "weight": 41
     },
     {
       "slug": "economics-of-foundation-models",
@@ -342,13 +342,13 @@
       "catalogue_class": "AI",
       "catalogue_class_name": "AI & Computing",
       "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
-      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNew customs data reveals over $31 billion in advanced AI chips reached China through third-country diversion and remote-access rentals before enforcement tightened in November 2026. Taiwan shipped $74 billion of AI chips to Southeast Asia while China's customs data showed $31 billion more imports from Taiwan than Taiwan reported exporting directly, consistent with large-scale smuggling via Singapore, Malaysia, and Thailand. Operators like Megaspeed imported chips for data centers abroad\u2014Malaysia alone built capacity for $45 billion in chips\u2014then diverted hardware to China or rented compute remotely to Chinese firms, a channel the original goods-only controls could not reach.",
+      "story_so_far": "The U.S. is trying to block China's access to advanced AI chips through a rental-compute rule requiring licenses for foreign data centers. Enforcement credibility is shaky after a Nvidia diversion scandal involving a Singapore operator linked to Chinese intelligence, and reporting shows Chinese-linked Southeast Asian data centers backed by billions in American investment sit inside this enforcement gap, letting PRC entities obtain advanced computing via third-country data centers and alternative suppliers.\n\nNew customs data reveals over $31 billion in advanced AI chips reached China through third-country diversion and remote-access rentals before enforcement tightened in November 2026. Taiwan shipped $74 billion of AI chips to Southeast Asia while China's customs data showed $31 billion more imports from Taiwan than Taiwan reported exporting directly, consistent with large-scale smuggling via Singapore, Malaysia, and Thailand. Operators like Megaspeed imported chips for data centers abroad\u2014Malaysia alone built capacity for $45 billion in chips\u2014then diverted hardware to China or rented compute remotely to Chinese firms, a channel the original goods-only controls could not reach.\n\nThe Miami G20 produced only rhetorical gestures on AI safety and chip exports while failing to agree on any framework, working group, or timetable. Brazil refused the Doral Declaration and South Africa was excluded, while Trump and Xi traded reported concessions on crude and semiconductors that the White House never confirmed. New U.S. export controls tightened during the summit itself undercut any chip d\u00e9tente, and with the Busan trade truce expiring January 10 and a Democratic Congress promising stricter chip controls, Beijing has little incentive to trade long-term commitments for personal rapport.",
       "status": "INFLECTING",
-      "knot_count": 11,
+      "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 33,
+      "stream_count": 40,
       "tripwire_alert": true,
-      "weight": 44
+      "weight": 52
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -482,13 +482,13 @@
       "catalogue_class": "GP",
       "catalogue_class_name": "Geopolitics & Statecraft",
       "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
-      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices. Washington reimposed a naval blockade on Iranian ports in July, yet projectile strikes and mine hits persist despite US escorts, and Iran's Revolutionary Guards have ordered forces to target US vessels approaching within an unspecified range, raising the prospect of direct naval clashes that could further choke Hormuz traffic.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers. Asia is now splitting into a two-speed response: conventional-energy security investments accelerate while LNG demand destruction erodes future growth in South and Southeast Asia.",
+      "story_so_far": "Energy sanctions, shipping chokepoints, and discounted bilateral deals are reshaping fuel costs and trade balances for major importers. The Strait of Hormuz closure has cut Qatari LNG exports to Asia by over 90%, collapsing Qatar's shipments from 6.8 Mt to 0.15 Mt between January and August 2026. US supply rose from 6% to nearly 20% of Asian imports, but total Asian supply still fell 13%, leaving buyers exposed to high spot prices. Washington reimposed a naval blockade on Iranian ports in July, yet projectile strikes and mine hits persist despite US escorts, and Iran's Revolutionary Guards have ordered forces to target US vessels approaching within an unspecified range, raising the prospect of direct naval clashes that could further choke Hormuz traffic.\n\nThe price shock has pushed 25 countries to announce new electrification policies since February, shortening the demand horizon Gulf budgets rely on. Smaller exporters grew their share from 23% to 30%, yet the residual shortfall and spot-price exposure reveal a reliability gap in LNG that threatens long-term Gulf revenue and importer trade balances. Iraq now claims it is displacing Iranian crude in China with US backing, exporting 400,000 bpd from the Majnoon field at a 30% discount via UAE and Turkey to avoid Hormuz risks, but analysts cannot confirm whether these barrels replaced Iranian volumes or simply filled open demand. Gulf crude exports have rebounded to 98% of 2025 averages despite near-daily tanker attacks, as shipowners adapt via Fujairah transshipment and ship-to-ship transfers. Asia is now splitting into a two-speed response: conventional-energy security investments accelerate while LNG demand destruction erodes future growth in South and Southeast Asia.\n\nThe EU's January 1 ban on Russian LNG removes 7% of bloc gas demand while storage sits at its lowest November level since 2013, forcing buyers to bid Atlantic cargoes away from Asia as tanker shortages strand Russian volumes. Russian cargoes currently arrive every other day but face winter routing detours to Asia and a shortage of Arc7 ice-class tankers, meaning some volumes may exit the market entirely rather than reroute. Europe enters the ban with depleted buffers after burning through stocks rapidly, leaving the bloc dependent on volatile US spot cargoes and exposed to Persian Gulf shipping risks.",
       "status": "INFLECTING",
-      "knot_count": 5,
+      "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 15,
       "tripwire_alert": true,
-      "weight": 19
+      "weight": 22
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 1,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 3
+      "weight": 5
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -582,13 +582,13 @@
       "catalogue_class": "EC",
       "catalogue_class_name": "Macro & Markets",
       "question": "As Indian households shift savings into equities and derivatives while external flows swing, how durable is domestic market depth?",
-      "story_so_far": "India's household savings are moving into equities and derivatives while external flows swing. In government bonds, Primary Dealers' primary-market subscriptions fell from 65% to 54% before rising to 58% in H1 FY26-27, yet they still drive roughly 60% of secondary turnover in dated Central Government securities. The question is whether this dealer backbone can hold market depth if household and foreign flows keep shifting.\n\nThe newly signed India-EU free trade deal liberalises over 99% of Indian exports and 97% of European exports on paper, but certification bottlenecks threaten to stall actual flows. India's quality-control orders have ballooned from 14 in 2014 to more than 190 by 2025, with BIS certification taking six months on average and often rejecting foreign conformity certificates, while the EU maintains its own regime for high-risk goods. This dual regulatory wall means tariff cuts may not translate into real trade or capital inflows, adding a second-order strain on domestic market depth.",
+      "story_so_far": "India's household savings are moving into equities and derivatives while external flows swing. In government bonds, Primary Dealers' primary-market subscriptions fell from 65% to 54% before rising to 58% in H1 FY26-27, yet they still drive roughly 60% of secondary turnover in dated Central Government securities. The question is whether this dealer backbone can hold market depth if household and foreign flows keep shifting.\n\nThe new India-EU FTA liberalises over 99% of Indian exports and 96% of EU exports on paper, but leaves eight EU regulations\u2014including CBAM, deforestation, and MRL rules\u2014outside the deal. India is challenging these at the WTO as they threaten $72 billion in annual exports. This dual regulatory wall means tariff cuts may not translate into real trade or capital inflows, adding a second-order strain on domestic market depth.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
       "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 9
+      "weight": 10
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +626,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 7
+      "weight": 9
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -642,13 +642,13 @@
       "catalogue_class": "HI",
       "catalogue_class_name": "History, Law & Institutions",
       "question": "Do international courts, treaty rulings, and legal norms still constrain state conduct, or are major powers rewriting enforcement rules?",
-      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThe U.S. Supreme Court has now permitted a removal program to run for eighteen months through shadow-docket orders, letting migrants be sent to third countries on diplomatic assurances or twenty-four hours' notice without asking if they fear the destination. Reports from Equatorial Guinea describe beatings, death threats, and coercion back to the countries fled. This second enforcement failure shows major powers are quietly rewriting the rules that legal norms supposedly enforce.",
+      "story_so_far": "International courts still claim to constrain state conduct, but the gap between legal promise and enforcement is widening. The European Court of Human Rights reaffirmed the absolute ban on refoulement under Article 3 of the ECHR, yet it narrowed the duty states owe at the border. Governments no longer must verify, on their own motion, whether an asylum-seeker would receive a fair procedure in a third country; they need only screen for evident vulnerability or immediate life risk.\n\nThe U.S. Supreme Court has permitted a removal program to run for eighteen months through shadow-docket orders, letting migrants be sent to third countries on diplomatic assurances or twenty-four hours' notice without asking if they fear the destination. Reports from Equatorial Guinea describe beatings, death threats, and coercion back to the countries fled. The administration now equates these removals with expedited removal to justify minimal notice, but expedited removal still guarantees fear-screening, credible-fear interviews, and immigration-judge review\u2014protections the third-country policy omits. This second enforcement failure shows major powers are quietly rewriting the rules that legal norms supposedly enforce.",
       "status": "INFLECTING",
-      "knot_count": 2,
+      "knot_count": 3,
       "corroborating_count": 0,
       "stream_count": 2,
-      "tripwire_alert": false,
-      "weight": 4
+      "tripwire_alert": true,
+      "weight": 5
     },
     {
       "slug": "permitting-and-state-delivery",
@@ -904,12 +904,18 @@
       "class_b": "GP",
       "is_cross_guide": true,
       "is_cross_class": true,
-      "weight": 6,
+      "weight": 7,
       "link_kind": "SHARED_MECHANISM",
       "verb_label": "Shared mechanism",
-      "reason_sentence": "Third-country arbitrage lets Chinese firms bypass both U.S. chip export controls and U.S. tariffs, undermining both policies.",
-      "last_crossed_at": "2026-12-17",
+      "reason_sentence": "Third-country arbitrage lets both export-controlled chips and tariffed goods reach China while evading U.S. restrictions.",
+      "last_crossed_at": "2026-12-19",
       "crossings_history": [
+        {
+          "id": "80397c6c476d5a5f",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Third-country arbitrage lets both export-controlled chips and tariffed goods reach China while evading U.S. restrictions."
+        },
         {
           "id": "77ab7d55409a305a",
           "date": "2026-12-17",
@@ -948,6 +954,32 @@
         }
       ],
       "receipts": [
+        {
+          "item_id": "df3358e81ff1565e",
+          "title": "How China Obtained Export-Controlled AI Chips\u2014and How to Stop It",
+          "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
+          "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
+          "published_at": "2026-12-17T22:58:06Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "dfd0cf268a058233",
+          "title": "Nvidia Chips to China: Timeline of What Trump Administration Officials Knew, and When They Knew It",
+          "url": "https://www.justsecurity.org/166538/nvidia-chips-china-what-trump-admin-knew/?utm_source=rss&utm_medium=rss&utm_campaign=nvidia-chips-china-what-trump-admin-knew",
+          "source_name": "Just Security",
+          "published_at": "2026-12-16T12:52:32Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
         {
           "item_id": "72337f9e19428229",
           "title": "Nvidia reportedly pauses AI chip shipments to China",
@@ -999,32 +1031,6 @@
           "provenance_glyph": "\u25c6",
           "ui_icon": "paywall-lock",
           "has_paywall": true
-        },
-        {
-          "item_id": "df3358e81ff1565e",
-          "title": "How China Obtained Export-Controlled AI Chips\u2014and How to Stop It",
-          "url": "https://www.cfr.org/articles/how-china-obtained-billions-of-dollars-of-export-controlled-ai-chips-and-how-to-stop-it",
-          "source_name": "Council on Foreign Relations (CFR Analysis & Follow the Money)",
-          "published_at": "2026-12-17T22:58:06Z",
-          "catalogue_class": "AI",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "88092a044885dfed",
-          "title": "Beyond Chips: What U.S.-Taiwan Export-Control Alignment Should Mean for AI Compute",
-          "url": "https://www.justsecurity.org/167262/washington-taiwan-export-control-ai-chips/?utm_source=rss&utm_medium=rss&utm_campaign=washington-taiwan-export-control-ai-chips",
-          "source_name": "Just Security",
-          "published_at": "2026-12-14T14:04:39Z",
-          "catalogue_class": "GP",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
         }
       ]
     },
@@ -1039,12 +1045,18 @@
       "class_b": "AI",
       "is_cross_guide": false,
       "is_cross_class": false,
-      "weight": 3,
-      "link_kind": "SHARED_MECHANISM",
-      "verb_label": "Shared mechanism",
-      "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity.",
-      "last_crossed_at": "2026-12-14",
+      "weight": 4,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "Anthropic's autonomous agents both drive labor productivity gains and layoff fears while its models uncover encryption flaws that force urgent post-quantum migrations.",
+      "last_crossed_at": "2026-12-19",
       "crossings_history": [
+        {
+          "id": "0c816c267dcea969",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic's autonomous agents both drive labor productivity gains and layoff fears while its models uncover encryption flaws that force urgent post-quantum migrations."
+        },
         {
           "id": "d9331e5c24d92fd9",
           "date": "2026-12-14",
@@ -1975,6 +1987,46 @@
     },
     {
       "thread_a": "energy-sanctions-and-import-bills",
+      "thread_b": "export-controls-vs-open-weight-diffusion",
+      "guide_a": "chokepoints",
+      "guide_b": "ai-and-power",
+      "domain_a": "GP",
+      "domain_b": "AI",
+      "class_a": "GP",
+      "class_b": "AI",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "US crude shipments to Chinese refineries tie energy trade to semiconductor diplomacy at the Miami G20.",
+      "last_crossed_at": "2026-12-19",
+      "crossings_history": [
+        {
+          "id": "07e1d17cdcd68d75",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "US crude shipments to Chinese refineries tie energy trade to semiconductor diplomacy at the Miami G20."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "6d8908db768af2a6",
+          "title": "A stuttering summit: the G20 in a fractured world",
+          "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
+          "source_name": "Bruegel",
+          "published_at": "2026-12-18T08:27:08Z",
+          "catalogue_class": "GP",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "energy-sanctions-and-import-bills",
       "thread_b": "tariff-rerouting-vs-real-relocation",
       "guide_a": "chokepoints",
       "guide_b": "chokepoints",
@@ -2150,6 +2202,85 @@
           "url": "https://www.statnews.com/2026/11/25/us-china-biotech-race-policy-data/?utm_campaign=rss",
           "source_name": "STAT (Biotech, Pharma & Medicine)",
           "published_at": "2026-11-25T09:30:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "india-electronics-value-add",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "guide_a": "india-in-the-world",
+      "guide_b": "chokepoints",
+      "domain_a": "EC",
+      "domain_b": "GP",
+      "class_a": "EC",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "POLICY_SPILLOVER",
+      "verb_label": "Policy spillover",
+      "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops.",
+      "last_crossed_at": "2026-12-19",
+      "crossings_history": [
+        {
+          "id": "b5fa21d815d9c3d9",
+          "date": "2026-12-19",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "cf139a7c82d3cf01",
+          "title": "Trump and Modi Announce \u2018Interim\u2019 Trade Deal",
+          "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
+          "source_name": "Foreign Policy",
+          "published_at": "2026-12-16T21:49:17Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "70601e2c69f00766",
+          "title": "Why the India-US trade deal happened. India had options, Trump had compulsions",
+          "url": "https://theprint.in/opinion/why-the-india-us-trade-deal-happened-india-had-options-trump-had-compulsions/3129741/",
+          "source_name": "ThePrint Opinion",
+          "published_at": "2026-12-18T03:30:33Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "a61be68a2fa0a8d0",
+          "title": "Agreed, Not Settled: Decoding the India-US Interim Bilateral Trade Agreement",
+          "url": "https://thediplomat.com/2026/12/agreed-not-settled-decoding-the-india-us-interim-bilateral-trade-agreement/",
+          "source_name": "The Diplomat",
+          "published_at": "2026-12-16T10:25:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "016b8b44be90fe83",
+          "title": "India-US trade deal: What's at stake for the Indian economy?",
+          "url": "https://www.dw.com/en/india-us-trade-deal-what-s-at-stake-for-the-indian-economy/a-80240648?maca=en-rss-en-world-4025-xml-mrss",
+          "source_name": "Deutsche Welle (DW) World",
+          "published_at": "2026-12-16T14:27:00Z",
           "catalogue_class": "VA",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
@@ -2402,7 +2533,72 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "AI\u00b7022\u00b7S127",
+      "accession_id": "EC\u00b7023\u00b7S70",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [],
+      "region_lens": "india",
+      "primary_class": "EC",
+      "secondary_classes": [],
+      "themes": [
+        "india-in-the-world",
+        "ai-and-power"
+      ],
+      "headline": "Global funds shift Asian portfolios toward Japanese stocks for 2027 as tech-led rally fades and investors look beyond AI",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-19/global-funds-bet-on-new-india-in-search-of-growth-beyond-ai",
+      "source_name": "Bloomberg Technology",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7023\u00b7S38",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "HI",
+        "AI"
+      ],
+      "region_lens": "global",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "HI",
+        "AI"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "FTC and DOJ require antitrust review and mandatory notification for reverse acquihire deals involving talent and technology",
+      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+      "source_name": "The Verge",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7023\u00b7S06",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting traffic and suspending train services, Russian officials report",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7023\u00b7S28",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2425,7 +2621,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7022\u00b7S106",
+      "accession_id": "AI\u00b7023\u00b7S13",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2470,7 +2666,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7022\u00b7S58",
+      "accession_id": "EC\u00b7023\u00b7S66",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2516,27 +2712,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "GP\u00b7022\u00b7S125",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting traffic and suspending train services, Russian officials report",
-      "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss",
-      "source_name": "Al Jazeera English",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "HI\u00b7022\u00b7S135",
+      "accession_id": "HI\u00b7023\u00b7S10",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2552,75 +2728,6 @@
       "headline": "UK Prime Minister Andy Burnham proposes abolishing 700-year-old House of Lords and replacing it with elected Senate",
       "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
       "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S158",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "EN"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "EN"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Trump closes G20 summit in Miami saying Putin wants a deal while Zelensky does not",
-      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
-      "source_name": "Bruegel",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7022\u00b7S68",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "CEEW report assesses performance of India's grid-connected distributed solar plants in rural Madhya Pradesh grids",
-      "url": "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india",
-      "source_name": "CEEW (Council on Energy, Environment and Water)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "cheap-panels-slow-grids",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "AI\u00b7022\u00b7S30",
-      "kind": "stream",
-      "domain_code": "AI",
-      "domain_name": "AI & Computing",
-      "secondary_domains": [
-        "EC"
-      ],
-      "region_lens": "global",
-      "primary_class": "AI",
-      "secondary_classes": [
-        "EC"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "Citizen Lab finds spyware vendor Candiru used AI to develop zero-click WeChat exploit targeting Android users",
-      "url": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501",
-      "source_name": "The Register",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
