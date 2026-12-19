@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:20:04Z",
+  "updated_at": "2026-12-19T09:33:47Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -426,9 +426,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 5,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 10
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 13,
+      "stream_count": 14,
       "tripwire_alert": true,
-      "weight": 20
+      "weight": 21
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -2533,26 +2533,6 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "GP\u00b7023\u00b7S06",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [],
-      "region_lens": "us-eu",
-      "primary_class": "GP",
-      "secondary_classes": [],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting train traffic, Moscow-installed officials report",
-      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News World",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
       "accession_id": "EC\u00b7023\u00b7S135",
       "kind": "stream",
       "domain_code": "EC",
@@ -2569,31 +2549,6 @@
       "headline": "US special forces soldier convicted of wire fraud after earning over $400,000 from Polymarket bets on Maduro raid",
       "url": "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1",
       "source_name": "Financial Times",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7023\u00b7S38",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "AI"
-      ],
-      "region_lens": "global",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "AI"
-      ],
-      "themes": [
-        "ai-and-power"
-      ],
-      "headline": "FTC and DOJ require antitrust review and mandatory notification for reverse acquihire deals involving talent and technology",
-      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "source_name": "The Verge",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2642,6 +2597,26 @@
       "source_name": "Lawfare (National Security & Tech Law)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7023\u00b7S144",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Japan approves record defence spending boost as part of national security strategy overhaul citing complex regional environment",
+      "url": "https://www.france24.com/en/video/20261218-japan-overhauls-defence-strategy-citing-strong-sense-of-crisis",
+      "source_name": "France 24 English",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2715,6 +2690,27 @@
       "secondary_thread_slug": ""
     },
     {
+      "accession_id": "EC\u00b7023\u00b7S85",
+      "kind": "stream",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "EC",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Iran\u2019s economy contracted by more than 10% in the six months to September from a year ago as war and US blockades hit exports",
+      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
+      "source_name": "Semafor",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "energy-sanctions-and-import-bills",
+      "secondary_thread_slug": ""
+    },
+    {
       "accession_id": "HI\u00b7023\u00b7S96",
       "kind": "stream",
       "domain_code": "HI",
@@ -2735,6 +2731,26 @@
       "headline": "Supreme Court tells West Bengal to restore welfare benefits to voters deleted during special revision",
       "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
       "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "GP\u00b7023\u00b7S06",
+      "kind": "stream",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [],
+      "region_lens": "us-eu",
+      "primary_class": "GP",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting train traffic, Moscow-installed officials report",
+      "url": "https://www.aljazeera.com/news/2026/12/18/ukraine-strikes-key-bridge-that-connects-russia-with-crimea?traffic_source=rss",
+      "source_name": "Al Jazeera English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
