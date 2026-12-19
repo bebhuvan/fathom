@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T18:17:29Z",
+  "updated_at": "2026-12-19T20:32:21Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -295,9 +295,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": true,
-      "weight": 13
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -315,9 +315,9 @@
       "status": "INFLECTING",
       "knot_count": 16,
       "corroborating_count": 2,
-      "stream_count": 23,
+      "stream_count": 22,
       "tripwire_alert": true,
-      "weight": 41
+      "weight": 40
     },
     {
       "slug": "economics-of-foundation-models",
@@ -435,9 +435,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": true,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -495,9 +495,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 14,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 21
+      "weight": 20
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -575,9 +575,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -595,9 +595,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 10
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -2641,27 +2641,23 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7024\u00b7S120",
+      "accession_id": "SC\u00b7024\u00b7S146",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "SC",
+      "domain_name": "Science & Biology",
       "secondary_domains": [
-        "SC",
-        "EC"
+        "HI"
       ],
       "region_lens": "global",
-      "primary_class": "HI",
+      "primary_class": "SC",
       "secondary_classes": [
-        "SC",
-        "EC"
+        "HI"
       ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "DNA from a woman buried in France 23,000 years ago matches Siberian ancestry, proving ice-age long-distance contacts",
-      "url": "https://phys.org/news/2026-12-woman-france-years-siberian-dna.html",
-      "source_name": "Phys.org",
-      "provenance_glyph": "\u25c6",
+      "themes": [],
+      "headline": "DNA from a woman buried in France 23,000 years ago reveals Siberian ancestry and long-distance Ice Age contacts",
+      "url": "https://nautil.us/a-woman-buried-in-france-23000-years-ago-carried-siberian-dna-1287749/",
+      "source_name": "Nautilus",
+      "provenance_glyph": "\u25cb",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
@@ -2682,57 +2678,6 @@
       "headline": "Senate Foreign Relations Committee chair Chris Coons plans probe into how Trump took the US to war with Iran",
       "url": "https://www.al-monitor.com/originals/2026/12/exclusive-us-senate-will-probe-how-trump-took-us-war-iran-senior-lawmaker-says",
       "source_name": "Al-Monitor (Middle East)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "SO\u00b7024\u00b7S100",
-      "kind": "stream",
-      "domain_code": "SO",
-      "domain_name": "Society & Demography",
-      "secondary_domains": [
-        "GP",
-        "HI"
-      ],
-      "region_lens": "india",
-      "primary_class": "SO",
-      "secondary_classes": [
-        "GP",
-        "HI"
-      ],
-      "themes": [
-        "india-in-the-world",
-        "ai-and-power"
-      ],
-      "headline": "India's NCPCR draft guidelines mandate default child-safety protections for under-18 users on social media and gaming platforms",
-      "url": "https://www.medianama.com/2026/12/223-ncpcr-social-media-guidelines-children/",
-      "source_name": "MediaNama (India Tech & Digital Policy)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7024\u00b7S102",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "HI",
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "HI",
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "U.S. imposes Iran-related sanctions on two Indian companies and three officials",
-      "url": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
-      "source_name": "The Hindu National",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2797,29 +2742,6 @@
       "headline": "Luigi Mangione sentenced to more than 35 years in prison for stalking and killing UnitedHealthcare CEO Brian Thompson",
       "url": "https://www.statnews.com/2026/12/18/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-brian-thompson/?utm_campaign=rss",
       "source_name": "STAT (Biotech, Pharma & Medicine)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EN\u00b7024\u00b7S110",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [
-        "SO"
-      ],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [
-        "SO"
-      ],
-      "themes": [
-        "india-in-the-world"
-      ],
-      "headline": "Death toll from India coal mine explosion rises to 42 after rescuers recover six more bodies",
-      "url": "https://www.france24.com/en/asia-pacific/20261218-the-human-cost-of-india-s-growing-coal-industry",
-      "source_name": "France 24 English",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2936,27 +2858,6 @@
       "source_name": "ThePrint Economy",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7024\u00b7S38",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [
-        "GP"
-      ],
-      "region_lens": "global",
-      "primary_class": "EC",
-      "secondary_classes": [
-        "GP"
-      ],
-      "themes": [],
-      "headline": "Iran's economy contracted more than 10% in six months to September amid war, US blockades, and gas shortages",
-      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
-      "source_name": "Semafor",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
       "secondary_thread_slug": ""
     }
   ],
