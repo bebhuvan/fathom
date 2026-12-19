@@ -1,6 +1,50 @@
 {
-  "updated_at": "2026-12-18T13:47:30Z",
+  "updated_at": "2026-12-19T13:54:44Z",
   "notes": [
+    {
+      "id": "note-2026-12-19-pm",
+      "edition_slug": "edition-2026-12-19-pm",
+      "edition_no": 24,
+      "published_at": "2026-12-19T13:54:44Z",
+      "kicker": "War & Nutrition",
+      "headline": "Gaza Caloric Availability Collapsed 99.5% in Two Months",
+      "paragraphs": [
+        [
+          {
+            "text": "Average caloric availability in Gaza fell from 7,166 kcal per person per day in February 2025 to 32 kcal by April 2025, a 99.5 percent collapse in sixty days, according to a Nature Food study "
+          },
+          {
+            "text": "tracking daily availability and consumption across two years of war",
+            "url": "https://doi.org/10.1038/s43016-026-01477-z"
+          },
+          {
+            "text": ". The paper distinguishes availability — what enters the strip — from consumption — what people actually eat — and shows the former leads the latter with a lag: consumption only dropped from 2,165 to 1,054 kcal between February and June, implying households and aid networks buffered the initial shock until stocks exhausted."
+          }
+        ],
+        [
+          {
+            "text": "The mechanism is a hard import ceiling. When crossings close, availability hits a floor near zero within weeks, but consumption decays along a survivorship curve as families liquidate reserves, reduce meals, and shift to lower-quality calories. The study's monthly resolution captures this decoupling: April availability was 32 kcal while June consumption was still 1,054 kcal, a gap sustained by pre-war stocks and intermittent aid convoys that the model treats as stochastic pulses rather than a steady flow."
+          }
+        ],
+        [
+          {
+            "text": "That decoupling matters for early-warning systems. Most famine metrics watch consumption or anthropometry, which lag the import shock by months. The paper's availability series — derived from UNRWA truck logs, COGAT crossing data, and market price panels — moves in real time with border policy. A 90 percent drop in truck entries predicts a consumption crisis 60 to 90 days later, giving humanitarian coordinators a lead indicator that does not require waiting for malnutrition surveys."
+          }
+        ],
+        [
+          {
+            "text": "The same logic applies to any besieged population: the caloric pipeline has a hydraulic lag, not a switch. Israel's March 2025 crossing restrictions "
+          },
+          {
+            "text": "cut truck entries to single digits",
+            "url": "https://www.al-monitor.com/originals/2026/12/israeli-strike-syria-kills-2-un-peacekeepers-pm-voices-regret"
+          },
+          {
+            "text": " before the April availability floor; the consumption trough arrived in June. If the crossing regime shifts again, the availability metric will signal the next consumption cliff two months before the clinics fill."
+          }
+        ]
+      ]
+    },
     {
       "id": "note-2026-12-18-pm",
       "edition_slug": "edition-2026-12-18-pm",

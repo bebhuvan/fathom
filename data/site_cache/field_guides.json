@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T11:11:37Z",
+  "updated_at": "2026-12-19T14:14:17Z",
   "field_guides": [
     {
       "slug": "ai-and-power",
@@ -228,20 +228,20 @@
               "reason_sentence": "US semiconductor export controls determine whether Chinese rivals can access advanced chips, which directly affects their ability to close the capability gap with frontier AI labs."
             },
             {
+              "slug": "india-electronics-value-add",
+              "guide_slug": "india-in-the-world",
+              "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "US export controls on Nvidia AI chips shape both China's diversion routes and India's planned $40 billion chip purchases under the US trade deal."
+            },
+            {
               "slug": "energy-sanctions-and-import-bills",
               "guide_slug": "chokepoints",
               "question": "How are energy sanctions, shipping chokepoints, and discounted bilateral deals reshaping fuel costs and trade balances for major importers?",
               "crossings_count": 1,
               "link_kind": "SHARED_ACTOR",
               "reason_sentence": "US crude shipments to Chinese refineries tie energy trade to semiconductor diplomacy at the Miami G20."
-            },
-            {
-              "slug": "trillion-dollar-ai-productivity-gap",
-              "guide_slug": "ai-and-power",
-              "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "Both questions depend on whether physical compute infrastructure can actually be delivered and used to generate real-world power or productivity gains."
             }
           ],
           "nodes": [
@@ -997,20 +997,20 @@
               "reason_sentence": "Both questions rely on the weak-link bottleneck where non-automatable tasks like research taste constrain AI-driven acceleration in labor and cybersecurity."
             },
             {
+              "slug": "ai-formal-math-and-scientific-discovery",
+              "guide_slug": "science-and-biotech",
+              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Anthropic both deploys thousands of AI agents in software work and funds scientists to validate Claude-generated biological conjectures."
+            },
+            {
               "slug": "trillion-dollar-ai-productivity-gap",
               "guide_slug": "ai-and-power",
               "question": "Will the $1T+ annual AI infrastructure buildout lift economy-wide productivity before depreciation and power costs bite?",
               "crossings_count": 2,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "Both questions show that limited firm absorptive capacity and human-only workflow bottlenecks prevent AI capabilities from translating into economy-wide productivity gains."
-            },
-            {
-              "slug": "ai-formal-math-and-scientific-discovery",
-              "guide_slug": "science-and-biotech",
-              "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
             },
             {
               "slug": "programmable-biotech-and-clinical-translation",
@@ -1410,14 +1410,25 @@
           "slug": "midstream-refining-concentration",
           "guide_slug": "critical-minerals",
           "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-          "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight.",
+          "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight. Meanwhile, projects from Chile's Atacama to the Philippines are draining aquifers, displacing Indigenous peoples, and locking host nations into water and energy deficits they cannot afford, adding local political and ecological risk to the subsidy equation.",
           "status": "INFLECTING",
           "corroborating_count": 1,
           "started_at": "2026-12-13",
-          "updated_at": "2026-12-18T13:35:15Z",
-          "knot_count": 3,
+          "updated_at": "2026-12-19T13:52:26Z",
+          "knot_count": 4,
           "visual": null,
           "tripwires": [
+            {
+              "id": "c4e58f5cb34f1b",
+              "packet_id": "pkt-4a62ec86e3",
+              "claim_headline": "Critical Minerals Promise Green Energy, Deliver Local Ruin",
+              "condition": "Chile rewrites its Water Code to subordinate mining rights to Indigenous FPIC and aquifer recharge limits, or the Philippines cancels the Pax Silica environmental compliance certificate.",
+              "watching": "Chile Congress water reform; Philippines ECC decision",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-19T13:52:47Z"
+            },
             {
               "id": "b37a37b40eb25e",
               "packet_id": "pkt-609dd41f10",
@@ -1425,9 +1436,9 @@
               "condition": "A non-Chinese critical-mineral supply chain reaches commercial production within months rather than years",
               "watching": "ASPI/IEA critical-mineral project trackers",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence details environmental and social harms of critical-mineral projects but provides no evidence of a non-Chinese critical-mineral supply chain reaching commercial production within month",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T13:35:30Z"
+              "last_checked_at": "2026-12-19T13:52:45Z"
             },
             {
               "id": "fba65eaf2550aa",
@@ -1436,9 +1447,9 @@
               "condition": "Australia's share of India's select critical-mineral imports rises above 15% in a single fiscal year",
               "watching": "India Ministry of Commerce annual import data",
               "status": "HOLDING",
-              "status_reason": "The new evidence discusses lithium portfolio flexibility and China's gallium/germanium/antimony export suspensions, but contains no data on Australia's share of India's critical-mineral imports.",
+              "status_reason": "The new evidence discusses critical-mineral projects in Chile, the DRC, and the Philippines but contains no data on Australia's share of India's critical-mineral imports.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T13:35:21Z"
+              "last_checked_at": "2026-12-19T13:52:45Z"
             },
             {
               "id": "40a9f49b7b81ff",
@@ -1447,9 +1458,9 @@
               "condition": "European wind manufacturers regain >10% share of non-China turbine installations or Chinese subsidy intensity falls below 2x foreign firms",
               "watching": "Rhodium Group annual China wind report",
               "status": "HOLDING",
-              "status_reason": "The new evidence concerns China's export suspensions of gallium, germanium, and antimony, with no data on European wind manufacturers' market share or Chinese wind subsidy intensity.",
+              "status_reason": "The new evidence focuses on critical-mineral extraction impacts and does not provide data on European wind manufacturer market share or Chinese wind subsidy intensity.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T13:35:21Z"
+              "last_checked_at": "2026-12-19T13:52:45Z"
             },
             {
               "id": "7b15b1b573aff7",
@@ -1458,9 +1469,9 @@
               "condition": "Chinese wind turbine manufacturers' global market share stops growing or declines for two consecutive years while European domestic production capacity stabilizes",
               "watching": "GWEC annual market statistics",
               "status": "HOLDING",
-              "status_reason": "The new evidence provides no information on Chinese wind turbine manufacturers' global market share trends or European domestic production capacity.",
+              "status_reason": "The new evidence addresses critical-mineral mining harms and contains no information on Chinese wind turbine manufacturers' market share trends or European production capacity.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T13:35:21Z"
+              "last_checked_at": "2026-12-19T13:52:45Z"
             }
           ],
           "connected_threads": [
@@ -1482,6 +1493,19 @@
             }
           ],
           "nodes": [
+            {
+              "id": "7522bb95be89ef",
+              "event_date": "2026-12-19",
+              "transition_type": "TWIST",
+              "headline": "Local environmental and social costs threaten refining buildout",
+              "body_note": "The new piece adds a concrete second-order bottleneck: water depletion, Indigenous displacement, and grid strain can block or delay non-Chinese refining projects even where subsidies exist.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "42abb87c2577f3d8",
+                "da913d222bf88865"
+              ]
+            },
             {
               "id": "daf5f195eb897b",
               "event_date": "2026-12-18",
@@ -2342,20 +2366,20 @@
               "reason_sentence": "US semiconductor export controls push China to reroute chips through third-country data centers, while tariffs push Chinese content into US imports via third-country assembly, both exploiting the same third-country looph."
             },
             {
+              "slug": "india-electronics-value-add",
+              "guide_slug": "india-in-the-world",
+              "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
+            },
+            {
               "slug": "midstream-refining-concentration",
               "guide_slug": "critical-minerals",
               "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
               "crossings_count": 2,
               "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "China's rare-earth export curbs and U.S. tariffs jointly push India and the EU toward a trade pact to diversify away from both."
-            },
-            {
-              "slug": "india-electronics-value-add",
-              "guide_slug": "india-in-the-world",
-              "question": "Is India's electronics export surge deepening local component ecosystems or plateauing at final-stage assembly?",
-              "crossings_count": 1,
-              "link_kind": "POLICY_SPILLOVER",
-              "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
             },
             {
               "slug": "energy-sanctions-and-import-bills",
@@ -2694,9 +2718,17 @@
               "slug": "tariff-rerouting-vs-real-relocation",
               "guide_slug": "chokepoints",
               "question": "Are US and EU tariffs reshoring production, or merely adding assembly hops through third countries?",
-              "crossings_count": 1,
-              "link_kind": "POLICY_SPILLOVER",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
               "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
+            },
+            {
+              "slug": "export-controls-vs-open-weight-diffusion",
+              "guide_slug": "ai-and-power",
+              "question": "Do US semiconductor export controls widen the frontier gap, or accelerate Chinese domestic silicon, post-training data flows, and algorithmic efficiency?",
+              "crossings_count": 1,
+              "link_kind": "SHARED_ACTOR",
+              "reason_sentence": "US export controls on Nvidia AI chips shape both China's diversion routes and India's planned $40 billion chip purchases under the US trade deal."
             },
             {
               "slug": "midstream-refining-concentration",
@@ -3091,10 +3123,21 @@
           "status": "INFLECTING",
           "corroborating_count": 2,
           "started_at": "2026-11-28",
-          "updated_at": "2026-12-18T01:20:55Z",
-          "knot_count": 4,
+          "updated_at": "2026-12-19T13:26:05Z",
+          "knot_count": 5,
           "visual": null,
           "tripwires": [
+            {
+              "id": "7541ad9ab1ebb4",
+              "packet_id": "pkt-8c5cacc258",
+              "claim_headline": "AI Writes Biology's To-Do List, Lab Still Empty",
+              "condition": "First Claude Conjecture validated in a living organism (in vivo)",
+              "watching": "Anthropic grant awardee publications or preprints",
+              "status": "HOLDING",
+              "status_reason": "Holding \u00b7 set today",
+              "triggered_by_item_id": "",
+              "last_checked_at": "2026-12-19T13:26:14Z"
+            },
             {
               "id": "de4180042da8e6",
               "packet_id": "pkt-d020504a02",
@@ -3102,9 +3145,9 @@
               "condition": "Any Claude Conjecture is functionally validated in a living organism (in vivo) and published in a peer-reviewed journal",
               "watching": "Anthropic catalog updates, PubMed",
               "status": "HOLDING",
-              "status_reason": "Holding \u00b7 set today",
+              "status_reason": "The new evidence confirms that none of Claude's conjectures have been confirmed in a living organism, so the in vivo validation exit condition remains unmet.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:07Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             },
             {
               "id": "88c07bfc715b24",
@@ -3113,9 +3156,9 @@
               "condition": "A major journal accepts an AI-generated result \u2014 proof, structure, or design \u2014 without formal verification or wet-lab replication",
               "watching": "Nature/Science editorial policy updates",
               "status": "HOLDING",
-              "status_reason": "The evidence describes preliminary biochemical assays and computational conjectures without in vivo validation or journal acceptance of an AI-generated result without verification.",
+              "status_reason": "The evidence concerns biological conjecture generation, not a major journal accepting an AI-generated result without verification or replication.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:00Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             },
             {
               "id": "eeb7d618d16a5c",
@@ -3124,9 +3167,9 @@
               "condition": "Hybrid pipeline F1 drops below 0.75 on a new corpus under leave-one-project-out cross-validation",
               "watching": "Next Mathlib release benchmark",
               "status": "HOLDING",
-              "status_reason": "The evidence concerns biological conjectures and does not provide any F1 scores or cross-validation results for a Mathlib bipartite edge pipeline.",
+              "status_reason": "The evidence is about biological conjectures, not the Mathlib bipartite edge hybrid pipeline F1 score.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:00Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             },
             {
               "id": "4a3aae46bb5337",
@@ -3135,9 +3178,9 @@
               "condition": "A major mathematics journal accepts one of the OpenAI papers after standard peer review, or the published Lean verifications are found to contain errors.",
               "watching": "Peer-review decisions and Lean community audit of verifications",
               "status": "HOLDING",
-              "status_reason": "The evidence is about biological conjectures and does not mention OpenAI, Schanuel, abc, the Extended Riemann Hypothesis, or Lean verifications.",
+              "status_reason": "The evidence is about biological conjectures, not OpenAI's claimed proofs or Lean verifications.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:00Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             },
             {
               "id": "49fe61a1543659",
@@ -3146,9 +3189,9 @@
               "condition": "A human-readable proof or summary emerges that mathematicians can teach and extend.",
               "watching": "Lean community repositories, Alp\u00f6ge's follow-up publications",
               "status": "HOLDING",
-              "status_reason": "The evidence presents computationally supported but experimentally unconfirmed biological conjectures, not a human-readable mathematical proof or summary.",
+              "status_reason": "The evidence is about biological conjectures, not a human-readable proof or summary of 'The Proof No One Can Read'.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:00Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             },
             {
               "id": "d2692478ab8c32",
@@ -3157,12 +3200,20 @@
               "condition": "A human-readable exposition of the proof's core strategy is published and accepted by experts",
               "watching": "MathOverflow or arXiv survey papers",
               "status": "HOLDING",
-              "status_reason": "The evidence describes AI-generated biological conjectures with preliminary lab evidence, not a published human-readable exposition of a mathematical proof's core strategy accepted by experts.",
+              "status_reason": "The evidence is about biological conjectures, not a human-readable exposition of the proof's core strategy.",
               "triggered_by_item_id": "",
-              "last_checked_at": "2026-12-18T01:21:00Z"
+              "last_checked_at": "2026-12-19T13:26:08Z"
             }
           ],
           "connected_threads": [
+            {
+              "slug": "ai-agents-and-labor-sorting",
+              "guide_slug": "ai-and-power",
+              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
+              "crossings_count": 2,
+              "link_kind": "SHARED_MECHANISM",
+              "reason_sentence": "Anthropic both deploys thousands of AI agents in software work and funds scientists to validate Claude-generated biological conjectures."
+            },
             {
               "slug": "ai-security-evals-and-cyber-offense",
               "guide_slug": "ai-and-power",
@@ -3170,17 +3221,23 @@
               "crossings_count": 1,
               "link_kind": "SHARED_ACTOR",
               "reason_sentence": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration."
-            },
-            {
-              "slug": "ai-agents-and-labor-sorting",
-              "guide_slug": "ai-and-power",
-              "question": "As autonomous AI agents take over routine coding and office tasks, which workers gain leverage and who gets priced out of entry rungs?",
-              "crossings_count": 1,
-              "link_kind": "SHARED_MECHANISM",
-              "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
             }
           ],
           "nodes": [
+            {
+              "id": "bc62044cbaeaa1",
+              "event_date": "2026-12-19",
+              "transition_type": "TWIST",
+              "headline": "In silico biology stalls before the living cell",
+              "body_note": "The gap between computational conjecture and in vivo proof becomes the new bottleneck, mirroring the unread Lean proof problem.",
+              "prior_view": "",
+              "revised_view": "",
+              "source_item_ids": [
+                "0f74efc3be7a2162",
+                "4473a1045f4737fc",
+                "647e7e5afd8a74af"
+              ]
+            },
             {
               "id": "5461ac8968b804",
               "event_date": "2026-12-18",

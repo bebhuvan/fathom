@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T11:11:37Z",
+  "updated_at": "2026-12-19T14:14:17Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -165,9 +165,18 @@
       "guide_b": "science-and-biotech",
       "class_a": "AI",
       "class_b": "SC",
-      "verified_crossings": 5,
-      "latest_reason": "Frontier AI labs such as Anthropic and OpenAI both produce machine-verified mathematical proofs and discover cryptographic weaknesses that drive post-quantum migration.",
+      "verified_crossings": 6,
+      "latest_reason": "Anthropic both deploys thousands of AI agents in software work and funds scientists to validate Claude-generated biological conjectures.",
       "link_kind": "SHARED_ACTOR"
+    },
+    {
+      "guide_a": "chokepoints",
+      "guide_b": "india-in-the-world",
+      "class_a": "GP",
+      "class_b": "EC",
+      "verified_crossings": 3,
+      "latest_reason": "Both questions test whether tariff pressure shifts final assembly to third countries without deepening local supply chains.",
+      "link_kind": "SHARED_MECHANISM"
     },
     {
       "guide_a": "chokepoints",
@@ -176,15 +185,6 @@
       "class_b": "EN",
       "verified_crossings": 3,
       "latest_reason": "The Strait of Hormuz crisis drives oil prices above $100, which pushes 25 countries to adopt electrification policies that accelerate clean-tech deployment and help bend fossil emissions toward a plateau.",
-      "link_kind": "POLICY_SPILLOVER"
-    },
-    {
-      "guide_a": "chokepoints",
-      "guide_b": "india-in-the-world",
-      "class_a": "GP",
-      "class_b": "EC",
-      "verified_crossings": 2,
-      "latest_reason": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops.",
       "link_kind": "POLICY_SPILLOVER"
     },
     {
@@ -213,6 +213,15 @@
       "verified_crossings": 2,
       "latest_reason": "Credit scarcity starves Chinese AI startups of capital needed to bypass US chip sanctions through domestic innovation.",
       "link_kind": "SHARED_MECHANISM"
+    },
+    {
+      "guide_a": "ai-and-power",
+      "guide_b": "india-in-the-world",
+      "class_a": "AI",
+      "class_b": "EC",
+      "verified_crossings": 1,
+      "latest_reason": "US export controls on Nvidia AI chips shape both China's diversion routes and India's planned $40 billion chip purchases under the US trade deal.",
+      "link_kind": "SHARED_ACTOR"
     },
     {
       "guide_a": "global-macro-and-debt",
@@ -306,9 +315,9 @@
       "status": "INFLECTING",
       "knot_count": 16,
       "corroborating_count": 2,
-      "stream_count": 21,
+      "stream_count": 23,
       "tripwire_alert": true,
-      "weight": 39
+      "weight": 41
     },
     {
       "slug": "economics-of-foundation-models",
@@ -346,9 +355,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 40,
+      "stream_count": 44,
       "tripwire_alert": true,
-      "weight": 52
+      "weight": 56
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -382,13 +391,13 @@
       "catalogue_class": "EN",
       "catalogue_class_name": "Energy, Grid & Minerals",
       "question": "Can Western and Indian subsidies build non-Chinese mineral refining at competitive cost within this decade?",
-      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight.",
+      "story_so_far": "The governing question asks whether Western and Indian subsidies can build non-Chinese mineral refining at competitive cost within this decade. The core mechanism is simple: state support must close a cost and scale gap against an incumbent that already dominates supply chains and pricing. China's wind subsidies quadrupled from 2018 to 2024, reaching four times foreign firms' levels as a share of revenue, while protected domestic markets and cheap state credit let Chinese producers expand capacity beyond domestic demand, drive down prices, and capture 20% of non-China installations.\n\nYet the India-Australia mineral pact shows the execution gap: despite ECTA and 24 shared list entries, India sourced only 158,000 tonnes (6%) of its 2.7 Mt critical mineral imports from Australia in FY2025. Now Rio Tinto can defer the contested Jadar lithium project while retaining rights, but China can alter export conditions in days\u2014far faster than alternative supply chains can be built. Beijing's November 2026 extension of gallium, germanium, and antimony export suspensions until January 2027 means investors face multi-year commitments against policy that can reverse overnight. Meanwhile, projects from Chile's Atacama to the Philippines are draining aquifers, displacing Indigenous peoples, and locking host nations into water and energy deficits they cannot afford, adding local political and ecological risk to the subsidy equation.",
       "status": "INFLECTING",
-      "knot_count": 3,
+      "knot_count": 4,
       "corroborating_count": 1,
       "stream_count": 1,
       "tripwire_alert": false,
-      "weight": 5
+      "weight": 6
     },
     {
       "slug": "cheap-panels-slow-grids",
@@ -426,9 +435,9 @@
       "status": "INFLECTING",
       "knot_count": 5,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": true,
-      "weight": 10
+      "weight": 11
     },
     {
       "slug": "emissions-plateau-vs-warming-acceleration",
@@ -506,9 +515,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 8,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -566,9 +575,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 2,
+      "stream_count": 4,
       "tripwire_alert": false,
-      "weight": 4
+      "weight": 6
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +595,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 10
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -626,9 +635,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 7,
+      "stream_count": 9,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 10
     },
     {
       "slug": "international-courts-treaties-and-state-conduct",
@@ -684,11 +693,11 @@
       "question": "Does machine-verified theorem proving generalize beyond formal mathematics into empirical science and recursive AI R&D?",
       "story_so_far": "An AI-generated Lean proof of the Riemann Hypothesis spans 17 million lines and compiles, but its author cannot explain it. The community is validating the code mechanically rather than grasping the mathematics, raising the question of whether machine-verified theorem proving matters if no human can read it.\n\nOpenAI now claims proofs of Schanuel's conjecture, the abc conjecture, the extended Riemann hypothesis, and algebraic independence results using a new 'arithmetic tensor geometry,' with Lean verification published for Schanuel and abc. Meanwhile, AI is saving scientists eight hours a week and touching 54% of scientific tasks, yet outputs are treated as drafts requiring Lean 4 verification, merged code, benchmarks, and wet-lab validation before they count.\n\nAnthropic has generated tens of thousands of AI-driven biological conjectures backed by computational analysis and preliminary biochemical tests, yet none has been validated in a living organism. Claude agents trawled genomic and protein-structure databases to surface patterns that human scientists curated into several hundred conjectures defined as computationally supported but experimentally unconfirmed claims. Anthropic reports preliminary lab evidence for four candidates, including new RNA-guided DNA-cutting enzymes and self-splicing proteins, but explicitly notes these are biochemical assays, not in vivo validation.",
       "status": "INFLECTING",
-      "knot_count": 4,
+      "knot_count": 5,
       "corroborating_count": 2,
-      "stream_count": 6,
+      "stream_count": 7,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 14
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -1107,6 +1116,65 @@
     },
     {
       "thread_a": "ai-agents-and-labor-sorting",
+      "thread_b": "ai-formal-math-and-scientific-discovery",
+      "guide_a": "ai-and-power",
+      "guide_b": "science-and-biotech",
+      "domain_a": "AI",
+      "domain_b": "SC",
+      "class_a": "AI",
+      "class_b": "SC",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 2,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "Anthropic both deploys thousands of AI agents in software work and funds scientists to validate Claude-generated biological conjectures.",
+      "last_crossed_at": "2026-12-19",
+      "crossings_history": [
+        {
+          "id": "6ebb789c837546a5",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "Anthropic both deploys thousands of AI agents in software work and funds scientists to validate Claude-generated biological conjectures."
+        },
+        {
+          "id": "6e79af21972a6a4e",
+          "date": "2026-12-09",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "c4a2c7536704053d",
+          "title": "Anthropic wants to solve biology. It needs scientists\u2019 help.",
+          "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+          "source_name": "Ars Technica",
+          "published_at": "2026-12-18T17:00:22Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "8452fad6fab73ba8",
+          "title": "How to govern self-improving AI",
+          "url": "https://www.transformernews.ai/p/how-to-govern-self-improving-ai",
+          "source_name": "Transformer News",
+          "published_at": "2026-12-07T16:01:21Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
+      "thread_a": "ai-agents-and-labor-sorting",
       "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "ai-and-power",
       "guide_b": "ai-and-power",
@@ -1302,6 +1370,104 @@
       ]
     },
     {
+      "thread_a": "india-electronics-value-add",
+      "thread_b": "tariff-rerouting-vs-real-relocation",
+      "guide_a": "india-in-the-world",
+      "guide_b": "chokepoints",
+      "domain_a": "EC",
+      "domain_b": "GP",
+      "class_a": "EC",
+      "class_b": "GP",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 2,
+      "link_kind": "SHARED_MECHANISM",
+      "verb_label": "Shared mechanism",
+      "reason_sentence": "Both questions test whether tariff pressure shifts final assembly to third countries without deepening local supply chains.",
+      "last_crossed_at": "2026-12-19",
+      "crossings_history": [
+        {
+          "id": "d3861d88a90976bb",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_MECHANISM",
+          "reason_sentence": "Both questions test whether tariff pressure shifts final assembly to third countries without deepening local supply chains."
+        },
+        {
+          "id": "b5fa21d815d9c3d9",
+          "date": "2026-12-19",
+          "link_kind": "POLICY_SPILLOVER",
+          "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "8ed27e5ed35f2f81",
+          "title": "Tariffs, investment, and the missing trade collapse",
+          "url": "https://cepr.org/voxeu/columns/tariffs-investment-and-missing-trade-collapse",
+          "source_name": "CEPR / VoxEU",
+          "published_at": "2026-12-19T00:00:00Z",
+          "catalogue_class": "EC",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "cf139a7c82d3cf01",
+          "title": "Trump and Modi Announce \u2018Interim\u2019 Trade Deal",
+          "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
+          "source_name": "Foreign Policy",
+          "published_at": "2026-12-16T21:49:17Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "70601e2c69f00766",
+          "title": "Why the India-US trade deal happened. India had options, Trump had compulsions",
+          "url": "https://theprint.in/opinion/why-the-india-us-trade-deal-happened-india-had-options-trump-had-compulsions/3129741/",
+          "source_name": "ThePrint Opinion",
+          "published_at": "2026-12-18T03:30:33Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "none",
+          "has_paywall": false
+        },
+        {
+          "item_id": "a61be68a2fa0a8d0",
+          "title": "Agreed, Not Settled: Decoding the India-US Interim Bilateral Trade Agreement",
+          "url": "https://thediplomat.com/2026/12/agreed-not-settled-decoding-the-india-us-interim-bilateral-trade-agreement/",
+          "source_name": "The Diplomat",
+          "published_at": "2026-12-16T10:25:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        },
+        {
+          "item_id": "016b8b44be90fe83",
+          "title": "India-US trade deal: What's at stake for the Indian economy?",
+          "url": "https://www.dw.com/en/india-us-trade-deal-what-s-at-stake-for-the-indian-economy/a-80240648?maca=en-rss-en-world-4025-xml-mrss",
+          "source_name": "Deutsche Welle (DW) World",
+          "published_at": "2026-12-16T14:27:00Z",
+          "catalogue_class": "VA",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "open-article",
+          "has_paywall": false
+        }
+      ]
+    },
+    {
       "thread_a": "midstream-refining-concentration",
       "thread_b": "tariff-rerouting-vs-real-relocation",
       "guide_a": "critical-minerals",
@@ -1352,46 +1518,6 @@
           "source_name": "Deutsche Welle (DW) World",
           "published_at": "2026-12-13T14:33:00Z",
           "catalogue_class": "EN",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        }
-      ]
-    },
-    {
-      "thread_a": "ai-agents-and-labor-sorting",
-      "thread_b": "ai-formal-math-and-scientific-discovery",
-      "guide_a": "ai-and-power",
-      "guide_b": "science-and-biotech",
-      "domain_a": "AI",
-      "domain_b": "SC",
-      "class_a": "AI",
-      "class_b": "SC",
-      "is_cross_guide": true,
-      "is_cross_class": true,
-      "weight": 1,
-      "link_kind": "SHARED_MECHANISM",
-      "verb_label": "Shared mechanism",
-      "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs.",
-      "last_crossed_at": "2026-12-09",
-      "crossings_history": [
-        {
-          "id": "6e79af21972a6a4e",
-          "date": "2026-12-09",
-          "link_kind": "SHARED_MECHANISM",
-          "reason_sentence": "AI-driven recursive self-improvement in R&D creates both labor displacement and unexplainable machine-verified outputs."
-        }
-      ],
-      "receipts": [
-        {
-          "item_id": "8452fad6fab73ba8",
-          "title": "How to govern self-improving AI",
-          "url": "https://www.transformernews.ai/p/how-to-govern-self-improving-ai",
-          "source_name": "Transformer News",
-          "published_at": "2026-12-07T16:01:21Z",
-          "catalogue_class": "AI",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
           "provenance_glyph": "\u25c6",
@@ -2120,6 +2246,46 @@
     },
     {
       "thread_a": "export-controls-vs-open-weight-diffusion",
+      "thread_b": "india-electronics-value-add",
+      "guide_a": "ai-and-power",
+      "guide_b": "india-in-the-world",
+      "domain_a": "AI",
+      "domain_b": "EC",
+      "class_a": "AI",
+      "class_b": "EC",
+      "is_cross_guide": true,
+      "is_cross_class": true,
+      "weight": 1,
+      "link_kind": "SHARED_ACTOR",
+      "verb_label": "Shared actor",
+      "reason_sentence": "US export controls on Nvidia AI chips shape both China's diversion routes and India's planned $40 billion chip purchases under the US trade deal.",
+      "last_crossed_at": "2026-12-19",
+      "crossings_history": [
+        {
+          "id": "52994bd445eaf738",
+          "date": "2026-12-19",
+          "link_kind": "SHARED_ACTOR",
+          "reason_sentence": "US export controls on Nvidia AI chips shape both China's diversion routes and India's planned $40 billion chip purchases under the US trade deal."
+        }
+      ],
+      "receipts": [
+        {
+          "item_id": "0d7f4c5184c49986",
+          "title": "India-US trade deal chip math: Indian companies may spend up to $40 billion yearly on Nvidia, other US-made AI chips",
+          "url": "https://www.livemint.com/economy/indiaus-trade-deal-chip-math-indian-companies-could-spend-up-to-40-billion-a-year-on-nvidia-ai-chips-and-gear-11797432213350.html",
+          "source_name": "Livemint Economy",
+          "published_at": "2026-12-16T15:25:41Z",
+          "catalogue_class": "AI",
+          "provenance_kind": "analyst",
+          "provenance_wash": "writer",
+          "provenance_glyph": "\u25c6",
+          "ui_icon": "paywall-lock",
+          "has_paywall": true
+        }
+      ]
+    },
+    {
+      "thread_a": "export-controls-vs-open-weight-diffusion",
       "thread_b": "trillion-dollar-ai-productivity-gap",
       "guide_a": "ai-and-power",
       "guide_b": "ai-and-power",
@@ -2202,85 +2368,6 @@
           "url": "https://www.statnews.com/2026/11/25/us-china-biotech-race-policy-data/?utm_campaign=rss",
           "source_name": "STAT (Biotech, Pharma & Medicine)",
           "published_at": "2026-11-25T09:30:00Z",
-          "catalogue_class": "VA",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        }
-      ]
-    },
-    {
-      "thread_a": "india-electronics-value-add",
-      "thread_b": "tariff-rerouting-vs-real-relocation",
-      "guide_a": "india-in-the-world",
-      "guide_b": "chokepoints",
-      "domain_a": "EC",
-      "domain_b": "GP",
-      "class_a": "EC",
-      "class_b": "GP",
-      "is_cross_guide": true,
-      "is_cross_class": true,
-      "weight": 1,
-      "link_kind": "POLICY_SPILLOVER",
-      "verb_label": "Policy spillover",
-      "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops.",
-      "last_crossed_at": "2026-12-19",
-      "crossings_history": [
-        {
-          "id": "b5fa21d815d9c3d9",
-          "date": "2026-12-19",
-          "link_kind": "POLICY_SPILLOVER",
-          "reason_sentence": "The India-US interim trade deal tests whether tariff-driven trade shifts create real domestic supply chains or just third-country assembly hops."
-        }
-      ],
-      "receipts": [
-        {
-          "item_id": "cf139a7c82d3cf01",
-          "title": "Trump and Modi Announce \u2018Interim\u2019 Trade Deal",
-          "url": "https://foreignpolicy.com/2026/12/16/us-india-trade-deal-modi-trump-g20-summit/",
-          "source_name": "Foreign Policy",
-          "published_at": "2026-12-16T21:49:17Z",
-          "catalogue_class": "VA",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "70601e2c69f00766",
-          "title": "Why the India-US trade deal happened. India had options, Trump had compulsions",
-          "url": "https://theprint.in/opinion/why-the-india-us-trade-deal-happened-india-had-options-trump-had-compulsions/3129741/",
-          "source_name": "ThePrint Opinion",
-          "published_at": "2026-12-18T03:30:33Z",
-          "catalogue_class": "VA",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "a61be68a2fa0a8d0",
-          "title": "Agreed, Not Settled: Decoding the India-US Interim Bilateral Trade Agreement",
-          "url": "https://thediplomat.com/2026/12/agreed-not-settled-decoding-the-india-us-interim-bilateral-trade-agreement/",
-          "source_name": "The Diplomat",
-          "published_at": "2026-12-16T10:25:00Z",
-          "catalogue_class": "VA",
-          "provenance_kind": "analyst",
-          "provenance_wash": "writer",
-          "provenance_glyph": "\u25c6",
-          "ui_icon": "open-article",
-          "has_paywall": false
-        },
-        {
-          "item_id": "016b8b44be90fe83",
-          "title": "India-US trade deal: What's at stake for the Indian economy?",
-          "url": "https://www.dw.com/en/india-us-trade-deal-what-s-at-stake-for-the-indian-economy/a-80240648?maca=en-rss-en-world-4025-xml-mrss",
-          "source_name": "Deutsche Welle (DW) World",
-          "published_at": "2026-12-16T14:27:00Z",
           "catalogue_class": "VA",
           "provenance_kind": "analyst",
           "provenance_wash": "writer",
@@ -2578,7 +2665,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7023\u00b7S83",
+      "accession_id": "HI\u00b7024\u00b7S35",
       "kind": "stream",
       "domain_code": "HI",
       "domain_name": "History, Law & Institutions",
@@ -2647,7 +2734,73 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "AI\u00b7023\u00b7S13",
+      "accession_id": "AI\u00b7024\u00b7S57",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "SC"
+      ],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "SC"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Anthropic released hundreds of Claude-generated biological discoveries and offers scientists up to $100 million to research them",
+      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+      "source_name": "Ars Technica",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-formal-math-and-scientific-discovery",
+      "secondary_thread_slug": "ai-agents-and-labor-sorting"
+    },
+    {
+      "accession_id": "AI\u00b7024\u00b7S32",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [
+        "GP"
+      ],
+      "region_lens": "china-asia",
+      "primary_class": "AI",
+      "secondary_classes": [
+        "GP"
+      ],
+      "themes": [
+        "ai-and-power"
+      ],
+      "headline": "Lawfare argues Washington wrongly treats China as a monolithic actor in the AI race",
+      "url": "https://www.lawfaremedia.org/article/there-is-no-such-thing-as--china--in-the-ai-race",
+      "source_name": "Lawfare (National Security & Tech Law)",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7024\u00b7S22",
+      "kind": "stream",
+      "domain_code": "AI",
+      "domain_name": "AI & Computing",
+      "secondary_domains": [],
+      "region_lens": "global",
+      "primary_class": "AI",
+      "secondary_classes": [],
+      "themes": [
+        "ai-and-power",
+        "india-in-the-world"
+      ],
+      "headline": "Microsoft accelerates post-quantum cryptography migration deadline to end of 2027 citing AI-accelerated encryption threats",
+      "url": "https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/",
+      "source_name": "CyberScoop",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "ai-security-evals-and-cyber-offense",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "AI\u00b7024\u00b7S10",
       "kind": "stream",
       "domain_code": "AI",
       "domain_name": "AI & Computing",
@@ -2718,7 +2871,7 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7023\u00b7S85",
+      "accession_id": "EC\u00b7024\u00b7S38",
       "kind": "stream",
       "domain_code": "EC",
       "domain_name": "Macro & Markets",
@@ -2736,78 +2889,6 @@
       "source_name": "Semafor",
       "provenance_glyph": "\u25c6",
       "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7022\u00b7S158",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "EN"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "EN"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "Trump closes G20 summit in Miami saying Putin wants a deal while Zelensky does not",
-      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
-      "source_name": "Bruegel",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "GP\u00b7023\u00b7S153",
-      "kind": "stream",
-      "domain_code": "GP",
-      "domain_name": "Geopolitics & Statecraft",
-      "secondary_domains": [
-        "AI",
-        "HI"
-      ],
-      "region_lens": "china-asia",
-      "primary_class": "GP",
-      "secondary_classes": [
-        "AI",
-        "HI"
-      ],
-      "themes": [
-        "ai-and-power",
-        "chokepoints"
-      ],
-      "headline": "G20 leaders meet at Trump National Doral in Miami for a 14-15 December summit centered on economic issues",
-      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
-      "source_name": "Bruegel",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "export-controls-vs-open-weight-diffusion",
-      "secondary_thread_slug": "energy-sanctions-and-import-bills"
-    },
-    {
-      "accession_id": "EN\u00b7023\u00b7S68",
-      "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "grid-and-green-transition",
-        "india-in-the-world"
-      ],
-      "headline": "CEEW assesses grid-connected distributed solar plant performance using evidence from rural grids in Madhya Pradesh",
-      "url": "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india",
-      "source_name": "CEEW (Council on Energy, Environment and Water)",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "cheap-panels-slow-grids",
       "secondary_thread_slug": ""
     }
   ],

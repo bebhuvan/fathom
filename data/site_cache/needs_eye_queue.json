@@ -1,4 +1,252 @@
 {
-  "updated_at": "2026-12-19T01:48:30Z",
-  "held_soundings": []
+  "updated_at": "2026-12-19T13:54:44Z",
+  "held_soundings": [
+    {
+      "packet_id": "pkt-c72053c812",
+      "editorial_status": "NEEDS_EYE",
+      "headline": "Central Banks Tighten in Unison but Fracture Beneath the Surface",
+      "claim": "The Fed, ECB, and RBI raised rates unanimously in December 2026 while the Bank of England split 5\u20134 to hold, revealing a consensus on inflation's persistence that masks deep divisions over timing and transmission [1][3][2][4].",
+      "mechanism": "The Fed's 19\u20130 vote and dot-plot convergence signaled institutional resolve against White House pressure, contrasting with the ECB's data-dependent hike amid an energy shock and the RBI's front-loaded 50 bps move despite CPI already breaching its 6% ceiling [1][3][2]. The BoE's knife-edge hold exposed a committee split on whether November's hike had done enough, even as Governor Bailey acknowledged inflation would re-accelerate above target in 2027 [4].",
+      "body_markdown": "The Fed, ECB, and RBI raised rates unanimously in December 2026 while the Bank of England split 5\u20134 to hold, revealing a consensus on inflation's persistence that masks deep divisions over timing and transmission [1][3][2][4].\n\nThe Fed's 19\u20130 vote and dot-plot convergence signaled institutional resolve against White House pressure, contrasting with the ECB's data-dependent hike amid an energy shock and the RBI's front-loaded 50 bps move despite CPI already breaching its 6% ceiling [1][3][2]. The BoE's knife-edge hold exposed a committee split on whether November's hike had done enough, even as Governor Bailey acknowledged inflation would re-accelerate above target in 2027 [4].",
+      "contrast_pair": {
+        "labels": [
+          "Promise",
+          "Practice"
+        ],
+        "left_points": [
+          "Fed: unanimous 25 bps hike to 4.00\u20134.25% with 17 of 19 officials projecting at least two more hikes in 2027 [1]",
+          "ECB: 25 bps increase across three key rates; staff sees headline inflation at 3.1% in 2026\u201327 before returning to 2% by 2029 [3]"
+        ],
+        "right_points": [
+          "BoE: 5\u20134 split to hold at 4% despite 3.6% CPI and admission that inflation will peak near 4% in 2027 [4]",
+          "RBI: 50 bps hike to 6% repo yet November CPI printed above the 6% ceiling with food inflation at 9.04% [2]"
+        ],
+        "open_note": ""
+      },
+      "figures": {
+        "left": null,
+        "right": null
+      },
+      "tripwire": {
+        "condition": "Any of the four banks pauses or cuts rates before its respective inflation measure sustains below target for two consecutive prints",
+        "watching": "Fed PCE, ECB HICP, India CPI, UK CPI releases",
+        "status": "HOLDING"
+      },
+      "what_changes_the_story": "Any of the four banks pauses or cuts rates before its respective inflation measure sustains below target for two consecutive prints",
+      "beat": "central-banks",
+      "india_linked": true,
+      "receipts": [
+        {
+          "idx": 1,
+          "quote": "Last week, the Fed raised the federal funds rate by a quarter percentage point to a range of 4 to 4-1/4 percent, adding to a similar increase in September.",
+          "source_name": "Stay-At-Home Macro (Claudia Sahm)",
+          "pedigree": "INDIE_ESSAY",
+          "url": "https://stayathomemacro.substack.com/p/a-united-fed",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 2,
+          "quote": "The MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent.",
+          "source_name": "RBI Press Releases",
+          "pedigree": "CENTRAL_BANK",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 3,
+          "quote": "The Governing Council today decided to raise the three key ECB interest rates by 25 basis points.",
+          "source_name": "European Central Bank (ECB) Press Releases & Speeches",
+          "pedigree": "CENTRAL_BANK",
+          "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        },
+        {
+          "idx": 4,
+          "quote": "Bailey said evidence since the Bank previously raised rates in November did not add up to a \"strong enough case for a back-to-back rate increase this month\", adding that he deemed inflation had eased.",
+          "source_name": "BBC News Business",
+          "pedigree": "NEWS_WIRE",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+          "access_state": "OPEN_FULL_TEXT",
+          "ui_icon": "open-article",
+          "has_paywall": false,
+          "verified": true
+        }
+      ],
+      "origin_context": [],
+      "literature_trail": [],
+      "sources": [
+        {
+          "idx": 1,
+          "item_id": "ed97828a665b35b9",
+          "source_id": "stayathomemacro",
+          "source_name": "Stay-At-Home Macro (Claudia Sahm)",
+          "tier": 3,
+          "pedigree": "INDIE_ESSAY",
+          "region": "global",
+          "beat": "central-banks",
+          "title": "A United Fed",
+          "url": "https://stayathomemacro.substack.com/p/a-united-fed",
+          "doi": "",
+          "published_at": "2026-12-15T01:01:49Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.0,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 8252,
+          "full_char_len": 8252,
+          "word_count": 1436,
+          "format_kind": "long_essay",
+          "primary_speed": "slow_read",
+          "eligible_speeds": [
+            "fast",
+            "slow_read",
+            "deep"
+          ],
+          "catalogue_class": "EC",
+          "domain_confidence": 0.9,
+          "region_lens": "global",
+          "clean_text": "2026 was a tumultuous year at the Fed. Inflation heated up amid a war in the Middle East and a massive AI buildout, the White House expanded its pressure campaign on the Fed to lower rates, and a new Chair who had called for \u201cbreaking some heads\u201d took the helm. Against that backdrop, it may be surprising that unity was the key theme of last week's FOMC meeting, the final one of the year.\n The Fed is united on its main problem, inflation. It was united last week in raising rates for a second time, and it is nearly united on what comes next: more increases. Officials also largely agree on some good news: they now see stronger trend growth. Unity does not imply correctness, but it does offer a sense of the Fed's next steps. While Warsh's press conference was his most substantial yet, the Summary of Economic Projections, including the dot plot, spoke most clearly.\n A unanimous decision is a win for accountability\n Last week, the Fed raised the federal funds rate by a quarter percentage point to a range of 4 to 4-1/4 percent, adding to a similar increase in September. Importantly, it was unanimous. All 12 voting members were in favor. The seven non-voting participants viewed this level as appropriate in the Summary of Economic Projections . All 19 people at the table agreed.\n Rate decisions at the Fed are made by a majority vote, and dissents play an important role. However, as I said on NPR last week, a unanimous decision sends a clear signal about who is accountable: all of them. Raising interest rates adds costs for millions of American families and business owners already dealing with higher inflation, so it's a decision to be made carefully. I was worried that tensions on the Committee about communications might get in the way of a clear-cut decision; they did not.\n A unanimous decision also emphasizes the Fed as an institution, not a collection of individuals, which matters given the pressure (public and private ) from President Trump before the meeting to lower interest rates. The Committee includes Fed Governors nominated by Obama, Trump, and Biden, as well as Reserve Bank Presidents who are not chosen by any president. A unanimous vote can't be split along party lines; it spans them.\n Near unity on more work to do\n The other clear message last week: more rate increases are likely. Seventeen Fed officials (a mix of voting and non-voting) in the dot plot favored at least two more quarter-point increases next year (chart below). Only one favored cuts. Warsh didn\u2019t offer a view on future rates, but there\u2019s not exactly a tie to break; nearly everyone on the Committee thinks the Fed has more work to do. \n\n The dot plot is not a guarantee; conditions could change, leading to higher or lower rates next year. Even so, the shift toward tightening has momentum, and it is sizeable. Inflationary pressures built over the year, and so did the Committee\u2019s conviction that higher rates would be necessary. The Fed raised rates a half percentage point this year, and nearly all officials think it is no more than halfway done.\n The chart below shows how projections for the end of 2027 evolved. The far-right column is last week\u2019s, the same as above. The far left is from March, when the median official expected to cut rates in 2027. At each round of projections since, officials favored a higher path than the one before. By December, the median rate for the end of 2027 was 1.5 percentage points higher than in March.\n\n The chart looks like Space Invaders in reverse, with the dots marching up the screen instead of down. Beyond that, the latest projection is notable for its unity. Projections for the following year tend to be more spread out in March than in December, but even among December dot plots since 2013, this year's agreement ranks in the top three. The other two were years when officials expected to leave rates unchanged. One or two good inflation reports are unlikely to shake a consensus like this, though a run of them, or a major shock, could. \n Going into last week's meeting, I said on CNBC , based on the data, that January and March rate increases would be necessary. The dot plot doesn't tell us the timing, but conviction leans toward getting it done. Rate increases work with a lag, so if officials expect to need two or even three more, there is little reason to wait. I expect the Committee to move at consecutive meetings and not skip one, as it did in October.\n Share \n Largely united on some good news\n Inflation is the main driver of higher rates from the Fed, but it's not all bad news. There's a good news driver, too: higher trend growth. To bring down inflation, the Fed sets the federal funds rate high enough to slow demand. When trend growth rises, so does the neutral rate, the level at which policy neither boosts nor restrains the economy, so the funds rate has to go higher to have the same effect. The Summary of Economic Projections asks Fed officials for their estimates of longer-run real GDP growth (potential output growth) and the longer-run funds rate (the neutral rate).\n The recent improvement in the estimate of trend growth is remarkable. The median across Fed officials increased from 1.8% a year ago to 2.2% in December (blue line below), and 16 of 18 now put it at 2% or higher. That might not sound like much, but the four-tenths boost per year adds up. Over ten years, that trend would imply about 4% more real output. The revision is large, and the updating has been rapid. I worked on the staff ",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        },
+        {
+          "idx": 2,
+          "item_id": "e4e2764d29edeee0",
+          "source_id": "rbi-press",
+          "source_name": "RBI Press Releases",
+          "tier": 1,
+          "pedigree": "CENTRAL_BANK",
+          "region": "india",
+          "beat": "india-policy",
+          "title": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+          "doi": "",
+          "published_at": "2026-12-18T17:00:00Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.01,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 18000,
+          "full_char_len": 29545,
+          "word_count": 4673,
+          "format_kind": "institutional_notice",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast"
+          ],
+          "catalogue_class": "EC",
+          "domain_confidence": 0.95,
+          "region_lens": "india",
+          "clean_text": "[Under Section 45ZL of the Reserve Bank of India Act, 1934]\n The sixty fourth meeting of the Monetary Policy Committee (MPC), constituted under Section 45ZB of the Reserve Bank of India Act, 1934, was held during December 2 to 4, 2026.\n 2. The meeting was chaired by Shri Sanjay Malhotra, Governor and was attended by all the members \u2013 Dr. Nagesh Kumar, Director and Chief Executive, Institute for Studies in Industrial Development, New Delhi; Shri Saugata Bhattacharya, Economist, Mumbai; Professor Ram Singh, Director, Delhi School of Economics, Delhi; Dr. Poonam Gupta, Deputy Governor in charge of monetary policy and Shri Indranil Bhattacharyya, Executive Director (the officer of the Reserve Bank nominated by the Central Board under Section 45ZB(2)(c) of the Reserve Bank of India Act, 1934). \n 3. According to Section 45ZL of the Reserve Bank of India Act, 1934, the Reserve Bank shall publish, on the fourteenth day after every meeting of the Monetary Policy Committee, the minutes of the proceedings of the meeting which shall include the following, namely: \n the resolution adopted at the meeting of the Monetary Policy Committee;\n\n the vote of each member of the Monetary Policy Committee, ascribed to such member, on the resolution adopted in the said meeting; and\n\n the statement of each member of the Monetary Policy Committee under sub-section (11) of section 45ZI on the resolution adopted in the said meeting.\n\n 4. In the light of evolving developments on the global and domestic front, the MPC reviewed in detail the staff\u2019s macroeconomic projections that included inputs from survey results and stakeholder consultations. The MPC also reviewed alternative scenarios around various risks to the outlook. Drawing on the above and after extensive discussions on the stance of monetary policy, the MPC adopted the resolution that is set out below. \n Resolution\n 5. The Monetary Policy Committee (MPC) held its 64th meeting from December 2 to 4, 2026, under the chairmanship of Shri Sanjay Malhotra, Governor, Reserve Bank of India. The MPC members Dr. Nagesh Kumar, Shri Saugata Bhattacharya, Prof. Ram Singh, Dr. Poonam Gupta and Shri Indranil Bhattacharyya attended the meeting.\n 6. After a detailed assessment of the evolving macroeconomic and financial developments and the outlook, the MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent. Consequently, the standing deposit facility (SDF) rate stands adjusted at 5.75 per cent and the marginal standing facility (MSF) rate and the Bank Rate at 6.25 per cent. The MPC also decided to retain the stance of calibrated tightening.\n Growth and Inflation Outlook\n Global Outlook \n 7. The global economy continues to be resilient despite heightened uncertainty. Commodity prices including oil and gold have eased since the last policy meeting. The US dollar has appreciated sharply, supported by elevated yields and hawkish commentary by the Federal Reserve. Most central banks across advanced economies remained in tightening mode since the last policy amidst persistently elevated inflation. As a result, global financial conditions have tightened due to expectation of rate hikes. Going forward, uncertainty around geopolitical conflicts, trade tensions and repricing of AI stock valuations are likely to weigh on the global economic outlook.\n Domestic Outlook \n 8. In this global backdrop, the Indian economy continues to be resilient. In Q2:2026-27, real GDP recorded growth of 7.9 per cent, supported by sustained momentum in private consumption and fixed investment, as well as a sharp rebound in merchandise exports. Industrial and services sector activities expanded at a robust pace in Q2 supported by domestic demand. In Q3:2026-27, available high-frequency indicators suggest that economic activity broadly remains strong. Rural economic activity continues to show some weakness in Q3.\n 9. Looking ahead, lingering global economic uncertainty continues to pose challenges to the domestic economy. Low reservoir levels and higher temperatures associated with a strong El Ni\u00f1o may adversely affect rabi crop production and, consequently, rural demand going forward. Steady growth in services, strong momentum in manufacturing should support urban consumption, although emerging inflationary pressures may act as a drag. Rising capacity utilisation and robust credit flows should support the incipient revival of private capital expenditure. Notwithstanding heightened tariff uncertainty, external demand is expected to gain further momentum, with merchandise exports likely to remain buoyant, supported by free trade agreements and improving global demand. While the underlying economic strength remains intact, growth may moderate somewhat in H2:2026-27, reflecting weak rural demand and cyclical moderation in some sectors. Taking all these factors into consideration, real GDP growth for 2026-27 is projected at 7.5 per cent, Q3 at 7.5 per cent and Q4 at 7.1 per cent. Real GDP growth for Q1:2027-28 is projected at 7.2 per cent and Q2 at 7.3 per cent ( Chart 1 ). The risks are evenly balanced.\n 10. Headline CPI inflation increased from 5.5 per cent in September to 6.1 per cent in October, exceeding the upper tolerance level for the first time in two years. The pickup was primarily driven by higher food inflation, but core inflation also registered an increase. Food prices recorded a broad-based increase for items such as cereals and pulses as prevail",
+          "chunks": [],
+          "epistemic_modality": "PRIMARY_EMPIRICAL"
+        },
+        {
+          "idx": 3,
+          "item_id": "a5033ffeef116bc6",
+          "source_id": "ecb-press",
+          "source_name": "European Central Bank (ECB) Press Releases & Speeches",
+          "tier": 1,
+          "pedigree": "CENTRAL_BANK",
+          "region": "us-eu",
+          "beat": "central-banks",
+          "title": "Christine Lagarde, Boris Vuj\u010di\u0107: Monetary policy statement (with Q&A)",
+          "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+          "doi": "",
+          "published_at": "2026-12-17T14:00:00Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.01,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 18000,
+          "full_char_len": 35338,
+          "word_count": 5937,
+          "format_kind": "central_bank_research",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast",
+            "slow_research",
+            "deep"
+          ],
+          "catalogue_class": "EC",
+          "domain_confidence": 0.95,
+          "region_lens": "us-eu",
+          "clean_text": "MONETARY POLICY STATEMENT\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n Frankfurt am Main, 17 December 2026\n Jump to the transcript of the questions and answers Good afternoon, the Vice-President and I welcome you to our press conference. \n The Governing Council today decided to raise the three key ECB interest rates by 25\u00a0basis points. The energy shock that started in March has proved more persistent over recent months. This is expected to generate stronger inflationary pressures, especially in the near term. While the impact on underlying inflation and wages has been limited so far, the full effects of the shock are still unfolding. Supported by the global AI buildout and government spending on infrastructure and defence, the economy has continued to grow, albeit at a slower pace. Today\u2019s decision will help to contain the pass-through from higher energy prices to broader inflation, by contributing to tighter financing conditions and keeping longer-term inflation expectations well anchored. We are committed to setting monetary policy to ensure that inflation stabilises at our two per cent target in the medium term.\n The new Eurosystem staff projections see headline inflation averaging 3.1 per cent in 2026 and 2027, 2.3 per cent in 2028 and 2.0 per cent in 2029. For inflation excluding energy and food, staff expect 2.4 per cent in 2026, 2.8 per cent in 2027, 2.4 per cent in 2028 and 2.3 per cent in 2029. The inflation path has been revised up compared with the September projections, mainly reflecting persistently higher energy prices, which also gradually feed into higher core inflation. Staff project the economy to grow by 1.1 per cent in 2026 and by 1.4 per cent in 2027, 2028 and 2029 respectively. \n The outlook remains highly uncertain, and today\u2019s decision incorporates a comprehensive assessment of risks surrounding the paths of inflation and growth. The risks to the growth outlook are still to the downside, particularly in the near term. While the risks to the inflation outlook are still to the upside, they have become more balanced. \n We remain well positioned to navigate the current elevated uncertainty. We will follow a data-dependent and meeting-by-meeting approach to determining the appropriate monetary policy stance. In particular, our interest rate decisions will be based on our assessment of the inflation outlook and the risks surrounding it, in light of the incoming economic and financial data, as well as the dynamics of underlying inflation and the strength of monetary policy transmission. We are not pre-committing to a particular rate path.\n The decisions taken today are set out in a press release available on our website.\n I will now outline in more detail how we see the economy and inflation developing and will then explain our assessment of financial and monetary conditions.\n Economic activity\n The economy continued to grow in the third quarter of the year, albeit at a slower pace. Adjusting for the volatility of Irish GDP, growth slowed to 0.2 per cent from 0.3 per cent in the second quarter. Growth was underpinned by consumption and the build-up of inventories, while investment and net exports declined. \n The labour market remains solid overall, but is showing some softening. Unemployment edged up to 6.6 per cent in October, from 6.5 per cent in September and 6.3 per cent before the start of the Middle East conflict. Employment stagnated in the third quarter, while the demand for labour has cooled further.\n In the near term, the economy is likely to continue growing modestly, but unevenly across sectors. AI-related manufacturing and services are among the sectors that are expanding, while other sectors, such as tourism, are weakening. Government spending on infrastructure and defence is also supporting activity. At the same time, high energy prices are weighing on consumer confidence and private consumption. More expensive credit is dampening demand in the parts of the economy most sensitive to higher interest rates, especially housing investment.\n Over the medium term, growth should benefit from declining energy prices, improving confidence, sound private sector balance sheets and the solid labour market. Private consumption, AI-related investment and government spending on infrastructure and defence are likely to be the main drivers of growth. Exports should also pick up as foreign demand strengthens.\n Structural reforms, underpinned by sound public finances, are the basis for higher potential growth. Fiscal sustainability is a crucial anchor for broader economic stability. We welcome the Eurogroup statement on countries\u2019 draft budgetary plans for 2027 and the European Commission\u2019s call for prudent and differentiated fiscal policy, with more ambitious adjustment where needed to address high debt ratios. Fiscal responses to the energy shock should be temporary, targeted and tailored. Simplifying and harmonising rules across the EU\u2019s Single Market, accelerating the energy transition and completing the savings and investments union are key building blocks to make our economy more dynamic and resilient. We welcome the recent political agreement between the European Parliament and the Council on the Single Currency Package. We are ready to move ahead with our preparations, including the digital euro pilot. We reiterate the importance of completing the legislation as swiftly as possible, allowing us to progress towards delive",
+          "chunks": [],
+          "epistemic_modality": "PRIMARY_EMPIRICAL"
+        },
+        {
+          "idx": 4,
+          "item_id": "062eb373cf6bbcc8",
+          "source_id": "bbc-business",
+          "source_name": "BBC News Business",
+          "tier": 1,
+          "pedigree": "NEWS_WIRE",
+          "region": "global",
+          "beat": "macro-econ",
+          "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+          "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+          "doi": "",
+          "published_at": "2026-12-17T15:34:08Z",
+          "access_state": "OPEN_FULL_TEXT",
+          "evidence_depth": "FULL_DOCUMENT",
+          "has_paywall": false,
+          "paywall_prob": 0.01,
+          "ui_icon": "open-article",
+          "pdf_url": "",
+          "pdf_page_count": 0,
+          "char_len": 4771,
+          "full_char_len": 4810,
+          "word_count": 791,
+          "format_kind": "news_wire",
+          "primary_speed": "fast",
+          "eligible_speeds": [
+            "fast"
+          ],
+          "catalogue_class": "EC",
+          "domain_confidence": 0.95,
+          "region_lens": "global",
+          "clean_text": "Image source, Shutterstock \n\n By Michael Race Business reporter \n\n Published\n 17 December 2026 \n\n Interest rates have been held in a knife-edge vote by the Bank of England but policymakers have warned an increase \"as soon as February is possible\". \n Rate-setters voted 5-4 in favour of keeping rates at 4%, despite many analysts expecting that borrowing costs would be increased in a bid to curb rising prices.\n Andrew Bailey, governor of the Bank of England, who backed keeping rates on hold, said the current level was \"appropriate for the moment\" but warned he could not rule out a further rise.\n Data released this week showed inflation, which measures price rises over time, was 3.6% in the year to November, unchanged from the month before due in part to falling petrol and diesel prices.\n It meant the latest decision, despite expectations among many in financial markets of a rise to 4.25%, was not a certainty, though the split decision has revealed policymakers are divided.\n Bailey said evidence since the Bank previously raised rates in November did not add up to a \"strong enough case for a back-to-back rate increase this month\", adding that he deemed inflation had eased.\n But he later told broadcasters that policymakers \"can't rule out that we will have to raise interest rates\".\n The Bank's monetary policy committee (MPC) said it expected inflation to rise next year, but peak at around 4%, lower than the 4.9% previously forecast.\n Bailey said the cost of living in 2027 would \"depend on what happens with energy prices, and the extent to which those energy prices affect the prices of other goods and services\".\n He stressed the Bank's job was to ensure inflation falls back to its 2% target \"after the worst of the energy price shock has passed\".\n\n The cost of living has increased primarily due to prices at the petrol pumps in recent months. Higher gas and electricity bills are also set to hit households in January.\n While the UK cannot control global energy prices, the Bank raised rates in November for the first time in three years in an attempt to limit the knock-on effects of high energy prices leading inflation to rise across the board.\n Higher costs faced by businesses can lead to prices rising for a host of goods and staples for households.\n But Bailey said there continued to be \"limited evidence\" of any knock-on effects from the higher energy prices, though warned it was \"early days\".\n\n What's happening to UK interest rates and what does it mean for mortgages? \n\n Published\n 1 day ago \n\n The governor did not provide a path for future rate decisions, saying the effect of higher energy bills on inflation would be \"assessed at each meeting\".\n Those policymakers who backed a rate rise argued that borrowing costs needed to be higher to put \"greater downward pressure on inflation\".\n \"Households and businesses are expected to experience inflation that will still be above target for a substantial period, raising the risks of effects on broader price and wage setting,\" said MPC member Clare Lombardelli.\n The decision to avoid a pre-Christmas hike is likely to be welcome news to the government on the day Prime Minister Andy Burnham unveiled his 10-year plan for the country.\n However, homebuyers and people looking to remortgage are already facing steeper borrowing costs.\n The average two-year fixed rate on Thursday was 5.95%, while the average five-year deal was 5.94%. Average mortgage rates on tracker deals are currently at 4.88%.\n On Thursday, the Financial Conduct Authority, which regulates banks and lenders, announced changes to widen access to mortgages, with the aim of helping first-time buyers, older borrowers and self-employed workers.\n The bank and building society sector has broadly welcomed the move, adding to its narrative that there is money available to lend to those buying a home.\n The Bank of England decision to hold rates sets it apart from other central banks and in response, sterling fell against the dollar and euro.\n The European Central Bank raised rates to 2.75% on Thursday and, last week, the Federal Reserve increased US interest rates to 4%-4.25%.\n Central banks try to limit price rises by putting up interest rates. The theory is by pushing up the cost of borrowing for things such as mortgages and credit cards, consumers cut back and price rises slow. Higher rates also give people more incentives to save instead of spending.\n But it is a balancing act as higher rates can also lead to businesses holding off investing and hiring, which can harm the overall economy.\n\n Get in touch\n Is your mortgage up for renewal? How are interest rates affecting you?\n\n Contact form \n\n Contact form \n\n Related topics\n\n Bank of England \n Inflation \n Monetary Policy Committee (MPC) \n UK economy",
+          "chunks": [],
+          "epistemic_modality": "ANALYST_SYNTHESIS"
+        }
+      ],
+      "audit": {
+        "writer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "critic_model": "poolside/laguna-xs-2.1",
+        "critic_verdict": "REVISE",
+        "critic_note": "In the 'left_points' for Fed, change '19 of 19 officials' to '17 of 19 Fed officials' to match source [1] which states 'Seventeen Fed officials (a mix of voting and non-voting) in the dot plot favored at least two more quarter-point increases next year (chart below). Only one favored cuts.'",
+        "pair_forced_downgraded": false,
+        "revised": true,
+        "coherence_kept_count": 4,
+        "coherence_dropped_count": 0,
+        "epistemic_violations": []
+      },
+      "running_thread": null,
+      "accession_id": "EC\u00b7024\u00b7X1",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
+      "region_lens": "india",
+      "catalogue_class": "EC",
+      "secondary_classes": []
+    }
+  ]
 }
