@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T05:13:46Z",
+  "updated_at": "2026-12-19T07:20:04Z",
   "classes": {
     "EC": {
       "code": "EC",
@@ -286,9 +286,9 @@
       "status": "INFLECTING",
       "knot_count": 7,
       "corroborating_count": 1,
-      "stream_count": 5,
+      "stream_count": 4,
       "tripwire_alert": true,
-      "weight": 13
+      "weight": 12
     },
     {
       "slug": "ai-security-evals-and-cyber-offense",
@@ -346,9 +346,9 @@
       "status": "INFLECTING",
       "knot_count": 12,
       "corroborating_count": 0,
-      "stream_count": 40,
+      "stream_count": 38,
       "tripwire_alert": true,
-      "weight": 52
+      "weight": 50
     },
     {
       "slug": "trillion-dollar-ai-productivity-gap",
@@ -406,9 +406,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 0,
-      "stream_count": 1,
+      "stream_count": 0,
       "tripwire_alert": false,
-      "weight": 2
+      "weight": 1
     },
     {
       "slug": "datacenter-power-and-grid-allocation",
@@ -486,9 +486,9 @@
       "status": "INFLECTING",
       "knot_count": 6,
       "corroborating_count": 1,
-      "stream_count": 14,
+      "stream_count": 13,
       "tripwire_alert": true,
-      "weight": 21
+      "weight": 20
     },
     {
       "slug": "tariff-rerouting-vs-real-relocation",
@@ -506,9 +506,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 9,
+      "stream_count": 8,
       "tripwire_alert": false,
-      "weight": 12
+      "weight": 11
     },
     {
       "slug": "credit-cycles-and-frontier-innovation",
@@ -566,9 +566,9 @@
       "status": "OPEN",
       "knot_count": 1,
       "corroborating_count": 1,
-      "stream_count": 4,
+      "stream_count": 3,
       "tripwire_alert": false,
-      "weight": 6
+      "weight": 5
     },
     {
       "slug": "india-household-savings-and-market-depth",
@@ -586,9 +586,9 @@
       "status": "INFLECTING",
       "knot_count": 3,
       "corroborating_count": 0,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 8
+      "weight": 9
     },
     {
       "slug": "india-structural-growth-and-jobs",
@@ -686,9 +686,9 @@
       "status": "INFLECTING",
       "knot_count": 4,
       "corroborating_count": 2,
-      "stream_count": 5,
+      "stream_count": 6,
       "tripwire_alert": false,
-      "weight": 11
+      "weight": 12
     },
     {
       "slug": "disease-eradication-and-antimicrobial-economics",
@@ -2533,42 +2533,42 @@
   ],
   "story_bridges": [
     {
-      "accession_id": "EC\u00b7023\u00b7S70",
+      "accession_id": "GP\u00b7023\u00b7S06",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
       "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
+      "region_lens": "us-eu",
+      "primary_class": "GP",
       "secondary_classes": [],
       "themes": [
-        "india-in-the-world",
-        "ai-and-power"
+        "ai-and-power",
+        "chokepoints"
       ],
-      "headline": "Global funds shift Asian portfolios toward Japanese stocks for 2027 as tech-led rally fades and investors look beyond AI",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-19/global-funds-bet-on-new-india-in-search-of-growth-beyond-ai",
-      "source_name": "Bloomberg Technology",
+      "headline": "Ukraine strikes Russia's Kerch Bridge to Crimea, halting train traffic, Moscow-installed officials report",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News World",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "HI\u00b7023\u00b7S83",
+      "accession_id": "EC\u00b7023\u00b7S135",
       "kind": "stream",
-      "domain_code": "HI",
-      "domain_name": "History, Law & Institutions",
+      "domain_code": "EC",
+      "domain_name": "Macro & Markets",
       "secondary_domains": [
         "GP"
       ],
-      "region_lens": "us-eu",
-      "primary_class": "HI",
+      "region_lens": "global",
+      "primary_class": "EC",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "UK PM Andy Burnham plans to abolish the House of Lords and replace it with an elected Senate within ten years",
-      "url": "https://www.france24.com/en/tv-shows/spotlight/20261218-uk-pm-wants-to-replace-the-unelected-chamber-with-an-elected-senate",
-      "source_name": "France 24 English",
+      "headline": "US special forces soldier convicted of wire fraud after earning over $400,000 from Polymarket bets on Maduro raid",
+      "url": "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2594,6 +2594,29 @@
       "headline": "FTC and DOJ require antitrust review and mandatory notification for reverse acquihire deals involving talent and technology",
       "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
       "source_name": "The Verge",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7023\u00b7S133",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "SO",
+        "GP"
+      ],
+      "region_lens": "global",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "SO",
+        "GP"
+      ],
+      "themes": [],
+      "headline": "Luigi Mangione sentenced to more than 35 years in prison for stalking and killing UnitedHealthcare CEO Brian Thompson",
+      "url": "https://www.statnews.com/2026/12/18/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-brian-thompson/?utm_campaign=rss",
+      "source_name": "STAT (Biotech, Pharma & Medicine)",
       "provenance_glyph": "\u25c6",
       "thread_slug": "",
       "secondary_thread_slug": ""
@@ -2692,44 +2715,49 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EC\u00b7023\u00b7S85",
+      "accession_id": "HI\u00b7023\u00b7S96",
       "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
+      "secondary_domains": [
+        "EC",
+        "SO"
+      ],
+      "region_lens": "india",
+      "primary_class": "HI",
+      "secondary_classes": [
+        "EC",
+        "SO"
+      ],
+      "themes": [
+        "india-in-the-world"
+      ],
+      "headline": "Supreme Court tells West Bengal to restore welfare benefits to voters deleted during special revision",
+      "url": "https://scroll.in/latest/1097844/sc-asks-bengal-to-reconsider-denying-welfare-benefits-to-voters-deleted-during-sir?utm_source=rss&utm_medium=public",
+      "source_name": "Scroll.in",
+      "provenance_glyph": "\u25c6",
+      "thread_slug": "",
+      "secondary_thread_slug": ""
+    },
+    {
+      "accession_id": "HI\u00b7023\u00b7S101",
+      "kind": "stream",
+      "domain_code": "HI",
+      "domain_name": "History, Law & Institutions",
       "secondary_domains": [
         "GP"
       ],
       "region_lens": "global",
-      "primary_class": "EC",
+      "primary_class": "HI",
       "secondary_classes": [
         "GP"
       ],
       "themes": [],
-      "headline": "Iran's economy contracts more than 10% in six months to September as war and US blockades hit exports",
-      "url": "https://www.semafor.com/article/12/18/2026/irans-economy-shrinks-sharply-as-war-impact-hits",
-      "source_name": "Semafor",
+      "headline": "UK Prime Minister Andy Burnham proposes abolishing the 700-year-old House of Lords for an elected Senate",
+      "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "energy-sanctions-and-import-bills",
-      "secondary_thread_slug": ""
-    },
-    {
-      "accession_id": "EC\u00b7023\u00b7S121",
-      "kind": "stream",
-      "domain_code": "EC",
-      "domain_name": "Macro & Markets",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EC",
-      "secondary_classes": [],
-      "themes": [
-        "chokepoints",
-        "india-in-the-world"
-      ],
-      "headline": "India accepted 17% U.S. tariffs in its trade deal while Canada pledged $250 billion in U.S. purchases, Commerce Minister Piyush Goyal said",
-      "url": "https://indianexpress.com/article/business/piyush-goyal-india-us-trade-deal-17-percent-tariffs-canada-investment-11011593/",
-      "source_name": "The Indian Express Business",
-      "provenance_glyph": "\u25c6",
-      "thread_slug": "india-electronics-value-add",
+      "thread_slug": "",
       "secondary_thread_slug": ""
     },
     {
@@ -2759,24 +2787,30 @@
       "secondary_thread_slug": ""
     },
     {
-      "accession_id": "EN\u00b7023\u00b7S68",
+      "accession_id": "GP\u00b7023\u00b7S124",
       "kind": "stream",
-      "domain_code": "EN",
-      "domain_name": "Energy, Grid & Minerals",
-      "secondary_domains": [],
-      "region_lens": "india",
-      "primary_class": "EN",
-      "secondary_classes": [],
-      "themes": [
-        "grid-and-green-transition",
-        "india-in-the-world"
+      "domain_code": "GP",
+      "domain_name": "Geopolitics & Statecraft",
+      "secondary_domains": [
+        "AI",
+        "HI"
       ],
-      "headline": "CEEW report assesses performance of India's grid-connected distributed solar plants in rural Madhya Pradesh grids",
-      "url": "https://www.ceew.in/publications/distributed-solar-performance-pm-kusum-india",
-      "source_name": "CEEW (Council on Energy, Environment and Water)",
+      "region_lens": "china-asia",
+      "primary_class": "GP",
+      "secondary_classes": [
+        "AI",
+        "HI"
+      ],
+      "themes": [
+        "ai-and-power",
+        "chokepoints"
+      ],
+      "headline": "G20 leaders meet at Trump National Doral in Miami on December 14-15, 2026",
+      "url": "https://www.bruegel.org/first-glance/stuttering-summit-g20-fractured-world",
+      "source_name": "Bruegel",
       "provenance_glyph": "\u25c6",
-      "thread_slug": "cheap-panels-slow-grids",
-      "secondary_thread_slug": ""
+      "thread_slug": "export-controls-vs-open-weight-diffusion",
+      "secondary_thread_slug": "energy-sanctions-and-import-bills"
     }
   ],
   "borderline_eic_queue": [
